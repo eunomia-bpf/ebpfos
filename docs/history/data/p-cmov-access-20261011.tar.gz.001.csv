@@ -1,0 +1,470 @@
+member,line_in_preview,record,key,value
+p-cmov-access-20261011/differential/commands.json,0,json,.length,16
+p-cmov-access-20261011/differential/commands.json,0,json,[0].label,driver
+p-cmov-access-20261011/differential/commands.json,0,json,[0].argv.length,11
+p-cmov-access-20261011/differential/commands.json,0,json,[0].argv[0],clang-18
+p-cmov-access-20261011/differential/commands.json,0,json,[0].argv[1],-target
+p-cmov-access-20261011/differential/commands.json,0,json,[0].argv[2],x86_64-linux-gnu
+p-cmov-access-20261011/differential/commands.json,0,json,[0].argv[3],-O2
+p-cmov-access-20261011/differential/commands.json,0,json,[0].argv[4],-g
+p-cmov-access-20261011/differential/commands.json,0,json,[0].argv[5],-DCMOV_NONVOLATILE_DRIVER
+p-cmov-access-20261011/differential/commands.json,0,json,[0].argv[6],-emit-llvm
+p-cmov-access-20261011/differential/commands.json,0,json,[0].argv[7],-c
+p-cmov-access-20261011/differential/commands.json,0,json,[0].argv[8],/workspaces/repository/experiments/p-inline-asm/cmov_driver.c
+p-cmov-access-20261011/differential/commands.json,0,json,[0].argv[9],-o
+p-cmov-access-20261011/differential/commands.json,0,json,[0].argv[10],/tmp/p-cmov-access-20261011/family/driver.bc
+p-cmov-access-20261011/differential/commands.json,0,json,[1].label,lift
+p-cmov-access-20261011/differential/commands.json,0,json,[1].argv.length,6
+p-cmov-access-20261011/differential/commands.json,0,json,[1].argv[0],opt-18
+p-cmov-access-20261011/differential/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/results/p-cmov-access-20261011/candidate.so
+p-cmov-access-20261011/differential/commands.json,0,json,[1].argv[2],"-passes=p-x86-lower,default<O2>,verify"
+p-cmov-access-20261011/differential/commands.json,0,json,[1].argv[3],/tmp/p-cmov-access-20261011/family/driver.bc
+p-cmov-access-20261011/differential/commands.json,0,json,[1].argv[4],-o
+p-cmov-access-20261011/differential/commands.json,0,json,[1].argv[5],/tmp/p-cmov-access-20261011/family/lifted.bc
+p-cmov-access-20261011/differential/commands.json,0,json,[2].label,codegen
+p-cmov-access-20261011/differential/commands.json,0,json,[2].argv.length,7
+p-cmov-access-20261011/differential/commands.json,0,json,[2].argv[0],llc-18
+p-cmov-access-20261011/differential/commands.json,0,json,[2].argv[1],-mtriple=bpf
+p-cmov-access-20261011/differential/commands.json,0,json,[2].argv[2],-mcpu=v3
+p-cmov-access-20261011/differential/commands.json,0,json,[2].argv[3],-filetype=obj
+p-cmov-access-20261011/differential/commands.json,0,json,[2].argv[4],/tmp/p-cmov-access-20261011/family/lifted.bc
+p-cmov-access-20261011/differential/commands.json,0,json,[2].argv[5],-o
+p-cmov-access-20261011/differential/commands.json,0,json,[2].argv[6],/tmp/p-cmov-access-20261011/family/closure.o
+p-cmov-access-20261011/differential/commands.json,0,json,[3].label,native
+p-cmov-access-20261011/differential/commands.json,0,json,[3].argv.length,9
+p-cmov-access-20261011/differential/commands.json,0,json,[3].argv[0],clang-18
+p-cmov-access-20261011/differential/commands.json,0,json,[3].argv[1],-O2
+p-cmov-access-20261011/differential/commands.json,0,json,[3].argv[2],-g
+p-cmov-access-20261011/differential/commands.json,0,json,[3].argv[3],-static
+p-cmov-access-20261011/differential/commands.json,0,json,[3].argv[4],-DNATIVE_ORACLE
+p-cmov-access-20261011/differential/commands.json,0,json,[3].argv[5],-DCMOV_NONVOLATILE_DRIVER
+p-cmov-access-20261011/differential/commands.json,0,json,[3].argv[6],/workspaces/repository/experiments/p-inline-asm/cmov_driver.c
+p-cmov-access-20261011/differential/commands.json,0,json,[3].argv[7],-o
+p-cmov-access-20261011/differential/commands.json,0,json,[3].argv[8],/tmp/p-cmov-access-20261011/family/oracle
+p-cmov-access-20261011/differential/commands.json,0,json,[4].label,runner
+p-cmov-access-20261011/differential/commands.json,0,json,[4].argv.length,14
+p-cmov-access-20261011/differential/commands.json,0,json,[4].argv[0],clang-18
+p-cmov-access-20261011/differential/commands.json,0,json,[4].argv[1],-O2
+p-cmov-access-20261011/differential/commands.json,0,json,[4].argv[2],-static
+p-cmov-access-20261011/differential/commands.json,0,json,[4].argv[3],-I
+p-cmov-access-20261011/differential/commands.json,0,json,[4].argv[4],/workspaces/repository/kernel/tools/lib
+p-cmov-access-20261011/differential/commands.json,0,json,[4].argv[5],-I
+p-cmov-access-20261011/differential/commands.json,0,json,[4].argv[6],/workspaces/repository/kernel/tools/include
+p-cmov-access-20261011/differential/commands.json,0,json,[4].argv[7],/workspaces/repository/experiments/u-imports/write_closure_runner.c
+p-cmov-access-20261011/differential/commands.json,0,json,[4].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+p-cmov-access-20261011/differential/commands.json,0,json,[4].argv[9],-lelf
+p-cmov-access-20261011/differential/commands.json,0,json,[4].argv[10],-lz
+p-cmov-access-20261011/differential/commands.json,0,json,[4].argv[11],-lzstd
+p-cmov-access-20261011/differential/commands.json,0,json,[4].argv[12],-o
+p-cmov-access-20261011/differential/commands.json,0,json,[4].argv[13],/tmp/p-cmov-access-20261011/family/runner
+p-cmov-access-20261011/differential/commands.json,0,json,[5].label,native-kvm
+p-cmov-access-20261011/differential/commands.json,0,json,[5].argv.length,16
+p-cmov-access-20261011/differential/commands.json,0,json,[5].argv[0],qemu-system-x86_64
+p-cmov-access-20261011/differential/commands.json,0,json,[5].argv[1],-enable-kvm
+p-cmov-access-20261011/differential/commands.json,0,json,[5].argv[2],-cpu
+p-cmov-access-20261011/differential/commands.json,0,json,[5].argv[3],host
+p-cmov-access-20261011/differential/commands.json,0,json,[5].argv[4],-smp
+p-cmov-access-20261011/differential/commands.json,0,json,[5].argv[5],4
+p-cmov-access-20261011/differential/commands.json,0,json,[5].argv[6],-m
+p-cmov-access-20261011/differential/commands.json,0,json,[5].argv[7],2048
+p-cmov-access-20261011/differential/commands.json,0,json,[5].argv[8],-kernel
+p-cmov-access-20261011/differential/commands.json,0,json,[5].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+p-cmov-access-20261011/differential/commands.json,0,json,[5].argv[10],-initrd
+p-cmov-access-20261011/differential/commands.json,0,json,[5].argv[11],/tmp/p-cmov-access-20261011/family/native-initramfs.gz
+p-cmov-access-20261011/differential/commands.json,0,json,[5].argv[12],-append
+p-cmov-access-20261011/differential/commands.json,0,json,[5].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-cmov-access-20261011/differential/commands.json,0,json,[5].argv[14],-nographic
+p-cmov-access-20261011/differential/commands.json,0,json,[5].argv[15],-no-reboot
+p-cmov-access-20261011/differential/commands.json,0,json,[6].label,bpf-kvm
+p-cmov-access-20261011/differential/commands.json,0,json,[6].argv.length,16
+p-cmov-access-20261011/differential/commands.json,0,json,[6].argv[0],qemu-system-x86_64
+p-cmov-access-20261011/differential/commands.json,0,json,[6].argv[1],-enable-kvm
+p-cmov-access-20261011/differential/commands.json,0,json,[6].argv[2],-cpu
+p-cmov-access-20261011/differential/commands.json,0,json,[6].argv[3],host
+p-cmov-access-20261011/differential/commands.json,0,json,[6].argv[4],-smp
+p-cmov-access-20261011/differential/commands.json,0,json,[6].argv[5],4
+p-cmov-access-20261011/differential/commands.json,0,json,[6].argv[6],-m
+p-cmov-access-20261011/differential/commands.json,0,json,[6].argv[7],2048
+p-cmov-access-20261011/differential/commands.json,0,json,[6].argv[8],-kernel
+p-cmov-access-20261011/differential/commands.json,0,json,[6].argv[9],.build/wk-typed-store-094d11884/image/arch/x86/boot/bzImage
+p-cmov-access-20261011/differential/commands.json,0,json,[6].argv[10],-initrd
+p-cmov-access-20261011/differential/commands.json,0,json,[6].argv[11],/tmp/p-cmov-access-20261011/family/bpf-initramfs.gz
+p-cmov-access-20261011/differential/commands.json,0,json,[6].argv[12],-append
+p-cmov-access-20261011/differential/commands.json,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-cmov-access-20261011/differential/commands.json,0,json,[6].argv[14],-nographic
+p-cmov-access-20261011/differential/commands.json,0,json,[6].argv[15],-no-reboot
+p-cmov-access-20261011/differential/commands.json,0,json,[7].label,admission-kvm
+p-cmov-access-20261011/differential/commands.json,0,json,[7].argv.length,16
+p-cmov-access-20261011/differential/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+p-cmov-access-20261011/differential/commands.json,0,json,[7].argv[1],-enable-kvm
+p-cmov-access-20261011/differential/commands.json,0,json,[7].argv[2],-cpu
+p-cmov-access-20261011/differential/commands.json,0,json,[7].argv[3],host
+p-cmov-access-20261011/differential/commands.json,0,json,[7].argv[4],-smp
+p-cmov-access-20261011/differential/commands.json,0,json,[7].argv[5],4
+p-cmov-access-20261011/differential/commands.json,0,json,[7].argv[6],-m
+p-cmov-access-20261011/differential/commands.json,0,json,[7].argv[7],2048
+p-cmov-access-20261011/differential/commands.json,0,json,[7].argv[8],-kernel
+p-cmov-access-20261011/differential/commands.json,0,json,[7].argv[9],/workspaces/repository/.build/wk-typed-store-094d11884/image/arch/x86/boot/bzImage
+p-cmov-access-20261011/differential/commands.json,0,json,[7].argv[10],-initrd
+p-cmov-access-20261011/differential/commands.json,0,json,[7].argv[11],/tmp/p-cmov-access-20261011/family/admission-initramfs.gz
+p-cmov-access-20261011/differential/commands.json,0,json,[7].argv[12],-append
+p-cmov-access-20261011/differential/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-cmov-access-20261011/differential/commands.json,0,json,[7].argv[14],-nographic
+p-cmov-access-20261011/differential/commands.json,0,json,[7].argv[15],-no-reboot
+p-cmov-access-20261011/differential/commands.json,0,json,[8].label,cmov-source-driver
+p-cmov-access-20261011/differential/commands.json,0,json,[8].argv.length,11
+p-cmov-access-20261011/differential/commands.json,0,json,[8].argv[0],clang-18
+p-cmov-access-20261011/differential/commands.json,0,json,[8].argv[1],-target
+p-cmov-access-20261011/differential/commands.json,0,json,[8].argv[2],x86_64-linux-gnu
+p-cmov-access-20261011/differential/commands.json,0,json,[8].argv[3],-O2
+p-cmov-access-20261011/differential/commands.json,0,json,[8].argv[4],-g
+p-cmov-access-20261011/differential/commands.json,0,json,[8].argv[5],-DCMOV_ADDRESS_CONTROL
+p-cmov-access-20261011/differential/commands.json,0,json,[8].argv[6],-emit-llvm
+p-cmov-access-20261011/differential/commands.json,0,json,[8].argv[7],-c
+p-cmov-access-20261011/differential/commands.json,0,json,[8].argv[8],/workspaces/repository/experiments/p-inline-asm/cmov_driver.c
+p-cmov-access-20261011/differential/commands.json,0,json,[8].argv[9],-o
+p-cmov-access-20261011/differential/commands.json,0,json,[8].argv[10],/tmp/p-cmov-access-20261011/family/cmov-source.bc
+p-cmov-access-20261011/differential/commands.json,0,json,[9].label,cmov-source-lift
+p-cmov-access-20261011/differential/commands.json,0,json,[9].argv.length,6
+p-cmov-access-20261011/differential/commands.json,0,json,[9].argv[0],opt-18
+p-cmov-access-20261011/differential/commands.json,0,json,[9].argv[1],-load-pass-plugin=/workspaces/repository/results/p-cmov-access-20261011/candidate.so
+p-cmov-access-20261011/differential/commands.json,0,json,[9].argv[2],"-passes=p-x86-lower,default<O2>,verify"
+p-cmov-access-20261011/differential/commands.json,0,json,[9].argv[3],/tmp/p-cmov-access-20261011/family/cmov-source.bc
+p-cmov-access-20261011/differential/commands.json,0,json,[9].argv[4],-o
+p-cmov-access-20261011/differential/commands.json,0,json,[9].argv[5],/tmp/p-cmov-access-20261011/family/cmov-source-lifted.bc
+p-cmov-access-20261011/differential/commands.json,0,json,[10].label,cmov-source-codegen
+p-cmov-access-20261011/differential/commands.json,0,json,[10].argv.length,7
+p-cmov-access-20261011/differential/commands.json,0,json,[10].argv[0],llc-18
+p-cmov-access-20261011/differential/commands.json,0,json,[10].argv[1],-mtriple=bpf
+p-cmov-access-20261011/differential/commands.json,0,json,[10].argv[2],-mcpu=v3
+p-cmov-access-20261011/differential/commands.json,0,json,[10].argv[3],-filetype=obj
+p-cmov-access-20261011/differential/commands.json,0,json,[10].argv[4],/tmp/p-cmov-access-20261011/family/cmov-source-lifted.bc
+p-cmov-access-20261011/differential/commands.json,0,json,[10].argv[5],-o
+p-cmov-access-20261011/differential/commands.json,0,json,[10].argv[6],/tmp/p-cmov-access-20261011/family/cmov-source.o
+p-cmov-access-20261011/differential/commands.json,0,json,[11].label,admission-cmov-source-kvm
+p-cmov-access-20261011/differential/commands.json,0,json,[11].argv.length,16
+p-cmov-access-20261011/differential/commands.json,0,json,[11].argv[0],qemu-system-x86_64
+p-cmov-access-20261011/differential/commands.json,0,json,[11].argv[1],-enable-kvm
+p-cmov-access-20261011/differential/commands.json,0,json,[11].argv[2],-cpu
+p-cmov-access-20261011/differential/commands.json,0,json,[11].argv[3],host
+p-cmov-access-20261011/differential/commands.json,0,json,[11].argv[4],-smp
+p-cmov-access-20261011/differential/commands.json,0,json,[11].argv[5],4
+p-cmov-access-20261011/differential/commands.json,0,json,[11].argv[6],-m
+p-cmov-access-20261011/differential/commands.json,0,json,[11].argv[7],2048
+p-cmov-access-20261011/differential/commands.json,0,json,[11].argv[8],-kernel
+p-cmov-access-20261011/differential/commands.json,0,json,[11].argv[9],/workspaces/repository/.build/wk-typed-store-094d11884/image/arch/x86/boot/bzImage
+p-cmov-access-20261011/differential/commands.json,0,json,[11].argv[10],-initrd
+p-cmov-access-20261011/differential/commands.json,0,json,[11].argv[11],/tmp/p-cmov-access-20261011/family/admission-cmov-source-initramfs.gz
+p-cmov-access-20261011/differential/commands.json,0,json,[11].argv[12],-append
+p-cmov-access-20261011/differential/commands.json,0,json,[11].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-cmov-access-20261011/differential/commands.json,0,json,[11].argv[14],-nographic
+p-cmov-access-20261011/differential/commands.json,0,json,[11].argv[15],-no-reboot
+p-cmov-access-20261011/differential/commands.json,0,json,[12].label,baseline-cmov-source-driver
+p-cmov-access-20261011/differential/commands.json,0,json,[12].argv.length,11
+p-cmov-access-20261011/differential/commands.json,0,json,[12].argv[0],clang-18
+p-cmov-access-20261011/differential/commands.json,0,json,[12].argv[1],-target
+p-cmov-access-20261011/differential/commands.json,0,json,[12].argv[2],x86_64-linux-gnu
+p-cmov-access-20261011/differential/commands.json,0,json,[12].argv[3],-O2
+p-cmov-access-20261011/differential/commands.json,0,json,[12].argv[4],-g
+p-cmov-access-20261011/differential/commands.json,0,json,[12].argv[5],-DCMOV_ADDRESS_CONTROL
+p-cmov-access-20261011/differential/commands.json,0,json,[12].argv[6],-emit-llvm
+p-cmov-access-20261011/differential/commands.json,0,json,[12].argv[7],-c
+p-cmov-access-20261011/differential/commands.json,0,json,[12].argv[8],/workspaces/repository/experiments/p-inline-asm/cmov_driver.c
+p-cmov-access-20261011/differential/commands.json,0,json,[12].argv[9],-o
+p-cmov-access-20261011/differential/commands.json,0,json,[12].argv[10],/tmp/p-cmov-access-20261011/family/baseline-cmov-source.bc
+p-cmov-access-20261011/differential/commands.json,0,json,[13].label,baseline-cmov-source-lift
+p-cmov-access-20261011/differential/commands.json,0,json,[13].argv.length,6
+p-cmov-access-20261011/differential/commands.json,0,json,[13].argv[0],opt-18
+p-cmov-access-20261011/differential/commands.json,0,json,[13].argv[1],-load-pass-plugin=/workspaces/repository/results/p-cmov-access-20261011/baseline.so
+p-cmov-access-20261011/differential/commands.json,0,json,[13].argv[2],"-passes=p-x86-lower,default<O2>,verify"
+p-cmov-access-20261011/differential/commands.json,0,json,[13].argv[3],/tmp/p-cmov-access-20261011/family/baseline-cmov-source.bc
+p-cmov-access-20261011/differential/commands.json,0,json,[13].argv[4],-o
+p-cmov-access-20261011/differential/commands.json,0,json,[13].argv[5],/tmp/p-cmov-access-20261011/family/baseline-cmov-source-lifted.bc
+p-cmov-access-20261011/differential/commands.json,0,json,[14].label,baseline-cmov-source-codegen
+p-cmov-access-20261011/differential/commands.json,0,json,[14].argv.length,7
+p-cmov-access-20261011/differential/commands.json,0,json,[14].argv[0],llc-18
+p-cmov-access-20261011/differential/commands.json,0,json,[14].argv[1],-mtriple=bpf
+p-cmov-access-20261011/differential/commands.json,0,json,[14].argv[2],-mcpu=v3
+p-cmov-access-20261011/differential/commands.json,0,json,[14].argv[3],-filetype=obj
+p-cmov-access-20261011/differential/commands.json,0,json,[14].argv[4],/tmp/p-cmov-access-20261011/family/baseline-cmov-source-lifted.bc
+p-cmov-access-20261011/differential/commands.json,0,json,[14].argv[5],-o
+p-cmov-access-20261011/differential/commands.json,0,json,[14].argv[6],/tmp/p-cmov-access-20261011/family/baseline-cmov-source.o
+p-cmov-access-20261011/differential/commands.json,0,json,[15].label,admission-baseline-cmov-source-kvm
+p-cmov-access-20261011/differential/commands.json,0,json,[15].argv.length,16
+p-cmov-access-20261011/differential/commands.json,0,json,[15].argv[0],qemu-system-x86_64
+p-cmov-access-20261011/differential/commands.json,0,json,[15].argv[1],-enable-kvm
+p-cmov-access-20261011/differential/commands.json,0,json,[15].argv[2],-cpu
+p-cmov-access-20261011/differential/commands.json,0,json,[15].argv[3],host
+p-cmov-access-20261011/differential/commands.json,0,json,[15].argv[4],-smp
+p-cmov-access-20261011/differential/commands.json,0,json,[15].argv[5],4
+p-cmov-access-20261011/differential/commands.json,0,json,[15].argv[6],-m
+p-cmov-access-20261011/differential/commands.json,0,json,[15].argv[7],2048
+p-cmov-access-20261011/differential/commands.json,0,json,[15].argv[8],-kernel
+p-cmov-access-20261011/differential/commands.json,0,json,[15].argv[9],/workspaces/repository/.build/wk-typed-store-094d11884/image/arch/x86/boot/bzImage
+p-cmov-access-20261011/differential/commands.json,0,json,[15].argv[10],-initrd
+p-cmov-access-20261011/differential/commands.json,0,json,[15].argv[11],/tmp/p-cmov-access-20261011/family/admission-baseline-cmov-source-initramfs.gz
+p-cmov-access-20261011/differential/commands.json,0,json,[15].argv[12],-append
+p-cmov-access-20261011/differential/commands.json,0,json,[15].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-cmov-access-20261011/differential/commands.json,0,json,[15].argv[14],-nographic
+p-cmov-access-20261011/differential/commands.json,0,json,[15].argv[15],-no-reboot
+p-cmov-access-20261011/differential/admission-cmov-source-execution.log,3,observation,text,libbpf: prog 'write_closure_driver': BPF program load failed: -EACCES
+p-cmov-access-20261011/differential/admission-cmov-source-execution.log,4,observation,text,libbpf: prog 'write_closure_driver': failed to load: -EACCES
+p-cmov-access-20261011/differential/admission-cmov-source-execution.log,5,observation,text,libbpf: failed to load object '/closure.o'
+p-cmov-access-20261011/differential/admission-baseline-cmov-source-verifier.log,1,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-cmov-access-20261011/differential/admission-verifier.log,1,observation,text,processed 49529 insns (limit 1000000) max_states_per_insn 17 total_states 4146 peak_states 1297 mark_read 0
+p-cmov-access-20261011/differential/bpf-verifier.log,1,observation,text,processed 49529 insns (limit 1000000) max_states_per_insn 17 total_states 4146 peak_states 1297 mark_read 0
+p-cmov-access-20261011/differential/summary.json,0,json,paired_cases,1024
+p-cmov-access-20261011/differential/summary.json,0,json,differences,0
+p-cmov-access-20261011/differential/summary.json,0,json,family,conditional-moves
+p-cmov-access-20261011/differential/summary.json,0,json,comparison,paired output values
+p-cmov-access-20261011/differential/summary.json,0,json,inline_call_alternatives,false
+p-cmov-access-20261011/differential/summary.json,0,json,late_memory,false
+p-cmov-access-20261011/differential/summary.json,0,json,following_alignment,false
+p-cmov-access-20261011/differential/summary.json,0,json,atomic_witness,false
+p-cmov-access-20261011/differential/summary.json,0,json,plain_offsets,false
+p-cmov-access-20261011/differential/summary.json,0,json,instructions.length,6
+p-cmov-access-20261011/differential/summary.json,0,json,instructions[0],CMOV16rr
+p-cmov-access-20261011/differential/summary.json,0,json,instructions[1],CMOV16rm
+p-cmov-access-20261011/differential/summary.json,0,json,instructions[2],CMOV32rr
+p-cmov-access-20261011/differential/summary.json,0,json,instructions[3],CMOV32rm
+p-cmov-access-20261011/differential/summary.json,0,json,instructions[4],CMOV64rr
+p-cmov-access-20261011/differential/summary.json,0,json,instructions[5],CMOV64rm
+p-cmov-access-20261011/differential/summary.json,0,json,canonical_stock_load,false
+p-cmov-access-20261011/differential/summary.json,0,json,stock_load,true
+p-cmov-access-20261011/differential/summary.json,0,json,admission_btf,/workspaces/repository/.build/wk-typed-store-094d11884/image/vmlinux
+p-cmov-access-20261011/differential/summary.json,0,json,admission_image,/workspaces/repository/.build/wk-typed-store-094d11884/image/arch/x86/boot/bzImage
+p-cmov-access-20261011/differential/summary.json,0,json,execution_image,/workspaces/repository/.build/wk-typed-store-094d11884/image/arch/x86/boot/bzImage
+p-cmov-access-20261011/differential/summary.json,0,json,observables,"all sixteen conditions after CMP, unchanged condition flags, true/false results, 16-bit upper-lane preservation and 32-bit upper-half clearing, register and memory sources; valid memory operands only, no fault recovery claim"
+p-cmov-access-20261011/differential/summary.json,0,json,nonvolatile_cmov,true
+p-cmov-access-20261011/differential/summary.json,0,json,source_access_control,false-predicate scalar memory source rejected on load; never executed
+p-cmov-access-20261011/differential/summary.json,0,json,baseline_source_access_control,admitted after the compiler deleted the required source load; never executed
+p-cmov-access-20261011/differential/admission-cmov-source-verifier.log,9,observation,text,R2 invalid mem access 'scalar'
+p-cmov-access-20261011/differential/admission-cmov-source-verifier.log,10,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-cmov-access-20261011/candidate-controls.log,3,observation,text,Ran 3 tests in 0.208s
+p-cmov-access-20261011/candidate-controls.log,5,observation,text,OK
+p-cmov-access-20261011/register-width-controls.log,3,observation,text,Ran 4 tests in 0.441s
+p-cmov-access-20261011/register-width-controls.log,5,observation,text,OK
+p-cmov-access-20261011/validated-results.json,0,json,paired_cases,1024
+p-cmov-access-20261011/validated-results.json,0,json,independent_value_failures,0
+p-cmov-access-20261011/validated-results.json,0,json,source_delta.length,1
+p-cmov-access-20261011/validated-results.json,0,json,source_delta[0],tools/componentizer/plan/asm_function_lifter.h
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows.length,13
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[0].length,5
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[0][0],baseline
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[0][1],host_controls
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[0][2],fail
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[0][3],5
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[0][4],baseline-controls.log
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[1].length,5
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[1][0],candidate
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[1][1],cmov_host_methods
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[1][2],pass
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[1][3],3
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[1][4],candidate-controls.log
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[2].length,5
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[2][0],candidate
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[2][1],register_width_host_methods
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[2][2],pass
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[2][3],4
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[2][4],register-width-controls.log
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[3].length,5
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[3][0],native_bpf_kvm
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[3][1],paired_inputs
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[3][2],match
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[3][3],1024
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[3][4],differential/summary.json
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[4].length,5
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[4][0],native_bpf_kvm
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[4][1],different_outputs
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[4][2],none
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[4][3],0
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[4][4],differential/summary.json
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[5].length,5
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[5][0],l1_kvm
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[5][1],family_admission
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[5][2],admitted
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[5][3],1
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[5][4],differential/admission-verifier.log
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[6].length,5
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[6][0],l1_kvm
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[6][1],processed_instructions
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[6][2],count
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[6][3],49529
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[6][4],differential/admission-verifier.log
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[7].length,5
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[7][0],baseline_l1_kvm
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[7][1],false_memory_source_control
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[7][2],admitted_load_removed
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[7][3],1
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[7][4],differential/admission-baseline-cmov-source-verifier.log
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[8].length,5
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[8][0],baseline_l1_kvm
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[8][1],processed_instructions
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[8][2],count
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[8][3],5
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[8][4],differential/admission-baseline-cmov-source-verifier.log
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[9].length,5
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[9][0],candidate_l1_kvm
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[9][1],false_memory_source_control
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[9][2],rejected_scalar_source
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[9][3],1
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[9][4],differential/admission-cmov-source-verifier.log
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[10].length,5
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[10][0],candidate_l1_kvm
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[10][1],processed_instructions
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[10][2],count
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[10][3],4
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[10][4],differential/admission-cmov-source-verifier.log
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[11].length,5
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[11][0],candidate
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[11][1],original_admission_gain
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[11][2],unmeasured
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[11][3],0
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[11][4],differential/summary.json
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[12].length,5
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[12][0],candidate
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[12][1],full_image_batches
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[12][2],not_run
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[12][3],0
+p-cmov-access-20261011/validated-results.json,0,json,verdict_rows[12][4],differential/commands.json
+p-cmov-access-20261011/checks.json,0,json,post_run_commands.length,4
+p-cmov-access-20261011/checks.json,0,json,post_run_commands[0],opt-18 -S differential/cmov-source-lifted.bc -o candidate-scalar-source.ll
+p-cmov-access-20261011/checks.json,0,json,post_run_commands[1],opt-18 -S differential/baseline-cmov-source-lifted.bc -o baseline-scalar-source.ll
+p-cmov-access-20261011/checks.json,0,json,post_run_commands[2],llvm-objdump-18 -d differential/cmov-source.o > candidate-scalar-source.dis
+p-cmov-access-20261011/checks.json,0,json,post_run_commands[3],llvm-objdump-18 -d differential/baseline-cmov-source.o > baseline-scalar-source.dis
+p-cmov-access-20261011/checks.json,0,json,host_tests.length,3
+p-cmov-access-20261011/checks.json,0,json,host_tests[0],ASM_INLINE_PLUGIN=candidate.so python3 tools/componentizer/plan/test_asm_cmov_access.py
+p-cmov-access-20261011/checks.json,0,json,host_tests[1],ASM_INLINE_PLUGIN=baseline.so python3 tools/componentizer/plan/test_asm_cmov_access.py
+p-cmov-access-20261011/checks.json,0,json,host_tests[2],ASM_INLINE_PLUGIN=candidate.so python3 tools/componentizer/plan/test_asm_register_widths.py
+p-cmov-access-20261011/checks.json,0,json,scope,Only CMOV instruction-family programs; no original IR-body batch or whole-image run.
+p-cmov-access-20261011/source-delta.json,0,json,.length,1
+p-cmov-access-20261011/source-delta.json,0,json,[0],tools/componentizer/plan/asm_function_lifter.h
+p-cmov-access-20261011/false-commands.json,0,json,.length,2
+p-cmov-access-20261011/false-commands.json,0,json,[0].argv.length,7
+p-cmov-access-20261011/false-commands.json,0,json,[0].argv[0],opt-18
+p-cmov-access-20261011/false-commands.json,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/results/p-cmov-access-20261011/baseline.so
+p-cmov-access-20261011/false-commands.json,0,json,[0].argv[2],"-passes=p-x86-lower,default<O2>,verify"
+p-cmov-access-20261011/false-commands.json,0,json,[0].argv[3],-S
+p-cmov-access-20261011/false-commands.json,0,json,[0].argv[4],results/p-cmov-access-20261011/initial-control.ll
+p-cmov-access-20261011/false-commands.json,0,json,[0].argv[5],-o
+p-cmov-access-20261011/false-commands.json,0,json,[0].argv[6],results/p-cmov-access-20261011/baseline-false.ll
+p-cmov-access-20261011/false-commands.json,0,json,[0].rc,0
+p-cmov-access-20261011/false-commands.json,0,json,[1].argv.length,7
+p-cmov-access-20261011/false-commands.json,0,json,[1].argv[0],opt-18
+p-cmov-access-20261011/false-commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/results/p-cmov-access-20261011/candidate.so
+p-cmov-access-20261011/false-commands.json,0,json,[1].argv[2],"-passes=p-x86-lower,default<O2>,verify"
+p-cmov-access-20261011/false-commands.json,0,json,[1].argv[3],-S
+p-cmov-access-20261011/false-commands.json,0,json,[1].argv[4],results/p-cmov-access-20261011/initial-control.ll
+p-cmov-access-20261011/false-commands.json,0,json,[1].argv[5],-o
+p-cmov-access-20261011/false-commands.json,0,json,[1].argv[6],results/p-cmov-access-20261011/candidate-false.ll
+p-cmov-access-20261011/false-commands.json,0,json,[1].rc,0
+p-cmov-access-20261011/baseline-controls.log,32,repeated_observation,occurrences,2
+p-cmov-access-20261011/baseline-controls.log,32,repeated_observation,last_source_line,40
+p-cmov-access-20261011/baseline-controls.log,3,observation,text,FAIL: test_false_memory_predicate_keeps_the_source_access (__main__.CmovAccess.test_false_memory_predicate_keeps_the_source_access) (bits=16)
+p-cmov-access-20261011/baseline-controls.log,3,field,bits,16)
+p-cmov-access-20261011/baseline-controls.log,8,observation,text,"AssertionError: 'load volatile i16' not found in '; ModuleID = \'/tmp/tmptembxcq8/input.ll\'\nsource_filename = ""/tmp/tmptembxcq8/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\n; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none)\ndefine i64 @probe(ptr nocapture readnone %p, i64 returned %old) local_unnamed_addr #0 {\n  ret i64 %old\n}\n\nattributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) }\n'"
+p-cmov-access-20261011/baseline-controls.log,11,observation,text,FAIL: test_false_memory_predicate_keeps_the_source_access (__main__.CmovAccess.test_false_memory_predicate_keeps_the_source_access) (bits=32)
+p-cmov-access-20261011/baseline-controls.log,11,field,bits,32)
+p-cmov-access-20261011/baseline-controls.log,16,observation,text,"AssertionError: 'load volatile i32' not found in '; ModuleID = \'/tmp/tmp36_65lm_/input.ll\'\nsource_filename = ""/tmp/tmp36_65lm_/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\n; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none)\ndefine i64 @probe(ptr nocapture readnone %p, i64 %old) local_unnamed_addr #0 {\n  %1 = and i64 %old, 4294967295\n  ret i64 %1\n}\n\nattributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) }\n'"
+p-cmov-access-20261011/baseline-controls.log,19,observation,text,FAIL: test_false_memory_predicate_keeps_the_source_access (__main__.CmovAccess.test_false_memory_predicate_keeps_the_source_access) (bits=64)
+p-cmov-access-20261011/baseline-controls.log,19,field,bits,64)
+p-cmov-access-20261011/baseline-controls.log,24,observation,text,"AssertionError: 'load volatile i64' not found in '; ModuleID = \'/tmp/tmpg2atl0ei/input.ll\'\nsource_filename = ""/tmp/tmpg2atl0ei/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\n; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none)\ndefine i64 @probe(ptr nocapture readnone %p, i64 returned %old) local_unnamed_addr #0 {\n  ret i64 %old\n}\n\nattributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) }\n'"
+p-cmov-access-20261011/baseline-controls.log,27,observation,text,"FAIL: test_true_and_side_effecting_forms_keep_one_access (__main__.CmovAccess.test_true_and_side_effecting_forms_keep_one_access) (predicate='true', qualifier='')"
+p-cmov-access-20261011/baseline-controls.log,27,field,predicate,"'true',"
+p-cmov-access-20261011/baseline-controls.log,27,field,qualifier,'')
+p-cmov-access-20261011/baseline-controls.log,32,observation,text,AssertionError: 0 != 1
+p-cmov-access-20261011/baseline-controls.log,35,observation,text,"FAIL: test_true_and_side_effecting_forms_keep_one_access (__main__.CmovAccess.test_true_and_side_effecting_forms_keep_one_access) (predicate='false', qualifier='')"
+p-cmov-access-20261011/baseline-controls.log,35,field,predicate,"'false',"
+p-cmov-access-20261011/baseline-controls.log,35,field,qualifier,'')
+p-cmov-access-20261011/baseline-controls.log,43,observation,text,Ran 3 tests in 0.226s
+p-cmov-access-20261011/baseline-controls.log,45,observation,text,FAILED (failures=5)
+p-cmov-access-20261011/baseline-controls.log,45,field,failures,5)
+p-cmov-access-20261011/initial-baseline-controls.log,32,repeated_observation,occurrences,2
+p-cmov-access-20261011/initial-baseline-controls.log,32,repeated_observation,last_source_line,40
+p-cmov-access-20261011/initial-baseline-controls.log,3,observation,text,FAIL: test_false_memory_predicate_keeps_the_source_access (__main__.CmovAccess.test_false_memory_predicate_keeps_the_source_access) (bits=16)
+p-cmov-access-20261011/initial-baseline-controls.log,3,field,bits,16)
+p-cmov-access-20261011/initial-baseline-controls.log,8,observation,text,"AssertionError: 'load volatile i16' not found in '; ModuleID = \'/tmp/tmpk_e4kbg3/input.ll\'\nsource_filename = ""/tmp/tmpk_e4kbg3/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\n; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none)\ndefine i64 @probe(ptr nocapture readnone %p, i64 returned %old) local_unnamed_addr #0 {\n  ret i64 %old\n}\n\nattributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) }\n'"
+p-cmov-access-20261011/initial-baseline-controls.log,11,observation,text,FAIL: test_false_memory_predicate_keeps_the_source_access (__main__.CmovAccess.test_false_memory_predicate_keeps_the_source_access) (bits=32)
+p-cmov-access-20261011/initial-baseline-controls.log,11,field,bits,32)
+p-cmov-access-20261011/initial-baseline-controls.log,16,observation,text,"AssertionError: 'load volatile i32' not found in '; ModuleID = \'/tmp/tmp9coap08j/input.ll\'\nsource_filename = ""/tmp/tmp9coap08j/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\n; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none)\ndefine i64 @probe(ptr nocapture readnone %p, i64 %old) local_unnamed_addr #0 {\n  %1 = and i64 %old, 4294967295\n  ret i64 %1\n}\n\nattributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) }\n'"
+p-cmov-access-20261011/initial-baseline-controls.log,19,observation,text,FAIL: test_false_memory_predicate_keeps_the_source_access (__main__.CmovAccess.test_false_memory_predicate_keeps_the_source_access) (bits=64)
+p-cmov-access-20261011/initial-baseline-controls.log,19,field,bits,64)
+p-cmov-access-20261011/initial-baseline-controls.log,24,observation,text,"AssertionError: 'load volatile i64' not found in '; ModuleID = \'/tmp/tmp_jt9mrgx/input.ll\'\nsource_filename = ""/tmp/tmp_jt9mrgx/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\n; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none)\ndefine i64 @probe(ptr nocapture readnone %p, i64 returned %old) local_unnamed_addr #0 {\n  ret i64 %old\n}\n\nattributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) }\n'"
+p-cmov-access-20261011/initial-baseline-controls.log,27,observation,text,"FAIL: test_true_and_side_effecting_forms_keep_one_access (__main__.CmovAccess.test_true_and_side_effecting_forms_keep_one_access) (predicate='true', qualifier='')"
+p-cmov-access-20261011/initial-baseline-controls.log,27,field,predicate,"'true',"
+p-cmov-access-20261011/initial-baseline-controls.log,27,field,qualifier,'')
+p-cmov-access-20261011/initial-baseline-controls.log,32,observation,text,AssertionError: 0 != 1
+p-cmov-access-20261011/initial-baseline-controls.log,35,observation,text,"FAIL: test_true_and_side_effecting_forms_keep_one_access (__main__.CmovAccess.test_true_and_side_effecting_forms_keep_one_access) (predicate='false', qualifier='')"
+p-cmov-access-20261011/initial-baseline-controls.log,35,field,predicate,"'false',"
+p-cmov-access-20261011/initial-baseline-controls.log,35,field,qualifier,'')
+p-cmov-access-20261011/initial-baseline-controls.log,43,observation,text,Ran 3 tests in 0.224s
+p-cmov-access-20261011/initial-baseline-controls.log,45,observation,text,FAILED (failures=5)
+p-cmov-access-20261011/initial-baseline-controls.log,45,field,failures,5)
+p-cmov-access-20261011/sources.json,0,json,baseline_commit,0827f0d0573cdca27368e599e99b6a6e98a72a31
+p-cmov-access-20261011/sources.json,0,json,dependencies.length,38
+p-cmov-access-20261011/sources.json,0,json,dependencies[0],tools/componentizer/idioms/percpu_address.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[1],tools/componentizer/idioms/percpu_effects.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[2],tools/componentizer/idioms/wide_divide.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[3],tools/componentizer/idioms/x86_local_effects.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[4],tools/componentizer/idioms/x86_locked_effects.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[5],tools/componentizer/plan/asm_direction_abi.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[6],tools/componentizer/plan/asm_direction_flag.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[7],tools/componentizer/plan/asm_fault_lifter.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[8],tools/componentizer/plan/asm_function_lifter.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[9],tools/componentizer/plan/asm_immediate_constraints.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[10],tools/componentizer/plan/asm_indirect_outputs.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[11],tools/componentizer/plan/asm_inline_constraints.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[12],tools/componentizer/plan/asm_inline_inventory.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[13],tools/componentizer/plan/asm_inline_lifter.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[14],tools/componentizer/plan/asm_inline_requirements.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[15],tools/componentizer/plan/asm_lifter.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[16],tools/componentizer/plan/asm_object.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[17],tools/componentizer/plan/asm_object_assembler.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[18],tools/componentizer/plan/asm_private_frames.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[19],tools/componentizer/plan/asm_register_results.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[20],tools/componentizer/plan/asm_sections.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[21],tools/componentizer/plan/asm_stack_call.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[22],tools/componentizer/plan/asm_string_store.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[23],tools/componentizer/plan/asm_vector_state.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[24],tools/componentizer/plan/fault_load_data.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[25],tools/componentizer/plan/fault_rep_data.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[26],tools/componentizer/plan/fault_store_data.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[27],tools/componentizer/plan/koperation_binding.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[28],tools/componentizer/plan/koperation_data.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[29],tools/componentizer/plan/koperation_emitter.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[30],tools/componentizer/plan/koperation_result.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[31],tools/componentizer/plan/mc_bit_update.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[32],tools/componentizer/plan/mc_instruction_stream.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[33],tools/componentizer/plan/mc_locked_bit_update.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[34],tools/componentizer/plan/mc_narrow_locked_bits.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[35],tools/componentizer/plan/rdmsr_data.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[36],tools/componentizer/plan/wrmsr_data.h
+p-cmov-access-20261011/sources.json,0,json,dependencies[37],tools/componentizer/plan/x86_ir_pass.cpp
+p-cmov-access-20261011/sources.json,0,json,changed_product_files.length,1
+p-cmov-access-20261011/sources.json,0,json,changed_product_files[0],tools/componentizer/plan/asm_function_lifter.h
+p-cmov-access-20261011/build-commands.json,0,json,baseline,0827f0d0573cdca27368e599e99b6a6e98a72a31
+p-cmov-access-20261011/build-commands.json,0,json,llvm,18.1.3
+p-cmov-access-20261011/build-commands.json,0,json,build_commands.length,2
+p-cmov-access-20261011/build-commands.json,0,json,build_commands[0].arm,baseline
+p-cmov-access-20261011/build-commands.json,0,json,build_commands[0].command,"clang++-18 -O2 $(llvm-config-18 --cxxflags --ldflags --libs core passes mc mcparser) -std=c++17 -I kernel/tools/lib -I kernel/tools/include -shared -fPIC -Wl,-z,defs results/p-cmov-access-20261011/baseline/tools/componentizer/plan/x86_ir_pass.cpp -l:libbpf.so.1 -lelf -lz -lzstd -o results/p-cmov-access-20261011/baseline.so"
+p-cmov-access-20261011/build-commands.json,0,json,build_commands[0].log,baseline-build.log
+p-cmov-access-20261011/build-commands.json,0,json,build_commands[1].arm,candidate
+p-cmov-access-20261011/build-commands.json,0,json,build_commands[1].command,"clang++-18 -O2 $(llvm-config-18 --cxxflags --ldflags --libs core passes mc mcparser) -std=c++17 -I kernel/tools/lib -I kernel/tools/include -shared -fPIC -Wl,-z,defs results/p-cmov-access-20261011/candidate/tools/componentizer/plan/x86_ir_pass.cpp -l:libbpf.so.1 -lelf -lz -lzstd -o results/p-cmov-access-20261011/candidate.so"
+p-cmov-access-20261011/build-commands.json,0,json,build_commands[1].log,candidate-build.log
+p-cmov-access-20261011.tar.gz:artifact-counts,0,json,regular_files,141
+p-cmov-access-20261011.tar.gz:artifact-counts,0,json,member_bytes,4671648
+p-cmov-access-20261011.tar.gz:artifact-counts,0,json,extensions..log,32
+p-cmov-access-20261011.tar.gz:artifact-counts,0,json,extensions..bc,6
+p-cmov-access-20261011.tar.gz:artifact-counts,0,json,extensions..json,8
+p-cmov-access-20261011.tar.gz:artifact-counts,0,json,extensions..o,3
+p-cmov-access-20261011.tar.gz:artifact-counts,0,json,extensions..gz,1
+p-cmov-access-20261011.tar.gz:artifact-counts,0,json,extensions..ll,6
+p-cmov-access-20261011.tar.gz:artifact-counts,0,json,extensions..dis,2
+p-cmov-access-20261011.tar.gz:artifact-counts,0,json,extensions..h,74
+p-cmov-access-20261011.tar.gz:artifact-counts,0,json,extensions..cpp,2
+p-cmov-access-20261011.tar.gz:artifact-counts,0,json,extensions..txt,1
+p-cmov-access-20261011.tar.gz:artifact-counts,0,json,extensions..so,2
+p-cmov-access-20261011.tar.gz:artifact-counts,0,json,extensions..py,3
+p-cmov-access-20261011.tar.gz:artifact-counts,0,json,extensions..c,1
+p-cmov-access-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,3
+p-cmov-access-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,2
