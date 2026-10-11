@@ -72,6 +72,17 @@ callee preparation; ready objects do not supply admission or full closure.
 
 ## What happened
 
+The [October 11 changed-ready leaves/CSV](../history/wk-runs/wk-20261011T210138Z-changed-ready-regressions.md)
+finds a selected current regression while the full batch prepares loads:
+`llc_count_cores` shrinks 173→91 instructions but its own named global body
+rejects for an infinite loop at insn 35. Its previous direct admission is
+reparsed from the actual old archive, not inferred from another callee check.
+Six other changed leaves retain admission. Seven fresh KVM loads, all real
+compiled helper bodies and complete cache receipts remain compressed under
+`results/wk-20261011T210138Z/changed-ready-regressions/`. This scopes one
+U loop-lane regression; changed artifacts/authority prevent isolated-rule
+credit, and the whole-image admission/closure delta remains pending.
+
 The [132432 changed admitted-leaf checkpoint and CSV](../history/wk-runs/wk-20261010T132432Z-early-regression-leaves.md)
 provide a bounded regression check while the full batch prepares loads.
 `intel_pt_validate_cap`, `intel_pt_validate_hw_cap`, `mp_find_ioapic_pin` and

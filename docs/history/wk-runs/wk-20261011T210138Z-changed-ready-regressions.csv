@@ -1,0 +1,291 @@
+scope,function,metric_or_cause,value,raw_source
+selected KVM,,scope,selected seven changed previously admitted leaves; full-image admission/closure pending,result.json.gz
+selected KVM,,parent,results/wk-20261011T210138Z,result.json.gz
+selected KVM,,selected_compiled,7,result.json.gz
+selected KVM,,selected_own_body_admitted,6,result.json.gz
+selected KVM,,selected_closure_complete,6,result.json.gz
+selected KVM,,fresh_kvm_loads,7,result.json.gz
+selected KVM,,reused_verdicts,0,result.json.gz
+selected KVM,,previous_admission_retained,"['common_branch_type', 'hybrid_format_is_visible', '__intel_pmu_pebs_enable', 'intel_pt_validate_cap', 'intel_pt_validate_hw_cap', 'next_signal']",result.json.gz
+selected KVM,,previous_admission_lost,['llc_count_cores'],result.json.gz
+selected KVM,,closed_names,"['__intel_pmu_pebs_enable', 'common_branch_type', 'hybrid_format_is_visible', 'intel_pt_validate_cap', 'intel_pt_validate_hw_cap', 'next_signal']",result.json.gz
+selected KVM,,protocol,"{'verifier_log_level': 2, 'section_layout': 'ordinary BPF sections', 'guest_sysfs': 'mounted before loading', 'guest_cpus': 4, 'guest_memory_mb': 4096, 'field_authority_sha256': '864b45370428c4ed2d6be3992de8c1b6e8728d9d2eca2c9f5019666cf394c794'}",result.json.gz
+selected KVM,,closure_scope,source fixed point conjoined with successful whole compiled-unit loads,result.json.gz
+selected KVM,,image,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1,result.json.gz
+selected KVM,,btf,f1a04c50800327f51d1561e35b6e0b0c2bf3bda99b15324f5c9020d8d17e3491,result.json.gz
+selected KVM,,loader,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea,result.json.gz
+selected KVM,,compiler_calls,0,result.json.gz
+selected KVM,,preparation_calls,0,result.json.gz
+selected KVM,,entries_executed,False,result.json.gz
+selected KVM,,parent_rows_changed,False,result.json.gz
+selected KVM,,load_phase_seconds,9.39179625082761,result.json.gz
+selected KVM,,control_seconds,14.568489777855575,result.json.gz
+named root,common_branch_type,id,237,per-function.jsonl.gz
+named root,common_branch_type,compiled,True,per-function.jsonl.gz
+named root,common_branch_type,instructions,115,per-function.jsonl.gz
+named root,common_branch_type,admitted,True,per-function.jsonl.gz
+named root,common_branch_type,own_body_verdict,admitted,per-function.jsonl.gz
+named root,common_branch_type,verification,admitted,per-function.jsonl.gz
+named root,common_branch_type,load_verification,admitted,per-function.jsonl.gz
+named root,common_branch_type,rc,0,per-function.jsonl.gz
+named root,common_branch_type,errno,22,per-function.jsonl.gz
+named root,common_branch_type,stage,load,per-function.jsonl.gz
+named root,common_branch_type,global_functions,2,per-function.jsonl.gz
+named root,common_branch_type,load_instructions,108,per-function.jsonl.gz
+named root,common_branch_type,verifier_class,,per-function.jsonl.gz
+named root,common_branch_type,verifier_message,,per-function.jsonl.gz
+named root,common_branch_type,failed_subprogram,,per-function.jsonl.gz
+named root,common_branch_type,verdict_cache_key,519607dbfd06493db10da4fa576432689cbf8e68d93616dd4fe0452f98792a50,per-function.jsonl.gz
+named root,common_branch_type,object_sha256,61b1b8c0f6d85628a288487354e1792f414b5c785b377cddaba016f52b8c23fc,per-function.jsonl.gz
+named root,common_branch_type,normalized cause,,per-function.jsonl.gz
+previous root,common_branch_type,id,237,previous-selected.json.gz
+previous root,common_branch_type,compiled,True,previous-selected.json.gz
+previous root,common_branch_type,compiler_stage,compiled,previous-selected.json.gz
+previous root,common_branch_type,compiler_message,,previous-selected.json.gz
+previous root,common_branch_type,admitted,True,previous-selected.json.gz
+previous root,common_branch_type,own_body_verdict,admitted,previous-selected.json.gz
+previous root,common_branch_type,verification,admitted,previous-selected.json.gz
+previous root,common_branch_type,verifier_message,,previous-selected.json.gz
+previous root,common_branch_type,loaded_object_sha256,890f8f2c9c43234f797890d9b6c0d63b217f8c2ff9dcc01179a2e507a60bee05,previous-selected.json.gz
+named root,hybrid_format_is_visible,id,422,per-function.jsonl.gz
+named root,hybrid_format_is_visible,compiled,True,per-function.jsonl.gz
+named root,hybrid_format_is_visible,instructions,78,per-function.jsonl.gz
+named root,hybrid_format_is_visible,admitted,True,per-function.jsonl.gz
+named root,hybrid_format_is_visible,own_body_verdict,admitted,per-function.jsonl.gz
+named root,hybrid_format_is_visible,verification,admitted,per-function.jsonl.gz
+named root,hybrid_format_is_visible,load_verification,admitted,per-function.jsonl.gz
+named root,hybrid_format_is_visible,rc,0,per-function.jsonl.gz
+named root,hybrid_format_is_visible,errno,22,per-function.jsonl.gz
+named root,hybrid_format_is_visible,stage,load,per-function.jsonl.gz
+named root,hybrid_format_is_visible,global_functions,5,per-function.jsonl.gz
+named root,hybrid_format_is_visible,load_instructions,91,per-function.jsonl.gz
+named root,hybrid_format_is_visible,verifier_class,,per-function.jsonl.gz
+named root,hybrid_format_is_visible,verifier_message,,per-function.jsonl.gz
+named root,hybrid_format_is_visible,failed_subprogram,,per-function.jsonl.gz
+named root,hybrid_format_is_visible,verdict_cache_key,cc72c9d381da78f02229bc41e9d77367b38976211e8b6234c1e882e44de2abc3,per-function.jsonl.gz
+named root,hybrid_format_is_visible,object_sha256,77f2eb5eb201875160c3e877f0ed108096dfeba597d1636e19ce9b64d45170cc,per-function.jsonl.gz
+named root,hybrid_format_is_visible,normalized cause,,per-function.jsonl.gz
+previous root,hybrid_format_is_visible,id,422,previous-selected.json.gz
+previous root,hybrid_format_is_visible,compiled,True,previous-selected.json.gz
+previous root,hybrid_format_is_visible,compiler_stage,compiled,previous-selected.json.gz
+previous root,hybrid_format_is_visible,compiler_message,,previous-selected.json.gz
+previous root,hybrid_format_is_visible,admitted,True,previous-selected.json.gz
+previous root,hybrid_format_is_visible,own_body_verdict,admitted,previous-selected.json.gz
+previous root,hybrid_format_is_visible,verification,admitted,previous-selected.json.gz
+previous root,hybrid_format_is_visible,verifier_message,,previous-selected.json.gz
+previous root,hybrid_format_is_visible,loaded_object_sha256,1025df187341ea5678793d1f69878e81db10fe15749540aa763df8c783098198,previous-selected.json.gz
+named root,__intel_pmu_pebs_enable,id,552,per-function.jsonl.gz
+named root,__intel_pmu_pebs_enable,compiled,True,per-function.jsonl.gz
+named root,__intel_pmu_pebs_enable,instructions,15,per-function.jsonl.gz
+named root,__intel_pmu_pebs_enable,admitted,True,per-function.jsonl.gz
+named root,__intel_pmu_pebs_enable,own_body_verdict,admitted,per-function.jsonl.gz
+named root,__intel_pmu_pebs_enable,verification,admitted,per-function.jsonl.gz
+named root,__intel_pmu_pebs_enable,load_verification,admitted,per-function.jsonl.gz
+named root,__intel_pmu_pebs_enable,rc,0,per-function.jsonl.gz
+named root,__intel_pmu_pebs_enable,errno,22,per-function.jsonl.gz
+named root,__intel_pmu_pebs_enable,stage,load,per-function.jsonl.gz
+named root,__intel_pmu_pebs_enable,global_functions,2,per-function.jsonl.gz
+named root,__intel_pmu_pebs_enable,load_instructions,20,per-function.jsonl.gz
+named root,__intel_pmu_pebs_enable,verifier_class,,per-function.jsonl.gz
+named root,__intel_pmu_pebs_enable,verifier_message,,per-function.jsonl.gz
+named root,__intel_pmu_pebs_enable,failed_subprogram,,per-function.jsonl.gz
+named root,__intel_pmu_pebs_enable,verdict_cache_key,8d82c3191ef28825c426d3fb5f7251294fa2cd4df35689c847498c3c0361da67,per-function.jsonl.gz
+named root,__intel_pmu_pebs_enable,object_sha256,80202fe36eb055cbc5670ecf9c8d97d3d95ba7e21f64f880f48f0fd96e4a6a96,per-function.jsonl.gz
+named root,__intel_pmu_pebs_enable,normalized cause,,per-function.jsonl.gz
+previous root,__intel_pmu_pebs_enable,id,552,previous-selected.json.gz
+previous root,__intel_pmu_pebs_enable,compiled,True,previous-selected.json.gz
+previous root,__intel_pmu_pebs_enable,compiler_stage,compiled,previous-selected.json.gz
+previous root,__intel_pmu_pebs_enable,compiler_message,,previous-selected.json.gz
+previous root,__intel_pmu_pebs_enable,admitted,True,previous-selected.json.gz
+previous root,__intel_pmu_pebs_enable,own_body_verdict,admitted,previous-selected.json.gz
+previous root,__intel_pmu_pebs_enable,verification,admitted,previous-selected.json.gz
+previous root,__intel_pmu_pebs_enable,verifier_message,,previous-selected.json.gz
+previous root,__intel_pmu_pebs_enable,loaded_object_sha256,2e675b85df43b6e4a52a68a6371fdc9356a351aa5179b08d0cbb3135faad1069,previous-selected.json.gz
+named root,intel_pt_validate_cap,id,689,per-function.jsonl.gz
+named root,intel_pt_validate_cap,compiled,True,per-function.jsonl.gz
+named root,intel_pt_validate_cap,instructions,110,per-function.jsonl.gz
+named root,intel_pt_validate_cap,admitted,True,per-function.jsonl.gz
+named root,intel_pt_validate_cap,own_body_verdict,admitted,per-function.jsonl.gz
+named root,intel_pt_validate_cap,verification,admitted,per-function.jsonl.gz
+named root,intel_pt_validate_cap,load_verification,admitted,per-function.jsonl.gz
+named root,intel_pt_validate_cap,rc,0,per-function.jsonl.gz
+named root,intel_pt_validate_cap,errno,22,per-function.jsonl.gz
+named root,intel_pt_validate_cap,stage,load,per-function.jsonl.gz
+named root,intel_pt_validate_cap,global_functions,4,per-function.jsonl.gz
+named root,intel_pt_validate_cap,load_instructions,146,per-function.jsonl.gz
+named root,intel_pt_validate_cap,verifier_class,,per-function.jsonl.gz
+named root,intel_pt_validate_cap,verifier_message,,per-function.jsonl.gz
+named root,intel_pt_validate_cap,failed_subprogram,,per-function.jsonl.gz
+named root,intel_pt_validate_cap,verdict_cache_key,4a1cba8a7e65fffba8ec994affe4b23069f2ce26b59d3d8211dc90a9b7f7a516,per-function.jsonl.gz
+named root,intel_pt_validate_cap,object_sha256,7584e8533cbcd17cddcf37788533123ca36f84d5d68edf3a191dfd7e118964d6,per-function.jsonl.gz
+named root,intel_pt_validate_cap,normalized cause,,per-function.jsonl.gz
+previous root,intel_pt_validate_cap,id,689,previous-selected.json.gz
+previous root,intel_pt_validate_cap,compiled,True,previous-selected.json.gz
+previous root,intel_pt_validate_cap,compiler_stage,compiled,previous-selected.json.gz
+previous root,intel_pt_validate_cap,compiler_message,,previous-selected.json.gz
+previous root,intel_pt_validate_cap,admitted,True,previous-selected.json.gz
+previous root,intel_pt_validate_cap,own_body_verdict,admitted,previous-selected.json.gz
+previous root,intel_pt_validate_cap,verification,admitted,previous-selected.json.gz
+previous root,intel_pt_validate_cap,verifier_message,,previous-selected.json.gz
+previous root,intel_pt_validate_cap,loaded_object_sha256,6848620d76a0e6d6b297e9afac496b51b8d89ccaa15395c9a00f63ba8b87dc42,previous-selected.json.gz
+named root,intel_pt_validate_hw_cap,id,690,per-function.jsonl.gz
+named root,intel_pt_validate_hw_cap,compiled,True,per-function.jsonl.gz
+named root,intel_pt_validate_hw_cap,instructions,103,per-function.jsonl.gz
+named root,intel_pt_validate_hw_cap,admitted,True,per-function.jsonl.gz
+named root,intel_pt_validate_hw_cap,own_body_verdict,admitted,per-function.jsonl.gz
+named root,intel_pt_validate_hw_cap,verification,admitted,per-function.jsonl.gz
+named root,intel_pt_validate_hw_cap,load_verification,admitted,per-function.jsonl.gz
+named root,intel_pt_validate_hw_cap,rc,0,per-function.jsonl.gz
+named root,intel_pt_validate_hw_cap,errno,22,per-function.jsonl.gz
+named root,intel_pt_validate_hw_cap,stage,load,per-function.jsonl.gz
+named root,intel_pt_validate_hw_cap,global_functions,3,per-function.jsonl.gz
+named root,intel_pt_validate_hw_cap,load_instructions,135,per-function.jsonl.gz
+named root,intel_pt_validate_hw_cap,verifier_class,,per-function.jsonl.gz
+named root,intel_pt_validate_hw_cap,verifier_message,,per-function.jsonl.gz
+named root,intel_pt_validate_hw_cap,failed_subprogram,,per-function.jsonl.gz
+named root,intel_pt_validate_hw_cap,verdict_cache_key,64b996ec0161db1cd13f2fc5ef27c274378416a0819637372a999eec83c7810e,per-function.jsonl.gz
+named root,intel_pt_validate_hw_cap,object_sha256,52f27378c875f9098c15e1b3549f02809bcf331ade2507d1f9eeb50df9c357f7,per-function.jsonl.gz
+named root,intel_pt_validate_hw_cap,normalized cause,,per-function.jsonl.gz
+previous root,intel_pt_validate_hw_cap,id,690,previous-selected.json.gz
+previous root,intel_pt_validate_hw_cap,compiled,True,previous-selected.json.gz
+previous root,intel_pt_validate_hw_cap,compiler_stage,compiled,previous-selected.json.gz
+previous root,intel_pt_validate_hw_cap,compiler_message,,previous-selected.json.gz
+previous root,intel_pt_validate_hw_cap,admitted,True,previous-selected.json.gz
+previous root,intel_pt_validate_hw_cap,own_body_verdict,admitted,previous-selected.json.gz
+previous root,intel_pt_validate_hw_cap,verification,admitted,previous-selected.json.gz
+previous root,intel_pt_validate_hw_cap,verifier_message,,previous-selected.json.gz
+previous root,intel_pt_validate_hw_cap,loaded_object_sha256,13518c289192635a2ae50a3dffb07b378e4fb84b48c088d48d75cad63f560c9a,previous-selected.json.gz
+named root,next_signal,id,3202,per-function.jsonl.gz
+named root,next_signal,compiled,True,per-function.jsonl.gz
+named root,next_signal,instructions,71,per-function.jsonl.gz
+named root,next_signal,admitted,True,per-function.jsonl.gz
+named root,next_signal,own_body_verdict,admitted,per-function.jsonl.gz
+named root,next_signal,verification,admitted,per-function.jsonl.gz
+named root,next_signal,load_verification,admitted,per-function.jsonl.gz
+named root,next_signal,rc,0,per-function.jsonl.gz
+named root,next_signal,errno,22,per-function.jsonl.gz
+named root,next_signal,stage,load,per-function.jsonl.gz
+named root,next_signal,global_functions,3,per-function.jsonl.gz
+named root,next_signal,load_instructions,79,per-function.jsonl.gz
+named root,next_signal,verifier_class,,per-function.jsonl.gz
+named root,next_signal,verifier_message,,per-function.jsonl.gz
+named root,next_signal,failed_subprogram,,per-function.jsonl.gz
+named root,next_signal,verdict_cache_key,19b8193b4289e77fa54fc1fdcd50787c9697a48d2353a9ae2e2a93bfbe2c8f50,per-function.jsonl.gz
+named root,next_signal,object_sha256,47fbe6f80a6a7a2c431b02bfcd42914acc632a0b4a7bcbb3bbd192aab5240451,per-function.jsonl.gz
+named root,next_signal,normalized cause,,per-function.jsonl.gz
+previous root,next_signal,id,3202,previous-selected.json.gz
+previous root,next_signal,compiled,True,previous-selected.json.gz
+previous root,next_signal,compiler_stage,compiled,previous-selected.json.gz
+previous root,next_signal,compiler_message,,previous-selected.json.gz
+previous root,next_signal,admitted,True,previous-selected.json.gz
+previous root,next_signal,own_body_verdict,admitted,previous-selected.json.gz
+previous root,next_signal,verification,admitted,previous-selected.json.gz
+previous root,next_signal,verifier_message,,previous-selected.json.gz
+previous root,next_signal,loaded_object_sha256,975972bd906567c658329a3dd4c445bd611b22920016f0c3d2f88dfdc28bf4db,previous-selected.json.gz
+named root,llc_count_cores,id,3543,per-function.jsonl.gz
+named root,llc_count_cores,compiled,True,per-function.jsonl.gz
+named root,llc_count_cores,instructions,91,per-function.jsonl.gz
+named root,llc_count_cores,admitted,False,per-function.jsonl.gz
+named root,llc_count_cores,own_body_verdict,rejected,per-function.jsonl.gz
+named root,llc_count_cores,verification,verifier_failure,per-function.jsonl.gz
+named root,llc_count_cores,load_verification,verifier_failure,per-function.jsonl.gz
+named root,llc_count_cores,rc,-22,per-function.jsonl.gz
+named root,llc_count_cores,errno,22,per-function.jsonl.gz
+named root,llc_count_cores,stage,load,per-function.jsonl.gz
+named root,llc_count_cores,global_functions,0,per-function.jsonl.gz
+named root,llc_count_cores,load_instructions,100,per-function.jsonl.gz
+named root,llc_count_cores,verifier_class,loop_bound,per-function.jsonl.gz
+named root,llc_count_cores,verifier_message,infinite loop detected at insn 35,per-function.jsonl.gz
+named root,llc_count_cores,failed_subprogram,llc_count_cores,per-function.jsonl.gz
+named root,llc_count_cores,verdict_cache_key,c1e22f76b13e51b5343385c3b1cdc5740fe22a71e0f02f2293623fc22f1c18b3,per-function.jsonl.gz
+named root,llc_count_cores,object_sha256,dda03069b0b2f20613153ede0a9ef0c9a00bc946778039ff358c3921db0d2b43,per-function.jsonl.gz
+named root,llc_count_cores,normalized cause,loop_bound: infinite loop detected at insn #,per-function.jsonl.gz
+previous root,llc_count_cores,id,3543,previous-selected.json.gz
+previous root,llc_count_cores,compiled,True,previous-selected.json.gz
+previous root,llc_count_cores,compiler_stage,compiled,previous-selected.json.gz
+previous root,llc_count_cores,compiler_message,,previous-selected.json.gz
+previous root,llc_count_cores,admitted,True,previous-selected.json.gz
+previous root,llc_count_cores,own_body_verdict,admitted,previous-selected.json.gz
+previous root,llc_count_cores,verification,admitted,previous-selected.json.gz
+previous root,llc_count_cores,verifier_message,,previous-selected.json.gz
+previous root,llc_count_cores,loaded_object_sha256,f486c569084d594ccb4ca472a870eba6d8c903fcc24839340033b03f035be4ca,previous-selected.json.gz
+named subprogram,common_branch_type,1,admitted,per-function.jsonl.gz
+named subprogram,hybrid_format_is_visible,1,admitted,per-function.jsonl.gz
+named subprogram,__ebpfos_read_64_a8,2,admitted,per-function.jsonl.gz
+named subprogram,__ebpfos_read_32_a8,3,admitted,per-function.jsonl.gz
+named subprogram,__ebpfos_read_16_a8,4,admitted,per-function.jsonl.gz
+named subprogram,__intel_pmu_pebs_enable,1,admitted,per-function.jsonl.gz
+named subprogram,intel_pt_validate_cap,1,admitted,per-function.jsonl.gz
+named subprogram,__ebpfos_read_32_a4,2,admitted,per-function.jsonl.gz
+named subprogram,__ebpfos_scalar_shift_count.intel_pt_validate_cap,3,admitted,per-function.jsonl.gz
+named subprogram,intel_pt_validate_hw_cap,1,admitted,per-function.jsonl.gz
+named subprogram,__ebpfos_scalar_shift_count.intel_pt_validate_hw_cap,2,admitted,per-function.jsonl.gz
+named subprogram,next_signal,1,admitted,per-function.jsonl.gz
+named subprogram,__ebpfos_read_64_a8,2,admitted,per-function.jsonl.gz
+named subprogram,llc_count_cores,1,rejected,per-function.jsonl.gz
+actual load protocol,,verifier_log_level,2,result.json.gz
+actual load protocol,,section_layout,ordinary BPF sections,result.json.gz
+actual load protocol,,guest_sysfs,mounted before loading,result.json.gz
+actual load protocol,,guest_cpus,4,result.json.gz
+actual load protocol,,guest_memory_mb,4096,result.json.gz
+actual load protocol,,field_authority_sha256,864b45370428c4ed2d6be3992de8c1b6e8728d9d2eca2c9f5019666cf394c794,result.json.gz
+selected failure cause,,inline assembly,0,per-function.jsonl.gz
+selected failure cause,,codegen: unimplemented opcode,0,per-function.jsonl.gz
+selected failure cause,,dependency not compiled,0,per-function.jsonl.gz
+independent raw audit,,complete_raw_triplets,7,audit.json.gz
+independent raw audit,,named_global_successes,13,audit.json.gz
+independent raw audit,,exact_cache_receipts,7,audit.json.gz
+independent raw audit,,guest_cpus,4,audit.json.gz
+independent raw audit,,guest_memory_mb,4096,audit.json.gz
+independent raw audit,,uname,Linux (none) 7.1.8 #1 SMP PREEMPT Sun Oct 11 15:04:16 UTC 2026 x86_64 GNU/Linux,audit.json.gz
+independent raw audit,,field_authority_before,62687c96e5262fd187c901ed0ef41bd755445d08bd37d47622625bfd6baff63b,audit.json.gz
+independent raw audit,,field_authority_after,864b45370428c4ed2d6be3992de8c1b6e8728d9d2eca2c9f5019666cf394c794,audit.json.gz
+independent raw audit,,named_global_rejections,1,audit.json.gz
+independent raw audit,,previous_llc_direct_admission_matches_raw,True,audit.json.gz
+independent raw audit,,previous_llc_instructions,173,audit.json.gz
+independent raw audit,,current_llc_instructions,91,audit.json.gz
+independent raw audit,,real_compiled_helper_definitions,9,audit.json.gz
+independent raw audit,,selected_admission_losses,['llc_count_cores'],audit.json.gz
+independent raw audit,,initial_control_failure,source-leaf assertion omitted real compiled helpers; retained pre-KVM failure,audit.json.gz
+real compiled root,common_branch_type,global_binding,1,audit.json.gz
+real compiled root,common_branch_type,body_bytes,920,audit.json.gz
+real compiled root,common_branch_type,real_compiled_body_bytes_identical,True,audit.json.gz
+real compiled root,common_branch_type,load_global_functions,2,audit.json.gz
+real compiled root,common_branch_type,loaded_ELF_changed,True,audit.json.gz
+real compiled root,common_branch_type,real_compiled_functions,"[{'function': 'common_branch_type', 'binding': 1, 'body_bytes': 920}]",audit.json.gz
+real compiled root,hybrid_format_is_visible,global_binding,1,audit.json.gz
+real compiled root,hybrid_format_is_visible,body_bytes,624,audit.json.gz
+real compiled root,hybrid_format_is_visible,real_compiled_body_bytes_identical,True,audit.json.gz
+real compiled root,hybrid_format_is_visible,load_global_functions,5,audit.json.gz
+real compiled root,hybrid_format_is_visible,loaded_ELF_changed,True,audit.json.gz
+real compiled root,hybrid_format_is_visible,real_compiled_functions,"[{'function': '__ebpfos_read_64_a8', 'binding': 2, 'body_bytes': 16}, {'function': '__ebpfos_read_32_a8', 'binding': 2, 'body_bytes': 16}, {'function': '__ebpfos_read_16_a8', 'binding': 2, 'body_bytes': 16}, {'function': 'hybrid_format_is_visible', 'binding': 1, 'body_bytes': 624}]",audit.json.gz
+real compiled root,__intel_pmu_pebs_enable,global_binding,1,audit.json.gz
+real compiled root,__intel_pmu_pebs_enable,body_bytes,120,audit.json.gz
+real compiled root,__intel_pmu_pebs_enable,real_compiled_body_bytes_identical,True,audit.json.gz
+real compiled root,__intel_pmu_pebs_enable,load_global_functions,2,audit.json.gz
+real compiled root,__intel_pmu_pebs_enable,loaded_ELF_changed,True,audit.json.gz
+real compiled root,__intel_pmu_pebs_enable,real_compiled_functions,"[{'function': '__intel_pmu_pebs_enable', 'binding': 1, 'body_bytes': 120}]",audit.json.gz
+real compiled root,intel_pt_validate_cap,global_binding,1,audit.json.gz
+real compiled root,intel_pt_validate_cap,body_bytes,880,audit.json.gz
+real compiled root,intel_pt_validate_cap,real_compiled_body_bytes_identical,True,audit.json.gz
+real compiled root,intel_pt_validate_cap,load_global_functions,4,audit.json.gz
+real compiled root,intel_pt_validate_cap,loaded_ELF_changed,True,audit.json.gz
+real compiled root,intel_pt_validate_cap,real_compiled_functions,"[{'function': '__ebpfos_scalar_shift_count.intel_pt_validate_cap', 'binding': 1, 'body_bytes': 360}, {'function': '__ebpfos_read_32_a4', 'binding': 2, 'body_bytes': 16}, {'function': 'intel_pt_validate_cap', 'binding': 1, 'body_bytes': 880}]",audit.json.gz
+real compiled root,intel_pt_validate_hw_cap,global_binding,1,audit.json.gz
+real compiled root,intel_pt_validate_hw_cap,body_bytes,824,audit.json.gz
+real compiled root,intel_pt_validate_hw_cap,real_compiled_body_bytes_identical,True,audit.json.gz
+real compiled root,intel_pt_validate_hw_cap,load_global_functions,3,audit.json.gz
+real compiled root,intel_pt_validate_hw_cap,loaded_ELF_changed,True,audit.json.gz
+real compiled root,intel_pt_validate_hw_cap,real_compiled_functions,"[{'function': 'intel_pt_validate_hw_cap', 'binding': 1, 'body_bytes': 824}, {'function': '__ebpfos_scalar_shift_count.intel_pt_validate_hw_cap', 'binding': 1, 'body_bytes': 360}]",audit.json.gz
+real compiled root,next_signal,global_binding,1,audit.json.gz
+real compiled root,next_signal,body_bytes,568,audit.json.gz
+real compiled root,next_signal,real_compiled_body_bytes_identical,True,audit.json.gz
+real compiled root,next_signal,load_global_functions,3,audit.json.gz
+real compiled root,next_signal,loaded_ELF_changed,True,audit.json.gz
+real compiled root,next_signal,real_compiled_functions,"[{'function': 'next_signal', 'binding': 1, 'body_bytes': 568}, {'function': '__ebpfos_read_64_a8', 'binding': 2, 'body_bytes': 16}]",audit.json.gz
+real compiled root,llc_count_cores,global_binding,1,audit.json.gz
+real compiled root,llc_count_cores,body_bytes,728,audit.json.gz
+real compiled root,llc_count_cores,real_compiled_body_bytes_identical,True,audit.json.gz
+real compiled root,llc_count_cores,load_global_functions,0,audit.json.gz
+real compiled root,llc_count_cores,loaded_ELF_changed,True,audit.json.gz
+real compiled root,llc_count_cores,real_compiled_functions,"[{'function': 'llc_count_cores', 'binding': 1, 'body_bytes': 728}, {'function': '__ebpfos_read_32_a4', 'binding': 2, 'body_bytes': 16}, {'function': '__ebpfos_read_64_a8', 'binding': 2, 'body_bytes': 16}]",audit.json.gz

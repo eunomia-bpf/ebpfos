@@ -29,6 +29,17 @@ attempts and final recipes remain together in the cited compressed raw.
 
 ## What happened
 
+The [seven changed-leaf regression checkpoint/CSV](../history/wk-runs/wk-20261011T210138Z-changed-ready-regressions.md)
+stops its first host control before KVM: a source leaf was assumed to contain
+only its root and measurement entry. Actual units retain nine compiled read
+and scalar-shift helper definitions. The corrected control compares every
+loaded helper's bytes and binding to the real parent unit. Seven fresh loads
+produce six original admissions, seven helper successes and one original
+loop rejection; helpers are neither placeholders nor extra source originals.
+The initial recipe/reproducer and complete helper sets stay compressed under
+`results/wk-20261011T210138Z/changed-ready-regressions/`. Source-leaf reach
+and the complete emitted function set are different compilation boundaries.
+
 The [next joined compiler checkpoint/CSV](../history/wk-runs/wk-20261011T210138Z-compiler-checkpoint.md)
 retains 182 compiler-introduced direct-call edges on 89 originals and three
 callback auxiliaries. Ninety rows add IRQ save/restore calls; one adds
