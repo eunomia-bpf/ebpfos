@@ -26,6 +26,18 @@ causes before choosing the next idiom. This costs graph/report work without
 changing Linux execution or stock verifier semantics, and serves
 [design measurement](../design.md#measurement-and-testing).
 
+The [October 11 complete compiler movements/CSV](../history/wk-runs/wk-20261011T052645Z-compiler-migrations.md)
+keep another first-failure distinction: the typed CPU/context cluster falls
+by 573 originals (2,198→1,625), but only 442 of those bodies compile; 131
+still fail at another first cause. Across all originals, 451 gain compilation,
+zero lose it, and 408 still fail with a changed normalized first cause. A
+changed cause can also reflect diagnostic wording rather than a later stage.
+The complete partition and every changed name are retained, without crossing
+idiom sets or crediting cluster shrinkage as admission. The descriptor
+image/BTF and several compiler artifacts changed; this saved-output observer
+makes zero compiler/KVM calls. Raw:
+`results/wk-20261011T052645Z/compiler-migrations/`.
+
 ## Root cause
 
 The October 11 [SC ranked-source check and CSV](../../experiments/sc-static-calls/CORE-FIELD-PREREQUISITES-20261011.md)
