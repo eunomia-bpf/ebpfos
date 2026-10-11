@@ -1,0 +1,13 @@
+address,btf_object,directory,file,function,instruction,line,reason,value,callee
+__schedule:instruction:186,0,/workspaces/repository/.build/m2-canonical-de109,kernel-src/kernel/sched/core.c,__schedule,251,6596,unmapped_code_residence,0,
+__schedule:instruction:270,0,/workspaces/repository/.build/m2-canonical-de109,kernel-src/include/linux/sched.h,__schedule,271,2229,unmapped_code_residence,null,
+__schedule:instruction:463,0,/workspaces/repository/.build/m2-canonical-de109,kernel-src/kernel/sched/core.c,__schedule,497,7187,unmapped_code_residence,__schedule:instruction:496,
+__schedule:instruction:569,0,/workspaces/repository/.build/m2-canonical-de109,kernel-src/kernel/sched/core.c,__schedule,570,4959,unmapped_code_residence,1,
+__schedule:instruction:590,0,/workspaces/repository/.build/m2-canonical-de109,kernel-src/kernel/sched/core.c,__schedule,591,5359,unmapped_code_residence,__schedule:instruction:589,
+__schedule:instruction:574,0,/workspaces/repository/.build/m2-canonical-de109,kernel-src/kernel/sched/core.c,__schedule,603,5363,unmapped_code_residence,null,
+__schedule:instruction:574,0,/workspaces/repository/.build/m2-canonical-de109,kernel-src/kernel/sched/core.c,__schedule,613,5380,unmapped_code_residence,null,
+,,/workspaces/repository/.build/m2-canonical-de109,kernel-src/kernel/sched/core.c,__schedule,625,5395,opaque_call_memory_effect,,@__switch_to_asm
+tracepoint_probe_unregister:instruction:182,,/workspaces/repository/.build/m2-canonical-de109,kernel-src/kernel/tracepoint.c,tracepoint_probe_unregister,183,236,memory_intrinsic,,
+tracepoint_probe_unregister:instruction:195,0,/workspaces/repository/.build/m2-canonical-de109,kernel-src/kernel/tracepoint.c,tracepoint_probe_unregister,196,238,unmapped_code_residence,null,
+,,/workspaces/repository/.build/m2-canonical-de109,kernel-src/kernel/sched/core.c,__schedule,304,2197,opaque_indirect_memory_effect,,__schedule:instruction:303
+,,/workspaces/repository/.build/m2-canonical-de109,kernel-src/kernel/sched/sched.h,__schedule,386,2714,opaque_indirect_memory_effect,,__schedule:instruction:385

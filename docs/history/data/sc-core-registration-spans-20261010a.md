@@ -1,0 +1,13 @@
+# Tracepoint registration spans: unresolved allocation/index relation
+
+Raw: `results/sc-core-registration-spans-20261010a/`, subsequently compressed by its producer as `results/sc-core-registration-spans-20261010a.tar.gz`. The directory's disappearance receives no DA freed-space credit. The [producer assessment](../../../experiments/sc-static-calls/CORE-REGISTRATION-SPANS-20261010.md) describes completed C++ host queries with LLVM/Clang 18.1.3, not a compiler transformation or execution.
+
+Only `tracepoint_probe_unregister` and `tracepoint_add_func` are materialized from canonical IR and frozen WK `181917` prepared IR, with canonical BTF read in place. The [source spans](sc-core-registration-spans-20261010a.source-spans.csv) and [query checks](sc-core-registration-spans-20261010a.query-checks.csv) retain each selected store/copy and show the same unresolved unregistration copy and terminator in both inputs. The copy index advances only for probes that survive filtering; allocation size comes from the earlier total/deleted counts. Allocation metadata or a NULL guard does not prove the relation between those separate loops. Other callers and private incoming context are not reconstructed.
+
+The [saved writer records](sc-core-registration-spans-20261010a.saved-writers.csv), [binding records](sc-core-registration-spans-20261010a.saved-bindings.csv) and [saved summary](sc-core-registration-spans-20261010a.saved-summary.csv) preserve the completed WK `162136` evidence used by the query. Its unregistration writes, unavailable scheduler-call effects and unresolved updates keep APIC/clock target sets open despite known initializer targets. Ranking and unknown-writer totals overlap and supply no predicted admission gain. These are the saved run's observations; a later WK headline is not attributed to this host query.
+
+There is no new rule, BPF load, KVM differential, full-image batch or measured SC gain. The unresolved relation remains a compiler prerequisite rather than permission to ignore a writer or close a mutable callback set. The [NULL-store span lesson](../../lessons/null-store-does-not-resolve-callback-span.md) and [unavailable-callee lesson](../../lessons/unavailable-callee-effects-keep-bindings-open.md) record these existing traps. The completed archive's assessment is published separately before any eligible raw retirement.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
+
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.

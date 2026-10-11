@@ -1,0 +1,11 @@
+key,value
+canonical_stores_or_intrinsics,30
+prepared_stores_or_intrinsics,30
+unregister_unresolved_spans_per_input,2
+saved_full_run_unregister_unattributed_writes,2
+clock_known_targets,5
+clock_closed,False
+canonical_prepared_unregister_scoped_status_equal,True
+WK_newly_admitted,unmeasured
+KVM_differential,not run
+product_changed,False
