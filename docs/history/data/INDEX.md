@@ -1,8 +1,8 @@
 # Retained result records
 
-Inventory updated 2026-10-11T06:03:55.065618+00:00. 3277 entries.
+Inventory updated 2026-10-11T06:06:03.602147+00:00. 3277 entries.
 
-Recorded retained storage: 27,871,571,968 allocated bytes (25.957 GiB). Raw storage freed and recorded in this inventory: 65,895,104,512 allocated bytes (61.370 GiB).
+Recorded retained storage: 27,871,002,624 allocated bytes (25.957 GiB). Raw storage freed and recorded in this inventory: 65,895,673,856 allocated bytes (61.370 GiB).
 
 Coverage and remaining evidence limits: [review](REVIEW.md), [totals](review.csv).
 
@@ -2314,7 +2314,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | lessons-effects-and-context-review-20261010 | 442,368 | 2026-10-10 | LESSONS: lessons-effects-and-context-review-20261010 | [lessons-effects-and-context-review-20261010.md](../../../docs/history/data/lessons-effects-and-context-review-20261010.md) | [lessons-effects-and-context-review-20261010.001.csv](../../../docs/history/data/lessons-effects-and-context-review-20261010.001.csv) | deleted after analysis/extract push a097a067 |
 | lessons-effects-review-20261010 | 258,048 | 2026-10-10 | LESSONS: lessons-effects-review-20261010 | [lessons-effects-review-20261010.md](../../../docs/history/data/lessons-effects-review-20261010.md) | [lessons-effects-review-20261010.001.csv](../../../docs/history/data/lessons-effects-review-20261010.001.csv) | retained directory (further review retained) |
 | lessons-entry-and-transport-review-20261010 | 536,576 | 2026-10-10 | LESSONS: lessons-entry-and-transport-review-20261010 | [lessons-entry-and-transport-review-20261010.md](../../../docs/history/data/lessons-entry-and-transport-review-20261010.md) | [lessons-entry-and-transport-review-20261010.001.csv](../../../docs/history/data/lessons-entry-and-transport-review-20261010.001.csv) | deleted after analysis/extract push dd7fedd3 |
-| lessons-entry-lifetimes-review-20261010 | 569,344 | 2026-10-10 | LESSONS: lessons-entry-lifetimes-review-20261010 | [lessons-entry-lifetimes-review-20261010.md](../../../docs/history/data/lessons-entry-lifetimes-review-20261010.md) | [lessons-entry-lifetimes-review-20261010.001.csv](../../../docs/history/data/lessons-entry-lifetimes-review-20261010.001.csv) | retained directory |
+| lessons-entry-lifetimes-review-20261010 | 569,344 | 2026-10-10 | LESSONS: lessons-entry-lifetimes-review-20261010 | [lessons-entry-lifetimes-review-20261010.md](../../../docs/history/data/lessons-entry-lifetimes-review-20261010.md) | [lessons-entry-lifetimes-review-20261010.001.csv](../../../docs/history/data/lessons-entry-lifetimes-review-20261010.001.csv) | deleted after analysis/extract push e18e8a31 |
 | lessons-entry-proof-review-20261010 | 286,720 | 2026-10-10 | LESSONS: lessons-entry-proof-review-20261010 | [lessons-entry-proof-review-20261010.md](../../../docs/history/data/lessons-entry-proof-review-20261010.md) | [lessons-entry-proof-review-20261010.001.csv](../../../docs/history/data/lessons-entry-proof-review-20261010.001.csv) | retained directory (further review retained) |
 | lessons-era-followup-20261010 | 12,288 | 2026-10-10 | LESSONS: lessons-era-followup-20261010 | [lessons-era-followup-20261010.md](../../../docs/history/data/lessons-era-followup-20261010.md) | [lessons-era-followup-20261010.001.csv](../../../docs/history/data/lessons-era-followup-20261010.001.csv) | deleted after analysis/extract push dccab407 |
 | lessons-era-review-20261010 | 8,192 | 2026-10-10 | LESSONS: lessons-era-review-20261010 | [lessons-era-review-20261010.md](../../../docs/history/data/lessons-era-review-20261010.md) | [lessons-era-review-20261010.001.csv](../../../docs/history/data/lessons-era-review-20261010.001.csv) | deleted after analysis/extract push f00dae28 |
