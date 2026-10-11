@@ -222,3 +222,7 @@ Continue the existing implementation into the actual BusyBox/KVM execution path 
 ## Lessons reading and consolidation (2026-10-10)
 
 “Coordinator: docs/lessons/ now has about 1,290 files, more than any lane can read, which defeats the purpose (avoid repeating traps). Commit what you have, then put a "Must read" section at the top of docs/lessons.md: at most 30 lessons, the ones whose traps current lanes are most likely to repeat (process, verification model, compilation and lifting, measurement, infrastructure), one line each. Merge near-duplicate lesson files into one where they describe the same problem (move, never delete content). New lessons from now on only for genuinely new problems.”
+
+## 2026-10-11: PX2 returns to ranked core blockers
+
+> Coordinator: the recovery and payload-ownership series has produced about eight closely related prototypes in an hour; publish the current one, write one summary lesson for the series, and stop it. Return to the critical path: take WK's blocking-callee ranking and its verifier-limit and loop-bound clusters, pick the core functions that block the most closures, and for each one answer with a prototype what generic compiler transformation (loop splitting into verified steps, block outlining, bound recovery) would let the stock verifier admit it under unchanged limits, executed against native Linux run separately. One function family per prototype; no further replacement-protocol variants until the core blockers are covered.

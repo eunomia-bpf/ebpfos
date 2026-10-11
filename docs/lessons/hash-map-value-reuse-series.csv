@@ -1,0 +1,11 @@
+prototype,execution_cases,stock_loads,readme,analysis
+migration-access-map-storage-reuse,192,96,experiments/proto/migration-access-map-storage-reuse/README.md,experiments/proto/migration-access-map-storage-reuse/analysis.md
+migration-access-payload-slots,96,48,experiments/proto/migration-access-payload-slots/README.md,experiments/proto/migration-access-payload-slots/analysis.md
+migration-access-binding-failure,96,48,experiments/proto/migration-access-binding-failure/README.md,experiments/proto/migration-access-binding-failure/analysis.md
+migration-access-payload-rollback,96,48,experiments/proto/migration-access-payload-rollback/README.md,experiments/proto/migration-access-payload-rollback/analysis.md
+migration-access-preparation-claim,96,48,experiments/proto/migration-access-preparation-claim/README.md,experiments/proto/migration-access-preparation-claim/analysis.md
+migration-access-claim-reservation-failure,64,32,experiments/proto/migration-access-claim-reservation-failure/README.md,experiments/proto/migration-access-claim-reservation-failure/analysis.md
+migration-access-publication-handoff,64,32,experiments/proto/migration-access-publication-handoff/README.md,experiments/proto/migration-access-publication-handoff/analysis.md
+migration-access-restoration-failure,96,48,experiments/proto/migration-access-restoration-failure/README.md,experiments/proto/migration-access-restoration-failure/analysis.md
+migration-access-restoration-recovery,64,32,experiments/proto/migration-access-restoration-recovery/README.md,experiments/proto/migration-access-restoration-recovery/analysis.md
+migration-access-recovery-retry,64,32,experiments/proto/migration-access-recovery-retry/README.md,experiments/proto/migration-access-recovery-retry/analysis.md

@@ -310,3 +310,49 @@ Returning recovery ownership is separate from reopening ordinary consumption;
 phase two protects prepared fields while permitting this retry. This measures
 one failed recovery and one retry, not repeated-failure progress, concurrent
 recovery, owner death or call-frame/code retirement.
+
+## Series summary and closure (coordinator, 2026-10-11)
+
+The payload-ownership/recovery series is stopped. The current
+[recovery retry](../../experiments/proto/migration-access-recovery-retry/README.md)
+is already published as `bda67f52b`; no further replacement-protocol variants
+will run before the core compiler/verifier blockers are covered.
+[Series evidence](hash-map-value-reuse-series.csv) links the ten related
+prototype records, including the earlier storage controls. Their finite schedules
+establish these connected lessons:
+
+- A retained pointer preserves an address/lifetime contract, not the earlier
+  record contents. Reused shared storage can change work already claimed;
+  independent native snapshots can conceal that change.
+- Pending-count ownership, payload ownership and new-work readiness are separate
+  resources. Correct counts and balanced releases can coexist with the wrong
+  increment. Claim before a reachable write; return claims actually acquired
+  after count refusal; publish a new record in its own ready state.
+- Restoring saved claim state after consumption can revive completed work.
+  A late claim refusal prevents that replay but cannot undo an increment already
+  observed and applied. Exclusion must cover mutation and restoration.
+- A real failed restore followed by reopening consumption can expose failed
+  preparation. Keeping ownership prevents that effect here but leaves recovery
+  incomplete. A later successful store still needs the original fields retained
+  across producer return, rather than rereading the changed payload.
+- A returning recovery failure needs a phase the next recovery can acquire.
+  Returning running phase three to needs-recovery phase two permits the measured
+  retry while still excluding ordinary consumers. Retaining phase three strands
+  accepted work even with a valid journal. Neither recovery subtracts accepted work.
+
+Stock admission and native/JIT agreement include deliberately incorrect or
+blocked policies; neither alone establishes OS equivalence. The records preserve
+actual helper failures, initial setup/extraction failures, image differences and
+finite-schedule limits. They establish no automatic ownership lowering, general
+concurrency/owner-death protocol, code retirement, WK gain or eBPF kernel boot.
+The existing design and safety rules remain unchanged.
+
+The series answered progressively narrower variations rather than reducing the
+current compiler's leading blocked closures. PX2 now returns to WK's measured
+verifier-limit and loop-bound failures, ranked by compiled callers reaching them.
+One real core function family per prototype will compare a generic compiler
+transformation under unchanged stock limits with separately run native Linux.
+The next family is `_parse_integer_limit`, the highest measured failure in the
+recorded `175901Z` graph (12,390 compiled callers; overlapping reach, not an
+isolated closure-gain estimate). Earlier watermark/GCD/XArray steps already have
+execution records; they are not repeated merely to restart the lane.
