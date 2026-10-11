@@ -36,6 +36,9 @@ inline unsigned lowerFrameAddresses(llvm::Module &module) {
     IRBuilder<> builder(call); builder.SetCurrentDebugLocation(call->getDebugLoc());
     // Both emitted MOV instructions preserve the source direction flag.
     Value *bits = koperation_data::emitKoperation(builder, id, id, {}, 64, true);
+    // Reading the invocation's frame/return address cannot change a stored
+    // callback. Preserve the conservative memory clobber and raw-bit result.
+    ebpfos::describeReadOnlyKoperation(*cast<CallInst>(bits));
     call->replaceAllUsesWith(builder.CreateIntToPtr(bits, call->getType()));
     changedFunctions.insert(call->getFunction());
     call->eraseFromParent(); ++changed;

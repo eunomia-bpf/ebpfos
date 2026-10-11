@@ -26,6 +26,15 @@ Evidence: [analysis/CSV](../../experiments/sc-static-calls/BINDING-VALUES-202610
 [binding.h](../../tools/componentizer/static_calls/binding.h). This is a host
 serialization fact, not a verifier or execution result.
 
+The [frame-snapshot continuation](../../experiments/sc-static-calls/FRAME-EFFECTS-20261011.md)
+repeats this trap on `CallBase`: looking up an absent read-only KOperation
+tag failed both suites' byte-identical discovery assertions. Printed IR
+differed only in its input filename. The reader now enumerates existing
+instruction tags and kind names before inspecting the marker, including
+its existing function-ID tag. Raw `results/sc-frame-effects-20261011.tar.gz`
+retains both initial failures, bitcode/text comparisons and final controls;
+the report's adjacent CSV records the distinct compiler and admission scopes.
+
 ## Root cause
 
 The string overload asks LLVMContext for a kind ID, creating it when absent;

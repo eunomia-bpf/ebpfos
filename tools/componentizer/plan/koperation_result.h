@@ -29,6 +29,29 @@ inline unsigned koperationFunction(llvm::Instruction &value) {
   auto *id = operand ? llvm::dyn_cast<llvm::ConstantInt>(operand->getValue()) : nullptr;
   return id && id->getType()->isIntegerTy(32) ? id->getZExtValue() : 0;
 }
+// Retain a complete source fact for an argument-free instruction snapshot.
+// Its memory clobber still orders the invocation; this marker only excludes
+// writes from callback producer discovery and grants no pointer authority.
+inline void describeReadOnlyKoperation(llvm::CallInst &call) {
+  call.setMetadata("ebpfos.koperation.readonly", llvm::MDNode::get(call.getContext(), {}));
+}
+inline bool readOnlyKoperation(llvm::CallBase &call) {
+  auto *instruction = llvm::dyn_cast<llvm::CallInst>(&call);
+  if (!instruction || !call.arg_empty() || call.hasOperandBundles() ||
+      !call.hasMetadataOtherThanDebugLoc()) return false;
+  // getMetadata(StringRef) registers an absent kind in LLVMContext, changing
+  // serialized bitcode during discovery. Inspect only existing tags.
+  llvm::SmallVector<std::pair<unsigned,llvm::MDNode *>,4> metadata;
+  call.getAllMetadataOtherThanDebugLoc(metadata);
+  llvm::SmallVector<llvm::StringRef,32> names;
+  call.getContext().getMDKindNames(names);
+  llvm::MDNode *record = nullptr; bool function = false;
+  for (auto [kind,node] : metadata) {
+    if (names[kind] == "ebpfos.koperation.readonly") record = node;
+    if (names[kind] == "ebpfos.koperation.func") function = true;
+  }
+  return record && !record->getNumOperands() && function && koperationFunction(*instruction);
+}
 // Retain the decoded source instruction's fixed scalar memory footprint when
 // the instruction is implemented by a single-instruction KOperation. This describes
 // an access, not incoming pointer authority; callers still need the object.

@@ -2,6 +2,7 @@
 // Inspect stored/observed values after actual constant callback lowering.
 #include "../static_calls/pass.cpp"
 #include "../plan/koperation_emitter.h"
+#include "../idioms/frame_addresses.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Instructions.h"
@@ -290,6 +291,64 @@ static void checkLoweredMemoryControls(const char *path,const char *btf) {
       {"unknown_writes",unknown},{"scoped_callback_write",scoped},{"pass",true}})<<'\n';
   }
 }
+static void checkReadOnlyKoperationControls(const char *path,const char *btf) {
+  for(StringRef mode:{"return","frame","missing","malformed","extra-pointer",
+      "bundle","ordinary","invalid-id"}) {
+    LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(path,diagnostic,context);
+    assert(module);auto *control=Function::Create(FunctionType::get(Type::getVoidTy(context),false),
+      GlobalValue::ExternalLinkage,"snapshot_control",*module);
+    IRBuilder<> builder(BasicBlock::Create(context,"entry",control));CallInst *call=nullptr;
+    if(mode=="return" || mode=="frame") {
+      auto id=mode=="return" ? Intrinsic::returnaddress : Intrinsic::frameaddress;
+      auto *intrinsic=id==Intrinsic::frameaddress ?
+        Intrinsic::getDeclaration(module.get(),id,{PointerType::getUnqual(context)}) :
+        Intrinsic::getDeclaration(module.get(),id);
+      builder.CreateCall(intrinsic,builder.getInt32(0));builder.CreateRetVoid();
+      module->getOrInsertNamedMetadata("ebpfos.koperation.bindings")->addOperand(MDNode::get(context,{
+        MDString::get(context,mode=="return" ? "return_address0" : "frame_address0"),
+        ConstantAsMetadata::get(builder.getInt32(1234))}));
+      assert(x86_effects::lowerFrameAddresses(*module)==1);
+      for(auto &instruction:instructions(control))if(auto *candidate=dyn_cast<CallInst>(&instruction))
+        if(ebpfos::koperationFunction(*candidate))call=candidate;
+    } else {
+      SmallVector<Value *,1> arguments;
+      if(mode=="extra-pointer")arguments.push_back(module->getNamedGlobal("mutable_operations"));
+      auto *value=koperation_data::emitKoperation(builder,mode=="invalid-id" ? 0 : 1234,0,arguments,64);
+      call=arguments.empty() ? cast<CallInst>(value) :
+        cast<CallInst>(cast<ExtractValueInst>(value)->getAggregateOperand());
+      ebpfos::describeReadOnlyKoperation(*call);
+      if(mode=="missing")call->setMetadata("ebpfos.koperation.readonly",nullptr);
+      if(mode=="malformed")call->setMetadata("ebpfos.koperation.readonly",
+        MDNode::get(context,ConstantAsMetadata::get(builder.getInt32(0))));
+      if(mode=="ordinary") {
+        auto *assembly=InlineAsm::get(call->getFunctionType(),"movq %rax, (%rbx)","={rax},~{memory}",true);
+        call->setCalledOperand(assembly);call->setMetadata("ebpfos.koperation.func",nullptr);
+      }
+      if(mode=="bundle") {
+        SmallVector<OperandBundleDef,1> bundles;
+        bundles.emplace_back("deopt",std::vector<Value *>{builder.getInt32(0)});
+        auto *replacement=CallInst::Create(call->getFunctionType(),call->getCalledOperand(),{},bundles,"",call);
+        replacement->copyMetadata(*call);call->replaceAllUsesWith(replacement);call->eraseFromParent();call=replacement;
+      }
+      builder.CreateRetVoid();
+    }
+    assert(call && !verifyModule(*module,&errs()));
+    bool readonly=mode=="return" || mode=="frame";
+    assert(ebpfos::readOnlyKoperation(*call)==readonly);
+    auto attributes=call->getAttributes();auto memory=call->getMemoryEffects();auto *instruction=call->getCalledOperand();
+    Analysis source(*module,btf,false);IndirectAnalysis effects(source);effects.discover();
+    bool ownUnknown=false;
+    for(auto &row:effects.unattributedWrites)if(auto *object=row.getAsObject())
+      ownUnknown |= object->getString("function")=="snapshot_control";
+    assert(ownUnknown==!readonly);
+    if(readonly)assert(effects.callEffects(call).reads && !effects.callEffects(call).writes);
+    assert(call->getAttributes()==attributes && call->getMemoryEffects()==memory &&
+      call->getCalledOperand()==instruction && call->mayReadFromMemory() && call->mayWriteToMemory());
+    assert(!verifyModule(*module,&errs()));
+    outs()<<json::Value(json::Object{{"kind","readonly_koperation_control"},{"mode",mode},
+      {"unknown_writes",ownUnknown},{"pass",true}})<<'\n';
+  }
+}
 int main(int argc,char **argv) {
   if(argc!=8)return 2;
   LLVMContext context;SMDiagnostic diagnostic;
@@ -302,6 +361,7 @@ int main(int argc,char **argv) {
   checkPrivateSelectorControls(argv[3]);
   checkLiteralSwitchControls();
   checkLoweredMemoryControls(argv[6],argv[7]);
+  checkReadOnlyKoperationControls(argv[6],argv[7]);
   auto *flow=source->getFunction("singleton_flow");if(!flow)return 2;
   unsigned sourceLoads=0;
   for(auto &instruction:instructions(flow))if(auto *call=dyn_cast<CallBase>(&instruction))
@@ -398,6 +458,6 @@ int main(int argc,char **argv) {
   outs()<<json::Value(json::Object{{"code_pointer_stores",stores},{"null_pointer_stores",nullStores},
     {"code_address_observations",observations},{"source_loaded_callback",sourceLoads},
     {"local_record_controls",10},{"private_callback_controls",12},{"private_selector_controls",2},{"literal_switch_controls",8},
-    {"lowered_memory_controls",13}})<<'\n';
+    {"lowered_memory_controls",13},{"readonly_koperation_controls",8}})<<'\n';
   return stores && nullStores && observations && sourceLoads ? 0 : 1;
 }

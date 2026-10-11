@@ -1,0 +1,166 @@
+scope,metric,baseline_or_value,candidate_or_status,evidence
+saved WK 222602,frame/return snapshot unknown writer sites,704,candidates,saved-writers.json; field-bindings.json.gz read in place
+saved WK 222602,affected functions,419,candidates,saved-writers.json
+saved WK 222602 / frozen CORE,affected CORE image members,225,candidates,saved-writers.json; CORE-132432.csv read in place
+scoped twelve-body pair,selected core functions,12,12,before.jsonl; after.jsonl; paired-checks.json
+scoped twelve-body pair,source snapshots,16,16,before.jsonl; after.jsonl; paired-checks.json
+scoped twelve-body pair,unattributed writes,59,43,before.jsonl; after.jsonl; paired-checks.json
+scoped twelve-body pair,scoped writes,0,0,before.jsonl; after.jsonl; paired-checks.json
+scoped twelve-body pair,opaque writers remain,True,True,before.jsonl; after.jsonl; paired-checks.json
+__irq_work_queue_local,snapshots,1,1,before.jsonl; after.jsonl
+__irq_work_queue_local,instructions,171,171,before.jsonl; after.jsonl
+__irq_work_queue_local,indirect,0,0,before.jsonl; after.jsonl
+__irq_work_queue_local,assembly_sites,11,11,before.jsonl; after.jsonl
+__kmalloc_large_node_noprof,snapshots,1,1,before.jsonl; after.jsonl
+__kmalloc_large_node_noprof,instructions,46,46,before.jsonl; after.jsonl
+__kmalloc_large_node_noprof,indirect,0,0,before.jsonl; after.jsonl
+__kmalloc_large_node_noprof,assembly_sites,2,2,before.jsonl; after.jsonl
+__kmalloc_noprof,snapshots,1,1,before.jsonl; after.jsonl
+__kmalloc_noprof,instructions,106,106,before.jsonl; after.jsonl
+__kmalloc_noprof,indirect,0,0,before.jsonl; after.jsonl
+__kmalloc_noprof,assembly_sites,3,3,before.jsonl; after.jsonl
+__resched_curr,snapshots,1,1,before.jsonl; after.jsonl
+__resched_curr,instructions,151,151,before.jsonl; after.jsonl
+__resched_curr,indirect,2,2,before.jsonl; after.jsonl
+__resched_curr,assembly_sites,6,6,before.jsonl; after.jsonl
+__schedule,snapshots,2,2,before.jsonl; after.jsonl
+__schedule,instructions,693,693,before.jsonl; after.jsonl
+__schedule,indirect,11,11,before.jsonl; after.jsonl
+__schedule,assembly_sites,23,23,before.jsonl; after.jsonl
+__set_cpus_allowed_ptr_locked,snapshots,2,2,before.jsonl; after.jsonl
+__set_cpus_allowed_ptr_locked,instructions,689,689,before.jsonl; after.jsonl
+__set_cpus_allowed_ptr_locked,indirect,5,5,before.jsonl; after.jsonl
+__set_cpus_allowed_ptr_locked,assembly_sites,20,20,before.jsonl; after.jsonl
+__show_trace_log_lvl,snapshots,1,1,before.jsonl; after.jsonl
+__show_trace_log_lvl,instructions,190,190,before.jsonl; after.jsonl
+__show_trace_log_lvl,indirect,0,0,before.jsonl; after.jsonl
+__show_trace_log_lvl,assembly_sites,2,2,before.jsonl; after.jsonl
+__smp_call_single_queue,snapshots,2,2,before.jsonl; after.jsonl
+__smp_call_single_queue,instructions,175,175,before.jsonl; after.jsonl
+__smp_call_single_queue,indirect,1,1,before.jsonl; after.jsonl
+__smp_call_single_queue,assembly_sites,10,10,before.jsonl; after.jsonl
+dump_stack_lvl,snapshots,1,1,before.jsonl; after.jsonl
+dump_stack_lvl,instructions,130,130,before.jsonl; after.jsonl
+dump_stack_lvl,indirect,0,0,before.jsonl; after.jsonl
+dump_stack_lvl,assembly_sites,13,13,before.jsonl; after.jsonl
+finish_task_switch,snapshots,2,2,before.jsonl; after.jsonl
+finish_task_switch,instructions,203,203,before.jsonl; after.jsonl
+finish_task_switch,indirect,4,4,before.jsonl; after.jsonl
+finish_task_switch,assembly_sites,11,11,before.jsonl; after.jsonl
+kfree,snapshots,1,1,before.jsonl; after.jsonl
+kfree,instructions,73,73,before.jsonl; after.jsonl
+kfree,indirect,0,0,before.jsonl; after.jsonl
+kfree,assembly_sites,1,1,before.jsonl; after.jsonl
+kick_process,snapshots,1,1,before.jsonl; after.jsonl
+kick_process,instructions,78,78,before.jsonl; after.jsonl
+kick_process,indirect,3,3,before.jsonl; after.jsonl
+kick_process,assembly_sites,7,7,before.jsonl; after.jsonl
+__irq_work_queue_local:91,snapshot callback writes,True,False,before.jsonl; after.jsonl
+__irq_work_queue_local:91,snapshot callback reads,True,True,before.jsonl; after.jsonl
+__irq_work_queue_local:91,instruction/clobber/LLVM effects identical,True,True,paired-checks.json
+__kmalloc_large_node_noprof:35,snapshot callback writes,True,False,before.jsonl; after.jsonl
+__kmalloc_large_node_noprof:35,snapshot callback reads,True,True,before.jsonl; after.jsonl
+__kmalloc_large_node_noprof:35,instruction/clobber/LLVM effects identical,True,True,paired-checks.json
+__kmalloc_noprof:3,snapshot callback writes,True,False,before.jsonl; after.jsonl
+__kmalloc_noprof:3,snapshot callback reads,True,True,before.jsonl; after.jsonl
+__kmalloc_noprof:3,instruction/clobber/LLVM effects identical,True,True,paired-checks.json
+__resched_curr:131,snapshot callback writes,True,False,before.jsonl; after.jsonl
+__resched_curr:131,snapshot callback reads,True,True,before.jsonl; after.jsonl
+__resched_curr:131,instruction/clobber/LLVM effects identical,True,True,paired-checks.json
+__schedule:556,snapshot callback writes,True,False,before.jsonl; after.jsonl
+__schedule:556,snapshot callback reads,True,True,before.jsonl; after.jsonl
+__schedule:556,instruction/clobber/LLVM effects identical,True,True,paired-checks.json
+__schedule:561,snapshot callback writes,True,False,before.jsonl; after.jsonl
+__schedule:561,snapshot callback reads,True,True,before.jsonl; after.jsonl
+__schedule:561,instruction/clobber/LLVM effects identical,True,True,paired-checks.json
+__set_cpus_allowed_ptr_locked:271,snapshot callback writes,True,False,before.jsonl; after.jsonl
+__set_cpus_allowed_ptr_locked:271,snapshot callback reads,True,True,before.jsonl; after.jsonl
+__set_cpus_allowed_ptr_locked:271,instruction/clobber/LLVM effects identical,True,True,paired-checks.json
+__set_cpus_allowed_ptr_locked:463,snapshot callback writes,True,False,before.jsonl; after.jsonl
+__set_cpus_allowed_ptr_locked:463,snapshot callback reads,True,True,before.jsonl; after.jsonl
+__set_cpus_allowed_ptr_locked:463,instruction/clobber/LLVM effects identical,True,True,paired-checks.json
+__show_trace_log_lvl:56,snapshot callback writes,True,False,before.jsonl; after.jsonl
+__show_trace_log_lvl:56,snapshot callback reads,True,True,before.jsonl; after.jsonl
+__show_trace_log_lvl:56,instruction/clobber/LLVM effects identical,True,True,paired-checks.json
+__smp_call_single_queue:22,snapshot callback writes,True,False,before.jsonl; after.jsonl
+__smp_call_single_queue:22,snapshot callback reads,True,True,before.jsonl; after.jsonl
+__smp_call_single_queue:22,instruction/clobber/LLVM effects identical,True,True,paired-checks.json
+__smp_call_single_queue:164,snapshot callback writes,True,False,before.jsonl; after.jsonl
+__smp_call_single_queue:164,snapshot callback reads,True,True,before.jsonl; after.jsonl
+__smp_call_single_queue:164,instruction/clobber/LLVM effects identical,True,True,paired-checks.json
+dump_stack_lvl:102,snapshot callback writes,True,False,before.jsonl; after.jsonl
+dump_stack_lvl:102,snapshot callback reads,True,True,before.jsonl; after.jsonl
+dump_stack_lvl:102,instruction/clobber/LLVM effects identical,True,True,paired-checks.json
+finish_task_switch:111,snapshot callback writes,True,False,before.jsonl; after.jsonl
+finish_task_switch:111,snapshot callback reads,True,True,before.jsonl; after.jsonl
+finish_task_switch:111,instruction/clobber/LLVM effects identical,True,True,paired-checks.json
+finish_task_switch:116,snapshot callback writes,True,False,before.jsonl; after.jsonl
+finish_task_switch:116,snapshot callback reads,True,True,before.jsonl; after.jsonl
+finish_task_switch:116,instruction/clobber/LLVM effects identical,True,True,paired-checks.json
+kfree:15,snapshot callback writes,True,False,before.jsonl; after.jsonl
+kfree:15,snapshot callback reads,True,True,before.jsonl; after.jsonl
+kfree:15,instruction/clobber/LLVM effects identical,True,True,paired-checks.json
+kick_process:48,snapshot callback writes,True,False,before.jsonl; after.jsonl
+kick_process:48,snapshot callback reads,True,True,before.jsonl; after.jsonl
+kick_process:48,instruction/clobber/LLVM effects identical,True,True,paired-checks.json
+saved WK 222602:__show_trace_log_lvl,compiled,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:__show_trace_log_lvl,own_body_admitted,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:__show_trace_log_lvl,closure_complete,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:__resched_curr,compiled,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:__resched_curr,own_body_admitted,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:__resched_curr,closure_complete,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:__set_cpus_allowed_ptr_locked,compiled,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:__set_cpus_allowed_ptr_locked,own_body_admitted,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:__set_cpus_allowed_ptr_locked,closure_complete,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:__schedule,compiled,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:__schedule,own_body_admitted,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:__schedule,closure_complete,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:finish_task_switch,compiled,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:finish_task_switch,own_body_admitted,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:finish_task_switch,closure_complete,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:kick_process,compiled,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:kick_process,own_body_admitted,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:kick_process,closure_complete,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:ktime_get_with_offset,compiled,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:ktime_get_with_offset,own_body_admitted,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:ktime_get_with_offset,closure_complete,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:__smp_call_single_queue,compiled,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:__smp_call_single_queue,own_body_admitted,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:__smp_call_single_queue,closure_complete,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:__irq_work_queue_local,compiled,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:__irq_work_queue_local,own_body_admitted,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:__irq_work_queue_local,closure_complete,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:kfree,compiled,True,unmeasured after rule,saved-function-status.json
+saved WK 222602:kfree,own_body_admitted,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:kfree,closure_complete,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:__kmalloc_large_node_noprof,compiled,True,unmeasured after rule,saved-function-status.json
+saved WK 222602:__kmalloc_large_node_noprof,own_body_admitted,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:__kmalloc_large_node_noprof,closure_complete,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:__kmalloc_noprof,compiled,True,unmeasured after rule,saved-function-status.json
+saved WK 222602:__kmalloc_noprof,own_body_admitted,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:__kmalloc_noprof,closure_complete,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:dump_stack_lvl,compiled,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:dump_stack_lvl,own_body_admitted,False,unmeasured after rule,saved-function-status.json
+saved WK 222602:dump_stack_lvl,closure_complete,False,unmeasured after rule,saved-function-status.json
+compiler control:return,unknown callback writer,False,PASS,indirect_calls-suite.log
+compiler control:frame,unknown callback writer,False,PASS,indirect_calls-suite.log
+compiler control:missing,unknown callback writer,True,PASS,indirect_calls-suite.log
+compiler control:malformed,unknown callback writer,True,PASS,indirect_calls-suite.log
+compiler control:extra-pointer,unknown callback writer,True,PASS,indirect_calls-suite.log
+compiler control:bundle,unknown callback writer,True,PASS,indirect_calls-suite.log
+compiler control:ordinary,unknown callback writer,True,PASS,indirect_calls-suite.log
+compiler control:invalid-id,unknown callback writer,True,PASS,indirect_calls-suite.log
+compiler controls,local_record_controls,10,PASS,indirect_calls-suite.log
+compiler controls,private_callback_controls,12,PASS,indirect_calls-suite.log
+compiler controls,private_selector_controls,2,PASS,indirect_calls-suite.log
+compiler controls,literal_switch_controls,8,PASS,indirect_calls-suite.log
+compiler controls,lowered_memory_controls,13,PASS,indirect_calls-suite.log
+compiler controls,readonly_koperation_controls,8,PASS,indirect_calls-suite.log
+compiler controls,frame address checks,108,PASS,frame-control.log
+compiler controls,static suite,run,PASS,static_calls-suite.log
+compiler controls,indirect suite,run,PASS,indirect_calls-suite.log
+discovery serialization,initial suites,byte equality failed,fixed; both suites PASS,initial-*-suite.log; initial-*-initial.diff; final suite logs
+native descriptor:bpf_ebpfos_kop_frame_address0,BTF function ID,28039,unchanged,native-descriptors.json
+native descriptor:bpf_ebpfos_kop_return_address0,BTF function ID,28086,unchanged,native-descriptors.json
+acceptance,functions newly admitted,unmeasured,pending WK,no new KVM or full-image run
+acceptance,native/eBPF differential,not run,pending,no execution claim

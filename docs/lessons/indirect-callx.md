@@ -132,3 +132,13 @@ The same controls retain function-address bits in erased scalar storage; a
 scalar footprint cannot turn them into ordinary data. Evidence and the first
 failed controls are in `results/sc-lowered-footprints-20261011.tar.gz`; the
 adjacent CSV records the paired summaries and final control verdicts.
+
+The [read-only snapshot repair](../../experiments/sc-static-calls/FRAME-EFFECTS-20261011.md)
+applies earlier in WK preparation: frame/return-address lowering runs before
+image call discovery. Saved WK reports contain 704 such false writer sites
+in 419 functions, including 225 CORE members. The scoped twelve-body pair
+keeps sixteen snapshot instructions and their clobbers, while removing their
+false callback writes. These operations still return raw bits and grant no
+memory capability. Other effects keep APIC/clock open; admission and KVM
+differential acceptance remain pending. The first metadata lookup failure is
+retained in the existing [metadata-kind lesson](binding-lookup-interned-metadata-kind.md).

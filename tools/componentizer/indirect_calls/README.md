@@ -309,3 +309,9 @@ pointer arguments, operand bundles, unknown addresses and overruns remain
 opaque. Known function-address operands still mark erased code storage.
 Neither metadata path changes instructions, memory attributes or pointer
 permissions; an absent footprint never implies a memory-free operation.
+
+Argument-free KOperations can retain a complete read-only source effect.
+Frame/return-address lowering supplies that fact before image call discovery;
+discovery retains opaque reads and excludes callback writes. The snapshot,
+raw-bit result and conservative memory clobber stay intact. Missing or
+malformed tags, extra arguments and operand bundles remain unresolved.

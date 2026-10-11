@@ -57,6 +57,8 @@ int main() {
           if (next->getMetadata("ebpfos.koperation.func")) {
             ++operations; expect(next->getType()->isIntegerTy(64));
             expect(next->arg_empty());
+            expect(ebpfos::readOnlyKoperation(*next));
+            expect(next->mayReadFromMemory() && next->mayWriteToMemory());
           }
         }
       }

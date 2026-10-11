@@ -615,6 +615,10 @@ struct IndirectAnalysis {
     // relative to other state changes. Retain those attributes and the call;
     // this effect summary grants no register/stack/continuation authority.
     if(registerEffect(call)>=0)return {false,false,{}};
+    // Source read-only snapshots retain opaque reads and their ordering
+    // clobber, but cannot introduce a callback value. Their proof bytes do
+    // not encode an x86 memory-effect summary.
+    if(ebpfos::readOnlyKoperation(*call))return {true,false,{}};
     if(auto memory=loweredMemory(call)) {
       bool data=nonCodeSpan(memory->first,memory->second.bytes,0,call);
       // Preserve possible reads (including the old word of an atomic) and
@@ -2293,7 +2297,7 @@ struct IndirectAnalysis {
           if(!*bytes)++varargsNoMemory;
           else if(!memory.writes)++varargsDataWrites;
         }
-        if(c->isInlineAsm() && !loweredMemory(c) && ebpfos::assemblyMemoryEffectsEligible(*c))
+        if(c->isInlineAsm() && !ebpfos::readOnlyKoperation(*c) && !loweredMemory(c) && ebpfos::assemblyMemoryEffectsEligible(*c))
           if(auto &summary=assemblyEffects.at(c);summary) {
             if(summary->reads && !memory.reads)++assemblyDataOwners[&f][0];
             if(summary->writes && !memory.writes)++assemblyDataOwners[&f][1];

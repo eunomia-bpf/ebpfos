@@ -73,6 +73,12 @@ preserved; seven other selected failure graphs are unchanged. This is a
 compilation-loss follow-up, outside frozen CORE, with no admission credit.
 APIC/clock remain open and retain the leading priorities above.
 
+The [frame/return-address effect repair](FRAME-EFFECTS-20261011.md) removes
+sixteen false writers in twelve selected CORE functions. The saved WK writer
+group spans 704 sites / 419 functions / 225 CORE members; it is a prerequisite
+correction before image binding discovery, with no admission credit yet.
+Other source effects and key updates retain APIC/clock's open sets.
+
 Raw: `results/sc-code-dependencies-20261010.tar.gz` (`priority.json`,
 `rank_saved.py`), reading WK `132432` in place and
 [CORE-132432.csv](../m2-busybox-set/CORE-132432.csv). Earlier
