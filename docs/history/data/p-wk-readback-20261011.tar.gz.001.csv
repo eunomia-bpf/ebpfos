@@ -1,0 +1,93 @@
+member,line_in_preview,record,key,value
+p-wk-readback-20261011/initial-diagnostics.log,3,observation,text,ps observed PID 2997182 at elapsed 00:27 with RSS 8386020 KiB.
+p-wk-readback-20261011/initial-diagnostics.log,6,observation,text,A streaming retry retained only admitted names but failed on absent stage:
+p-wk-readback-20261011/initial-diagnostics.log,8,observation,text,KeyError: 'stage'
+p-wk-readback-20261011/initial-diagnostics.log,10,observation,text,selected assembly records. See readback.log and summary.json.
+p-wk-readback-20261011/readback.log,15,repeated_observation,occurrences,4
+p-wk-readback-20261011/readback.log,15,repeated_observation,last_source_line,39
+p-wk-readback-20261011/readback.log,15,observation,text,"""admitted"": false,"
+p-wk-readback-20261011/readback.log,17,observation,text,"""compiler_message"": ""error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681"","
+p-wk-readback-20261011/readback.log,17,field,opcode,MOV32rm;
+p-wk-readback-20261011/readback.log,25,observation,text,"""compiler_message"": ""error: unlowered x86 assembly: function reads incoming state not bound by its caller ABI: unbound.register.8 in copy_from_kernel_nofault"","
+p-wk-readback-20261011/readback.log,33,observation,text,"""compiler_message"": ""error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in _copy_from_user"","
+p-wk-readback-20261011/readback.log,33,field,opcode,STAC;
+p-wk-readback-20261011/readback.log,47,observation,text,"""assembly_results"": {"
+p-wk-readback-20261011/readback.log,49,observation,text,"""admitted"": 10"
+p-wk-readback-20261011/readback.log,54,observation,text,"""verifier_failure"": 5,"
+p-wk-readback-20261011/readback.log,55,observation,text,"""admitted"": 10,"
+p-wk-readback-20261011/readback.log,56,observation,text,"""libbpf_failure"": 2"
+p-wk-readback-20261011/key-data.csv,0,json,rows,477
+p-wk-readback-20261011/key-data.csv,0,json,columns.length,7
+p-wk-readback-20261011/key-data.csv,0,json,columns[0],column_1
+p-wk-readback-20261011/key-data.csv,0,json,columns[1],column_2
+p-wk-readback-20261011/key-data.csv,0,json,columns[2],column_3
+p-wk-readback-20261011/key-data.csv,0,json,columns[3],column_4
+p-wk-readback-20261011/key-data.csv,0,json,columns[4],column_5
+p-wk-readback-20261011/key-data.csv,0,json,columns[5],column_6
+p-wk-readback-20261011/key-data.csv,0,json,columns[6],column_7
+p-wk-readback-20261011/key-data.csv,0,json,malformed_rows,0
+p-wk-readback-20261011/key-data.csv,0,json,header_recognized,false
+p-wk-readback-20261011/key-data.csv,0,json,preface.length,0
+p-wk-readback-20261011/key-data.csv,0,json,schema_known,false
+p-wk-readback-20261011/key-data.csv,0,json,schema_source,unknown
+p-wk-readback-20261011/key-data.csv,0,json,outcomes.length,0
+p-wk-readback-20261011/key-data.csv,0,json,small_rows.length,477
+p-wk-readback-20261011/checks.json,0,json,loss_rows,414
+p-wk-readback-20261011/checks.json,0,json,owners.U,393
+p-wk-readback-20261011/checks.json,0,json,owners.V,21
+p-wk-readback-20261011/checks.json,0,json,P_losses,0
+p-wk-readback-20261011/checks.json,0,json,assembly_rows,35
+p-wk-readback-20261011/checks.json,0,json,unchanged_assembly_verdicts,35
+p-wk-readback-20261011/checks.json,0,json,compiled_assembly_bodies,32
+p-wk-readback-20261011/checks.json,0,json,admitted_assembly_bodies,10
+p-wk-readback-20261011/checks.json,0,json,CSV_bytes,58306
+p-wk-readback-20261011/checks.json,0,json,copy_from_user_overlapping_closures,10629
+p-wk-readback-20261011/summary.json,0,json,previous,wk-20261011T002309Z
+p-wk-readback-20261011/summary.json,0,json,current,wk-20261011T020934Z
+p-wk-readback-20261011/summary.json,0,json,losses_by_owner.U,393
+p-wk-readback-20261011/summary.json,0,json,losses_by_owner.V,21
+p-wk-readback-20261011/summary.json,0,json,P_losses,0
+p-wk-readback-20261011/summary.json,0,json,admission_gains.length,1
+p-wk-readback-20261011/summary.json,0,json,admission_gains[0],has_managed_zone
+p-wk-readback-20261011/summary.json,0,json,core._prb_read_valid.compiled,false
+p-wk-readback-20261011/summary.json,0,json,core._prb_read_valid.admitted,false
+p-wk-readback-20261011/summary.json,0,json,core._prb_read_valid.compiler_stage,assembly-requirements
+p-wk-readback-20261011/summary.json,0,json,core._prb_read_valid.compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681
+p-wk-readback-20261011/summary.json,0,json,core._prb_read_valid.input_ir_hash,16e039eef400550c12b55a34380a1da73e0ae06813ffd84c04d660e5688802b6
+p-wk-readback-20261011/summary.json,0,json,core._prb_read_valid.instructions,null
+p-wk-readback-20261011/summary.json,0,json,core.copy_from_kernel_nofault.compiled,false
+p-wk-readback-20261011/summary.json,0,json,core.copy_from_kernel_nofault.admitted,false
+p-wk-readback-20261011/summary.json,0,json,core.copy_from_kernel_nofault.compiler_stage,assembly-requirements
+p-wk-readback-20261011/summary.json,0,json,core.copy_from_kernel_nofault.compiler_message,error: unlowered x86 assembly: function reads incoming state not bound by its caller ABI: unbound.register.8 in copy_from_kernel_nofault
+p-wk-readback-20261011/summary.json,0,json,core.copy_from_kernel_nofault.input_ir_hash,78ca96efcc503d31617a6f18fae9086520f0cecc31f999bd1130f40732b2da94
+p-wk-readback-20261011/summary.json,0,json,core.copy_from_kernel_nofault.instructions,null
+p-wk-readback-20261011/summary.json,0,json,core._copy_from_user.compiled,false
+p-wk-readback-20261011/summary.json,0,json,core._copy_from_user.admitted,false
+p-wk-readback-20261011/summary.json,0,json,core._copy_from_user.compiler_stage,assembly-requirements
+p-wk-readback-20261011/summary.json,0,json,core._copy_from_user.compiler_message,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in _copy_from_user
+p-wk-readback-20261011/summary.json,0,json,core._copy_from_user.input_ir_hash,66ae2aae317c90bbf1d3fce6d751f601bb1df43176d527a8fc6192a1a93a0579
+p-wk-readback-20261011/summary.json,0,json,core._copy_from_user.instructions,null
+p-wk-readback-20261011/summary.json,0,json,core.sized_strscpy.compiled,true
+p-wk-readback-20261011/summary.json,0,json,core.sized_strscpy.admitted,false
+p-wk-readback-20261011/summary.json,0,json,core.sized_strscpy.compiler_stage,compiled
+p-wk-readback-20261011/summary.json,0,json,core.sized_strscpy.compiler_message,
+p-wk-readback-20261011/summary.json,0,json,core.sized_strscpy.input_ir_hash,d3d1b6ac17b190196b12c1bf85070fe8d462d61d75ee4e13535e1b4e3e5bc18e
+p-wk-readback-20261011/summary.json,0,json,core.sized_strscpy.instructions,99
+p-wk-readback-20261011/summary.json,0,json,assembly_originals,35
+p-wk-readback-20261011/summary.json,0,json,assembly_results.compiled,32
+p-wk-readback-20261011/summary.json,0,json,assembly_results.admitted,10
+p-wk-readback-20261011/summary.json,0,json,assembly_verdicts.not_checked,15
+p-wk-readback-20261011/summary.json,0,json,assembly_verdicts.not_compiled,3
+p-wk-readback-20261011/summary.json,0,json,assembly_verdicts.verifier_failure,5
+p-wk-readback-20261011/summary.json,0,json,assembly_verdicts.admitted,10
+p-wk-readback-20261011/summary.json,0,json,assembly_verdicts.libbpf_failure,2
+p-wk-readback-20261011/summary.json,0,json,maxrss_kib,50132
+p-wk-readback-20261011/summary.json,0,json,new_KVM_runs,0
+p-wk-readback-20261011/summary.json,0,json,new_compilations,0
+p-wk-readback-20261011.tar.gz:artifact-counts,0,json,regular_files,9
+p-wk-readback-20261011.tar.gz:artifact-counts,0,json,member_bytes,123501
+p-wk-readback-20261011.tar.gz:artifact-counts,0,json,extensions..log,2
+p-wk-readback-20261011.tar.gz:artifact-counts,0,json,extensions..py,3
+p-wk-readback-20261011.tar.gz:artifact-counts,0,json,extensions..csv,1
+p-wk-readback-20261011.tar.gz:artifact-counts,0,json,extensions..json,2
+p-wk-readback-20261011.tar.gz:artifact-counts,0,json,extensions..pyc,1
