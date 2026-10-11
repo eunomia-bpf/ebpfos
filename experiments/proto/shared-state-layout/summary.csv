@@ -1,0 +1,9 @@
+run,mode,policy,trials,completed_calls,marker_changes,incorrect_candidate_returns,final_counter_shortfalls,matches_unchanged_history,errors
+proto-shared-state-layout-20261011-01,native,no_replacement,16,48,0,0,0,16,0
+proto-shared-state-layout-20261011-01,native,compatible_shared,16,48,0,0,0,16,0
+proto-shared-state-layout-20261011-01,native,reordered_shared,16,48,16,16,16,0,0
+proto-shared-state-layout-20261011-01,native,reordered_separate,16,48,0,0,0,16,0
+proto-shared-state-layout-20261011-01,compiled,no_replacement,16,48,0,0,0,16,0
+proto-shared-state-layout-20261011-01,compiled,compatible_shared,16,48,0,0,0,16,0
+proto-shared-state-layout-20261011-01,compiled,reordered_shared,16,48,16,16,16,0,0
+proto-shared-state-layout-20261011-01,compiled,reordered_separate,16,48,0,0,0,16,0
