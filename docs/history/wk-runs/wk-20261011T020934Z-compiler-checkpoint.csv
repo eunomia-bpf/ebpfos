@@ -1528,3 +1528,17 @@ independent reverse rank check,ktime_get_real_ts64,1,checks,compiler-checkpoint/
 independent reverse rank check,simple_read_from_buffer,1,checks,compiler-checkpoint/result.json.gz
 independent reverse rank check,ct_kernel_enter_state,1,checks,compiler-checkpoint/result.json.gz
 independent reverse rank check,fwnode_get_next_child_node,1,checks,compiler-checkpoint/result.json.gz
+sole compilation regression,scope,"""observed compilation regression only; no admission comparison""",value,compiler-checkpoint/compilation-regression.json.gz
+sole compilation regression,function,"""bad_inode_rename2""",value,compiler-checkpoint/compilation-regression.json.gz
+sole compilation regression,input_ir_hash_unchanged,true,value,compiler-checkpoint/compilation-regression.json.gz
+sole compilation regression,input_ir_sha256,"""43133d3380e6c85c26d9f74af225796c038e4a6f58b48e0ea3dc04d0165cf522""",value,compiler-checkpoint/compilation-regression.json.gz
+sole compilation regression,previous_compiled,true,value,compiler-checkpoint/compilation-regression.json.gz
+sole compilation regression,previous_instructions,5,value,compiler-checkpoint/compilation-regression.json.gz
+sole compilation regression,current_compiled,false,value,compiler-checkpoint/compilation-regression.json.gz
+sole compilation regression,current_stage,"""codegen""",value,compiler-checkpoint/compilation-regression.json.gz
+sole compilation regression,current_rc,1,value,compiler-checkpoint/compilation-regression.json.gz
+sole compilation regression,diagnostic,"""stack arguments are not supported""",value,compiler-checkpoint/compilation-regression.json.gz
+sole compilation regression,source_parameter_types,"[""ptr"", ""ptr"", ""ptr"", ""ptr"", ""ptr"", ""i32""]",value,compiler-checkpoint/compilation-regression.json.gz
+sole compilation regression,owner,"""V""",value,compiler-checkpoint/compilation-regression.json.gz
+sole compilation regression,new_compiler_calls,0,value,compiler-checkpoint/compilation-regression.json.gz
+sole compilation regression,new_KVM_calls,0,value,compiler-checkpoint/compilation-regression.json.gz

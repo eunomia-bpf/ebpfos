@@ -35,6 +35,6 @@ Blocking callees and extern bindings ranked by compiled functions blocked (overl
 
 U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261011T002309Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained.
 
-Next guest: [committed descriptor-refresh control](../../docs/history/wk-runs/wk-guest-refresh-20261011T023615Z.md) prepares pin `675d31bd1` (U GS reads and P cache operations), after the current baseline/timing. Same configuration and limits; new image/verdicts pending.
+Active [compiler checkpoint](../../docs/history/wk-runs/wk-20261011T020934Z-compiler-checkpoint.md): **15,578 originals**, +1380 (1381 gained/1 lost: `bad_inode_rename2`, six-argument ABI); 262 auxiliaries. Loads/closure pending. [New descriptor image](../../docs/history/wk-runs/wk-typed-store-image-675d31bd1.md) built and queued after baseline/timing: pin `675d31bd1`, image `6f399f94dfb1`, same configuration/limits; no new-image verdict yet.
 
 Rerun: `python3 experiments/wk-whole-kernel/run.py --watch --kernel-build /workspaces/repository/.build/wk-typed-store-094d11884/image` (all cores).
