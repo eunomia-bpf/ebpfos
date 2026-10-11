@@ -1,0 +1,37 @@
+scope,metric,value,unit,raw_source
+retained host setup only,elapsed_seconds,36.66733789071441,seconds,setup-retention.json.gz
+retained host setup only,executed,1,operations,setup-retention.json.gz
+retained host setup only,reused,27,operations,setup-retention.json.gz
+retained host setup only,expanded_bytes,15548520,bytes,setup-retention.json.gz
+retained host setup only,allocated_bytes,15613952,bytes,setup-retention.json.gz
+retained host setup only,compressed_bytes,6227940,bytes,setup-retention.json.gz
+retained host setup only,stopping_cause,not retained,text,setup-retention.json.gz
+saved host build command,abi.so.gz,0,exit code,build/abi.so.gz
+saved host build command,arg-packets.so.gz,0,exit code,build/arg-packets.so.gz
+saved host build command,asm-files.so.gz,0,exit code,build/asm-files.so.gz
+saved host build command,assembly.so.gz,0,exit code,build/assembly.so.gz
+saved host build command,bindings.so.gz,0,exit code,build/bindings.so.gz
+saved host build command,bounds.so.gz,0,exit code,build/bounds.so.gz
+saved host build command,clamp.so.gz,0,exit code,build/clamp.so.gz
+saved host build command,cttz.so.gz,0,exit code,build/cttz.so.gz
+saved host build command,driver.gz,0,exit code,build/driver.gz
+saved host build command,fences.so.gz,0,exit code,build/fences.so.gz
+saved host build command,identities.so.gz,0,exit code,build/identities.so.gz
+saved host build command,induction.so.gz,0,exit code,build/induction.so.gz
+saved host build command,kop-bindings.so.gz,0,exit code,build/kop-bindings.so.gz
+saved host build command,linker.gz,0,exit code,build/linker.gz
+saved host build command,loader.gz,0,exit code,build/loader.gz
+saved host build command,loop-counts.so.gz,0,exit code,build/loop-counts.so.gz
+saved host build command,memory.so.gz,0,exit code,build/memory.so.gz
+saved host build command,offsets.so.gz,0,exit code,build/offsets.so.gz
+saved host build command,returns.so.gz,0,exit code,build/returns.so.gz
+saved host build command,rounded.so.gz,0,exit code,build/rounded.so.gz
+saved host build command,roundtrips.so.gz,0,exit code,build/roundtrips.so.gz
+saved host build command,scaled.so.gz,0,exit code,build/scaled.so.gz
+saved host build command,sections.so.gz,0,exit code,build/sections.so.gz
+saved host build command,subprograms.so.gz,0,exit code,build/subprograms.so.gz
+saved host build command,tables.so.gz,0,exit code,build/tables.so.gz
+saved host build command,types.so.gz,0,exit code,build/types.so.gz
+saved host build command,units.gz,0,exit code,build/units.gz
+saved host build command,wide-integers.so.gz,0,exit code,build/wide-integers.so.gz
+retention preparation,packed_generated_tools,28,files,compiler/*.gz

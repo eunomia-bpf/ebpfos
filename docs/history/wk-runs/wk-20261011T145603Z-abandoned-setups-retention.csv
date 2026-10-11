@@ -1,0 +1,57 @@
+scope,metric,value,unit,raw_source
+wk-20261010T034428Z,expanded_bytes,15548472,bytes,inventory.json.gz
+wk-20261010T034428Z,allocated_bytes,15613952,bytes,inventory.json.gz
+wk-20261010T034428Z,compressed_bytes,6227449,bytes,inventory.json.gz
+wk-20261010T034428Z,executed,12,observations,inventory.json.gz
+wk-20261010T034428Z,reused,16,observations,inventory.json.gz
+wk-20261010T034428Z,elapsed_seconds,60.90635443571955,seconds,inventory.json.gz
+wk-20261010T034428Z,stopping_cause,not retained,observations,inventory.json.gz
+wk-20261010T034428Z,retired,False,observations,inventory.json.gz
+wk-20261010T034830Z,expanded_bytes,15548472,bytes,inventory.json.gz
+wk-20261010T034830Z,allocated_bytes,15613952,bytes,inventory.json.gz
+wk-20261010T034830Z,compressed_bytes,6227468,bytes,inventory.json.gz
+wk-20261010T034830Z,executed,6,observations,inventory.json.gz
+wk-20261010T034830Z,reused,22,observations,inventory.json.gz
+wk-20261010T034830Z,elapsed_seconds,39.734990251250565,seconds,inventory.json.gz
+wk-20261010T034830Z,stopping_cause,not retained,observations,inventory.json.gz
+wk-20261010T034830Z,retired,False,observations,inventory.json.gz
+wk-20261010T034940Z,expanded_bytes,15548472,bytes,inventory.json.gz
+wk-20261010T034940Z,allocated_bytes,15613952,bytes,inventory.json.gz
+wk-20261010T034940Z,compressed_bytes,6227494,bytes,inventory.json.gz
+wk-20261010T034940Z,executed,1,observations,inventory.json.gz
+wk-20261010T034940Z,reused,27,observations,inventory.json.gz
+wk-20261010T034940Z,elapsed_seconds,13.288370600901544,seconds,inventory.json.gz
+wk-20261010T034940Z,stopping_cause,not retained,observations,inventory.json.gz
+wk-20261010T034940Z,retired,False,observations,inventory.json.gz
+wk-20261010T035055Z,expanded_bytes,11813168,bytes,inventory.json.gz
+wk-20261010T035055Z,allocated_bytes,11874304,bytes,inventory.json.gz
+wk-20261010T035055Z,compressed_bytes,4698337,bytes,inventory.json.gz
+wk-20261010T035055Z,executed,1,observations,inventory.json.gz
+wk-20261010T035055Z,reused,26,observations,inventory.json.gz
+wk-20261010T035055Z,elapsed_seconds,12.447418842464685,seconds,inventory.json.gz
+wk-20261010T035055Z,stopping_cause,undeclared liftLocalMemoryBitUpdate in assembly plugin build,observations,inventory.json.gz
+wk-20261010T035055Z,retired,False,observations,inventory.json.gz
+wk-20261010T035138Z,expanded_bytes,15548520,bytes,inventory.json.gz
+wk-20261010T035138Z,allocated_bytes,15613952,bytes,inventory.json.gz
+wk-20261010T035138Z,compressed_bytes,6227940,bytes,inventory.json.gz
+wk-20261010T035138Z,executed,1,observations,inventory.json.gz
+wk-20261010T035138Z,reused,27,observations,inventory.json.gz
+wk-20261010T035138Z,elapsed_seconds,36.66733789071441,seconds,inventory.json.gz
+wk-20261010T035138Z,stopping_cause,not retained,observations,inventory.json.gz
+wk-20261010T035138Z,retired,False,observations,inventory.json.gz
+wk-20261010T035245Z,expanded_bytes,15553032,bytes,inventory.json.gz
+wk-20261010T035245Z,allocated_bytes,15618048,bytes,inventory.json.gz
+wk-20261010T035245Z,compressed_bytes,6230270,bytes,inventory.json.gz
+wk-20261010T035245Z,executed,3,observations,inventory.json.gz
+wk-20261010T035245Z,reused,25,observations,inventory.json.gz
+wk-20261010T035245Z,elapsed_seconds,20.276357465423644,seconds,inventory.json.gz
+wk-20261010T035245Z,stopping_cause,not retained,observations,inventory.json.gz
+wk-20261010T035245Z,retired,False,observations,inventory.json.gz
+wk-20261010T035406Z,expanded_bytes,15553032,bytes,inventory.json.gz
+wk-20261010T035406Z,allocated_bytes,15618048,bytes,inventory.json.gz
+wk-20261010T035406Z,compressed_bytes,6230270,bytes,inventory.json.gz
+wk-20261010T035406Z,executed,0,observations,inventory.json.gz
+wk-20261010T035406Z,reused,28,observations,inventory.json.gz
+wk-20261010T035406Z,elapsed_seconds,1.5103725586086512,seconds,inventory.json.gz
+wk-20261010T035406Z,stopping_cause,not retained,observations,inventory.json.gz
+wk-20261010T035406Z,retired,False,observations,inventory.json.gz
