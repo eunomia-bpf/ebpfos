@@ -1,0 +1,116 @@
+scope,function,metric_or_cause,value,raw_source
+selected KVM,,scope,selected newly compiled account_system_time and its real account_guest_time callee; full-image admission/closure pending,result.json.gz
+selected KVM,,parent,results/wk-20261011T210138Z,result.json.gz
+selected KVM,,selected_compiled,2,result.json.gz
+selected KVM,,selected_own_body_admitted,2,result.json.gz
+selected KVM,,selected_closure_complete,2,result.json.gz
+selected KVM,,fresh_kvm_loads,2,result.json.gz
+selected KVM,,reused_verdicts,0,result.json.gz
+selected KVM,,previous_admission_retained,['account_guest_time'],result.json.gz
+selected KVM,,new_compilation_gains_admitted,['account_system_time'],result.json.gz
+selected KVM,,closed_names,"['account_guest_time', 'account_system_time']",result.json.gz
+selected KVM,,protocol,"{'verifier_log_level': 2, 'section_layout': 'ordinary BPF sections', 'guest_sysfs': 'mounted before loading', 'guest_cpus': 4, 'guest_memory_mb': 4096, 'field_authority_sha256': '864b45370428c4ed2d6be3992de8c1b6e8728d9d2eca2c9f5019666cf394c794'}",result.json.gz
+selected KVM,,image,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1,result.json.gz
+selected KVM,,btf,f1a04c50800327f51d1561e35b6e0b0c2bf3bda99b15324f5c9020d8d17e3491,result.json.gz
+selected KVM,,loader,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea,result.json.gz
+selected KVM,,compiler_calls,0,result.json.gz
+selected KVM,,preparation_calls,0,result.json.gz
+selected KVM,,entries_executed,False,result.json.gz
+selected KVM,,parent_rows_changed,False,result.json.gz
+selected KVM,,load_phase_seconds,6.349581672810018,result.json.gz
+selected KVM,,control_seconds,11.468280090019107,result.json.gz
+named root,account_system_time,id,4685,per-function.jsonl.gz
+named root,account_system_time,compiled,True,per-function.jsonl.gz
+named root,account_system_time,instructions,46,per-function.jsonl.gz
+named root,account_system_time,admitted,True,per-function.jsonl.gz
+named root,account_system_time,own_body_verdict,admitted,per-function.jsonl.gz
+named root,account_system_time,verification,admitted,per-function.jsonl.gz
+named root,account_system_time,load_verification,admitted,per-function.jsonl.gz
+named root,account_system_time,rc,0,per-function.jsonl.gz
+named root,account_system_time,errno,22,per-function.jsonl.gz
+named root,account_system_time,stage,load,per-function.jsonl.gz
+named root,account_system_time,global_functions,3,per-function.jsonl.gz
+named root,account_system_time,load_instructions,92,per-function.jsonl.gz
+named root,account_system_time,verifier_class,,per-function.jsonl.gz
+named root,account_system_time,verifier_message,,per-function.jsonl.gz
+named root,account_system_time,failed_subprogram,,per-function.jsonl.gz
+named root,account_system_time,verdict_cache_key,d379c2bd6c1ba78743d872fe6b4a0ef9073696d05c832ab7777d482a1064d3a1,per-function.jsonl.gz
+named root,account_system_time,object_sha256,1ab586f7d633075b2869d7d07a36e1f16c1184adf927682ba12f9a9d48c590d7,per-function.jsonl.gz
+named root,account_system_time,normalized cause,,per-function.jsonl.gz
+previous root,account_system_time,compiled,False,previous-selected.json.gz
+previous root,account_system_time,compiler_stage,assembly-requirements,previous-selected.json.gz
+previous root,account_system_time,compiler_message,error: unlowered x86 assembly: segmented opcode=ADD64mr; typed CPU/context storage binding required in account_system_time at line 2161435572,previous-selected.json.gz
+previous root,account_system_time,admitted,False,previous-selected.json.gz
+previous root,account_system_time,own_body_verdict,not_compiled,previous-selected.json.gz
+previous root,account_system_time,verification,not_compiled,previous-selected.json.gz
+previous root,account_system_time,verifier_message,,previous-selected.json.gz
+named root,account_guest_time,id,4683,per-function.jsonl.gz
+named root,account_guest_time,compiled,True,per-function.jsonl.gz
+named root,account_guest_time,instructions,35,per-function.jsonl.gz
+named root,account_guest_time,admitted,True,per-function.jsonl.gz
+named root,account_guest_time,own_body_verdict,admitted,per-function.jsonl.gz
+named root,account_guest_time,verification,admitted,per-function.jsonl.gz
+named root,account_guest_time,load_verification,admitted,per-function.jsonl.gz
+named root,account_guest_time,rc,0,per-function.jsonl.gz
+named root,account_guest_time,errno,22,per-function.jsonl.gz
+named root,account_guest_time,stage,load,per-function.jsonl.gz
+named root,account_guest_time,global_functions,2,per-function.jsonl.gz
+named root,account_guest_time,load_instructions,43,per-function.jsonl.gz
+named root,account_guest_time,verifier_class,,per-function.jsonl.gz
+named root,account_guest_time,verifier_message,,per-function.jsonl.gz
+named root,account_guest_time,failed_subprogram,,per-function.jsonl.gz
+named root,account_guest_time,verdict_cache_key,67ce4173980b327af81aaebfc629a21fd6c39d70b05a52c498d5e7266b54b851,per-function.jsonl.gz
+named root,account_guest_time,object_sha256,55a19f8d7f15161b3031df43685f6240098b9e57bb65cdf8335e0fe9d02e633d,per-function.jsonl.gz
+named root,account_guest_time,normalized cause,,per-function.jsonl.gz
+previous root,account_guest_time,compiled,True,previous-selected.json.gz
+previous root,account_guest_time,compiler_stage,compiled,previous-selected.json.gz
+previous root,account_guest_time,compiler_message,,previous-selected.json.gz
+previous root,account_guest_time,admitted,True,previous-selected.json.gz
+previous root,account_guest_time,own_body_verdict,admitted,previous-selected.json.gz
+previous root,account_guest_time,verification,admitted,previous-selected.json.gz
+previous root,account_guest_time,verifier_message,,previous-selected.json.gz
+named subprogram,account_guest_time,1,admitted,per-function.jsonl.gz
+named subprogram,account_system_time,1,admitted,per-function.jsonl.gz
+named subprogram,account_guest_time,2,admitted,per-function.jsonl.gz
+actual load protocol,,verifier_log_level,2,result.json.gz
+actual load protocol,,section_layout,ordinary BPF sections,result.json.gz
+actual load protocol,,guest_sysfs,mounted before loading,result.json.gz
+actual load protocol,,guest_cpus,4,result.json.gz
+actual load protocol,,guest_memory_mb,4096,result.json.gz
+actual load protocol,,field_authority_sha256,864b45370428c4ed2d6be3992de8c1b6e8728d9d2eca2c9f5019666cf394c794,result.json.gz
+selected failure cause,,inline assembly,0,per-function.jsonl.gz
+selected failure cause,,codegen: unimplemented opcode,0,per-function.jsonl.gz
+selected failure cause,,dependency not compiled,0,per-function.jsonl.gz
+independent raw audit,,complete_raw_triplets,2,audit.json.gz
+independent raw audit,,named_global_successes,3,audit.json.gz
+independent raw audit,,exact_cache_receipts,2,audit.json.gz
+independent raw audit,,guest_cpus,4,audit.json.gz
+independent raw audit,,guest_memory_mb,4096,audit.json.gz
+independent raw audit,,uname,Linux (none) 7.1.8 #1 SMP PREEMPT Sun Oct 11 15:04:16 UTC 2026 x86_64 GNU/Linux,audit.json.gz
+independent raw audit,,field_authority_before,62687c96e5262fd187c901ed0ef41bd755445d08bd37d47622625bfd6baff63b,audit.json.gz
+independent raw audit,,field_authority_after,864b45370428c4ed2d6be3992de8c1b6e8728d9d2eca2c9f5019666cf394c794,audit.json.gz
+real compiled root,account_system_time,global_binding,1,audit.json.gz
+real compiled root,account_system_time,body_bytes,368,audit.json.gz
+real compiled root,account_system_time,real_compiled_body_bytes_identical,True,audit.json.gz
+real compiled root,account_system_time,load_global_functions,3,audit.json.gz
+real compiled root,account_system_time,loaded_ELF_changed,True,audit.json.gz
+real compiled root,account_system_time,compiled_callees,"[{'function': 'account_guest_time', 'binding': 1, 'body_bytes': 280}]",audit.json.gz
+real compiled root,account_guest_time,global_binding,1,audit.json.gz
+real compiled root,account_guest_time,body_bytes,280,audit.json.gz
+real compiled root,account_guest_time,real_compiled_body_bytes_identical,True,audit.json.gz
+real compiled root,account_guest_time,load_global_functions,2,audit.json.gz
+real compiled root,account_guest_time,loaded_ELF_changed,False,audit.json.gz
+real compiled root,account_guest_time,compiled_callees,[],audit.json.gz
+combined selected cohorts,,scope,"three disjoint selected current-parent cohorts, not whole-image counts",combined-selected.json.gz
+combined selected cohorts,,originals,11,combined-selected.json.gz
+combined selected cohorts,,compiled,11,combined-selected.json.gz
+combined selected cohorts,,own_body_admitted,10,combined-selected.json.gz
+combined selected cohorts,,closure_complete,10,combined-selected.json.gz
+combined selected cohorts,,fresh_loads,11,combined-selected.json.gz
+combined selected cohorts,,reused_verdicts,0,combined-selected.json.gz
+combined selected cohorts,,gained_admissions,"['account_system_time', 'alt_reloc_selftest']",combined-selected.json.gz
+combined selected cohorts,,lost_admissions,['llc_count_cores'],combined-selected.json.gz
+combined selected cohorts,,cohorts,"['ready-kvm-checkpoint', 'changed-ready-regressions', 'account-system-gain']",combined-selected.json.gz
+combined selected cohorts,,same_measured_verifier_context,True,combined-selected.json.gz
+combined selected cohorts,,compiler_calls,0,combined-selected.json.gz
+combined selected cohorts,,kvm_calls,0,combined-selected.json.gz
