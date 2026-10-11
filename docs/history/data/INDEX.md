@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-11T03:44:49.820753+00:00. 3227 entries.
+Inventory updated 2026-10-11T03:45:12.510081+00:00. 3227 entries.
 
 Recorded retained storage: 26,261,721,088 allocated bytes (24.458 GiB). Raw storage freed and recorded in this inventory: 65,597,878,272 allocated bytes (61.093 GiB).
 
@@ -3218,7 +3218,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | v-unused-object-20261011 | 847,872 | 2026-10-11 | V: v-unused-object-20261011 | [v-unused-object-20261011.md](../../../docs/history/data/v-unused-object-20261011.md) | [v-unused-object-20261011.001.csv](../../../docs/history/data/v-unused-object-20261011.001.csv) | missing since prior inventory (removed outside DA) |
 | v-unused-object-20261011.tar.gz | 12,722,176 | 2026-10-11 | V: v-unused-object-20261011 | [v-unused-object-20261011.tar.gz.md](../../../docs/history/data/v-unused-object-20261011.tar.gz.md) | [v-unused-object-20261011.tar.gz.001.csv](../../../docs/history/data/v-unused-object-20261011.tar.gz.001.csv) | retained archive (further review retained) |
 | wk-early-ready-20261011T0326 | 1,507,328 | 2026-10-11 | WK: wk-early-ready-20261011T0326 | [wk-early-ready-20261011T0326.md](../../../docs/history/data/wk-early-ready-20261011T0326.md) | [wk-early-ready-20261011T0326.001.csv](../../../docs/history/data/wk-early-ready-20261011T0326.001.csv) | retained WK (excluded from cleanup) (further review retained) |
-| wk-streamed-rows-20261011T0344 | 94,920,704 | 2026-10-11 | WK: wk-streamed-rows-20261011T0344 |  |  | retained WK (excluded from cleanup) |
+| wk-streamed-rows-20261011T0344 | 94,920,704 | 2026-10-11 | WK: wk-streamed-rows-20261011T0344 | [wk-streamed-rows-20261011T0344.md](../../../docs/history/data/wk-streamed-rows-20261011T0344.md) | [wk-streamed-rows-20261011T0344.001.csv](../../../docs/history/data/wk-streamed-rows-20261011T0344.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-20261011T002309Z | 511,598,592 | 2026-10-11T00:23:09Z | WK: wk-20261011T002309Z | [wk-20261011T002309Z.md](../../../docs/history/data/wk-20261011T002309Z.md) | [wk-20261011T002309Z.001.csv](../../../docs/history/data/wk-20261011T002309Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-early-regressions-20261011T002447Z | 278,528 | 2026-10-11T00:24:47Z | WK: wk-early-regressions-20261011T002447Z | [wk-early-regressions-20261011T002447Z.md](../../../docs/history/data/wk-early-regressions-20261011T002447Z.md) | [wk-early-regressions-20261011T002447Z.001.csv](../../../docs/history/data/wk-early-regressions-20261011T002447Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-l1-delta-20261011T003008Z | 10,203,136 | 2026-10-11T00:30:08Z | WK: wk-l1-delta-20261011T003008Z | [wk-l1-delta-20261011T003008Z.md](../../../docs/history/data/wk-l1-delta-20261011T003008Z.md) | [wk-l1-delta-20261011T003008Z.001.csv](../../../docs/history/data/wk-l1-delta-20261011T003008Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
