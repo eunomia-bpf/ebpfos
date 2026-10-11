@@ -1,5 +1,10 @@
 # Assembly batch
 
+[Core WK compiler readback/CSV](wk-core-compiler-115921-20261011.md): both
+spin-lock slowpaths and 16/20 prior LOCK-XOR stops now compile in WK
+`115921Z`. Four retain the BPF stack limit; all selected verifier verdicts
+remain pending. Prepared inputs differ, so no single-rule attribution.
+
 [Current WK integration/CSVs](wk-integration-115921-20261011.md): WK `115921`
 processed all 120 extents with 159 matching operation bindings, retaining
 35 lifted / 47 aliases / 38 unavailable and five caller variants. Both REP

@@ -235,7 +235,8 @@ P's [core compiler readback/CSV](../../experiments/p-asm-files/wk-core-compiler-
 reads 22 prior exchange/XOR failures from WK's current compilation. Eighteen
 now compile, but every prepared input IR hash differs from `081925Z`.
 The retained identities and rows therefore support observed compilation
-progress, not an isolated rule delta; all 22 verifier results remain pending.
+progress, not an isolated rule delta; at the 12:29 UTC checkpoint, all 22
+verifier results remain pending.
 No second compiler batch or guest was run.
 
 
