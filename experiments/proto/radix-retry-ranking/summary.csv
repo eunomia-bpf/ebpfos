@@ -1,0 +1,14 @@
+metric,value,raw
+rows,4500,results/proto-radix-retry-ranking-20261011/native/0.libbpf.gz
+bad,0,results/proto-radix-retry-ranking-20261011/native/0.libbpf.gz
+cap_bad,600,results/proto-radix-retry-ranking-20261011/native/0.libbpf.gz
+missing_reset_bad,360,results/proto-radix-retry-ranking-20261011/native/0.libbpf.gz
+stable_bad,0,results/proto-radix-retry-ranking-20261011/native/0.libbpf.gz
+pending,151260,results/proto-radix-retry-ranking-20261011/native/0.libbpf.gz
+cursor_bytes,56,results/proto-radix-retry-ranking-20261011/native/0.libbpf.gz
+max_calls,3097,results/proto-radix-retry-ranking-20261011/native/0.csv.gz
+max_descents,2838,results/proto-radix-retry-ranking-20261011/native/0.csv.gz
+max_events,3096,results/proto-radix-retry-ranking-20261011/native/0.csv.gz
+null_with_both_outputs_unchanged,225,results/proto-radix-retry-ranking-20261011/native/0.csv.gz
+null_with_both_outputs_updated,735,results/proto-radix-retry-ranking-20261011/native/0.csv.gz
+descents_exceed_height,600,results/proto-radix-retry-ranking-20261011/native/0.csv.gz

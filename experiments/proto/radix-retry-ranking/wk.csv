@@ -1,0 +1,2 @@
+function,id,instructions,load_instructions,rc,errno,own_body_verdict,verifier_message,load_verifier_message,compilation_cache_key
+__radix_tree_lookup,20701,51,62,-22,22,rejected,infinite loop detected at insn 50,infinite loop detected at insn 28,7505d081c441406d980f0bf2c6103f8350dc4c6aeb567706a501902bcbf44b7f

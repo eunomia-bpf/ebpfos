@@ -151,3 +151,33 @@ or product transformation is installed. Raw:
 `results/proto-memcmp-length-proof-20261011/`, with adjacent analysis and CSVs.
 Splitting still needs facts that survive independent verification under
 Design P3/P4; changing the caller in a diagnostic cannot supply them.
+
+
+## Static linkage also loses a global pointer contract, 2026-10-11
+
+The [radix restart prototype](../../experiments/proto/radix-retry-ranking/analysis.md)
+loads a saved `__radix_tree_lookup` body in four stock KVM controls. Original
+and ordinary four-way partial-unroll globals reject at the same root-restart
+cycle: 49 processed instructions, four total/peak states, instruction 28.
+Root size grows from 51 to 105 slots; both source loops remain. Inner code
+growth supplies no bound on the root restart. The globals' named independent
+checks are retained, and no BPF entry is executed.
+
+Static linkage has equal body bytes within each pair, but stops earlier at
+15 processed instructions and one state. The log reports `arg#0 type tag is
+not supported in static functions`; the map-backed entry's head is a scalar
+and its shift-byte dereference rejects with invalid scalar memory access.
+The global prototype instead receives `untrusted_ptr_xarray` and its head
+as `rdonly_untrusted_mem`. Caller context can retain scalar ranges in prior
+controls, but cannot itself supply this global pointer annotation or recover
+a pointer stored in a map as arbitrary bits. A static failure before the
+loop says nothing about whether that loop would be bounded with a valid
+caller pointer contract. Fixing bounds and preserving pointer facts are
+separate obligations at a function boundary.
+
+Raw: `results/proto-radix-retry-ranking-20261011/`; adjacent admission,
+BTF, shape, layout and guest CSVs retain exact messages and scope. Native
+staged-reader correctness is measured separately and supplies neither
+stock pointer authority nor a generic lowering or WK gain. Retain typed
+facts under the actual entry and subprogram contract; changing linkage alone
+is not a general way to admit source pointer walks under Design P3/P4.

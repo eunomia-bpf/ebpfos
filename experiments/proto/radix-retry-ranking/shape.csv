@@ -1,0 +1,5 @@
+object,shape,natural_loops,maximum_nesting,partial_unroll_result,raw
+0,original,2,2,not applied,results/proto-radix-retry-ranking-20261011/0-loops.log.gz
+1,original,2,2,not applied,results/proto-radix-retry-ranking-20261011/1-loops.log.gz
+2,partial_unroll4,2,2,1,results/proto-radix-retry-ranking-20261011/2-loops.log.gz
+3,partial_unroll4,2,2,1,results/proto-radix-retry-ranking-20261011/3-loops.log.gz

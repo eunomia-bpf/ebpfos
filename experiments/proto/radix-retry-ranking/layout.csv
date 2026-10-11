@@ -1,0 +1,2 @@
+root_bytes,head_offset,node_bytes,slots_offset,shift_offset,raw
+16,8,576,40,0,results/proto-radix-retry-ranking-20261011/native-shape.log.gz

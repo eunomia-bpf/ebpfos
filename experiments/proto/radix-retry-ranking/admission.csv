@@ -1,0 +1,5 @@
+object,shape,linkage,body_slots,stack_bytes,body_identical_to_original,rc,errno,stage,load_instructions,global_functions,processed,max_states_per_insn,total_states,peak_states,mark_read,verdict,message,static_type_tag_unsupported,root_independent_check,raw
+0,original,global,51,0,1,-22,22,load,62,0,49,0,4,4,0,infinite_loop,infinite loop detected at insn 28,0,1,results/proto-radix-retry-ranking-20261011/loads/0.verifier.gz
+1,original,static,51,0,1,-13,13,load,62,0,15,0,1,1,0,scalar_memory_access,R0 invalid mem access 'scalar',1,0,results/proto-radix-retry-ranking-20261011/loads/1.verifier.gz
+2,partial_unroll4,global,105,0,0,-22,22,load,116,0,49,0,4,4,0,infinite_loop,infinite loop detected at insn 28,0,1,results/proto-radix-retry-ranking-20261011/loads/2.verifier.gz
+3,partial_unroll4,static,105,0,0,-13,13,load,116,0,15,0,1,1,0,scalar_memory_access,R5 invalid mem access 'scalar',1,0,results/proto-radix-retry-ranking-20261011/loads/3.verifier.gz

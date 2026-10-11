@@ -122,3 +122,34 @@ extent, typed pointer lifetime or generic LLVM transformation. Verifier work
 rises from 58 to 23,762 processed instructions at one versus sixteen actions
 although the latter fixture is still only 60 translated slots. No timing,
 maximum safe quantum, WK gain or new verifier exception is claimed.
+
+
+## Radix lookup restarts reset output state, 2026-10-11
+
+The [radix retry prototype](../../experiments/proto/radix-retry-ranking/analysis.md)
+recurs on source control position. Native compilation of the saved Linux
+lookup IR, instrumented at its three volatile pointer-read sites, matches
+complete pointer-read arrays and final answers/output pointers against a
+relocated stepped reader in all 4,500 KVM comparisons. An uninstrumented
+native copy agrees on all 1,500 resulting stable layouts. Raw:
+`results/proto-radix-retry-ranking-20261011/`, with adjacent analysis and CSVs.
+
+There are 151,260 pending returns. Eleven-level descent with 257 selected
+retries takes 2,838 descents: height bounds one unchanged pass, not restart
+work. A deliberately height-capped diagnostic stops 600 rows early; it is
+not a source NULL result. Omitting parent/slot reset at root restart changes
+360 completed outputs even when the returned payload or NULL still agrees.
+A direct-root completion must publish NULL parent and root-head slot,
+whereas an out-of-range return leaves the caller's outputs untouched. Pending
+state, NULL answer and output publication therefore need distinct meanings.
+
+The cursor is 56 bytes; output destinations and lifetimes remain separate.
+Synthetic synchronous publishers preserve root-before-old-slot-marker
+ordering on private manually built paths, not actual Linux insertion,
+shrinking, concurrent RCU lifetime or all memory observations. The stepped
+BPF continuation is not compiled or executed. Four stock loads separately
+show unchanged and partially unrolled globals failing restart; static
+controls fail earlier on pointer-contract loss, recorded in the
+[verification-boundary lesson](px2-global-loop-caller-bounds.md).
+Source retries and exact reset/publication edges remain obligations for
+Design Execution/P3/P4/P7, with no source cap or verifier exception.
