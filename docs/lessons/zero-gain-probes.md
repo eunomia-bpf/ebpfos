@@ -2,6 +2,18 @@
 
 A probe may be semantically useful yet have no chance of increasing admission in the current image. Treating it as cluster repair obscures the dependencies that actually block progress.
 
+U's [source upper-bound check/CSV](../../experiments/u-imports/source-loop-bounds-20261011.md)
+exposes LLVM-proved maxima in two core originals while retaining their source
+conditions. Four paired KVM loads gain zero admissions: bounding the BTF
+identifier's byte loop reveals its unbounded parent walk, and bounding the
+zone inner loop leaves its unrestricted outer loop. Conditional entries
+also need selected preheader splits before inserting an independent IV.
+The candidate and its passing host comparisons are retained in compressed
+`results/u-source-loop-bounds-20261011/`; both product edits are withdrawn.
+Check every remaining loop in the actual original body before treating a
+local termination proof as an admission repair. No memory fact follows from
+that proof, and no rejected program was executed.
+
 ## What happened
 
 V's [address-value ABI screen/CSV](../../experiments/v-verifier/ADDRESS-JOIN-ABI-20261011.md)

@@ -8,6 +8,11 @@ Active `145603Z`: 17,625 originals compiled; admission/closure pending.
 Recovery and new-rule credit require WK's containing full run. No full batch
 launched by U; focused results below remain separate.
 
+[Source upper-bound candidate](source-loop-bounds-20261011.md): **0 gains**
+in four paired core KVM loads; remaining BTF-parent/zone-outer loops reject.
+Product edits withdrawn; existing halving gains and remote CPU regressions
+remain as recorded below.
+
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
 | [Proved source halving bounds](halving-loops-20261011.md), [core follow-up](halving-core-followup-20261011.md) | **4 focused original own-body gains:** `search_extable`, `cp_in_range16`, `cp_in_range32`, `btf_record_find`; **containing WK run pending**. | **1,632/1,632** canonical core lookups and buffers match separate stock Linux; no installed exception-table or BTF-record execution. |

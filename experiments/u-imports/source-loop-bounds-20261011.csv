@@ -1,0 +1,80 @@
+kind,function,arm,rc,instructions,processed,message,detail
+KVM_load,btf_name_valid_identifier,base,-7,155,50573,The sequence of 8193 jumps is too complex.,processed 50573 insns (limit 1000000) max_states_per_insn 4 total_states 471 peak_states 471 mark_read 0
+KVM_load,btf_name_valid_identifier,rule,-28,161,100505,infinite loop detected at insn 24,processed 100505 insns (limit 1000000) max_states_per_insn 23 total_states 1744 peak_states 256 mark_read 0
+KVM_load,__zone_watermark_ok,base,-28,175,323444,The sequence of 8193 jumps is too complex.,processed 323444 insns (limit 1000000) max_states_per_insn 4 total_states 3854 peak_states 3854 mark_read 0
+KVM_load,__zone_watermark_ok,rule,-28,184,405304,The sequence of 8193 jumps is too complex.,processed 405304 insns (limit 1000000) max_states_per_insn 4 total_states 5137 peak_states 5137 mark_read 0
+tool,abi.so,base,,,,,ff435456492acd94fc4e2e1cb05fdbb7d78d717762b1b405ab7fe7528dca51c8
+tool,arg-packets.so,base,,,,,9c58a2a4f8f3eda01e95c2f535e2e429bff733f9bb9042ebed2f2e87cc485dff
+tool,asm-files.so,base,,,,,c47bb8c97d8ab66b28bd54b274de858ee8a95577fa90bf2a63b93f0d1b6cfc1b
+tool,assembly.so,base,,,,,b7672b29632df87f6ebd16cd75c49c1819788deb75a8f53d85d29e8acce74909
+tool,bindings.so,base,,,,,633cb739c901267fb05d1845a5b49ac9ce168150b062cfdc02583a9274a69a97
+tool,bounds.so,base,,,,,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+tool,clamp.so,base,,,,,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+tool,cttz.so,base,,,,,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+tool,driver,base,,,,,86614b5b57c77396749ddfb734a1c4f75fd7761ae82980bc81930eca1e71ff3a
+tool,fences.so,base,,,,,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+tool,field-tool,base,,,,,b2c64f115eba9270a7c2aa5336e8dfba69729cb9bc93da8ec773f2709528a91e
+tool,field_authority.o,base,,,,,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+tool,field_authority_load.o,base,,,,,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+tool,identities.so,base,,,,,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+tool,induction.so,base,,,,,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+tool,kop-bindings.so,base,,,,,d52fac39f75c465180e92346b320c3f22b5681bc546f986279db52262bd0025e
+tool,linker,base,,,,,b53a446b413f7338b12ee94c71ffc9f2df7b2259ce0fb11ee1af2d2c3e1e55a8
+tool,loader,base,,,,,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea
+tool,loop-counts.so,base,,,,,6417f2dbc1cab1f0c31ca9a60e278daee3887a116f1d2281ea8a532f7adcae82
+tool,memory.so,base,,,,,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78
+tool,offsets.so,base,,,,,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+tool,result-codec,base,,,,,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+tool,returns.so,base,,,,,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+tool,rounded.so,base,,,,,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+tool,roundtrips.so,base,,,,,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+tool,scalar-switches.so,base,,,,,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+tool,scaled.so,base,,,,,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+tool,sections.so,base,,,,,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+tool,subprograms.so,base,,,,,569abdc6d16e65c85db36e6031f57348ec85c23ae0933aafdfe50f3566ddc905
+tool,tables.so,base,,,,,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+tool,types.so,base,,,,,6962756de156a7b28439e096635b5ea5eb924e9e4bde5c9fb74e4b66b38c278e
+tool,units,base,,,,,8c56a968d214d377a9eb6cf4d9e8bde0544b0941d03fa6447ff9ecd2de368afc
+tool,wide-integers.so,base,,,,,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+tool,abi.so,rule,,,,,ff435456492acd94fc4e2e1cb05fdbb7d78d717762b1b405ab7fe7528dca51c8
+tool,arg-packets.so,rule,,,,,9c58a2a4f8f3eda01e95c2f535e2e429bff733f9bb9042ebed2f2e87cc485dff
+tool,asm-files.so,rule,,,,,c47bb8c97d8ab66b28bd54b274de858ee8a95577fa90bf2a63b93f0d1b6cfc1b
+tool,assembly.so,rule,,,,,b7672b29632df87f6ebd16cd75c49c1819788deb75a8f53d85d29e8acce74909
+tool,bindings.so,rule,,,,,633cb739c901267fb05d1845a5b49ac9ce168150b062cfdc02583a9274a69a97
+tool,bounds.so,rule,,,,,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+tool,clamp.so,rule,,,,,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+tool,cttz.so,rule,,,,,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+tool,driver,rule,,,,,86614b5b57c77396749ddfb734a1c4f75fd7761ae82980bc81930eca1e71ff3a
+tool,fences.so,rule,,,,,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+tool,field-tool,rule,,,,,b2c64f115eba9270a7c2aa5336e8dfba69729cb9bc93da8ec773f2709528a91e
+tool,field_authority.o,rule,,,,,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+tool,field_authority_load.o,rule,,,,,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+tool,identities.so,rule,,,,,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+tool,induction.so,rule,,,,,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+tool,kop-bindings.so,rule,,,,,d52fac39f75c465180e92346b320c3f22b5681bc546f986279db52262bd0025e
+tool,linker,rule,,,,,b53a446b413f7338b12ee94c71ffc9f2df7b2259ce0fb11ee1af2d2c3e1e55a8
+tool,loader,rule,,,,,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea
+tool,loop-counts.so,rule,,,,,2763ec328ddac999ae576ba7d3c664572e53f20db3560a637ad6c6592330925d
+tool,memory.so,rule,,,,,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78
+tool,offsets.so,rule,,,,,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+tool,result-codec,rule,,,,,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+tool,returns.so,rule,,,,,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+tool,rounded.so,rule,,,,,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+tool,roundtrips.so,rule,,,,,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+tool,scalar-switches.so,rule,,,,,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+tool,scaled.so,rule,,,,,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+tool,sections.so,rule,,,,,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+tool,subprograms.so,rule,,,,,569abdc6d16e65c85db36e6031f57348ec85c23ae0933aafdfe50f3566ddc905
+tool,tables.so,rule,,,,,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+tool,types.so,rule,,,,,6962756de156a7b28439e096635b5ea5eb924e9e4bde5c9fb74e4b66b38c278e
+tool,units,rule,,,,,8c56a968d214d377a9eb6cf4d9e8bde0544b0941d03fa6447ff9ecd2de368afc
+tool,wide-integers.so,rule,,,,,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+host_source_bound,btf_name_valid_identifier,,,,,btf_name_valid_identifier:.preheader8 exact=***COULDNOTCOMPUTE*** maximum=***COULDNOTCOMPUTE***,
+host_source_bound,btf_name_valid_identifier,,,,,btf_name_valid_identifier:.preheader exact=***COULDNOTCOMPUTE*** maximum=510,
+host_source_bound,__zone_watermark_ok,,,,,__zone_watermark_ok: exact=***COULDNOTCOMPUTE*** maximum=2147483658,
+host_source_bound,__zone_watermark_ok,,,,,__zone_watermark_ok:.preheader exact=***COULDNOTCOMPUTE*** maximum=2,
+host_test,constant_loop_counts,,0,,,,256 cases x 4 functions x 2 transformations: 2048 original/transformed pairs; all eight early-exit positions and no exit
+identity,clang-18 --version,,,,,,Ubuntu clang version 18.1.3 (1ubuntu1)
+identity,llvm-config-18 --version,,,,,,18.1.3
+identity,git -C kernel rev-parse HEAD,,,,,,3fde97bea1f6caa057d169fe10f92594981e3775
+identity,L1_image_sha256,,,,,,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
