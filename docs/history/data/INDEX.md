@@ -1,8 +1,8 @@
 # Retained result records
 
-Inventory updated 2026-10-11T03:58:03.861212+00:00. 3233 entries.
+Inventory updated 2026-10-11T03:58:16.991616+00:00. 3233 entries.
 
-Recorded retained storage: 26,846,216,192 allocated bytes (25.002 GiB). Raw storage freed and recorded in this inventory: 65,607,749,632 allocated bytes (61.102 GiB).
+Recorded retained storage: 26,840,072,192 allocated bytes (24.997 GiB). Raw storage freed and recorded in this inventory: 65,613,893,632 allocated bytes (61.108 GiB).
 
 Coverage and remaining evidence limits: [review](REVIEW.md), [totals](review.csv).
 
@@ -2367,7 +2367,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | p-assembly-inputs-20261010 | 13,660,160 | 2026-10-10 | P: p-assembly-inputs-20261010 | [p-assembly-inputs-20261010.md](../../../docs/history/data/p-assembly-inputs-20261010.md) | [p-assembly-inputs-20261010.001.csv](../../../docs/history/data/p-assembly-inputs-20261010.001.csv), [p-assembly-inputs-20261010.baseline.csv](../../../docs/history/data/p-assembly-inputs-20261010.baseline.csv), [p-assembly-inputs-20261010.candidate.csv](../../../docs/history/data/p-assembly-inputs-20261010.candidate.csv), [p-assembly-inputs-20261010.stock.csv](../../../docs/history/data/p-assembly-inputs-20261010.stock.csv) | missing since prior inventory (removed outside DA) |
 | p-assembly-inputs-20261010.tar.gz | 11,055,104 | 2026-10-10 | P: p-assembly-inputs-20261010 | [p-assembly-inputs-20261010.tar.gz.md](../../../docs/history/data/p-assembly-inputs-20261010.tar.gz.md) | [p-assembly-inputs-20261010.tar.gz.001.csv](../../../docs/history/data/p-assembly-inputs-20261010.tar.gz.001.csv), [p-assembly-inputs-20261010.tar.gz.differential.csv](../../../docs/history/data/p-assembly-inputs-20261010.tar.gz.differential.csv), [p-assembly-inputs-20261010.tar.gz.stock.csv](../../../docs/history/data/p-assembly-inputs-20261010.tar.gz.stock.csv) | retained archive (younger than 24 hours) |
 | p-bitword-20261010.tar.gz | 4,145,152 | 2026-10-10 | P: p-bitword-20261010 | [p-bitword-20261010.tar.gz.md](../../../docs/history/data/p-bitword-20261010.tar.gz.md) | [p-bitword-20261010.tar.gz.001.csv](../../../docs/history/data/p-bitword-20261010.tar.gz.001.csv) | retained archive (further review retained) |
-| p-btc-20261010.tar.gz | 6,144,000 | 2026-10-10 | P: p-btc-20261010 | [p-btc-20261010.tar.gz.md](../../../docs/history/data/p-btc-20261010.tar.gz.md) | [p-btc-20261010.tar.gz.001.csv](../../../docs/history/data/p-btc-20261010.tar.gz.001.csv) | retained archive |
+| p-btc-20261010.tar.gz | 6,144,000 | 2026-10-10 | P: p-btc-20261010 | [p-btc-20261010.tar.gz.md](../../../docs/history/data/p-btc-20261010.tar.gz.md) | [p-btc-20261010.tar.gz.001.csv](../../../docs/history/data/p-btc-20261010.tar.gz.001.csv) | deleted after analysis/extract push 6d5c9483 |
 | p-bug-records-20261010 | 105,181,184 | 2026-10-10 | P: p-bug-records-20261010 | [p-bug-records-20261010.md](../../../docs/history/data/p-bug-records-20261010.md) | [p-bug-records-20261010.001.csv](../../../docs/history/data/p-bug-records-20261010.001.csv) | missing since prior inventory (removed outside DA) |
 | p-bug-records-20261010.tar.gz | 48,693,248 | 2026-10-10 | P: p-bug-records-20261010 | [p-bug-records-20261010.tar.gz.md](../../../docs/history/data/p-bug-records-20261010.tar.gz.md) | [p-bug-records-20261010.tar.gz.001.csv](../../../docs/history/data/p-bug-records-20261010.tar.gz.001.csv) | retained archive (further review retained) |
 | p-c-abi-20261010.tar.gz | 3,448,832 | 2026-10-10 | P: p-c-abi-20261010 | [p-c-abi-20261010.tar.gz.md](../../../docs/history/data/p-c-abi-20261010.tar.gz.md) | [p-c-abi-20261010.tar.gz.001.csv](../../../docs/history/data/p-c-abi-20261010.tar.gz.001.csv) | retained archive |
