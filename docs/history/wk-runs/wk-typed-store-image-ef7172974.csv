@@ -6,12 +6,15 @@ kernel_build,"""/workspaces/repository/.build/wk-typed-store-ef7172974/image""",
 jobs,4,state.json.gz
 canonical_configuration,"""/workspaces/canonical/20261006-2d3e88d9f/kernel.config""",state.json.gz
 configuration_delta,{},state.json.gz
-state,"""building""",state.json.gz
-queued,false,state.json.gz
+state,"""built""",state.json.gz
+queued,true,state.json.gz
 canonical_assets_copied,false,state.json.gz
 private_fixture_source,false,state.json.gz
 refresh,true,state.json.gz
 controller_pid,3880780,state.json.gz
+image_sha256,"""25bdda0d5955e67dae4159e0c75267857a4171f764514529fbcb37f6144decf5""",state.json.gz
+btf_sha256,"""dc948cae3a083ad2e254898d6bbb489d8d30d7a6abfe729777dd8acd8680af88""",state.json.gz
+elapsed_seconds,390.00791202299297,state.json.gz
 command_0,"[""git"", ""-C"", ""/workspaces/repository/kernel"", ""archive"", ""ef71729749fd4c67a415bb4ba023e4de1187bfba""]",commands.json.gz
 command_1,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-ef7172974/source"", ""O=/workspaces/repository/.build/wk-typed-store-ef7172974/image"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-j4"", ""olddefconfig""]",commands.json.gz
 command_2,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-ef7172974/source"", ""O=/workspaces/repository/.build/wk-typed-store-ef7172974/image"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-j4"", ""bzImage""]",commands.json.gz
