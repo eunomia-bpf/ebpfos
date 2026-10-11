@@ -1,0 +1,5 @@
+check,previous,current,selected,admitted,gains,losses,result
+observed failure,wk-assembly-222602.csv,WK 222602,,,,,KeyError: kind before repair
+legacy comparison,wk-assembly-132432.csv,WK 222602,120,10,2,0,rdmsr_safe_regs and wrmsr_safe_regs
+consecutive comparison,wk-assembly-222602.csv,WK 222602,120,10,0,0,all other columns unchanged; previous verdict equals current verdict
+host regression control,legacy and consecutive CSVs,synthetic named changes,4,2,1,1,both schemas retain named gains/losses; alias and total rows excluded

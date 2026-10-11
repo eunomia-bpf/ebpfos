@@ -10,6 +10,16 @@ The [completed negation run](../history/data/px3-negation-complement-carry-20261
 
 ## Root cause
 
+On 2026-10-11 the assembly verdict reader repeated this schema mismatch in
+the input direction: it required the historical `kind` column even though
+its own current CSV emits body rows without that column. Comparing retained
+WK `222602` with `wk-assembly-222602.csv` raised `KeyError: 'kind'` before
+writing output. The reader now accepts both formats and still filters
+non-body records in the historical mixed table. The [analysis and four-row
+CSV](../../experiments/p-asm-files/BATCH.md) retain the failed read and repaired
+120-name comparison; the host control exercises real named gains/losses and
+excludes alias/total admissions. No new KVM run or compiler gain is claimed.
+
 The field list covered case records but omitted literal setup fields. The writer's rejection is evidence of a representation mismatch after execution, not a native comparison failure. Raw `results/px3-negation-complement-carry-20261010-02/` retains the extraction notice, runner and same original archive, as documented in [the analysis](../history/data/px3-negation-complement-carry-20261010-02.md).
 
 ## Options and trade-offs

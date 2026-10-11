@@ -15,7 +15,7 @@ def extract(run, previous, output):
         checked = {row['function']: row for row in map(json.loads, stream)}
     with previous.open(newline='') as stream:
         baseline = {row['function']: row for row in csv.DictReader(stream)
-                    if row['kind'] == 'body'}
+                    if row.get('kind', 'body') == 'body'}
     fields = ['function', 'assembly_status', 'closures_blocked', 'compiled',
               'instructions', 'own_body_verdict', 'previous_own_body_verdict',
               'detail', 'raw']
