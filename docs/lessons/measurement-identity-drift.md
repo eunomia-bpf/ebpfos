@@ -4,6 +4,16 @@ Counts from different images, compiler recipes, root sets or workload windows ca
 
 ## What happened
 
+V's [type-cluster screen/CSV](../../experiments/v-verifier/TYPE-CLUSTER-SCREEN-20261011.md)
+initially expected all 42 prepared argument-ABI failures to have canonical
+source bodies. The assertion stops before publication: 41 names resolve;
+`__ebpfos_direct_varargs_device_create_with_groups` is a generated auxiliary.
+The corrected table retains all 42 WK rows but separates the 41 source
+interfaces, including one whose failure is in a later call. Raw
+`results/v-type-cluster-screen-20261011/diagnostics.tar.gz` retains the failed
+assertion and reproducer. Prepared failure counts are not source-body query
+counts; neither supplies a new admission or compiler delta.
+
 U's [nested CPU-index control/CSV](../../experiments/u-imports/cpu-finite-indices-20261011.md)
 reused a carrier path whose image had since been rebuilt without its private
 storage. Binding reported **0 matching layouts** and refused MOV/ADD before
