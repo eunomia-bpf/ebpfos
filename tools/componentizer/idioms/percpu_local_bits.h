@@ -52,7 +52,8 @@ inline bool lowerLocalBits(llvm::CallBase &call) {
           (constraint.Codes[0] == "r" || constraint.Codes[0] == "q");
       bool either = constraint.Codes.size() == 2 &&
           ((constraint.Codes[0] == "r" && (constraint.Codes[1] == "i" || constraint.Codes[1] == "e")) ||
-           (constraint.Codes[0] == "q" && constraint.Codes[1] == "i"));
+           (constraint.Codes[0] == "q" && constraint.Codes[1] == "i") ||
+           (constraint.Codes[0] == "i" && constraint.Codes[1] == "q"));
       if (!immediate && !reg && !either) return false;
       mask = value;
       if (immediate || (either && isa<ConstantInt>(value))) {
@@ -62,25 +63,27 @@ inline bool lowerLocalBits(llvm::CallBase &call) {
       } else {
         unsigned width = value->getType()->getIntegerBitWidth();
         if (width != 8 && width != 16 && width != 32 && width != 64) return false;
+        bound.reg="R12";
         bound.text = asm_lifter::registerText(12, width);
       }
     }
     ++argument; operands.push_back(std::move(bound));
   }
-  if (!output || memoryUses != 2 || !mask || argument != call.arg_size() ||
-      !mask->getType()->isIntegerTy(bits) ||
-      getKnownAlignment(memory, call.getModule()->getDataLayout(), &call).value() < bits / 8) return false;
+  if (!output || memoryUses != 2 || !mask || argument != call.arg_size()) return false;
   std::string expanded;
-  if (!asm_lifter::expand(assembly->getAsmString(), operands, expanded)) return false;
+  if (!asm_lifter::expand(assembly->getAsmString(), operands, expanded, true)) return false;
   SmallVector<MCInst, 2> instructions;
   std::unique_ptr<MCRegisterInfo> registers;
   std::unique_ptr<MCInstrInfo> info;
-  if (!asm_lifter::parse(expanded, instructions, registers, info) || instructions.size() != 1) return false;
+  if (!asm_lifter::parse(expanded, instructions, registers, info, {}, false, true) || instructions.size() != 1) return false;
   auto &instruction = instructions.front();
   StringRef opcode = info->getName(instruction.getOpcode());
   StringRef operation = opcode.starts_with("AND") ? "and" : opcode.starts_with("OR") ? "or" : "";
   std::string stem = operation.upper() + std::to_string(bits);
-  if (operation.empty() || instruction.getFlags() || instruction.getNumOperands() != 6 ||
+  bool locked = instruction.getFlags() == 0x10;
+  if (!locked && getKnownAlignment(memory,call.getModule()->getDataLayout(),&call).value()<bits/8) return false;
+  if (operation.empty() || (instruction.getFlags() && !locked) ||
+      (locked && bits > 16) || instruction.getNumOperands() != 6 ||
       (opcode != stem + "mr" && opcode != stem + "mi" && opcode != stem + "mi8" && opcode != stem + "mi32")) return false;
   auto reg = [&](unsigned i, StringRef name) {
     auto &part = instruction.getOperand(i);
@@ -92,20 +95,28 @@ inline bool lowerLocalBits(llvm::CallBase &call) {
       !instruction.getOperand(4).isReg()) return false;
   bool gs = instruction.getOperand(4).getReg();
   if (gs && !reg(4, "GS")) return false;
+  // This family takes an ordinary exact-width destination. CPU selection
+  // plus a second instruction would change the source's indivisible effect.
+  if (locked && gs) return false;
   auto &encoded = instruction.getOperand(5);
   if (encoded.isReg()) {
     StringRef name = bits == 8 ? "R12B" : bits == 16 ? "R12W" : bits == 32 ? "R12D" : "R12";
     if (!reg(5, name)) return false;
+    if (mask->getType()->getIntegerBitWidth()<bits) return false;
   } else if (!encoded.isImm() || !isa<ConstantInt>(mask) ||
-      APInt(bits, encoded.getImm()) != cast<ConstantInt>(mask)->getValue()) return false;
-  unsigned id = koperation_data::descriptorId(*call.getModule(), "local_" + operation.str() + std::to_string(bits));
+      APInt(bits, encoded.getImm()) != cast<ConstantInt>(mask)->getValue().sextOrTrunc(bits)) return false;
+  // MC validates the low register slice or narrow immediate modifier;
+  // Linux passes i32 masks to ORB. Only those decoded bits participate.
+  unsigned id = koperation_data::descriptorId(*call.getModule(),
+      (locked ? "locked_" : "local_") + operation.str() + std::to_string(bits));
   if (!id) return false;
   IRBuilder<> builder(&call); builder.SetCurrentDebugLocation(call.getDebugLoc());
   auto *selected = gs ? cpuStorageAddress(builder, memory, bits, CpuAccess::LocalRmw) : memory;
   if (!selected) return false;
   // Narrow masks use the scalar u32 ABI; the checked store span retains the
   // original byte/halfword width, including neighboring fields.
-  Value *input = bits < 32 ? builder.CreateZExt(mask, builder.getInt32Ty()) : mask;
+  Value *narrow = builder.CreateZExtOrTrunc(mask, builder.getIntNTy(bits));
+  Value *input = bits < 32 ? builder.CreateZExt(narrow, builder.getInt32Ty()) : narrow;
   // The descriptor returns i32 even for byte/halfword updates. Describe the
   // decoded memory width, not that return width, for source access checks.
   koperation_data::emitKoperation(builder, id, id, {selected, input}, 32, true, bits / 8, true);

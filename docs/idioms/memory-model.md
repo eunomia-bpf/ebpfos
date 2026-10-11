@@ -132,6 +132,14 @@ an explicit diagnostic source check repairs it. Its 1,024 separately executed
 native records match; canonical `cr4_init` only emits so far. No pointer fact
 or annotation is added; whole-image gain remains pending.
 
+[Proof/native scratch repair](../../experiments/u-imports/locked-bits-20261011.md),
+kernel **545b245f4**: local and locked bit operations now clear their scratch
+register in both proof and native emission. An LLVM clobber alone left a
+different verified value; both initialized-stack counterexamples returned
+777 before repair and zero afterward. All 20 final controls pass, with eight
+required refusals; 1,024 separate-native source effects match. No pointer fact,
+lifetime promotion or annotation is added.
+
 Typed JIT reads can yield zero where native Linux faults or exception recovery
 retains a sentinel. Valid-object differentials do not resolve that semantic
 difference. WK `001808Z` screened 4,216/20,965 potentially relevant first failures

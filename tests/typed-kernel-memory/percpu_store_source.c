@@ -8,15 +8,29 @@ struct ebpfos_percpu_store_sample {
   unsigned long full, after;
 };
 struct store_io { struct ebpfos_percpu_store_sample input, output; };
+#ifndef LOCKED_BITS_CONTROL
 struct ebpfos_percpu_store_sample ebpfos_percpu_store_sample
     __attribute__((section(".data..percpu")));
 unsigned long this_cpu_off __attribute__((section(".data..percpu")));
+#endif
 
 __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
-#ifdef REGISTER_STORE_CONTROL
+#if defined(REGISTER_STORE_CONTROL) || defined(LOCKED_BITS_CONTROL)
   // The diagnostic interface accepts NULL; the source performs its check.
   if (!io) return 0;
 #endif
+#ifdef LOCKED_BITS_CONTROL
+  // Instruction-family control: ordinary data, original Linux bit-update
+  // constraints, two exact widths, and unchanged neighboring bytes.
+  io->output=io->input;
+  asm volatile("lock orb %b1,%0":"=m"(io->output.byte):"iq"(8),"m"(io->output.byte):"memory");
+  asm volatile("lock andb %b1,%0":"=m"(io->output.byte):"iq"(-17),"m"(io->output.byte));
+  unsigned short set=(unsigned short)(io->input.before ^ 0x55);
+  unsigned short clear=(unsigned short)io->input.full;
+  asm volatile("lock orw %w1,%0":"+m"(io->output.half):"r"(set):"memory");
+  asm volatile("lock andw %w1,%0":"+m"(io->output.half):"r"(clear));
+  return io->output.byte + io->output.half + io->output.word;
+#else
   unsigned long delta;
   asm volatile("movq %%gs:%1,%0":"=r"(delta):"m"(this_cpu_off));
   struct ebpfos_percpu_store_sample *selected =
@@ -49,4 +63,5 @@ __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
   io->output.full=observe->full;
   io->output.after=observe->after;
   return io->output.byte + io->output.half + io->output.word;
+#endif
 }

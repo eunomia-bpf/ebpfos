@@ -131,6 +131,9 @@ struct Bind : PassInfoMixin<Bind> {
     for (unsigned bits : {8u, 16u, 32u, 64u}) for (StringRef operation : {"and", "or"})
       abis.emplace("local_" + operation.str() + std::to_string(bits),
           "u32(u" + std::to_string(bits) + "*,u" + std::to_string(bits < 32 ? 32 : bits) + ")");
+    for (unsigned bits : {8u,16u}) for (StringRef operation : {"and","or"})
+      abis.emplace("locked_"+operation.str()+std::to_string(bits),
+          "u32(u"+std::to_string(bits)+"*,u32)");
     for (unsigned bits : {8u, 16u, 32u, 64u})
       abis.emplace("fault_mov"+std::to_string(bits),"u64(u64,u64*,u32*)");
     for (unsigned destination : {16U,32U,64U}) for (unsigned source : {8U,16U})

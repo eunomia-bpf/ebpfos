@@ -3,6 +3,7 @@
 #include "../btf_image.h"
 #include "percpu_symbol_types.h"
 #include "percpu_store_footprint.h"
+#include "locked_bits_footprint.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -489,6 +490,9 @@ int main(int argc,char **argv) {
       } else if (auto *transfer=dyn_cast<MemIntrinsic>(&instruction)) destination=transfer->getRawDest();
       else if (auto store=ebpfos::percpuStoreFootprint(instruction,image)) {
         destination=store->first;value=store->second;sourceBytes=store->bytes;isVolatile=true;
+      } else if (auto bits=ebpfos::lockedBitsFootprint(instruction,image)) {
+        destination=bits->address;value=bits->mask;sourceBytes=bits->bytes;
+        atomic=true;isVolatile=true;
       }
       if (!destination) continue;
       unsigned bytes=0,root=0;int argument=-1;int64_t offset=0;

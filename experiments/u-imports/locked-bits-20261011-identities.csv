@@ -1,0 +1,12 @@
+artifact,sha256,path,scope
+candidate_image,3396fb37b1531d19d19fe8947961d4daed60b404a9d7e26cfabeaf3b67b9f37b,/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage,actual executed artifact
+candidate_btf,3b49a81fff61407023500d4eb9edb35384593a4ff072b642a8eb1d57507b940e,/workspaces/repository/.build/u-percpu-symbols/kernel/vmlinux,actual executed artifact
+config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,/workspaces/repository/.build/u-percpu-symbols/kernel/.config,actual executed artifact
+canonical_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,actual executed artifact
+canonical_ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,actual executed artifact
+libbpf,c2084c568bad95429db07ee15747ba2f1b7086208137b293eefb5662ea5fb9db,/workspaces/repository/.build/u-locked-byte/libbpf/libbpf.a,actual executed artifact
+baseline_bindings,398948971a10254c4cb55a89d256f50008edb10973cf6514f773e7b52224f063,.build/u-gs-register/tools/bindings.so,host compilation
+candidate_bindings,417c9d20167e956b0160693f0cd25cfb23235f3995866c5a3d08eed0fc1b7b9d,.build/u-locked-byte/tools/bindings.so,host compilation
+candidate_assembly,8a78cecd85ffccb72df18e4b9f3fd9336bea648e0f409d436efa7fe377905b65,.build/u-locked-byte/tools/assembly.so,host compilation
+kernel_base,9aa2fda47,kernel,"image built on base with owned changes, no private fixture"
+kernel_landing,545b245f4,kernel,"image built on base with owned changes, no private fixture"

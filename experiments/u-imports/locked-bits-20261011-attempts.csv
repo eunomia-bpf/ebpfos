@@ -1,0 +1,8 @@
+attempt,cases,failures,finding,raw
+initial,16,1,privileged uninitialized-read expectation wrong; never executed,results/u-locked-bits-20261011/candidate/matrix.txt.gz
+stack-policy,18,0,ordinary privileged stock read also admits; outside stack rejects,results/u-locked-bits-20261011/stack-policy/candidate/matrix.txt.gz
+scratch-before,19,1,proof r3 != native r3; locked returned 777,results/u-locked-bits-20261011/scratch-before
+scratch-local-before,unmeasured,setup,missing sysfs BTF; no verifier claim,results/u-locked-bits-20261011/scratch-local-before
+scratch-local-before-sysfs,20,2,local and locked return 777 despite proof modeled updated r3,results/u-locked-bits-20261011/scratch-local-before-sysfs
+selected-load,3,unmeasured,"libbpf ENOENT for real unresolved callees, no body verdict",results/u-locked-bits-20261011/selected-load
+r3-state,20,0,10 valid/2 privileged diagnostic admits; 8 refusals; both scratch returns zero,results/u-locked-bits-20261011/r3-state

@@ -1,0 +1,7 @@
+canonical_id,function,arm,compiled,stage,message,load_scope
+12640,free_to_partial_list,baseline,False,assembly-requirements,error: unlowered x86 assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding in free_to_partial_list,standalone object lacks real callee binding; WK admission pending
+12640,free_to_partial_list,candidate,True,compiled,,standalone object lacks real callee binding; WK admission pending
+10780,uprobe_munmap,baseline,False,assembly-requirements,error: unlowered x86 assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding in uprobe_munmap at line 2148011132,standalone object lacks real callee binding; WK admission pending
+10780,uprobe_munmap,candidate,True,compiled,,standalone object lacks real callee binding; WK admission pending
+11440,shmem_lock,baseline,False,assembly-requirements,error: unlowered x86 assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding in shmem_lock,standalone object lacks real callee binding; WK admission pending
+11440,shmem_lock,candidate,True,compiled,,standalone object lacks real callee binding; WK admission pending

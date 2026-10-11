@@ -1,0 +1,22 @@
+case,admitted,expected,errno,scope,verifier_message,raw
+stack_and8,1,1,0,load-only,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/u-locked-bits-20261011/r3-state/candidate/stack_and8.verifier.gz
+typed_and8,1,1,0,never executed kernel-object load,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/u-locked-bits-20261011/r3-state/candidate/typed_and8.verifier.gz
+stack_or8,1,1,0,load-only,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/u-locked-bits-20261011/r3-state/candidate/stack_or8.verifier.gz
+typed_or8,1,1,0,never executed kernel-object load,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/u-locked-bits-20261011/r3-state/candidate/typed_or8.verifier.gz
+stack_and16,1,1,0,load-only,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/u-locked-bits-20261011/r3-state/candidate/stack_and16.verifier.gz
+typed_and16,1,1,0,never executed kernel-object load,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/u-locked-bits-20261011/r3-state/candidate/typed_and16.verifier.gz
+stack_or16,1,1,0,load-only,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/u-locked-bits-20261011/r3-state/candidate/stack_or16.verifier.gz
+typed_or16,1,1,0,never executed kernel-object load,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/u-locked-bits-20261011/r3-state/candidate/typed_or16.verifier.gz
+missing_field,0,0,13,load-only,pointer store: field authority missing for func#0 type=36872 off=0 size=1,results/u-locked-bits-20261011/r3-state/candidate/missing_field.verifier.gz
+another_function_authority,0,0,13,load-only,pointer store: field authority missing for func#0 type=36872 off=0 size=1,results/u-locked-bits-20261011/r3-state/candidate/another_function_authority.verifier.gz
+scalar_destination,0,0,13,load-only,R1 invalid mem access 'scalar',results/u-locked-bits-20261011/r3-state/candidate/scalar_destination.verifier.gz
+readonly_scalar,0,0,13,load-only,R1 cannot write into rdonly_mem,results/u-locked-bits-20261011/r3-state/candidate/readonly_scalar.verifier.gz
+outside_object,0,0,13,load-only,access beyond struct kernel_cpustat at off 80 size 1,results/u-locked-bits-20261011/r3-state/candidate/outside_object.verifier.gz
+partial_pointer,0,0,13,load-only,cannot access ptr member mynode with moff 32 in struct rcu_data with off 32 size 1,results/u-locked-bits-20261011/r3-state/candidate/partial_pointer.verifier.gz
+wrong_payload,0,0,22,load-only,payload rejected EINVAL before instruction verification,results/u-locked-bits-20261011/r3-state/candidate/wrong_payload.verifier.gz
+privileged_uninitialized_read,1,1,0,"privileged diagnostic, never executed",processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/u-locked-bits-20261011/r3-state/candidate/privileged_uninitialized_read.verifier.gz
+stock_uninitialized_read,1,1,0,"privileged diagnostic, never executed",processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/u-locked-bits-20261011/r3-state/candidate/stock_uninitialized_read.verifier.gz
+outside_stack,0,0,13,load-only,invalid read from stack R1 off=-513 size=1,results/u-locked-bits-20261011/r3-state/candidate/outside_stack.verifier.gz
+scratch_native,1,1,0,stack-only scratch execution,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/u-locked-bits-20261011/r3-state/candidate/scratch_native.verifier.gz
+scratch_native_local,1,1,0,stack-only scratch execution,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/u-locked-bits-20261011/r3-state/candidate/scratch_native_local.verifier.gz
+source_global,1,1,0,separate-native differential,Func#1 is safe for any args; 91 processed instructions,results/u-locked-bits-20261011/r3-state/candidate/source.verifier.gz

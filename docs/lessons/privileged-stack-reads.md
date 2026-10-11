@@ -4,6 +4,14 @@ Passing stock admission under privilege can permit behaviors that another load c
 
 ## What happened
 
+The October 11 [locked-bit control and attempts CSV](../../experiments/u-imports/locked-bits-20261011.md)
+repeats this trap: the first matrix expected an in-frame uninitialized byte
+read to reject, but both the KOperation proof and ordinary BPF read admit
+under the actual privileged load. Neither indeterminate read executes.
+An out-of-frame read at -513 rejects. The corrected expectation records stock
+behavior without changing semantics/budgets or treating admission as source
+initialization. Raw: `results/u-locked-bits-20261011/{stack-policy,r3-state}/`.
+
 [574e3516](https://github.com/eunomia-bpf/ebpfos/commit/574e3516) records the CAP_PERFMON uninitialized-stack observation preserved in the original index. The [V round archive](../history/2026-10-10-v-verifier-rounds.md) retains actual load contexts and failures. This lesson is scoped to that kernel/privilege configuration; it is not a claim that all programs or kernels admit such reads.
 
 ## Root cause

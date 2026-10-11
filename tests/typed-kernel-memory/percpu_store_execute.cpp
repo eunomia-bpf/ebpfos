@@ -31,6 +31,7 @@ static int prepare(bpf_program *,bpf_prog_load_opts *opts,long cookie) {
 int main(int argc,char **argv) {
   unsigned key=0,errors=0;
 #ifdef NATIVE_ORACLE
+#ifndef LOCKED_BITS_CONTROL
   uintptr_t start=std::min(uintptr_t(ebpfos_percpu_store_sample),uintptr_t(this_cpu_off));
   uintptr_t end=std::max(uintptr_t(ebpfos_percpu_store_sample)+32,uintptr_t(this_cpu_off)+8);
   auto *shadow=static_cast<unsigned char *>(calloc(1,end-start));
@@ -38,6 +39,7 @@ int main(int argc,char **argv) {
   uintptr_t delta=uintptr_t(shadow)-start;
   memcpy(shadow+uintptr_t(this_cpu_off)-start,&delta,8);
   if(syscall(SYS_arch_prctl,ARCH_SET_GS,delta))return 3;
+#endif
 #else
   if(argc!=3)return 2;
   FieldLoad fields;
@@ -88,7 +90,15 @@ int main(int argc,char **argv) {
       memcpy(io,frame+176,64);
 #endif
       unsigned char expected[32];memcpy(expected,io,32);
-#ifdef REGISTER_STORE_CONTROL
+#ifdef LOCKED_BITS_CONTROL
+      expected[8]=(expected[8]|8)&~16;
+      uint64_t set,clear;uint16_t half;
+      memcpy(&set,io,8);set^=0x55;memcpy(&clear,io+16,8);memcpy(&half,io+10,2);
+      half=(half|static_cast<uint16_t>(set))&static_cast<uint16_t>(clear);
+      memcpy(expected+10,&half,2);
+      uint32_t word;memcpy(&word,io+12,4);
+      unsigned expectedAnswer=expected[8]+half+word;
+#elif defined(REGISTER_STORE_CONTROL)
       uint64_t full;memcpy(&full,io,8);full^=0x55;
       expected[8]=static_cast<unsigned char>(full);
       uint16_t half=full;uint32_t word=full;
