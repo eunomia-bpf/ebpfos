@@ -123,3 +123,11 @@ containing WK run before replacing the published whole-image loss.
 ## Related lessons
 
 [Stack atomic range loss](stack-atomic-range-loss.md), [pointer round-trip origin](pointer-roundtrip-origin.md), [source alignment versus verifier storage](source-alignment-versus-verifier-storage.md).
+
+The October 11 [argument-selector control/CSV](../../experiments/v-verifier/FINITE-SYMBOL-RESULTS-20261011.md)
+recurs at a source pointer/NULL input select: LLVM emits a scalar mask AND a
+map-value pointer, rejected before any eBPF cases execute. The final generic
+control obtains its nullable/aliased inputs from the existing four-way producer;
+8,192 separate native/eBPF pairs match. This isolates result argument decoding
+and does not repair arbitrary pointer selects. Both attempts are retained in
+`results/v-argument-symbol-results-20261011.tar.gz`.

@@ -8,8 +8,8 @@
 #include "llvm/IR/Operator.h"
 
 namespace ebpfos {
-// A finite choice of fixed source symbol addresses is a physical scalar result ABI.
-// Decode it at every direct caller using those same symbols and byte offsets;
+// A finite choice of source argument or fixed symbol addresses is a scalar result ABI.
+// Decode at every direct caller using the same actual arguments/symbol offsets;
 // never convert the selector to an address or infer a pointee from its bits.
 inline unsigned lowerFiniteSymbolResults(llvm::Module &module) {
   using namespace llvm;
@@ -45,10 +45,27 @@ inline unsigned lowerFiniteSymbolResults(llvm::Module &module) {
           auto *call=dyn_cast<CallBase>(&instruction);return call && call->isMustTailCall();
         }))continue;
     SmallVector<ReturnInst *,8> returns;
-    SmallVector<Constant *,16> symbols;
+    SmallVector<Value *,16> symbols;
     SmallPtrSet<Value *,32> seen;
     auto inspect=[&](auto &&self,Value *value)->bool {
       if(!seen.insert(value).second)return true;
+      if(auto *argument=dyn_cast<Argument>(value)) {
+        // Decode the original actual argument at the caller. This does not
+        // rebuild an address or add trust, extent, nullability or write facts.
+        // Byval/sret and other special input storage have separate ABIs.
+        if(argument->getParent()!=old || !argument->getType()->isPointerTy() ||
+            argument->getType()->getPointerAddressSpace() || argument->hasByValAttr() ||
+            argument->hasStructRetAttr() || argument->hasInAllocaAttr() ||
+            argument->hasPreallocatedAttr() || any_of(calls,[&](CallInst *call) {
+              unsigned index=argument->getArgNo();
+              return call->paramHasAttr(index,Attribute::ByVal) ||
+                  call->paramHasAttr(index,Attribute::StructRet) ||
+                  call->paramHasAttr(index,Attribute::InAlloca) ||
+                  call->paramHasAttr(index,Attribute::Preallocated);
+            }))return false;
+        if(!is_contained(symbols,value))symbols.push_back(value);
+        return true;
+      }
       if(auto *constant=dyn_cast<Constant>(value)) {
         if(!isa<ConstantPointerNull>(constant)) {
           APInt offset(64,0);
@@ -121,13 +138,16 @@ inline unsigned lowerFiniteSymbolResults(llvm::Module &module) {
     if(!next->getMetadata("ebpfos.source.value-abi"))
       next->setMetadata("ebpfos.source.value-abi",MDNode::get(module.getContext(),{scope->getType()}));
     // The decoder order is part of the separately extracted call ABI. Symbol
-    // names and exact byte offsets survive extraction without retaining an
+    // indices, names and byte offsets survive extraction without retaining an
     // otherwise unused global just for metadata.
     std::string convention;raw_string_ostream descriptor(convention);
-    for(Constant *symbol:symbols) {
+    for(Value *symbol:symbols) {
+      if(auto *argument=dyn_cast<Argument>(symbol)) {
+        descriptor<<"A"<<argument->getArgNo()<<';';continue;
+      }
       if(isa<ConstantPointerNull>(symbol)) {descriptor<<"N;";continue;}
       APInt offset(64,0);
-      auto *root=cast<GlobalVariable>(symbol->stripAndAccumulateConstantOffsets(layout,offset,false));
+      auto *root=cast<GlobalVariable>(cast<Constant>(symbol)->stripAndAccumulateConstantOffsets(layout,offset,false));
       descriptor<<root->getName().size()<<':'<<root->getName()<<':'<<offset.getZExtValue()<<';';
     }
     next->addFnAttr("ebpfos.symbol.results",descriptor.str());
@@ -152,12 +172,16 @@ inline unsigned lowerFiniteSymbolResults(llvm::Module &module) {
       auto *replacement=builder.CreateCall(next,values,"symbol.result");
       replacement->setCallingConv(call->getCallingConv());
       replacement->setAttributes(attributes(call->getAttributes()));replacement->copyMetadata(*call);
-      // Every scalar result decodes to one of the original source constants.
+      // Every result decodes to the same source constant or actual argument.
       // No range promise or arbitrary integer-address conversion is required.
-      Value *pointer=symbols[0];
+      auto decode=[&](Value *symbol)->Value * {
+        if(auto *argument=dyn_cast<Argument>(symbol))return values[argument->getArgNo()];
+        return symbol;
+      };
+      Value *pointer=decode(symbols[0]);
       for(unsigned i=1;i<symbols.size();++i)
         pointer=builder.CreateSelect(builder.CreateICmpEQ(replacement,builder.getInt32(i)),
-            symbols[i],pointer,"symbol.view");
+            decode(symbols[i]),pointer,"symbol.view");
       call->replaceAllUsesWith(pointer);call->eraseFromParent();
     }
     assert(old->use_empty());old->eraseFromParent();++changed;

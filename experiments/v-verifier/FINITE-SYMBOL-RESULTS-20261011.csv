@@ -106,3 +106,34 @@ mutable host control,unit_link_checks,true,boolean,results/v-mutable-symbol-resu
 mutable host control,kvm_execution,false,boolean,results/v-mutable-symbol-results-20261011/host-final/summary.json
 mutable raw archive,sha256,6f6cc36ac292bbc3fe3c366a72e8e1fc3e84a3ac16e5b09b766d521a9d71586c,sha256,results/v-mutable-symbol-results-20261011.tar.gz
 mutable raw archive,compressed_bytes,4198058,bytes,results/v-mutable-symbol-results-20261011.tar.gz
+scalar_reg_for_stack,WK_115921_id,9524,function id,results/v-argument-symbol-results-20261011/wk-row.json
+scalar_reg_for_stack,canonical_source_unit_id,9521,function id,results/v-argument-symbol-results-20261011/scoped/commands.json
+scalar_reg_for_stack,WK_115921_own_admitted,0,boolean,results/v-argument-symbol-results-20261011/wk-row.json
+scalar_reg_for_stack,WK_115921_rejection,At subprogram exit the register R0 is not a scalar value (map_value),message,results/v-argument-symbol-results-20261011/wk-row.json
+scalar_reg_for_stack,WK_blocking_callees,0,functions,results/v-argument-symbol-results-20261011/wk-row.json
+scalar_reg_for_stack,WK_blocking_dependencies,0,dependencies,results/v-argument-symbol-results-20261011/wk-row.json
+scalar_reg_for_stack,finite_argument_symbol_choices,3,choices,results/v-argument-symbol-results-20261011/scoped/commands.json
+scalar_reg_for_stack,baseline_changed,0,functions,results/v-argument-symbol-results-20261011/scoped/commands.json
+scalar_reg_for_stack,candidate_changed,1,functions,results/v-argument-symbol-results-20261011/scoped/commands.json
+scalar_reg_for_stack,baseline_object_emitted,1,boolean,results/v-argument-symbol-results-20261011/scoped/commands.json
+scalar_reg_for_stack,candidate_object_emitted,1,boolean,results/v-argument-symbol-results-20261011/scoped/commands.json
+argument-symbol result ABI,containing_WK_admission_delta,pending,functions,results/v-argument-symbol-results-20261011/wk-row.json
+argument KVM differential,paired_cases,8192,pairs,results/v-argument-symbol-results-20261011/key-comparison.json
+argument KVM differential,differences,0,pairs,results/v-argument-symbol-results-20261011/key-comparison.json
+argument KVM differential,distinct_six_word_tuples,5378,value,results/v-argument-symbol-results-20261011/key-comparison.json
+argument KVM differential,image_sha256,771929831cd8cc1fc56c16ba05817365b7571be914a2a869861559c1087a458c,value,results/v-argument-symbol-results-20261011/key-comparison.json
+argument KVM differential,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,value,results/v-argument-symbol-results-20261011/key-comparison.json
+argument KVM differential,independent_global_safe,1,boolean,results/v-argument-symbol-results-20261011/differential-final/stock-verifier.log
+argument KVM differential,verifier_processed_instructions,60522,instructions,results/v-argument-symbol-results-20261011/differential-final/stock-verifier.log
+first argument KVM attempt,native_cases,8192,cases,results/v-argument-symbol-results-20261011/differential/native-kvm.log
+first argument KVM attempt,bpf_cases,0,cases,results/v-argument-symbol-results-20261011/differential/bpf-kvm.log
+first argument KVM attempt,rejection,R9 bitwise operator &= on pointer prohibited,message,results/v-argument-symbol-results-20261011/differential/stock-verifier.log
+argument host controls,host_pairs,8192,pairs,results/v-argument-symbol-results-20261011/host-verified/commands.json
+argument host controls,host_mismatches,0,pairs,results/v-argument-symbol-results-20261011/host-verified/commands.json
+argument host controls,prepared_host_pairs,8192,pairs,results/v-argument-symbol-results-20261011/host-verified/commands.json
+argument host controls,decoder_link_checks,9,outcomes,results/v-argument-symbol-results-20261011/host-verified/commands.json
+argument host controls,copied_formal_storage_excluded,1,boolean,results/v-argument-symbol-results-20261011/host-verified/commands.json
+argument host controls,copied_callsite_storage_excluded,1,boolean,results/v-argument-symbol-results-20261011/host-verified/commands.json
+argument host controls,final_prepared_byte_identical_to_KVM,1,boolean,results/v-argument-symbol-results-20261011/final-tools.json
+scalar_reg_for_stack,final_output_byte_identical,1,boolean,results/v-argument-symbol-results-20261011/scoped/verification.json
+argument evidence,raw_archive_sha256,e3915edb55fc42820188e095d02889e096b4272a75b8f701b68e99904ee59047,sha256,results/v-argument-symbol-results-20261011.tar.gz

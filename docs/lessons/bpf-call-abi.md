@@ -175,3 +175,15 @@ including writes through the decoded address. Separate-unit checks first
 reject duplicate mutable definitions, then pass with one storage owner and
 reject mismatched decoder orders. Raw:
 `results/v-mutable-symbol-results-20261011.tar.gz`; WK gain is pending.
+
+The [argument-selector extension/CSV](../../experiments/v-verifier/FINITE-SYMBOL-RESULTS-20261011.md)
+records original argument indices in that same exact decoder ABI. A caller must
+reuse its actual argument, not reconstruct a pointer from selector bits. LLVM
+accepts a `byval` call-site attribute even when the formal lacks it: the verified
+negative IR demonstrates why both formal and call-site copied storage must
+exclude this extension. Complete prepared host execution agrees across 8,192
+inputs; nine separately extracted decoder checks pass. The representative
+separate native/eBPF KVM comparison matches 8,192 pairs with NULL, aliases,
+offset arguments and decoded writes. Raw:
+`results/v-argument-symbol-results-20261011.tar.gz`; actual Linux admission is
+still WK's pending measurement.
