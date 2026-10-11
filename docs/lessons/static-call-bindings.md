@@ -12,6 +12,16 @@ The earlier October 2 02:21 UTC [typed trampoline audit](https://github.com/euno
 
 The earlier [2026-10-03–04 I archive](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md), Steps 5–6, already showed why the current key matters. Fifteen canonical static sites retained broad matching-type candidate sets because updates were unresolved. A host key changed between two installed targets; the KVM fixture read the real `pv_steal_clock` key and rejected an unmatched target, without changing that Linux key. Extraction also dropped the named adapter inventory, so the repair transported reachable adapter metadata on call instructions. Inserting adapters before extraction shifted numeric selection IDs in an excluded failed run. Raw: `results/i-indirect-20261003/{invalid-static-ids,fixture-static-final-kvm,step5}/` and `results/i-indirect-20261004/fixture-extracted-query-kvm/`. Historical native-key reads/imports are retired; current compiled bindings still need complete source update flows.
 
+The source-span recurrence was published on 2026-10-11 in
+[89cc593b](https://github.com/eunomia-bpf/ebpfos/commit/89cc593bcf1769b85d6ff9f002608dea71bfd560).
+Its [analysis and key CSV](../../experiments/sc-static-calls/CORE-REGISTRATION-SPANS-20261010.md)
+retain both unresolved unregistration writes in canonical and WK `181917`
+prepared IR. The two-body query does not reconstruct the unavailable
+`__switch_to_asm` effects, unknown binding updates or other private callers.
+Thirty queried writes per input are a diagnostic scope, not thirty resolved
+permissions or a new whole-image census. Raw:
+`results/sc-core-registration-spans-20261010a.tar.gz`.
+
 ## Root cause
 
 Inference: source-byte availability was conflated with target-set closure. A trampoline’s initial jump cannot encode future registered callbacks.
@@ -30,6 +40,18 @@ scheduler effects and unresolved updates. No compiler or KVM gain is claimed.
 Compiling eight-byte stubs is cheap but preserves only the current target and obscures type/update semantics. Treating every prototype-compatible function as a target is conservative but can explode closure size and include impossible edges. Binding analysis over definitions, updates and registrations takes effort, preserves Linux’s mutable-call behavior, and allows direct calls for single targets. It fits P5/P6 and still requires every actual target to be stock-verified.
 
 Using the initial iterator's coarse prototype is a useful ABI screening step, but treating that agreement as a completed binding would omit Linux's later probe registration and context requirements. Following the existing update/RCU protocol in compiled code costs compiler/runtime work and keeps the actual callable contract; moving tracepoint policy into a native KOperation would violate today's single-instruction substrate. The static audit measured neither call latency nor a performance benefit from either choice. [October 2 limits](https://github.com/eunomia-bpf/ebpfos/blob/cd0842b21d1895c0b0003989121d3c0f4bc4b61f/experiments/p-planner/module-machine/typed-summary.md), [current mutable bindings and KOperations](../design.md).
+
+Inference from the [registration-span query](../../experiments/sc-static-calls/CORE-REGISTRATION-SPANS-20261010.md):
+leaving the two writes unresolved costs closure progress but avoids inventing
+an allocation/index relation. Following surviving/deleted probe counts
+across the two source loops could recover that relation at compiler-analysis
+effort; the allocator attribute and an isolated NULL guard cannot do it.
+Masking the output index or selecting an assumed private caller would make
+the proof simpler while changing or omitting source behavior. The chosen
+diagnostic retains the unknown writes and open target sets. It adds no
+compiler rule or stock permission, and measures no direct-call or runtime
+performance benefit. Source-complete effect analysis and typed mutable
+bindings still must fit [Design P2/P3/P4/P5/P6](../design.md#required-properties).
 
 ## Decision and rule location
 

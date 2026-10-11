@@ -1,5 +1,17 @@
 # Typed PTE bits do not prove a live permitted mapping
 
+A permitted full-width write to a PTE object does not prove that its integer
+bits name a live physical page with the right mapping permissions. Likewise,
+a fence after changing those bits does not establish that a CPU uses the new
+translation. The [native and load-only controls](../../experiments/proto/page-table-typed-update/analysis.md)
+separate these obligations from ordinary field bounds and write authority.
+
+## What happened
+
+On 2026-10-10, [f8e0bb13](https://github.com/eunomia-bpf/ebpfos/commit/f8e0bb137913c04e0a35114de0f1d7b77889dee0)
+published the attempts below. The first failed before KVM; the successful
+retry preserved the intended volatile field store and ran two distinct guests.
+
 The [PTE/TLB prototype](../../experiments/proto/page-table-typed-update/README.md),
 [analysis](../../experiments/proto/page-table-typed-update/analysis.md) and
 [CSV](../../experiments/proto/page-table-typed-update/measurements.csv) cite
@@ -19,6 +31,8 @@ fentry, admits with a scalar address in syscall context; no typed invalidation
 operation or compiled MM execution follows. Image matches U's published
 `094d11884` cohort and its private fixture; verifier budgets remain unchanged.
 
+## Root cause
+
 The PTE's field is an integer, not a BTF pointer field to a physical page.
 Inference: the approved generic pointer-store checks do not establish its PFN
 lifetime, permissible mapping, source ownership, virtual-address association
@@ -36,7 +50,50 @@ landed type rule's lack of mapping proof. Whole-window medians are 572/902
 assembly and 594/902 compiled ticks without/with flush; no core-cycle, BPF,
 remote completion or reclamation cost is established.
 
+## Options and trade-offs
+
+Inference from the [seven load verdicts and local remapping matrix](../../experiments/proto/page-table-typed-update/analysis.md):
+checking typed field bounds and per-function authority is necessary but
+cannot interpret a scalar PFN as a live page reference. Preserving Linux's
+compiled allocation, mapping locks, page references and shootdown protocol
+keeps its actual behavior, with substantial compiler/context proof work still
+open. Treating PTE permission as sufficient is simpler but leaves the observed
+unproved value 7 admitted; that program remains load-only. An arbitrary
+mask or inserted guard would change the source behavior and would not supply
+the missing ownership and lifetime relation.
+
+Keeping each machine operation visible fits the
+[single-instruction boundary](../design.md#required-properties); wrapping a
+native update-and-flush protocol into one operation would hide Linux policy.
+The existing scalar-address INVLPG service demonstrates context eligibility
+only: its syscall admission supplies neither a typed end-state operation nor
+permission to use it from fentry. Changing service registration to bypass
+that rejection would leave the entry contract unresolved. The measured
+native windows include restoration, invalidations, accesses and calls, so
+they do not compare the cost of these future compiled options. Neither the
+approved memory rule nor this pilot establishes a complete MM representation.
+
+## Decision and rule location
+
 [Design P1/P3/P4/P7/P8](../design.md) owns policy-free machine operations and
 faithful compiled MM; [approved memory model](../idioms/memory-model.md) owns
 typed stores. This lesson adds no rule or second verifier extension. Mapping
 proof, exact entry eligibility and complete MM execution remain open.
+
+## Notice it early
+
+Pair a permitted field store with a load-only unproved mapping value, missing
+authority and out-of-bounds negatives; do not execute the unproved mapping.
+Inspect the actual entry context before attributing a refused operation to
+its pointer type. For a native remapping control with privately owned live
+pages, compare the physical destination before and after invalidation and
+restore the original mapping. The [retained matrix](../../experiments/proto/page-table-typed-update/measurements.csv)
+shows why updated PTE bytes and a successful read are insufficient. Local
+success leaves remote completion and reclamation to separate evidence.
+
+## Related lessons
+
+[Fence versus TLB invalidation](pte-fence-versus-tlb-invalidation.md),
+[typed memory obligations](typed-memory-model.md),
+[execution context](execution-context.md), and
+[suspended task state](task-switch-suspended-frame-proof.md).
