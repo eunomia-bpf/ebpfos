@@ -1,7 +1,8 @@
 # Assembly batch
 
-Completed WK `162136`: **13,964/20,965 compiled; 2,910 own-body admitted;
-2,699 closure-complete**. Scoped results below have no attributed full-run gain.
+Completed WK `222602`: **14,198/20,965 compiled; 2,958 own-body admitted;
+2,737 closure-complete**. Assembly auxiliaries below are outside that original
+IR-body denominator; full-run changes have no per-rule attribution.
 Execution rows compare native/BPF separately in KVM. Retired CPU arrays violate design;
 U owns routing.
 
@@ -13,6 +14,7 @@ input, raw result, compiler rule or admission count changed.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| Completed WK `222602`: configured MC bindings over all 120 selected extents | **Two additional independently admitted assembly bodies**, `rdmsr_safe_regs` and `wrmsr_safe_regs`; no losses versus the earlier eight. **35 definitions/47 aliases/38 unavailable; 32 compiled, 10 admitted, 5 rejected, 17 not checked, 3 not compiled** | Existing RDMSR/WRMSR families each retain **1,024/1,024** separate native/BPF KVM matches, including fault recovery. No new differential execution |
 | Withheld private-frame columns: forward local loads, separate the constant tail, partition strided word storage | **0 gains.** SHA RORX private storage falls 536→256 bytes; spills 66→68. Both compiler arms still exceed the 512-byte BPF stack limit | Host compiler diagnostics only; no retained rule, stock load or differential execution |
 | Rebind existing MC rules against WK's clean typed-store image `094d11884` | **0 new, 0 lost scoped admissions.** All 120 retain **35 definitions/47 aliases/38 unavailable**, five caller variants; ten affected definitions retain eight compiled and two independently admitted safe-MSR bodies | Fresh two-vCPU KVM load only. Existing RDMSR/WRMSR families each retain 1,024 separate native/BPF matches; no new differential execution |
 | Completed WK `162136` checks of all selected assembly bodies | **0 new admissions, 0 losses** versus the eight named admissions in the retained WK `132432` extract. 120 selected: 29 lifted/47 aliases/44 unavailable; **28/29 compile, 8 admitted, 5 rejected, 15 not checked, 1 not compiled**. SHA-RORX retains the 512-byte stack failure | Existing family evidence below; no new execution or compiler rule |
@@ -26,6 +28,25 @@ input, raw result, compiler rule or admission count changed.
 | Withheld VPSHUFB trials: shared IR helper; constant-mask byte selection/BSWAP | **0 gains.** SHA RORX still exceeds 512 bytes; spills 66 → 106/97/95. All-120 MC counts unchanged: 29 definitions/47 aliases/44 unavailable | No execution or retained rule; scoped scheduling checks also fail (65–67 spills) |
 | Withheld SIMD representation trials: packed XOR/OR; paired memory words | **0 compiled or admitted gains.** SHA RORX still exceeds the 512-byte stack limit; spill slots 66 → 78 and 66 → 72. Both all-120 MC runs retain 29 definitions/47 aliases/44 unavailable, no lost definitions | No execution: neither trial is published as a product rule |
 | Residual diagnostics retain the object decoder's refusal when assembler byte directives produce no recording-parser instructions | **0.** Two original failures now name `TPAUSE` and `XSHA256`; their instruction effects still need lowerings. The TPAUSE hub blocks 8,565 compiled closures in WK `110731` (overlapping count) | Diagnostic-only: seven host methods pass, including encoded opcodes, truncated bytes and unknown entry state. Both originals' intermediate IR is byte-identical; no new instruction semantics or KVM execution |
+
+[WK assembly CSV](wk-assembly-222602.csv) joins the completed
+`results/wk-20261010T222602Z/{assembly-report.json,auxiliary-functions.jsonl}.gz`
+with the earlier eight named admissions in `wk-assembly-132432.csv`, using
+[wk-verdicts.py](wk-verdicts.py). All 120 names remain selected. SHA-RORX still
+exceeds the backend stack limit; two REP tuples need a physical return ABI.
+Five crypto bodies reject nullable-pointer arithmetic (V); fifteen bodies
+lack sized reference prototypes (V), two lack compiled callees (SC).
+The two safe-MSR register-array bodies are now admitted by WK's actual L1
+`094d11884` image (SHA256 prefix `2c01257669ea`), which includes the approved
+generic typed-pointer-store checks; limits unchanged. Existing differential
+[RDMSR](../../docs/history/data/p-rdmsr-20261009.tar.gz.md) and
+[WRMSR](../../docs/history/data/p-wrmsr-20261009.tar.gz.md) tests cover the
+instruction family, not execution of these original bodies. No separate
+compiler/guest run or new raw directory. Latest completed WK has no admission
+losses; four newly uncompiled P bodies stop at TRAP, without a P rule change.
+Core `sized_strscpy` now compiles (99 instructions) and rejects nullable-pointer
+arithmetic (V); `_copy_from_user` still requires STAC's user-access context,
+while nofault/read-valid retain U's segmented-memory binding requirement.
 
 [Private-frame CSV](private-frame-columns-20261010.csv), raw
 `results/p-private-frame-columns-20261010/` (compressed as
