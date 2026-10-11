@@ -6,7 +6,7 @@ Delta versus `052645Z`: **+1188 compiled / +9 own-body / +6 closure**; gains/los
 
 Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `29ff660fa443` KVM, limits unchanged. Own-body admission is this verifier’s named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
-Content-addressed rerun: cold descriptor-context clock **175.22 minutes** through initial report/audit/publication and payload retention, before cache pruning; 17,245 fresh KVM loads, zero reused verdicts. Original before-report phase: 10117.350s. Units/reached compiler prefixes and complete loaded-object/verifier-context keys reuse unchanged results. Prior completed replay **34.37 minutes**. Saved cached logs receive the same named-body/closure audit.
+Content-addressed rerun: cold descriptor-context clock **175.22 minutes** through initial report/audit/publication and payload retention, before cache pruning; 17,245 fresh KVM loads, zero reused verdicts. Original before-report phase: 10117.350s. Units/reached compiler prefixes and complete loaded-object/verifier-context keys reuse unchanged results. Prior completed replay **34.37 minutes**. Saved cached logs receive the same named-body/closure audit. Single-pass whole-image replay of the prior `loop-counts.so`: 31.40 minutes including reporting/audit; compiled/admitted/closure deltas +0/+5/-1; 16659 reused stock loads, 586 new KVM loads. Raw timing: `results/wk-cache/single-pass-timing.json.gz`.
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|
