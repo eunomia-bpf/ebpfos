@@ -79,3 +79,12 @@ complete 79-method suite has the same twelve existing failure instances as
 baseline, with no candidate-only failure. Four-width bounded reads match
 8,192 separate-native KVM pairs across six words; this does not establish
 arbitrary-address fault behavior or original-kernel admission.
+
+## Appended returns are not source returns, 2026-10-11
+
+The [user-window step/CSV](../../experiments/p-asm-files/user-window-20261011.md)
+initially treated the last decoded RET as its appended wrapper return.
+`stac; retq` stops decoding at the source RET and falsely passed that test.
+Compare the RET offset with the exact appended symbol instead; the retained
+source-return control now refuses. Raw initial/final headers and controls
+are under `results/p-user-window-20261011/`; this is a host compiler trap.

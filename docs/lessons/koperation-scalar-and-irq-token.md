@@ -53,3 +53,12 @@ Inspect the configured IR and each exit's saved-state relation, including entry 
 ## Related lessons
 
 [percpu delta](percpu-delta.md), [typed memory model](typed-memory-model.md), [performance attribution](performance-attribution.md), [kvm halt marker](kvm-halt-marker.md).
+
+The [user-window step/CSV](../../experiments/p-asm-files/user-window-20261011.md)
+uses a stable complete empty struct with acquire/release, meaning only that
+CLAC is owed. Returning a caller-stack pointer through acquire would lose
+its frame extent; source audit withheld that design. Neither references nor
+IRQ tracking prove ambient AC or user-pointer authority. The focused guest
+rejects token byte writes, forged close arguments, double close and leaked
+references. The original copy still needs a sound user-address consumer;
+formal `__user` spelling does not supply that kfunc argument mode.

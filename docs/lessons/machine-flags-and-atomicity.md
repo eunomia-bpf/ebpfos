@@ -214,3 +214,12 @@ results agree. The initial code-generation failure remains in
 `results/p-locked-xor-20261011/family/`; final execution and corrected runner
 metadata are in `family-published/`. Fifteen of twenty selected original bodies
 compile; this is no contention proof or whole-image admission measurement.
+
+The [user-window step/CSV](../../experiments/p-asm-files/user-window-20261011.md)
+first calculated AC masks/XORs inside the test routine. After lowering,
+LLVM moved shifts between CLAC and the subsequent PUSHF: 802/1,024 pairs
+differed despite matching AC and data. Retain raw volatile flags snapshots
+and compare transitions outside the tested routine. The failed family is
+preserved under `results/p-user-window-20261011/family-repaired/`; the later
+run alone supplies the reported differential verdict. Initial physical flags
+may differ between native and BPF guests; no equal-entry-flags claim follows.

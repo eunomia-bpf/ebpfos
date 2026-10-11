@@ -57,6 +57,26 @@ Fault delivery uses KOperations and compiled exception handling. No
 whole-object copy is introduced for component calls; user pointer bytes
 never manufacture kernel-pointer authority.
 
+## Shared exception interface (P/V, 2026-10-11)
+
+Retain the substrate's `bpf_kop_exception(insn_offset, fixup_offset, data)`
+record and the exact Linux handler type. A faulting MOV returns scalar
+value/status; compiled recovery selects the incoming register on failure.
+REP returns scalar remaining elements and fault status. Reconstruct pointer
+progress from the original qualified endpoints; the original fixup converts
+remaining qwords to bytes and retries bytes. The configured CPU selects the
+actual alternative (currently neither FSRM nor ERMS), including the real
+`rep_movs_alternative` call and its exception edge.
+
+STAC/CLAC's empty acquired reference means only “CLAC is owed”; it supplies
+no address authority, saved flags, nesting guarantee or ambient AC proof.
+Kernel-nofault and user-copy operands retain distinct memory contracts.
+A formal `__user` annotation alone does not let the current kfunc checker
+consume `MEM_USER`; scalar user addresses plus an unchecked native MOV can
+read kernel memory. The existing bounded kernel-MOV/REP proofs therefore
+remain insufficient for `_copy_from_user`'s source. No direct user-pointer
+dereference or prefix-losing helper substitution is admitted.
+
 ## Soundness and limits
 
 Compare bytes, prefix, tail, returns and resource state on success and

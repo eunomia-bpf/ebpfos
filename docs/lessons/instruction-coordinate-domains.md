@@ -64,3 +64,10 @@ The September 30 compiler-barrier list correction belongs to the successor packe
 Rederive each reported position from the finished artifact and name the index axis. Trace call targets after every insertion rather than applying an unexplained constant shift.
 
 For every index, distinguish the operation it describes from the entry sequence execution must reach. Inspect final pseudo-call targets and BTF starts after insertion, retaining main at zero. Exercise recognition through the real sequence of passes and compare final owner extents; direct matcher fixtures establish only their constructed shape. These are proposed controls derived from the [landing repair](https://github.com/eunomia-bpf/ebpfos/commit/99a99cf214012717be21b8e00a6dde1024b25cc9) and [late scan binding](https://github.com/eunomia-bpf/ebpfos/commit/0608fc549999dda748bf7f48705d8cccd37abcfb), not new tests or admission.
+
+The [user-window step/CSV](../../experiments/p-asm-files/user-window-20261011.md)
+reproduces sorted BTF-ID positions in executable registration: CLOSE's ID
+sorts before OPEN, while source-position descriptor arrays do not reorder.
+Singleton service/descriptor sets bind each window operation unambiguously.
+The initial image's BTF and source records remain under
+`results/p-user-window-20261011/`; other multirow registrations were not repaired.

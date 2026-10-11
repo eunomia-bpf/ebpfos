@@ -871,3 +871,7 @@ limits unchanged, boot/BusyBox untested.
 [Register-progress rule and CSVs](register-progress-20261011.md): one assembly auxiliary, `rep_stos_alternative`, newly compiles to 169 instructions; its KVM load stops before the body at an unknown-size pointer prototype. Separate native/eBPF KVM matches 1,024 pairs, including bounded 32-bit tails and early exits. All-120 remains 35/47/38, no lost definition; WK admission pending. Overlay/tools: `.build/p-register-progress-20261011/`.
 
 [Word/tail register results and CSVs](register-alignment-20261011.md): `rep_movs_alternative` newly compiles to 146 instructions; its scoped KVM load stops before the body at an unknown-size pointer prototype. All-120 remains 35/47/38 with five caller variants and no lost definitions. The arithmetic family matches 1,024 separate native/eBPF KVM pairs under canonical stock admission; protected-copy and REP-loop refusals remain explicit. WK admission pending. Overlay/tools: `.build/p-register-alignment-20261011/`.
+
+| Rule | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| [Typed configured STAC/CLAC window](user-window-20261011.md); separate bounded descriptor registry | 0 measured; `_copy_from_user` advances to protected CALL; WK pending | 1,024 native/eBPF KVM pairs, zero differences; 11 host and seven guest load controls |

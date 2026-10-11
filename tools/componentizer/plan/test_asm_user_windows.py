@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""One AC-window family: pairing and source-control-flow refusals (host only)."""
+import argparse
+import gzip
+import json
+import os
+from pathlib import Path
+import subprocess
+
+p=argparse.ArgumentParser(description=__doc__)
+p.add_argument('--plugin',type=Path,required=True)
+p.add_argument('--out',type=Path,required=True)
+args=p.parse_args();args.out.mkdir(parents=True,exist_ok=True)
+stac='call void asm sideeffect "stac", "~{memory}"()\n'
+clac='call void asm sideeffect "clac", "~{memory}"()\n'
+cases={
+    'balanced':(stac+clac+'ret void',1),
+    'sequential':(stac+clac+stac+clac+'ret void',2),
+    'unclosed':(stac+'ret void',0),
+    'close_only':(clac+'ret void',0),
+    'nested':(stac+stac+clac+clac+'ret void',0),
+    'real_call':(stac+'call void @external()\n'+clac+'ret void',0),
+    'source_ret':('call void asm sideeffect "stac;retq", "~{memory}"()\n'+clac+'ret void',0),
+    'separate_blocks':(stac+'br label %next\nnext:\n'+clac+'ret void',0),
+}
+cases['source_rsp']=(stac+'%sp = call i64 @llvm.read_register.i64(metadata !0)\n'+'call void @llvm.write_register.i64(metadata !0, i64 %sp)\n'+clac+'ret void',1)
+cases['flags_register']=(stac+'call void @llvm.write_register.i64(metadata !1, i64 0)\n'+clac+'ret void',0)
+cases['other_register']=(stac+'%sp = call i64 @llvm.read_register.i64(metadata !2)\n'+clac+'ret void',0)
+rows=[]
+env=dict(os.environ,P_X86_KOP_USER_ACCESS_OPEN_BTF_ID='101',
+         P_X86_KOP_USER_ACCESS_CLOSE_BTF_ID='102')
+for name,(body,pairs) in cases.items():
+    source=args.out/(name+'.ll');result=args.out/(name+'.out.ll')
+    source.write_text('target triple = "x86_64-pc-linux-gnu"\n'
+                     'declare void @external()\n'
+                     'declare i64 @llvm.read_register.i64(metadata)\n'
+                     'declare void @llvm.write_register.i64(metadata, i64)\n'
+                     'define void @window_family() {\n'+body+'\n}\n!0 = !{!\"rsp\"}\n!1 = !{!\"rflags\"}\n!2 = !{!\"esp\"}\n')
+    cmd=['opt-18','-load-pass-plugin='+str(args.plugin.resolve()),
+         '-passes=p-x86-lower,verify','-S',str(source),'-o',str(result)]
+    r=subprocess.run(cmd,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    with gzip.open(args.out/(name+'.log.gz'),'wb') as f:f.write(r.stdout)
+    assert r.returncode==0,(name,r.stdout.decode())
+    text=result.read_text()
+    found=text.count('!ebpfos.koperation.func')
+    assert found==2*pairs,(name,found,pairs)
+    check=['opt-18','-load-pass-plugin='+str(args.plugin.resolve()),
+           '-passes=p-x86-require-lowered,verify',str(result),'-disable-output']
+    refusal=subprocess.run(check,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    with gzip.open(args.out/(name+'.requirements.log.gz'),'wb') as f:f.write(refusal.stdout)
+    assert (refusal.returncode==0)==bool(pairs),(name,refusal.stdout.decode())
+    rows.append(dict(control=name,pairs=pairs,proof_calls=found,
+                     lower_rc=r.returncode,requirements_rc=refusal.returncode,
+                     argv=cmd,requirements_argv=check))
+with gzip.open(args.out/'controls.json.gz','wt') as f:json.dump(rows,f,indent=2)
+print(f'{len(rows)} AC-window host controls passed; placeholder IDs were never loaded.')

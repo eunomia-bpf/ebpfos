@@ -1,0 +1,20 @@
+scope,rule_or_control,verdict,count_or_errno,evidence
+differential,native_bpf_pairs,pass,1024,family-final/summary.json
+differential,differences,pass,0,family-final/summary.json
+admission,family_processed_instructions,admitted,89,family-final/bpf-verifier.log
+admission,family_jit_bytes,admitted,360,family-final/bpf-execution.log
+host,MC_controls,pass,11,host-controls-final-all/controls.json.gz
+source,_copy_from_user_window_proofs,lifted,2,copy-from-user-window.ll
+source,_copy_from_user_remaining,CALL64pcrel32_type3,0,copy-from-user-require.log
+WK,new_original_admissions,pending,0,no-full-run-launched
+initial,descriptor_registration,E2BIG,7,initial-window-registration-debug.log
+initial,source_RET_control,failed,1,host-controls-initial.log.gz
+initial,flag_snapshot_differences,failed,802,family-repaired/
+identity,image_sha256,c529d66c4247ed3da32197f346dae619d7f5b9f12b92c44d46f9dd86f9534b50,2872320,final-image-identity.json
+load_control,balanced,accepted,0,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+load_control,sequential,accepted,0,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+load_control,unreleased,rejected,22,Unreleased reference id=1 alloc_insn=0
+load_control,double_close,rejected,13,R1 type=scalar expected=fp
+load_control,token_byte_write,rejected,13,access beyond struct bpf_ebpfos_user_access_window at off 0 size 1
+load_control,forged_scalar_close,rejected,13,R1 type=scalar expected=fp
+load_control,ordinary_kfunc_open,rejected,13,KOperation btf_id 28222 cannot be called as a kernel function

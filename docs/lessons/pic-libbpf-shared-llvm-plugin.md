@@ -77,3 +77,8 @@ plugins built with the existing `-l:libbpf.so.1` recipe. The terminal-only
 linker failures are explicitly identified in `preparation-notes.txt` under
 `results/v-koperation-read-profile-20261011.tar.gz`; later host and KVM logs
 are retained separately. The effect-only compiler candidate was withdrawn.
+
+The [2026-10-11 user-window step/CSV](../../experiments/p-asm-files/user-window-20261011.md)
+repeats `R_X86_64_TPOFF32` with the executable archive. WK's existing
+`-l:libbpf.so.1 -lelf -lz -lzstd` recipe builds the shared binding plugin;
+failed and successful commands/logs remain under `results/p-user-window-20261011/`.

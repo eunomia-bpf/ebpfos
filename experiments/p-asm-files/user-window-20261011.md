@@ -1,0 +1,10 @@
+# User-access window core step
+
+| Rule | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| Configured MC STAC/CLAC → typed, empty acquire/release token; exact wrapper RET and RSP transport retained | **0 measured; WK pending.** `_copy_from_user` now reaches the configured type-3 `CALL rep_movs_alternative` refusal | **1,024/1,024 native/eBPF KVM pairs**, AC set/clear, all other flag transitions and live data; 11 host controls; two positive and five negative guest loads |
+| Keep non-callable descriptor flags in the existing separate registry, each table bounded at 256 | No original admission measured; fixes actual window registration E2BIG | Ordinary call to its KOperation still rejects; token writes, forged/double closes and unreleased references reject |
+
+[Key CSV](user-window-20261011.csv); raw `results/p-user-window-20261011/`, compressed as `results/p-user-window-20261011.tar.gz`. LLVM/Clang 18.1.3, LLD 18.1.3; fresh Linux L1 `7.1.8` image #3 built from `3fde97bea` plus this substrate patch and a native family oracle. Separate four-vCPU KVM guests; the BPF family admits at 89 processed instructions / 360 JIT bytes, limits unchanged. The later concurrent kernel `172e759b3` is outside this image's source baseline. Combined discoverable registry capacity expands beyond the former mixed 256; program limits do not change.
+
+Raw retains failed non-PIC linkage, the source-RET matcher failure, unregistered-descriptor load/initcall E2BIG, the 802 flag-snapshot mismatches, and corrected sources/commands. Final comparisons use raw volatile snapshots and compare transitions outside the routine; entry flags may differ between guests. Canonical IR/BTF/images were read in place. No full-image batch ran. The token proves only an owed CLAC: user-address consumption, protected CALL/custom ABI and the original REP fixup closure remain open. P/V's [shared exception interface](../../docs/idioms/user-copies.md#shared-exception-interface-pv-2026-10-11) retains scalar status/progress and qualified inputs.

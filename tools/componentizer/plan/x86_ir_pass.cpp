@@ -30,6 +30,7 @@
 #include "asm_fault_lifter.h"
 #include "asm_inline_inventory.h"
 #include "asm_direction_flag.h"
+#include "asm_user_window.h"
 #include "mc_bit_update.h"
 #include "asm_inline_requirements.h"
 #include "mc_locked_bit_update.h"
@@ -1209,6 +1210,11 @@ struct Lower : PassInfoMixin<Lower> {
     }
     unsigned pushf64BtfId = koperation_data::descriptorId(M, "pushf64");
     unsigned changed = 0, unmapped = 0;
+    if (x86Source)
+      for (Function &function : M)
+        if (!function.isDeclaration())
+          changed += asm_lifter::liftUserWindows(function,
+              machineFeatures?&*machineFeatures:nullptr);
     if (x86Source)
       for (Function &function : M)
         if (!function.isDeclaration())
