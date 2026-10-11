@@ -1,0 +1,102 @@
+member,line_in_preview,record,key,value
+u-qualified-primitives-20261011/before-build.log.gz,44,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#25)
+u-qualified-primitives-20261011/before-command.json.gz,0,json,argv.length,16
+u-qualified-primitives-20261011/before-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-qualified-primitives-20261011/before-command.json.gz,0,json,argv[1],-enable-kvm
+u-qualified-primitives-20261011/before-command.json.gz,0,json,argv[2],-cpu
+u-qualified-primitives-20261011/before-command.json.gz,0,json,argv[3],host
+u-qualified-primitives-20261011/before-command.json.gz,0,json,argv[4],-smp
+u-qualified-primitives-20261011/before-command.json.gz,0,json,argv[5],4
+u-qualified-primitives-20261011/before-command.json.gz,0,json,argv[6],-m
+u-qualified-primitives-20261011/before-command.json.gz,0,json,argv[7],1024
+u-qualified-primitives-20261011/before-command.json.gz,0,json,argv[8],-kernel
+u-qualified-primitives-20261011/before-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-qualified-primitives-20261011/before-command.json.gz,0,json,argv[10],-initrd
+u-qualified-primitives-20261011/before-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-qualified-primitives/before-initramfs.gz
+u-qualified-primitives-20261011/before-command.json.gz,0,json,argv[12],-append
+u-qualified-primitives-20261011/before-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-qualified-primitives-20261011/before-command.json.gz,0,json,argv[14],-nographic
+u-qualified-primitives-20261011/before-command.json.gz,0,json,argv[15],-no-reboot
+u-qualified-primitives-20261011/before-command.json.gz,0,json,image_sha256,a269067924cd4a28561fd2889e5ef30bcb321e8846e447df6ec7f072807403d4
+u-qualified-primitives-20261011/checkpatch.log.gz,3,observation,text,Your patch has no obvious style problems and is ready for submission.
+u-qualified-primitives-20261011/build-commands.txt.gz,1,observation,text,make -C kernel O=$PWD/.build/u-percpu-symbols/kernel -j8 bzImage
+u-qualified-primitives-20261011/build-commands.txt.gz,1,field,O,$PWD/.build/u-percpu-symbols/kernel
+u-qualified-primitives-20261011/build-commands.txt.gz,2,observation,text,clang++-18 -O2 -std=c++17 -static -I kernel/tools/lib -I kernel/tools/include -I kernel/tools/include/uapi tests/typed-kernel-memory/qualified_primitives.cpp .build/u-gs-field-updates/libbpf/libbpf.a -lelf -lz -lzstd -o .build/u-qualified-primitives/control
+u-qualified-primitives-20261011/build-commands.txt.gz,2,field,std,c++17
+u-qualified-primitives-20261011/before-complete-command.json.gz,0,json,argv.length,16
+u-qualified-primitives-20261011/before-complete-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-qualified-primitives-20261011/before-complete-command.json.gz,0,json,argv[1],-enable-kvm
+u-qualified-primitives-20261011/before-complete-command.json.gz,0,json,argv[2],-cpu
+u-qualified-primitives-20261011/before-complete-command.json.gz,0,json,argv[3],host
+u-qualified-primitives-20261011/before-complete-command.json.gz,0,json,argv[4],-smp
+u-qualified-primitives-20261011/before-complete-command.json.gz,0,json,argv[5],4
+u-qualified-primitives-20261011/before-complete-command.json.gz,0,json,argv[6],-m
+u-qualified-primitives-20261011/before-complete-command.json.gz,0,json,argv[7],1024
+u-qualified-primitives-20261011/before-complete-command.json.gz,0,json,argv[8],-kernel
+u-qualified-primitives-20261011/before-complete-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-qualified-primitives-20261011/before-complete-command.json.gz,0,json,argv[10],-initrd
+u-qualified-primitives-20261011/before-complete-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-qualified-primitives/before-complete-initramfs.gz
+u-qualified-primitives-20261011/before-complete-command.json.gz,0,json,argv[12],-append
+u-qualified-primitives-20261011/before-complete-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-qualified-primitives-20261011/before-complete-command.json.gz,0,json,argv[14],-nographic
+u-qualified-primitives-20261011/before-complete-command.json.gz,0,json,argv[15],-no-reboot
+u-qualified-primitives-20261011/before-complete-command.json.gz,0,json,image_sha256,a269067924cd4a28561fd2889e5ef30bcb321e8846e447df6ec7f072807403d4
+u-qualified-primitives-20261011/fixed-build.log.gz,49,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#26)
+u-qualified-primitives-20261011/product-build.log.gz,51,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#27)
+u-qualified-primitives-20261011/effects-bpf-command.json.gz,0,json,argv.length,16
+u-qualified-primitives-20261011/effects-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-qualified-primitives-20261011/effects-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-qualified-primitives-20261011/effects-bpf-command.json.gz,0,json,argv[2],-cpu
+u-qualified-primitives-20261011/effects-bpf-command.json.gz,0,json,argv[3],host
+u-qualified-primitives-20261011/effects-bpf-command.json.gz,0,json,argv[4],-smp
+u-qualified-primitives-20261011/effects-bpf-command.json.gz,0,json,argv[5],4
+u-qualified-primitives-20261011/effects-bpf-command.json.gz,0,json,argv[6],-m
+u-qualified-primitives-20261011/effects-bpf-command.json.gz,0,json,argv[7],1024
+u-qualified-primitives-20261011/effects-bpf-command.json.gz,0,json,argv[8],-kernel
+u-qualified-primitives-20261011/effects-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-qualified-primitives-20261011/effects-bpf-command.json.gz,0,json,argv[10],-initrd
+u-qualified-primitives-20261011/effects-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-qualified-primitives/effects-bpf-initramfs.gz
+u-qualified-primitives-20261011/effects-bpf-command.json.gz,0,json,argv[12],-append
+u-qualified-primitives-20261011/effects-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-qualified-primitives-20261011/effects-bpf-command.json.gz,0,json,argv[14],-nographic
+u-qualified-primitives-20261011/effects-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-qualified-primitives-20261011/effects-bpf-command.json.gz,0,json,image_sha256,36fb933b2c4f60f6d19fdf688db0fb59ebeb0d4b10d7416ccb6f795773308b65
+u-qualified-primitives-20261011/effects-native-command.json.gz,0,json,argv.length,16
+u-qualified-primitives-20261011/effects-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-qualified-primitives-20261011/effects-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-qualified-primitives-20261011/effects-native-command.json.gz,0,json,argv[2],-cpu
+u-qualified-primitives-20261011/effects-native-command.json.gz,0,json,argv[3],host
+u-qualified-primitives-20261011/effects-native-command.json.gz,0,json,argv[4],-smp
+u-qualified-primitives-20261011/effects-native-command.json.gz,0,json,argv[5],4
+u-qualified-primitives-20261011/effects-native-command.json.gz,0,json,argv[6],-m
+u-qualified-primitives-20261011/effects-native-command.json.gz,0,json,argv[7],1024
+u-qualified-primitives-20261011/effects-native-command.json.gz,0,json,argv[8],-kernel
+u-qualified-primitives-20261011/effects-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-qualified-primitives-20261011/effects-native-command.json.gz,0,json,argv[10],-initrd
+u-qualified-primitives-20261011/effects-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-qualified-primitives/effects-native-initramfs.gz
+u-qualified-primitives-20261011/effects-native-command.json.gz,0,json,argv[12],-append
+u-qualified-primitives-20261011/effects-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-qualified-primitives-20261011/effects-native-command.json.gz,0,json,argv[14],-nographic
+u-qualified-primitives-20261011/effects-native-command.json.gz,0,json,argv[15],-no-reboot
+u-qualified-primitives-20261011/effects-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-qualified-primitives-20261011/fixed-command.json.gz,0,json,argv.length,16
+u-qualified-primitives-20261011/fixed-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-qualified-primitives-20261011/fixed-command.json.gz,0,json,argv[1],-enable-kvm
+u-qualified-primitives-20261011/fixed-command.json.gz,0,json,argv[2],-cpu
+u-qualified-primitives-20261011/fixed-command.json.gz,0,json,argv[3],host
+u-qualified-primitives-20261011/fixed-command.json.gz,0,json,argv[4],-smp
+u-qualified-primitives-20261011/fixed-command.json.gz,0,json,argv[5],4
+u-qualified-primitives-20261011/fixed-command.json.gz,0,json,argv[6],-m
+u-qualified-primitives-20261011/fixed-command.json.gz,0,json,argv[7],1024
+u-qualified-primitives-20261011/fixed-command.json.gz,0,json,argv[8],-kernel
+u-qualified-primitives-20261011/fixed-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-qualified-primitives-20261011/fixed-command.json.gz,0,json,argv[10],-initrd
+u-qualified-primitives-20261011/fixed-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-qualified-primitives/fixed-initramfs.gz
+u-qualified-primitives-20261011/fixed-command.json.gz,0,json,argv[12],-append
+u-qualified-primitives-20261011/fixed-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-qualified-primitives-20261011/fixed-command.json.gz,0,json,argv[14],-nographic
+u-qualified-primitives-20261011/fixed-command.json.gz,0,json,argv[15],-no-reboot
+u-qualified-primitives-20261011/fixed-command.json.gz,0,json,image_sha256,bf60675744905ac3857f94e8c736facacca80c0825242f7e8668a26b81275c17
+u-qualified-primitives-20261011:artifact-counts,0,json,regular_files,53
+u-qualified-primitives-20261011:artifact-counts,0,json,member_bytes,9908795
+u-qualified-primitives-20261011:artifact-counts,0,json,extensions..gz,53
