@@ -40,3 +40,5 @@ The source-selection population separately records 241 prepared roots with **dep
 | `event_sched_out` | 233 | not compiled |
 
 The sole whole-image controller continues; the verified e87ba7d05 descriptor image and subsequent one-plugin timing replay remain queued. Only this diagnostic's derived load-object symlinks and private loader/codec scratch are retired after analysis and CSV publication. Parent objects, exact cache receipts and compressed raw remain. No canonical IR, BTF or image is copied.
+
+After analysis and CSV publication `d49d7ea54` reached `origin/main`, retirement removed 27 derived load-object symlinks and two private loader/codec files (5650696 bytes). All 27 parent objects, exact verdict cache receipts, compressed per-function/named tables and raw KVM records remain. `retirement.json.gz` and its recipe retain the readback. No parent unit/object, canonical input or other lane’s output was removed.
