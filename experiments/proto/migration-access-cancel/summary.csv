@@ -1,0 +1,9 @@
+run,mode,policy,trials,source_entries,parent_returns,held_continuations,continuations_writing,continuations_rejected,cancellation_attempts,cancellations_won,cancellations_rejected,late_writer_rejections,copies_rejected,reservations,releases,wrong_continuation_returns,changed_markers,unexpected_errors,timeouts
+proto-migration-access-cancel-20261011-01,native,no_cancel,16,96,16,16,16,0,0,0,0,0,0,32,32,0,0,0,0
+proto-migration-access-cancel-20261011-01,native,cancel_without_running_claim,16,160,16,16,16,0,16,16,0,16,0,32,32,16,16,0,0
+proto-migration-access-cancel-20261011-01,native,claim_running,16,176,16,16,16,0,16,0,16,16,16,32,32,0,0,0,0
+proto-migration-access-cancel-20261011-01,native,cancel_before_start,16,144,16,0,0,16,16,16,0,16,0,32,32,0,0,0,0
+proto-migration-access-cancel-20261011-01,compiled,no_cancel,16,96,16,16,16,0,0,0,0,0,0,32,32,0,0,0,0
+proto-migration-access-cancel-20261011-01,compiled,cancel_without_running_claim,16,160,16,16,16,0,16,16,0,16,0,32,32,16,16,0,0
+proto-migration-access-cancel-20261011-01,compiled,claim_running,16,176,16,16,16,0,16,0,16,16,16,32,32,0,0,0,0
+proto-migration-access-cancel-20261011-01,compiled,cancel_before_start,16,144,16,0,0,16,16,16,0,16,0,32,32,0,0,0,0

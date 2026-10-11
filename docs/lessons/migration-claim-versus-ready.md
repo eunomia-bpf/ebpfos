@@ -246,3 +246,35 @@ It is an ordered protocol diagnostic, not a workqueue, product per-call charge,
 general continuation ownership rule or proof of quiescence. Replay, cancellation,
 owner death, source lock/RCU discipline, overflow and code retirement remain
 open. Replacement safety stays in design.md; no product or verifier rule changes.
+
+## Cancellation released access after its continuation had started
+
+[Migration access cancel](../../experiments/proto/migration-access-cancel/README.md)
+continues the transferred-reservation measurement. A parent returns with a
+reservation and pending continuation. CPU 2 starts that continuation and holds
+a selected counter address. All 16 policies per separate native/stock-JIT KVM
+guest that leave it marked pending let cancellation win and release its access.
+Copying then moves the counter. On resumption the continuation updates the
+marker through its old counter address; a late cancelled-state observation
+avoids double release but cannot undo the field update.
+
+All 16 controls atomically claim running before selecting the field. Pending
+cancellation rejects while running, early copying also rejects, and completion
+releases the reservation before copying succeeds. Both increments are retained.
+All 16 pre-start cancellation controls release pending access and suppress the
+later continuation with 125, preserving the marker. All 48 independent late
+writers reject. Native/JIT match 128 trials, 1,536 snapshots and 256 actor
+reports; all 64 stock loads admit with unchanged budgets. Each guest executes
+576 entries, 128 reservations/releases and 48 held continuations, with zero
+timeouts, recursion misses or unexpected errors. First builds, both guests and
+first independent extraction succeed; compressed evidence remains retained.
+
+Counter and final-read values alone match between the negative policy and
+successful pre-start cancellation, but only the former changes the marker.
+Cancelling pending work must also exclude startup before releasing its reserved
+access. The measured running claim provides that boundary without disabling
+pre-start cancellation. It is one explicit scalar protocol, not a workqueue
+implementation, a proposed product per-call charge or a general lifetime rule.
+Replay, record reuse, owner death, overflow, source lock/RCU discipline, generated
+continuations, whole-call drain and retirement remain open. Design replacement
+safety retains the requirement; no product or verifier rule changes.
