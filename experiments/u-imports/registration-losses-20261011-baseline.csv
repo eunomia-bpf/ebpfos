@@ -1,0 +1,5 @@
+function,wk_id,result,verifier_message,raw
+native_calibrate_tsc,1256,ENOENT before body,kfunc btf_id 28090 is not registered as a KOperation,results/wk-20261011T081925Z/full-delta/
+speculation_ctrl_update_tif,1309,ENOENT before body,kfunc btf_id 28090 is not registered as a KOperation,results/wk-20261011T081925Z/full-delta/
+rfds_apply_mitigation,1606,ENOENT before body,kfunc btf_id 28090 is not registered as a KOperation,results/wk-20261011T081925Z/full-delta/
+tsa_apply_mitigation,1611,ENOENT before body,kfunc btf_id 28090 is not registered as a KOperation,results/wk-20261011T081925Z/full-delta/

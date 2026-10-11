@@ -66,3 +66,12 @@ the capacity is unchanged. Raw `results/p-locked-xor-20261011/` retains the
 built two-file kernel patch and matrix serial/verifier output. Duplicate
 registration consumes capacity even when each individual instruction contract
 is sound; selecting one hook avoids that cost without widening permissions.
+
+The [four-body recovery control and CSVs](../../experiments/u-imports/registration-losses-20261011.md)
+replays WK `081925Z`'s four U admission losses on that repaired registration.
+All four independently checked original globals admit, using the frozen WK
+compiler and freshly resolved descriptor IDs; the existing exact-width family
+also matches 1,024 separate-native records on the current image. The old WK
+stops are pre-body registration errors, not destination/type failures.
+Unchanged limits and ID-scoped context permissions remain. This focused result
+awaits WK's next containing full run; it cannot supply a whole-image delta.

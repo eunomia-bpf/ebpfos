@@ -1,0 +1,5 @@
+step,result,evidence
+four source body checks,4 independent global admissions,results/u-registration-losses-20261011/current-outputs.tar.gz
+fresh exact-width family differential,1024 records equal; both rc 0,"results/u-registration-losses-20261011/locked-{candidate,native}-outputs.tar.gz"
+initial summary assertion,miscounted CSV header as record 1025; no execution failure,results/u-registration-losses-20261011/diagnostics/runner-header-count-failure.gz
+saved-output calculation repair,csv.DictReader excludes header; no new compile or KVM,experiments/u-imports/registration-losses-20261011-differential.csv

@@ -1,0 +1,5 @@
+rule,records,identical,candidate_rc,native_rc,candidate_message,raw
+locked AND/OR8/16,1024,True,0,0,"libbpf: elf: skipping unrecognized data section(20) .eh_frame
+libbpf: elf: skipping relo section(21) .rel.eh_frame for section(20) .eh_frame
+AUTHORITY rc=0 fields=0 functions=2
+",results/u-registration-losses-20261011
