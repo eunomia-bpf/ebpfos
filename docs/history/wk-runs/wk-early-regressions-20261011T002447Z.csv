@@ -46,3 +46,10 @@ setup_panic_sys_info,packaged_loader_sha256,228f9723013f3be899e99ff582287cf53aaa
 setup_panic_sys_info,stock_own_body,admitted
 setup_panic_sys_info,stock_admitted,True
 setup_panic_sys_info,stock_closure_complete,False
+post-publication payload retirement,path,.build/wk-whole-kernel/early-regressions-stock-181917
+post-publication payload retirement,files,41
+post-publication payload retirement,symlinks,30
+post-publication payload retirement,regular_bytes,11971205
+post-publication payload retirement,published_commit,d8508cf92
+post-publication payload retirement,canonical_inputs_copied,False
+post-publication payload retirement,generated_directory_absent,True
