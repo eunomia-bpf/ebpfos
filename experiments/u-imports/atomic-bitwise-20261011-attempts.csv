@@ -1,0 +1,3 @@
+attempt,result,evidence
+stock-counterexample,required NULL rejection absent; stopped before any execution,bitwise-stock-load-outputs.tar.gz
+fixed-L1,"valid admits, NULL rejects; paired valid execution matches",bitwise-l1-load-outputs.tar.gz; bitwise-native-outputs.tar.gz; bitwise-bpf-outputs.tar.gz

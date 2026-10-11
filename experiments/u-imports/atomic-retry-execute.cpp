@@ -13,6 +13,7 @@
 #ifdef NATIVE_ORACLE
 extern "C" unsigned native_irq_work_claim(void *);
 extern "C" unsigned native_ring_buffer_record_off(void *);
+extern "C" unsigned native___acpi_release_global_lock(void *) __attribute__((weak));
 #else
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>
@@ -20,8 +21,10 @@ extern "C" unsigned native_ring_buffer_record_off(void *);
 int main(int argc, char **argv) {
   if (argc != 4) return 2;
   bool claim = strcmp(argv[2], "irq_work_claim") == 0;
+  bool release = strcmp(argv[2], "__acpi_release_global_lock") == 0;
   unsigned extent = std::strtoul(argv[3], nullptr, 10), key = 0;
-  if (extent < 12) return 3;
+  unsigned offset = release ? 0 : 8;
+  if (extent < offset+4) return 3;
 #ifndef NATIVE_ORACLE
   auto *object = bpf_object__open_file(argv[1], nullptr);
   if (!object || libbpf_get_error(object) || bpf_object__load(object)) return 4;
@@ -38,6 +41,10 @@ int main(int argc, char **argv) {
   std::atomic<unsigned> errors{0};
   auto invoke = [&]() -> unsigned {
 #ifdef NATIVE_ORACLE
+    if (release) {
+      if (!native___acpi_release_global_lock) { ++errors; return 0; }
+      return native___acpi_release_global_lock(memory.data());
+    }
     return claim ? native_irq_work_claim(memory.data()) : native_ring_buffer_record_off(memory.data());
 #else
     LIBBPF_OPTS(bpf_test_run_opts, options);
@@ -57,10 +64,10 @@ int main(int argc, char **argv) {
   };
   auto record = [&](const char *kind, unsigned index, uint32_t input,
                     unsigned answer, unsigned cpus) {
-    uint32_t word; std::memcpy(&word, memory.data()+8, 4);
+    uint32_t word; std::memcpy(&word, memory.data()+offset, 4);
     unsigned outside = 0;
     for (unsigned j = 0; j < extent; ++j)
-      if ((j < 8 || j >= 12) && memory[j] != before[j]) ++outside;
+      if ((j < offset || j >= offset+4) && memory[j] != before[j]) ++outside;
     std::printf("%s,%u,%u,%u,%u,%u,%u,%u,", kind, index, input, answer,
                 word, outside, cpus, errors.load());
     for (unsigned char byte : memory) std::printf("%02x", byte);
@@ -71,13 +78,13 @@ int main(int argc, char **argv) {
     const uint32_t seeds[] = {0,1,2,3,0xffffffff,0x80000000,0x7fffffff,0x100000};
     uint32_t value = i < 8 ? seeds[i] : uint32_t(i*2654435761U);
     for (unsigned j = 0; j < extent; ++j) memory[j] = uint8_t(j*17+i*13);
-    std::memcpy(memory.data()+8, &value, 4); before = memory;
+    std::memcpy(memory.data()+offset, &value, 4); before = memory;
     publish(); unsigned answer = invoke(); observe(); record("sequential", i, value, answer, 0);
   }
   for (unsigned round = 0; round < 32; ++round) {
-    uint32_t value = (round*2654435761U)&~1U;
+    uint32_t value = release ? round*2654435761U : (round*2654435761U)&~1U;
     for (unsigned j = 0; j < extent; ++j) memory[j] = uint8_t(j*17+round*13);
-    std::memcpy(memory.data()+8, &value, 4); before = memory; publish();
+    std::memcpy(memory.data()+offset, &value, 4); before = memory; publish();
     std::atomic<unsigned> answers{0}, cpus{0};
     pthread_barrier_t barrier; pthread_barrier_init(&barrier, nullptr, 4);
     std::vector<std::thread> workers;

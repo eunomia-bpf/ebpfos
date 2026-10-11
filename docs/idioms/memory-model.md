@@ -10,8 +10,9 @@ verifier extension adds checks and changes no budget. [Design](../design.md#veri
 Kernel code loads pointers from objects and writes through them. Stock
 `PTR_TO_MEM` loads return scalars; supported BTF walks retain pointee types.
 Component arguments use actual BTF global contracts, trusted only where source
-entry/caller invariants justify it. L1 checks the active function's exact IR
-write set, including inlined writes (`func_info_idx`), not a union of globals'
+entry/caller invariants justify it. Non-null memory arguments reject both
+literal NULL and nullable pointer states at each call. L1 checks the active
+function's exact IR write set, including inlined writes (`func_info_idx`), not a union of globals'
 permissions. Every pointer store checks width/bounds, BTF pointee/interior
 address, nullability, address space and modeled reference/RCU/ownership lifetime
 before any subsystem write hook. Acquired references cannot escape without
@@ -69,6 +70,7 @@ independent global contracts are checked. Negative programs are never executed.
 | Expired RCU / expired reference / acquired-reference escape | Reject, 7/10/8: untrusted or expired / not a BTF pointer / ownership transfer required |
 | Live RCU pointer into ordinary field, directly / after an ordinary parent walk | Reject, 7/9: `RCU lifetime would escape through ordinary field` |
 | NULL into stock-never-NULL task fields | Reject: `NULL violates read-side nonnull field`; cgroups field absent, unmeasured |
+| Literal NULL into non-null global memory argument, correct BTF | Stock incorrectly admits, 8; L1 ef7172974 rejects, 2: `arg#0 is expected to be non-NULL`; never executed ([control/CSVs](../../experiments/u-imports/atomic-bitwise-20261011.md)) |
 | Invalid global argument, correct BTF | Reject, 2: `Caller passes invalid args into func#1` |
 | Loaded pointer into global `task_prio` | Untrusted contract admits, 9; trusted rejects, 3 after conservative nullable reload |
 | Canonical LRU, includes list add/del | Reject, 29: `R1 invalid mem access 'ptr_or_null_'` |

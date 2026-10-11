@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-// Recover an ordinary-memory atomic OR from its strong-CAS expansion.
+// Recover an ordinary-memory atomic bitwise update from its strong-CAS expansion.
 // There is no iteration bound: the winning old word is the RMW's old word.
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/CFG.h"
@@ -8,6 +8,7 @@
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/Transforms/Utils/Local.h"
+#include "writable_scalar_arguments.h"
 
 namespace ebpfos {
 // Linux atomic_t is an ordinary-memory API (Documentation/atomic_t.txt excludes
@@ -16,6 +17,15 @@ namespace ebpfos {
 // views stay untouched; this supplies no pointer origin or access permission.
 inline bool sourceAtomicWord(llvm::Value *pointer, llvm::BasicBlock &entry) {
   using namespace llvm;
+  // A complete unqualified scalar writer uses the existing ordinary writable
+  // memory ABI. This is a required caller object, not a fact inferred from a
+  // volatile access: the stock verifier still checks every incoming argument.
+  // Source __iomem/other qualifiers and unknown or escaping views refuse.
+  if (auto *argument = dyn_cast<Argument>(pointer)) {
+    auto *source = scalarArgumentSource(*argument);
+    if (writableScalarExtent(*argument, source) == 4 &&
+        writableScalarArgument(*argument, source)) return true;
+  }
   auto *gep = dyn_cast<GetElementPtrInst>(pointer);
   auto *storage = gep ? dyn_cast<StructType>(gep->getResultElementType()) : nullptr;
   if (!storage || storage->isOpaque() || storage->getNumElements() != 1 ||
@@ -65,7 +75,7 @@ inline bool retryOnlyUses(llvm::Value &value,
         !llvm::is_contained(permitted, user)) return false;
   return true;
 }
-inline bool collapseAtomicOr(llvm::AtomicCmpXchgInst &first) {
+inline bool collapseAtomicBitwise(llvm::AtomicCmpXchgInst &first) {
   using namespace llvm;
   auto *entry = first.getParent();
   auto *branch = dyn_cast<BranchInst>(entry->getTerminator());
@@ -99,22 +109,29 @@ inline bool collapseAtomicOr(llvm::AtomicCmpXchgInst &first) {
         exchange->getSuccessOrdering() != AtomicOrdering::SequentiallyConsistent ||
         exchange->getFailureOrdering() != AtomicOrdering::SequentiallyConsistent ||
         exchange->getSyncScopeID() != SyncScope::System) return false;
-  auto *initialOr = dyn_cast<BinaryOperator>(first.getNewValOperand());
-  auto *repeatOr = dyn_cast<BinaryOperator>(repeat->getNewValOperand());
+  auto *initialUpdate = dyn_cast<BinaryOperator>(first.getNewValOperand());
+  auto *repeatUpdate = dyn_cast<BinaryOperator>(repeat->getNewValOperand());
   auto *old = dyn_cast<ExtractValueInst>(repeat->getCompareOperand());
   auto *phi = old ? dyn_cast<PHINode>(old->getAggregateOperand()) : nullptr;
-  if (!initialOr || !repeatOr || initialOr->getOpcode() != Instruction::Or ||
-      repeatOr->getOpcode() != Instruction::Or ||
-      initialOr->getOperand(0) != load || repeatOr->getOperand(0) != old ||
-      !isa<ConstantInt>(initialOr->getOperand(1)) ||
-      repeatOr->getOperand(1) != initialOr->getOperand(1) ||
+  AtomicRMWInst::BinOp operation;
+  if (!initialUpdate) return false;
+  switch (initialUpdate->getOpcode()) {
+    case Instruction::Or: operation = AtomicRMWInst::Or; break;
+    case Instruction::And: operation = AtomicRMWInst::And; break;
+    case Instruction::Xor: operation = AtomicRMWInst::Xor; break;
+    default: return false;
+  }
+  if (!repeatUpdate || repeatUpdate->getOpcode() != initialUpdate->getOpcode() ||
+      initialUpdate->getOperand(0) != load || repeatUpdate->getOperand(0) != old ||
+      !isa<ConstantInt>(initialUpdate->getOperand(1)) ||
+      repeatUpdate->getOperand(1) != initialUpdate->getOperand(1) ||
       !phi || phi->getParent() != loop || !retryExtract(old, phi, 0) ||
       phi->getNumIncomingValues() != 2 ||
       phi->getIncomingValueForBlock(entry) != &first ||
       phi->getIncomingValueForBlock(loop) != repeat) return false;
   // A retry may carry only this operation, debug records and compiler barriers.
   // In particular, an extra volatile load/store/call must never disappear.
-  SmallVector<User *, 8> oldUses{repeatOr, repeat};
+  SmallVector<User *, 8> oldUses{repeatUpdate, repeat};
   SmallVector<PHINode *, 4> results;
   for (auto &instruction : *exit) if (auto *result = dyn_cast<PHINode>(&instruction)) {
     if (result->getNumIncomingValues() != 2 ||
@@ -127,9 +144,9 @@ inline bool collapseAtomicOr(llvm::AtomicCmpXchgInst &first) {
       !retryOnlyUses(*phi, {old}) || !retryOnlyUses(*old, oldUses) ||
       !retryOnlyUses(*success, {branch}) ||
       !retryOnlyUses(*repeatSuccess, {latch}) ||
-      !retryOnlyUses(*repeatOr, {repeat})) return false;
+      !retryOnlyUses(*repeatUpdate, {repeat})) return false;
   for (auto &instruction : *loop)
-    if (&instruction != phi && &instruction != old && &instruction != repeatOr &&
+    if (&instruction != phi && &instruction != old && &instruction != repeatUpdate &&
         &instruction != repeat && &instruction != repeatSuccess &&
         &instruction != latch && !retryBarrier(instruction)) return false;
   // No observable effect may move from before the winning retry to after it.
@@ -138,11 +155,11 @@ inline bool collapseAtomicOr(llvm::AtomicCmpXchgInst &first) {
     if (instruction != success && !retryBarrier(*instruction)) return false;
   IRBuilder<> builder(&first);
   builder.SetCurrentDebugLocation(first.getDebugLoc());
-  auto *update = builder.CreateAtomicRMW(AtomicRMWInst::Or,
-      first.getPointerOperand(), initialOr->getOperand(1), Align(4),
+  auto *update = builder.CreateAtomicRMW(operation,
+      first.getPointerOperand(), initialUpdate->getOperand(1), Align(4),
       AtomicOrdering::SequentiallyConsistent, SyncScope::System);
   update->setVolatile(true);
-  update->setName("source.atomic.or.old");
+  update->setName(Twine("source.atomic.") + initialUpdate->getOpcodeName() + ".old");
   update->copyMetadata(first);
   for (auto *result : results) {
     result->replaceAllUsesWith(update); result->eraseFromParent();
@@ -154,7 +171,7 @@ inline bool collapseAtomicOr(llvm::AtomicCmpXchgInst &first) {
   success->replaceAllUsesWith(builder.getTrue()); success->eraseFromParent();
   first.replaceAllUsesWith(PoisonValue::get(first.getType()));
   first.eraseFromParent();
-  if (initialOr->use_empty()) RecursivelyDeleteTriviallyDeadInstructions(initialOr);
+  if (initialUpdate->use_empty()) RecursivelyDeleteTriviallyDeadInstructions(initialUpdate);
   return true;
 }
 inline unsigned recoverAtomicRetryUpdates(llvm::Function &function) {
@@ -165,7 +182,7 @@ inline unsigned recoverAtomicRetryUpdates(llvm::Function &function) {
     for (auto &block : function) {
       for (auto &instruction : block)
         if (auto *exchange = llvm::dyn_cast<llvm::AtomicCmpXchgInst>(&instruction))
-          if (collapseAtomicOr(*exchange)) { changed = true; ++count; break; }
+          if (collapseAtomicBitwise(*exchange)) { changed = true; ++count; break; }
       if (changed) break;
     }
   } while (changed);

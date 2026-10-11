@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ordinary atomic object recovery; observable retry effects must survive."""
+"""Ordinary atomic/scalar bitwise recovery; retry effects must survive."""
 import argparse
 import json
 import subprocess
@@ -53,6 +53,11 @@ exit:
 !14 = !{i32 2, !"Debug Info Version", i32 3}
 '''
 
+SCALAR = SOURCE.replace('  %p = getelementptr %struct.container, ptr %object, i64 0, i32 1\n', '') \
+    .replace('%p', '%object').replace('!3 = !{!5}', '!3 = !{!5, !10}') \
+    .replace('baseType: !9, size: 64', 'baseType: !5, size: 64') \
+    .replace('name: "v", scope:', 'name: "v", arg: 1, scope:')
+
 
 def main():
     parser = argparse.ArgumentParser(__doc__)
@@ -62,6 +67,20 @@ def main():
     cases = [('old_word', SOURCE, True),
              ('renamed', SOURCE.replace('@update', '@unrelated_name'), True),
              ('region', SOURCE.replace('entry:\n', 'prefix:\n  call void @effect(ptr %object)\n  br label %entry\nentry:\n'), True)]
+    for operation in ['and', 'xor']:
+        cases.append(('atomic_'+operation, SOURCE.replace('or i32', operation+' i32'), True))
+    for operation in ['or', 'and', 'xor']:
+        cases.append(('scalar_'+operation, SCALAR.replace('or i32', operation+' i32'), True))
+    cases.extend([
+        ('scalar_unknown_source', SCALAR.replace('!3 = !{!5, !10}', '!3 = !{!5}'), False),
+        ('scalar_wrong_extent', SCALAR.replace('!5 = !DIBasicType(name: "int", size: 32',
+                                             '!5 = !DIBasicType(name: "int", size: 64'), False),
+        ('scalar_mmio', SCALAR.replace('baseType: !5, size: 64)',
+                                      'baseType: !5, size: 64, annotations: !15)')+
+         '\n!15 = !{!16}\n!16 = !{!"btf_type_tag", !"__iomem"}\n', False),
+        ('scalar_escape', SCALAR.replace('  %initial =',
+                                        '  %escaped = ptrtoint ptr %object to i64\n  %initial ='), False),
+    ])
     mutations = {
         'retry_load': ('  %new =', '  %extra = load volatile i32, ptr %p\n  %new ='),
         'retry_store': ('  %new =', '  store volatile i32 9, ptr %p\n  %new ='),
@@ -103,8 +122,9 @@ def main():
             assert changed == expected, (name, result.stderr)
             ir = subprocess.check_output(['llvm-dis-18', after, '-o', '-'], text=True)
             if changed:
-                assert 'cmpxchg ' not in ir and 'atomicrmw volatile or ' in ir, name
-                assert 'ret i32 %source.atomic.or.old' in ir, name
+                operation = 'and' if name.endswith('_and') else 'xor' if name.endswith('_xor') else 'or'
+                assert 'cmpxchg ' not in ir and 'atomicrmw volatile '+operation+' ' in ir, name
+                assert 'ret i32 %source.atomic.'+operation+'.old' in ir, name
                 assert 'load volatile i32' in ir and ir.count('asm sideeffect "", "~{memory}"') == 2, name
                 again = work/'again.bc'
                 subprocess.run(['opt-18', '-load-pass-plugin='+str(args.plugin.resolve()),

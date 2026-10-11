@@ -204,3 +204,18 @@ This extends the earlier phase counterexamples; U owns checked phase inference.
 No universal field fact, BPF admission, concurrent-reader reuse or WK gain.
 [Cases and grouped counts](../../experiments/proto/rb-node-reuse-phases/README.md),
 raw `results/proto-rb-node-reuse-phases-20261011/corrected/`.
+
+## Literal NULL versus nullable-pointer flags, 2026-10-11
+
+[The ACPI bitwise control and CSVs](../../experiments/u-imports/atomic-bitwise-20261011.md)
+retain a stock admission of a literal-NULL call into an independently checked
+`arg:nonnull` global with an unconditional atomic write. It was never executed.
+`check_mem_reg` deliberately accepts NULL for nullable memory arguments; the
+subsequent contract check inspected only `PTR_MAYBE_NULL`. Scalar zero has no
+such flag. L1 ef7172974 checks both representations and rejects the same call
+at two instructions, retaining valid independent admission and 4,128 matched
+separate-native execution records. Budgets and permissions are unchanged.
+This is a caller-validity obligation in the existing memory model, not a new
+pointer origin or a per-function contract. Check both literal NULL and a
+maybe-NULL pointer when testing any non-null interface. Raw:
+`results/u-atomic-bitwise-20261011/`; added selftest harness cases are unexecuted.

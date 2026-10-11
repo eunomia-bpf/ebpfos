@@ -1,0 +1,7 @@
+function,arm,body_instructions,guest,executed,rc,errno,stage,load_instructions,global_functions,verifier_summary,verifier_message,global_safe
+__acpi_release_global_lock,old,24,stock,False,-7,7,load,28,0,processed 81930 insns (limit 1000000) max_states_per_insn 4 total_states 823 peak_states 823 mark_read 0,The sequence of 8193 jumps is too complex.,False
+__acpi_release_global_lock,new,5,stock,False,0,22,load,9,2,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,,True
+__acpi_release_global_lock,invalid,5,stock,False,0,22,load,8,2,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,,True
+__acpi_release_global_lock,old,24,l1,False,-7,7,load,28,0,processed 81930 insns (limit 1000000) max_states_per_insn 4 total_states 823 peak_states 823 mark_read 0,The sequence of 8193 jumps is too complex.,False
+__acpi_release_global_lock,new,5,l1,False,0,22,load,9,2,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,,True
+__acpi_release_global_lock,invalid,5,l1,False,-22,22,load,8,0,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,arg#0 is expected to be non-NULL,False

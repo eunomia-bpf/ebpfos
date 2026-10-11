@@ -21,7 +21,7 @@ struct MemoryLoops : PassInfoMixin<MemoryLoops> {
     for (Function &function : module) {
       unsigned count = ebpfos::recoverAtomicRetryUpdates(function);
       if (count) errs() << "ATOMIC_RETRY_UPDATES " << function.getName()
-                        << " atomic_or=" << count << '\n';
+                        << " atomic_bitwise=" << count << '\n';
       atomicUpdates += count;
     }
     SmallVector<MemCpyInst *, 8> copies;

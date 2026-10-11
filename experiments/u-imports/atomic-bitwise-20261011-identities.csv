@@ -1,0 +1,13 @@
+path,sha256
+/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage,0f93eabf59c00c76ea4d5ee8cdfd20f3b60e58beb6ea9275480eb4470cb8b3a0
+/workspaces/repository/.build/u-percpu-area-effects/tools/memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+/workspaces/repository/.build/u-percpu-core-next/tools/memory.so,ef6da78bc053984f8d04e5873047b908d1a91daf429703c80f649d1620b12848
+/workspaces/repository/.build/u-percpu-symbols/driver,e0d773e70ad77c73ac4f0e7a8209688eb3c58ac61387e1caa85500928a0e12f6
+/workspaces/repository/.build/u-atomic-retry/replay/loader,ed974560e8a50c1747d5b63e1f2e342c7778e87356068bb29a47277c6b7e9238
+/workspaces/repository/.build/u-percpu-core-next/native,4a66189fb97c9a5790bf6a91b23358bf344fc4b1cbec79ab048ace46ad14bc76
+/workspaces/repository/.build/u-percpu-core-next/bpf,d94a5d0fd906fa0d77bc883fec91b3fac081423f45b391a2d0ec8459f34a9960
+/workspaces/repository/.build/u-percpu-core-next/old.o,acbe13693e7c477a7e26f46e793711d9bd456e487659b98d7793027a06f640ff
+/workspaces/repository/.build/u-percpu-core-next/new.o,235a1e8882bb25fbc0117398a36ff1835a0b35ce7d0846d1638280fd869c3563
+/workspaces/repository/.build/u-percpu-core-next/invalid.o,d74d2c5589b12a1d56fdd2556dfd6808ced5b39152cea06301e168aaf2f323ba
+/workspaces/repository/.build/u-percpu-core-next/retries/1841.bc,db7fb5e6ff06fdc72ea7c3fcaacea7d45d40bf1ef7854f8838aaadc553293135
