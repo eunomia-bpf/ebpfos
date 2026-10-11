@@ -19,6 +19,7 @@ def main():
     p.add_argument('--image', type=Path, required=True)
     p.add_argument('--btf', type=Path, required=True)
     p.add_argument('--types-plugin', type=Path, required=True)
+    p.add_argument('--field-tool', type=Path, help='product source-write tool; emits the combined loading table')
     p.add_argument('--build', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--prepare-only', action='store_true')
@@ -57,10 +58,15 @@ def main():
                               '-Ikernel/tools/lib', '-Ikernel/tools/include', '-Ikernel/tools/include/uapi',
                               '-c', ROOT / 'tools/componentizer/idioms/field_authority.c',
                               '-o', a.build / 'field-authority.o'])
+      command('field-authority-load-build', ['clang-18', '-std=c11', '-O2',
+                              '-Ikernel/tools/lib', '-Ikernel/tools/include', '-Ikernel/tools/include/uapi',
+                              '-c', ROOT / 'tools/componentizer/idioms/field_authority_load.c',
+                              '-o', a.build / 'field-authority-load.o'])
       command('control-build', ['clang++-18', '-std=c++17', '-O2', '-static',
                               '-Ikernel/tools/lib', '-Ikernel/tools/include', '-Ikernel/include/uapi',
                               ROOT / 'tests/typed-pointer-stores/control.cpp',
                               a.build / 'field-authority.o',
+                              a.build / 'field-authority-load.o',
                               a.build / 'libbpf/libbpf.a', '-lelf', '-lz', '-lzstd',
                               '-o', a.build / 'control'])
     cases = [
@@ -91,7 +97,7 @@ def main():
     compiled_cases = []
     for label, name, mode in cases:
         field_source = typed
-        if label == 'list-write':
+        if label == 'list-write' and not a.field_tool:
             # Authority describes all source elements of the same fixed array,
             # including stores reached through a dynamic source array index.
             # This analysis does not insert a destination NULL check.
@@ -102,7 +108,13 @@ def main():
             command('field-array-types', ['opt-18', '-load-pass-plugin', a.types_plugin,
                                          '-passes=ebpfos-btf-types', array_source,
                                          '-o', field_source], env)
-        command(label + '-fields', [a.build / 'prepare', field_source, name, 'fields-named', a.build / (label + '.fields')], env)
+        if a.field_tool:
+            command(label + '-fields', [a.field_tool.resolve(), '--input', source, '--btf', a.btf,
+                    '--table', a.out / (label + '.scalars.tsv'), '--report', a.out / (label + '.sites.tsv'),
+                    '--load-table', a.build / (label + '.fields')], env)
+            shutil.copy2(a.build / (label + '.fields'), a.out / (label + '.fields'))
+        else:
+            command(label + '-fields', [a.build / 'prepare', field_source, name, 'fields-named', a.build / (label + '.fields')], env)
         if a.prepared:
             compiled_cases.append((label,name,mode))
             continue
@@ -152,6 +164,7 @@ def main():
             shutil.copy2(a.build / 'native-lists', fs / 'native-lists')
             lines += ['/native', 'echo NATIVE_RC=$?', '/native-lists', 'echo NATIVE_LISTS_RC=$?']
         else:
+            (fs / 'empty.fields').write_text('')
             for name, _, _ in ([] if a.nullability_only else compiled_cases):
                 for suffix in ('.o', '.fields'):
                     shutil.copy2(a.build / (name + suffix), fs / (name + suffix))

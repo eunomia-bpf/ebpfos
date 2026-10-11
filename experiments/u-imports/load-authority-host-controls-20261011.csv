@@ -1,0 +1,7 @@
+control,checks,passed,scope
+scalar_and_combined_tables,25,25,host; no source changes or read promotions
+pointer_origin_facts,20,20,host; effective_nullable stays true
+named_binder,8,8,host; final function ownership
+load_adapter,11,11,"host; final order, malformed tables/BTF, empty authority"
+WK_orchestration,128,128,host; includes authority-sensitive verdict cache and C watcher
+non_inbounds_array_equivalence,1,1,host; loading rows equal with and without LLVM inbounds

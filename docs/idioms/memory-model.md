@@ -105,6 +105,13 @@ Construction/publication proof, non-null read promotions, tagged parent
 provenance and typed current-task/scalar per-CPU storage remain to implement.
 WK alone measures gains; no admission gain or all-eBPF boot is claimed.
 
+[Compiler-to-loader integration](../../experiments/u-imports/load-authority-20261011.md)
+now carries the combined destination table through WK's pre-load adapter.
+Fixed-array destinations retain source bounds checks; the real LRU control
+again reaches the unchecked nullable destination and rejects. The replay
+retains 12 admits / 38 rejects / two unmeasured prerequisites, and no unsafe
+admission. Facts remain nullable and annotation count remains zero.
+
 Typed JIT reads can yield zero where native Linux faults or exception recovery
 retains a sentinel. Valid-object differentials do not resolve that semantic
 difference. WK `001808Z` screened 4,216/20,965 potentially relevant first failures

@@ -1,0 +1,129 @@
+kind,input,native,bpf,match,scope
+source_checked_insertion,0,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,0,0,0,0,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,0,0,0,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,1,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,0,1,0,0,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,0,1,0,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,2,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,0,0,1,0,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,0,0,1,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,3,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,0,1,1,0,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,0,1,1,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,4,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,0,0,0,1,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,0,0,0,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,5,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,0,1,0,1,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,0,1,0,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,6,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,0,0,1,1,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,0,0,1,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,7,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,0,1,1,1,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,0,1,1,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,8,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,1,0,0,0,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,1,0,0,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,9,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,1,1,0,0,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,1,1,0,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,10,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,1,0,1,0,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,1,0,1,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,11,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,1,1,1,0,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,1,1,1,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,12,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,1,0,0,1,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,1,0,0,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,13,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,1,1,0,1,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,1,1,0,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,14,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,1,0,1,1,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,1,0,1,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,15,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,1,1,1,1,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,1,1,1,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,16,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,2,0,0,0,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,2,0,0,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,17,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,2,1,0,0,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,2,1,0,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,18,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,2,0,1,0,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,2,0,1,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,19,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,2,1,1,0,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,2,1,1,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,20,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,2,0,0,1,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,2,0,0,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,21,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,2,1,0,1,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,2,1,0,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,22,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,2,0,1,1,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,2,0,1,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,23,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,2,1,1,1,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,2,1,1,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,24,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,3,0,0,0,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,3,0,0,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,25,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,3,1,0,0,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,3,1,0,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,26,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,3,0,1,0,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,3,0,1,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,27,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,3,1,1,0,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,3,1,1,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,28,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,3,0,0,1,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,3,0,0,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,29,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,3,1,0,1,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,3,1,0,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,30,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,3,0,1,1,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,3,0,1,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,31,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,3,1,1,1,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,3,1,1,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,32,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,4,0,0,0,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,4,0,0,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,33,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,4,1,0,0,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,4,1,0,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,34,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,4,0,1,0,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,4,0,1,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,35,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,4,1,1,0,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,4,1,1,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,36,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,4,0,0,1,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,4,0,0,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,37,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,4,1,0,1,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,4,1,0,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,38,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,4,0,1,1,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,4,0,1,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,39,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,4,1,1,1,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,4,1,1,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,40,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,5,0,0,0,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,5,0,0,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,41,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,5,1,0,0,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,5,1,0,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,42,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,5,0,1,0,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,5,0,1,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,43,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,5,1,1,0,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,5,1,1,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,44,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,5,0,0,1,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,5,0,0,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,45,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,5,1,0,1,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,5,1,0,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,46,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,5,0,1,1,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,5,0,1,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,47,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,5,1,1,1,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,5,1,1,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,48,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,6,0,0,0,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,6,0,0,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,49,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,6,1,0,0,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,6,1,0,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,50,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,6,0,1,0,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,6,0,1,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,51,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,6,1,1,0,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,6,1,1,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,52,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,6,0,0,1,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,6,0,0,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,53,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,6,1,0,1,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,6,1,0,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,54,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,6,0,1,1,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,6,0,1,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,55,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,6,1,1,1,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,6,1,1,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,56,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,7,0,0,0,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,7,0,0,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,57,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,7,1,0,0,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,7,1,0,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,58,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,7,0,1,0,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,7,0,1,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,59,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,7,1,1,0,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,7,1,1,0,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,60,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,7,0,0,1,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,7,0,0,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,61,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,7,1,0,1,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,7,1,0,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,62,"2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,7,0,1,1,0,0,0","2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,7,0,1,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+source_checked_insertion,63,"2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,7,1,1,1,0,0,0","2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,7,1,1,1,0,0,0",1,existing raw BPF expression; generic kernel rule; separate guests
+device_is_bound,0,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,1,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,2,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,3,1,1,1,"product adapter, canonical body; separate guests"
+device_is_bound,4,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,5,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,6,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,7,1,1,1,"product adapter, canonical body; separate guests"
+device_is_bound,8,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,9,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,10,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,11,1,1,1,"product adapter, canonical body; separate guests"
+device_is_bound,12,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,13,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,14,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,15,1,1,1,"product adapter, canonical body; separate guests"
+device_is_bound,16,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,17,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,18,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,19,1,1,1,"product adapter, canonical body; separate guests"
+device_is_bound,20,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,21,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,22,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,23,1,1,1,"product adapter, canonical body; separate guests"
+device_is_bound,24,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,25,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,26,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,27,1,1,1,"product adapter, canonical body; separate guests"
+device_is_bound,28,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,29,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,30,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,31,1,1,1,"product adapter, canonical body; separate guests"
+device_is_bound,32,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,33,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,34,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,35,1,1,1,"product adapter, canonical body; separate guests"
+device_is_bound,36,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,37,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,38,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,39,1,1,1,"product adapter, canonical body; separate guests"
+device_is_bound,40,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,41,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,42,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,43,1,1,1,"product adapter, canonical body; separate guests"
+device_is_bound,44,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,45,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,46,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,47,1,1,1,"product adapter, canonical body; separate guests"
+device_is_bound,48,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,49,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,50,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,51,1,1,1,"product adapter, canonical body; separate guests"
+device_is_bound,52,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,53,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,54,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,55,1,1,1,"product adapter, canonical body; separate guests"
+device_is_bound,56,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,57,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,58,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,59,1,1,1,"product adapter, canonical body; separate guests"
+device_is_bound,60,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,61,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,62,0,0,1,"product adapter, canonical body; separate guests"
+device_is_bound,63,1,1,1,"product adapter, canonical body; separate guests"

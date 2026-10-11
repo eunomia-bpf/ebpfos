@@ -100,7 +100,7 @@ def configure_image(args, identity=None):
 
 def source_key():
     h = hashlib.sha256()
-    sources = [p for p in TOOLS.rglob('*') if p.suffix in {'.cpp', '.h'}]
+    sources = [p for p in TOOLS.rglob('*') if p.suffix in {'.c', '.cpp', '.h'}]
     # The linker also compiles this implementation outside componentizer.
     # Its build recipe already hashes both files; the watcher must see them
     # before that recipe can rebuild and invalidate affected preparations.
@@ -180,13 +180,29 @@ def build_all(build, run, jobs):
     includes = ['-I', ROOT/'kernel/tools/lib', '-I', ROOT/'kernel/tools/include']
     def build_one(name, source, libs, plugin=False, static=False):
         argv = ['clang++-18', '-O2', *(flags(libs) if libs else []), '-std=c++17', *includes]
+        extra = []
+        if name == 'loader':
+            for unit in ('field_authority', 'field_authority_load'):
+                csource = TOOLS/'idioms'/f'{unit}.c'
+                cobject = build/f'{unit}.o'
+                cc = ['clang-18', '-O2', '-std=c11', *includes,
+                      '-I', ROOT/'kernel/tools/include/uapi', '-c', csource, '-o', cobject]
+                raw = subprocess.check_output(list(map(str,[*cc[:-2], '-MM', '-MT', 'output'])),
+                    text=True, stderr=subprocess.DEVNULL)
+                cdeps = list(map(Path,shlex.split(raw.replace('\\\n',' ').split(':',1)[1])))
+                inputs = {str(path):path for path in cdeps}
+                rc, text = cached_command('build/'+unit, cc, run/'build'/f'{unit}.gz',
+                    inputs, {'object':cobject}, timeout=600, dependencies=[library])
+                if rc: raise RuntimeError(f'build {unit}: {text[-2000:]}')
+                extra.append(cobject)
+            argv += ['-I', ROOT/'kernel/tools/include/uapi']
         if plugin: argv += ['-shared', '-fPIC', '-Wl,-z,defs']
         if name == 'asm-files.so': argv += ['-DEBPFOS_ASM_BATCH_PLUGIN']
         if static: argv += ['-static']
         argv += [source]
         argv += ['-l:libbpf.so.1'] if plugin else [library]
         argv += ['-lzstd', '-lz'] if name == 'result-codec' else ['-lelf', '-lz', '-lzstd']
-        argv += ['-o', build/name]
+        argv += [*extra, '-o', build/name]
         dependencies = []
         if CACHE is not None:
             dep_argv = [*argv[:-2], '-MM', '-MT', 'output']
@@ -194,13 +210,14 @@ def build_all(build, run, jobs):
             dependencies = list(map(Path,shlex.split(raw.replace('\\\n',' ').split(':',1)[1])))
         rc, text = cached_command('build/'+name, argv, run/'build'/f'{name}.gz',
             {str(p):p for p in dependencies}, {'binary':build/name}, timeout=600,
-            dependencies=[library])
+            dependencies=[library, *extra])
         if rc: raise RuntimeError(f'build {name}: {text[-2000:]}')
     tasks = [(n+'.so', TOOLS/s, libs, True, False) for n, s, libs in PLUGINS]
     tasks += [
         ('units', TOOLS/'whole_kernel/batch_units.cpp', 'core irreader bitwriter transformutils ipo mc mcparser x86', False, False),
         ('driver', TOOLS/'whole_kernel/batch_driver.cpp', 'core irreader bitwriter', False, False),
         ('loader', TOOLS/'whole_kernel/batch_load.cpp', '', False, True),
+        ('field-tool', TOOLS/'idioms/field_write_table.cpp', 'core irreader analysis', False, False),
         ('result-codec', TOOLS/'whole_kernel/result_codec.cpp', '', False, True),
         ('linker', TOOLS/'component_link/link.cpp', 'core irreader bitwriter transformutils ipo linker passes', False, False),
     ]
@@ -558,9 +575,14 @@ def guest(build, run, indices, number, cpus):
     for index in indices:
         (fs/'objects'/f'{index}.o').write_bytes(gzip.decompress((run/'load-objects'/f'{index}.o.gz').read_bytes()))
     (fs/'ids').write_text('\n'.join(map(str, indices))+'\n')
-    (fs/'one').write_text('''#!/bin/busybox sh
-/loader /objects/$1.o /output/$1 > /output/$1.libbpf 2>&1
-'''); (fs/'one').chmod(0o755)
+    fields = run/'field-authority.tsv.gz'
+    field_arg = ''
+    if fields.is_file():
+        (fs/'field-authority.tsv').write_bytes(gzip.decompress(fields.read_bytes()))
+        field_arg = ' /field-authority.tsv'
+    (fs/'one').write_text('#!/bin/busybox sh\n'
+        '/loader /objects/$1.o /output/$1'+field_arg+' > /output/$1.libbpf 2>&1\n')
+    (fs/'one').chmod(0o755)
     (fs/'init').write_text(f'''#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
 /bin/busybox mount -t proc proc /proc
@@ -616,7 +638,7 @@ while :; do /bin/busybox sleep 1; done
         if CACHE is not None:
             from cache import verdict_key
             context = (CACHE.context['image'], CACHE.context['btf'], CACHE.file(build/'loader'),
-                       dict(verifier_log_level=2,section_layout='ordinary BPF sections'))
+                       load_protocol(run))
             for index in results:
                 obj = gzip.decompress((run/'load-objects'/f'{index}.o.gz').read_bytes())
                 identity = verdict_key(obj,*context)
@@ -665,13 +687,21 @@ def decode_results(text, codec=None):
     return data
 
 
+def load_protocol(run):
+    protocol = dict(verifier_log_level=2,section_layout='ordinary BPF sections')
+    fields = run/'field-authority.tsv.gz'
+    if fields.is_file():
+        protocol['field_authority_sha256'] = hashlib.sha256(gzip.decompress(fields.read_bytes())).hexdigest()
+    return protocol
+
+
 def verify_all(build, run, indices, rows, jobs, batch_size):
     pending = list(indices)
     keys = {}; reused = {}; objects = {}
     if CACHE is not None:
         from cache import verdict_key, write_packed_records
         context = (CACHE.context['image'], CACHE.context['btf'], CACHE.file(build/'loader'),
-                   dict(verifier_log_level=2,section_layout='ordinary BPF sections'))
+                   load_protocol(run))
         for index in pending:
             obj = gzip.decompress((run/'load-objects'/f'{index}.o.gz').read_bytes())
             identity = verdict_key(obj,*context); keys[index] = identity
@@ -873,6 +903,11 @@ def run_once(args):
                              context=CACHE.context,stages=FROZEN_STAGES))
         print(f'frozen compiler artifacts {key[:12]}',flush=True)
     else: build_all(build, run, args.jobs)
+    field_table = getattr(args, 'field_authority', None)
+    if field_table:
+        if not KERNEL_BUILD:
+            raise RuntimeError('field authority requires the typed-store L1 kernel build')
+        packed(run/'field-authority.tsv.gz', field_table.read_bytes())
     rc, names = invoke([build/'driver', '--input', CANONICAL/'linked-ir.bc', '--out', '/dev/null', '--source-names'], run/'source-names.gz')
     if rc: raise RuntimeError('source debug names: '+names[-2000:])
     packed(run/'function-debug-names.tsv.gz', names.encode())
@@ -956,6 +991,23 @@ def run_once(args):
 
 
 def finish_run(args, run, build, prepared, original, inventory, rows, key):
+    # Only WK analyzes the prepared image for its own L1 load. The compiler
+    # emits destination authority, not nonnull/value/lifetime assumptions.
+    # Frozen older snapshots have no field-tool and retain their measured
+    # interface; a new source build supplies both tool and loading adapter.
+    if KERNEL_BUILD and (build/'field-tool').is_file() and not (run/'field-authority.tsv.gz').is_file():
+        scalar = build/'scalar-authority.tsv'
+        sites = build/'write-sites.tsv'
+        fields = build/'field-authority.tsv'
+        rc, text = cached_command('image/field-authority',
+            [build/'field-tool', '--input', prepared, '--btf', image_btf(),
+             '--table', scalar, '--report', sites, '--load-table', fields],
+            run/'field-authority.gz', {'unit':prepared,'btf':image_btf()},
+            {'scalar':scalar,'sites':sites,'fields':fields}, timeout=600)
+        if rc: raise RuntimeError('source write authority: '+text[-2000:])
+        for name, path in [('field-authority.tsv',fields),('scalar-authority.tsv',scalar),('write-sites.tsv',sites)]:
+            packed(run/(name+'.gz'),path.read_bytes())
+            path.unlink()
     # Compilation has joined every worker. Preserve its gzip records in one
     # bundle now, releasing small-file blocks while load preparation runs.
     from retention import bundle_raw
@@ -1144,6 +1196,7 @@ def main():
     global CACHE
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--kernel-build', type=Path, help='explicit alternate L1 build for descriptor BTF and stock KVM; fresh runs default to the canonical image, resumes retain their recorded image')
+    p.add_argument('--field-authority', type=Path, help='compiler --load-table output for the selected L1 descriptor BTF; bound to each final function before load')
     p.add_argument('--compare-stock', type=Path, help='freeze this audited stock run compiler and publish both-arm verdicts after fresh matching-L1 compilation; requires --kernel-build')
     p.add_argument('--jobs', type=int, default=os.cpu_count())
     p.add_argument('--load-jobs', type=int, help='concurrent whole-image linkers (default --jobs)')

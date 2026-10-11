@@ -17,7 +17,7 @@ using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required), Image("btf", cl::Required),
     Table("table", cl::Required), Report("report", cl::Required);
 static cl::opt<std::string> PointerTable("pointer-table", cl::init("")),
-    Nullability("nullability", cl::init(""));
+    Nullability("nullability", cl::init("")), LoadTable("load-table", cl::init(""));
 
 struct Leaf { std::string name, reason; unsigned id=0; };
 // A declaration names one scalar member and precisely the source access span.
@@ -157,6 +157,66 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
   } else if (isa<Argument>(getUnderlyingObject(pointer))) result.reason="dynamic_offset";
   else if (isa<LoadInst>(getUnderlyingObject(pointer))) result.reason="dynamic_pointer_path";
   active.erase(pointer);
+  return result;
+}
+
+// A source index into a fixed array may write any of that array's fields.
+// Enumerate destinations only; keep the original index and instructions.
+// L1 still proves the runtime bounds and checks each actual store. Unknown
+// extents, pointer stepping and non-array variable indices grant nothing.
+static std::vector<Binding> loadingBindings(Value *destination, Function &function,
+    const btf_type *signature, const ebpfos::BTF &image) {
+  SmallPtrSet<Value *,32> active;
+  auto exact=pointerBinding(destination,function,signature,image,active);
+  if (exact.root)return {exact};
+  auto *gep=dyn_cast<GEPOperator>(destination);
+  if (!gep)return {};
+  active.clear();
+  auto base=pointerBinding(gep->getPointerOperand(),function,signature,image,active);
+  if (!base.root || base.offset<0)return {};
+  const auto &layout=function.getParent()->getDataLayout();
+  Type *type=gep->getSourceElementType();
+  std::vector<uint64_t> offsets{uint64_t(base.offset)};
+  bool first=true;
+  for (Value *index:gep->indices()) {
+    auto *constant=dyn_cast<ConstantInt>(index);
+    if (first) {
+      first=false;
+      if (!constant || !constant->isZero())return {};
+      continue;
+    }
+    if (auto *record=dyn_cast<StructType>(type)) {
+      if (!constant || !constant->getValue().isIntN(32) ||
+          constant->getZExtValue()>=record->getNumElements())return {};
+      unsigned member=constant->getZExtValue();
+      uint64_t start=layout.getStructLayout(record)->getElementOffset(member);
+      for (auto &offset:offsets) {
+        if (__builtin_add_overflow(offset,start,&offset))return {};
+      }
+      type=record->getElementType(member);
+    } else if (auto *array=dyn_cast<ArrayType>(type)) {
+      auto width=layout.getTypeAllocSize(array->getElementType());
+      if (width.isScalable() || !width.getFixedValue())return {};
+      uint64_t count=array->getNumElements(), begin=0,end=count;
+      if (constant) {
+        if (!constant->getValue().isIntN(64) || constant->getZExtValue()>=count)return {};
+        begin=constant->getZExtValue();end=begin+1;
+      }
+      std::vector<uint64_t> next;
+      for (uint64_t offset:offsets)for (uint64_t i=begin;i<end;++i) {
+        uint64_t delta,total;
+        if (__builtin_mul_overflow(i,width.getFixedValue(),&delta) ||
+            __builtin_add_overflow(offset,delta,&total) || total>INT64_MAX)return {};
+        next.push_back(total);
+      }
+      offsets=std::move(next);type=array->getElementType();
+    } else return {};
+  }
+  std::vector<Binding> result;
+  for (uint64_t offset:offsets) {
+    auto binding=base;binding.offset=offset;binding.reason="";
+    result.push_back(binding);
+  }
   return result;
 }
 
@@ -358,6 +418,12 @@ int main(int argc,char **argv) {
   if (ec) { errs()<<ec.message()<<'\n'; return 1; }
   raw_fd_ostream report(Report,ec);
   if (ec) { errs()<<ec.message()<<'\n'; return 1; }
+  std::unique_ptr<raw_fd_ostream> loadTable;
+  if (!LoadTable.empty()) {
+    loadTable=std::make_unique<raw_fd_ostream>(LoadTable,ec);
+    if (ec) { errs()<<ec.message()<<'\n';return 1; }
+    *loadTable<<"function\tbtf_id\toffset\tsize\n";
+  }
   table<<"function\tbtf_id\toffset\tsize\n";
   report<<"id\tfunction\tsite\torigin\targument\tbtf_id\ttype\toffset\tsize\tvolatile\tatomic\tstatus\tfield_or_reason\n";
   unsigned functions=0,sites=0,fields=0,globals=0,stack=0,unresolved=0;
@@ -367,6 +433,7 @@ int main(int argc,char **argv) {
     unsigned id=functions++,site=0;
     auto *signature=prototype(function,image);
     std::set<std::tuple<unsigned,uint64_t,unsigned>> declarations;
+    std::set<std::tuple<unsigned,uint64_t,unsigned>> loadDeclarations;
     for (Instruction &instruction:instructions(function)) {
       Value *destination=nullptr,*value=nullptr;
       bool atomic=false,isVolatile=false;
@@ -383,6 +450,25 @@ int main(int argc,char **argv) {
       std::string origin="unknown",status="unresolved",detail="unknown_pointer",typeName;
       TypeSize width=value?module->getDataLayout().getTypeStoreSize(value->getType()):TypeSize::getFixed(0);
       if (!width.isScalable() && width.getFixedValue()<=8) bytes=width.getFixedValue();
+      // The loading table describes destinations, not stored-value facts.
+      // A pointer-typed or integer-representation store may name a pointer
+      // field, but L1 still checks its actual value, lifetime and nullability.
+      // No partial pointer, union, unknown/erased destination or bulk write
+      // obtains authority from this path.
+      if (loadTable && bytes && value &&
+          (value->getType()->isIntegerTy() || value->getType()->isPointerTy()) &&
+          !isa<AllocaInst>(getUnderlyingObject(destination))) {
+        for (auto binding:loadingBindings(destination,function,signature,image)) {
+          if (binding.root && binding.offset>=0 && btf_is_struct(image.type(binding.root))) {
+          std::set<unsigned> active;
+          auto scalar=scalarLeaf(image,binding.root,binding.offset,bytes,active);
+          active.clear();
+          auto pointer=scalarLeaf(image,binding.root,binding.offset,bytes,active,true);
+          if (scalar.reason.empty() || (pointer.reason.empty() && bytes==module->getDataLayout().getPointerSize(0)))
+            loadDeclarations.emplace(binding.root,binding.offset,bytes);
+          }
+        }
+      }
       if (isa<AllocaInst>(getUnderlyingObject(destination))) {
         origin="stack";status="stack";detail="upstream_allocation_checks";++stack;
       } else if (destination->getType()->getPointerAddressSpace()!=0) detail="address_space";
@@ -415,6 +501,8 @@ int main(int argc,char **argv) {
     if (!declarations.empty()) fieldFunctions.insert(function.getName().str());
     for (auto [root,offset,bytes]:declarations)
       table<<function.getName()<<'\t'<<root<<'\t'<<offset<<'\t'<<bytes<<'\n';
+    if (loadTable)for (auto [root,offset,bytes]:loadDeclarations)
+      *loadTable<<function.getName()<<'\t'<<root<<'\t'<<offset<<'\t'<<bytes<<'\n';
   }
   outs()<<"FIELD_WRITE_TABLE functions="<<functions<<" sites="<<sites<<" field_sites="<<fields
         <<" global_sites="<<globals<<" stack_sites="<<stack<<" unresolved="<<unresolved

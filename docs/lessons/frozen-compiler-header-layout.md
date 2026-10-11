@@ -163,3 +163,12 @@ any new guest. Both cases now belong to the execution-fixture patch; the
 product object rebuild and git apply --check succeed. The retained
 product-object-build.log distinguishes this fixture-split failure from a
 verifier verdict; product-object-build-final.log records the correction.
+
+## C loader source recurrence, 2026-10-11
+
+WK's watcher hashed `.cpp` and `.h` but omitted the new libbpf C adapter.
+A focused host comparison changes only that `.c` file: the old recipe's key
+is unchanged, while the repaired recipe changes. C compilation also records
+its transitive headers before caching. This prevents stale loading behavior
+from surviving a source edit; it adds no verifier gate or execution claim.
+[Control/CSV and compiler-to-loader replay](../../experiments/u-imports/load-authority-20261011.md).

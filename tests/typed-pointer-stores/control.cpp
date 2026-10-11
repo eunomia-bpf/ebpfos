@@ -14,19 +14,15 @@
 #include "../../tools/componentizer/idioms/field_authority.h"
 struct NamedFields {
   const btf *types=nullptr;
-  std::vector<std::string> names;
-  std::vector<ebpfos_named_field_access> writes;
-  std::vector<bpf_ebpfos_field_access> bound;
+  ebpfos_field_authority *authority=nullptr;
+  unsigned count=0;
 };
 static int bind_fields(bpf_program *, bpf_prog_load_opts *opts, long cookie) {
   auto &fields=*reinterpret_cast<NamedFields *>(cookie);
-  fields.bound.resize(fields.writes.size());__u32 count=0;
-  int rc=ebpfos_bind_field_authority(fields.types,opts->func_info,opts->func_info_cnt,
-    opts->func_info_rec_size,fields.writes.data(),fields.writes.size(),
-    fields.bound.data(),fields.bound.size(),&count);
+  int rc=ebpfos_field_authority_prepare(fields.types,opts,fields.authority);
   if(rc)return rc;
-  opts->ebpfos_field_accesses=count?fields.bound.data():nullptr;opts->ebpfos_field_access_cnt=count;
-  printf("AUTHORITY bound=%u functions=%u\n",count,opts->func_info_cnt);
+  fields.count=opts->ebpfos_field_access_cnt;
+  printf("AUTHORITY bound=%u functions=%u\n",fields.count,opts->func_info_cnt);
   return 0;
 }
 static std::vector<char> logbuf(8<<20);
@@ -40,16 +36,13 @@ static void log(const std::string &name) {
 }
 static int object(const char *path,const char *fieldpath,bool run,bool effects=false) {
   NamedFields fields;
-  std::ifstream input(fieldpath);std::string name;ebpfos_named_field_access field={};
-  while(input>>name>>field.btf_id>>field.offset>>field.size) {
-    fields.names.push_back(name);fields.writes.push_back(field);
-  }
-  for(unsigned i=0;i<fields.writes.size();i++)fields.writes[i].function=fields.names[i].c_str();
+  int field_rc=ebpfos_field_authority_open(fieldpath,&fields.authority);
+  if(field_rc)return field_rc;
   LIBBPF_OPTS(libbpf_prog_handler_opts,handler_opts,
     .cookie=reinterpret_cast<long>(&fields),.prog_prepare_load_fn=bind_fields);
   int handler=libbpf_register_prog_handler("memory_control",
     static_cast<bpf_prog_type>(BPF_PROG_TYPE_NETFILTER+1),static_cast<bpf_attach_type>(0),&handler_opts);
-  if(handler<0)return handler;
+  if(handler<0){ebpfos_field_authority_close(fields.authority);return handler;}
   LIBBPF_OPTS(bpf_object_open_opts, options,
     .kernel_log_buf=logbuf.data(),.kernel_log_size=logbuf.size(),.kernel_log_level=2);
   auto *obj=bpf_object__open_file(path,&options);
@@ -70,7 +63,7 @@ static int object(const char *path,const char *fieldpath,bool run,bool effects=f
     // A libbpf fallback without function BTF does not test this model.
     if(!rc && bpf_object__btf_fd(obj)<0)rc=-ENODATA;
   }
-  printf("CASE file=%s rc=%d errno=%d fields=%zu btf_fd=%d\n",path,rc,rc?errno:0,fields.bound.size(),!libbpf_get_error(obj)?bpf_object__btf_fd(obj):-1);log(path);
+  printf("CASE file=%s rc=%d errno=%d fields=%u btf_fd=%d\n",path,rc,rc?errno:0,fields.count,!libbpf_get_error(obj)?bpf_object__btf_fd(obj):-1);log(path);
   if(!rc) {
     bpf_prog_info info={};unsigned size=sizeof(info);
     if(!bpf_obj_get_info_by_fd(bpf_program__fd(program),&info,&size) && info.jited_prog_len) {
@@ -97,6 +90,7 @@ static int object(const char *path,const char *fieldpath,bool run,bool effects=f
   }
   if(!libbpf_get_error(obj))bpf_object__close(obj);
   libbpf_unregister_prog_handler(handler);
+  ebpfos_field_authority_close(fields.authority);
   return rc;
 }
 static void calibrate(const btf *kernel) {

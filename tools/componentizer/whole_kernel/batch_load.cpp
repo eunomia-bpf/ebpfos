@@ -8,19 +8,47 @@
 #include <cstdlib>
 #include <cstring>
 #include <vector>
+#include "../idioms/field_authority.h"
+struct FieldLoad {
+  const btf *types = nullptr;
+  ebpfos_field_authority *authority = nullptr;
+};
+static int prepare_fields(bpf_program *, bpf_prog_load_opts *opts, long cookie) {
+  auto *fields = reinterpret_cast<FieldLoad *>(cookie);
+  // Preserve libbpf's ordinary syscall section contract when replacing its
+  // prepare callback; only the additional authority data is new.
+  opts->prog_flags |= BPF_F_SLEEPABLE;
+  return ebpfos_field_authority_prepare(fields->types, opts, fields->authority);
+}
 int main(int argc, char **argv) {
-  if (argc != 3) return 2;
+  if (argc != 3 && argc != 4) return 2;
   std::vector<char> buffer(8 * 1024 * 1024);
   LIBBPF_OPTS(bpf_object_open_opts, opts,
       // Stock level 1 resets earlier successful subprogram diagnostics.
       // Level 2 retains each named check for per-function attribution.
       // This changes diagnostics only; the verifier and its limits are intact.
       .kernel_log_buf = buffer.data(), .kernel_log_size = buffer.size(), .kernel_log_level = 2);
-  bpf_object *object = bpf_object__open_file(argv[1], &opts);
-  int rc = libbpf_get_error(object), saved = errno;
-  const char *stage = "open";
+  FieldLoad fields;
+  int handler = -1;
+  int rc = argc == 4 ? ebpfos_field_authority_open(argv[3], &fields.authority) : 0;
+  const char *stage = "fields";
+  if (!rc && argc == 4) {
+    LIBBPF_OPTS(libbpf_prog_handler_opts, handler_opts,
+        .cookie = reinterpret_cast<long>(&fields), .prog_prepare_load_fn = prepare_fields);
+    handler = libbpf_register_prog_handler("syscall", BPF_PROG_TYPE_SYSCALL,
+        static_cast<bpf_attach_type>(0), &handler_opts);
+    if (handler < 0) rc = handler;
+  }
+  bpf_object *object = nullptr;
+  if (!rc) {
+    stage = "open";
+    object = bpf_object__open_file(argv[1], &opts);
+    rc = libbpf_get_error(object);
+  }
+  int saved = rc ? -rc : 0;
   unsigned count = 0, globals = 0;
   if (!rc && object) {
+    fields.types = bpf_object__btf(object);
     stage = "load"; rc = bpf_object__load(object); saved = errno;
     bpf_program *program;
     bpf_object__for_each_program(program, object) count += bpf_program__insn_cnt(program);
@@ -53,5 +81,7 @@ int main(int argc, char **argv) {
       rc, saved, stage, count, globals);
   fclose(row);
   if (object && !libbpf_get_error(object)) bpf_object__close(object);
+  if (handler >= 0) libbpf_unregister_prog_handler(handler);
+  ebpfos_field_authority_close(fields.authority);
   return 0; // A recorded rejection is a completed measurement.
 }

@@ -1,0 +1,2 @@
+function,rc,instructions,globals,executed,image_sha256,btf_sha256,loader_sha256,scope
+task_prio,0,11,2,0,2c01257669eaa8e031f08b74790628626bd6a1b57a1f5248620a2f4911e3ca58,e13e42b7c001378deba22f098e7eebb65dafe11b3553434631d55e79017c8caf,be11acacf472f4fc4a987669f5f25c22e01b6a2a8df4d45df0f84a600f6efe89,"one existing helper-root control, syscall section; committed clean L1 image; no full WK run"

@@ -47,6 +47,18 @@ function safety unit in [design.md](../design.md#architecture), with no new
 component-level authority or post-load permission gate.
 [Binder contract and controls](../../tools/componentizer/idioms/field_authority.h).
 
+## Loading-table recurrence, 2026-10-11
+
+The product adapter's first replay stops the real LRU writer at instruction
+23: field authority omits `bpf_lru_list.nr_items[index]`. Enumerating the fixed
+source array restores offsets 48/52; no instruction or source check changes.
+The canonical GEP lacks LLVM `inbounds`, despite the source's explicit index
+test. That flag is unnecessary for destination enumeration: actual bounds
+and the stored value remain verifier obligations. The final body rejects at
+instruction 29 on its unchecked nullable destination. The combined table is
+bound before load, and cache keys include changed writer/field permissions.
+[Replay, messages and before/final rows](../../experiments/u-imports/load-authority-20261011.md).
+
 ## Notice it early
 
 Trace when each authority input becomes available: source analysis, object generation, BPF load/verification and publication. If a field grant first appears after verification, it cannot justify that load. Compare the same source field written by a permitted function and by an unrelated function, and distinguish candidate generation, installed authority and actual admission changes. These are suggested controls inferred from the missing-program and post-load-descriptor evidence; the recorded candidate exclusion tests and zero-delta loads did not execute them. [Initial report](https://github.com/eunomia-bpf/ebpfos/blob/fc01fef4fc1e/experiments/u-imports/FIELD-DECLARATIONS.md), [updated report](https://github.com/eunomia-bpf/ebpfos/blob/485ed5bfa369/experiments/u-imports/FIELD-DECLARATIONS.md).

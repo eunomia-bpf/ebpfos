@@ -33,6 +33,7 @@ class Caching(unittest.TestCase):
         ownership = self.root/'tools/ownership'; ownership.mkdir()
         (tools/'pass.cpp').write_bytes(b'compiler pass')
         files = [ownership/name for name in ('btf_model.cpp', 'btf_model.h')]
+        files.append(tools/'field_authority_load.c')
         for path in files: path.write_bytes(b'original linker dependency')
         scripts = self.root/'scripts'; scripts.mkdir()
         assembly = self.root/'experiments/p-asm-files'; assembly.mkdir(parents=True)

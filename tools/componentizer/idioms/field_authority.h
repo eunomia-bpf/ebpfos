@@ -4,6 +4,8 @@
 #include <stddef.h>
 #include <linux/bpf.h>
 struct btf;
+struct bpf_prog_load_opts;
+struct ebpfos_field_authority;
 struct ebpfos_named_field_access {
 	const char *function;
 	__u32 btf_id, offset, size;
@@ -19,6 +21,15 @@ int ebpfos_bind_field_authority(const struct btf *types,
 	const void *func_info, __u32 func_info_cnt, __u32 func_info_rec_size,
 	const struct ebpfos_named_field_access *writes, size_t write_count,
 	struct bpf_ebpfos_field_access *bound, size_t capacity, __u32 *bound_count);
+/* Own a compiler load-table. Destroy after bpf_object__load; call prepare
+ * from libbpf's prog_prepare_load_fn with the object's final BTF.
+ * It opts into the L1 component interface, never a stock-verifier fallback.
+ */
+int ebpfos_field_authority_open(const char *path,
+	struct ebpfos_field_authority **authority);
+int ebpfos_field_authority_prepare(const struct btf *types,
+	struct bpf_prog_load_opts *opts, struct ebpfos_field_authority *authority);
+void ebpfos_field_authority_close(struct ebpfos_field_authority *authority);
 #ifdef __cplusplus
 }
 #endif

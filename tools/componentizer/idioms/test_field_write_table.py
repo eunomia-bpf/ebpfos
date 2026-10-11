@@ -58,11 +58,27 @@ def main():
     before=hashlib.sha256((out/'source.bc').read_bytes()).hexdigest()
     def analyze(prefix,btf=None):
         command(prefix,[args.tool.resolve(),'--input',out/'source.bc','--btf',btf or out/'reference.o',
-                       '--table',out/(prefix+'-table.tsv'),'--report',out/(prefix+'-writes.tsv')])
+                       '--table',out/(prefix+'-table.tsv'),'--report',out/(prefix+'-writes.tsv'),
+                       '--load-table',out/(prefix+'-load.tsv')])
         rows=list(csv.DictReader((out/(prefix+'-writes.tsv')).read_text().splitlines(),delimiter='\t'))
         table=list(csv.DictReader((out/(prefix+'-table.tsv')).read_text().splitlines(),delimiter='\t'))
         return rows,table
     rows,table=analyze('fields')
+    loading=list(csv.DictReader((out/'fields-load.tsv').open(),delimiter='\t'))
+    assert {r['function'] for r in loading}=={r['function'] for r in table} | {
+        'pointer_write','pointer_bits','global_write','global_atomic','dynamic_write'},loading
+    for name in ('pointer_write','pointer_bits'):
+        assert [(r['offset'],r['size']) for r in loading if r['function']==name]==[('24','8')]
+    assert [(r['offset'],r['size']) for r in loading if r['function']=='dynamic_write']==[('8','4'),('12','4')]
+    # Linux can retain its explicit source range test without LLVM's inbounds
+    # flag. Authority still covers only valid array elements; no new guard.
+    command('plain-geps-dis',['llvm-dis-18',out/'source.bc','-o',out/'plain-geps.ll'])
+    (out/'plain-geps.ll').write_text((out/'plain-geps.ll').read_text().replace('getelementptr inbounds','getelementptr'))
+    command('plain-geps-as',['llvm-as-18',out/'plain-geps.ll','-o',out/'plain-geps.bc'])
+    command('plain-geps-fields',[args.tool.resolve(),'--input',out/'plain-geps.bc','--btf',out/'reference.o',
+        '--table',out/'plain-geps-table.tsv','--report',out/'plain-geps-sites.tsv','--load-table',out/'plain-geps-load.tsv'])
+    plain=list(csv.DictReader((out/'plain-geps-load.tsv').open(),delimiter='\t'))
+    assert loading==plain
     byname={}
     for row in rows:byname.setdefault(row['function'],[]).append(row)
     wanted={'scalar':('0','8','value'),'partial':('0','2','value'),

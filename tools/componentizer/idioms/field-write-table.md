@@ -6,22 +6,35 @@ sh tools/componentizer/idioms/build-field-write-table.sh \
 .build/u-field-write-table/field-write-table \
   --input /workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc \
   --btf /workspaces/canonical/20261006-2d3e88d9f/vmlinux \
-  --table .build/u-field-write-table/fields.tsv --report writes.tsv
+  --table .build/u-field-write-table/fields.tsv --report writes.tsv \
+  --load-table .build/u-field-write-table/load.tsv
 ```
 
 The C++ tool reads the entire module once. `fields.tsv` groups exact
 `btf_id, offset, size` triples by source function. Before loading, pass named
 rows and the **final** libbpf function records to
 [`ebpfos_bind_field_authority`](field_authority.h); its output supplies
-`func_info_idx` for `bpf_program__set_ebpfos_field_accesses`. Set
-`BPF_F_EBPFOS_COMPONENT` in the consuming loader. Kernel `094d11884` checks
+`func_info_idx` in `bpf_prog_load_opts` before `BPF_PROG_LOAD`. The C loading
+adapter reads `load.tsv` and prepares that table plus `BPF_F_EBPFOS_COMPONENT`.
+Kernel `094d11884` checks
 the active function against that exact owner before granting a write; another
 global's rows grant nothing. Do not use the old `reserved=0` recipe or merge
 linked functions' permissions. IDs belong to the loading image's BTF, without
 deduplicating/renumbering it. The generic verifier checks stored values,
 types, bounds and modeled lifetimes; the destination-only hook is removed.
-Field declarations establish neither argument trust nor nullability. WK's
-whole-image integration and admission delta remain pending.
+Field declarations establish neither argument trust nor nullability.
+New WK L1 source runs generate the table against the selected descriptor BTF
+and pass it to the loader; stock and older frozen snapshots retain their
+recorded interface. Verdict-cache inputs include the authority table.
+The admission delta remains pending.
+
+`load.tsv` combines scalar and full-width pointer destinations, including
+precise original struct-global fields. Fixed-array indices enumerate only
+the source array's member spans, even without an LLVM `inbounds` flag; L1
+still checks actual offsets and values. Unknown extents, erased roots,
+unions, partial pointer writes and bulk stores grant nothing. No source guard,
+mask, storage replacement or non-null promotion is emitted.
+[Focused product-adapter replay and key data](../../../experiments/u-imports/load-authority-20261011.md).
 
 Direct argument fields and exact loaded pointer-field chains are supported.
 No pointer trust, nullability, ownership or lifetime is invented. Pointer
