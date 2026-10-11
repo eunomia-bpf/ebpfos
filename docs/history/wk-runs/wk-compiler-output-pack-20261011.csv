@@ -363,3 +363,6 @@ complete output,bstr_printf unit,391d22939bb1d5568246fae164f6ec8b346e1423ebcef4a
 complete output,put_dec_full8 object,f5855fd21b9eb519eaa047c81fc0079b8aa32ceb9a03b9058188f7ee29dca254,sha256,result.json.gz
 complete output,put_dec_full8 unit,5dd4a11c6ecc28fb474d18a5a67ea7ffe7ed1b0e34799041919ce665b718bab0,sha256,result.json.gz
 host tests,passed,167,tests,host-tests.log.gz
+post-publication retirement,publication_commit,1907bbdc3,count,retirement.json.gz
+post-publication retirement,removed_files,1280,count,retirement.json.gz
+post-publication retirement,removed_bytes,203857904,bytes,retirement.json.gz
