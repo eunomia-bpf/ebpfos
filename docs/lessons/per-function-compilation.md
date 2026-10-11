@@ -29,6 +29,16 @@ attempts and final recipes remain together in the cited compressed raw.
 
 ## What happened
 
+The [opaque-record control/CSV](../../experiments/v-verifier/OPAQUE-RECORD-ARGUMENTS-20261011.md)
+loaded four BTF functions successfully but its first harness lookup requested
+`opaque_record_control`, while preparation had emitted the encoded
+`__wk_btf_6f70617175655f7265636f72645f636f6e74726f6c` name. It stopped before
+BPF execution with `MISSING_GLOBAL_ROOT`; using the actual emitted BTF name
+preserves the independent global check and completes 8,192 matching pairs.
+Both attempts remain in `results/v-opaque-record-arguments-20261011/raw.tar.gz`.
+Source names, ELF symbols and independently checked BTF names are distinct
+identities; a successful load alone cannot supply an execution comparison.
+
 The [seven changed-leaf regression checkpoint/CSV](../history/wk-runs/wk-20261011T210138Z-changed-ready-regressions.md)
 stops its first host control before KVM: a source leaf was assumed to contain
 only its root and measurement entry. Actual units retain nine compiled read

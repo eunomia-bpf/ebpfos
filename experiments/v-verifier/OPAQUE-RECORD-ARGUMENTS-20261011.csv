@@ -1,0 +1,41 @@
+scope,function,metric,value,raw_source
+WK175901,acpi_get_resource_memory,id,16144,wk-before.json.gz
+WK175901,acpi_get_resource_memory,compiled,True,wk-before.json.gz
+WK175901,acpi_get_resource_memory,own_body_admitted,False,wk-before.json.gz
+WK175901,acpi_get_resource_memory,verifier_class,load_entry,wk-before.json.gz
+WK175901,acpi_get_resource_memory,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,wk-before.json.gz
+scoped before,acpi_get_resource_memory,output_pointee_bytes,0,diagnostics/before/acpi_get_resource_memory/program.o
+scoped before,acpi_get_resource_memory,output_tags,[],diagnostics/before/acpi_get_resource_memory/program.o
+scoped after,acpi_get_resource_memory,output_pointee_bytes,64,diagnostics/after/acpi_get_resource_memory/program.o
+scoped after,acpi_get_resource_memory,output_tags,['arg:nonnull'],diagnostics/after/acpi_get_resource_memory/program.o
+scoped before,acpi_get_resource_memory,codegen_rc,0,diagnostics/scoped-summary.json
+scoped after,acpi_get_resource_memory,codegen_rc,0,diagnostics/scoped-summary.json
+host controls,,positive,3,diagnostics/host-final/summary.json
+host controls,,negative,9,diagnostics/host-final/summary.json
+host controls,,fragment_exclusions,3,diagnostics/host-final/summary.json
+host controls,,missing_debug_exclusions,3,diagnostics/host-final/summary.json
+host controls,,logical_abi_retained,True,diagnostics/host-final/summary.json
+host controls,,instructions_unchanged,True,diagnostics/host-final/summary.json
+host controls,,idempotent,True,diagnostics/host-final/summary.json
+host controls,,stock_admission_claim,False,diagnostics/host-final/summary.json
+KVM differential,opaque_record_control,entry,opaque_record_control,differential-final/comparison.json
+KVM differential,opaque_record_control,paired_cases,8192,differential-final/comparison.json
+KVM differential,opaque_record_control,differences,0,differential-final/comparison.json
+KVM differential,opaque_record_control,verifier_entry,__wk_btf_6f70617175655f7265636f72645f636f6e74726f6c,differential-final/comparison.json
+KVM differential,opaque_record_control,distinct_results,7744,differential-final/comparison.json
+KVM differential,opaque_record_control,image_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1,differential-final/comparison.json
+KVM differential,opaque_record_control,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential-final/comparison.json
+KVM differential,opaque_record_control,plugin_sha256,569abdc6d16e65c85db36e6031f57348ec85c23ae0933aafdfe50f3566ddc905,differential-final/comparison.json
+KVM differential,opaque_record_control,btf_id,13,differential-final/bpf-kvm.log
+KVM differential,opaque_record_control,functions,4,differential-final/bpf-kvm.log
+KVM differential,opaque_record_control,globals,4,differential-final/bpf-kvm.log
+KVM differential,opaque_record_control,instructions,57,differential-final/bpf-kvm.log
+KVM incomplete attempt,opaque_record_control,reason,MISSING_GLOBAL_ROOT: source spelling supplied instead of actual encoded BTF name,differential/bpf-kvm.log
+acceptance,acpi_get_resource_memory,newly_admitted,pending next containing WK full run,results/wk-20261011T175901Z/per-function.jsonl.gz
+frozen inputs,,bpf_control_bitcode_sha256,4c86fd64f0013b73acf1194891f77647f938965769a0d7034c6298d2718a20e6,diagnostics/control-final/linked.bc
+frozen inputs,,scoped_prepared_bitcode_sha256,d2556ec702331f8c82919d9e054b017a925532a7f0d0018077efd2923965000c,diagnostics/source-final/linked.bc
+frozen inputs,,final_reader_sha256,5a81376b1f33c49a849fd32f50cc9791854f4ba24cf197c34147c5e7138b26c1,diagnostics/units-final
+final reader,,executed_control_byte_match,True,diagnostics/control-final-cmp-rc.log
+final reader,,scoped_prepared_byte_match,True,diagnostics/source-final-cmp-rc.log
+scoped BPF,acpi_get_resource_memory,executable_bytes_unchanged,True,"diagnostics/{before,after}/acpi_get_resource_memory/program.o"
+host incomplete attempt,,reason,LLVM SymbolTableList has no reverse; use same-list splice for caller-order control,diagnostics/host-order-attempt/build.log

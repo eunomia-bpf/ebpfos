@@ -22,6 +22,24 @@ The October 5 [whole typed-entry report in b8d01b32](https://github.com/eunomia-
 
 ## Root cause
 
+The [opaque-record parameter control/CSV](../../experiments/v-verifier/OPAQUE-RECORD-ARGUMENTS-20261011.md)
+records a sized local source view behind an unsized C `void *` formal. The actual
+`acpi_get_resource_memory` callback retains `struct resource *res = context`,
+but its original global BTF output has no reference size. Whole-value debug
+binding plus the existing closed scalar-writer walk recovers a 64-byte physical
+view while preserving the logical C prototype. Pointer fields, conflicting
+views, fragments, annotations and unresolved callee bodies remain excluded.
+Three positives and fifteen negatives pass; the generic representative matches
+8,192 separate-native/eBPF KVM pairs. Admission of the original remains pending
+WK. Per-function diagnostics must retain selected internal roots through ordinary
+GlobalDCE: the first scoped extraction dropped this unused private callback,
+so that preparation was excluded; the retained-root source and both attempts
+remain in the cited compressed raw.
+The caller-order host control initially used nonexistent LLVM
+`SymbolTableList::reverse`; same-list `splice` places the opaque caller before
+its callee. The failed build is retained in `diagnostics/host-order-attempt/`
+inside that archive; the corrected control and full ABI comparisons pass.
+
 The distinct 2026-10-10 [physical void-result mismatch](physical-void-result-btf.md) has its own record: retained source return metadata did not describe the optimized function's actual return contract.
 
 The reports identify debug ownership and ABI-origin loss, distinct from runtime pointer provenance. Inference: a plausible source type name was treated as sufficient without checking emitted binary BTF.

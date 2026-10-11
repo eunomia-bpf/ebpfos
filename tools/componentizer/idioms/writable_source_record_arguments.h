@@ -238,7 +238,8 @@ inline bool mutableRecordSubobject(llvm::DIType *type,uint64_t offset,
   return false;
 }
 inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::DIType *source,
-    bool optional=false,std::function<bool(llvm::Value *)> defaultObject={}) {
+    bool optional=false,std::function<bool(llvm::Value *)> defaultObject={},
+    bool scalarStorageOnly=false) {
   using namespace llvm;
   auto *record=writableSourceRecordType(argument,source);if(!record)return false;
   uint64_t bytes=record->getSizeInBits()/8;
@@ -247,14 +248,16 @@ inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::DIType *
   // This is not an optimizer fact or a substitute for callee verification.
   auto contract=argument.getParent()->getAttributes().getParamAttr(
       argument.getArgNo(),"ebpfos.record.writer.extent");
-  if(!optional && contract.isStringAttribute() && contract.getValueAsString()==std::to_string(bytes))return true;
+  // Prototype recovery can request the stricter scalar-only walk. A retained
+  // complete-record extent does not establish that restricted access graph.
+  if(!optional && !scalarStorageOnly && contract.isStringAttribute() && contract.getValueAsString()==std::to_string(bytes))return true;
   return boundedRecordWriterView(argument,
       [&](uint64_t offset,uint64_t bytes) {
         return scalarSourceSpan(record,offset,bytes) || scalarBitfieldStorageSpan(record,offset,bytes) ||
             numericUnionStorageSpan(record,offset,bytes);
       },
       [&](uint64_t offset,uint64_t bytes) {
-        return pointerSourceSpan(record,offset,bytes,
+        return !scalarStorageOnly && pointerSourceSpan(record,offset,bytes,
             argument.getParent()->getParent()->getDataLayout().getPointerSize(0));
       },
       [&](CallBase &call,Use &use,int64_t offset)->Argument * {
@@ -309,7 +312,7 @@ inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::DIType *
             writableScalarArgument(*formal,source) ? formal : nullptr;
       },
       [&](uint64_t offset,uint64_t bytes) {
-        return pointerSourceSpan(record,offset,bytes,
+        return !scalarStorageOnly && pointerSourceSpan(record,offset,bytes,
             argument.getParent()->getParent()->getDataLayout().getPointerSize(0),true);
       },optional,defaultObject);
 }
