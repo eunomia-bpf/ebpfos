@@ -51,3 +51,8 @@ audit,bytes_per_arm,262144,uart-baud/audit.json.gz
 audit,all_frames_and_payloads_identical,true,uart-baud/audit.json.gz
 audit,medians,"{""9600"": 9.504999999999999, ""115200"": 9.635000000000002}",uart-baud/audit.json.gz
 audit,elapsed_seconds,0.6055918801575899,uart-baud/audit.json.gz
+retirement,publication,"""12b2e8d52""",uart-baud/retirement.json.gz
+retirement,scope,"""private completed UART control scratch only; compressed raw retained""",uart-baud/retirement.json.gz
+retirement,directory,""".build/wk-whole-kernel/uart-baud-052645""",uart-baud/retirement.json.gz
+retirement,files,6,uart-baud/retirement.json.gz
+retirement,bytes,7025770,uart-baud/retirement.json.gz
