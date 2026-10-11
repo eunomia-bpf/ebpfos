@@ -1,0 +1,27 @@
+scope,key,before_or_value,after,evidence
+observation,observed_utc,"""2026-10-11T21:06:16.720653+00:00""",,startup observation
+observation,run,"""wk-20261011T210138Z""",,startup observation
+observation,previous_source_key,"""dcdfbba6e0ef029ed48e704b7618d3e00ca152d718a35dcf087852235bd76e30""",,startup observation
+observation,source_key,"""1226e6dc2ee45791fae08b1ae78d199f380cdcc05cabb74fcd251c6f7ddecdde""",,startup observation
+observation,configuration_delta,{},,startup observation
+observation,completed_full_roots,"[""wk-20261011T145603Z"", ""wk-20261011T175901Z""]",,startup observation
+observation,previous_completed_seconds,10912.735859533772,,startup observation
+observation,new_run_admission_and_closure,"""pending""",,startup observation
+observation,observer_compiler_calls,0,,startup observation
+observation,observer_kvm_calls,0,,startup observation
+unchanged input,linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,before/after identity
+unchanged input,vmlinux.btf,f1a04c50800327f51d1561e35b6e0b0c2bf3bda99b15324f5c9020d8d17e3491,f1a04c50800327f51d1561e35b6e0b0c2bf3bda99b15324f5c9020d8d17e3491,before/after identity
+unchanged input,image.bzImage,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1,before/after identity
+unchanged input,p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f,before/after identity
+unchanged input,linker.map,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7,before/after identity
+unchanged input,source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,before/after identity
+changed compiler artifact,asm-files.so,9e591616dd01198461e4c1ae95dde89f0cd71949278e099090bc34eef9247f36,36d01cb82283be277d362822a63013ad3b40d5174d7721e7a328c4a2e79588e0,before/after identity
+changed compiler artifact,assembly.so,14f924ec257f3b06a1314f3b10847204ba937a5f814cb7a8167debad44018a51,e242c9e77bdf4ab959205518100881d422eb8bf96323741ed5f3734271b14e1d,before/after identity
+changed compiler artifact,bindings.so,63c9436e8259855c7cf277b92e5cf3f1a7952b542371cc77bf9f9322bfc3f1df,8d89a32cda81f59ecc719f9a34637674fbd5189a44c8c3cf8ed4fd870180994b,before/after identity
+changed compiler artifact,compiled-calls,,8fc1a3421a1d6d3fb5b99d8f6a95868d2fd976f0d6c1256afedbe543fea64997,before/after identity
+changed compiler artifact,kop-bindings.so,c93edf2ba98dac4e098673933dfd3d03e2d0d7bc1df6e1f5485b9822354af443,5cab9179ef9f557e5e346bf9e7ee3216b1c9993515817c8337b1ead506dffd36,before/after identity
+changed compiler artifact,loop-counts.so,4b3f56f1209d7ab93dde09e48b35d285e0dd787455d29f3d7347609e8b699e22,39de9b6677851c44c48976ceee2b9e0987677c43ad0bb04cea29eef96cb4d5be,before/after identity
+changed compiler artifact,units,990745765aeda4ea50ca04d49922ce75d254747dcf5bae607d82b7dc2ab93b02,e4521a8f5101872a51def990a0110699b9cfa4a4e677e744b04f30a20a53a0e6,before/after identity
+watcher,pid,4042110,,actual process argv
+watcher,ppid,1,,actual process argv
+watcher,argv,"[""/usr/bin/python3"", ""/workspaces/repository/experiments/wk-whole-kernel/run.py"", ""--jobs"", ""16"", ""--batch-size"", ""128"", ""--watch"", ""--load-jobs"", ""6"", ""--kernel-build"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/image""]",,actual process argv
