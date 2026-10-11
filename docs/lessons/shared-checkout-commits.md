@@ -25,6 +25,15 @@ On 2026-10-10 LS's [e04638c33 index publication](https://github.com/eunomia-bpf/
 
 ## Root cause
 
+On 2026-10-11 U's explicit-path [755436002 integration commit](https://github.com/eunomia-bpf/ebpfos/commit/755436002f5e160e4c130407dff4da98cb5e3691)
+captured V's concurrent status-row update in `docs/implementation.md` alongside
+the reviewed U row. The earlier diff had two changed lines; the committed
+shared-file diff has four. U's compiler/KVM checks do not validate V's enclosing
+allocation report. The V row and its owner's subsequent report publication
+remain preserved; no shared history or worktree is rewritten. This repeats the
+shared-file race above: inspect the actual committed diff as well as the
+pre-staging diff, and attribute a concurrent capture before claiming scope.
+
 On 2026-10-10 LS's [39a2d17ad status commit](https://github.com/eunomia-bpf/ebpfos/commit/39a2d17ad)
 published a concurrent M2 row alongside its LS row. The shared-file assertion
 correctly rejected four changed lines rather than the two owned LS lines,

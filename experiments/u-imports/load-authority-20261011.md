@@ -40,3 +40,7 @@ annotations were added. Annotation count: **0**.
 Retained archive: `results/u-load-authority-20261011.tar.gz`, 514 files,
 13,724,834 raw bytes / 5,408,912 compressed bytes, every member byte-verified.
 [Member and archive hashes](load-authority-retention-20261011.csv).
+
+After `755436002` reached `origin/main`, all 514 archive members were checked
+again against that CSV and the loose raw bytes. The loose run and completed
+`.build/u-load-authority/` were removed; the compressed archive remains.
