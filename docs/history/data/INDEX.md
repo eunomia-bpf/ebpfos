@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-11T02:53:21.956933+00:00. 3211 entries.
+Inventory updated 2026-10-11T02:53:25.602201+00:00. 3211 entries.
 
 Recorded retained storage: 24,935,890,944 allocated bytes (23.223 GiB). Raw storage freed and recorded in this inventory: 65,524,797,440 allocated bytes (61.025 GiB).
 
@@ -3204,7 +3204,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | v-record-sentinel-guards-20261011 | 42,409,984 | 2026-10-11 | V: v-record-sentinel-guards-20261011 | [v-record-sentinel-guards-20261011.md](../../../docs/history/data/v-record-sentinel-guards-20261011.md) | [v-record-sentinel-guards-20261011.001.csv](../../../docs/history/data/v-record-sentinel-guards-20261011.001.csv) | missing since prior inventory (removed outside DA) |
 | v-record-sentinel-guards-20261011.tar.gz | 16,089,088 | 2026-10-11 | V: v-record-sentinel-guards-20261011 | [v-record-sentinel-guards-20261011.tar.gz.md](../../../docs/history/data/v-record-sentinel-guards-20261011.tar.gz.md) | [v-record-sentinel-guards-20261011.tar.gz.001.csv](../../../docs/history/data/v-record-sentinel-guards-20261011.tar.gz.001.csv) | retained archive |
 | v-selected-allocations-20261011.tar.gz | 8,491,008 | 2026-10-11 | V: v-selected-allocations-20261011 | [v-selected-allocations-20261011.tar.gz.md](../../../docs/history/data/v-selected-allocations-20261011.tar.gz.md) | [v-selected-allocations-20261011.tar.gz.001.csv](../../../docs/history/data/v-selected-allocations-20261011.tar.gz.001.csv) | retained archive |
-| v-stack-row-bounds-20261011 | 630,784 | 2026-10-11 | V: v-stack-row-bounds-20261011 |  |  | retained directory |
+| v-stack-row-bounds-20261011 | 630,784 | 2026-10-11 | V: v-stack-row-bounds-20261011 | [v-stack-row-bounds-20261011.md](../../../docs/history/data/v-stack-row-bounds-20261011.md) | [v-stack-row-bounds-20261011.001.csv](../../../docs/history/data/v-stack-row-bounds-20261011.001.csv) | retained directory (further review retained) |
 | wk-20261011T002309Z | 511,598,592 | 2026-10-11T00:23:09Z | WK: wk-20261011T002309Z | [wk-20261011T002309Z.md](../../../docs/history/data/wk-20261011T002309Z.md) | [wk-20261011T002309Z.001.csv](../../../docs/history/data/wk-20261011T002309Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-early-regressions-20261011T002447Z | 278,528 | 2026-10-11T00:24:47Z | WK: wk-early-regressions-20261011T002447Z | [wk-early-regressions-20261011T002447Z.md](../../../docs/history/data/wk-early-regressions-20261011T002447Z.md) | [wk-early-regressions-20261011T002447Z.001.csv](../../../docs/history/data/wk-early-regressions-20261011T002447Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-l1-delta-20261011T003008Z | 10,203,136 | 2026-10-11T00:30:08Z | WK: wk-l1-delta-20261011T003008Z | [wk-l1-delta-20261011T003008Z.md](../../../docs/history/data/wk-l1-delta-20261011T003008Z.md) | [wk-l1-delta-20261011T003008Z.001.csv](../../../docs/history/data/wk-l1-delta-20261011T003008Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |

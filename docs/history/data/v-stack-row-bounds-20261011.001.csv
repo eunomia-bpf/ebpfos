@@ -1,0 +1,47 @@
+member,line_in_preview,record,key,value
+v-stack-row-bounds-20261011/verdicts.json,0,json,19607.rc,-22
+v-stack-row-bounds-20261011/verdicts.json,0,json,19607.errno,22
+v-stack-row-bounds-20261011/verdicts.json,0,json,19607.stage,load
+v-stack-row-bounds-20261011/verdicts.json,0,json,19607.load_instructions,353
+v-stack-row-bounds-20261011/verdicts.json,0,json,19607.global_functions,0
+v-stack-row-bounds-20261011/verdicts.json,0,json,19607.verifier_log,"func#0 @0
+func#1 @6
+topo_order[0] = __wk_btf_616c70735f70726f636573735f6269746d6170
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+math between fp pointer and register with unbounded min value is not allowed
+processed 320 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0"
+v-stack-row-bounds-20261011/verdicts.json,0,json,19607.libbpf_log,"libbpf: elf: skipping unrecognized data section(21) .eh_frame
+libbpf: elf: skipping relo section(22) .rel.eh_frame for section(21) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/19607.o'
+"
+v-stack-row-bounds-20261011/verdicts.json,0,json,29607.rc,-13
+v-stack-row-bounds-20261011/verdicts.json,0,json,29607.errno,13
+v-stack-row-bounds-20261011/verdicts.json,0,json,29607.stage,load
+v-stack-row-bounds-20261011/verdicts.json,0,json,29607.load_instructions,352
+v-stack-row-bounds-20261011/verdicts.json,0,json,29607.global_functions,0
+v-stack-row-bounds-20261011/verdicts.json,0,json,29607.verifier_log,"func#0 @0
+func#1 @6
+topo_order[0] = __wk_btf_616c70735f70726f636573735f6269746d6170
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+R2 bitwise operator |= on pointer prohibited
+processed 319 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0"
+v-stack-row-bounds-20261011/verdicts.json,0,json,29607.libbpf_log,"libbpf: elf: skipping unrecognized data section(21) .eh_frame
+libbpf: elf: skipping relo section(22) .rel.eh_frame for section(21) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/29607.o'
+"
+v-stack-row-bounds-20261011/check.log,0,limitation,unread_bytes,oversized single log line
+v-stack-row-bounds-20261011/compile-summary.json,0,json,baseline.stage,compiled
+v-stack-row-bounds-20261011/compile-summary.json,0,json,baseline.message,
+v-stack-row-bounds-20261011/compile-summary.json,0,json,baseline.slots,347
+v-stack-row-bounds-20261011/compile-summary.json,0,json,candidate.stage,compiled
+v-stack-row-bounds-20261011/compile-summary.json,0,json,candidate.message,
+v-stack-row-bounds-20261011/compile-summary.json,0,json,candidate.slots,346
+v-stack-row-bounds-20261011:artifact-counts,0,json,regular_files,23
+v-stack-row-bounds-20261011:artifact-counts,0,json,member_bytes,535019
+v-stack-row-bounds-20261011:artifact-counts,0,json,extensions..json,2
+v-stack-row-bounds-20261011:artifact-counts,0,json,extensions..log,1
+v-stack-row-bounds-20261011:artifact-counts,0,json,extensions..gz,20
