@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../btf_object_layout.h"
+#include "percpu_area_types.h"
 #include "llvm/IR/Operator.h"
 
 namespace x86_effects {
@@ -13,6 +14,7 @@ using ebpfos::Address;
 // This metadata supplies symbol/type identity, never field or lifetime rights.
 inline void bindCpuSymbols(Module &module, const char *path) {
   ImageTypes types(path,module.getDataLayout());
+  auto area=ebpfos::cpuAreaView(types.image);
   DenseSet<unsigned> variables;
   for (auto id:types.image.find(BTF_KIND_DATASEC,".data..percpu")) {
     auto *section=types.image.type(id);
@@ -21,15 +23,50 @@ inline void bindCpuSymbols(Module &module, const char *path) {
   }
   unsigned bound=0;
   for (auto &global:module.globals()) {
+    if (global.getName()=="__percpu_area" && global.getMetadata("ebpfos.percpu.area.root")) {
+      if (!area || global.hasInitializer() || global.getSection()!=".ksyms")
+        global.setMetadata("ebpfos.percpu.symbol",nullptr);
+      continue;
+    }
     bool source=global.getSection().starts_with(".data..percpu") ||
         (global.getSection()==".ksyms" && global.getMetadata("ebpfos.percpu.symbol"));
     global.setMetadata("ebpfos.percpu.symbol",nullptr);
     global.setMetadata("ebpfos.percpu.pointer-producer",nullptr);
+    global.setMetadata("ebpfos.percpu.area",nullptr);
     if (!source ||
         global.isConstant() || global.isThreadLocal() || global.getAddressSpace())continue;
     auto ids=types.image.find(BTF_KIND_VAR,global.getName());
-    if (ids.size()!=1 || !variables.count(ids[0]) || types.declarationTags.count(ids[0]))continue;
+    if (ids.size()!=1 || (!area && !variables.count(ids[0])) || types.declarationTags.count(ids[0]))continue;
     unsigned type=types.image.type(ids[0])->type;
+    auto offset=area ? ebpfos::cpuAreaOffset(types.image,*area,global.getName(),type):std::optional<unsigned>{};
+    if (area && !offset)continue;
+    if (area) {
+      auto *record=types.image.type(area->type);
+      for (unsigned n=0;n<btf_vlen(record);++n) {
+        auto &member=btf_members(record)[n];
+        if (btf_member_bit_offset(record,n)/8!=*offset || member.type==type)continue;
+        // Extra field obligations also apply to source static initializers.
+        // This format accepts an actual global object of the same pointee
+        // layout; integer addresses, NULL and absent initialization reject.
+        Constant *initial=global.hasInitializer()?global.getInitializer():nullptr;
+        if (!initial)if (auto *node=global.getMetadata("ebpfos.percpu.initializer"))
+          if (node->getNumOperands()==1)
+            if (auto *value=dyn_cast<ConstantAsMetadata>(node->getOperand(0)))initial=value->getValue();
+        auto *target=initial?dyn_cast<GlobalVariable>(initial->stripPointerCasts()):nullptr;
+        auto *pointer=types.image.type(types.image.strip(type));
+        if (!target || !pointer || !btf_is_ptr(pointer) || target->getAddressSpace() ||
+            !target->hasDefinitiveInitializer() || target->isExternallyInitialized() ||
+            !matchesStorage(types,target->getValueType(),pointer->type)) {
+          offset.reset();break;
+        }
+        SmallVector<DIGlobalVariableExpression *,2> descriptions;target->getDebugInfo(descriptions);
+        if (descriptions.empty()) { offset.reset();break; }
+        for (auto *description:descriptions)
+          if (!ebpfos::objectParameterLayout(types,pointer->type,description->getVariable()->getType()))
+            offset.reset();
+      }
+      if (!offset) { errs()<<"Per-CPU initializer violates field obligation: "<<global.getName()<<'\n';continue; }
+    }
     if (!matchesStorage(types,global.getValueType(),type))continue;
     SmallVector<DIGlobalVariableExpression *,2> descriptions;
     global.getDebugInfo(descriptions);
@@ -41,6 +78,11 @@ inline void bindCpuSymbols(Module &module, const char *path) {
     global.setMetadata("ebpfos.percpu.symbol",MDNode::get(module.getContext(),{
         ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),ids[0])),
         ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),type))}));
+    if (area)global.setMetadata("ebpfos.percpu.area",MDNode::get(module.getContext(),{
+        ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),area->variable)),
+        ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),area->type)),
+        ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),*offset)),
+        ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),area->size))}));
     // The current-task producer is already a stock typed helper expanded by
     // L1 as one GS MOV. A slot load cannot recreate that pointer capability.
     // Bind only the actual symbol and the identical native return type.

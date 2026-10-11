@@ -19,6 +19,45 @@ namespace x86_effects {
 using namespace llvm;
 enum class CpuAccess { Read, Write, LockedRmw, LocalRmw };
 
+inline unsigned cpuAreaNumber(GlobalVariable &source,unsigned operand) {
+  auto *node=source.getMetadata("ebpfos.percpu.area");
+  auto *value=node && node->getNumOperands()==4 && operand<4 ?
+      mdconst::dyn_extract<ConstantInt>(node->getOperand(operand)):nullptr;
+  return value && value->getType()->isIntegerTy(32) ? value->getZExtValue():0;
+}
+inline bool cpuAreaBound(GlobalVariable &source) {
+  return cpuAreaNumber(source,0) && cpuAreaNumber(source,1) && cpuAreaNumber(source,3);
+}
+
+// External template handle only: no bytes are allocated or moved. The local
+// BTF names the struct; libbpf resolves its actual kernel VAR/type. Bounds and
+// walked field types come from that kernel BTF, never this declaration shell.
+inline GlobalVariable *cpuTemplate(GlobalVariable &source) {
+  if (!cpuAreaBound(source))return &source;
+  auto &module=*source.getParent();auto &context=module.getContext();
+  if (auto *root=module.getGlobalVariable("__percpu_area",true))
+    return root->getMetadata("ebpfos.percpu.area.root") ? root:nullptr;
+  auto *record=StructType::create(context,"__percpu_layout");
+  record->setBody({},false);
+  auto *root=new GlobalVariable(module,record,false,GlobalValue::ExternalLinkage,
+                               nullptr,"__percpu_area");
+  root->setSection(".ksyms");
+  root->setMetadata("ebpfos.percpu.symbol",MDNode::get(context,{
+      ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),cpuAreaNumber(source,0))),
+      ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),cpuAreaNumber(source,1)))}));
+  root->setMetadata("ebpfos.percpu.area.root",MDNode::get(context,
+      ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),cpuAreaNumber(source,3)))));
+  SmallVector<DIGlobalVariableExpression *,2> descriptions;source.getDebugInfo(descriptions);
+  if (descriptions.empty()) { root->eraseFromParent();return nullptr; }
+  auto *v=descriptions.front()->getVariable();
+  DIBuilder debug(module,true);
+  auto *type=debug.createStructType(v->getScope(),"__percpu_layout",v->getFile(),0,
+      uint64_t(cpuAreaNumber(source,3))*8,64,DINode::FlagZero,nullptr,debug.getOrCreateArray({}));
+  root->addDebugInfo(debug.createGlobalVariableExpression(v->getScope(),root->getName(),
+      root->getName(),v->getFile(),0,type,false,false,debug.createExpression()));
+  debug.finalize();return root;
+}
+
 inline void exposeCpuSymbol(GlobalVariable &global) {
   if (global.getSection()==".ksyms")return;
   ebpfos::retainCpuInitializer(global);
@@ -57,9 +96,10 @@ inline Value *cpuNativeRead(IRBuilder<> &builder, Value *address, unsigned bits)
   if (bits!=8 && bits!=16 && bits!=32 && bits!=64)return nullptr;
   auto *module=builder.GetInsertBlock()->getModule();
   auto field=cpuFieldAddress(address,bits/8,module->getDataLayout());
-  if (!field || field->last>32767 ||
+  if (!field || field->last+cpuAreaNumber(*field->global,2)>(cpuAreaBound(*field->global)?0xffffff:32767) ||
       !field->global->getMetadata("ebpfos.percpu.symbol"))return nullptr;
-  unsigned descriptor=koperation_data::descriptorId(*module,"percpu_read"+std::to_string(bits));
+  bool area=cpuAreaBound(*field->global);
+  unsigned descriptor=koperation_data::descriptorId(*module,(area?"percpu_area_read":"percpu_read")+std::to_string(bits));
   if (!descriptor)return nullptr;
   Value *condition=nullptr;
   uint64_t offsets[2]={field->first,field->first};
@@ -103,9 +143,10 @@ inline Value *cpuNativeRead(IRBuilder<> &builder, Value *address, unsigned bits)
         ConstantInt::get(index->getType(),values[1].sextOrTrunc(index->getType()->getIntegerBitWidth())));
   }
   exposeCpuSymbol(*field->global);
+  auto *root=cpuTemplate(*field->global);if (!root)return nullptr;
   auto emit=[&](IRBuilder<> &at,uint64_t offset)->Value * {
     auto *read=koperation_data::emitKoperation(at,descriptor,
-        (uint64_t(descriptor)<<16)|offset,{field->global},64,true);
+        (uint64_t(descriptor)<<(area?24:16))|(offset+cpuAreaNumber(*field->global,2)),{root},64,true);
     return at.CreateTruncOrBitCast(read,at.getIntNTy(bits));
   };
   if (!condition || offsets[0]==offsets[1])return emit(builder,offsets[0]);
@@ -132,20 +173,24 @@ inline bool cpuNativeImmediateStore(IRBuilder<> &builder, Value *address,
   if (bits==64 && !immediate.isSignedIntN(32))return false;
   auto *module=builder.GetInsertBlock()->getModule();
   auto field=cpuFieldAddress(address,bits/8,module->getDataLayout());
-  if (!field || !field->indices.empty() || field->first>32767 ||
+  if (!field || !field->indices.empty() ||
+      field->first+cpuAreaNumber(*field->global,2)>(cpuAreaBound(*field->global)?0xfffff:32767) ||
       !field->global->getMetadata("ebpfos.percpu.symbol"))return false;
-  unsigned id=koperation_data::descriptorId(*module,"percpu_store"+std::to_string(bits));
+  bool area=cpuAreaBound(*field->global);
+  unsigned id=koperation_data::descriptorId(*module,(area?"percpu_area_store":"percpu_store")+std::to_string(bits));
   if (!id)return false;
   uint64_t word=immediate.zextOrTrunc(32).getZExtValue();
   exposeCpuSymbol(*field->global);
-  auto *result=koperation_data::emitKoperation(builder,id,(word<<16)|field->first,
-      {field->global},64,true);
+  auto *root=cpuTemplate(*field->global);if (!root)return false;
+  unsigned offset=field->first+cpuAreaNumber(*field->global,2);
+  auto *result=koperation_data::emitKoperation(builder,id,(word<<(area?20:16))|offset,
+      {root},64,true);
   auto *call=cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
   // The argument names the whole template, not the selected field. Keep the
   // complete footprint separately; opaque-effect consumers stay conservative.
   call->setMetadata("ebpfos.koperation.percpu-store",MDNode::get(module->getContext(),{
       ConstantAsMetadata::get(builder.getInt32(bits)),
-      ConstantAsMetadata::get(builder.getInt32(field->first)),
+      ConstantAsMetadata::get(builder.getInt32(offset)),
       ConstantAsMetadata::get(builder.getInt32(word))}));
   return true;
 }
@@ -160,19 +205,23 @@ inline bool cpuNativeRegisterStore(IRBuilder<> &builder, Value *address,
       (bits!=8 && bits!=16 && bits!=32 && bits!=64))return false;
   auto *module=builder.GetInsertBlock()->getModule();
   auto field=cpuFieldAddress(address,bits/8,module->getDataLayout());
-  if (!field || !field->indices.empty() || field->first>32767 ||
+  if (!field || !field->indices.empty() ||
+      field->first+cpuAreaNumber(*field->global,2)>(cpuAreaBound(*field->global)?0xffffff:32767) ||
       !field->global->getMetadata("ebpfos.percpu.symbol"))return false;
-  unsigned id=koperation_data::descriptorId(*module,"percpu_regstore"+std::to_string(bits));
+  bool area=cpuAreaBound(*field->global);
+  unsigned id=koperation_data::descriptorId(*module,(area?"percpu_area_regstore":"percpu_regstore")+std::to_string(bits));
   if (!id)return false;
   exposeCpuSymbol(*field->global);
-  auto *result=koperation_data::emitKoperation(builder,id,field->first,
-      {field->global,value->getType()->isPointerTy() ? value :
+  auto *root=cpuTemplate(*field->global);if (!root)return false;
+  unsigned offset=field->first+cpuAreaNumber(*field->global,2);
+  auto *result=koperation_data::emitKoperation(builder,id,offset,
+      {root,value->getType()->isPointerTy() ? value :
                      builder.CreateZExtOrBitCast(value,builder.getInt64Ty())},
       64,true,0,false,true);
   auto *call=cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
   call->setMetadata("ebpfos.koperation.percpu-regstore",MDNode::get(module->getContext(),{
       ConstantAsMetadata::get(builder.getInt32(bits)),
-      ConstantAsMetadata::get(builder.getInt32(field->first))}));
+      ConstantAsMetadata::get(builder.getInt32(offset))}));
   return true;
 }
 
@@ -184,8 +233,10 @@ inline Value *cpuNativeArithmetic(CallInst &source,Value *address,unsigned bits,
                                   Value *amount,StringRef operation,unsigned flag) {
   auto *module=source.getModule();
   auto field=cpuFieldAddress(address,bits/8,module->getDataLayout());
-  unsigned id=koperation_data::descriptorId(*module,"percpu_"+operation.str()+std::to_string(bits));
-  if (!id || !field || field->last>32767 || flag>2 ||
+  if (!field)return nullptr;
+  bool area=cpuAreaBound(*field->global);
+  unsigned id=koperation_data::descriptorId(*module,(area?"percpu_area_":"percpu_")+operation.str()+std::to_string(bits));
+  if (!id || field->last+cpuAreaNumber(*field->global,2)>(area?0xffffff:32767) || flag>2 ||
       !field->global->getMetadata("ebpfos.percpu.symbol"))return nullptr;
   Value *condition=nullptr;
   uint64_t offsets[2]={field->first,field->first};
@@ -214,10 +265,12 @@ inline Value *cpuNativeArithmetic(CallInst &source,Value *address,unsigned bits,
     }
   }
   exposeCpuSymbol(*field->global);
+  auto *root=cpuTemplate(*field->global);if (!root)return nullptr;
   auto emit=[&](Instruction *point,uint64_t offset)->Value * {
+    offset+=cpuAreaNumber(*field->global,2);
     IRBuilder<> builder(point);builder.SetCurrentDebugLocation(source.getDebugLoc());
-    auto *result=koperation_data::emitKoperation(builder,id,(uint64_t(flag)<<16)|offset,
-        {field->global,builder.CreateZExtOrBitCast(amount,builder.getInt64Ty())},64,true,0,false,true);
+    auto *result=koperation_data::emitKoperation(builder,id,(uint64_t(flag)<<(area?24:16))|offset,
+        {root,builder.CreateZExtOrBitCast(amount,builder.getInt64Ty())},64,true,0,false,true);
     auto *call=cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
     call->setMetadata("ebpfos.koperation.percpu-rmw",MDNode::get(module->getContext(),{
         ConstantAsMetadata::get(builder.getInt32(bits)),ConstantAsMetadata::get(builder.getInt32(offset))}));
@@ -292,11 +345,12 @@ inline Value *cpuStorageAddress(IRBuilder<> &builder, Value *address,
   if (access!=CpuAccess::Read)return nullptr;
   auto *global=field->global;
   exposeCpuSymbol(*global);
+  auto *root=cpuTemplate(*global);if (!root)return nullptr;
   auto *helper=ConstantExpr::getIntToPtr(builder.getInt64(154),builder.getPtrTy());
   auto *selected=builder.CreateCall(FunctionType::get(builder.getPtrTy(),{builder.getPtrTy()},false),
-      helper,{global},"cpu.object");
+      helper,{root},"cpu.object");
   // Keep native source offset arithmetic, including its signed indices.
-  Value *offset=builder.getInt64(field->constant.getZExtValue());
+  Value *offset=builder.getInt64(field->constant.getZExtValue()+cpuAreaNumber(*global,2));
   for (auto &[index,scale]:field->indices)
     offset=builder.CreateAdd(offset,builder.CreateMul(builder.CreateSExtOrTrunc(index,builder.getInt64Ty()),
         ConstantInt::get(builder.getInt64Ty(),scale)));

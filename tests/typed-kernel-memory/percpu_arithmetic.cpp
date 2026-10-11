@@ -76,6 +76,25 @@ int main() {
   unsigned type=btf__resolve_type(b,btf__type_by_id(b,sample)->type);
   unsigned rtype=btf__resolve_type(b,btf__type_by_id(b,rcu)->type);
   unsigned pointer=member(b,rtype,"mynode"),failures=0,cases=0;
+  int area=btf__find_by_name_kind(b,"__percpu_area",BTF_KIND_VAR);
+  bool root=area>0;
+  unsigned shift=root?24:16,sampleOffset=0,rcuOffset=0,annotations=0;
+  if(root) {
+    type=btf__resolve_type(b,btf__type_by_id(b,area)->type);
+    auto *layout=btf__type_by_id(b,type);
+    for(unsigned n=0;n<btf_vlen(layout);++n) {
+      auto *field=btf__type_by_id(b,btf_members(layout)[n].type);
+      auto *tag=field&&btf_is_ptr(field)?btf__type_by_id(b,field->type):nullptr;
+      annotations+=tag&&btf_is_type_tag(tag)&&!strcmp(btf__name_by_offset(b,tag->name_off),"nonnull");
+    }
+    sampleOffset=member(b,type,"ebpfos_percpu_store_sample");
+    rcuOffset=member(b,type,"rcu_data");
+    sample=rcu=area;
+    rtype=type;pointer+=rcuOffset;
+  }
+  unsigned sampleType=btf__resolve_type(b,btf__type_by_id(b,
+      btf__find_by_name_kind(b,"ebpfos_percpu_store_sample",BTF_KIND_VAR))->type);
+  std::string prefix=root?"bpf_ebpfos_kop_percpu_area_":"bpf_ebpfos_kop_percpu_";
   auto test=[&](const std::string &name,std::vector<bpf_insn> code,unsigned descriptor,
                 unsigned long long payload,std::vector<bpf_ebpfos_field_access> fields,bool expect) {
     code.push_back(I(BPF_ALU64|BPF_MOV|BPF_K,2,0,0,-1));
@@ -86,16 +105,16 @@ int main() {
   for(unsigned width:{8u,16u,32u,64u})for(const char *operation:{"add","sub","inc","dec","and","or","xor"}) {
     if(width<32 && (!strcmp(operation,"add")||!strcmp(operation,"sub")||!strcmp(operation,"inc")||!strcmp(operation,"dec")))continue;
     std::string name=std::string(operation)+std::to_string(width);
-    int descriptor=btf__find_by_name_kind(b,("bpf_ebpfos_kop_percpu_"+name).c_str(),BTF_KIND_FUNC);
+    int descriptor=btf__find_by_name_kind(b,(prefix+name).c_str(),BTF_KIND_FUNC);
     if(descriptor<1)return 5;
-    unsigned offset=member(b,type,width==8?"byte":width==16?"half":width==32?"word":"full");
+    unsigned offset=sampleOffset+member(b,sampleType,width==8?"byte":width==16?"half":width==32?"word":"full");
     for(unsigned flag=0;flag<3;++flag)
       test(name+"_flag"+std::to_string(flag),symbol(sample),descriptor,
-           (static_cast<unsigned long long>(flag)<<16)|offset,{{type,offset,width/8,0}},true);
+           (static_cast<unsigned long long>(flag)<<shift)|offset,{{type,offset,width/8,0}},true);
     if(width==32&&name=="add32")add32=descriptor;
     if(width==64&&name=="add64")add64=descriptor;
   }
-  unsigned off=member(b,type,"word");
+  unsigned off=sampleOffset+member(b,sampleType,"word");
   test("missing_authority",symbol(sample),add32,off,{},false);
   test("another_function_authority",symbol(sample),add32,off,{{type,off,4,1}},false);
   test("scalar_template",{I(BPF_ALU64|BPF_MOV|BPF_K,1,0,0,7)},add32,off,{{type,off,4,0}},false);
@@ -104,22 +123,23 @@ int main() {
   test("readonly_scalar",symbol(scalar),add32,0,{},false);
   for(unsigned width:{8u,16u,32u,64u}) {
     std::string name="or"+std::to_string(width);
-    int descriptor=btf__find_by_name_kind(b,("bpf_ebpfos_kop_percpu_"+name).c_str(),BTF_KIND_FUNC);
+    int descriptor=btf__find_by_name_kind(b,(prefix+name).c_str(),BTF_KIND_FUNC);
     int slot=width==64?btf__find_by_name_kind(b,"this_cpu_off",BTF_KIND_VAR):scalar;
     if(descriptor<1||slot<1)return 5;
     test("readonly_scalar_"+name,symbol(slot),descriptor,0,{},false);
   }
-  test("outside_object",symbol(sample),add32,32,{{type,32,4,0}},false);
+  unsigned outside=root?btf__type_by_id(b,type)->size:32;
+  test("outside_object",symbol(sample),add32,outside,{{type,outside,4,0}},false);
   test("pointer_arithmetic_store",symbol(rcu),add64,pointer,{{rtype,pointer,8,0}},false);
   for(const char *operation:{"and","or","xor"}) {
     std::string name=std::string(operation)+"64";
-    int descriptor=btf__find_by_name_kind(b,("bpf_ebpfos_kop_percpu_"+name).c_str(),BTF_KIND_FUNC);
+    int descriptor=btf__find_by_name_kind(b,(prefix+name).c_str(),BTF_KIND_FUNC);
     if(descriptor<1)return 5;
     test("pointer_"+name+"_store",symbol(rcu),descriptor,pointer,{{rtype,pointer,8,0}},false);
   }
   test("partial_pointer_store",symbol(rcu),add32,pointer,{{rtype,pointer,4,0}},false);
-  test("negative_offset",symbol(sample),add32,65535,{{type,0,4,0}},false);
-  test("unsupported_flag",symbol(sample),add32,(3ULL<<16)|off,{{type,off,4,0}},false);
-  printf("ARITH_COMPLETE cases=%u failures=%u annotations=0\n",cases,failures);
+  test("negative_offset",symbol(sample),add32,root?0xffffff:65535,{{type,0,4,0}},false);
+  test("unsupported_flag",symbol(sample),add32,(3ULL<<shift)|off,{{type,off,4,0}},false);
+  printf("ARITH_COMPLETE cases=%u failures=%u annotations=%u\n",cases,failures,annotations);
   btf__free(types);btf__free(b);return failures?1:0;
 }

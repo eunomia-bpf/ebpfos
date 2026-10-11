@@ -2,6 +2,7 @@
 #pragma once
 #include "../plan/koperation_result.h"
 #include "../btf_image.h"
+#include "percpu_area_types.h"
 
 namespace ebpfos {
 // The original template is argument zero; the selected field is encoded in
@@ -30,25 +31,29 @@ percpuStoreFootprint(llvm::Instruction &instruction,const BTF &image) {
     if (!numbers[i] || !numbers[i]->getType()->isIntegerTy(32))return {};
   }
   unsigned bits=numbers[0]->getZExtValue(),offset=numbers[1]->getZExtValue();
-  if ((bits!=8 && bits!=16 && bits!=32 && bits!=64) || offset>32767 ||
+  bool area=StringRef(image.name(function)).starts_with("bpf_ebpfos_kop_percpu_area_");
+  if ((bits!=8 && bits!=16 && bits!=32 && bits!=64) || offset>(area?0xffffff:32767) ||
       (!reg && bits<32 && numbers[2]->getValue().getActiveBits()>bits))return {};
   auto *native=image.type(function);
   if (!native || !btf_is_func(native))return {};
   if (rmw) {
-    if (bits!=32 && bits!=64)return {};
     bool matched=false;
-    for (StringRef operation:{"add","sub","inc","dec"})
-      matched |= image.name(function)=="bpf_ebpfos_kop_percpu_"+operation.str()+std::to_string(bits);
+    for (StringRef operation:{"add","sub","inc","dec","and","or","xor"})
+      if (bits>=32 || operation=="and" || operation=="or" || operation=="xor")
+        matched |= image.name(function)==(area?"bpf_ebpfos_kop_percpu_area_":"bpf_ebpfos_kop_percpu_")+operation.str()+std::to_string(bits);
     if (!matched)return {};
-  } else if (image.name(function)!=(reg?"bpf_ebpfos_kop_percpu_regstore":"bpf_ebpfos_kop_percpu_store")+std::to_string(bits))return {};
+  } else if (image.name(function)!=std::string(area?"bpf_ebpfos_kop_percpu_area_":"bpf_ebpfos_kop_percpu_")+(reg?"regstore":"store")+std::to_string(bits))return {};
   auto *root=dyn_cast<GlobalVariable>(call->getArgOperand(0));
   if (!root || !root->getMetadata("ebpfos.percpu.symbol") ||
       root->getAddressSpace() || root->isConstant() || root->isThreadLocal())return {};
   auto &layout=call->getModule()->getDataLayout();
-  if (!root->getValueType()->isSized() ||
+  auto view=area ? cpuAreaView(image):std::optional<CpuAreaView>{};
+  if (area && (!view || root->getName()!="__percpu_area" ||
+      !root->getMetadata("ebpfos.percpu.area.root") || offset>view->size || bits/8>view->size-offset))return {};
+  if (!area && (!root->getValueType()->isSized() ||
       layout.getTypeAllocSize(root->getValueType()).isScalable() ||
       offset>layout.getTypeAllocSize(root->getValueType()) ||
-      bits/8>layout.getTypeAllocSize(root->getValueType())-offset)return {};
+      bits/8>layout.getTypeAllocSize(root->getValueType())-offset))return {};
   auto *address=ConstantExpr::getGetElementPtr(Type::getInt8Ty(call->getContext()),root,
       ConstantInt::get(Type::getInt64Ty(call->getContext()),offset));
   // The source amount is not the new stored value. Keep value/provenance facts

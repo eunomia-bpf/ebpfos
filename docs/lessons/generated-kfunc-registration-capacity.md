@@ -40,3 +40,17 @@ short buffers and unmarked raw entries reject. The existing locked-bit
 registration failure remains U's separate issue. [Analysis and CSVs](../../experiments/p-asm-files/narrow-exchange-contract-20261011.md)
 cite `results/p-narrow-exchange-contract-20261011/`: the failed family,
 `registration-debug-level8.log`, rebuilt image and final family triplets.
+
+## Original-area CPU recurrence, 2026-10-11
+
+Registering old symbol and new section-root descriptor ABIs together made
+`arithmetic_register` return `-7` (`E2BIG`) in a real initcall-debug KVM boot.
+All 60 required arithmetic/logical positives failed before instruction checks;
+this was registration failure, not a need to loosen verification. Only the
+image inventory's ABI now registers, preserving the old table count and limit.
+The repaired/final matrices pass 77 cases; five instruction families match
+5,120 separate-native records. [Stage ledger and raw analysis](../../experiments/u-imports/percpu-area-effects-20261011.md)
+retain `results/u-percpu-area-effects-20261011/{first,registration,repaired-registration,final}/`.
+Duplicating compatible descriptor generations is inexpensive in source but
+consumes the finite table; selecting the metadata ABI avoids that cost while
+requiring compiler and inventory migration together.

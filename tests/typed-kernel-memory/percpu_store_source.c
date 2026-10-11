@@ -15,7 +15,7 @@ unsigned long this_cpu_off __attribute__((section(".data..percpu")));
 #endif
 
 __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
-#if defined(REGISTER_STORE_CONTROL) || defined(LOCKED_BITS_CONTROL) || defined(ARITHMETIC_CONTROL) || defined(LOGICAL_CONTROL) || defined(READ_CHOICE_CONTROL) || defined(AREA_CONTROL)
+#if defined(REGISTER_STORE_CONTROL) || defined(IMMEDIATE_STORE_CONTROL) || defined(LOCKED_BITS_CONTROL) || defined(ARITHMETIC_CONTROL) || defined(LOGICAL_CONTROL) || defined(READ_CHOICE_CONTROL) || defined(AREA_CONTROL)
   // The diagnostic interface accepts NULL; the source performs its check.
   if (!io) return 0;
 #endif

@@ -45,6 +45,10 @@ int main(int argc,char**argv){
  if(area>0){
   unsigned type=strip(b,btf__type_by_id(b,area)->type),word=member(b,type,"__preempt_count"),task=member(b,type,"current_task");
   unsigned extent=btf__type_by_id(b,type)->size;
+  unsigned obligations=0;auto *layout=btf__type_by_id(b,type);
+  for(unsigned n=0;n<btf_vlen(layout);++n){auto *pointer=btf__type_by_id(b,btf_members(layout)[n].type);
+   auto *tag=pointer&&btf_is_ptr(pointer)?btf__type_by_id(b,pointer->type):nullptr;
+   obligations+=tag&&btf_is_type_tag(tag)&&!strcmp(btf__name_by_offset(b,tag->name_off),"nonnull");}
   if(word==~0u||task==~0u)return 8;
   auto base=symbol(area);base.push_back(I(BPF_JMP|BPF_CALL,0,0,0,BPF_FUNC_this_cpu_ptr));
   if(argc==2&&!strcmp(argv[1],"execute")){
@@ -79,10 +83,20 @@ int main(int argc,char**argv){
   failures+=load("area_nullable_destination",code,types,fn,{{task_type,priority,4,0}});
   code=base;code.push_back(I(BPF_ALU64|BPF_ADD|BPF_K,0,0,0,task));code.push_back(I(BPF_ST|BPF_DW|BPF_MEM,0,0,0,0));code.push_back(I(BPF_LDX|BPF_DW|BPF_MEM,0,0));code.push_back(I(BPF_ST|BPF_W|BPF_MEM,0,0,priority,7));
   failures+=load("area_null_reload",code,types,fn,{{type,task,8,0},{task_type,priority,4,0}});
+  // A helper's non-null contract must survive every writer of its source
+  // slot. Loading NULL through the ordinary walker is not the only reader.
+  code=base;code.push_back(I(BPF_ALU64|BPF_ADD|BPF_K,0,0,0,task));code.push_back(I(BPF_ST|BPF_DW|BPF_MEM,0,0,0,0));
+  code.push_back(I(BPF_JMP|BPF_CALL,0,0,0,BPF_FUNC_get_current_task_btf));code.push_back(I(BPF_ST|BPF_W|BPF_MEM,0,0,priority,7));
+  failures+=load("area_null_then_current_task",code,types,fn,{{type,task,8,0},{task_type,priority,4,0}});
+  code={I(BPF_JMP|BPF_CALL,0,0,0,BPF_FUNC_get_current_task_btf),I(BPF_ALU64|BPF_MOV|BPF_X,6,0)};
+  code.insert(code.end(),base.begin(),base.end());code.push_back(I(BPF_ALU64|BPF_ADD|BPF_K,0,0,0,task));code.push_back(I(BPF_STX|BPF_DW|BPF_MEM,0,6));
+  failures+=!load("area_task_nonnull_store",code,types,fn,{{type,task,8,0}});
+  code=base;code.push_back(I(BPF_ALU64|BPF_ADD|BPF_K,0,0,0,task));code.push_back(I(BPF_LDX|BPF_DW|BPF_MEM,1,0));code.push_back(I(BPF_STX|BPF_DW|BPF_MEM,0,1));
+  failures+=load("area_task_maybe_null_store",code,types,fn,{{type,task,8,0}});
   code=base;code.push_back(I(BPF_ALU64|BPF_MOV|BPF_X,6,0));auto wrong=symbol(rcu);code.insert(code.end(),wrong.begin(),wrong.end());code.push_back(I(BPF_ALU64|BPF_ADD|BPF_K,6,0,0,task));code.push_back(I(BPF_STX|BPF_DW|BPF_MEM,6,1));
   failures+=load("area_incompatible_pointer",code,types,fn,{{type,task,8,0}});
   printf("CPU_AREA type=%u bytes=%u word_offset=%u task_offset=%u\n",type,extent,word,task);
-  printf("CPU_COMPLETE failures=%u annotations=0 scope=section-base\n",failures);return failures?1:0;
+  printf("CPU_COMPLETE failures=%u annotations=%u scope=section-base\n",failures,obligations);return failures?1:0;
  }
  for(unsigned width:{8u,16u,32u,64u}){int descriptor=btf__find_by_name_kind(b,("bpf_ebpfos_kop_percpu_read"+std::to_string(width)).c_str(),BTF_KIND_FUNC);if(descriptor<1)return 7;auto code=symbol(width==64?delta:cpu);kop(code,descriptor,0);failures+=!load(("read"+std::to_string(width)).c_str(),code,types,fn);if(width==32){code=symbol(cpu);kop(code,descriptor,4);failures+=load("outside_scalar",code,types,fn);code={I(BPF_ALU64|BPF_MOV|BPF_K,1,0,0,7)};kop(code,descriptor,0);failures+=load("scalar_template",code,types,fn);code=symbol(rcu);code.push_back(I(BPF_ALU64|BPF_ADD|BPF_K,1,0,0,4));kop(code,descriptor,cpuoff);failures+=load("modified_template",code,types,fn);}}
  unsigned descriptor=btf__find_by_name_kind(b,"bpf_ebpfos_kop_percpu_read64",BTF_KIND_FUNC);auto code=symbol(rcu);kop(code,descriptor,pointeroff);code.push_back(I(BPF_ST|BPF_W|BPF_MEM,0,0,level,1));failures+=load("nullable_reload_write",code,types,fn,{{node,level,4,0}});

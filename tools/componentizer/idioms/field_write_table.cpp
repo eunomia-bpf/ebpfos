@@ -122,6 +122,12 @@ static ebpfos::ImageTypes *StorageTypes;
 // allocation. This selects only a layout; it adds no pointer trust/lifetime.
 static unsigned originalCpuType(GlobalVariable &global,const ebpfos::BTF &image) {
   if (global.isConstant() || global.isThreadLocal() || global.getAddressSpace())return 0;
+  if (global.getName()=="__percpu_area" && !global.hasInitializer() &&
+      global.getSection()==".ksyms" && global.getMetadata("ebpfos.percpu.area.root")) {
+    auto area=ebpfos::cpuAreaView(image);
+    if (area)return area->type;
+    return 0;
+  }
   auto ids=image.find(BTF_KIND_VAR,global.getName());
   if (ids.size()!=1 || !StorageTypes || StorageTypes->declarationTags.count(ids[0]) ||
       !x86_effects::matchesStorage(*StorageTypes,global.getValueType(),image.type(ids[0])->type))return 0;

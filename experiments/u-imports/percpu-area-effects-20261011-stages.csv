@@ -1,0 +1,10 @@
+stage,result,message,annotations,raw
+first,77 loads: 0 admit; 60 required positives fail; old/new registration duplicated,kfunc is not registered as a KOperation,0,results/u-percpu-area-effects-20261011/first/
+registration,real KVM initcall diagnostic,arithmetic_register rc=-7 E2BIG; no budget change,0,results/u-percpu-area-effects-20261011/registration/
+repaired-registration,77 correct verdicts; 5120 differential records match; bpf_preempt_disable admits,ARITH_COMPLETE cases=77 failures=0,0,results/u-percpu-area-effects-20261011/repaired-registration/
+slot-counterexample,setup failure; no verifier verdict,/sys/kernel/btf/vmlinux missing; sysfs not mounted,0,results/u-percpu-area-effects-20261011/slot-counterexample/
+slot-counterexample-sysfs,unsafe NULL then nonnull helper admits; never executed,processed 8 insns (limit 1000000),0,results/u-percpu-area-effects-20261011/slot-counterexample-sysfs/
+slot-final,2 admit / 7 reject; unsafe NULL refuses before helper,pointer store: immediate is not a nullable null pointer,1,results/u-percpu-area-effects-20261011/slot-final/
+slot-checked,"3 admit / 8 reject; valid task store passes, nullable value rejects",CPU_COMPLETE failures=0 annotations=1,1,results/u-percpu-area-effects-20261011/slot-checked/
+initializer,host diagnostic: original binds; NULL and inttoptr refuse binding (tool rc 0),Per-CPU initializer violates field obligation: current_task,1,results/u-percpu-area-effects-20261011/initializer/
+final,77 correct verdicts; 5120 differential records match; bpf_preempt_disable admits,ARITH_COMPLETE cases=77 failures=0 annotations=1,1,results/u-percpu-area-effects-20261011/final/

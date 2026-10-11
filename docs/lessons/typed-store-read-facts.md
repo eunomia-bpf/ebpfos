@@ -50,3 +50,25 @@ The retry's [missing configured-field prerequisite](missing-fixture-prerequisite
 The archive validation's distinct [member-root mismatch](archive-member-root-versus-filesystem-path.md) now has its own problem, evidence and trade-offs.
 
 The later 2026-10-10 [nullable-reload destination counterexample](nullable-reload-is-not-a-valid-write-destination.md) is a separate trap: source-derived views first admit real LRU execution, then a nullable reload admits an invalid destination. The unsafe chain never executes and rollout remains stopped; its complete follow-up evidence and options now live in that individual file.
+
+## Per-CPU helper recurrence, 2026-10-11
+
+Nullable ordinary field reads did not protect a separate helper's non-null
+promise: a typed-area control stored NULL into `current_task`, called stock
+`get_current_task_btf`, then wrote priority. It admitted eight processed
+instructions and was never executed. The corrected field obligation rejects
+NULL before the helper; valid typed task stores admit, maybe-NULL stores and
+unchecked ordinary destinations reject. Final slot controls: three admit,
+eight reject; five private-data families match 5,120 separate-native records.
+[Before/after messages, initializer diagnostics and raw](../../experiments/u-imports/percpu-area-effects-20261011.md)
+cite `results/u-percpu-area-effects-20261011/slot-counterexample-sysfs/`,
+`slot-final/`, `slot-checked/` and `final/`.
+
+One justified type/field annotation adds a non-null obligation checked at every
+typed store/KOperation proof, without promoting ordinary reloads. Static source
+initialization must be an actual object of the matching layout; host NULL and
+integer initializers withhold the binding. Qualified pointees are refused so
+an added tag cannot hide RCU/address-space facts. A blanket non-null list fact
+would conflict with actual NULL/poison writer phases and remains forbidden.
+[Memory-model.md](../idioms/memory-model.md) owns the rule and annotation count;
+no new verifier budget, unchecked assumption or general lifetime proof is added.

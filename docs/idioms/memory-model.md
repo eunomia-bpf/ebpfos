@@ -41,11 +41,16 @@ Last-resort annotations live in one separate file, with a justification each,
 at type/field level only. They add obligations checked at every store, never
 unchecked assumptions or per-function exceptions. [SSA origin accounting](../../experiments/u-imports/pointer-origins-20261010.md)
 excludes integer addresses and unproved loads/calls. Effective facts stay
-nullable. **Annotations added: 0; no read promotion or general phase proof.**
+nullable. **Annotations added: 1**, in
+[kernel's field file](../../kernel/tools/bpf/resolve_btfids/field-obligations.tsv):
+`__percpu_layout.current_task: nonnull`. It protects an existing stock helper
+promise, is checked at every typed store/KOperation proof, and requires a
+matching static initializer in compiler bindings. No read promotion or general
+phase proof is added; qualified pointees are refused to preserve RCU/address-space tags.
 
 ## Current decisive control
 
-Four-vCPU KVM, LLVM 18.1.3, pahole 1.31, unchanged limits:
+The 2026-10-10 strict matrix: four-vCPU KVM, LLVM 18.1.3, pahole 1.31, unchanged limits:
 **12 admit / 38 reject**, two prerequisites unmeasured. Actual program BTF and
 independent global contracts are checked. Negative programs are never executed.
 [Every verdict/message and identities](../../experiments/u-imports/typed-store-landing-20261010.md),
@@ -73,13 +78,28 @@ independent global contracts are checked. Negative programs are never executed.
 | Current-task helper / actual slot | Helper admits, 9; slot rejects, 4: `R1 invalid mem access 'scalar'` |
 | Scalar CPU slots | Reads admit, 4; writes reject, 3: `R0 cannot write into rdonly_mem` |
 
-The [typed-area control/CSVs](../../experiments/u-imports/percpu-area-20261011.md)
-now admits scalar-field reads/writes through the original section's typed
-base: 3 admits / 6 required rejects, 1,024 private-field effects matching
-separate native Linux. Bounds, wrong pointees, missing authority and
-NULL-reload destinations reject. Area metadata remains opt-in until compiler
-bindings and writer tables migrate; no canonical admission, annotation or
-read-side promotion is claimed.
+### Per-CPU helper counterexample and correction, 2026-10-11
+
+A load-only control stored NULL through the typed area, then called
+`get_current_task_btf` and wrote task priority. It **admitted 8 processed
+instructions**, although the helper would present NULL as non-null. It was
+never executed. Making ordinary reloads nullable did not protect that other
+reader. The selected field obligation above now rejects the NULL store
+before the helper, without changing read typing or inserting source checks.
+
+| Additional control | Final verifier result |
+| --- | --- |
+| NULL then helper / NULL then ordinary reload | Reject, 4: `immediate is not a nullable null pointer` |
+| Actual non-null task producer stored to slot | Admit, 8; load only |
+| Maybe-NULL slot value stored back | Reject, 5: `nullable value for nonnull field` |
+| Unchecked ordinary slot reload used as destination | Reject, 5: `R0 invalid mem access 'ptr_or_null_'` |
+
+[All 29 before/after slot verdicts](../../experiments/u-imports/percpu-area-effects-20261011-slots.csv)
+include original scalar/bounds/authority/type cases: final **3 admit / 8
+reject**. Host initializer diagnostics bind original `init_task` but refuse
+NULL/integer initializers; those are binding refusals, not verifier verdicts.
+The five-family differential executes only valid private data; no actual
+current-task or preemption state is modified.
 
 ## Implementation and remaining obligations
 
@@ -100,59 +120,22 @@ checks; LRU reaches its unchecked nullable destination and rejects at 29.
 retains 12 admits / 38 rejects / two unmeasured prerequisites. Construction,
 publication and tagged-parent proofs remain open.
 
-[Compiler object readers](../../experiments/u-imports/typed-object-arguments-20261011.md)
-now emit stock untrusted BTF argument contracts for source read-only,
-scalar-returning globals with matching accessed layouts. Canonical read:
-17 instructions, 64/64 separate native matches; loaded task pointer into global
-`task_prio`: admit, 8, load only. Writer emission is withheld after the LRU
-candidate rejects at its caller. Typed writer producers, pointer exports and
-CPU storage now follows the original-symbol rule below. Writer producers and
-pointer exports remain open; no non-null/ownership fact or annotation is added.
+[Typed object readers](../../experiments/u-imports/typed-object-arguments-20261011.md)
+emit actual untrusted global BTF contracts; canonical reads match 64/64
+separate-native results. Loaded task pointers pass the untrusted `task_prio`
+contract; typed writers still meet conservative destination restrictions.
+[Intermediate CPU/effect controls](../history/2026-10-10-memory-model-strict-control-history.md#intermediate-cpu-bindings-and-effects-2026-10-11)
+retain their original messages and differential scopes.
 
-[Original-symbol CPU lowering](../../experiments/u-imports/percpu-symbols-20261011.md),
-kernel **`0a490e24d`**: KVM admits five valid producer/read/write cases and
-rejects six malformed-origin, bounds, nullable-destination or wrong-value
-cases ([each verifier message](../../experiments/u-imports/percpu-symbols-20261011-verdicts.csv)).
-Direct reads remain single GS instructions; explicit selection preserves its
-source point. Canonical RCU global admits (23 processed instructions);
-compiler-emitted current-task/source `task_prio` matches 5/5 separate native
-priority cases. Original scalar slots remain read-only. The final-name binder
-now recognizes WK's exact reversible function encoding and rejects ambiguous
-owners: canonical `rq.idle_state` write reaches `stored value is not a BTF
-pointer`; authority assigned only to the caller still rejects `field authority
-missing for func#1`. Neither write executes. Shared deltas, remote/allocation
-producers and remaining GS RMW/cmpxchg remain open; no WK gain claimed.
-
-[Immediate GS stores](../../experiments/u-imports/percpu-stores-20261011.md)
-reuse that same field table and generic stored-value check: four widths and
-NULL admit; missing/another-global authority, scalar pointer poison, invalid
-origins/bounds, malformed immediates and NULL-reload destinations reject.
-The separately executed instruction-family source matches 1,024 native record
-effects; its canonical core caller emits, with WK admission still pending.
-Annotation count remains **0**; no field is promoted to non-null.
-
-[Register GS stores](../../experiments/u-imports/percpu-register-stores-20261011.md),
-kernel **9aa2fda47**, preserve the actual input type through selection in
-explicitly clobbered r6. KVM admits six cases and rejects twelve; the
-[verdicts](../../experiments/u-imports/percpu-register-stores-20261011-verdicts.csv)
-retain every message. The source global's unchecked nullable IO rejected;
-an explicit diagnostic source check repairs it. Its 1,024 separately executed
-native records match; canonical `cr4_init` only emits so far. No pointer fact
-or annotation is added; whole-image gain remains pending.
-
-[Proof/native scratch repair](../../experiments/u-imports/locked-bits-20261011.md),
-kernel **545b245f4**: local and locked bit operations now clear their scratch
-register in both proof and native emission. An LLVM clobber alone left a
-different verified value; both initialized-stack counterexamples returned
-777 before repair and zero afterward. All 20 final controls pass, with eight
-required refusals; 1,024 separate-native source effects match. No pointer fact,
-lifetime promotion or annotation is added.
-
-[GS arithmetic and write footprints](../../experiments/u-imports/percpu-arithmetic-20261011.md),
-kernel **e87ba7d05**: 24 valid forms / 10 refusals, two canonical accounting
-globals admitted, 1,024 separate-native records. Vector u64 lanes and source
-constant joins retain destination authority; no stored-value, lifetime or
-non-null fact is inferred. Annotations **0**; WK gain pending.
+[Original-area effects and all CSVs](../../experiments/u-imports/percpu-area-effects-20261011.md),
+L1 **`36cb76d35`**: compiler symbol bindings and exact write tables now use
+one native section root plus source offsets, including scalar CPU fields.
+All 77 instruction controls pass; five families match **5,120/5,120** private
+record effects against separate original Linux. Canonical `bpf_preempt_disable`
+independently admits (9 instructions, two globals); WK whole-image gain is
+pending. `_prb_read_valid` emits but has unresolved callees;
+`copy_from_kernel_nofault` still stops at an incoming-register barrier.
+Cmpxchg, dynamic/remote/allocation producers and phase proofs remain open.
 
 Typed JIT reads can yield zero where native Linux faults or exception recovery
 retains a sentinel. Valid-object differentials do not resolve that semantic

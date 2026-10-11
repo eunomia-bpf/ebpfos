@@ -1,0 +1,6 @@
+family,records,differences,annotations,raw
+source,1024,0,1,results/u-percpu-area-effects-20261011/final
+source-logical,1024,0,1,results/u-percpu-area-effects-20261011/final
+source-register,1024,0,1,results/u-percpu-area-effects-20261011/final
+source-immediate,1024,0,1,results/u-percpu-area-effects-20261011/final
+source-read,1024,0,1,results/u-percpu-area-effects-20261011/final

@@ -179,3 +179,62 @@ Canonical `list_sort` stores NULL into `list_head.next`: no blanket non-null
 list annotation is sound. Construction/publication and exclusive mutation
 obligations must be checked before any stronger field fact is consumed; the
 current compiler output promotes no read. Work continues on that generic model.
+
+## Intermediate CPU bindings and effects, 2026-10-11
+
+Historical scope before original-area migration; zero annotations applies to
+these earlier controls, not the current rule.
+
+[Compiler object readers](../../experiments/u-imports/typed-object-arguments-20261011.md)
+now emit stock untrusted BTF argument contracts for source read-only,
+scalar-returning globals with matching accessed layouts. Canonical read:
+17 instructions, 64/64 separate native matches; loaded task pointer into global
+`task_prio`: admit, 8, load only. Writer emission is withheld after the LRU
+candidate rejects at its caller. Typed writer producers, pointer exports and
+CPU storage now follows the original-symbol rule below. Writer producers and
+pointer exports remain open; no non-null/ownership fact or annotation is added.
+
+[Original-symbol CPU lowering](../../experiments/u-imports/percpu-symbols-20261011.md),
+kernel **`0a490e24d`**: KVM admits five valid producer/read/write cases and
+rejects six malformed-origin, bounds, nullable-destination or wrong-value
+cases ([each verifier message](../../experiments/u-imports/percpu-symbols-20261011-verdicts.csv)).
+Direct reads remain single GS instructions; explicit selection preserves its
+source point. Canonical RCU global admits (23 processed instructions);
+compiler-emitted current-task/source `task_prio` matches 5/5 separate native
+priority cases. Original scalar slots remain read-only. The final-name binder
+now recognizes WK's exact reversible function encoding and rejects ambiguous
+owners: canonical `rq.idle_state` write reaches `stored value is not a BTF
+pointer`; authority assigned only to the caller still rejects `field authority
+missing for func#1`. Neither write executes. Shared deltas, remote/allocation
+producers and remaining GS RMW/cmpxchg remain open; no WK gain claimed.
+
+[Immediate GS stores](../../experiments/u-imports/percpu-stores-20261011.md)
+reuse that same field table and generic stored-value check: four widths and
+NULL admit; missing/another-global authority, scalar pointer poison, invalid
+origins/bounds, malformed immediates and NULL-reload destinations reject.
+The separately executed instruction-family source matches 1,024 native record
+effects; its canonical core caller emits, with WK admission still pending.
+Annotation count remains **0**; no field is promoted to non-null.
+
+[Register GS stores](../../experiments/u-imports/percpu-register-stores-20261011.md),
+kernel **9aa2fda47**, preserve the actual input type through selection in
+explicitly clobbered r6. KVM admits six cases and rejects twelve; the
+[verdicts](../../experiments/u-imports/percpu-register-stores-20261011-verdicts.csv)
+retain every message. The source global's unchecked nullable IO rejected;
+an explicit diagnostic source check repairs it. Its 1,024 separately executed
+native records match; canonical `cr4_init` only emits so far. No pointer fact
+or annotation is added; whole-image gain remains pending.
+
+[Proof/native scratch repair](../../experiments/u-imports/locked-bits-20261011.md),
+kernel **545b245f4**: local and locked bit operations now clear their scratch
+register in both proof and native emission. An LLVM clobber alone left a
+different verified value; both initialized-stack counterexamples returned
+777 before repair and zero afterward. All 20 final controls pass, with eight
+required refusals; 1,024 separate-native source effects match. No pointer fact,
+lifetime promotion or annotation is added.
+
+[GS arithmetic and write footprints](../../experiments/u-imports/percpu-arithmetic-20261011.md),
+kernel **e87ba7d05**: 24 valid forms / 10 refusals, two canonical accounting
+globals admitted, 1,024 separate-native records. Vector u64 lanes and source
+constant joins retain destination authority; no stored-value, lifetime or
+non-null fact is inferred. Annotations **0**; WK gain pending.

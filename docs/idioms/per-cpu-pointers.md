@@ -5,7 +5,7 @@ put. This CPU's typed base is the original `__per_cpu_start` plus the
 `this_cpu_off` relocation delta, selected by one GS ADD KOperation. The
 stock per-CPU helper/JIT already supplies that operation. A zero-storage
 linker alias has a BTF struct containing the original DATASEC members with
-unchanged types, offsets and extent. The DATASEC describes that area once;
+unchanged pointee layouts, offsets and extent. The DATASEC describes that area once;
 listing overlapping alias and member allocations violates stock BTF rules.
 No instance array, wrapper allocation or pointer-to-DATASEC is used.
 
@@ -27,31 +27,17 @@ source re-selection. Retained pointers keep their original CPU identity after
 migration. Switching preserves Linux's exclusion/lifetime discipline; changed
 layouts require quiescence and migration of all users.
 
-[Typed area control and CSVs](../../experiments/u-imports/percpu-area-20261011.md):
-3 admits / 6 required rejects; 1,024 private-field effects match a separate
-native Linux guest. No annotation or canonical admission is claimed.
-Area metadata is opt-in until the compiler's original-symbol bindings and
-write tables migrate together; WK retains its existing metadata meanwhile.
+[Original-area compiler/KVM control and CSVs](../../experiments/u-imports/percpu-area-effects-20261011.md):
+77 instruction controls pass; five families match 5,120 private record effects
+in separate native/candidate guests. Canonical `bpf_preempt_disable` admits
+independently; WK's full-run increase is pending. The L1 view is now the default
+and bindings/write tables migrate together; `VMLINUX_PERCPU_LAYOUT=0` retains
+the old inventory for stock comparisons. No new instance arrays are allocated.
 
-[Four-vCPU KVM control and CSVs](../../experiments/u-imports/percpu-symbols-20261011.md):
-five valid admissions/six required refusals; canonical RCU global admits;
-compiler-emitted current-task plus source `task_prio` matches five separate
-native Linux priority cases. Annotation count **0**; WK gain pending.
-[Earlier controls](../history/2026-10-10-per-cpu-pointers-before-typed-control.md).
-[Immediate-store KVM/CSVs](../../experiments/u-imports/percpu-stores-20261011.md):
-5 valid admissions / 10 refusals; 1,024 separate native record matches;
-untouched canonical `rcu_momentary_eqs` emits, WK credit pending.
-
-[Register-store KVM/CSVs](../../experiments/u-imports/percpu-register-stores-20261011.md):
-6 admits / 12 refusals; 1,024 native record matches; untouched `cr4_init` emits,
-WK credit pending. Annotation count remains **0**.
-
-[Arithmetic KVM/CSVs](../../experiments/u-imports/percpu-arithmetic-20261011.md):
-24 valid forms / 10 refusals; 1,024 separate-native records; two canonical
-accounting globals admit. Annotation count **0**; WK gain pending.
-[Logical effects and CSVs](../../experiments/u-imports/percpu-logical-20261011.md):
-60 valid forms / 17 refusals; 1,024 native matches. Two timer bodies compile,
-but unresolved callees prevent their complete load. Scalar writes remain open.
-[Source-selected reads and CSVs](../../experiments/u-imports/percpu-read-choices-20261011.md):
-1,024 native matches; both canonical clock bodies compile, then reject their
-sequence retry loops. No new canonical admission or annotation is claimed.
+**One field annotation**: `__percpu_layout.current_task: nonnull`, protecting
+the stock helper's existing promise at every typed store. NULL/maybe-NULL stores
+reject, and compiler bindings check static initialization against `init_task`'s
+actual layout. Ordinary area reloads still remain nullable. An unsafe NULL-store
+then helper control admitted before repair and was never executed; it now
+rejects before the helper. [Counterexample and messages](memory-model.md#per-cpu-helper-counterexample-and-correction-2026-10-11).
+[Earlier controls](../history/2026-10-10-memory-model-strict-control-history.md#intermediate-cpu-bindings-and-effects-2026-10-11).

@@ -1,0 +1,4 @@
+case,tool_rc,obligation_rejected,raw
+original,0,0,results/u-percpu-area-effects-20261011/initializer/original.log.gz
+null,0,1,results/u-percpu-area-effects-20261011/initializer/null.log.gz
+integer,0,1,results/u-percpu-area-effects-20261011/initializer/integer.log.gz

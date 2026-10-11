@@ -1,0 +1,14 @@
+id,function,stage,diagnostic,object,verifier_rc,verifier_message
+source,store_test,compiled,,source.o,0,processed 139 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+source-logical,store_test,compiled,,source-logical.o,0,processed 261 insns (limit 1000000) max_states_per_insn 0 total_states 10 peak_states 10 mark_read 0
+source-register,store_test,compiled,,source-register.o,0,processed 133 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+source-immediate,store_test,compiled,,source-immediate.o,0,processed 116 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+source-read,store_test,compiled,,source-read.o,0,processed 139 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+5044,_raw_spin_trylock,assembly-requirements,"error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in _raw_spin_trylock at line 2149889717
+",,,
+5301,_prb_read_valid,compiled,,5301.o,-2,"{'rc': -2, 'errno': 2, 'stage': 'open', 'load_instructions': 0, 'global_functions': 0}"
+8891,bpf_preempt_disable,compiled,,8891.o,0,"{'rc': 0, 'errno': 22, 'stage': 'load', 'load_instructions': 9, 'global_functions': 2}"
+11053,copy_from_kernel_nofault,assembly-requirements,"error: unlowered x86 assembly: function reads incoming state not bound by its caller ABI: unbound.register.8 in copy_from_kernel_nofault
+unlowered x86 assembly: function reads incoming state not bound by its caller ABI: unbound.register.8 in copy_from_kernel_nofault
+unlowered x86 assembly: function reads incoming state not bound by its caller ABI: unbound.register.8 in copy_from_kernel_nofault at line 2156298200
+",,,
