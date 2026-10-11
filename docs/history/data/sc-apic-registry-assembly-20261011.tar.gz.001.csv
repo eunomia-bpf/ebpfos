@@ -1,0 +1,40 @@
+member,line_in_preview,record,key,value
+sc-apic-registry-assembly-20261011/context.json,0,json,compiler,"Ubuntu clang version 18.1.3 (1ubuntu1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin
+"
+sc-apic-registry-assembly-20261011/context.json,0,json,before,c8920e8fd97f81812856b5a99f5ab1f0833147bb
+sc-apic-registry-assembly-20261011/context.json,0,json,baseline_exit,1
+sc-apic-registry-assembly-20261011/context.json,0,json,candidate_exit,0
+sc-apic-registry-assembly-20261011/context.json,0,json,command,python3 tools/componentizer/static_calls/test_registered_objects.py --out /tmp/sc-apic-registrations-work/registry-assembly-final
+sc-apic-registry-assembly-20261011/context.json,0,json,guest,false
+sc-apic-registry-assembly-20261011/manifest.json,0,json,test_registered_objects.py,553eb1e980d94c8e67c15680165c1da4ce631bba5357e8ed7917df7d93ac66c3
+sc-apic-registry-assembly-20261011/manifest.json,0,json,registry.c,fae1d2273c8c54b29f6a1e130227d7f76200e8ede97005d5813a60b7c620c8ba
+sc-apic-registry-assembly-20261011/manifest.json,0,json,registry.bc,2d3971ca41c994665ed0a32dbbfcb6debf3da489904d5ae1973d8837cb461757
+sc-apic-registry-assembly-20261011/manifest.json,0,json,assembly-boundary-before-build.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-apic-registry-assembly-20261011/manifest.json,0,json,test_registered_objects.cpp,552a0128e470a8aa493db6f47ce8b64960dbb83a213d26f1e50df955b949247c
+sc-apic-registry-assembly-20261011/manifest.json,0,json,registered_objects.h,b0b8d1466f462b5aef3b1a1a75402da389edd03933b502b6323aa5c6b3e1dd27
+sc-apic-registry-assembly-20261011/manifest.json,0,json,registry.lds,5d8bcf417e4b4b9082162468ca8a19bd0dac8096f21582fad117403bd86b7e0d
+sc-apic-registry-assembly-20261011/manifest.json,0,json,registry-assembly-final.log,9e18a4c5321a5f3cdad74e09ecbf6709726776d926a4a6f4f709ef7464375f89
+sc-apic-registry-assembly-20261011/manifest.json,0,json,registry.o,38d2bfd57f3fc00ea3dbb0e8344d7af4fa163584ae2f9fef000813cf8d1ece22
+sc-apic-registry-assembly-20261011/manifest.json,0,json,registry.elf,c08e9fdb7e839b40a516b7213e9fb59f895f14b0fc10fb31434957b0c56ae598
+sc-apic-registry-assembly-20261011/manifest.json,0,json,assembly-boundary-before.log,9f539be705bed92fa5f1f57ef4812150c3da1e6304b1dd105794aa46d461f8e6
+sc-apic-registry-assembly-20261011/manifest.json,0,json,context.json,6b0d2460fa2088303a404b5b1d9ec4290ffedc9e7f8c49ada98756c8d25270f9
+sc-apic-registry-assembly-20261011/manifest.json,0,json,assembly-boundary-failed.cpp,e960632bcd5f0de37686295b6c56e30fb9cecbecf8eaea40ef8092473fd34104
+sc-apic-registry-assembly-20261011/manifest.json,0,json,registry-before-assembly-guard.h,e17b96cee7ebd43c19607750b732aefcc8c50999b405ba13d66b0db004792989
+sc-apic-registry-assembly-20261011/registry-assembly-final.log,2,observation,text,"Linker object registrations: exact source slots and guarded cursors retained; unchecked, volatile, mutable, escaped, missing, assembly and changed-stride inputs remain uncertain: pass"
+sc-apic-registry-assembly-20261011.tar.gz:artifact-counts,0,json,regular_files,15
+sc-apic-registry-assembly-20261011.tar.gz:artifact-counts,0,json,member_bytes,49049
+sc-apic-registry-assembly-20261011.tar.gz:artifact-counts,0,json,extensions..log,3
+sc-apic-registry-assembly-20261011.tar.gz:artifact-counts,0,json,extensions..cpp,2
+sc-apic-registry-assembly-20261011.tar.gz:artifact-counts,0,json,extensions..json,2
+sc-apic-registry-assembly-20261011.tar.gz:artifact-counts,0,json,extensions..h,2
+sc-apic-registry-assembly-20261011.tar.gz:artifact-counts,0,json,extensions..bc,1
+sc-apic-registry-assembly-20261011.tar.gz:artifact-counts,0,json,extensions..c,1
+sc-apic-registry-assembly-20261011.tar.gz:artifact-counts,0,json,extensions..elf,1
+sc-apic-registry-assembly-20261011.tar.gz:artifact-counts,0,json,extensions..lds,1
+sc-apic-registry-assembly-20261011.tar.gz:artifact-counts,0,json,extensions..o,1
+sc-apic-registry-assembly-20261011.tar.gz:artifact-counts,0,json,extensions..py,1
+sc-apic-registry-assembly-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_2,1
+sc-apic-registry-assembly-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,1
