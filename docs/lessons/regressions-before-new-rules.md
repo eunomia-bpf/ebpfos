@@ -22,6 +22,14 @@ All 74 raw triplets, 95 named checks and the 65-root partial closure bound
 match independent readback. A short selected feedback clock must not replace
 the whole-image incremental clock or treat an empty verifier log as a body
 rejection. Raw: `results/wk-early-losses-20261011T0634/`.
+The [29-root mounted tail/CSV](../history/wk-runs/wk-early-losses-20261011T0642.md)
+recovers 25 more map-stopped bodies plus `bpf_prog_load_check_attach` and
+`bpf_dynptr_from_skb_rdonly`, both closed by selected named source-member
+coverage; two pointer-access rejections remain. All 29 actual parent objects,
+raw triplets and 51 named records pass independent readback. Its repaired
+sysfs protocol differs from the prior 214-root cohorts and active parent;
+its short 10.58-second load window cannot be combined into a same-protocol
+whole-image or single-rule claim. Raw: `results/wk-early-losses-20261011T0642/`.
 
 ## What happened
 

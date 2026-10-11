@@ -1,0 +1,24 @@
+# Newly prepared BPF and tracing loss roots: selected L1 KVM feedback
+
+Raw: `results/wk-early-losses-20261011T0642/`; [CSV extract](wk-early-losses-20261011T0642.csv). Parent: `results/wk-20261011T052645Z/`; prior audited verdicts: `results/wk-20261011T020934Z/`. The selection includes every newly complete prepared object available at selection time among the 414 prior admission losses, excluding the [earlier 140-root](wk-early-losses-20261011T0630.md) and [74-root](wk-early-losses-20261011T0634.md) cohorts. **29 disjoint original roots** are selected from saved original names without outcome-based selection. Their whole BPF ELFs, actual compiled callee bodies as global subprograms, frozen loader/result codec, exact field-authority table and original/debug-name mapping come from the parent. No compiler, IR reader or preparation call is repeated, no placeholder is introduced and parent rows remain untouched.
+
+This bounded cohort reports **29 compiled / 27 own-body admitted / 17 selected closure-complete lower bound**. Twenty-five recovered roots previously stopped at internal-map ownership. `bpf_prog_load_check_attach` recovers its named global admission from `pointer |= pointer prohibited`; `bpf_dynptr_from_skb_rdonly` recovers from invalid argument-tag combinations. **Both V regression targets are closed in this selected graph**. Their actual complete source-member named checks satisfy the fixed point, without replacing callees or increasing limits. Multiple compiler artifacts and the descriptor guest differ from the older full baseline, preventing isolated rule attribution. This is whole-source prepared-object feedback for these roots, not credit from a private scoped compiler fixture.
+
+Two roots retain named rejections: `bpf_insn_is_indirect_target` has `R2 invalid mem access 'untrusted_ptr_or_null_'`; `syscall_prog_is_valid_access` has the same access through R4 (owner V). The per-subprogram attribution and whole-load returns remain separate. No selected source closure has an uncompiled callee or unavailable binding, so the selected blocker ranking is empty. Ten admitted selected roots still lack complete named source-member coverage here. Unselected unchecked bodies remain unknown; the **17** lower bound is not a new whole-image closure count. The full headline remains 15,578 compiled / 2,545 admitted / 2,398 closed until the parent completes its full audit. Another 171 earlier losses are outside the three disjoint selected cohorts.
+
+This check uses the [repaired sysfs mount](wk-guest-sysfs-20261011.md) and its explicit `guest_sysfs=mounted before loading` verdict protocol. The first two cohorts and the still-running parent use their frozen older unmounted protocol. Therefore this is **not an aggregate same-protocol rerun**. Its exact verdicts enter the shared experiment cache under the mounted key; they cannot be reused by the old-protocol parent or a different descriptor image. The next queued baseline adopts the repair; canonical-input caches are unchanged by the mount itself. All actual protocol fields are retained in the CSV and `verdict-cache-inputs.json.gz`.
+
+All **29 loads are fresh KVM**, zero verdict reuse, in one ordinary four-vCPU, 4,096-MiB batch. Load/transport/cache phase takes **10.584704s**; broader selected control takes **22.552322s**, before serialization/audit/publication. Neither is a whole-image incremental rerun time. Entries are never executed. The actual L1 image is `02f0344391264e5dd7de3d15a8ed600074cfe9f6887c734bbeaa8481accb4e89`, BTF `e2bce75af19bc3c3f5614db6e28880e7da0c72183748aef5f455a2a3537abea3`; its configuration and verifier limits match the published image readback.
+
+Independent readback reparses all **29 complete raw triplets**, **51 named subprogram records**, parent whole-object bytes, exact verdict/protocol keys, ten own-body/load fields and the partial fixed point. All match in **4.833274s**, with zero additional compiler or KVM calls. Compressed per-function/named tables, actual KVM serial/archive output, executed control/audit/publication recipes and runner source retain the evidence.
+
+Normalized causes rank independently of idiom sets; complete breakdowns remain in `result.json.gz`:
+
+| Normalized cause | Selected functions | Owner |
+|---|---:|---|
+| pointer_provenance: # invalid mem access '<symbol>' | 2 | V |
+| inline assembly (explicit total) | 0 | P/U |
+| codegen: unimplemented opcode | 0 | U |
+| dependency not compiled | 0 | callees |
+
+The sole whole-image controller continues preparation. The read-back 34-operation e87ba7d05 image remains queued at its audited boundary, followed by the frozen one-plugin timing replay. Only this diagnostic's derived load-object symlinks and private loader/codec scratch are retired after analysis and CSV are pushed. Parent objects, actual cache receipts and compressed evidence remain. No canonical IR, BTF or image is copied.
