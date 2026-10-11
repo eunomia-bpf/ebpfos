@@ -1,0 +1,47 @@
+# Repeated operand printing rebuilt the module's metadata slots
+
+## What happened
+
+The [source-field identity prototype](../../experiments/proto/debug-list-tree-field-identity/analysis.md)
+printed each examined address using `Value::printAsOperand` without a shared
+LLVM slot tracker. An eager-reader attempt was explicitly stopped after
+156.133 seconds with 103 complete rows of a 208-store query. After sharing
+`ModuleSlotTracker` across the unchanged module, the same field query completed
+all 208 stores in 16.868 seconds. Its 103 overlapping verdicts were unchanged.
+[Host observations](../../experiments/proto/debug-list-tree-field-identity/host.csv)
+and [attempt states](../../experiments/proto/debug-list-tree-field-identity/attempts.csv)
+retain stopped and unknown-exit attempts separately from the completed result.
+Raw: `results/proto-debug-list-tree-field-identity-20261010/`.
+
+## Root cause and limits
+
+The reporting calls constructed a fresh tracker for each operand, repeating
+module metadata incorporation. LLVM 18's `ModuleSlotTracker.h` explicitly
+provides shared ownership of that cost; the local API excerpt is retained as
+`slot-tracker-api.gz`. Eager versus lazy reading did not by itself give a
+completed query. The measured attempts are diagnostics with different stop
+points, not a controlled speedup benchmark or kernel timings. An intervening
+attempt has no exit record; its termination cause remains unknown.
+
+## Options and trade-offs
+
+Avoiding operand printing is cheapest when a report needs only counts. When
+actual operands help diagnose an observed field mismatch, a shared tracker
+keeps useful addresses without rebuilding the module's metadata numbering for
+each row. Incorporate the current function before printing its local values.
+LLVM warns that mutating IR beneath a tracker can produce stale or wrong slots;
+the prototype reads an unchanged module. A compiler that changes IR must
+manage the tracker's lifetime around those changes.
+
+## Decision and rule location
+
+Only the prototype analyzer and inspector share a tracker; no product rule or
+verification check is added. [AGENTS.md](../../AGENTS.md) owns honest execution
+scope and raw retention. [The field-identity lesson](llvm-gep-layout-is-not-source-field-identity.md)
+owns the independent restriction on turning record layouts into permissions.
+
+## Notice it early
+
+When a small query over a large debug-rich module spends time reporting each
+row, inspect the LLVM printing overload and reuse its documented metadata
+storage before blaming source analysis or running a broader image batch.

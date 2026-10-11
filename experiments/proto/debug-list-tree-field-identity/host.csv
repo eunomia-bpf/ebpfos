@@ -1,0 +1,9 @@
+step,seconds,rc,cumulative_child_peak_kib,evidence,scope
+first/build,6.467168805189431,0,288532,first/build.gz,host_diagnostic
+first/analyze,271.2302805464715,-15,793976,first/analyze.gz,host_diagnostic
+third/build,6.420629927888513,0,288076,third/build.gz,host_diagnostic
+third/analyze,156.1327473865822,-15,1381364,third/analyze.gz,host_diagnostic
+build,6.368304293602705,0,289108,build.gz,host_diagnostic
+analyze,16.86794377118349,0,1381236,analyze.gz,host_diagnostic
+inspect-build,3.925283725373447,0,1381236,inspect-build.gz,host_diagnostic
+inspect,16.44262640736997,0,1381236,inspect.gz,host_diagnostic

@@ -1,0 +1,5 @@
+attempt,outcome,rc,complete_rows,incomplete_rows,planned_stores,evidence
+first,stopped,-15,139,1,208,first/sites.tsv.gz
+second,exit_unknown,,103,1,208,second/sites.tsv.gz
+third,stopped,-15,103,1,208,third/sites.tsv.gz
+final,complete,0,208,0,208,analyze.gz

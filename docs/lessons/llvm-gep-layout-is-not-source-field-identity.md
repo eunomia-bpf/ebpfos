@@ -80,6 +80,30 @@ a GEP type name. The actual hlist store is a counterexample to that shortcut.
 [function/type authority](function-type-safety-units.md),
 [debug type comparison](cloned-debug-prototype-identity.md).
 
+## October 11: retained source values recover some merged identities
+
+The [focused follow-up](../../experiments/proto/debug-list-tree-field-identity/analysis.md)
+analyzes 208 direct stores in twenty selected canonical functions. Dominating
+source `dbg.value` descriptions in the store's active inline frames, constant
+GEP offsets and BTF member-layout/type comparisons recover 170 target-field
+candidates, including 155 of 192 layout-only candidates. Six apparent
+`list_head.prev` stores instead name `hlist_node.pprev`, with pointer-to-pointer
+type. Another apparent list field is `hlist_bl_node.pprev`, outside the four
+target records. Thirty-seven identities remain unavailable; no conflicting
+matched identity occurs in this selection.
+
+This is host compiler evidence, not a guest execution, global invariant or
+permission proof. One existing BTF pointer-chain control (`list_sort` instruction
+17) remains unavailable to the debug-only walker, so retained source descriptions
+cannot replace original BTF roots and typed load paths. Other inline frames,
+non-dominating descriptions, unhandled embedded layouts and missing value
+descriptions remain gaps. Source field identity still does not prove a stored
+value live, non-null or authorized. Lane U owns the product decision.
+
+Raw: `results/proto-debug-list-tree-field-identity-20261010/`; complete and partial
+attempts are preserved separately, with adjacent nine CSV extracts totalling
+209,812 bytes. No whole-image compile/load batch or product change was made.
+
 [BTF member numbers and offsets](llvm-btf-member-index-mismatch.md).
 
 The [debug-type follow-up](../history/data/proto-debug-list-tree-field-identity-20261010.md) retains interrupted host attempts separately. Partial dominating source-debug claims recover some hlist identities where equal-layout LLVM names differ, and identify an out-of-target hlist_bl_node. One analyzer is explicitly stopped; another session disappears without an exit record. Those candidate rows neither complete selected coverage nor grant pointer validity or write authority. Source-debug recovery must preserve inline-frame scope, ambiguous/unavailable identities and incomplete execution separately from byte layout.
