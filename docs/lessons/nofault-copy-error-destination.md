@@ -45,6 +45,22 @@ source function and actual image/plugin identities. No new admission follows.
 
 ## Options and trade-offs
 
+The October 11 [core nofault handoff/CSV](../../experiments/v-verifier/NOFAULT-HUB-20261011.md)
+reads WK `210138`: the pushed late-output allocation now emits the standalone
+original at 91 instructions. Its input memory address defines the shared
+register on a fault; narrow results keep its low bits. Six direct/PHI late
+outputs accept, while six early-clobber variants remain unbound; four host
+methods pass. The old negatives incorrectly treated every untied output as
+unbound. A second assertion incorrectly demanded the root `%src` spelling
+inside a real MC helper; matching the preserved helper argument fixes that
+control without changing product code. The withheld narrow fast-path variant
+has equal instruction count but different bytes, so supplies no new gain.
+WK's linked copy still stops at GS-relative current-task storage before its
+own body is checked; the two actual callees admit. Raw controls, failed
+assertions and paired scoped objects remain in the cited archive. The existing
+8,192-pair bounded-reader differential does not execute arbitrary-address
+faults or the complete original copy.
+
 Run 02 records native status explicitly and checks copy data only on success.
 All 1,536 native and 3,072 compiled reads then satisfy their separate contracts.
 The BPF helper returns zero/error because `bpf_probe_read_kernel_common` in

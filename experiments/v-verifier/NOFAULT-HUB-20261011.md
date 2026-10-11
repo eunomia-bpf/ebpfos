@@ -1,0 +1,12 @@
+# Core nofault-copy handoff
+
+| Rule | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| Existing late-output register binding (`d0e409c99`); retain the incoming address on exception recovery | Unmeasured: WK `210138` emits the standalone copy at 91 instructions, but linked preparation stops at GS-relative current-task storage (U). Both real callees admit | Existing 8,192 separate-native/eBPF pairs across four bounded load widths, zero differences; actual faults untested |
+| Correct stale fault-store controls: late outputs accept, early-clobber outputs retain refusal | No product rule change; four host methods pass | No new execution |
+
+The existing single-MOV KOperation supplies value and fault status. Source recovery retains the old register's low bits; 64/32/16-bit copy fault paths store those bits, while the byte fault path skips its store. Typed source footprints remain 1/2/4/8 bytes; this supplies no arbitrary-address authority. Standalone BTF still has a void destination and const-void source; their complete call ABI remains open. U owns current-task/pagefault binding.
+
+A narrow fast-path variant also emits 91 instructions but changes executable bytes. It is withheld without an admission or execution gain. Initial stale assertions and corrected direct/PHI, tied/untied and early-clobber controls remain raw. No independent load or whole-image run was launched.
+
+Raw: `results/v-nofault-hub-20261011/raw.tar.gz`; [35-row CSV](NOFAULT-HUB-20261011.csv). Scoped original-function checks use LLVM 18.1.3 and WK `210138` frozen stages, canonical assets in place. The differential is the already published [late-output control](LATE-OUTPUT-ABI-20261011.md).

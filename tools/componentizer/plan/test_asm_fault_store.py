@@ -10,10 +10,12 @@ PLUGIN=Path(os.environ['ASM_INLINE_PLUGIN']).resolve()
 
 
 class FaultStore(unittest.TestCase):
-    def test_output_only_load_with_observed_fault_destination_stays_unbound(self):
+    def test_late_output_load_retains_input_address_on_fault(self):
         # Canonical arch_get_kernel_nofault stores this asm-goto lvalue output
         # on the recovery edge too. The destination's initializer is not a
-        # register input, and EX_TYPE_UACCESS does not define a fault value.
+        # register input, and EX_TYPE_UACCESS preserves the destination bank.
+        # A late output may share the real memory-input address; an early
+        # clobber output cannot use that allocation.
         for width,suffix in ((16,'w'),(32,'l'),(64,'q')):
             for through_phi in (False,True):
                 with self.subTest(width=width,phi=through_phi),tempfile.TemporaryDirectory() as directory:
@@ -35,16 +37,30 @@ ret i32 -14
 !ebpfos.koperation.bindings=!{{!0}}
 !0=!{{!"fault_mov{width}",i32 101}}
 '''
-                    (work/'input.ll').write_text(source)
-                    result=subprocess.run(['opt-18','-load-pass-plugin='+str(PLUGIN),
-                        '-passes=p-x86-lower,verify','-S',work/'input.ll','-o',work/'output.ll'],
-                        capture_output=True,text=True)
-                    self.assertEqual(result.returncode,0,result.stderr)
-                    output=(work/'output.ll').read_text()
-                    self.assertIn('callbr',output)
-                    self.assertIn('unbound.register.',output)
-                    self.assertIn(f'store i{width} {fault_value}, ptr %dest',output)
-                    self.assertIn('ret i32 -14',output)
+                    for constraint,accepted in (('=r',True),('=&r',False)):
+                        with self.subTest(constraint=constraint):
+                            (work/'input.ll').write_text(source.replace('"=r,*m','"'+constraint+',*m'))
+                            result=subprocess.run(['opt-18','-load-pass-plugin='+str(PLUGIN),
+                                '-passes=p-x86-lower,verify','-S',work/'input.ll','-o',work/'output.ll'],
+                                capture_output=True,text=True)
+                            self.assertEqual(result.returncode,0,result.stderr)
+                            output=(work/'output.ll').read_text()
+                            if accepted:
+                                self.assertNotIn('callbr',output)
+                                self.assertNotIn('unbound.register.',output)
+                                # The general MC path retains a real helper
+                                # argument; the single-load path uses %src.
+                                self.assertIn('ptrtoint ptr',output)
+                                self.assertIn('ptr %src',output)
+                                if width<64:self.assertIn(f'trunc i64',output)
+                                self.assertIn(f'!{{i32 1, i32 {width//8}, i1 false}}',output)
+                                self.assertIn(f'store i{width}',output)
+                                self.assertIn('load i32',output)
+                            else:
+                                self.assertIn('callbr',output)
+                                self.assertIn('unbound.register.',output)
+                                self.assertIn(f'store i{width} {fault_value}, ptr %dest',output)
+                            self.assertIn('ret i32 -14',output)
 
     def test_streaming_store_fence_bindings_and_footprints(self):
         for width,part in ((32,'k'),(64,'q')):
@@ -94,7 +110,8 @@ bad: ret {{i8,i64}} %value
 '''
                 for probe,accepted in ((source,True),(source.replace('i32 101','i32 0'),False),
                         (source.replace('.long 3\\0A','.long 1\\0A'),False),
-                        (source.replace(',1,!i',',r,!i'),False)):
+                        (source.replace(',1,!i',',r,!i'),True),
+                        (source.replace('=r,*m,1,!i','=&r,*m,r,!i'),False)):
                     (work/'input.ll').write_text(probe)
                     result=subprocess.run(['opt-18','-load-pass-plugin='+str(PLUGIN),
                         '-passes=p-x86-lower,verify','-S',work/'input.ll','-o',work/'output.ll'],

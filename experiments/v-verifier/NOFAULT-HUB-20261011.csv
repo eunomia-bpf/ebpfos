@@ -1,0 +1,36 @@
+scope,function,metric,value,raw_source
+WK selected,copy_from_kernel_nofault,compiled,True,results/wk-20261011T210138Z/nofault-preparation/per-function.jsonl.gz
+WK selected,copy_from_kernel_nofault,own_body_verdict,not_checked,results/wk-20261011T210138Z/nofault-preparation/per-function.jsonl.gz
+WK selected,copy_from_kernel_nofault,verifier_class,linked_assembly-requirements,results/wk-20261011T210138Z/nofault-preparation/per-function.jsonl.gz
+WK selected,copy_from_kernel_nofault,verifier_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault at line 2149175997,results/wk-20261011T210138Z/nofault-preparation/per-function.jsonl.gz
+WK selected,copy_from_kernel_nofault,failed_subprogram,None,results/wk-20261011T210138Z/nofault-preparation/per-function.jsonl.gz
+WK selected,copy_from_kernel_nofault_allowed,compiled,True,results/wk-20261011T210138Z/nofault-preparation/per-function.jsonl.gz
+WK selected,copy_from_kernel_nofault_allowed,own_body_verdict,admitted,results/wk-20261011T210138Z/nofault-preparation/per-function.jsonl.gz
+WK selected,copy_from_kernel_nofault_allowed,verifier_class,None,results/wk-20261011T210138Z/nofault-preparation/per-function.jsonl.gz
+WK selected,copy_from_kernel_nofault_allowed,verifier_message,,results/wk-20261011T210138Z/nofault-preparation/per-function.jsonl.gz
+WK selected,copy_from_kernel_nofault_allowed,failed_subprogram,None,results/wk-20261011T210138Z/nofault-preparation/per-function.jsonl.gz
+WK selected,do_no_restart_syscall,compiled,True,results/wk-20261011T210138Z/nofault-preparation/per-function.jsonl.gz
+WK selected,do_no_restart_syscall,own_body_verdict,admitted,results/wk-20261011T210138Z/nofault-preparation/per-function.jsonl.gz
+WK selected,do_no_restart_syscall,verifier_class,None,results/wk-20261011T210138Z/nofault-preparation/per-function.jsonl.gz
+WK selected,do_no_restart_syscall,verifier_message,,results/wk-20261011T210138Z/nofault-preparation/per-function.jsonl.gz
+WK selected,do_no_restart_syscall,failed_subprogram,None,results/wk-20261011T210138Z/nofault-preparation/per-function.jsonl.gz
+WK standalone,copy_from_kernel_nofault,compiled,True,results/wk-20261011T210138Z/rows/11038.json.gz
+WK standalone,copy_from_kernel_nofault,instructions,91,results/wk-20261011T210138Z/rows/11038.json.gz
+WK standalone,copy_from_kernel_nofault,verification,pending,results/wk-20261011T210138Z/rows/11038.json.gz
+scoped baseline,copy_from_kernel_nofault,compiled,True,diagnostics/baseline/codegen.log
+scoped baseline,copy_from_kernel_nofault,instructions,91,diagnostics/baseline/program.o
+scoped baseline,copy_from_kernel_nofault,object_sha256,e24498c05ba640670dd23b7b7f0adc0a1f2733ed8b3613f88529502a3b19165d,diagnostics/baseline/program.o
+scoped candidate,copy_from_kernel_nofault,compiled,True,diagnostics/candidate/codegen.log
+scoped candidate,copy_from_kernel_nofault,instructions,91,diagnostics/candidate/program.o
+scoped candidate,copy_from_kernel_nofault,object_sha256,d2cc3810bb4c20b1cb6fd96dfb36bb866caf89f967e99f19b00a094b9d190314,diagnostics/candidate/program.o
+withheld variant,copy_from_kernel_nofault,executable_bytes_equal,False,"diagnostics/{baseline,candidate}/program.o"
+host controls,,test_methods,4,diagnostics/fault-store-verified.log
+host controls,,methods_failed,0,diagnostics/fault-store-verified.log
+host controls,,late_direct_phi_accepts,6,diagnostics/verified-test.py
+host controls,,early_direct_phi_refusals,6,diagnostics/verified-test.py
+host controls,,tied_or_untied_width_accepts,8,diagnostics/verified-test.py
+host controls,,early_width_refusals,4,diagnostics/verified-test.py
+existing differential,,paired_cases,8192,results/v-late-output-abi-20261011/raw.tar.gz
+existing differential,,differences,0,results/v-late-output-abi-20261011/raw.tar.gz
+existing differential,,scope,four bounded load widths; actual faults untested,results/v-late-output-abi-20261011/raw.tar.gz
+acceptance,copy_from_kernel_nofault,newly_admitted,unmeasured; WK linked CPU/context preparation stop,results/wk-20261011T210138Z/nofault-preparation/per-function.jsonl.gz
