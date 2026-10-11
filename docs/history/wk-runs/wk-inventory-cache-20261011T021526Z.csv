@@ -1,0 +1,40 @@
+scope,metric,value,unit,raw_source
+host inventory restore control,inventory_rows,20965,observations,control-result.json.gz;host-tests.log.gz;fixture-before.log.gz
+host inventory restore control,import_seconds,0.3375337067991495,seconds,control-result.json.gz;host-tests.log.gz;fixture-before.log.gz
+host inventory restore control,new_source_reader_calls,0,observations,control-result.json.gz;host-tests.log.gz;fixture-before.log.gz
+host inventory restore control,new_compiler_calls,0,observations,control-result.json.gz;host-tests.log.gz;fixture-before.log.gz
+host inventory restore control,new_KVM_calls,0,observations,control-result.json.gz;host-tests.log.gz;fixture-before.log.gz
+host inventory restore control,host_tests_passed,137,observations,control-result.json.gz;host-tests.log.gz;fixture-before.log.gz
+host inventory restore control,fixture_initial_exit,1,observations,control-result.json.gz;host-tests.log.gz;fixture-before.log.gz
+warm arm 0,alternate_reader_path,False,observation,control-result.json.gz
+warm arm 0,arm,0,observation,control-result.json.gz
+warm arm 0,elapsed_seconds,0.01091668289154768,seconds,control-result.json.gz
+warm arm 0,original_gzip_log_exact,True,observation,control-result.json.gz
+warm arm 0,rows,20965,observation,control-result.json.gz
+warm arm 0,table_bytes,2033119,observation,control-result.json.gz
+warm arm 0,table_sha256,99f63baf0fd3b1a8c2c2727b4814338ab86c7654461ab8b26c068c471b5d0f19,observation,control-result.json.gz
+warm arm 1,alternate_reader_path,True,observation,control-result.json.gz
+warm arm 1,arm,1,observation,control-result.json.gz
+warm arm 1,elapsed_seconds,0.011075196787714958,seconds,control-result.json.gz
+warm arm 1,original_gzip_log_exact,True,observation,control-result.json.gz
+warm arm 1,rows,20965,observation,control-result.json.gz
+warm arm 1,table_bytes,2033119,observation,control-result.json.gz
+warm arm 1,table_sha256,99f63baf0fd3b1a8c2c2727b4814338ab86c7654461ab8b26c068c471b5d0f19,observation,control-result.json.gz
+warm arm 2,alternate_reader_path,False,observation,control-result.json.gz
+warm arm 2,arm,2,observation,control-result.json.gz
+warm arm 2,elapsed_seconds,0.009905989281833172,seconds,control-result.json.gz
+warm arm 2,original_gzip_log_exact,True,observation,control-result.json.gz
+warm arm 2,rows,20965,observation,control-result.json.gz
+warm arm 2,table_bytes,2033119,observation,control-result.json.gz
+warm arm 2,table_sha256,99f63baf0fd3b1a8c2c2727b4814338ab86c7654461ab8b26c068c471b5d0f19,observation,control-result.json.gz
+warm arm 3,alternate_reader_path,True,observation,control-result.json.gz
+warm arm 3,arm,3,observation,control-result.json.gz
+warm arm 3,elapsed_seconds,0.010536734014749527,seconds,control-result.json.gz
+warm arm 3,original_gzip_log_exact,True,observation,control-result.json.gz
+warm arm 3,rows,20965,observation,control-result.json.gz
+warm arm 3,table_bytes,2033119,observation,control-result.json.gz
+warm arm 3,table_sha256,99f63baf0fd3b1a8c2c2727b4814338ab86c7654461ab8b26c068c471b5d0f19,observation,control-result.json.gz
+actual cache operations,image/original-inventory_reused,4,operations,control-result.json.gz
+actual content recipe,input,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,sha256,control-result.json.gz
+actual content recipe,reader,884e5a75856985ead9403933531f440fb0cbb0037fb166811a10f3005e6fd7cd,sha256,control-result.json.gz
+actual content recipe,record_key,96ebc8893393070270ff8bf532675188062ac8a626d52a951ab540b14c9ab677,sha256,control-result.json.gz

@@ -259,6 +259,20 @@ def preparation_linker_map(snapshot):
     return CANONICAL/'linker.map'
 
 
+def inventory_table(build, source, directory, log, kind):
+    """Reuse the reader's exact table; output directories do not affect its IR."""
+    reader = build/'units'
+    argv = [reader, '--input', source, '--out', directory, '--inventory']
+    if CACHE is None:
+        return invoke(argv, log)
+    recipe = dict(kind=kind, input=CACHE.file(source), reader=CACHE.file(reader),
+                  options=['--inventory'], context=CACHE.context)
+    return CACHE.command(recipe, argv, log,
+        {'inventory':directory/'functions-0.tsv'}, invoke,
+        validate=lambda: CACHE.file(source)==recipe['input'] and
+                         CACHE.file(reader)==recipe['reader'])
+
+
 def prepare_call_bindings(build, run):
     prepared = build/'bindings.bc'
     reports = {'static-bindings': build/'static-bindings.json',
@@ -944,7 +958,8 @@ def run_once(args):
         kernel_configuration_delta=configuration_delta,
         lowering_stages=stages(build,None,None))).encode())
     # Inventory before compiler-generated binding/dispatch helpers: denominator.
-    rc, text = invoke([build/'units', '--input', CANONICAL/'linked-ir.bc', '--out', build/'original', '--inventory'], run/'inventory.gz')
+    rc, text = inventory_table(build, CANONICAL/'linked-ir.bc', build/'original',
+                              run/'inventory.gz', 'image/original-inventory')
     if rc: raise RuntimeError(text)
     original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))
     if len(original) != TOTAL: raise RuntimeError(f'canonical body count {len(original)}, expected {TOTAL}')
@@ -990,7 +1005,8 @@ def run_once(args):
             rc,text = CACHE.command(recipe,argv,run/'prepare.gz',{'unit':build/'prepared/linked.bc'},invoke)
         if rc: raise RuntimeError(text)
         prepared.unlink(); prepared = build/'prepared/linked.bc'
-    rc, text = invoke([build/'units', '--input', prepared, '--out', build/'inventory', '--inventory'], run/'prepared-inventory.gz')
+    rc, text = inventory_table(build, prepared, build/'inventory',
+                              run/'prepared-inventory.gz', 'image/prepared-inventory')
     if rc: raise RuntimeError(text)
     inventory = list(csv.DictReader((build/'inventory/functions-0.tsv').open(), delimiter='\t'))
     if args.limit: inventory = inventory[:args.limit]
