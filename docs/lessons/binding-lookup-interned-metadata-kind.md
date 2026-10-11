@@ -93,3 +93,12 @@ and present. Retain the original failure beside the successful control.
 [Binding contract loss](delete-body-clears-binding-metadata.md),
 [unchanged instruction counts do not establish unchanged IR](noop-bitcode-roundtrip.md),
 [shared publication](shared-checkout-commits.md).
+
+## Area source-effect metadata recurrence, 2026-10-11
+
+The new area producer registers a source-effect kind. Removing its attachment
+does not make independently serialized bitcode identical: kind-table ordering
+persists. LLVM-printed modules with a common module identifier are identical
+after removing only that attachment. Discovery uses the existing-kind reader
+so missing source metadata registers nothing. [Analysis/CSV](../../experiments/sc-static-calls/CPU-AREA-SOURCE-20261011.md)
+cites both comparisons in `results/sc-cpu-area-source-20261011.tar.gz`.

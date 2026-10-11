@@ -30,3 +30,12 @@ Inspect definitions, initializers, ELF sections and BTF extern diagnostics befor
 ## Related lessons
 
 [Shared-state extraction](shared-state-extraction.md), [private storage identity](compiler-private-storage-identity.md), [global-map layout](px2-global-map-layout.md), [public aggregate calls](public-aggregate-call-binding.md).
+
+## CPU source-effect extraction recurrence, 2026-10-11
+
+SC's first five-body extract omitted three per-CPU definitions. All 43 area
+writes recovered their source names, but primitive domains without source
+initializers correctly stayed unknown. Selecting those actual canonical
+definitions with the same five bodies retains complete source effects and
+removes 43 false writers; no initializer is synthesized. [Analysis/CSV](../../experiments/sc-static-calls/CPU-AREA-SOURCE-20261011.md)
+cites both extracts/JSON in `results/sc-cpu-area-source-20261011.tar.gz`.

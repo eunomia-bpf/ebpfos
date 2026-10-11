@@ -2,6 +2,7 @@
 // Source-type controls using the existing indirect-call test image.
 #include "pass.cpp"
 #include "../plan/koperation_emitter.h"
+#include "../idioms/percpu_effects.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/SourceMgr.h"
@@ -599,6 +600,119 @@ int main(int argc,char **argv) {
        effects.fields.at(field).unknown.empty() || !effects.fields.at(field).writers.count(owner) ||
        verifyModule(cpu,&errs()))return 1;
     outs()<<"Lowered CPU writes use the execution descriptor and native source span; callback arithmetic, erased code, overruns, wrong widths/images and missing footprints stay unresolved: pass\n";
+    // The execution image has one section root, while source BTF retains
+    // the original variables. Exercise the actual area-operation producers.
+    auto *execution=btf__new_empty();
+    if(!execution || btf__add_btf(execution,source.btf.data)<0)return 2;
+    // Earlier source controls have standalone per-CPU sections. This
+    // distinct descriptor image exposes only the one area section.
+    for(unsigned id=1;id<btf__type_cnt(execution);++id) {
+      auto *type=btf__type_by_id(execution,id);
+      if(!btf_is_datasec(type) || StringRef(btf__name_by_offset(execution,type->name_off))!=".data..percpu")continue;
+      int name=btf__add_str(execution,".controls.original-percpu");if(name<0)return 2;
+      const_cast<btf_type *>(btf__type_by_id(execution,id))->name_off=name;
+    }
+    unsigned plainVar=native.variable(plain),erasedVar=native.variable(erased);
+    int areaRecord=btf__add_struct(execution,"__percpu_layout",32);
+    if(areaRecord<0 || btf__add_field(execution,"padding",word,0,0)<0 ||
+       btf__add_field(execution,plain->getName().str().c_str(),record,64,0)<0 ||
+       btf__add_field(execution,erased->getName().str().c_str(),word,192,0)<0)return 2;
+    int areaVar=btf__add_var(execution,"__percpu_area",BTF_VAR_GLOBAL_ALLOCATED,areaRecord);
+    if(areaVar<0 || btf__add_datasec(execution,".data..percpu",32)<0 ||
+       btf__add_datasec_var_info(execution,areaVar,0,32)<0)return 2;
+    auto areaDescriptor=[&](const char *name,bool immediate) {
+      int proto=btf__add_func_proto(execution,word);
+      if(proto<0 || btf__add_func_param(execution,"object",pointer)<0 ||
+         (!immediate && btf__add_func_param(execution,"value",word)<0))return -1;
+      return btf__add_func(execution,name,BTF_FUNC_GLOBAL,proto);
+    };
+    int areaArithmetic=areaDescriptor("bpf_ebpfos_kop_percpu_area_add64",false);
+    int areaRegister=areaDescriptor("bpf_ebpfos_kop_percpu_area_regstore64",false);
+    int areaImmediate=areaDescriptor("bpf_ebpfos_kop_percpu_area_store64",true);
+    auto writeBtf=[&](struct btf *data,const std::string &file) {
+      unsigned bytes=0;auto *buffer=btf__raw_data(data,&bytes);
+      std::error_code failure;raw_fd_ostream stream(file,failure);
+      if(failure || !buffer)return false;
+      stream.write(static_cast<const char *>(buffer),bytes);stream.close();return true;
+    };
+    std::string areaPath=path+".area";
+    if(areaArithmetic<0 || areaRegister<0 || areaImmediate<0 || !writeBtf(execution,areaPath))return 2;
+    btf__free(execution);
+    if(btf__add_datasec(source.btf.data,".data..percpu",24)<0 ||
+       btf__add_datasec_var_info(source.btf.data,plainVar,0,16)<0 ||
+       btf__add_datasec_var_info(source.btf.data,erasedVar,16,8)<0 ||
+       !writeBtf(source.btf.data,path))return 2;
+    auto number=[&](uint64_t n){return ConstantAsMetadata::get(builder.getInt32(n));};
+    auto bindSource=[&](GlobalVariable *g,unsigned variable,unsigned type,unsigned offset) {
+      g->setMetadata("ebpfos.percpu.symbol",MDNode::get(context,{number(variable),number(type)}));
+      g->setMetadata("ebpfos.percpu.area",MDNode::get(context,
+        {number(areaVar),number(areaRecord),number(offset),number(32)}));
+    };
+    bindSource(plain,plainVar,record,8);bindSource(erased,erasedVar,word,24);
+    auto *areaRoot=new GlobalVariable(cpu,StructType::get(context),false,
+      GlobalValue::ExternalLinkage,nullptr,"__percpu_area");areaRoot->setSection(".ksyms");
+    areaRoot->setMetadata("ebpfos.percpu.symbol",MDNode::get(context,{number(areaVar),number(areaRecord)}));
+    areaRoot->setMetadata("ebpfos.percpu.area.root",MDNode::get(context,number(32)));
+    auto *table=cpu.getOrInsertNamedMetadata("ebpfos.koperation.bindings");
+    for(auto [name,id]:{std::pair{"percpu_area_add64",areaArithmetic},
+                       std::pair{"percpu_area_regstore64",areaRegister},
+                       std::pair{"percpu_area_store64",areaImmediate}})
+      table->addOperand(MDNode::get(context,{MDString::get(context,name),number(id)}));
+    emit.SetInsertPoint(owner->getEntryBlock().getTerminator());
+    auto *point=emit.CreateCall(Intrinsic::getDeclaration(&cpu,Intrinsic::donothing));
+    auto *last=point->getPrevNode();
+    if(!x86_effects::cpuNativeArithmetic(*point,plain,64,emit.getInt64(1),"add",0)) {
+      errs()<<"area data arithmetic producer failed\n";return 1;
+    }
+    auto *areaData=cast<CallInst>(last->getNextNode());
+    last=point->getPrevNode();
+    auto *address=emit.CreateGEP(emit.getInt8Ty(),plain,emit.getInt64(8));
+    if(!x86_effects::cpuNativeArithmetic(*point,address,64,emit.getInt64(1),"add",0)) {
+      errs()<<"area callback arithmetic producer failed\n";return 1;
+    }
+    auto *areaCallback=cast<CallInst>(last->getNextNode());
+    emit.SetInsertPoint(point);
+    if(!x86_effects::cpuNativeImmediateStore(emit,plain,64,emit.getInt64(7))) {
+      errs()<<"area immediate producer failed\n";return 1;
+    }
+    auto *areaStore=cast<CallInst>(cast<ExtractValueInst>(point->getPrevNode())->getAggregateOperand());
+    if(!x86_effects::cpuNativeRegisterStore(emit,erased,64,target)) {
+      errs()<<"area register producer failed\n";return 1;
+    }
+    auto *areaCode=cast<CallInst>(cast<ExtractValueInst>(point->getPrevNode())->getAggregateOperand());
+    point->eraseFromParent();
+    Analysis areaSource(cpu,path.c_str(),false);ebpfos::BTF areaImage(areaPath.c_str());
+    IndirectAnalysis areaEffects(areaSource,&areaImage);
+    auto actual=ebpfos::percpuStoreFootprint(*areaData,areaImage);
+    int64_t actualOffset=0,sourceOffset=0;
+    auto recovered=areaEffects.loweredCpuMemory(areaData);
+    if(!actual || !recovered ||
+       GetPointerBaseWithConstantOffset(actual->first,actualOffset,cpu.getDataLayout())!=areaRoot || actualOffset!=8 ||
+       GetPointerBaseWithConstantOffset(recovered->first,sourceOffset,cpu.getDataLayout())!=plain || sourceOffset ||
+       areaEffects.callEffects(areaData).writes || areaEffects.callEffects(areaStore).writes ||
+       !areaEffects.callEffects(areaCallback).writes || !areaEffects.callEffects(areaCode).writes) {
+      errs()<<"area source positive boundary failed: footprint="<<bool(actual)<<" recovered="<<bool(recovered)
+        <<" actual="<<actualOffset<<" source="<<sourceOffset
+        <<" data="<<areaEffects.callEffects(areaData).writes<<" immediate="<<areaEffects.callEffects(areaStore).writes
+        <<" callback="<<areaEffects.callEffects(areaCallback).writes<<" erased="<<areaEffects.callEffects(areaCode).writes<<'\n';
+      if(recovered)errs()<<"recovered_address="<<*recovered->first<<'\n';return 1;
+    }
+    auto *original=areaData->getMetadata("ebpfos.koperation.percpu-source");
+    auto rejected=[&]() {IndirectAnalysis probe(areaSource,&areaImage);return probe.callEffects(areaData).writes;};
+    areaData->setMetadata("ebpfos.koperation.percpu-source",nullptr);
+    if(!rejected()) {errs()<<"missing area source accepted\n";return 1;}
+    for(uint64_t wrong:{1ULL,8ULL,16ULL,~0ULL}) {
+      areaData->setMetadata("ebpfos.koperation.percpu-source",MDNode::get(context,
+        {ValueAsMetadata::get(plain),ConstantAsMetadata::get(emit.getInt64(wrong))}));
+      if(!rejected()) {errs()<<"wrong area source offset accepted: "<<wrong<<'\n';return 1;}
+    }
+    areaData->setMetadata("ebpfos.koperation.percpu-source",original);
+    bindSource(plain,plainVar,record,0);if(!rejected()) {errs()<<"wrong area mapping accepted\n";return 1;}
+    bindSource(plain,plainVar,record,8);
+    plain->setMetadata("ebpfos.percpu.symbol",nullptr);
+    if(!rejected()) {errs()<<"missing source binding accepted\n";return 1;}
+    if(verifyModule(cpu,&errs()))return 1;
+    outs()<<"Area effects retain original source spans through all three producers; destination authority stays on the root, callback/erased values and absent, shifted, overrun or incomplete source mappings stay unresolved: pass\n";
   }
   // Native varargs descriptors have a source ABI extent, not a blanket
   // unknown callback effect. Overruns and actual code overlays stay open.

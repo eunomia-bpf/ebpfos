@@ -104,3 +104,16 @@ analysis. Reporting now excludes that path from assembly-cache reads; the
 initial crash and passing retry are both retained. The compiler rule belongs
 in `IndirectAnalysis::callEffects`, with unknown callback writes scoped to
 the same destination rather than ignored.
+
+## Original-area effect projection, 2026-10-11
+
+An area's destination authority does not identify its original source field.
+SC now validates the retained variable/local offset against both BTF domains
+and the actual footprint; loading authority stays on the area root.
+[Analysis/CSV](../../experiments/sc-static-calls/CPU-AREA-SOURCE-20261011.md)
+records 43 scoped false writers removed, without KVM or admission credit.
+The first control copied an earlier standalone DATASEC into its area image;
+the reader correctly refused two per-CPU sections. Another control wrongly
+required an initializer for a complete native record's data field; it now
+checks the required source binding. Failed and corrected controls remain in
+`results/sc-cpu-area-source-20261011.tar.gz`.

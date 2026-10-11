@@ -348,3 +348,10 @@ the whole accessed byte span still excludes callback and erased-code overlays.
 A full-width pointer load follows its actual BTF slot through the same domain
 check. Scalar loads, missing source facts, overruns and mixed domains supply no
 pointer type or closed target set. The original instructions stay unchanged.
+
+Area operations retain the original variable and local byte offset as a source
+effect. Discovery checks that variable's canonical per-CPU layout and its
+execution-image area member against the actual destination footprint before
+projecting the write back to source fields. The loading table still uses the
+area root and original operands. Missing or inconsistent mappings retain
+unknown effects; callback overlaps and erased code values remain code storage.

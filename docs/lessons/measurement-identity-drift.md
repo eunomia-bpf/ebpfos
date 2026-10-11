@@ -207,3 +207,12 @@ compiler round must be compared with L1, rather than silently returning to
 the canonical stock baseline.
 
 [test snapshot runtime fixtures](test-snapshot-runtime-fixtures.md), [changed vmlinux](changed-vmlinux.md), [descriptor id drift](descriptor-id-drift.md), [performance attribution](performance-attribution.md).
+
+## Shared CPU image recurrence, 2026-10-11
+
+SC's area-effect checks initially referenced U's active build, whose image
+changed from `fab8393c8af6` to `8f8ac39afb53`. The final scoped pair instead
+references WK's frozen `743b4ca42` image (`3a8ebcedd0cf`), with matching
+before/after hashes; no image is copied and the first pair gets no causal
+credit. [Analysis/CSV](../../experiments/sc-static-calls/CPU-AREA-SOURCE-20261011.md)
+cites identities and both pairs in `results/sc-cpu-area-source-20261011.tar.gz`.

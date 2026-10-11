@@ -29,6 +29,16 @@ inline bool cpuAreaBound(GlobalVariable &source) {
   return cpuAreaNumber(source,0) && cpuAreaNumber(source,1) && cpuAreaNumber(source,3);
 }
 
+// The area operand is the actual destination capability. Keep its original
+// source variable separately for callback-effect discovery; it supplies no
+// selected-pointer, field-write or stored-value authority.
+inline void retainCpuEffectSource(CallInst &call,GlobalVariable &source,uint64_t offset) {
+  if (!cpuAreaBound(source))return;
+  call.setMetadata("ebpfos.koperation.percpu-source",MDNode::get(call.getContext(),{
+      ValueAsMetadata::get(&source),ConstantAsMetadata::get(
+          ConstantInt::get(Type::getInt64Ty(call.getContext()),offset))}));
+}
+
 // External template handle only: no bytes are allocated or moved. The local
 // BTF names the struct; libbpf resolves its actual kernel VAR/type. Bounds and
 // walked field types come from that kernel BTF, never this declaration shell.
@@ -192,6 +202,7 @@ inline bool cpuNativeImmediateStore(IRBuilder<> &builder, Value *address,
       ConstantAsMetadata::get(builder.getInt32(bits)),
       ConstantAsMetadata::get(builder.getInt32(offset)),
       ConstantAsMetadata::get(builder.getInt32(word))}));
+  retainCpuEffectSource(*call,*field->global,field->first);
   return true;
 }
 
@@ -222,6 +233,7 @@ inline bool cpuNativeRegisterStore(IRBuilder<> &builder, Value *address,
   call->setMetadata("ebpfos.koperation.percpu-regstore",MDNode::get(module->getContext(),{
       ConstantAsMetadata::get(builder.getInt32(bits)),
       ConstantAsMetadata::get(builder.getInt32(offset))}));
+  retainCpuEffectSource(*call,*field->global,field->first);
   return true;
 }
 
@@ -267,6 +279,7 @@ inline Value *cpuNativeArithmetic(CallInst &source,Value *address,unsigned bits,
   exposeCpuSymbol(*field->global);
   auto *root=cpuTemplate(*field->global);if (!root)return nullptr;
   auto emit=[&](Instruction *point,uint64_t offset)->Value * {
+    uint64_t sourceOffset=offset;
     offset+=cpuAreaNumber(*field->global,2);
     IRBuilder<> builder(point);builder.SetCurrentDebugLocation(source.getDebugLoc());
     auto *result=koperation_data::emitKoperation(builder,id,(uint64_t(flag)<<(area?24:16))|offset,
@@ -274,6 +287,7 @@ inline Value *cpuNativeArithmetic(CallInst &source,Value *address,unsigned bits,
     auto *call=cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
     call->setMetadata("ebpfos.koperation.percpu-rmw",MDNode::get(module->getContext(),{
         ConstantAsMetadata::get(builder.getInt32(bits)),ConstantAsMetadata::get(builder.getInt32(offset))}));
+    retainCpuEffectSource(*call,*field->global,sourceOffset);
     return result;
   };
   if (!condition || offsets[0]==offsets[1])return emit(&source,offsets[0]);

@@ -649,9 +649,51 @@ struct IndirectAnalysis {
     auto *instruction=dyn_cast<CallInst>(call);
     if(!instruction || !operationImage)return {};
     auto found=cpuStoreFootprints.find(instruction);
-    if(found==cpuStoreFootprints.end())found=cpuStoreFootprints.emplace(instruction,
-      ebpfos::percpuStoreFootprint(*instruction,*operationImage)).first;
+    if(found==cpuStoreFootprints.end()) {
+      auto memory=ebpfos::percpuStoreFootprint(*instruction,*operationImage);
+      if(memory)recoverCpuSource(*instruction,*memory);
+      found=cpuStoreFootprints.emplace(instruction,memory).first;
+    }
     return found->second;
+  }
+  void recoverCpuSource(CallInst &call,ebpfos::PerCpuStoreFootprint &memory) {
+    auto *node=ebpfos::existingKoperationMetadata(call,"ebpfos.koperation.percpu-source");
+    if(!node || node->getNumOperands()!=2)return;
+    auto *value=dyn_cast<ValueAsMetadata>(node->getOperand(0));
+    auto *source=value ? dyn_cast<GlobalVariable>(value->getValue()):nullptr;
+    auto *local=mdconst::dyn_extract<ConstantInt>(node->getOperand(1));
+    auto view=ebpfos::cpuAreaView(*operationImage);
+    int64_t actual=0;
+    auto *root=GetPointerBaseWithConstantOffset(memory.first,actual,a.m.getDataLayout());
+    if(!source || source->getParent()!=&a.m || !local || !local->getType()->isIntegerTy(64) ||
+       !view || actual<0 || root!=a.m.getGlobalVariable("__percpu_area",true) ||
+       !a.cpuTemplateType(source))return;
+    auto numbers=[&](StringRef name,unsigned count)->std::vector<uint64_t> {
+      std::vector<uint64_t> result;auto *record=source->getMetadata(name);
+      if(!record || record->getNumOperands()!=count)return result;
+      for(auto &operand:record->operands()) {
+        auto *number=mdconst::dyn_extract<ConstantInt>(operand);
+        if(!number || !number->getType()->isIntegerTy(32))return {};
+        result.push_back(number->getZExtValue());
+      }
+      return result;
+    };
+    auto symbol=numbers("ebpfos.percpu.symbol",2),area=numbers("ebpfos.percpu.area",4);
+    auto vars=operationImage->find(BTF_KIND_VAR,source->getName());
+    if(symbol.size()!=2 || area.size()!=4 || vars.size()!=1 || symbol[0]!=vars[0] ||
+       symbol[1]!=operationImage->type(vars[0])->type ||
+       area[0]!=view->variable || area[1]!=view->type || area[3]!=view->size)return;
+    auto base=ebpfos::cpuAreaOffset(*operationImage,*view,source->getName(),symbol[1]);
+    int64_t bytes=btf__resolve_size(operationImage->data,symbol[1]);
+    uint64_t offset=local->getZExtValue();
+    if(!base || area[2]!=*base || bytes<=0 || offset>uint64_t(bytes) ||
+       memory.bytes>uint64_t(bytes)-offset ||
+       uint64_t(bytes)!=a.m.getDataLayout().getTypeAllocSize(source->getValueType()).getFixedValue() ||
+       uint64_t(actual)<*base || uint64_t(actual)-*base!=offset)return;
+    // Only this analysis's effect address changes. Loading/write authority
+    // continues to use the actual area operand and complete native footprint.
+    memory.first=ConstantExpr::getGetElementPtr(Type::getInt8Ty(call.getContext()),source,
+      ConstantInt::get(Type::getInt64Ty(call.getContext()),offset));
   }
   ebpfos::AssemblyMemoryEffects callEffects(CallBase *call) {
     // This helper selects a per-CPU instance; it does not load or store its

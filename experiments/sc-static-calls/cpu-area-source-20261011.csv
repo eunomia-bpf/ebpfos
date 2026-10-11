@@ -1,0 +1,12 @@
+kind,subject,before,after,removed,note
+source_effects,__schedule,37,34,3,scoped actual canonical body; LLVM verified; normalized IR identical
+source_effects,__mutex_lock,65,49,16,scoped actual canonical body; LLVM verified; normalized IR identical
+source_effects,ktime_get_with_offset,1,1,0,scoped actual canonical body; LLVM verified; normalized IR identical
+source_effects,trace_buffer_unlock_commit_regs,26,18,8,scoped actual canonical body; LLVM verified; normalized IR identical
+source_effects,handle_mm_fault,135,119,16,scoped actual canonical body; LLVM verified; normalized IR identical
+compiler_controls,native_record_groups,,48,,host compiler controls; overlapping groups; not KVM
+compiler_controls,static_suite,,11,,host compiler controls; overlapping groups; not KVM
+compiler_controls,indirect_suite,,52,,host compiler controls; overlapping groups; not KVM
+admission,WK_delta,,pending,,no SC whole-image run; APIC/clock remain open
+differential,native_eBPF_KVM,,not_run,,no execution/admission claim
+identity,frozen_execution_image,,3a8ebcedd0cfc9acc05a588eaf6a9c188a85048865f119df1e823bd93b073886,,/workspaces/repository/.build/wk-typed-store-743b4ca42/image/vmlinux; before/after identical
