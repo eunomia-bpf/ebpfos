@@ -15,6 +15,49 @@ int main(int argc,char **argv) {
   auto *unrelated=module->getNamedGlobal("unrelated");
   if(!add || !other || !unrelated)return 2;
   unsigned expected=source.objectType(add);
+  // Duplicate native IDs can describe the same complete recursive source
+  // record. Every field/annotation remains part of a callback's contract.
+  {
+    int word=btf__add_int(source.btf.data,"contract_word",8,0);
+    int code=btf__add_ptr(source.btf.data,source.prototype(module->getFunction("target_add")));
+    auto record=[&](const char *name,unsigned offset,unsigned member=0) {
+      unsigned id=btf__type_cnt(source.btf.data)+1;
+      int next=btf__add_ptr(source.btf.data,id);
+      int result=btf__add_struct(source.btf.data,name,24);
+      if(next<0 || result!=int(id) || btf__add_field(source.btf.data,"next",next,0,0)<0 ||
+         btf__add_field(source.btf.data,"run",member ? member : unsigned(code),offset,0)<0 ||
+         btf__add_field(source.btf.data,"value",word,128,0)<0)return 0U;
+      return unsigned(result);
+    };
+    unsigned first=record("contract_record",64),second=record("contract_record",64);
+    unsigned changed=record("contract_record",72),renamed=record("other_contract_record",64);
+    unsigned anonymous=record("",64),otherAnonymous=record("",64);
+    int qualified=btf__add_const(source.btf.data,code);
+    unsigned qualifier=record("contract_record",64,qualified);
+    auto signature=[&](unsigned id) {
+      int pointer=btf__add_ptr(source.btf.data,id);
+      int result=btf__add_func_proto(source.btf.data,pointer);
+      if(pointer<0 || result<0 || btf__add_func_param(source.btf.data,"left",pointer)<0 ||
+         btf__add_func_param(source.btf.data,"right",pointer)<0)return 0U;
+      return unsigned(result);
+    };
+    unsigned left=signature(first),right=signature(second);
+    auto equal=[&](unsigned a,unsigned b) {
+      std::set<std::pair<unsigned,unsigned>> seen;return sameType(source.btf,a,b,seen);
+    };
+    if(!first || !second || !changed || !renamed || !qualifier || !left || !right ||
+       !equal(left,right) || !equal(right,left) || equal(left,signature(changed)) ||
+       equal(left,signature(renamed)) || equal(left,signature(qualifier)) ||
+       equal(signature(anonymous),signature(otherAnonymous)))return 1;
+    // A mismatch reached after the recursive backedge must still refuse.
+    int tag=btf__add_decl_tag(source.btf.data,"contract_annotation",second,2);
+    if(tag<0)return 2;
+    source.btf.storageDeclTags[second].insert({false,2,"contract_annotation"});
+    if(equal(left,right))return 1;
+    source.btf.storageDeclTags[first].insert({false,2,"contract_annotation"});
+    if(!equal(left,right))return 1;
+    outs()<<"Complete duplicate callback record graphs match across IDs and repeated arguments; changed fields, names, anonymous roots, qualifiers and declaration tags refuse: pass\n";
+  }
   if(!expected || expected!=source.objectType(other) || expected==source.objectType(unrelated))return 1;
   {
     Module descriptors("descriptor_write_controls",context);

@@ -2114,6 +2114,7 @@ bool sameType(ebpfos::BTF &b,unsigned left,unsigned right,
               std::set<std::pair<unsigned,unsigned>> &seen) {
   left=b.strip(left);right=b.strip(right);if(left==right)return true;
   if(!left || !right || !seen.emplace(left,right).second)return false;
+  auto leave=make_scope_exit([&]{seen.erase({left,right});});
   auto *l=b.type(left),*r=b.type(right);if(!l || !r || btf_kind(l)!=btf_kind(r))return false;
   if(btf_is_ptr(l))return sameType(b,l->type,r->type,seen);
   if(btf_is_func_proto(l)) {
@@ -2121,7 +2122,12 @@ bool sameType(ebpfos::BTF &b,unsigned left,unsigned right,
     for(unsigned i=0;i<btf_vlen(l);++i)if(!sameType(b,btf_params(l)[i].type,btf_params(r)[i].type,seen))return false;
     return true;
   }
-  // Distinct nominal layouts/integers are not interchangeable contracts.
+  // Native LTO BTF can retain duplicate complete nominal record graphs.
+  // Layout alone or the record name alone cannot establish this contract.
+  if((btf_is_struct(l) || btf_is_union(l)) && !b.name(left).empty()) {
+    std::set<std::pair<unsigned,unsigned>> graph;
+    return b.sameGraph(left,right,graph);
+  }
   return false;
 }
 bool samePrototype(Analysis &a,Binding &b,Function *f) {

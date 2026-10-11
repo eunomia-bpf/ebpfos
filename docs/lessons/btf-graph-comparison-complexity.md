@@ -39,3 +39,19 @@ its corrected assertion checks both and changes native BTF to include the
 complete leaf. These controls establish checked cases, not graph completeness
 or new WK admissions. Raw: `results/u-typed-object-arguments-20261011/`;
 [host extract](../../experiments/u-imports/typed-object-arguments-20261011-host.csv).
+
+## Duplicate callback contracts, 2026-10-11
+
+The [SC native-contract check/CSV](../../experiments/sc-static-calls/NATIVE-CALL-CONTRACTS-20261011.md)
+finds equal complete native `fwnode_handle` graphs at IDs 41803/41804.
+Rejecting distinct IDs produced three false callback-prototype refusals in
+four selected firmware bodies. The existing graph checker now also compares
+callable record contracts, sharing visited pairs inside the complete graph;
+return and argument paths retain separate active walks. A repeated pointer
+pair is not a recursion failure, and an actual recursive backedge does not
+excuse a changed later member or annotation. Anonymous roots remain distinct;
+new controls retain these cases.
+Scoped product lowering replaces five indirect calls; two property calls keep
+the argument-limit refusal. Other whole-image writer/key effects remain open,
+so no WK admission or execution gain follows from this host check. Raw:
+`results/sc-native-call-contracts-20261011.tar.gz`.

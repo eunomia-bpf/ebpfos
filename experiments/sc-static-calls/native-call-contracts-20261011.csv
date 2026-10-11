@@ -1,0 +1,33 @@
+measurement,function,instruction,field,target,before,after,scope
+target_compatibility,fwnode_get_parent,15,struct fwnode_operations.get_parent,irqchip_fwnode_get_parent,0,1,scoped native BTF comparison; targets retained
+target_compatibility,fwnode_get_parent,15,struct fwnode_operations.get_parent,acpi_node_get_parent,1,1,scoped native BTF comparison; targets retained
+target_compatibility,fwnode_get_parent,15,struct fwnode_operations.get_parent,software_node_get_parent,1,1,scoped native BTF comparison; targets retained
+call_reasons,fwnode_get_parent,15,struct fwnode_operations.get_parent,,btf_prototype_mismatch|call_prototype_mismatch|unattributed_memory_writes,,four-body scope only
+target_compatibility,fwnode_get_next_parent,17,struct fwnode_operations.get_parent,irqchip_fwnode_get_parent,0,1,scoped native BTF comparison; targets retained
+target_compatibility,fwnode_get_next_parent,17,struct fwnode_operations.get_parent,acpi_node_get_parent,1,1,scoped native BTF comparison; targets retained
+target_compatibility,fwnode_get_next_parent,17,struct fwnode_operations.get_parent,software_node_get_parent,1,1,scoped native BTF comparison; targets retained
+call_reasons,fwnode_get_next_parent,17,struct fwnode_operations.get_parent,,btf_prototype_mismatch|call_prototype_mismatch|unattributed_memory_writes,,four-body scope only
+target_compatibility,fwnode_get_next_parent,30,struct fwnode_operations.put,software_node_put,1,1,scoped native BTF comparison; targets retained
+call_reasons,fwnode_get_next_parent,30,struct fwnode_operations.put,,unattributed_memory_writes,,four-body scope only
+target_compatibility,fwnode_get_nth_parent,20,struct fwnode_operations.get,software_node_get,1,1,scoped native BTF comparison; targets retained
+call_reasons,fwnode_get_nth_parent,20,struct fwnode_operations.get,,unattributed_memory_writes,,four-body scope only
+target_compatibility,fwnode_get_nth_parent,33,struct fwnode_operations.get_parent,irqchip_fwnode_get_parent,0,1,scoped native BTF comparison; targets retained
+target_compatibility,fwnode_get_nth_parent,33,struct fwnode_operations.get_parent,acpi_node_get_parent,1,1,scoped native BTF comparison; targets retained
+target_compatibility,fwnode_get_nth_parent,33,struct fwnode_operations.get_parent,software_node_get_parent,1,1,scoped native BTF comparison; targets retained
+call_reasons,fwnode_get_nth_parent,33,struct fwnode_operations.get_parent,,btf_prototype_mismatch|call_prototype_mismatch|unattributed_memory_writes,,four-body scope only
+target_compatibility,fwnode_property_read_int_array,21,struct fwnode_operations.property_read_int_array,acpi_fwnode_property_read_int_array,1,1,scoped native BTF comparison; targets retained
+target_compatibility,fwnode_property_read_int_array,21,struct fwnode_operations.property_read_int_array,software_node_read_int_array,1,1,scoped native BTF comparison; targets retained
+call_reasons,fwnode_property_read_int_array,21,struct fwnode_operations.property_read_int_array,,unattributed_memory_writes,,four-body scope only
+target_compatibility,fwnode_property_read_int_array,39,struct fwnode_operations.property_read_int_array,acpi_fwnode_property_read_int_array,1,1,scoped native BTF comparison; targets retained
+target_compatibility,fwnode_property_read_int_array,39,struct fwnode_operations.property_read_int_array,software_node_read_int_array,1,1,scoped native BTF comparison; targets retained
+call_reasons,fwnode_property_read_int_array,39,struct fwnode_operations.property_read_int_array,,unattributed_memory_writes,,four-body scope only
+indirect_calls,fwnode_get_parent,,,,1,0,product lowering; LLVM verified; no BPF load
+indirect_calls,fwnode_get_next_parent,,,,2,0,product lowering; LLVM verified; no BPF load
+indirect_calls,fwnode_get_nth_parent,,,,2,0,product lowering; LLVM verified; no BPF load
+indirect_calls,fwnode_property_read_int_array,,,,2,2,product lowering; LLVM verified; no BPF load
+control,static_suite,,,,,1,exit 0; 11 pass lines
+control,indirect_suite,,,,,1,exit 0; existing native-record and new complete-graph controls
+native_graph,,,fwnode_handle,41803|41804,,1,full recursive nominal graph equality
+native_graph,,,get_parent prototype,968|8240,,1,full recursive nominal graph equality
+admission,,,,,,pending,WK only; no KVM executed
+priority,,,struct fwnode_operations.get_parent,,1490,14367,saved CORE / image roots; overlapping; not predicted admissions

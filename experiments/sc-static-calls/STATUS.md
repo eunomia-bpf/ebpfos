@@ -20,6 +20,7 @@ Rule ledger (rule → functions newly admitted → differential test):
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Compare complete duplicate native record graphs in callable prototypes, retaining qualifiers and annotations | Pending WK; [three false prototype refusals removed; five scoped indirect calls lower in three firmware callers](NATIVE-CALL-CONTRACTS-20261011.md) | Four actual bodies LLVM-verified; existing compiler suites and graph boundary controls pass; no KVM |
 | Preserve whole native data domains across wrapping record indices while retaining callback/erased-code producers and every enclosing view | Pending WK; [14 false writers removed in six core printk bodies](RECORD-DOMAIN-EFFECTS-20261011.md), APIC/clock remain open | Six actual bodies LLVM-verified with identical IR; existing compiler suites and safety boundary controls pass; no KVM |
 | Decode operand-independent MC effects and retain complete indirect output spills for all register/memory alternatives | Pending WK; [eight false writers removed in seven timekeeping bodies](CLOCK-CONSTRAINT-EFFECTS-20261011.md), including four CORE sites; APIC/clock remain open | Seven actual bodies LLVM-verified with unchanged IR; existing compiler controls; no KVM |
 | Preserve complete per-CPU read effects | 0 claimed; [candidate withheld](CPU-READ-STAGE-20261011.md): nine later MC writers removed, zero changed sites in five saved WK binding inputs | Five actual CORE bodies LLVM-verified; 11 static/53 indirect compiler groups pass; no KVM |

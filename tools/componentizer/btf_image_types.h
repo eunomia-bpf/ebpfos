@@ -29,7 +29,6 @@ public:
   DenseMap<DIType *, unsigned> debugIds;
   std::set<unsigned> declarationTags;
   std::set<unsigned> functionSignatureTags;
-  std::map<unsigned,std::set<std::tuple<bool,int32_t,std::string>>> storageDeclTags;
   std::map<std::pair<unsigned,unsigned>,std::vector<unsigned>> wrappers;
   std::vector<unsigned> pointers;
   std::map<unsigned,std::vector<unsigned>> recordPointers;
@@ -42,8 +41,6 @@ public:
       auto *type=image.type(id);
       if (btf_is_decl_tag(type)) {
         declarationTags.insert(type->type);
-        storageDeclTags[type->type].insert({bool(btf_kflag(type)),
-            btf_decl_tag(type)->component_idx,image.name(id)});
         // resolve_btfids adds this function-level registration marker. It
         // does not change a C parameter type or grant a pointer contract.
         // Parameter tags, value tags and other annotations remain unsupported.
@@ -94,61 +91,11 @@ public:
       return equivalent(left->type,right->type,seen);
     return false;
   }
-  // Compare native storage graphs only to recognize duplicate BTF IDs for an
-  // enclosing or embedded record. Prototype and pointer identities stay exact.
+  // Keep storage producer matching and call contracts on the same complete
+  // native graph comparison; neither comparison grants pointer authority.
   bool sameStorage(unsigned a,unsigned b,
                    std::set<std::pair<unsigned,unsigned>> &seen) {
-    if(a==b)return true;
-    if(!a || !b)return false;
-    auto *x=image.type(a),*y=image.type(b);
-    if(!x || !y || btf_kind(x)!=btf_kind(y) || btf_vlen(x)!=btf_vlen(y) ||
-        btf_kflag(x)!=btf_kflag(y) || image.name(a)!=image.name(b))return false;
-    auto left=storageDeclTags.find(a),right=storageDeclTags.find(b);
-    if((left==storageDeclTags.end())!=(right==storageDeclTags.end()) ||
-        (left!=storageDeclTags.end() && left->second!=right->second))return false;
-    if(!seen.insert({a,b}).second)return true;
-    if(btf_is_struct(x) || btf_is_union(x)) {
-      if(x->size!=y->size)return false;
-      for(unsigned i=0;i<btf_vlen(x);++i) {
-        auto p=btf_members(x)[i],q=btf_members(y)[i];
-        if(p.offset!=q.offset || StringRef(btf__name_by_offset(image.data,p.name_off))!=
-            btf__name_by_offset(image.data,q.name_off) || !sameStorage(p.type,q.type,seen))return false;
-      }
-      return true;
-    }
-    if(btf_is_array(x)) {
-      auto *p=btf_array(x),*q=btf_array(y);
-      return p->nelems==q->nelems && sameStorage(p->type,q->type,seen) &&
-          sameStorage(p->index_type,q->index_type,seen);
-    }
-    if(btf_is_ptr(x) || btf_is_typedef(x) || btf_is_const(x) || btf_is_volatile(x) ||
-        btf_is_restrict(x) || btf_is_type_tag(x))return sameStorage(x->type,y->type,seen);
-    if(btf_is_int(x))return x->size==y->size && btf_int_encoding(x)==btf_int_encoding(y) &&
-        btf_int_offset(x)==btf_int_offset(y) && btf_int_bits(x)==btf_int_bits(y);
-    if(btf_is_func_proto(x)) {
-      if(!sameStorage(x->type,y->type,seen))return false;
-      for(unsigned i=0;i<btf_vlen(x);++i)
-        if(!sameStorage(btf_params(x)[i].type,btf_params(y)[i].type,seen))return false;
-      return true;
-    }
-    if(btf_is_enum(x) || btf_is_enum64(x)) {
-      if(x->size!=y->size)return false;
-      for(unsigned i=0;i<btf_vlen(x);++i) {
-        unsigned p=btf_is_enum(x)?btf_enum(x)[i].name_off:btf_enum64(x)[i].name_off;
-        unsigned q=btf_is_enum(y)?btf_enum(y)[i].name_off:btf_enum64(y)[i].name_off;
-        uint64_t v=btf_is_enum(x)?uint32_t(btf_enum(x)[i].val):
-            uint64_t(btf_enum64(x)[i].val_hi32)<<32 | btf_enum64(x)[i].val_lo32;
-        uint64_t w=btf_is_enum(y)?uint32_t(btf_enum(y)[i].val):
-            uint64_t(btf_enum64(y)[i].val_hi32)<<32 | btf_enum64(y)[i].val_lo32;
-        if(v!=w || StringRef(btf__name_by_offset(image.data,p))!=
-            btf__name_by_offset(image.data,q))return false;
-      }
-      return true;
-    }
-    if(btf_is_float(x))return x->size==y->size;
-    if(btf_is_fwd(x))return true;
-    // Other distinct nodes require existing exact native equivalence.
-    return equivalent(a,b);
+    return image.sameGraph(a,b,seen);
   }
   static std::vector<std::string> pointerTags(DIDerivedType *type) {
     std::vector<std::string> result;

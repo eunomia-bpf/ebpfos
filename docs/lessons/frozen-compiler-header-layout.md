@@ -293,3 +293,16 @@ rewrote the same saved input. A single-plugin host pass therefore did not
 validate the mixed pipeline. Rebuilding both consumers from the same frozen
 headers restored the intended focused comparison; WK's next full build must
 consume the committed headers. No verifier rule or budget changed.
+
+## Pinned libbpf header recurrence, 2026-10-11
+
+The [SC native-contract pair/CSV](../../experiments/sc-static-calls/NATIVE-CALL-CONTRACTS-20261011.md)
+first captured the directly included public libbpf headers but omitted their
+`libbpf_version.h` dependency. Both query builds and the plugin stopped before
+producing binaries. Copying the pinned kernel's complete public header set
+preserves their relative includes; the final frozen builds and existing
+compiler controls pass. The initial standalone graph build also needed
+`llvm::StringRef` after moving the comparison out of `ImageTypes`' namespace
+imports. Failed preparation records remain under
+`results/sc-native-call-contracts-20261011.tar.gz`; no canonical input was
+copied and no KVM claim is made.
