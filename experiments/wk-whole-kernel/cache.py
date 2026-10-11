@@ -1,5 +1,5 @@
 """Content-addressed experiment outputs, never a runtime/verifier code cache."""
-from collections import Counter
+from collections import Counter, OrderedDict
 import fcntl
 import gzip
 import hashlib
@@ -41,6 +41,9 @@ class Cache:
         self.lock = threading.RLock()
         self.files = {}
         self.deferred = {}
+        self.decoded = OrderedDict()
+        self.decoded_bytes = 0
+        self.decoded_limit = 32 * 1024 * 1024
         self.used, self.blobs = set(), set()
         self.invalid_blobs = set()
         self.counts = Counter()
@@ -132,7 +135,21 @@ class Cache:
         return self._read_blob(identity)[1]
 
     def _read_blob(self, identity):
-        compressed = self.path('blobs', identity, '.gz').read_bytes()
+        path = self.path('blobs', identity, '.gz')
+        stat = path.stat()
+        stamp = (stat.st_ino, stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size)
+        with self.lock:
+            saved = self.decoded.get(identity)
+            if saved is not None and saved[0] == stamp:
+                self.decoded.move_to_end(identity)
+                self.blobs.add(identity)
+                self.counts['blob_decode_reused'] += 1
+                return saved[1], saved[2]
+            if saved is not None:
+                self.decoded_bytes -= len(saved[1]) + len(saved[2])
+                del self.decoded[identity]
+            self.counts['blob_decode_executed'] += 1
+        compressed = path.read_bytes()
         try:
             data = gzip.decompress(compressed)
             reason = 'content mismatch' if content(data) != identity else None
@@ -148,7 +165,21 @@ class Cache:
             self.atomic(folder/'observation.json.gz',lambda p:p.write_bytes(gzip.compress(json.dumps(detail).encode(),mtime=0)))
             with self.lock: self.invalid_blobs.add(identity)
             raise InvalidBlob('cache blob '+reason+': '+identity)
-        with self.lock: self.blobs.add(identity)
+        # Both forms were checked above. Keep a bounded set of actual offline
+        # outputs, including their original compressed bytes. A changed file
+        # stamp must be read and checked again; missing files still fall back.
+        size = len(data) + len(compressed)
+        with self.lock:
+            self.blobs.add(identity)
+            previous = self.decoded.pop(identity, None)
+            if previous is not None:
+                self.decoded_bytes -= len(previous[1]) + len(previous[2])
+            if size <= self.decoded_limit:
+                while self.decoded and self.decoded_bytes + size > self.decoded_limit:
+                    _, removed = self.decoded.popitem(last=False)
+                    self.decoded_bytes -= len(removed[1]) + len(removed[2])
+                self.decoded[identity] = (stamp, data, compressed)
+                self.decoded_bytes += size
         return data, compressed
 
     def read(self, identity):
@@ -252,6 +283,9 @@ class Cache:
         if self.lease.closed: return
         self.snapshot(complete)
         self.lease.close()
+        with self.lock:
+            self.decoded.clear()
+            self.decoded_bytes = 0
 
     def prune(self):
         # A live compiler or benchmark holds a shared lease. Never collect
