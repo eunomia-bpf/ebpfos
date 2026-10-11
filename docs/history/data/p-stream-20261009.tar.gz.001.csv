@@ -70,7 +70,7 @@ p-stream-20261009/assembly-report.json,0,json,failure_clusters.local frame call 
 p-stream-20261009/assembly-report.json,0,json,failure_clusters.no observed caller ABI,9
 p-stream-20261009/assembly-report.json,0,json,failure_clusters.non-general-purpose memory base requires typed data binding,1
 p-stream-20261009/assembly-report.json,0,json,failure_clusters.symbolic data relocation requires typed data binding,4
-p-stream-20261009/assembly-report.json,0,json,failure_clusters.unresolved external/indirect branch: ,1
+"p-stream-20261009/assembly-report.json","0","json","failure_clusters.unresolved external/indirect branch: ","1"
 p-stream-20261009/assembly-report.json,0,json,failure_clusters.unsupported declared ABI,1
 p-stream-20261009/assembly-report.json,0,json,failure_clusters.unsupported opcode (semantics or KOperation required): INT3,1
 p-stream-20261009/assembly-report.json,0,json,functions.length,120
@@ -293,7 +293,7 @@ p-stream-20261009/assembly-report.json,0,json,functions[9].closures_blocked,2
 p-stream-20261009/assembly-report.json,0,json,functions[9].decode_failure,
 p-stream-20261009/assembly-report.json,0,json,functions[9].decoded_instructions,5
 p-stream-20261009/assembly-report.json,0,json,functions[9].direction_flag_clear_on_entry,true
-p-stream-20261009/assembly-report.json,0,json,functions[9].failure,unresolved external/indirect branch: 
+"p-stream-20261009/assembly-report.json","0","json","functions[9].failure","unresolved external/indirect branch: "
 p-stream-20261009/assembly-report.json,0,json,functions[9].function,asm_acpi_mp_play_dead
 p-stream-20261009/assembly-report.json,0,json,functions[9].lifted,false
 p-stream-20261009/assembly-report.json,0,json,functions[9].object,/workspaces/repository/.build/u-endstate-kernel/arch/x86/kernel/acpi/madt_playdead.o
@@ -2256,7 +2256,8 @@ p-stream-20261009/copy-precheck.json,0,json,schema,1
 p-stream-20261009/diagnostics.json,0,json,initial_host_check,shared emitter supported opcodes but inline filter did not; fixed before final controls/KVM
 p-stream-20261009/diagnostics.json,0,json,structural_precheck,fake BTF IDs used only in copy-precheck.json; real image bindings used for subsequent file and family checks
 p-stream-20261009/diagnostics.json,0,json,final_evidence,differential/summary.json; file/summary.json; host-stream-final.log; host-file-final.log; host-inline.log; assembly-report.json
-p-stream-20261009/differential/bpf-kvm.log,8,observation,text,"Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #26 SMP PREEMPT Fri Oct  9 19:35:24 UTC 2026"
+p-stream-20261009/differential/bpf-kvm.log,8,observation,text,"Booting from ROM...
+Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #26 SMP PREEMPT Fri Oct  9 19:35:24 UTC 2026"
 p-stream-20261009/differential/bpf-kvm.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 p-stream-20261009/differential/bpf-kvm.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 p-stream-20261009/differential/bpf-verifier.log,1,observation,text,processed 1234 insns (limit 1000000) max_states_per_insn 4 total_states 24 peak_states 18 mark_read 0
@@ -2958,13 +2959,15 @@ p-stream-20261009/differential/commands.json,0,json,[19].argv[13],console=ttyS0 
 p-stream-20261009/differential/commands.json,0,json,[19].argv[14],-nographic
 p-stream-20261009/differential/commands.json,0,json,[19].argv[15],-no-reboot
 p-stream-20261009/differential/differences.json,0,json,.length,0
-p-stream-20261009/differential/native-kvm.log,8,observation,text,"Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #26 SMP PREEMPT Fri Oct  9 19:35:24 UTC 2026"
+p-stream-20261009/differential/native-kvm.log,8,observation,text,"Booting from ROM...
+Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #26 SMP PREEMPT Fri Oct  9 19:35:24 UTC 2026"
 p-stream-20261009/differential/native-kvm.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 p-stream-20261009/differential/native-kvm.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 p-stream-20261009/differential/null-destination-64-execution.log,1,observation,text,libbpf: prog 'write_closure_driver': BPF program load failed: -EACCES
 p-stream-20261009/differential/null-destination-64-execution.log,2,observation,text,libbpf: prog 'write_closure_driver': failed to load: -EACCES
 p-stream-20261009/differential/null-destination-64-execution.log,3,observation,text,libbpf: failed to load object '/closure.o'
-p-stream-20261009/differential/null-destination-64-kvm.log,8,observation,text,"Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #26 SMP PREEMPT Fri Oct  9 19:35:24 UTC 2026"
+p-stream-20261009/differential/null-destination-64-kvm.log,8,observation,text,"Booting from ROM...
+Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #26 SMP PREEMPT Fri Oct  9 19:35:24 UTC 2026"
 p-stream-20261009/differential/null-destination-64-kvm.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 p-stream-20261009/differential/null-destination-64-kvm.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 p-stream-20261009/differential/null-destination-64-verifier.log,14,observation,text,Possibly NULL pointer passed to trusted arg1
@@ -2972,7 +2975,8 @@ p-stream-20261009/differential/null-destination-64-verifier.log,15,observation,t
 p-stream-20261009/differential/short-destination-32-execution.log,1,observation,text,libbpf: prog 'write_closure_driver': BPF program load failed: -EACCES
 p-stream-20261009/differential/short-destination-32-execution.log,2,observation,text,libbpf: prog 'write_closure_driver': failed to load: -EACCES
 p-stream-20261009/differential/short-destination-32-execution.log,3,observation,text,libbpf: failed to load object '/closure.o'
-p-stream-20261009/differential/short-destination-32-kvm.log,8,observation,text,"Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #26 SMP PREEMPT Fri Oct  9 19:35:24 UTC 2026"
+p-stream-20261009/differential/short-destination-32-kvm.log,8,observation,text,"Booting from ROM...
+Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #26 SMP PREEMPT Fri Oct  9 19:35:24 UTC 2026"
 p-stream-20261009/differential/short-destination-32-kvm.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 p-stream-20261009/differential/short-destination-32-kvm.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 p-stream-20261009/differential/short-destination-32-verifier.log,14,observation,text,"invalid access to map value, value_size=3 off=0 size=4"
@@ -3200,3 +3204,5 @@ p-stream-20261009.tar.gz:artifact-counts,0,json,extensions..c,3
 p-stream-20261009.tar.gz:artifact-counts,0,json,extensions..gz,15
 p-stream-20261009.tar.gz:artifact-counts,0,json,extensions..py,1
 p-stream-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1
+p-stream-20261009.tar.gz,0,retention,freed_allocated_bytes,1675264
+p-stream-20261009.tar.gz,0,retention,deleted_after_pushed_commit,1e16b47b7b984243a8eacbe74fe236e9b89b7f4c

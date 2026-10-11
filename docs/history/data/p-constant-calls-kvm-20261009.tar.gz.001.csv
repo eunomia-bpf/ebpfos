@@ -207,3 +207,5 @@ p-constant-calls-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..json,3
 p-constant-calls-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..o,1
 p-constant-calls-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..bc,3
 p-constant-calls-kvm-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1
+p-constant-calls-kvm-20261009.tar.gz,0,retention,freed_allocated_bytes,135168
+p-constant-calls-kvm-20261009.tar.gz,0,retention,deleted_after_pushed_commit,1e16b47b7b984243a8eacbe74fe236e9b89b7f4c
