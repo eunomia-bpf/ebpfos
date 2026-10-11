@@ -49,6 +49,21 @@ int main(int argc, char **argv) {
   unsigned count = 0, globals = 0;
   if (!rc && object) {
     fields.types = bpf_object__btf(object);
+    if (argc == 4) {
+      // Component maps require exclusive program ownership. libbpf normally
+      // remaps internal data into userspace while populating it, creating a
+      // live alias before verification. Keep its normal initialization and
+      // rodata freeze, but do not request that optional userspace mapping.
+      bpf_map *map;
+      bpf_object__for_each_map(map, object) {
+        if (!bpf_map__is_internal(map)) continue;
+        rc = bpf_map__set_map_flags(map, bpf_map__map_flags(map) & ~BPF_F_MMAPABLE);
+        if (rc) break;
+      }
+    }
+    if (rc) { stage = "maps"; saved = -rc; }
+  }
+  if (!rc && object) {
     stage = "load"; rc = bpf_object__load(object); saved = errno;
     bpf_program *program;
     bpf_object__for_each_program(program, object) count += bpf_program__insn_cnt(program);

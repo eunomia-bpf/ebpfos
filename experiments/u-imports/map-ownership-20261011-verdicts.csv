@@ -1,0 +1,7 @@
+function,id,loader,object_sha256,rc,instructions,global_functions,verifier_message,raw
+rdinit_setup,18,old,2844d1953754fa1057cd063390b7346e2b65d75e8124e1d944e2c2c6677b7ed5,-16,47,0,map is exclusively owned by another BPF program,results/u-map-ownership-20261011/paired/outputs/old-18.verifier.gz
+rdinit_setup,18,new,2844d1953754fa1057cd063390b7346e2b65d75e8124e1d944e2c2c6677b7ed5,0,47,2,Func#1 ('__wk_btf_7264696e69745f7365747570') is safe for any args that match its prototype,results/u-map-ownership-20261011/paired/outputs/new-18.verifier.gz
+init_setup,22,old,da58a365ccd0fbe62092afadb706e4dff20aec14390c0130d3ca0f3b8c179cba,-16,43,0,map is exclusively owned by another BPF program,results/u-map-ownership-20261011/paired/outputs/old-22.verifier.gz
+init_setup,22,new,da58a365ccd0fbe62092afadb706e4dff20aec14390c0130d3ca0f3b8c179cba,0,43,2,Func#1 ('__wk_btf_696e69745f7365747570') is safe for any args that match its prototype,results/u-map-ownership-20261011/paired/outputs/new-22.verifier.gz
+rootwait_setup,66,old,b0696bcf02508d5ab152c4a06b7f631b513fbc0cc7183ff1dedbc0ea2cd2c816,-16,21,0,map is exclusively owned by another BPF program,results/u-map-ownership-20261011/paired/outputs/old-66.verifier.gz
+rootwait_setup,66,new,b0696bcf02508d5ab152c4a06b7f631b513fbc0cc7183ff1dedbc0ea2cd2c816,0,21,3,Func#1 ('__wk_btf_726f6f74776169745f7365747570') is safe for any args that match its prototype,results/u-map-ownership-20261011/paired/outputs/new-66.verifier.gz

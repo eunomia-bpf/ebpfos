@@ -1,0 +1,7 @@
+measurement,value,scope,evidence
+wk_map_ownership_losses,393,"screened, recovery pending WK",docs/history/wk-runs/wk-20261011T020934Z-admission-losses.csv
+focused_recovered,3,"unchanged complete objects, same guest",results/u-map-ownership-20261011/paired
+native_pairs,1024,"private data/bss/rodata, 4 CPUs",results/u-map-ownership-20261011/differential
+annotations_added,0,no pointer fact changes,tools/componentizer/whole_kernel/batch_load.cpp
+first_baseline_attempt,invalid,archived build log mistaken for binary; kept raw,results/u-map-ownership-20261011
+verifier_limit,1000000,unchanged,results/u-map-ownership-20261011/paired/outputs/new-18.verifier.gz
