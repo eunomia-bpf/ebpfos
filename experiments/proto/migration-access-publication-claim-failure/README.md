@@ -1,4 +1,4 @@
-# Cleanup after a publication claim fails
+# Cleanup when publication fails after an ownership claim
 
 **Question.** After a producer claims publication ownership, what state must
 failure cleanup claim to remove its pending contribution? Does this remain
