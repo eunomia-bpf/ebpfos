@@ -3,13 +3,13 @@
 <!-- WK HUB BOARD -->
 | Hub | Compiled | Own body | Current blocking reason | Owner |
 |---|---|---|---|---|
-| `_copy_from_user` | no | not compiled | inline asm: STAC | P |
-| `copy_from_kernel_nofault` | yes | not checked | linked preparation: typed CPU/context storage | V (U storage) |
-| `__ebpfos_bound_apic_call_read` | no | not compiled | binding unavailable: unknown updates/writers; nullable | SC |
-| `__ebpfos_bound_apic_call_write` | no | not compiled | binding unavailable: unknown updates/writers; nullable | SC |
-| `__mod_zone_page_state` | no | not compiled | inline asm: segmented MOV8rm / CPU storage | U |
-| `_prb_read_valid` | yes | not checked | linked preparation: typed CPU/context storage | U |
-Frozen WK `210138` baseline; [hub evidence/CSV](../../docs/history/wk-runs/wk-20261011T210138Z-hub-board-baseline.md). Pushed-rule checks run separately; full batch continues.
+| `_copy_from_user` | no | not compiled | assembly: opcode=STAC; effect instruction requires its lowering: STAC | P |
+| `copy_from_kernel_nofault` | yes | not checked | linked assembly: typed CPU/context storage binding required | V (U storage) |
+| `__ebpfos_bound_apic_call_read` | no | not compiled | binding unavailable: unassociated_update_sites, unattributed_memory_writes | SC |
+| `__ebpfos_bound_apic_call_write` | no | not compiled | binding unavailable: unassociated_update_sites, unattributed_memory_writes | SC |
+| `__mod_zone_page_state` | no | not compiled | assembly: typed CPU/context storage binding required | U |
+| `_prb_read_valid` | yes | not checked | linked assembly: typed CPU/context storage binding required | U |
+Pushed rules `e72c16204ddc`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261011T233222414892Z.md). Full batch continues; four CPUs/4 GiB, unchanged limits.
 <!-- END WK HUB BOARD -->
 
 Last completed run: compiled **17643/20,965**; own-body admitted **3002/20,965**; closure-complete **2776/20,965**. All-eBPF boot/BusyBox untested.

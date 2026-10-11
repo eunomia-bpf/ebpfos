@@ -1,12 +1,10 @@
 {
   "rows": [
     {
-      "function": "_copy_from_user",
       "compiled": false,
-      "own_body_verdict": "not compiled",
-      "reason": "inline asm: STAC",
-      "owner": "P",
+      "function": "_copy_from_user",
       "measurement": {
+        "admitted": false,
         "compiled": false,
         "compiler_cause": "assembly: opcode=STAC; effect instruction requires its lowering: STAC",
         "compiler_diagnostic": "opcode=STAC; effect instruction requires its lowering: STAC",
@@ -15,41 +13,44 @@
         "function": "_copy_from_user",
         "id": 15345,
         "input_ir_hash": "8d5568b4e41886485a640b6fb82b1395950c94b92875b508fecf28e3d7068291",
-        "instructions": null
-      }
+        "instructions": null,
+        "normalized_cause": "assembly: opcode=STAC; effect instruction requires its lowering: STAC",
+        "own_body_verdict": "not_compiled",
+        "shared_state_external": true,
+        "verification": "not_compiled"
+      },
+      "own_body_verdict": "not compiled",
+      "owner": "P",
+      "reason": "assembly: opcode=STAC; effect instruction requires its lowering: STAC"
     },
     {
-      "function": "copy_from_kernel_nofault",
       "compiled": true,
-      "own_body_verdict": "not checked",
-      "reason": "linked preparation: typed CPU/context storage",
-      "owner": "V (U storage)",
+      "function": "copy_from_kernel_nofault",
       "measurement": {
+        "admitted": false,
+        "blocking_callees": [],
         "compiled": true,
-        "compiler_cause": null,
-        "compiler_diagnostic": null,
         "compiler_message": "",
         "compiler_stage": "compiled",
         "function": "copy_from_kernel_nofault",
         "id": 11038,
         "input_ir_hash": "f32d8588d1cac6682838160cd53fb9f4a20255d12575f4dc7c8124cba0cc94b8",
         "instructions": 91,
-        "verification": "link_failure",
-        "admitted": false,
+        "normalized_cause": "assembly: typed CPU/context storage binding required",
         "own_body_verdict": "not_checked",
-        "verifier_class": "linked_assembly-requirements",
-        "verifier_message": "error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault at line 2149175997",
-        "preparation_stage": "assembly-requirements",
+        "preparation_cause": "assembly: typed CPU/context storage binding required",
         "preparation_rc": 1,
-        "preparation_cause": "assembly: typed CPU/context storage binding required"
-      }
+        "preparation_stage": "assembly-requirements",
+        "shared_state_external": true,
+        "verification": "link_failure",
+        "verifier_class": "linked_assembly-requirements",
+        "verifier_message": "error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault at line 2149175997"
+      },
+      "own_body_verdict": "not checked",
+      "owner": "V (U storage)",
+      "reason": "linked assembly: typed CPU/context storage binding required"
     },
     {
-      "function": "__ebpfos_bound_apic_call_read",
-      "compiled": false,
-      "own_body_verdict": "not compiled",
-      "reason": "binding unavailable: unknown updates/writers; nullable",
-      "owner": "SC",
       "binding": {
         "call_sites": 79,
         "complete": false,
@@ -65,14 +66,14 @@
           "unassociated_update_sites",
           "unattributed_memory_writes"
         ]
-      }
+      },
+      "compiled": false,
+      "function": "__ebpfos_bound_apic_call_read",
+      "own_body_verdict": "not compiled",
+      "owner": "SC",
+      "reason": "binding unavailable: unassociated_update_sites, unattributed_memory_writes"
     },
     {
-      "function": "__ebpfos_bound_apic_call_write",
-      "compiled": false,
-      "own_body_verdict": "not compiled",
-      "reason": "binding unavailable: unknown updates/writers; nullable",
-      "owner": "SC",
       "binding": {
         "call_sites": 65,
         "complete": false,
@@ -88,15 +89,18 @@
           "unassociated_update_sites",
           "unattributed_memory_writes"
         ]
-      }
+      },
+      "compiled": false,
+      "function": "__ebpfos_bound_apic_call_write",
+      "own_body_verdict": "not compiled",
+      "owner": "SC",
+      "reason": "binding unavailable: unassociated_update_sites, unattributed_memory_writes"
     },
     {
-      "function": "__mod_zone_page_state",
       "compiled": false,
-      "own_body_verdict": "not compiled",
-      "reason": "inline asm: segmented MOV8rm / CPU storage",
-      "owner": "U",
+      "function": "__mod_zone_page_state",
       "measurement": {
+        "admitted": false,
         "compiled": false,
         "compiler_cause": "assembly: typed CPU/context storage binding required",
         "compiler_diagnostic": "assembly: typed CPU/context storage binding required",
@@ -104,36 +108,44 @@
         "compiler_stage": "assembly-requirements",
         "function": "__mod_zone_page_state",
         "id": 11514,
-        "input_ir_hash": "67f9960d9c4788001060001f4819848f0fa7a1856554f22dd254329c845c5475",
-        "instructions": null
-      }
+        "input_ir_hash": "0b8166ae2b5988df6fe4c738446155bbc1a169ebf0134b45b151a1d55a4abeba",
+        "instructions": null,
+        "normalized_cause": "assembly: typed CPU/context storage binding required",
+        "own_body_verdict": "not_compiled",
+        "shared_state_external": true,
+        "verification": "not_compiled"
+      },
+      "own_body_verdict": "not compiled",
+      "owner": "U",
+      "reason": "assembly: typed CPU/context storage binding required"
     },
     {
-      "function": "_prb_read_valid",
       "compiled": true,
-      "own_body_verdict": "not checked",
-      "reason": "linked preparation: typed CPU/context storage",
-      "owner": "U",
+      "function": "_prb_read_valid",
       "measurement": {
+        "admitted": false,
+        "blocking_callees": [],
         "compiled": true,
-        "compiler_cause": null,
-        "compiler_diagnostic": null,
         "compiler_message": "",
         "compiler_stage": "compiled",
         "function": "_prb_read_valid",
         "id": 5300,
-        "input_ir_hash": "438ddf9674ee92f6d08e3487e308008d176d945fe5ae854205a6a0b6bb6a3164",
+        "input_ir_hash": "3ab741a1fd04f6eaf1e019386d7810abfb7d9d10d1aff0f3aa1febf6eb5afdf7",
         "instructions": 205,
-        "verification": "link_failure",
-        "admitted": false,
+        "normalized_cause": "assembly: typed CPU/context storage binding required",
         "own_body_verdict": "not_checked",
-        "verifier_class": "linked_assembly-requirements",
-        "verifier_message": "error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681",
-        "preparation_stage": "assembly-requirements",
+        "preparation_cause": "assembly: typed CPU/context storage binding required",
         "preparation_rc": 1,
-        "preparation_cause": "assembly: typed CPU/context storage binding required"
-      }
+        "preparation_stage": "assembly-requirements",
+        "shared_state_external": true,
+        "verification": "link_failure",
+        "verifier_class": "linked_assembly-requirements",
+        "verifier_message": "error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681"
+      },
+      "own_body_verdict": "not checked",
+      "owner": "U",
+      "reason": "linked assembly: typed CPU/context storage binding required"
     }
   ],
-  "note": "Frozen WK `210138` baseline; [hub evidence/CSV](../../docs/history/wk-runs/wk-20261011T210138Z-hub-board-baseline.md). Pushed-rule checks run separately; full batch continues."
+  "note": "Pushed rules `e72c16204ddc`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261011T233222414892Z.md). Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
