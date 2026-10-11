@@ -72,7 +72,9 @@ rejects, but a trusted global writer admits both because independent entry
 verification erases `MEM_RCU`/reference identity. Neither unsafe program executes.
 L1 `abcf8e9b6` refuses that erasure for writable contracts; two read-only
 untrusted borrows retain admission. GCC #29 checks six cases and the 34-case
-argument matrix, then matches the separate-native atomic differential.
+argument matrix, then matches the separate-native atomic differential. The exact
+pushed canonical Clang image also passes all 55 focused cases (15 admit/40 reject)
+and that differential; its configuration delta is empty, without a fixture.
 Initial `group_leader`/`parent` destinations were RCU-protected and therefore
 valid calibration admissions, not counterexamples. Two early read-only controls
 stopped before verification with EINVAL: zero authority count requires a zero

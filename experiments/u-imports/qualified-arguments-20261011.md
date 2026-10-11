@@ -2,54 +2,45 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| Preserve qualified formal address spaces and independent entry restrictions | WK pending; no canonical gain claimed. 24 unsafe admissions corrected; matching per-CPU pass admits | Canonical `__acpi_release_global_lock`: 4,096 separate-native pairs + 32 four-CPU rounds match on GCC #28 and canonical Clang 9613b4be0 |
-| Refuse modeled lifetime erasure through writable global contracts | WK pending. Two unsafe publication admissions corrected; two read-only borrows retained | Same actual canonical atomic body: 4,096 pairs + 32 four-CPU rounds match on GCC #29; 8,192 concurrent calls per arm, zero result/effect/outside/error differences |
+| Preserve formal address spaces and independent entry restrictions | WK pending; 24 unsafe contract admissions corrected; matching per-CPU pass admits | Actual canonical `__acpi_release_global_lock`: 4,096 separate-native pairs + 32 four-CPU rounds match |
+| Refuse modeled lifetime erasure through writable globals | WK pending; two unsafe publications corrected; two read-only borrows retained | Same differential on pushed canonical Clang abcf8e9b6: zero result/effect/outside/error differences; 8,192 concurrent calls per arm |
 
-Raw: **`results/u-qualified-arguments-20261011/`**, compressed and retained.
+Raw **`results/u-qualified-arguments-20261011/`**, compressed and retained.
 [Every case/message](qualified-arguments-20261011-verdicts.csv),
 [identities](qualified-arguments-20261011-identities.csv),
 [differential counts](qualified-arguments-20261011-differential.csv).
-All safety controls load only; **no unsafe program executes**. Program BTF loads
-and the actual global prototypes are independently checked.
+All safety controls load only; **no unsafe program executes**. Actual program BTF
+loads and globals are independently checked. Canonical inputs stay in place.
 
-Correct formal TYPE_TAGs on struct/int/void originally admit 24 wrong-space or
-unmodeled RCU calls, reproduced on canonical-config Clang c6e040983 and GCC #27.
-L1 **9613b4be0** gives **9 admit / 25 reject** in 34 cases on GCC #28 and the
-canonical-config production Clang image: eight ordinary contracts survive,
-16 wrong-space calls reject `arg#0 has incompatible address space`, eight RCU
-formals reject `arg#0 RCU pointer requires a modeled global lifetime`.
-The actual original-area pointer passes an untrusted per-CPU global; its direct
-read rejects `access percpu memory`. The production native-tag primitive-field
-replay also passes **4 admit / 11 reject** in 15 cases.
+Correct formal TYPE_TAGs initially admit 24 wrong-space/unmodeled RCU calls on
+canonical-config Clang c6e040983 and GCC #27. Pushed **9613b4be0** produces
+**9 admit / 25 reject** in 34 cases on GCC #28 and canonical Clang: eight ordinary
+contracts remain; 16 wrong-space calls reject `arg#0 has incompatible address
+space`; eight RCU formals reject `arg#0 RCU pointer requires a modeled global
+lifetime`. An actual per-CPU template passes its qualified global, but direct
+reading rejects. Native-tag primitive fields give **4 / 11** in 15 cases.
 
-A further canonical-Clang 9613b4be0 control finds live RCU and acquired-reference
-pointers passed to a trusted global writer and stored into ordinary
-`task_struct.last_wakee`. Both admit despite their direct stores rejecting
-`RCU lifetime would escape through ordinary field` and
-`acquired reference needs ownership transfer`. The caller then exits RCU or
-releases its reference. The independent callee contract has erased lifetime.
-**Pushed L1 abcf8e9b6** conservatively refuses writable global contracts that
-would erase reference, RCU, allocation or non-owning facts. GCC #29 gives
-**2 admit / 4 reject** in the corrected six-case control: global publications
-reject `arg#1 modeled lifetime cannot be erased at global call`; two untrusted
-read-only borrows admit. The 34-case argument matrix stays **9 / 25**.
-This adds obligations; it does not model transfer across independently checked
-writable globals. Canonical Clang image preparation/replay for this second repair
-is pending. No new policy hook, representation, budget, trust, read promotion or
-annotation: **+0 annotations (total 1)**.
+Canonical Clang 9613b4be0 then admits live RCU and acquired-reference publication
+through a trusted global into ordinary `task_struct.last_wakee`, despite direct
+stores rejecting `RCU lifetime would escape through ordinary field` and
+`acquired reference needs ownership transfer`. Independent callee verification
+has erased lifetime. Pushed **abcf8e9b6** refuses writable global contracts that
+would erase reference, RCU, allocation or non-owning facts. Both calls now reject
+`arg#1 modeled lifetime cannot be erased at global call`; untrusted read-only
+borrows remain admitted. GCC #29 and the exact canonical-config Clang image both
+pass: lifetime **2 / 4**, argument **9 / 25**; Clang primitive **4 / 11**.
+**55 Clang cases: 15 admit / 40 reject**. [Image build/queue CSV](../../docs/history/wk-runs/wk-typed-store-image-abcf8e9b6.md): configuration delta empty, no private fixture, WK refresh queued. No annotation (+0, total 1), read promotion, policy hook, representation or budget change.
 
-Saved intermediate attempts remain evidence: `lifetime-before` and
-`lifetime-parent-before` target RCU-protected fields and validly admit;
-`lifetime-wakee-before` and `lifetime-reference-before` expose the real ordinary
-field gap. `lifetime-expanded-before` and `lifetime-final` have two read-only
-pre-verifier EINVALs because zero authority count had a nonzero authority pointer.
-Corrected `lifetime-borrow-before/fixed` sets both to zero and tests all six
-contracts. The failed expectation in `lifetime-final` proves no verifier refusal
-for those two malformed loads.
+Intermediate raw attempts are retained: `lifetime-before/parent-before` validly
+admit RCU-protected destinations; `wakee-before/reference-before` expose the gap.
+`expanded-before/final` have two pre-verifier EINVALs from zero authority count
+with a nonzero table pointer. Corrected `borrow-before/fixed` zero both. The
+failed `final` expectation proves no verifier refusal for malformed loads.
+Saved messages were re-extracted to include read-only-write diagnostics.
 
-The differential uses the actual five-instruction canonical atomic body with no
-image-local KOperation IDs. It tests ordinary bounded global memory, not execution
-of scoped/qualified pointers or native-fault/probe-zero equivalence. Construction,
-publication, linked/deleted phases and general Linux lifetime remain open.
-WK alone measures whole-image gain; historical remote-offset regressions remain
-open. No U whole-image batch or canonical asset copy occurred.
+The separate-native differential matches on GCC #28/#29 and both production
+Clang images. Its real five-instruction atomic body has no image-local KOperation
+IDs and tests ordinary bounded global memory, not scoped/qualified execution or
+native-fault/probe-zero equivalence. Writable-global lifetime transfer, nullable
+phases and remote/dynamic/allocation producers remain open. WK alone measures
+whole-image gain; historical remote-offset regressions remain open.
