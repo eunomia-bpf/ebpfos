@@ -55,3 +55,18 @@ nullable-call checking. Volatile branch-specific reloads and a genuinely
 nullable global prototype instead reach the call and reject at its nonnull
 argument check. Raw `results/v-nonnull-call-proof-20261011/` retains all three
 controls. No pointer-mask repair or changed verifier policy is introduced.
+
+[Migration nested access](../../experiments/proto/migration-nested-access/README.md)
+recurs at the same pointer/NULL selection boundary. The first native KVM run
+completes, but the compiled fixture rejects with `R5 bitwise operator &= on
+pointer prohibited`, EACCES=-13, after 314 processed instructions at the
+unchanged 1,000,000 work limit. LLVM 18's mask/negation/AND sequence precedes
+the helper, so that load establishes no nested-access execution. Separate
+non-inlined acquiring and outer-access helper entries avoid the nullable
+pointer choice in this prototype. All 64 final loads admit, and the final
+native/JIT pair matches 128 trials; the first complete native observations
+also match the repeated native run. Both source forms, disassembly, complete
+119,270-byte failed log and final loaded bytes remain in compressed
+`results/proto-migration-nested-access-20261011-01/` and `-02/` evidence.
+This is a fixture expression change, not a product compiler repair, pointer
+scalarization, bytecode rewrite or changed verifier policy.

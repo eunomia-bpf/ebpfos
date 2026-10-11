@@ -1,0 +1,9 @@
+run,mode,policy,trials,source_entries,outer_calls,nested_calls,nested_updates,nested_reservations,nested_borrows,nested_rejections,fresh_writes,late_write_attempts,late_write_rejections,single_field_reads,closures,migrations,held_outer_calls,access_reservations,access_releases,wrong_outer_returns,wrong_following_reads,wrong_final_counters,wrong_final_markers,wrong_sums,final_states_matching_baseline,timeouts,errors
+proto-migration-nested-access-20261011-02,native,no_migration,16,80,16,16,16,16,0,0,16,0,0,32,0,0,16,48,48,0,0,0,0,0,16,0,0
+proto-migration-nested-access-20261011-02,native,reacquire_after_close,16,128,16,16,0,0,0,16,16,16,16,32,16,16,16,32,32,16,16,16,0,16,0,0,0
+proto-migration-nested-access-20261011-02,native,borrow_outer_access,16,128,16,16,16,0,16,0,16,16,16,32,16,16,16,32,32,0,0,0,0,0,16,0,0
+proto-migration-nested-access-20261011-02,native,return_before_close,16,128,16,16,16,16,0,0,16,16,16,32,16,16,16,48,48,0,0,0,0,0,16,0,0
+proto-migration-nested-access-20261011-02,compiled,no_migration,16,80,16,16,16,16,0,0,16,0,0,32,0,0,16,48,48,0,0,0,0,0,16,0,0
+proto-migration-nested-access-20261011-02,compiled,reacquire_after_close,16,128,16,16,0,0,0,16,16,16,16,32,16,16,16,32,32,16,16,16,0,16,0,0,0
+proto-migration-nested-access-20261011-02,compiled,borrow_outer_access,16,128,16,16,16,0,16,0,16,16,16,32,16,16,16,32,32,0,0,0,0,0,16,0,0
+proto-migration-nested-access-20261011-02,compiled,return_before_close,16,128,16,16,16,16,0,0,16,16,16,32,16,16,16,48,48,0,0,0,0,0,16,0,0

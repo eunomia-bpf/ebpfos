@@ -148,3 +148,39 @@ count overflow, owner death, source locks/RCU, automatic lowering, relative
 performance, general quiescence and code retirement remain open. Design
 replacement safety and AGENTS.md retain the requirements; no new product or
 verifier rule is added.
+
+## Nested access during closure changed an admitted outer call
+
+[Migration nested access](../../experiments/proto/migration-nested-access/README.md)
+holds an outer call after it reserves access and updates the counter, but
+before its direct helper's second update. Migration closes new admission while
+retaining that reservation. All 16 fresh helper reacquisitions per final
+separate native/stock-JIT KVM guest reject with 16, leaving the outer call's
+first update visible and omitting the second. Outer return, following reads,
+final counter, sum and update count differ from the unchanged cohort.
+
+All 16 helpers using the field address covered by their outer reservation
+complete both updates; all 16 return-before-close controls preserve every
+value and return too. All 48 independent late writers reject under the three
+migrated policies. Using outer access does not reopen new admission. Migration
+copies only after outer return and reservation drain. The final native/JIT pair
+matches 128 trials, 1,408 shared snapshots and 256 actor reports, with 464
+entries and 64 held outer calls each; all 64 final loads admit. Expected nested
+and late rejections are distinct from zero unexpected execution errors,
+recursion misses and diagnostic timeouts.
+
+The first complete native run is retained and matches the repeated native run.
+Its compiled load rejects before execution because LLVM lowers an outer-pointer
+or NULL choice to a pointer mask. Two separate direct helper entries admit
+without changing verifier semantics or budgets; the existing
+[pointer-mask lesson](masked-pointer-narrow-stack-spill.md) records this
+recurrence. First independent extraction succeeds and compressed evidence remains.
+
+Closure must distinguish an independent new caller from a helper continuing
+an outer call that already owns access. Reusing the caller's still-live field
+address protects this measured boundary without another reservation, but
+establishes no transferable permit or general lifetime proof. Only one nested
+call, object and closure are measured. Recursion, exported references, source
+locks/RCU, automatic lowering, relative performance, general quiescence and
+retirement remain open. Design replacement safety and AGENTS.md retain the
+requirements; no product or verifier rule is added.

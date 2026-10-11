@@ -1,0 +1,5 @@
+run,mode,status,controller_rc,trials,shared_snapshots,actor_reports,source_entries,successful_loads,failed_loads,load_errno,outer_calls,nested_calls,nested_updates,nested_reservations,nested_borrows,nested_rejections,fresh_writes,late_write_attempts,late_write_rejections,single_field_reads,closures,migrations,access_reservations,access_releases,held_outer_calls,wrong_final_counters,timeouts,recursion_misses,errors
+proto-migration-nested-access-20261011-01,native,completed_before_bpf_refusal,0,64,704,128,464,0,0,0,64,64,48,32,16,16,64,48,48,128,48,48,160,160,64,16,0,0,0
+proto-migration-nested-access-20261011-01,compiled,load_rejected_pointer_mask,3,0,0,0,0,0,1,-13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+proto-migration-nested-access-20261011-02,native,completed_and_extracted,0,64,704,128,464,0,0,0,64,64,48,32,16,16,64,48,48,128,48,48,160,160,64,16,0,0,0
+proto-migration-nested-access-20261011-02,compiled,completed_and_extracted,0,64,704,128,464,64,0,0,64,64,48,32,16,16,64,48,48,128,48,48,160,160,64,16,0,0,0
