@@ -28,6 +28,8 @@ WK's October 11 [committed descriptor image readback and CSV](../history/wk-runs
 
 The [October 11 FS-base descriptor-image readback and CSV](../history/wk-runs/wk-typed-store-image-600dcfda3.md) builds committed pin `600dcfda3` with unchanged configuration and verifier budgets. Its actual ELF contains all four original-per-CPU read, both cache-control and both FS-base read descriptor symbols. The completed host build took 389.872 seconds; it supplies no guest verdict. U's GS-store commit `10cd39cd2` landed during this build and is absent from that pin. Neither its source-level rule nor this completed image can grant a verdict for the later descriptors: the next applicable snapshot needs its matching image/BTF. The current complete stock/L1 pair and sole frozen full controller remain separate.
 
+WK then [built and read back that matching GS-store image, with CSV](../history/wk-runs/wk-typed-store-image-10cd39cd2.md). Committed pin `10cd39cd2` adds the four 8/16/32/64-bit immediate-store descriptors to the previous eight symbols. All twelve occur in the actual ELF; the committed generic store source is present and the uncommitted private storage fixture is absent. The 394.965-second host build retains unchanged configuration and all three stock budget constants, and replaces the previous refresh request. This closes image preparation, not a compiler/admission measurement: the current frozen controller and its queued plugin replay finish before compiling against the new descriptor BTF.
+
 ## Root cause
 
 The immediate-port check on 2026-10-10 found a second missing-binding source:
