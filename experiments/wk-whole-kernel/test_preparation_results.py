@@ -79,6 +79,37 @@ class TerminalPreparation(unittest.TestCase):
         new = self.plan()
         self.assertTrue(new.restore(self.identity(new, True), 0, self.root/'restored'))
 
+    def test_direct_unit_reuses_across_guest_context_but_changed_llvm_misses(self):
+        self.cache.context = {'llvm':'fixed library', 'image':'first image', 'btf':'first guest BTF'}
+        plan = self.plan(); identity = self.identity(plan, True)
+        self.assertTrue(plan.save(identity, b'actual direct ELF', self.logs()))
+        self.cache.context = {'llvm':'fixed library', 'image':'changed image', 'btf':'changed guest BTF'}
+        new = self.plan()
+        self.assertTrue(new.restore(self.identity(new, True), 0, self.root/'restored'))
+        self.assertEqual(gzip.decompress((self.root/'restored/load-objects/0.o.gz').read_bytes()), b'actual direct ELF')
+        self.cache.context['llvm'] = 'changed library'
+        changed = self.plan()
+        self.assertFalse(changed.restore(self.identity(changed, True), 0, self.root/'miss'))
+
+    def test_direct_unit_reached_inputs_still_invalidate(self):
+        plan = self.plan(); identity = self.identity(plan, True)
+        self.assertTrue(plan.save(identity, b'actual direct ELF', self.logs()))
+        self.assertFalse(plan.restore(self.identity(plan, True, b'changed real unit'), 0, self.root/'miss'))
+        for name in ['driver', 'vmlinux.btf', 'llc-18']:
+            path = self.root/name; original = path.read_bytes()
+            path.write_bytes(original+b'changed reached input')
+            fresh = self.plan()
+            self.assertFalse(fresh.restore(self.identity(fresh, True), 0, self.root/'miss'))
+            path.write_bytes(original)
+
+    def test_image_route_still_invalidates_on_guest_descriptor_changes(self):
+        self.cache.context = {'llvm':'fixed library', 'image':'first image', 'btf':'first guest BTF'}
+        plan = self.plan(); identity = self.identity(plan)
+        self.assertTrue(plan.save(identity, b'real global callee ELF', self.logs()))
+        self.cache.context = {'llvm':'fixed library', 'image':'changed image', 'btf':'changed guest BTF'}
+        new = self.plan()
+        self.assertFalse(new.restore(self.identity(new), 0, self.root/'miss'))
+
     def test_transient_failed_missing_and_damaged_outputs_fall_back(self):
         plan = self.plan(); identity = self.identity(plan)
         for rc in [-9, 124, 1]:
@@ -178,6 +209,20 @@ class TerminalPreparation(unittest.TestCase):
         self.cache.context={'canonical':'changed'}
         fresh=self.plan()
         self.assertFalse(fresh.restore_failure(fresh.failure_identities('input','root',['root','callee'],False),0,self.root/'miss',self.failure()))
+
+    def test_direct_failure_reuses_guest_changes_without_body_verdict(self):
+        self.cache.context = {'llvm':'fixed library', 'image':'first image', 'btf':'first guest BTF'}
+        plan = self.plan(); ids = plan.failure_identities('input', 'root', [], True)
+        self.assertTrue(plan.save_failure(ids, 'driver', self.failure(), self.failed_logs()))
+        self.cache.context = {'llvm':'fixed library', 'image':'changed image', 'btf':'changed guest BTF'}
+        new = self.plan(); row = dict(self.failure(), admitted=False, own_body_verdict='not_checked')
+        self.assertTrue(new.restore_failure(new.failure_identities('input', 'root', [], True), 0, self.root/'hit', row))
+        self.assertFalse(row['admitted'])
+        self.assertEqual(row['own_body_verdict'], 'not_checked')
+        self.assertFalse((self.root/'hit/load-objects').exists())
+        self.cache.context['llvm'] = 'changed library'
+        fresh = self.plan()
+        self.assertFalse(fresh.restore_failure(fresh.failure_identities('input', 'root', [], True), 0, self.root/'miss', self.failure()))
 
     def test_failed_lowering_depends_on_reached_pipeline(self):
         plan=self.plan();ids=plan.failure_identities('input','root',['root','callee'],False)

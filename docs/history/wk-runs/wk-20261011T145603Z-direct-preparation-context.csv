@@ -1,0 +1,38 @@
+scope,metric,value,raw_source
+saved real direct preparation,unit_bytes,592776,readback.json.gz
+saved real direct preparation,elf_bytes,509640,readback.json.gz
+saved real direct preparation,unit_sha256,4f22546c9932e35f5db12ea10884f06676f9e3f61f6137e8927025632a85fbff,readback.json.gz
+saved real direct preparation,elf_sha256,4f395a4583e469e1b8a013892a25585da9df50093fb0c04d3c839ce4db720c36,readback.json.gz
+saved real direct preparation,source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,readback.json.gz
+saved real direct preparation,driver,a0b7b25cb7450d2bfda015beb04a10b0fca88bde22b1a01c1f1c2100d37404c3,readback.json.gz
+saved real direct preparation,loader,a0c3a1241da90f396f2a8dcc2fe281286b0823d511422cc6d6a29d46aa191680,readback.json.gz
+saved real direct preparation,load_key_formula_changed,True,readback.json.gz
+before,direct_key_equal,False,readback.json.gz
+before,direct_object_restored,False,readback.json.gz
+before,image_route_key_changed,True,readback.json.gz
+before,original_logs_equal,False,readback.json.gz
+before,compiler_calls,0,readback.json.gz
+before,kvm_calls,0,readback.json.gz
+after,direct_key_equal,True,readback.json.gz
+after,direct_object_restored,True,readback.json.gz
+after,image_route_key_changed,True,readback.json.gz
+after,original_logs_equal,True,readback.json.gz
+after,compiler_calls,0,readback.json.gz
+after,kvm_calls,0,readback.json.gz
+controlled context 0,image,5249affa16bb2b5be23864d6b51ab0e0a46ea502af1b1058550bf12f4bc42570,readback.json.gz
+controlled context 0,btf,d1d15503aa4ee98300389b80f28fc823a24c50298fcf5208516e4b3ba198f77e,readback.json.gz
+controlled context 0,llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0,readback.json.gz
+controlled context 1,image,750abad6919b553f298197f0fa4ce35362e7ad268b8957472342c1198fd3e89c,readback.json.gz
+controlled context 1,btf,a44cfd41888bada2c96fc496422f415b7be0a21deb191ff8b4f816f6e70f75cb,readback.json.gz
+controlled context 1,llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0,readback.json.gz
+host tests focused,tests,16,host-tests-focused.log.gz
+host tests focused,seconds,0.108,host-tests-focused.log.gz
+host tests focused,rc,0,host-tests-focused.log.gz
+host tests full,tests,213,host-tests-full.log.gz
+host tests full,seconds,3.387,host-tests-full.log.gz
+host tests full,rc,0,host-tests-full.log.gz
+full current load protocol formula,verifier_log_level,2,load-protocol-readback.json.gz
+full current load protocol formula,section_layout,ordinary BPF sections,load-protocol-readback.json.gz
+full current load protocol formula,guest_sysfs,mounted before loading,load-protocol-readback.json.gz
+full current load protocol formula,field_authority_sha256,375bf7e58383ee0b4be49f60938826a059ee0b3f7683238c2c0ca78138228427,load-protocol-readback.json.gz
+full current load protocol formula,changed_image_btf_key_differs,True,load-protocol-readback.json.gz

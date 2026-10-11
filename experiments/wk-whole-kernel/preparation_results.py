@@ -29,10 +29,19 @@ class PreparationResults:
         return all(self.cache.file(path) == identity
                    for path, identity in self.dependencies.items())
 
+    def context(self, standalone):
+        # Direct preparation consumes an already lowered unit, source BTF,
+        # driver and llc. Guest bindings are in those unit bytes; descriptor
+        # and image-dependent lowering belongs to the image route/load key.
+        if standalone:
+            return {name:self.cache.context[name] for name in ('llvm',)
+                    if name in self.cache.context}
+        return self.cache.context
+
     def identity(self, input_hash, function, members, standalone):
         return key(dict(kind='load-preparation', input=input_hash, entry=function,
                         driver=self.driver, source_btf=self.btf,
-                        context=self.cache.context,
+                        context=self.context(standalone),
                         route='unit' if standalone else 'image',
                         members=None if standalone else sorted(members),
                         linker=None if standalone else self.linker,
@@ -65,7 +74,7 @@ class PreparationResults:
     def failure_identities(self, input_hash, function, members, standalone):
         """A terminal stop depends only on the tools reached before it."""
         recipe = dict(kind='load-preparation-failure', input=input_hash,
-                      entry=function, source_btf=self.btf, context=self.cache.context,
+                      entry=function, source_btf=self.btf, context=self.context(standalone),
                       route='unit' if standalone else 'image',
                       members=None if standalone else sorted(members))
         reached = dict(recipe)
