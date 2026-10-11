@@ -229,3 +229,12 @@ admission; guest accounting still rejects until its distinct joined-source
 write destinations are retained. All six loads and helper identities are in
 the adjacent CSVs. Reusing a directory or a recent source file does not
 identify the compiled helper actually linked into a measurement binary.
+
+## Source-control snapshot recurrence, 2026-10-11
+
+SC's [stored-value analysis/CSV](../../experiments/sc-static-calls/STORED-CODE-20261011.md)
+retains `results/sc-stored-code-20261011/indirect-controls.log`: the frozen
+suite stopped because its existing `masked_store.ll` input was omitted.
+Adding the repository's LLVM IR/JSON controls completes the source snapshot;
+`indirect-controls-retry.log` records the passing retry. No canonical input
+was copied, and the failed attempt is not a completed compiler-suite result.

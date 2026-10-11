@@ -238,9 +238,30 @@ struct IndirectAnalysis {
       signedRange ? ConstantRange::Signed : ConstantRange::Unsigned);
   }
   static bool codeValue(Value *value) {
-    if(function(value))return true;
-    auto *op=dyn_cast<Operator>(value);
-    return op && op->getOpcode()==Instruction::PtrToInt && function(op->getOperand(0));
+    // A stored source function remains code transport after SSA selection or
+    // integer encoding. This is a may-contain effect, not a closed target set:
+    // retain every input, including a function beside an unknown input, and
+    // never use a controlling condition to discard a source producer here.
+    SmallVector<Value *,16> pending{value};SmallPtrSet<Value *,32> seen;
+    while(!pending.empty()) {
+      auto *input=pending.pop_back_val()->stripPointerCastsAndAliases();
+      if(!seen.insert(input).second)continue;
+      // Exhausting an analysis work limit must protect storage, not declare
+      // the remaining source graph free of code values.
+      if(seen.size()>512)return true;
+      if(isa<Function>(input))return true;
+      if(auto *phi=dyn_cast<PHINode>(input)) {
+        for(auto &incoming:phi->incoming_values())pending.push_back(incoming);
+      } else if(auto *select=dyn_cast<SelectInst>(input)) {
+        pending.push_back(select->getTrueValue());pending.push_back(select->getFalseValue());
+      } else if(auto *freeze=dyn_cast<FreezeInst>(input))pending.push_back(freeze->getOperand(0));
+      else if(auto *op=dyn_cast<Operator>(input)) {
+        if(Instruction::isCast(op->getOpcode()))pending.push_back(op->getOperand(0));
+        else if(Instruction::isBinaryOp(op->getOpcode()))
+          for(auto &operand:op->operands())pending.push_back(operand);
+      }
+    }
+    return false;
   }
   explicit IndirectAnalysis(Analysis &analysis):a(analysis) {
     // Source slots can erase a callback to void* or integer bits. Neither

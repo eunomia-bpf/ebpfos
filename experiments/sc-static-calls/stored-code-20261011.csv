@@ -1,0 +1,22 @@
+kind,case,before,after,evidence
+regression,erased SSA callback storage,baseline exits 1,candidate exits 0,baseline/controls.log;candidate/controls.log
+compiler_control,pointer_select,direct-literal predicate misses transport,storage protected; no data span,candidate/controls.log
+compiler_control,integer_select_with_unknown_input,direct-literal predicate misses transport,storage protected; no data span,candidate/controls.log
+compiler_control,freeze,direct-literal predicate misses transport,storage protected; no data span,candidate/controls.log
+compiler_control,integer_width_change,direct-literal predicate misses transport,storage protected; no data span,candidate/controls.log
+compiler_control,tagged_integer,direct-literal predicate misses transport,storage protected; no data span,candidate/controls.log
+compiler_control,seeded_phi_cycle,direct-literal predicate misses transport,storage protected; no data span,candidate/controls.log
+compiler_controls,native_record_control_groups,,45,summary.json
+compiler_controls,static_control_groups,,11,summary.json
+compiler_controls,indirect_control_groups,,49,summary.json
+canonical_source,__schedule,35,0,candidate/core-sources.json (stores; changed)
+canonical_source,dequeue_entities,35,0,candidate/core-sources.json (stores; changed)
+canonical_source,__dequeue_entity,35,0,candidate/core-sources.json (stores; changed)
+canonical_source,tracepoint_update_call,0,0,candidate/core-sources.json (stores; changed)
+canonical_source,tracepoint_probe_unregister,16,0,candidate/core-sources.json (stores; changed)
+canonical_source,bpf_dispatcher_change_prog,14,0,candidate/core-sources.json (stores; changed)
+canonical_source,perf_event_alloc,83,0,candidate/core-sources.json (stores; changed)
+WK,own_body_admitted,2545,2948,results/wk-20261011T052645Z/summary.json.gz; combined delta
+WK,closure_complete,2398,2729,results/wk-20261011T052645Z/summary.json.gz; combined delta
+WK,SC compiler-retention failures,,1309,link.zip:4351/driver.gz; U repair c3ff4c22a pending next run
+execution,KVM,,not run,summary.json

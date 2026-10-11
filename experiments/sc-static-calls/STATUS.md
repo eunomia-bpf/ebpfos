@@ -10,6 +10,7 @@ Rule ledger (rule → functions newly admitted → differential test):
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Retain actual stored function values through SSA and integer encoding | Pending WK; [erased-storage correctness repair](STORED-CODE-20261011.md), 218 scoped CORE stores unchanged | Six new store forms, 45 native-record groups and both compiler suites pass; no KVM |
 | Repeat validated source-view discovery after the initial type walk | 0; [candidate withheld](SCHEDULER-SPANS-20261011.md): all 116 prepared store rows unchanged; enclosing tree and CPU-selection spans remain unknown | Eight actual bodies queried in place and LLVM-verified; no KVM |
 | Partially evaluate literal callbacks with constant source bodies and dominating NULL guards | 0; [candidate withheld](CONSTANT-CALLBACK-SCREEN-20261011.md): one scheduler edge removed, both arms retain GS INC/DEC failures | Eighteen compiler controls and callback replay pass; no KVM |
 | Retain indirect callback return identities from native signatures | 0; [candidate withheld](CORE-RETURN-SCREEN-20261011.md): two identities recover, no store or target-set change | Paired C++ checks on four CORE bodies; no KVM |

@@ -33,6 +33,16 @@ is not candidate credit, and this scoped query does not close whole-image
 private inputs, binding updates or the write ledger. No product rule or KVM
 result follows. Raw: `results/sc-scheduler-spans-20261011.tar.gz`.
 
+The [stored-value correction and CSV](../../experiments/sc-static-calls/STORED-CODE-20261011.md)
+reproduce a source-effect omission: the direct-literal predicate missed a
+function carried through an SSA merge before storage, allowing an erased
+callback slot to appear data-only. The C++ repair retains every selected seed
+through freezes, casts and integer encoding; its work limit protects storage.
+Six store forms and 45 native-record groups pass, along with both existing
+suites. Seven canonical CORE/binding writers retain all 218 classifications;
+this repairs a compiler safety boundary without claiming closed image targets,
+WK admission or KVM execution. Raw: `results/sc-stored-code-20261011.tar.gz`.
+
 ## Root cause
 
 Inference: source-byte availability was conflated with target-set closure. A trampoline’s initial jump cannot encode future registered callbacks.

@@ -345,10 +345,32 @@ int main(int argc,char **argv) {
     auto *transport=build.CreateStore(build.CreatePtrToInt(target,build.getInt64Ty()),
       build.CreateConstGEP1_64(build.getInt8Ty(),marked,1));transport->setAlignment(Align(1));
     auto *choice=build.CreateSelect(test->getArg(1),marked,clean);
+    auto *selectedCode=build.CreateSelect(test->getArg(1),target,
+      ConstantPointerNull::get(cast<PointerType>(target->getType())));
+    auto *selectedBits=build.CreateSelect(test->getArg(1),
+      build.CreatePtrToInt(target,build.getInt64Ty()),test->getArg(0));
+    auto *frozenCode=build.CreateFreeze(selectedCode);
+    auto *narrowCode=build.CreateZExt(build.CreateTrunc(selectedBits,build.getInt32Ty()),build.getInt64Ty());
+    auto *taggedCode=build.CreateOr(selectedBits,build.getInt64(1));
     auto *frozenChoice=build.CreateFreeze(choice);build.CreateBr(body);build.SetInsertPoint(body);
     auto *merged=build.CreatePHI(marked->getType(),2);
     merged->addIncoming(marked,start);merged->addIncoming(clean,body);
+    auto *mergedCode=build.CreatePHI(target->getType(),2);
+    mergedCode->addIncoming(target,start);mergedCode->addIncoming(mergedCode,body);
+    auto *dataCycle=build.CreatePHI(build.getInt64Ty(),2);
+    dataCycle->addIncoming(test->getArg(0),start);dataCycle->addIncoming(dataCycle,body);
     build.CreateCondBr(test->getArg(1),body,done);build.SetInsertPoint(done);
+    SmallVector<GlobalVariable *,8> codeSlots;
+    SmallVector<Value *,8> transported{selectedCode,selectedBits,frozenCode,narrowCode,taggedCode,mergedCode};
+    for(auto *value:transported) {
+      auto *slot=new GlobalVariable(erasedModule,value->getType(),false,GlobalValue::InternalLinkage,
+        Constant::getNullValue(value->getType()),"merged_code_slot");
+      erasedSource.sourceStorage[slot]={unsigned(word),0};
+      build.CreateStore(value,slot);codeSlots.push_back(slot);
+    }
+    auto *dataSlot=new GlobalVariable(erasedModule,build.getInt64Ty(),false,GlobalValue::InternalLinkage,
+      build.getInt64(0),"merged_data_slot");
+    erasedSource.sourceStorage[dataSlot]={unsigned(word),0};build.CreateStore(dataCycle,dataSlot);
     auto indexed=[&](Value *seed) {
       return build.CreateStructGEP(physical,build.CreateGEP(physical,seed,test->getArg(0)),1);
     };
@@ -372,6 +394,13 @@ int main(int argc,char **argv) {
     IndirectAnalysis erasedEffects(erasedSource);
     if(!erasedEffects.erasedCodeObjects.count(marked) ||
        erasedEffects.erasedCodeObjects.count(clean))return 1;
+    for(auto *slot:codeSlots)if(!erasedEffects.erasedCodeObjects.count(slot) ||
+        erasedEffects.nonCodeSpan(slot,8,0,write)) {
+      errs()<<"stored SSA code transport was classified as ordinary data\n";return 1;
+    }
+    for(auto *value:{choice,static_cast<Value *>(dataCycle),static_cast<Value *>(test->getArg(0))})
+      if(IndirectAnalysis::codeValue(value))return 1;
+    if(erasedEffects.erasedCodeObjects.count(dataSlot) || !erasedEffects.nonCodeSpan(dataSlot,8,0,write))return 1;
     for(auto *address:{direct,selected,frozenAddress,phiAddress}) {
       std::set<IndirectAnalysis::Field> fields;json::Object row;
       if(erasedSource.objectType(cast<GetElementPtrInst>(address)->getPointerOperand())!=unsigned(record) ||
@@ -398,6 +427,7 @@ int main(int argc,char **argv) {
     if(!erasedEffects.nonCodeSpan(ordinary,8,0,write) || verifyModule(erasedModule,&errs()))return 1;
     outs()<<"Indexed addresses retain code transport through GEP/select/freeze/PHI; unmarked native storage stays data; pointer types unchanged: pass\n";
     outs()<<"Integer-derived addresses retain code transport through arithmetic, merges and width changes; clean spans stay data without pointer recovery: pass\n";
+    outs()<<"Stored SSA functions survive pointer/integer selects, freeze, width changes, tags and seeded cycles; data-only cycles and address selections stay data: pass\n";
   }
   IRBuilder<> mergePhis(loop->getFirstNonPHI());
   auto *callbacks=mergePhis.CreatePHI(firstCallback->getType(),2);
