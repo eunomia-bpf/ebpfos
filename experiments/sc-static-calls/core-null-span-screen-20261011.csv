@@ -1,0 +1,29 @@
+kind,function,instruction,metric,value,scope,evidence
+scope,rb_erase,,llvm_verified,true,selected canonical body,query.log
+priority,rb_erase,,image_roots,14359,saved M2 132432,CORE-132432.csv
+scope,dequeue_entities,,llvm_verified,true,selected canonical body,query.log
+priority,dequeue_entities,,image_roots,14345,saved M2 132432,CORE-132432.csv
+scope,shrink_folio_list,,llvm_verified,true,selected canonical body,query.log
+priority,shrink_folio_list,,image_roots,14345,saved M2 132432,CORE-132432.csv
+scope,handle_mm_fault,,llvm_verified,true,selected canonical body,query.log
+priority,handle_mm_fault,,image_roots,14345,saved M2 132432,CORE-132432.csv
+scope,update_cfs_rq_load_avg,,llvm_verified,true,selected canonical body,query.log
+priority,update_cfs_rq_load_avg,,image_roots,14345,saved M2 132432,CORE-132432.csv
+scope,pcpu_block_update,,llvm_verified,true,selected canonical body,query.log
+priority,pcpu_block_update,,image_roots,14351,saved M2 132432,CORE-132432.csv
+scope,__perf_event_overflow,,llvm_verified,true,selected canonical body,query.log
+priority,__perf_event_overflow,,image_roots,14345,saved M2 132432,CORE-132432.csv
+scope,reclaim_list_global,,llvm_verified,true,selected canonical body,query.log
+priority,reclaim_list_global,,image_roots,14345,saved M2 132432,CORE-132432.csv
+source,rb_erase,198,known_nonzero,false,NULL-bearing merge at store,query.json
+source,rb_erase,219,known_nonzero,false,NULL-bearing merge at store,query.json
+source,rb_erase,272,known_nonzero,false,NULL-bearing merge at store,query.json
+source,rb_erase,341,known_nonzero,false,NULL-bearing merge at store,query.json
+source,rb_erase,370,known_nonzero,false,NULL-bearing merge at store,query.json
+source,rb_erase,391,known_nonzero,false,NULL-bearing merge at store,query.json
+source,rb_erase,444,known_nonzero,false,NULL-bearing merge at store,query.json
+source,rb_erase,510,known_nonzero,false,NULL-bearing merge at store,query.json
+outcome,candidate,,product_change,withheld,host analysis only,STATUS.md
+outcome,whole_image,,newly_admitted,0,no KVM or full run,STATUS.md
+priority,__ebpfos_bound_apic_call_read,,blocked_compiled_closures,12617,completed WK 145603,experiments/wk-whole-kernel/STATUS.md
+priority,__ebpfos_bound_apic_call_write,,blocked_compiled_closures,12616,completed WK 145603,experiments/wk-whole-kernel/STATUS.md

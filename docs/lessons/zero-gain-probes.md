@@ -27,6 +27,15 @@ A termination bound and repeated verifier work are separate causes.
 
 ## What happened
 
+SC's [CORE NULL-span screen and CSV](../../experiments/sc-static-calls/STATUS.md)
+checks eight leading writer bodies on October 11: all eight NULL-bearing
+merge spans are in `rb_erase`, and LLVM proves none non-null at the store.
+The exclusion candidate is withheld before product edits or a fixture.
+Unread callers/producer bodies make these scoped writer classifications
+unsuitable for replacing WK's whole-image ledger. Raw C++ query, completed
+check and the premature launch failure remain in
+`results/sc-core-null-span-screen-20261011.tar.gz`; no KVM or gain.
+
 SC's [October 11 leading-array screen/CSV](../../experiments/sc-static-calls/CORE-RING-EFFECTS-20261011.md)
 mistook failed secondary write-span classification for a callback barrier.
 The real writer walk first excludes complete data spans. In the paired

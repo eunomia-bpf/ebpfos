@@ -14,10 +14,22 @@ frozen offset/callable-value rules have no isolated admission or closure delta
 established by this mixed run. Separate KVM differentials remain pending.
 The latest completed table has no SC-owned admission regression.
 
+The NULL-span screen reads only eight leading CORE writers from canonical IR:
+`rb_erase`, `dequeue_entities`, `shrink_folio_list`, `handle_mm_fault`,
+`update_cfs_rq_load_avg`, `pcpu_block_update`, `__perf_event_overflow`,
+`reclaim_list_global`. All eight NULL-bearing merge spans are in `rb_erase`;
+LLVM proves none non-null at the store. The proposed exclusion is withheld.
+Other caller/producer bodies remain unread, so scoped store classifications
+cannot replace WK's complete writer ledger. [Key data](core-null-span-screen-20261011.csv);
+raw `results/sc-core-null-span-screen-20261011.tar.gz` retains the C++ query,
+outputs and failed early launch followed by the successful completed build/run.
+LLVM/Clang 18.1.3; canonical assets read in place, no full-image round or execution.
+
 Rule ledger (rule → functions newly admitted → differential test):
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Require a proved non-null selection before excluding a NULL incoming storage span | 0; candidate withheld: eight NULL-bearing CORE spans, zero non-null proofs | Eight actual CORE bodies pass LLVM verification; no lowering, fixture or KVM; [CSV](core-null-span-screen-20261011.csv) |
 | Retain actual emitted direct-call targets alongside source dependencies before linking and closure measurement | 0 claimed; [saved ACPI caller gains its missing real `strlen` dependency](COMPILED-CALL-EDGES-20261011.md), WK pending | Same saved object bytes; eight artifact and 67 WK host controls pass; no KVM differential |
 | Require defined pointer-freeze operands before retaining callable/key/object sets, field identities or data spans | 0 claimed; [safety repair](POINTER-FREEZES-20261011.md), WK pending; six leading source bodies contain no freezes | Old compiler fails new control; repaired boundaries and both compiler suites pass; no KVM |
 | Retain NULL and adjusted tree-node inputs while checking every incoming storage domain | 0; [remaining scheduler input obligations](CORE-MERGED-INPUTS-20261011.md); no product relaxation | Actual call lacks a known-nonzero proof and nonnull contract; unchanged-body LLVM checks; no KVM |
