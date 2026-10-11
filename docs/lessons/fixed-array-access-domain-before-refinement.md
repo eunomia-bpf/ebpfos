@@ -10,6 +10,18 @@ The [analysis and CSV](../../experiments/v-verifier/FIXED-ARRAY-BOUNDS-20261010.
 
 ## Root cause
 
+The [selected-allocation follow-up/CSVs](../../experiments/v-verifier/SELECTED-ALLOCATIONS-20261011.md)
+recurs after LLVM moves a PHI/select before the GEP. The existing bounds cover
+individual globals, but miss `processor_validated_ids_update`'s final choice
+between two equal integer arrays. Recovering the identical actual allocation
+extent preserves the source choice and original stores; taking a minimum
+would redirect valid larger-array cells. LLVM also simplifies the generic
+C control's selected base to a scalar-cell GEP, so both spellings use the
+same extent analysis. Final stock KVM admits the selected Linux body, and
+8,192 generic native/eBPF pairs match all eight cells in both arrays. Unequal
+extents, cycles, unknown/NULL bases and wrapping scales remain excluded;
+no new pointer/write contract or whole-image credit is claimed.
+
 The [global atomic-field check and CSVs](../../experiments/v-verifier/GLOBAL-RECORD-ATOMICS-20261011.md)
 extend the same allocation argument to complete integer RMWs without
 changing the operation or its ordering. A field after the prefix needs an

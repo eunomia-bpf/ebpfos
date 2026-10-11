@@ -1,7 +1,38 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Generic controls: immutable integer cells and pointers to real mutable data.
 typedef unsigned long word;
-#ifdef GLOBAL_RECORD_ATOMICS
+#ifdef SELECTED_ALLOCATIONS
+static volatile word choice_a[8], choice_b[8];
+__attribute__((noinline)) void choice_configure(word bits, word salt) {
+  for (unsigned i = 0; i < 8; ++i) {
+    choice_a[i] = bits ^ (salt * 1009 + i * 17);
+    choice_b[i] = bits + salt * 31 + i * 67;
+  }
+}
+__attribute__((noinline)) word choice_update(unsigned index, word bits, word which) {
+  volatile word *array = (which & 1) ? choice_a : choice_b;
+  word old = array[index];
+  array[index] = bits;
+  return old;
+}
+__attribute__((noinline)) word choice_read(unsigned index, word which) {
+  volatile word *array = (which & 1) ? choice_a : choice_b;
+  return array[index];
+}
+struct input { word argument[5]; word result; };
+__attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input *input) {
+  unsigned index = (unsigned)(input->argument[0] % 8);
+  word which = input->argument[2];
+  choice_configure(input->argument[1], input->argument[3]);
+  word old = choice_update(index, input->argument[4], which);
+  word changed = choice_read(index, which);
+  word other = choice_read(index, which ^ 1);
+  input->argument[3] = old;
+  input->argument[4] = changed;
+  input->result = other ^ (old * 67) ^ changed;
+  return 0;
+}
+#elif defined(GLOBAL_RECORD_ATOMICS)
 static volatile struct {
   word prefix;
   unsigned counter[3], tail;

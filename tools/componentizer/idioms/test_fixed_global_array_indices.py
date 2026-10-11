@@ -28,6 +28,7 @@ def run(plugin, work):
 target triple = "bpf"
 @a = internal global [10 x i64] zeroinitializer
 @b = internal global [10 x i64] zeroinitializer
+@short = internal global [9 x i64] zeroinitializer
 @callbacks = internal global [10 x { ptr }] zeroinitializer
 @weak = weak global [10 x i64] zeroinitializer
 @external = external global [10 x i64]
@@ -100,6 +101,23 @@ declare void @may_not_return()
         'whole_array_step': ('i64', 'i32 %i', narrow +
                              gep.replace('i64 0,', 'i64 1,') + load, 0),
     }
+    base_choice = '%base = select i1 %which, ptr @a, ptr @b\n'
+    chosen_gep = gep.replace('ptr @a', 'ptr %base')
+    cases['selected_allocation'] = ('i64', 'i32 %i, i1 %which', narrow + base_choice + chosen_gep + load, 1)
+    cases['joined_allocation'] = ('i64', 'i32 %i, i1 %which', narrow +
+        'br i1 %which, label %left, label %right\nleft:\nbr label %join\nright:\nbr label %join\njoin:\n'
+        '%base = phi ptr [ @a, %left ], [ @b, %right ]\n' + chosen_gep + load, 1)
+    cases['selected_allocation_store'] = ('i64', 'i32 %i, i1 %which, i64 %bits', narrow +
+        base_choice + chosen_gep + 'store volatile i64 %bits, ptr %p\n' + load, 1)
+    for name, replacement in (('unequal_allocation', '@short'), ('weak_allocation', '@weak'),
+                              ('external_allocation', '@external'), ('percpu_allocation', '@percpu'),
+                              ('tls_allocation', '@tls'), ('null_allocation', 'null')):
+        cases[name] = ('i64', 'i32 %i, i1 %which', narrow +
+            base_choice.replace('@b', replacement) + chosen_gep + load, 0)
+    cases['unknown_allocation'] = ('i64', 'i32 %i, i1 %which, ptr %unknown', narrow +
+        base_choice.replace('@b', '%unknown') + chosen_gep + load, 0)
+    cases['selected_allocation_escape'] = ('ptr', 'i32 %i, i1 %which', narrow +
+        base_choice + chosen_gep + 'ret ptr %p', 0)
     row = '%p = getelementptr { i16, i16, i32 }, ptr @integer_rows, i64 %index\n'
     field = '%q = getelementptr i8, ptr %p, i64 4\n%value = load volatile i32, ptr %q\nret i32 %value'
     cases['row_field'] = ('i32', 'i32 %i', narrow + row + field, 1)
@@ -228,6 +246,16 @@ ret i64 -1
             'br i1 %finished, label %loop, label %done'), 1)
     cases['loop_unsigned_zero'] = ('i64', 'i32 %count, i64 %needle', search.replace(
         'icmp eq i64 %next, %end', 'icmp uge i64 %next, %end'), 1)
+    cases['selected_scalar_view'] = ('i64', 'i32 %i, i1 %which', narrow + base_choice +
+        chosen_gep.replace('getelementptr [10 x i64]', 'getelementptr i64').replace('i64 0, i64 %index', 'i64 %index') + load, 1)
+    cases['joined_scalar_view'] = ('i64', 'i32 %i, i1 %which', cases['joined_allocation'][2].replace(
+        'getelementptr [10 x i64]', 'getelementptr i64').replace('i64 0, i64 %index', 'i64 %index'), 1)
+    cases['selected_scalar_store'] = ('i64', 'i32 %i, i1 %which, i64 %bits', cases['selected_allocation_store'][2].replace(
+        'getelementptr [10 x i64]', 'getelementptr i64').replace('i64 0, i64 %index', 'i64 %index'), 1)
+    cases['selected_allocation_wrapping'] = ('i64', 'i64 %index, i1 %which', base_choice + chosen_gep + load, 0)
+    cases['cyclic_allocation'] = ('i64', 'i32 %i, i1 %which', narrow +
+        'br label %loop\nloop:\n%base = phi ptr [ @a, %0 ], [ %base, %loop ]\n' +
+        chosen_gep + '%value = load i64, ptr %p\nbr i1 %which, label %loop, label %done\ndone:\nret i64 %value', 0)
     cells = ', '.join('i64 ' + str(101 + i * 37) for i in range(10))
     prefix = prefix.replace('@a = internal global [10 x i64] zeroinitializer',
                             '@a = internal global [10 x i64] [' + cells + ']')
@@ -394,6 +422,20 @@ ret i64 -1
                 expected = bits if name == 'combined_nested_store' else bits & 0xffff
                 assert [getattr(library, name)(index, bits) for library in libraries] == [expected, expected]
                 pairs += 1
+    for name in ('selected_allocation', 'joined_allocation', 'selected_allocation_store',
+                 'selected_scalar_view', 'joined_scalar_view', 'selected_scalar_store'):
+        for library in libraries:
+            function = getattr(library, name)
+            function.argtypes = [ctypes.c_int32, ctypes.c_bool] + ([ctypes.c_uint64] if name.endswith('store') else [])
+            function.restype = ctypes.c_uint64
+        for index in range(10):
+            for which in (False, True):
+                for bits in (0, 0x8000000000000001, 0xffffffffffffffff) if name.endswith('store') else (None,):
+                    args = [index, which] + ([bits] if bits is not None else [])
+                    before, after = (getattr(library, name)(*args) for library in libraries)
+                    assert before == after, (name, args, before, after)
+                    if bits is not None: assert before == bits
+                    pairs += 1
     summary = {'positive_functions': sum(case[3] > 0 for case in cases.values()),
                'bounded_geps': sum(case[3] for case in cases.values()),
                'bounded_loop_counts': 6,

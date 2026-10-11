@@ -13,6 +13,43 @@
 #include "llvm/TargetParser/Triple.h"
 
 namespace ebpfos {
+// Return one representative allocation only when a scalar array base choice
+// selects globals with exactly the same actual layout. No input pointer,
+// nullable base, offset address or cyclic join can supply an allocation.
+inline llvm::GlobalVariable *fixedGlobalAllocation(llvm::Value *base) {
+  using namespace llvm;
+  SmallPtrSet<Value *, 16> active;
+  DenseMap<Value *, GlobalVariable *> known;
+  auto allocation = [&](auto &&self, Value *value, unsigned depth) -> GlobalVariable * {
+    if (depth > 32 || !active.insert(value).second) return nullptr;
+    if (auto found = known.find(value); found != known.end()) {
+      active.erase(value); return found->second;
+    }
+    GlobalVariable *result = nullptr;
+    if (auto *global = dyn_cast<GlobalVariable>(value)) {
+      if (global->hasDefinitiveInitializer() && !global->isThreadLocal() &&
+          !global->getAddressSpace() && !global->getSection().contains("percpu"))
+        result = global;
+    } else {
+      SmallVector<Value *, 8> inputs;
+      if (auto *select = dyn_cast<SelectInst>(value))
+        inputs = {select->getTrueValue(), select->getFalseValue()};
+      else if (auto *phi = dyn_cast<PHINode>(value))
+        inputs.append(phi->incoming_values().begin(), phi->incoming_values().end());
+      for (Value *input : inputs) {
+        auto *next = self(self, input, depth + 1);
+        auto *array = next ? dyn_cast<ArrayType>(next->getValueType()) : nullptr;
+        if (!array || !array->getElementType()->isIntegerTy() ||
+            (result && result->getValueType() != array)) { result = nullptr; break; }
+        result = next;
+      }
+    }
+    active.erase(value);
+    known[value] = result;
+    return result;
+  };
+  return allocation(allocation, base, 0);
+}
 // Scalarized record accesses retain one row address and constant field offsets.
 // Check the complete use graph before refining that row's existing index.
 inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
@@ -34,7 +71,7 @@ inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
   for (Instruction &instruction : instructions(function)) {
     auto *row = dyn_cast<GetElementPtrInst>(&instruction);
     if (!row) continue;
-    auto *global = dyn_cast<GlobalVariable>(row->getPointerOperand());
+    auto *global = fixedGlobalAllocation(row->getPointerOperand());
     auto *array = global ? dyn_cast<ArrayType>(global->getValueType()) : nullptr;
     if (!global || !global->hasDefinitiveInitializer() ||
         global->isThreadLocal() || global->getAddressSpace() ||
@@ -280,12 +317,10 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function,
   struct CountPlan { llvm::ICmpInst *comparison; unsigned side; uint64_t count; };
   SmallVector<CountPlan, 4> countPlans;
   for (GetElementPtrInst *gep : geps) {
-    auto *global = dyn_cast<GlobalVariable>(gep->getPointerOperand());
+    auto *global = fixedGlobalAllocation(gep->getPointerOperand());
     auto *array = dyn_cast<ArrayType>(gep->getSourceElementType());
-    if (!global || !global->hasDefinitiveInitializer() || global->isThreadLocal() ||
-        global->getAddressSpace() || global->getValueType() != array || !array ||
-        !array->getNumElements() || global->getSection().contains("percpu") ||
-        gep->getNumIndices() < 2) continue;
+    if (!global || global->getValueType() != array || !array ||
+        !array->getNumElements() || gep->getNumIndices() < 2) continue;
     auto *zero = dyn_cast<ConstantInt>(gep->getOperand(1));
     Value *index = gep->getOperand(2);
     auto *integer = dyn_cast<IntegerType>(index->getType());

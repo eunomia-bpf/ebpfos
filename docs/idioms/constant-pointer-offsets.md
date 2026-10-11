@@ -89,3 +89,13 @@ speculatively or move the array. Actual static allocations, full scalar fields
 and the existing modular-address/32-row checks are required; dynamic arrays,
 partial views, pointer loads and atomic/volatile reads remain unchanged.
 [Regression control/CSV](../../experiments/v-verifier/STACK-ARRAY-REGRESSION-20261010.md).
+
+An integer-cell array base may be a PHI/select of initialized globals before
+its GEP, in either array or scalar-cell spelling. All incoming actual layouts
+must be identical integer arrays; unknown, NULL, cyclic, offset, unequal,
+pointer-array and per-CPU bases supply no extent. Keep the base choice and
+source accesses; the existing nonwrapping/full-cell argument then bounds only
+the index. Choosing the smallest allocation would change defined accesses in
+a larger incoming array. [Selected allocations/CSVs](../../experiments/v-verifier/SELECTED-ALLOCATIONS-20261011.md)
+records one scoped stock admission and matching separate KVM execution;
+containing WK credit remains pending.
