@@ -263,3 +263,10 @@ control,decoded_memory_limit,33554432,bytes,result.json.gz
 control,host_tests_passed,150,tests,host-tests.log.gz
 control,new_compiler_calls,0,calls,result.json.gz
 control,new_KVM_calls,0,calls,result.json.gz
+retirement,scope,published diagnostic scratch and duplicate generated objects/units only; active batch and canonical assets untouched,value,retirement.json.gz
+retirement,publication_commit,c10bedd5f,value,retirement.json.gz
+retirement,observed_unix,1791688351.4354734,value,retirement.json.gz
+retirement,scratch_files,2048,files,retirement.json.gz
+retirement,scratch_bytes,727715008,bytes,retirement.json.gz
+retirement,duplicate_raw_files,1280,files,retirement.json.gz
+retirement,duplicate_raw_bytes,209403544,bytes,retirement.json.gz
