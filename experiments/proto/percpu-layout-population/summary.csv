@@ -1,0 +1,7 @@
+run,mode,policy,trials,cpu_records,source_calls,helper_calls,migrations,offline_migrations,incorrect_resumed_cpu_records,matches_counter_and_return_history,errors
+proto-percpu-layout-population-20261011-01,native,no_replacement,16,64,128,256,0,0,0,64,0
+proto-percpu-layout-population-20261011-01,native,online_only,16,64,128,256,48,0,16,48,0
+proto-percpu-layout-population-20261011-01,native,all_possible,16,64,128,256,64,16,0,64,0
+proto-percpu-layout-population-20261011-01,compiled,no_replacement,16,64,128,256,0,0,0,64,0
+proto-percpu-layout-population-20261011-01,compiled,online_only,16,64,128,256,48,0,16,48,0
+proto-percpu-layout-population-20261011-01,compiled,all_possible,16,64,128,256,64,16,0,64,0
