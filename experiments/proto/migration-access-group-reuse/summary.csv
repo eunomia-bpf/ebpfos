@@ -1,0 +1,7 @@
+run,mode,policy,trials,source_entries,completed_original_groups,reused_groups,saved_count_matches,enrollments_refused,successful_parent_publications,successful_held_publications,continuations_completed,continuations_refused,reservations,releases,migrations,copies_refused,final_nonzero_pending,count_underflows,changed_markers,missing_published_updates,timeouts,unexpected_errors
+proto-migration-access-group-reuse-20261011-01,native,count_only,16,208,16,16,16,0,32,16,48,0,32,32,16,48,0,0,16,16,0,0
+proto-migration-access-group-reuse-20261011-01,native,count_and_group,16,208,16,16,0,16,32,0,32,16,32,32,16,48,0,0,0,0,0,0
+proto-migration-access-group-reuse-20261011-01,native,return_before_reuse,16,208,16,16,16,0,32,16,48,0,32,32,16,48,0,0,0,0,0,0
+proto-migration-access-group-reuse-20261011-01,compiled,count_only,16,208,16,16,16,0,32,16,48,0,32,32,16,48,0,0,16,16,0,0
+proto-migration-access-group-reuse-20261011-01,compiled,count_and_group,16,208,16,16,0,16,32,0,32,16,32,32,16,48,0,0,0,0,0,0
+proto-migration-access-group-reuse-20261011-01,compiled,return_before_reuse,16,208,16,16,16,0,32,16,48,0,32,32,16,48,0,0,0,0,0,0

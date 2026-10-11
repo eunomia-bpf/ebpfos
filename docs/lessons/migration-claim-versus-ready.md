@@ -899,3 +899,49 @@ owner death, source lock/RCU discipline, generated continuations, Linux workqueu
 drain, whole-call quiescence and retirement remain open. Counts are diagnostics,
 not a product per-call charge. This extends the existing access/enrollment trap;
 no compiler, kernel or verifier rule changes. Safety remains in design.md.
+
+## A saved enrollment count matched a different access group
+
+[Migration access group reuse](../../experiments/proto/migration-access-group-reuse/README.md)
+measures a producer held before adding a pending contribution, while its
+original group completes and a new parent starts another group after migration.
+The original parent takes access, publishes key 0 and returns. CPU 2 saves
+positive pending one, old offset zero and its next increment, then holds before
+enrollment CAS. CPU 1 completes key 0, releases access, copies the layout and
+starts a new parent at the same state/map key. The new parent uses offset eight,
+replaces key 0's record and starts a new group with positive pending one.
+Both separate native/stock-JIT KVM guests use actual kernel HASH maps and atomics.
+
+All 16 count-only comparisons per guest accept the new one, add 1→2 and really
+publish key 1 using the saved old offset. New key 0 correctly updates the
+migrated counter and completes 2→1. Key 1 updates the marker, completes 1→0 and
+releases the new group's access. No premature second copying or underflow is
+needed. All 16 group/count comparisons pack the group number above eight count
+bits: the saved 257 (group one/count one) receives 513 (group two/count one),
+returns 11 and skips publication. New key 0 completes 513→512/count zero and
+releases access correctly. All 16 before-reuse controls also use the packed
+word but resume and join the producer before original completion: CAS 257→258
+succeeds, both old continuations finish 258→257→256/count zero, then copying and
+new-group reuse proceed. This confirms success for the matching group; it does
+not isolate waiting as a count-only remedy. The separate group_observed report
+is diagnostic; protection comes from comparing the complete saved atomic word.
+
+Every trial ends ready two, group number two, zero pending, inactive records
+and two balanced reservations/releases. All 96 parent publications and 32 held
+publications per guest succeed; sixteen group-mismatching enrollments skip the
+helper. Native/JIT match 96 trials / 1,536 snapshots / 192 reports / 1,248 entries.
+All 48 stock loads admit at unchanged budgets. First builds, guests and
+extraction pass with zero timeouts, recursion misses or unexpected execution
+errors. Compressed sources, objects, machine bytes and guest/verifier logs remain.
+
+This differs from the earlier paused continuation-phase claim: the paused
+invocation here is a producer enrolling additional work, and old work completes
+rather than being cancelled. Positive count equality does not bind retained
+field operands to the current group. Comparing saved group/count rejects this
+actual stale enrollment and admits the matching group. Further reuse,
+generation/count wrap, concurrent operand sampling, cancellation, capacity and
+allocation failures, owner death, source lock/RCU discipline, generated
+continuations, Linux workqueue drain, whole-call quiescence and retirement
+remain open. Counts are diagnostic, not a product per-call charge. This extends
+the existing access/reuse trap; no compiler, kernel or verifier rule changes.
+Safety remains in design.md.
