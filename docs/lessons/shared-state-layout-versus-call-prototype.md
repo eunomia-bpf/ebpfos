@@ -56,3 +56,28 @@ test misses this incompatibility.
 and [equal layouts with different meaning](state-layout-versus-meaning.md)
 cover separate compatibility failures. This result has different offsets
 and measures actual stock map reuse and scalar helper attachment.
+
+## Migrated state with partially published accessors, 2026-10-11
+
+The [layout-user publication control](../../experiments/proto/layout-user-publication/README.md)
+first executes an admitted scalar field migration, then publishes its writer,
+reader or both. All 16 writer-only trials per separate native/stock-JIT guest
+return the marker through the old-layout reader even though the final counter
+and sum match the unchanged history. All 16 reader-only trials write the
+marker and leave the final counter short by the middle increment, including
+after the missing writer attaches. All 16 both-accessor controls preserve the
+counter history and both helper returns. Native and JIT match 192 source calls
+/ 384 helper calls each, 48 migrations each and 896 combined stage rows. All
+97 loads admit and 96 compiled links attach/close; unexpected errors are zero.
+[Analysis and raw path](../../experiments/proto/layout-user-publication/analysis.md)
+and [summary](../../experiments/proto/layout-user-publication/summary.csv) retain
+the measured scope.
+
+Correct field transfer does not repair an accessor still compiled against the
+previous offsets. Completing its binding later changes future interpretation
+but does not undo earlier reads or writes. A final-counter-only check misses
+the writer-only failure; record both returns at each publication phase. The
+migration is explicit fixture C and every call finishes before manager work.
+This measures the existing joint-type-user obligation, not generated migration,
+concurrent entry exclusion or general accessor discovery. The rule remains in
+Design Components and Safety; no product or verifier check is added.

@@ -1,0 +1,9 @@
+run,mode,policy,trials,completed_calls,helper_calls,migrations,mixed_accessor_versions,incorrect_middle_writer_returns,incorrect_middle_reader_returns,final_counter_shortfalls,matches_final_state,matches_counter_and_return_history,errors
+proto-layout-user-publication-20261011-01,native,no_replacement,16,48,96,0,0,0,0,0,16,16,0
+proto-layout-user-publication-20261011-01,native,writer_only,16,48,96,16,16,0,16,0,16,0,0
+proto-layout-user-publication-20261011-01,native,reader_only,16,48,96,16,16,16,16,16,0,0,0
+proto-layout-user-publication-20261011-01,native,both_updated,16,48,96,16,0,0,0,0,16,16,0
+proto-layout-user-publication-20261011-01,compiled,no_replacement,16,48,96,0,0,0,0,0,16,16,0
+proto-layout-user-publication-20261011-01,compiled,writer_only,16,48,96,16,16,0,16,0,16,0,0
+proto-layout-user-publication-20261011-01,compiled,reader_only,16,48,96,16,16,16,16,16,0,0,0
+proto-layout-user-publication-20261011-01,compiled,both_updated,16,48,96,16,0,0,0,0,16,16,0

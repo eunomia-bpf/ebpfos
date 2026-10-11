@@ -1,0 +1,3 @@
+run,mode,status,trials,completed_calls,helper_calls,migrations,incorrect_middle_reader_returns,final_counter_shortfalls,controller_rc,errors
+proto-layout-user-publication-20261011-01,native,completed_and_extracted,64,192,384,48,32,16,0,0
+proto-layout-user-publication-20261011-01,compiled,completed_and_extracted,64,192,384,48,32,16,0,0
