@@ -10,9 +10,32 @@ The [complete retirement test patch](https://github.com/eunomia-bpf/ebpfos/commi
 
 The [kernel retirement patch](https://github.com/eunomia-bpf/ebpfos-linux/commit/158f71e2b25abdc795b6ea66cef698392249984a) separately closes call admission, waits for acquired calls to drain, validates the complete reader/writer state, copies the reply, and detaches the old binding and map lease. It releases those detached references outside the locks. Its `wait_event` has no timeout; inference from that source: the guest's later bounded ID polling supplies no bound on the earlier call drain. The [contemporary retirement report](https://github.com/eunomia-bpf/ebpfos/blob/be0703037/docs/tmp/provider-split-20260818/split-lineage-retirement-result.md) explicitly excludes a nonreturning acquired call and independently retained userspace descriptors. [Retained authority versus execution](effect-ledger-retirement.md) and physical object destruction are separate observations.
 
+The [active replacement closure prototype](../../experiments/proto/active-helper-close/analysis.md)
+on 2026-10-11 observes the other side of this lifetime distinction. In all
+16 stock `freplace` cases closed while a replacement helper was paused,
+link destruction and closure of its last user-space program object return
+before the helper resumes. Program-ID enumeration already omits that program,
+yet it completes with checked helper/caller locals intact. The next helper
+call selects the original implementation. Sixteen after-return controls and
+a separate native Linux static-call guest have matching functional results;
+the native module stays loaded. Raw:
+`results/proto-active-helper-close-20261011-01/`; the linked analysis and CSVs
+retain all 64 enclosing calls / 128 helper calls per guest and 33 stock loads.
+No code-page freeing event is observed. ID absence is therefore not a witness
+that old code has stopped executing, just as ID presence alone need not
+establish a leaked holder.
+
 ## Root cause
 
 The test equated synchronous close with completed deferred destruction, while programs still release map references asynchronously.
+
+In the new measurement, the mistaken inference would run in the opposite
+direction: treating ID removal as a completed execution drain. The program
+registry and the lifetime of already-started machine frames are different
+observations. Current source removes the ID before RCU-deferred program
+destruction; the measured fixture explicitly retains an RCU-protected caller.
+This source explanation is not a measured physical-free trace or a general
+retirement proof.
 
 ## Options and trade-offs
 
@@ -27,3 +50,7 @@ Immediate absence is simple but rejects legal stock lifetime behavior. Bounded e
 ## Notice it early
 
 List program, map, userspace and deferred holders separately. Observe acquisition closed, references released and eventual disappearance without claiming synchronous destruction.
+
+Include an active compiled frame in the observation when the claim concerns
+code execution. Handle closure or registry disappearance cannot replace the
+actual call drain; do not let ID probing itself retain a program descriptor.

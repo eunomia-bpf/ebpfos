@@ -1,0 +1,5 @@
+run,mode,policy,changes,outer_calls,helper_calls,close_before_release,id_absent_before_release,id_absent_after_close,mixed_outer_calls,post_base_calls,local_errors,helper_errors,timeouts,errors
+proto-active-helper-close-20261011-01,native,active_helper,16,32,64,16,0,0,16,16,0,0,0,0
+proto-active-helper-close-20261011-01,native,after_return,16,32,64,0,0,0,0,16,0,0,0,0
+proto-active-helper-close-20261011-01,compiled,active_helper,16,32,64,16,16,16,16,16,0,0,0,0
+proto-active-helper-close-20261011-01,compiled,after_return,16,32,64,0,0,16,0,16,0,0,0,0
