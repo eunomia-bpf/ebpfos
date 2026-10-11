@@ -256,3 +256,12 @@ normalized cause only,btf_metadata: libbpf: Error loading vmlinux BTF: -ESRCH,,1
 mandatory cause display,inline assembly (explicit total),,0,functions,result.json.gz
 mandatory cause display,codegen: unimplemented opcode,,0,functions,result.json.gz
 mandatory cause display,dependency not compiled,,0,functions,result.json.gz
+post-publication retirement,scope,,"""post-publication selected-load symlink and private loader/codec retirement only; parent objects/cache/raw KVM tables retained""",count,retirement.json.gz
+post-publication retirement,publication_commit,,"""ef7f173ff""",count,retirement.json.gz
+post-publication retirement,load_object_symlinks_removed,,74,count,retirement.json.gz
+post-publication retirement,parent_selected_objects_retained,,74,count,retirement.json.gz
+post-publication retirement,parent_load_objects_present,,4781,count,retirement.json.gz
+post-publication retirement,scratch_files_removed,,2,count,retirement.json.gz
+post-publication retirement,scratch_bytes_removed,,5650696,bytes,retirement.json.gz
+post-publication retirement,new_compiler_calls,,0,count,retirement.json.gz
+post-publication retirement,new_KVM_calls,,0,count,retirement.json.gz
