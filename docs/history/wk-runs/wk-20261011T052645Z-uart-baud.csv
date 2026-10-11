@@ -1,0 +1,53 @@
+scope,metric,value,raw_source
+control,scope,real KVM completed-record UART baud transport only; no BPF loads or entries; no compiler calls,uart-baud/result.json.gz
+control,total_seconds,39.87480185367167,uart-baud/result.json.gz
+control,cpus,4,uart-baud/result.json.gz
+control,memory_mib,4096,uart-baud/result.json.gz
+control,UART_clock,QEMU default; no baudbase override,uart-baud/result.json.gz
+control,guest_uname,Linux (none) 7.1.8 #1 SMP PREEMPT Sun Oct 11 04:44:15 UTC 2026 x86_64 GNU/Linux,uart-baud/result.json.gz
+control,image,02f0344391264e5dd7de3d15a8ed600074cfe9f6887c734bbeaa8481accb4e89,uart-baud/result.json.gz
+control,btf,e2bce75af19bc3c3f5614db6e28880e7da0c72183748aef5f455a2a3537abea3,uart-baud/result.json.gz
+control,codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55,uart-baud/result.json.gz
+control,all_bytes_identical,True,uart-baud/result.json.gz
+arm 0,arm,0,uart-baud/result.json.gz
+arm 0,baud,9600,uart-baud/result.json.gz
+arm 0,decoded_bytes,262144,uart-baud/result.json.gz
+arm 0,decoded_sha256,d12beeebb71e5da1be0dfac5e3a4dcee5ee3c939df56697e7dcda01c9ff88e90,uart-baud/result.json.gz
+arm 0,encoded_sha256,e89e9699ce37f274348806083856353e655ea24ede9be4b2a430d8a4e26060a7,uart-baud/result.json.gz
+arm 0,guest_end,9.94,uart-baud/result.json.gz
+arm 0,guest_start,0.42,uart-baud/result.json.gz
+arm 0,transfer_seconds,9.52,uart-baud/result.json.gz
+arm 0,transport_bytes,262163,uart-baud/result.json.gz
+arm 1,arm,1,uart-baud/result.json.gz
+arm 1,baud,115200,uart-baud/result.json.gz
+arm 1,decoded_bytes,262144,uart-baud/result.json.gz
+arm 1,decoded_sha256,d12beeebb71e5da1be0dfac5e3a4dcee5ee3c939df56697e7dcda01c9ff88e90,uart-baud/result.json.gz
+arm 1,encoded_sha256,e89e9699ce37f274348806083856353e655ea24ede9be4b2a430d8a4e26060a7,uart-baud/result.json.gz
+arm 1,guest_end,19.5,uart-baud/result.json.gz
+arm 1,guest_start,9.97,uart-baud/result.json.gz
+arm 1,transfer_seconds,9.53,uart-baud/result.json.gz
+arm 1,transport_bytes,262163,uart-baud/result.json.gz
+arm 2,arm,2,uart-baud/result.json.gz
+arm 2,baud,9600,uart-baud/result.json.gz
+arm 2,decoded_bytes,262144,uart-baud/result.json.gz
+arm 2,decoded_sha256,d12beeebb71e5da1be0dfac5e3a4dcee5ee3c939df56697e7dcda01c9ff88e90,uart-baud/result.json.gz
+arm 2,encoded_sha256,e89e9699ce37f274348806083856353e655ea24ede9be4b2a430d8a4e26060a7,uart-baud/result.json.gz
+arm 2,guest_end,29.0,uart-baud/result.json.gz
+arm 2,guest_start,19.51,uart-baud/result.json.gz
+arm 2,transfer_seconds,9.489999999999998,uart-baud/result.json.gz
+arm 2,transport_bytes,262163,uart-baud/result.json.gz
+arm 3,arm,3,uart-baud/result.json.gz
+arm 3,baud,115200,uart-baud/result.json.gz
+arm 3,decoded_bytes,262144,uart-baud/result.json.gz
+arm 3,decoded_sha256,d12beeebb71e5da1be0dfac5e3a4dcee5ee3c939df56697e7dcda01c9ff88e90,uart-baud/result.json.gz
+arm 3,encoded_sha256,e89e9699ce37f274348806083856353e655ea24ede9be4b2a430d8a4e26060a7,uart-baud/result.json.gz
+arm 3,guest_end,38.74,uart-baud/result.json.gz
+arm 3,guest_start,29.0,uart-baud/result.json.gz
+arm 3,transfer_seconds,9.740000000000002,uart-baud/result.json.gz
+arm 3,transport_bytes,262163,uart-baud/result.json.gz
+audit,scope,"""independent saved-byte and timing readback; no new compiler/KVM calls""",uart-baud/audit.json.gz
+audit,arms_checked,4,uart-baud/audit.json.gz
+audit,bytes_per_arm,262144,uart-baud/audit.json.gz
+audit,all_frames_and_payloads_identical,true,uart-baud/audit.json.gz
+audit,medians,"{""9600"": 9.504999999999999, ""115200"": 9.635000000000002}",uart-baud/audit.json.gz
+audit,elapsed_seconds,0.6055918801575899,uart-baud/audit.json.gz

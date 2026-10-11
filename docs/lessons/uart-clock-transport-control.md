@@ -10,6 +10,16 @@ Commit `4b43788b` records this transport control and its negative result.
 
 The first attempt with the global property and automatic serial routing produced only QEMU monitor output; no guest payload reached stdout before the 120-second timeout. Explicit `-serial stdio -monitor none` delivered the complete payload in both subsequent controls. Default-clock transfer took 25.402 seconds (26.622 including startup/cleanup); the higher-clock transfer took 36.808 seconds (53.278 total). Both decoded to the same exact 262,144 bytes. [Results](../../results/wk-uart-transport-20261010/result.json.gz), [executed control](../../results/wk-uart-transport-20261010/control.py.gz), [initial failed control](../../results/wk-uart-transport-20261010/control-automatic-serial.py.gz), and compressed serials alongside them retain the evidence. Generated control units were deleted; no canonical asset was copied.
 
+The October 11 [baud-rate control/CSV](../history/wk-runs/wk-20261011T052645Z-uart-baud.md)
+uses one real four-vCPU, 4-GiB L1 guest and the default QEMU UART clock.
+BusyBox stty reports the requested 9,600/115,200/9,600/115,200 speeds.
+Four identical 262,163-byte checksummed frames transfer in 9.52/9.53/9.49/9.74
+seconds; independent saved-byte/timing readback matches every arm. This
+separate baud control gives no improvement either; production transport
+remains unchanged. No BPF load or entry runs. It does not identify the source
+of console cost or measure whole-image incremental latency. Raw:
+`results/wk-20261011T052645Z/uart-baud/`.
+
 ## Root cause
 
 The exposed clock property alone did not improve the measured path. The control does not distinguish guest UART configuration, emulation/interrupt overhead and shared-host scheduling. Its initial monitor-only output establishes a routing prerequisite for this recipe, not an identified QEMU implementation defect. One sample per setting is not a general performance proof.
