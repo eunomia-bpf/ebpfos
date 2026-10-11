@@ -1,0 +1,14 @@
+scope,metric,value,raw_source
+frozen archive,path,/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a,frozen-archive.nm.gz
+frozen archive,sha256,cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b,frozen-archive.nm.gz
+frozen archive,field_access_setter_present,False,frozen-archive.nm.gz
+frozen loader,path,/workspaces/repository/.build/wk-whole-kernel/20261011T145603Z/loader,frozen-loader.nm.gz
+frozen loader,sha256,a0c3a1241da90f396f2a8dcc2fe281286b0823d511422cc6d6a29d46aa191680,frozen-loader.nm.gz
+frozen loader,field_access_setter_present,False,frozen-loader.nm.gz
+queued matching archive,path,/workspaces/repository/.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a,queued-matching-archive.nm.gz
+queued matching archive,sha256,c7da3eac53bd43ecb1e453c5225dafca958e198b37189ad95c77b58bb6296669,queued-matching-archive.nm.gz
+queued matching archive,field_access_setter_present,True,queued-matching-archive.nm.gz
+observed scope,selected_library_matches_saved_context,True,readback.json.gz
+observed scope,actual_loader_matches_saved_identity,True,readback.json.gz
+observed scope,evidence_scope,absence/presence of symbol alone is not a runtime transport test; transport failure is from U retained KVM control on this exact archive,readback.json.gz
+frozen report limitation,text,Frozen loader uses canonical libbpf without L1 field-access transport; matching-library field-authority measurement remains pending. [Library readback/CSV](../../docs/history/wk-runs/wk-20261011T145603Z-loader-library-readback.md).,../verifier-limitation.json.gz
