@@ -1,0 +1,20 @@
+kind,name,value,detail
+source,compiler_pin,1,fc18c99971aa6d6048ecc85f9146db9e7c187d61
+host,initial_methods,3,Started before baseline shared object existed; 9 plugin-load/assertion failures; diagnostic only
+host,baseline_methods,3,All 9 cases fail before MC emission: unsupported clobber {xmm0}
+host,baseline_cases_refused,9,4 discarded reads; 4 overwritten stores; 1 non-sideeffect read
+host,candidate_methods,3,All 9 cases fail before MC emission: unsupported clobber {xmm0}
+host,candidate_cases_refused,9,4 discarded reads; 4 overwritten stores; 1 non-sideeffect read
+pipeline,vector_clobber_first_failures,0,WK 020934 compiler checkpoint originals; not all sites
+pipeline,vector_opcode_first_failures,0,Selected eight opcode forms; WK 020934 originals
+pipeline,stac_first_failures,140,WK 020934; all original functions
+pipeline,stac_core_first_failures,1,Frozen CORE-222602 membership; _copy_from_user
+hub,sized_strscpy,1,WK 020934; compiled; instructions=99; input_ir_hash=d3d1b6ac17b190196b12c1bf85070fe8d462d61d75ee4e13535e1b4e3e5bc18e
+hub,copy_from_kernel_nofault,0,WK 020934; function reads incoming state not bound by its caller ABI: unbound.register.8; input_ir_hash=78ca96efcc503d31617a6f18fae9086520f0cecc31f999bd1130f40732b2da94
+hub,_prb_read_valid,0,WK 020934; assembly: typed CPU/context storage binding required; input_ir_hash=16e039eef400550c12b55a34380a1da73e0ae06813ffd84c04d660e5688802b6
+hub,_copy_from_user,0,WK 020934; opcode=STAC; effect instruction requires its lowering: STAC; input_ir_hash=66ae2aae317c90bbf1d3fce6d751f601bb1df43176d527a8fc6192a1a93a0579
+scope,new_kvm_runs,0,Candidate withdrawn; no execution or admission claim
+scope,original_compile_gain,0,Candidate withdrawn; no execution or admission claim
+scope,new_admissions,0,Candidate withdrawn; no execution or admission claim
+scope,whole_image_batches,0,Candidate withdrawn; no execution or admission claim
+scope,shipped_product_rules,0,Candidate withdrawn; no execution or admission claim

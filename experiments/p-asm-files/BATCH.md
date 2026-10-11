@@ -6,6 +6,24 @@ IR-body denominator; full-run changes have no per-rule attribution.
 Execution rows compare native/BPF separately in KVM. Retired CPU arrays violate design;
 U owns routing.
 
+[Vector-access screen CSV](vector-access-screen-20261011.csv) cites
+[`results/p-vector-access-20261011.tar.gz`](../../results/p-vector-access-20261011.tar.gz)
+(expanded `results/p-vector-access-20261011/`). Frozen compiler
+`fc18c99971aa`, LLVM 18.1.3; candidate withdrawn, no KVM or full batch.
+
+| Rule | Functions newly admitted | Differential test |
+|---|---:|---|
+| Withheld propagation of volatile memory accesses into SIMD emission | 0; WK `020934` has no first failure in the eight queried vector forms or vector clobbers | Not run: all nine baseline and candidate controls refuse the vector clobber before instruction emission. Three host methods fail in each arm; no unsafe admission demonstrated |
+
+The initial host invocation also failed because the baseline plugin was still
+building; both subsequent arms use completed plugins. Raw retains those logs,
+frozen source, tools and the withdrawn patch. No assembly inventory changed.
+Current WK hub rows: `sized_strscpy` compiles; nofault copy needs incoming
+register binding (U), `_prb_read_valid` needs CPU storage (U, queued repair),
+and `_copy_from_user` needs the STAC/user-access context (P7/P8). The latter
+is the one CORE member among 140 STAC first failures. Full admission remains
+WK's measurement.
+
 [Batch-refusal CSV](batch-refusals-20261011.csv) cites
 [`results/p-batch-refusals-20261011.tar.gz`](../../results/p-batch-refusals-20261011.tar.gz)
 (expanded `results/p-batch-refusals-20261011/`). LLVM 18.1.3; paired MC-only

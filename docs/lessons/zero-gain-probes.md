@@ -48,6 +48,17 @@ The subsequent [non-overlapping native bitfield trial](../history/data/sc-bitfie
 
 ## Root cause
 
+On October 11, the [P vector-access screen and CSV](../../experiments/p-asm-files/BATCH.md)
+tested propagating volatile accesses into SIMD emission. All nine baseline
+and candidate cases instead refuse `~{xmm0}` before emitting any instruction;
+the queried vector forms and clobbers have zero first failures in WK
+`020934`. A source-level omission therefore did not establish an unsafe
+admission or a currently removable failure. The candidate and proposed family
+driver were withdrawn before KVM; raw `results/p-vector-access-20261011.tar.gz`
+retains both failed controls, the initial missing-plugin invocation and the
+patch. Check the caller-constraint path before predicting instruction-emitter
+effects; these host failures prove neither vector execution nor admission.
+
 The [October 11 aligned-byte-index screen](../../experiments/v-verifier/BYTE-INDEX-SCREEN-20261011.md)
 recovers only one of eight byte-indexed addresses in the already-lowered
 `setup_xstate_cache` unit. Its loop-carried sort/comparator addresses remain
