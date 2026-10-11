@@ -47,7 +47,7 @@ struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
     if (arrays) analyses.getResult<ScalarEvolutionAnalysis>(function).forgetAllLoops();
     bool changed = ebpfos::boundFixedIntegerArrayRows(function,
         analyses.getResult<ScalarEvolutionAnalysis>(function)) != 0 || arrays != 0;
-    changed |= ebpfos::boundGlobalRecordFieldReads(function,
+    changed |= ebpfos::boundGlobalRecordFieldAccesses(function,
         analyses.getResult<ScalarEvolutionAnalysis>(function)) != 0;
     SmallVector<Instruction *> instructions;
     for (auto &inst:llvm::instructions(function)) instructions.push_back(&inst);

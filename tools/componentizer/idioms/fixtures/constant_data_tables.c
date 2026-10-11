@@ -1,7 +1,34 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Generic controls: immutable integer cells and pointers to real mutable data.
 typedef unsigned long word;
-#ifdef GLOBAL_RECORD_ALLOCATION
+#ifdef GLOBAL_RECORD_ATOMICS
+static volatile struct {
+  word prefix;
+  unsigned counter[3], tail;
+} atomic_record;
+__attribute__((noinline)) void atomic_configure(word bits, word salt) {
+  atomic_record.prefix = salt;
+  atomic_record.counter[0] = (unsigned)(bits ^ (salt * 1009 + 17));
+  atomic_record.counter[1] = (unsigned)(bits + salt * 31 + 47);
+  atomic_record.counter[2] = (unsigned)(bits * 67 ^ (salt + 79));
+  atomic_record.tail = (unsigned)(bits + salt * 109);
+}
+__attribute__((noinline)) unsigned atomic_update(unsigned index, unsigned bits) {
+  return __atomic_fetch_add(&atomic_record.counter[index], bits, __ATOMIC_SEQ_CST);
+}
+struct input { word argument[5]; word result; };
+__attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input *input) {
+  unsigned index = (unsigned)(input->argument[0] % 3);
+  atomic_configure(input->argument[1], input->argument[2]);
+  unsigned a = atomic_update(index, (unsigned)input->argument[3]);
+  unsigned b = atomic_update(index, (unsigned)input->argument[4]);
+  unsigned c = atomic_update(index, 0);
+  input->argument[3] = a;
+  input->argument[4] = b;
+  input->result = (word)c ^ ((word)b << 32) ^ a;
+  return 0;
+}
+#elif defined(GLOBAL_RECORD_ALLOCATION)
 struct integer_cell { word tag; struct { word value; } counter; };
 static volatile struct {
   struct integer_cell rows[3];

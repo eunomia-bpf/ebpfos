@@ -10,6 +10,16 @@ The [analysis and CSV](../../experiments/v-verifier/FIXED-ARRAY-BOUNDS-20261010.
 
 ## Root cause
 
+The [global atomic-field check and CSVs](../../experiments/v-verifier/GLOBAL-RECORD-ATOMICS-20261011.md)
+extend the same allocation argument to complete integer RMWs without
+changing the operation or its ordering. A field after the prefix needs an
+extra source fact: negative indices can reach valid earlier fields. The
+controls retain those negative-index reads and refine only an already
+nonnegative range. `x86_del_exclusive` independently admits in scoped stock
+KVM; 8,192 separate generic native/eBPF pairs match. Three atomic-order host
+controls preserve width, volatility and alignment. Concurrent ordering and
+WK whole-image gains remain unmeasured.
+
 The [2026-10-11 enclosing-record check and CSVs](../../experiments/v-verifier/GLOBAL-RECORD-ALLOCATION-20261011.md)
 expose another distinction: `has_managed_zone` addresses a three-row array
 view at the start of a larger global record. The actual allocation allows

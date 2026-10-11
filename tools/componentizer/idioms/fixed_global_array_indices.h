@@ -173,8 +173,8 @@ inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
 // A record's prefix array can retain an array-typed GEP after LLVM removes
 // the enclosing record address. Its declared row count is not the allocation
 // extent: later rows may still reach bytes in the real global. Refine only
-// the complete scalar read's effective offset against that actual allocation.
-inline unsigned boundGlobalRecordFieldReads(llvm::Function &function,
+// the complete integer read/RMW offset against that actual allocation.
+inline unsigned boundGlobalRecordFieldAccesses(llvm::Function &function,
                                             llvm::ScalarEvolution &evolution) {
   using namespace llvm;
   const auto &layout = function.getParent()->getDataLayout();
@@ -216,8 +216,13 @@ inline unsigned boundGlobalRecordFieldReads(llvm::Function &function,
     uint64_t offset = displacement.getZExtValue();
     uint64_t bytes = layout.getTypeStoreSize(field).getFixedValue();
     auto allocation = layout.getTypeAllocSize(global->getValueType());
-    if (allocation.isScalable() || offset >= stride || bytes > stride - offset ||
+    if (allocation.isScalable() || bytes > stride - offset % stride ||
         allocation.getFixedValue() < offset + bytes) continue;
+    // A field beyond the prefix admits negative indices into earlier bytes.
+    // Refine it only when the existing signed index range is nonnegative;
+    // retaining the full allocation then preserves every defined position.
+    ConstantRange range = evolution.getSignedRange(evolution.getSCEV(index));
+    if (offset >= stride && range.getSignedMin().isNegative()) continue;
     uint64_t count = (allocation.getFixedValue() - offset - bytes) / stride + 1;
     unsigned width = integer->getBitWidth();
     if (APInt(width, count).getZExtValue() != count || APInt(width, count).isNegative()) continue;
@@ -225,7 +230,6 @@ inline unsigned boundGlobalRecordFieldReads(llvm::Function &function,
     if (auto *remainder = dyn_cast<BinaryOperator>(index); remainder && remainder->getOpcode() == Instruction::URem)
       if (auto *divisor = dyn_cast<ConstantInt>(remainder->getOperand(1)); divisor && divisor->getZExtValue() <= count) continue;
     if (!address->isInBounds()) {
-      ConstantRange range = evolution.getSignedRange(evolution.getSCEV(index));
       bool overflow = false;
       APInt scale(64, stride);
       APInt low = range.getSignedMin().sextOrTrunc(64).smul_ov(scale, overflow);
@@ -240,7 +244,10 @@ inline unsigned boundGlobalRecordFieldReads(llvm::Function &function,
     bool accessed = false, supported = true;
     for (User *user : address->users()) {
       auto *load = dyn_cast<LoadInst>(user);
-      if (!load || load->isAtomic() || load->getPointerOperand() != address || load->getType() != field) {
+      auto *atomic = dyn_cast<AtomicRMWInst>(user);
+      bool read = load && !load->isAtomic() && load->getPointerOperand() == address && load->getType() == field;
+      bool update = atomic && atomic->getPointerOperand() == address && atomic->getValOperand()->getType() == field;
+      if (!read && !update) {
         supported = false; break;
       }
       accessed = true;

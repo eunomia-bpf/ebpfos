@@ -1,0 +1,50 @@
+subject,metric,value,raw_source
+scoped/before,rc,-13,summary.json
+scoped/before,slots,16,summary.json
+scoped/before,named_safe,False,summary.json
+scoped/before,processed_instructions,24,summary.json
+scoped/after,rc,0,summary.json
+scoped/after,slots,16,summary.json
+scoped/after,named_safe,True,summary.json
+scoped/after,processed_instructions,25,summary.json
+scoped/before,atomic_operation_0,"%2 = atomicrmw volatile sub ptr @active_events, i32 1 seq_cst, align 4, !dbg !7821",derived/before-optimize.bc.gz
+scoped/before,atomic_operation_1,"%10 = atomicrmw volatile sub ptr <indexed>, i32 1 seq_cst, align 4, !dbg !7833",derived/before-optimize.bc.gz
+scoped/after,atomic_operation_0,"%2 = atomicrmw volatile sub ptr @active_events, i32 1 seq_cst, align 4, !dbg !7821",derived/after-optimize.bc.gz
+scoped/after,atomic_operation_1,"%10 = atomicrmw volatile sub ptr <indexed>, i32 1 seq_cst, align 4, !dbg !7833",derived/after-optimize.bc.gz
+x86_del_exclusive,scoped_newly_admitted,1,derived/after-optimize.bc.gz
+x86_del_exclusive,source_prepared_id,201,derived/after-optimize.bc.gz
+x86_del_exclusive,allocation_bytes,760,derived/after-optimize.bc.gz
+x86_del_exclusive,stride_bytes,4,derived/after-optimize.bc.gz
+x86_del_exclusive,displacement_bytes,656,derived/after-optimize.bc.gz
+x86_del_exclusive,bounded_index_count,26,derived/after-optimize.bc.gz
+whole_image,admission_credit,pending WK containing run,identity.json
+WK_222602,V_admission_losses,0,published WK named delta
+host_record,pairs,98,host-record-tail/summary.json
+host_record,supported,11,host-record-tail/summary.json
+host_record,excluded,18,host-record-tail/summary.json
+host_record,tail_value,79,host-record-tail/summary.json
+host_record,repeat_stable,True,host-record-tail/summary.json
+host_record,native_unchanged,True,host-record-tail/summary.json
+host_existing_arrays,positive_functions,26,host-existing-arrays/summary.json
+host_existing_arrays,bounded_geps,28,host-existing-arrays/summary.json
+host_existing_arrays,bounded_loop_counts,6,host-existing-arrays/summary.json
+host_existing_arrays,implicit_and_early_exit_counts_unchanged,True,host-existing-arrays/summary.json
+host_existing_arrays,excluded_functions,39,host-existing-arrays/summary.json
+host_existing_arrays,idempotent,True,host-existing-arrays/summary.json
+host_existing_arrays,native_no_change,True,host-existing-arrays/summary.json
+host_existing_arrays,wrapping_pointer_identity_controls,2,host-existing-arrays/summary.json
+host_existing_arrays,host_pairs,909,host-existing-arrays/summary.json
+host_existing_arrays,host_differences,0,host-existing-arrays/summary.json
+host_scalar_storage,pairs,11,host-scalar-storage
+host_scalar_storage,exclusions,12,host-scalar-storage
+differential,paired_cases,8192,differential/comparison.json
+differential,differences,0,differential/comparison.json
+differential,vcpus,4,differential/comparison.json
+differential,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,differential/comparison.json
+differential,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential/comparison.json
+differential,distinct_results,384,differential/comparison.json
+differential,processed_instructions,57,differential/stock-verifier.log
+atomic_update,independently_verified,True,differential/stock-verifier.log
+atomic_configure,independently_verified,True,differential/stock-verifier.log
+compiler,baseline_offsets_sha256,d09495f89d16323b94c7f7cf142d9a5d74791c3e23bcb3a90d601ddf33c69c76,compiler/baseline-offsets.so
+compiler,candidate_offsets_sha256,d50a3130aab65039a14fd7356715e03844fa86d25f09a916e0f8728e87d5f361,compiler/candidate-offsets.so

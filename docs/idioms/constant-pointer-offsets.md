@@ -70,10 +70,16 @@ the entire actual allocation, the positive index stride, fixed displacement
 and load width. A later index may reach a valid scalar in the record's tail;
 the declared prefix-array length must not redirect that read. Single-element
 integer wrappers qualify only when their allocation size equals the read
-width. Require an `inbounds` address or a nonwrapping signed scale and offset;
-exclude stores, pointer reads, atomic or partial accesses, escapes and per-CPU
-storage. Preserve the original load. [Allocation bounds and CSVs](../../experiments/v-verifier/GLOBAL-RECORD-ALLOCATION-20261011.md)
+width. Require an `inbounds` address or a nonwrapping signed scale and offset.
+Complete integer atomic RMWs also establish this domain; preserve their
+operation, operands, volatility, width, alignment and ordering. For a field
+after the allocation's prefix, require an already nonnegative index range:
+negative indices could otherwise reach valid earlier fields. Ordinary stores,
+pointer reads, partial accesses, atomic loads, escaping addresses and per-CPU
+storage remain excluded. Preserve each original access. [Allocation bounds and CSVs](../../experiments/v-verifier/GLOBAL-RECORD-ALLOCATION-20261011.md)
 retain the scoped `has_managed_zone` check; WK credit remains pending.
+[Atomic fields and CSVs](../../experiments/v-verifier/GLOBAL-RECORD-ATOMICS-20261011.md)
+retain the scoped `x86_del_exclusive` check and separate KVM comparison.
 
 For a fixed stack array, even a bounded variable index can become a prohibited
 pointer OR during BPF instruction selection. The late ABI pass reuses finite
