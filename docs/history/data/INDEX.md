@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-11T01:20:57.832469+00:00. 3169 entries.
+Inventory updated 2026-10-11T01:21:02.336939+00:00. 3169 entries.
 
 Recorded retained storage: 23,379,529,728 allocated bytes (21.774 GiB). Raw storage freed and recorded in this inventory: 65,354,457,088 allocated bytes (60.866 GiB).
 
@@ -3176,6 +3176,6 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | wk-l1-delta-20261011T003008Z | 10,203,136 | 2026-10-11T00:30:08Z | WK: wk-l1-delta-20261011T003008Z | [wk-l1-delta-20261011T003008Z.md](../../../docs/history/data/wk-l1-delta-20261011T003008Z.md) | [wk-l1-delta-20261011T003008Z.001.csv](../../../docs/history/data/wk-l1-delta-20261011T003008Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-clock-retention-20261011T003940Z | 73,728 | 2026-10-11T00:39:40Z | WK: wk-clock-retention-20261011T003940Z | [wk-clock-retention-20261011T003940Z.md](../../../docs/history/data/wk-clock-retention-20261011T003940Z.md) | [wk-clock-retention-20261011T003940Z.001.csv](../../../docs/history/data/wk-clock-retention-20261011T003940Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-history | 2,399,592,448 | 2026-10-11T00:41:21.311949+00:00 | WK: wk-history | [wk-history.md](../../../docs/history/data/wk-history.md) | [wk-history.001.csv](../../../docs/history/data/wk-history.001.csv) | retained WK (excluded from cleanup) (further review retained) |
-| wk-source-inputs-20261011T004612Z | 69,632 | 2026-10-11T00:46:12Z | WK: wk-source-inputs-20261011T004612Z |  |  | retained WK (excluded from cleanup) |
-| wk-opt-split-20261011T005709Z | 27,344,896 | 2026-10-11T00:57:09Z | WK: wk-opt-split-20261011T005709Z |  |  | retained WK (excluded from cleanup) |
-| wk-terminal-inputs-20261011T011400Z | 303,730,688 | 2026-10-11T01:14:00Z | WK: wk-terminal-inputs-20261011T011400Z |  |  | retained WK (excluded from cleanup) |
+| wk-source-inputs-20261011T004612Z | 69,632 | 2026-10-11T00:46:12Z | WK: wk-source-inputs-20261011T004612Z | [wk-source-inputs-20261011T004612Z.md](../../../docs/history/data/wk-source-inputs-20261011T004612Z.md) | [wk-source-inputs-20261011T004612Z.001.csv](../../../docs/history/data/wk-source-inputs-20261011T004612Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
+| wk-opt-split-20261011T005709Z | 27,344,896 | 2026-10-11T00:57:09Z | WK: wk-opt-split-20261011T005709Z | [wk-opt-split-20261011T005709Z.md](../../../docs/history/data/wk-opt-split-20261011T005709Z.md) | [wk-opt-split-20261011T005709Z.001.csv](../../../docs/history/data/wk-opt-split-20261011T005709Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
+| wk-terminal-inputs-20261011T011400Z | 303,730,688 | 2026-10-11T01:14:00Z | WK: wk-terminal-inputs-20261011T011400Z | [wk-terminal-inputs-20261011T011400Z.md](../../../docs/history/data/wk-terminal-inputs-20261011T011400Z.md) | [wk-terminal-inputs-20261011T011400Z.001.csv](../../../docs/history/data/wk-terminal-inputs-20261011T011400Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
