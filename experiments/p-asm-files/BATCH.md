@@ -18,6 +18,8 @@ LLVM 18.1.3; the family uses the preceding cache-control L1 image/BTF and a
 separate canonical native guest, with unchanged stock limits. The archive
 retains the candidate patch, source objects, source IR, commands, first failed
 PHI-use accounting and final KVM logs. No whole-image compilation/load run.
+After that analysis and CSV were pushed, the unused 48,107,520-byte build
+and 42,237,952-byte expanded raw were retired; the compressed archive remains.
 
 [Cache-control CSV](cache-control-20261011.csv) cites
 [`results/p-cache-control-20261011.tar.gz`](../../results/p-cache-control-20261011.tar.gz)

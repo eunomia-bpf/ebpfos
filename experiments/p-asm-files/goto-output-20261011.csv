@@ -144,3 +144,6 @@ family_btf,,,,6e7521f1d09d38cc5632e3c1222a158094f475b49cc982830c4a1951c885378e,S
 core_btf,,,,5834026e8f36c4451b3707c2398d8822af2b3fba8a1b2e3972c64734dc49281a,SHA256,.build/u-percpu-symbols/kernel/vmlinux
 candidate_base,,,,a998bb87cc09f35709d7f89905b3c6281127e3d3,git commit,
 WK_latest_completed,,,14198,2958,compiled / own-body admitted,002309; closure-complete 2737; no P-owned comparable loss; containing later run pending
+retired_build_allocated_bytes,,,,48107520,bytes,removed only after analysis and CSV push; compressed raw retained
+retired_expanded_raw_allocated_bytes,,,,42237952,bytes,removed only after analysis and CSV push; compressed raw retained
+retained_raw_archive_bytes,,,,13660955,bytes,results/p-goto-output-20261011.tar.gz
