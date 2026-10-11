@@ -1,0 +1,5 @@
+run,mode,policy,changes,outer_calls,helper_calls,close_before_release,id_absent_before_release,free_before_release,free_before_caller_return,completed_free_observed,free_seen_at_hold_end,block_bytes,mixed_outer_calls,post_base_calls,local_errors,helper_errors,timeouts,probe_misses,errors
+proto-jit-helper-retirement-20261011-01,native,active_helper,16,32,64,16,0,0,0,0,0,,16,16,0,0,0,0,0
+proto-jit-helper-retirement-20261011-01,native,after_return,16,32,64,0,0,0,0,0,0,,0,16,0,0,0,0,0
+proto-jit-helper-retirement-20261011-01,compiled,active_helper,16,32,64,16,16,0,0,16,0,1024,16,16,0,0,0,0,0
+proto-jit-helper-retirement-20261011-01,compiled,after_return,16,32,64,0,0,0,0,16,8,1024,0,16,0,0,0,0,0

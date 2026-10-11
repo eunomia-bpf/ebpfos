@@ -1,0 +1,3 @@
+run,mode,controller_rc,cases,errors,base_recursion_misses
+proto-jit-helper-retirement-20261011-01,native,0,32,0,0
+proto-jit-helper-retirement-20261011-01,compiled,0,32,0,0

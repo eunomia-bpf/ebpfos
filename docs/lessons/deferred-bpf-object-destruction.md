@@ -25,6 +25,19 @@ No code-page freeing event is observed. ID absence is therefore not a witness
 that old code has stopped executing, just as ID presence alone need not
 establish a leaked holder.
 
+The [stock JIT retirement observation](../../experiments/proto/jit-helper-retirement/analysis.md)
+adds the missing allocation-release boundary. In 32 compiled cases, a stock
+return probe matching the actual helper's JIT address observes exactly one
+`bpf_prog_pack_free` entry and return, both after the carrier's caller-return
+marker. All 16 paused-helper holds (requested 1/5/20/50 ms) end before freeing
+starts, although closure and ID removal have completed. Each freed block is
+1,024 bytes; zero probe misses, result/local errors or timeouts are observed.
+Native functional results match in a separate guest, with native code still
+resident. Raw: `results/proto-jit-helper-retirement-20261011-01/`; the linked
+analysis/CSVs retain the actual timings and 33 unchanged-budget admissions.
+Returning from the stock block-free routine does not establish that a shared
+allocation pack's backing pages were unmapped. General retirement remains open.
+
 ## Root cause
 
 The test equated synchronous close with completed deferred destruction, while programs still release map references asynchronously.
