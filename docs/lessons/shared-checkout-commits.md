@@ -4,6 +4,17 @@ A shared main checkout can have another lane’s paths staged or its push in fli
 
 ## What happened
 
+On October 11, PX2's [PTE-store publication](../../experiments/proto/pte-preserve-jit/analysis.md)
+in `deb34ca88` captured a concurrent V status-row edit alongside its intended
+PX2 row in `docs/implementation.md`. An earlier inspection showed only PX2;
+the pre-commit check verified paths and whitespace but did not reject the
+changed shared-file hunk set. The post-commit diff caught both rows after the
+push. They remain preserved, with no history rewrite or removal of V's work;
+the publication audit distinguishes V's results from the prototype's 1,024
+stores. Raw `results/proto-pte-preserve-jit-20261011-09/publication-commit.diff.gz`
+retains the actual shared-table diff. Explicit paths and a prior diff read
+still do not isolate hunks when another lane edits the same file in between.
+
 The distinct 2026-10-10 kernel push failure is recorded in
 [submodule upstream refs](submodule-upstream-ref.md).
 

@@ -90,3 +90,10 @@ Field authority and bounds still cannot turn scalar PFN bits into proof of a
 live permitted mapping. The [existing PTE lesson](../../../docs/lessons/page-table-type-does-not-prove-mapping.md)
 retains that distinction. Compiled stack transfer and typed per-CPU producers
 also remain open; this result supplies neither contract.
+
+Publication audit: `deb34ca88` also captured a concurrent V-lane status-row
+edit in `docs/implementation.md`, between the initial diff inspection and
+explicit-path staging. Both that row and the intended PX2 row are preserved.
+The V results are not measurements of this prototype. The post-commit shared
+table diff is compressed as `publication-commit.diff.gz` in the final raw
+directory; the existing shared-checkout lesson records this recurrence.
