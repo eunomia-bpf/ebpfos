@@ -1,0 +1,157 @@
+kind,item,value,evidence,scope
+boundary,base,50922b86b1023a56e7b4025052d0dbfd9f30cc9c,git history,previous completed outcome cutoff
+boundary,source,f41c12566fb2e14545a1268e3c6bb9eb7512fa62,git history,fixed outcomes; later publications excluded
+inventory,changed paths,125,git diff base..source,125-path inventory; not full unchanged source audit
+commit body,aa65cabf6e0df5a3f893db6c8b68343dbeea60a3,docs(data): preserve measured scope for v-packed-cell-bounds-20261010.tar.gz,aa65cabf6e0df5a3f893db6c8b68343dbeea60a3,complete parent body read
+commit body,40f7df47b3fb2eb2976dc95d3ff76d36c399727d,docs(lessons): record generator role failure and LFENCE PIC recurrence,40f7df47b3fb2eb2976dc95d3ff76d36c399727d,complete parent body read
+commit body,7a1e9664079bd1a27b2db84b471c9732ac7a51c4,docs(data): release completed callback and table review holds,7a1e9664079bd1a27b2db84b471c9732ac7a51c4,complete parent body read
+commit body,5036beb0ca3d0d5c152bd8d7ac5e3eacbc679cda,docs(data): hand-link recovered LFENCE companions,5036beb0ca3d0d5c152bd8d7ac5e3eacbc679cda,complete parent body read
+commit body,65d557505fc622f72375770bd8c07f909bba42da,docs(data): retire published LFENCE preparation raw,65d557505fc622f72375770bd8c07f909bba42da,complete parent body read
+commit body,a473b5d05e9f52650bda64f408643764992bcb3c,docs(data): hand-record published raw retirement in index,a473b5d05e9f52650bda64f408643764992bcb3c,complete parent body read
+commit body,6dbaf7bc7867770f0514a705b6eef8e30ccfcfb0,proto(runtime): compare cancel and flush after actual timer requeue,6dbaf7bc7867770f0514a705b6eef8e30ccfcfb0,complete parent body read
+commit body,eab1bd5986496ac6e214b9d2408ef8d7daf34def,docs(data): preserve measured scope for lk-refresh-20261005.tar.gz,eab1bd5986496ac6e214b9d2408ef8d7daf34def,complete parent body read
+commit body,ef5c387163c44fe64d20b4dae568fc370306a850,docs(data): record cleanup of 1 published raw entries,ef5c387163c44fe64d20b4dae568fc370306a850,complete parent body read
+commit body,cb4ed39bfce25bd4d8b6204892eafcd248ecce95,docs(data): close handover and refresh archive retirement records,cb4ed39bfce25bd4d8b6204892eafcd248ecce95,complete parent body read
+commit body,07461e8dd01207ecd460c08c904dbb4b4c496542,docs(data): recover union alias schemas and paired guest outcomes,07461e8dd01207ecd460c08c904dbb4b4c496542,complete parent body read
+commit body,f8e0bb137913c04e0a35114de0f1d7b77889dee0,proto: measure typed PTE access and local invalidation,f8e0bb137913c04e0a35114de0f1d7b77889dee0,complete parent body read
+commit body,7debf0595f13fd7ffc22df88ff5bbb2f27df5238,docs: retain pointer origin and packed result bounds trade-offs,7debf0595f13fd7ffc22df88ff5bbb2f27df5238,complete parent body read
+commit body,8fdb78185ae195e2f0eb86795cc95c0504e4d97d,docs(data): hand-link recovered union-alias companions,8fdb78185ae195e2f0eb86795cc95c0504e4d97d,complete parent body read
+commit body,91c61a9c13ad378d6c2c98325551a017da0b9ba5,docs(lessons): retain stale exclusions and early writer-contract recurrence,91c61a9c13ad378d6c2c98325551a017da0b9ba5,complete parent body read
+commit body,379321a770ce502e7f2e82a2f022c9e06d1aa30b,docs(data): retire published union alias comparison raw,379321a770ce502e7f2e82a2f022c9e06d1aa30b,complete parent body read
+commit body,691005a6a883660dca5beb91da3cecdebb0ba631,docs: complete suspended frame and cached member preparation lessons,691005a6a883660dca5beb91da3cecdebb0ba631,complete parent body read
+commit body,19e81e57ed0c2bdc8e28b1eb8d24b7610e130029,docs(data): hand-record published raw retirement in index,19e81e57ed0c2bdc8e28b1eb8d24b7610e130029,complete parent body read
+commit body,09c78dfbc86f788a36e21eab15aafc23b0e1f257,WK: publish whole-image compilation and stock admission results,09c78dfbc86f788a36e21eab15aafc23b0e1f257,complete parent body read
+commit body,f62f59851ae38d22c7097f77a28063abd321134d,WK: publish measured analysis and CSV before retention,f62f59851ae38d22c7097f77a28063abd321134d,complete parent body read
+commit body,8af90cb1c89fd0e0de6e49d866b246ec0281e880,WK: publish whole-image compilation and stock admission results,8af90cb1c89fd0e0de6e49d866b246ec0281e880,complete parent body read
+commit body,4e1ab6a4ac259502ac2342382157062d11458506,WK: publish measured analysis and CSV before retention,4e1ab6a4ac259502ac2342382157062d11458506,complete parent body read
+commit body,b4031cb4b4857581012f99b6457a415a33dc4e64,WK: publish whole-image compilation and stock admission results,b4031cb4b4857581012f99b6457a415a33dc4e64,complete parent body read
+commit body,d477b1bdd97447c7d9b7f9cd9a9cabf41a087b5f,WK: publish measured analysis and CSV before retention,d477b1bdd97447c7d9b7f9cd9a9cabf41a087b5f,complete parent body read
+commit body,89cc593bcf1769b85d6ff9f002608dea71bfd560,sc: retain core registration span prerequisites,89cc593bcf1769b85d6ff9f002608dea71bfd560,complete parent body read
+commit body,2335ff3680a650ce3acba03d7ff767522ead5d78,docs: publish pointer origin bounds and task frame history review,2335ff3680a650ce3acba03d7ff767522ead5d78,complete parent body read
+commit body,b049b71dd8b7b1f8d867e8a810ba49bfa9890d21,docs: hand-link pointer origin and task frame review,b049b71dd8b7b1f8d867e8a810ba49bfa9890d21,complete parent body read
+commit body,fb6b64e0efcf6cb528d57c389b419149ea5f9df8,docs(data): preserve measured scope for u-pointer-origins-20261010.tar.gz,fb6b64e0efcf6cb528d57c389b419149ea5f9df8,complete parent body read
+commit body,33b960d653b32946236d1b8046201f6410ce2ba6,docs(m2): publish verified LFENCE and union alias retirement handoff,33b960d653b32946236d1b8046201f6410ce2ba6,complete parent body read
+commit body,286ced511616cc510fc750402fccd521d5a59307,docs(data): preserve measured scope for px3-page-table-typed-update-20261010-01,286ced511616cc510fc750402fccd521d5a59307,complete parent body read
+commit body,183ed48bd576e7417630df544720d3a1b0c21954,docs(data): preserve measured scope for px3-page-table-typed-update-20261010-02,183ed48bd576e7417630df544720d3a1b0c21954,complete parent body read
+commit body,3b97b6ec503c01b88ecb11eb43f8c78cf401351c,docs: update lessons lane handoff for origins bounds and task frames,3b97b6ec503c01b88ecb11eb43f8c78cf401351c,complete parent body read
+commit body,6a5ff86e34b580474a4076662eb0fc5f46fe4323,docs(data): preserve measured scope for px1-timer-queued-work-drain-20261010a,6a5ff86e34b580474a4076662eb0fc5f46fe4323,complete parent body read
+commit body,525cef75425bb16a0d19b526d173f8f4ece1bfdf,docs(data): condense published P records and preserve their narrative,525cef75425bb16a0d19b526d173f8f4ece1bfdf,complete parent body read
+commit body,7e2f59048edc028801b7170ac0045bb7afca122c,docs(data): hand-link recovered aged P companions,7e2f59048edc028801b7170ac0045bb7afca122c,complete parent body read
+commit body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62,P: record withheld private-frame partition trial,f41c12566fb2e14545a1268e3c6bb9eb7512fa62,complete parent body read
+document,docs/history/data/lk-refresh-20261005.tar.gz.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:docs/history/data/lk-refresh-20261005.tar.gz.md,16 data analyses; three WK reports; seven primary documents
+document,docs/history/data/p-constant-calls-20261009.tar.gz.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:docs/history/data/p-constant-calls-20261009.tar.gz.md,16 data analyses; three WK reports; seven primary documents
+document,docs/history/data/p-constant-calls-kvm-20261009.tar.gz.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:docs/history/data/p-constant-calls-kvm-20261009.tar.gz.md,16 data analyses; three WK reports; seven primary documents
+document,docs/history/data/p-fault-observation-20261009.tar.gz.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:docs/history/data/p-fault-observation-20261009.tar.gz.md,16 data analyses; three WK reports; seven primary documents
+document,docs/history/data/p-frame-ranges-20261009.tar.gz.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:docs/history/data/p-frame-ranges-20261009.tar.gz.md,16 data analyses; three WK reports; seven primary documents
+document,docs/history/data/p-frame-ranges-kvm-20261009.tar.gz.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:docs/history/data/p-frame-ranges-kvm-20261009.tar.gz.md,16 data analyses; three WK reports; seven primary documents
+document,docs/history/data/p-inline-lfence-20261008.tar.gz.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:docs/history/data/p-inline-lfence-20261008.tar.gz.md,16 data analyses; three WK reports; seven primary documents
+document,docs/history/data/p-stream-20261009.tar.gz.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:docs/history/data/p-stream-20261009.tar.gz.md,16 data analyses; three WK reports; seven primary documents
+document,docs/history/data/px1-timer-queued-work-drain-20261010a.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:docs/history/data/px1-timer-queued-work-drain-20261010a.md,16 data analyses; three WK reports; seven primary documents
+document,docs/history/data/px3-page-table-typed-update-20261010-01.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:docs/history/data/px3-page-table-typed-update-20261010-01.md,16 data analyses; three WK reports; seven primary documents
+document,docs/history/data/px3-page-table-typed-update-20261010-02.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:docs/history/data/px3-page-table-typed-update-20261010-02.md,16 data analyses; three WK reports; seven primary documents
+document,docs/history/data/sc-private-callback-helper-20261010.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:docs/history/data/sc-private-callback-helper-20261010.md,16 data analyses; three WK reports; seven primary documents
+document,docs/history/data/u-pointer-origins-20261010.tar.gz.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:docs/history/data/u-pointer-origins-20261010.tar.gz.md,16 data analyses; three WK reports; seven primary documents
+document,docs/history/data/v-const-union-alias-20261009.tar.gz.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:docs/history/data/v-const-union-alias-20261009.tar.gz.md,16 data analyses; three WK reports; seven primary documents
+document,docs/history/data/v-packed-cell-bounds-20261010.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:docs/history/data/v-packed-cell-bounds-20261010.md,16 data analyses; three WK reports; seven primary documents
+document,docs/history/data/v-packed-cell-bounds-20261010.tar.gz.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:docs/history/data/v-packed-cell-bounds-20261010.tar.gz.md,16 data analyses; three WK reports; seven primary documents
+document,docs/history/wk-runs/wk-20261010T181917Z.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:docs/history/wk-runs/wk-20261010T181917Z.md,16 data analyses; three WK reports; seven primary documents
+document,docs/history/wk-runs/wk-20261010T201109Z.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:docs/history/wk-runs/wk-20261010T201109Z.md,16 data analyses; three WK reports; seven primary documents
+document,docs/history/wk-runs/wk-20261010T222602Z.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:docs/history/wk-runs/wk-20261010T222602Z.md,16 data analyses; three WK reports; seven primary documents
+document,experiments/proto/page-table-typed-update/README.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:experiments/proto/page-table-typed-update/README.md,16 data analyses; three WK reports; seven primary documents
+document,experiments/proto/page-table-typed-update/analysis.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:experiments/proto/page-table-typed-update/analysis.md,16 data analyses; three WK reports; seven primary documents
+document,experiments/proto/timer-queued-work-drain/README.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:experiments/proto/timer-queued-work-drain/README.md,16 data analyses; three WK reports; seven primary documents
+document,experiments/proto/timer-queued-work-drain/analysis.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:experiments/proto/timer-queued-work-drain/analysis.md,16 data analyses; three WK reports; seven primary documents
+document,experiments/sc-static-calls/CORE-REGISTRATION-SPANS-20261010.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:experiments/sc-static-calls/CORE-REGISTRATION-SPANS-20261010.md,16 data analyses; three WK reports; seven primary documents
+document,experiments/sc-static-calls/PRIORITY.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:experiments/sc-static-calls/PRIORITY.md,16 data analyses; three WK reports; seven primary documents
+document,experiments/wk-whole-kernel/STATUS.md,complete body,f41c12566fb2e14545a1268e3c6bb9eb7512fa62:experiments/wk-whole-kernel/STATUS.md,16 data analyses; three WK reports; seven primary documents
+delta,docs/history/2026-10-10-m2-busybox-set-rounds.md,complete changed patch,f41c12566fb2e14545a1268e3c6bb9eb7512fa62,not full unchanged history reread
+delta,experiments/p-asm-files/BATCH.md,complete changed patch,f41c12566fb2e14545a1268e3c6bb9eb7512fa62,not full unchanged history reread
+delta,docs/lessons/assembly-stack-and-vectors.md,complete changed patch,f41c12566fb2e14545a1268e3c6bb9eb7512fa62,not full unchanged history reread
+delta,docs/lessons/generator-used-as-llvm-pass-plugin.md,complete changed patch,f41c12566fb2e14545a1268e3c6bb9eb7512fa62,not full unchanged history reread
+delta,docs/lessons/compiler-fixtures-lagged-call-contract.md,complete changed patch,f41c12566fb2e14545a1268e3c6bb9eb7512fa62,not full unchanged history reread
+delta,docs/lessons/fixture-bypassed-production-pass-order.md,complete changed patch,f41c12566fb2e14545a1268e3c6bb9eb7512fa62,not full unchanged history reread
+delta,docs/lessons/pic-libbpf-shared-llvm-plugin.md,complete changed patch,f41c12566fb2e14545a1268e3c6bb9eb7512fa62,not full unchanged history reread
+delta,docs/lessons/headerless-result-tables.md,complete changed patch,f41c12566fb2e14545a1268e3c6bb9eb7512fa62,not full unchanged history reread
+delta,docs/lessons/unnamed-btf-function-parameters.md,complete changed patch,f41c12566fb2e14545a1268e3c6bb9eb7512fa62,not full unchanged history reread
+delta,docs/lessons/interleaved-serial-records.md,complete changed patch,f41c12566fb2e14545a1268e3c6bb9eb7512fa62,not full unchanged history reread
+delta,docs/lessons/px1-user-thread-join-kernel-exit.md,complete changed patch,f41c12566fb2e14545a1268e3c6bb9eb7512fa62,not full unchanged history reread
+ledger projection,p-constant-calls-20261009.tar.gz,339968,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,retained archive pending publication-based retirement; storage accounting only
+ledger projection,p-constant-calls-kvm-20261009.tar.gz,135168,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,retained archive pending publication-based retirement; storage accounting only
+ledger projection,p-fault-observation-20261009.tar.gz,651264,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,retained archive pending publication-based retirement; storage accounting only
+ledger projection,p-frame-ranges-20261009.tar.gz,151552,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,retained archive pending publication-based retirement; storage accounting only
+ledger projection,p-frame-ranges-kvm-20261009.tar.gz,184320,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,retained archive pending publication-based retirement; storage accounting only
+ledger projection,p-inline-metadata-20261008.tar.gz,24576,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,deleted after analysis/extract push 7fbc1e53; storage accounting only
+ledger projection,p-inline-next-20261008.tar.gz,1286144,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,deleted after analysis/extract push 8dec38bc; storage accounting only
+ledger projection,p-inline-population-kvm-20261008.tar.gz,65536,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,deleted after analysis/extract push 8fa66de6; storage accounting only
+ledger projection,p-inline-queries-20261008.tar.gz,1265664,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,deleted after analysis/extract push 8dec38bc; storage accounting only
+ledger projection,p-inline-queries-bound-kvm-20261008.tar.gz,45056,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,deleted after analysis/extract push 7fbc1e53; storage accounting only
+ledger projection,p-private-frame-columns-20261010,2818048,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,retained directory; storage accounting only
+ledger projection,p-stream-20261009.tar.gz,1675264,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,retained archive pending publication-based retirement; storage accounting only
+ledger projection,proto-debug-list-tree-field-identity-20261010,2183168,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,retained directory (further review retained); storage accounting only
+ledger projection,px1-timer-queued-work-drain-20261010a,49152,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,retained directory; storage accounting only
+ledger projection,px3-page-table-typed-update-20261010-01,20480,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,retained directory; storage accounting only
+ledger projection,px3-page-table-typed-update-20261010-02,2232320,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,retained directory; storage accounting only
+ledger projection,px3-task-switch-handover-20261010-01,24576,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,retained directory; storage accounting only
+ledger projection,px3-task-switch-handover-20261010-02,2256896,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,retained directory; storage accounting only
+ledger projection,sc-core-registration-spans-20261010a,4124672,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,retained directory; storage accounting only
+ledger projection,sc-private-callback-helper-20261010,113119232,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,missing since prior inventory (removed outside DA); storage accounting only
+ledger projection,sc-private-callback-helper-20261010.tar.gz,29798400,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,retained archive; storage accounting only
+ledger projection,u-pointer-origins-20261010,1499136,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,missing since prior inventory (removed outside DA); storage accounting only
+ledger projection,u-pointer-origins-20261010.tar.gz,1970176,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,retained archive; storage accounting only
+ledger projection,v-combined-record-indices-20261010,21766144,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,retained directory; storage accounting only
+ledger projection,v-const-union-alias-20261009.tar.gz,18128896,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,deleted after analysis/extract push 91c61a9c; storage accounting only
+ledger projection,v-packed-cell-bounds-20261010,31584256,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,missing since prior inventory (removed outside DA); storage accounting only
+ledger projection,v-packed-cell-bounds-20261010.tar.gz,11423744,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,retained archive; storage accounting only
+ledger projection,wk-20261010T181917Z,3901042688,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,retained WK (excluded from cleanup) (further review retained); storage accounting only
+ledger projection,wk-cache,3208949760,docs/history/data/inventory-002.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,retained WK (excluded from cleanup) (further review retained); storage accounting only
+WK key data,181917:original functions:denominator,20965,docs/history/wk-runs/wk-20261010T181917Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,181917:original functions:measured,20965,docs/history/wk-runs/wk-20261010T181917Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,181917:original functions:compiled,13964,docs/history/wk-runs/wk-20261010T181917Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,181917:original functions:own_body_admitted,2922,docs/history/wk-runs/wk-20261010T181917Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,181917:original functions:closure_complete,2711,docs/history/wk-runs/wk-20261010T181917Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,201109:original functions:denominator,20965,docs/history/wk-runs/wk-20261010T201109Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,201109:original functions:measured,20965,docs/history/wk-runs/wk-20261010T201109Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,201109:original functions:compiled,14227,docs/history/wk-runs/wk-20261010T201109Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,201109:original functions:own_body_admitted,2947,docs/history/wk-runs/wk-20261010T201109Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,201109:original functions:closure_complete,2728,docs/history/wk-runs/wk-20261010T201109Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,201109:L1 minus stock:admitted,25,docs/history/wk-runs/wk-20261010T201109Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,201109:L1 lost admitted:find_pid_ns,1,docs/history/wk-runs/wk-20261010T201109Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,201109:L1 lost admitted:find_task_by_pid_ns,1,docs/history/wk-runs/wk-20261010T201109Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,201109:L1 lost admitted:incomplete_read_marks,1,docs/history/wk-runs/wk-20261010T201109Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,201109:L1 lost admitted:pagemap_scan_pte_hole,1,docs/history/wk-runs/wk-20261010T201109Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,201109:L1 lost admitted:rt_mutex_init_proxy_locked,1,docs/history/wk-runs/wk-20261010T201109Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,201109:L1 lost admitted:trace_ctxwake_bin,1,docs/history/wk-runs/wk-20261010T201109Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,201109:L1 lost admitted:trace_fn_bin,1,docs/history/wk-runs/wk-20261010T201109Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,201109:L1 lost admitted:trace_fn_hex,1,docs/history/wk-runs/wk-20261010T201109Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,201109:L1 lost admitted:trace_print_printk_msg_only,1,docs/history/wk-runs/wk-20261010T201109Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,201109:L1 minus stock:closure_complete,17,docs/history/wk-runs/wk-20261010T201109Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,201109:L1 lost closure_complete:rt_mutex_init_proxy_locked,1,docs/history/wk-runs/wk-20261010T201109Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,201109:L1 minus stock:compiled,263,docs/history/wk-runs/wk-20261010T201109Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,222602:original functions:denominator,20965,docs/history/wk-runs/wk-20261010T222602Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,222602:original functions:measured,20965,docs/history/wk-runs/wk-20261010T222602Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,222602:original functions:compiled,14198,docs/history/wk-runs/wk-20261010T222602Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,222602:original functions:own_body_admitted,2958,docs/history/wk-runs/wk-20261010T222602Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+WK key data,222602:original functions:closure_complete,2737,docs/history/wk-runs/wk-20261010T222602Z.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,published admission/compilation scope; entries not executed
+paired named-set count,L1 gained admitted,34,docs/history/wk-runs/wk-20261010T201109Z.csv,counted named CSV rows; image/BTF delta; not isolated rule
+paired named-set count,L1 lost admitted,9,docs/history/wk-runs/wk-20261010T201109Z.csv,counted named CSV rows; image/BTF delta; not isolated rule
+paired named-set count,L1 gained closure_complete,18,docs/history/wk-runs/wk-20261010T201109Z.csv,counted named CSV rows; image/BTF delta; not isolated rule
+paired named-set count,L1 lost closure_complete,1,docs/history/wk-runs/wk-20261010T201109Z.csv,counted named CSV rows; image/BTF delta; not isolated rule
+key finding,PTE native updates,1024,experiments/proto/page-table-typed-update/measurements.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,512 old-page unflushed; 512 new-page invalidated; private pages live
+key finding,PTE load verdicts,4 admit / 3 reject,experiments/proto/page-table-typed-update/analysis.md at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,landed rule load only; no attachment/execution
+key finding,timer work cases,16,experiments/proto/timer-queued-work-drain/measurements.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,eight cancel/eight flush; native finite graph
+key finding,completed work invocations,24,experiments/proto/timer-queued-work-drain/measurements.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,cancel one/flush two; all attempted rearms suppressed
+key finding,SC queried writes,30 per input,experiments/sc-static-calls/core-registration-spans-20261010.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,two bodies; 24-byte copy and eight-byte terminator remain unscoped
+key finding,frame private storage,536 -> 256 bytes,experiments/p-asm-files/private-frame-columns-20261010.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,partial native MC unit; not final allocated frame
+key finding,frame pre-layout total,1148 -> 868 bytes,experiments/p-asm-files/private-frame-columns-20261010.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,both backend arms still reject 512-byte limit
+key finding,frame spills,66 -> 68 slots; 516 bytes unchanged,experiments/p-asm-files/private-frame-columns-20261010.csv at f41c12566fb2e14545a1268e3c6bb9eb7512fa62,withheld temporary C++ rule; no compilation gain
+lesson update,docs/lessons/measurement-identity-drift.md,all original non-heading lines preserved,"b7ed5393f2690cd8797134e0bfab6f820823ae25,2ac451181081729388ec37ee79713e95e7dba190,8d427b5581c2020eaf42c4622e487f758394ee7d",existing file; six required sections; no new lesson
+lesson update,docs/lessons/regressions-before-new-rules.md,all original non-heading lines preserved,"b7ed5393f2690cd8797134e0bfab6f820823ae25,2ac451181081729388ec37ee79713e95e7dba190,8d427b5581c2020eaf42c4622e487f758394ee7d",existing file; six required sections; no new lesson
+lesson update,docs/lessons/page-table-type-does-not-prove-mapping.md,all original non-heading lines preserved,"b7ed5393f2690cd8797134e0bfab6f820823ae25,2ac451181081729388ec37ee79713e95e7dba190,8d427b5581c2020eaf42c4622e487f758394ee7d",existing file; six required sections; no new lesson
+lesson update,docs/lessons/static-call-bindings.md,all original non-heading lines preserved,"b7ed5393f2690cd8797134e0bfab6f820823ae25,2ac451181081729388ec37ee79713e95e7dba190,8d427b5581c2020eaf42c4622e487f758394ee7d",existing file; six required sections; no new lesson
+lesson update,docs/lessons/effect-ledger-retirement.md,all original non-heading lines preserved,"b7ed5393f2690cd8797134e0bfab6f820823ae25,2ac451181081729388ec37ee79713e95e7dba190,8d427b5581c2020eaf42c4622e487f758394ee7d",existing file; six required sections; no new lesson
+lesson update,docs/lessons/generator-used-as-llvm-pass-plugin.md,all original non-heading lines preserved,"b7ed5393f2690cd8797134e0bfab6f820823ae25,2ac451181081729388ec37ee79713e95e7dba190,8d427b5581c2020eaf42c4622e487f758394ee7d",existing file; six required sections; no new lesson
+validation,lessons,6,six lesson documents,documentation check only
+validation,local_paths,142,six lesson documents,documentation check only
+validation,anchors,10,six lesson documents,documentation check only
+validation,original_nonheading_lines_preserved,True,six lesson documents,documentation check only
+LS execution,compiler/verifier/guest/results/raw deletion,0 / 0 / 0 / 0 / 0,this review,canonical assets read in place or referenced; no copies
