@@ -1,5 +1,11 @@
 # Assembly batch
 
+[Current WK integration/CSVs](wk-integration-115921-20261011.md): WK `115921`
+processed all 120 extents with 159 matching operation bindings, retaining
+35 lifted / 47 aliases / 38 unavailable and five caller variants. Both REP
+helpers have scalar returns and compile through its frozen pipeline at
+160/169 instructions. Whole-image admission remains pending WK.
+
 [WK `111520` readback/CSV](wk-readback-111520-20261011.md): **17,217 compiled /
 2,962 own-body admitted / 2,734 closure-complete**. Only the loop-count plugin
 changes; P's exchange, XOR and register-result rules are absent from this

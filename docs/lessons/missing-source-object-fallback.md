@@ -40,6 +40,16 @@ through argparse retains the prior catalog. Three host controls and the
 control, final logs, object hashes and catalog comparison. New-image admission
 remains unmeasured; the separate watcher-key trap explains the repeated attempts.
 
+P's [current integration/CSVs](../../experiments/p-asm-files/wk-integration-115921-20261011.md)
+checks the resulting actual WK `115921` MC run: all 66 source matches and 120
+selected extents survive, with the preceding 35 definitions/47 aliases/38
+unavailable statuses unchanged. Two extracted REP helpers now have scalar
+returns and compile through that run's saved pipeline at 160/169 instructions.
+The full batch, admission and fault/REP-loop execution remain pending;
+preserving input context is not itself an admission gain. Raw
+`results/p-wk-integration-115921-20261011.tar.gz` retains the actual preparation
+logs, selected inputs/outputs and frozen-plugin host controls.
+
 An archive-existence condition controlled whether to restore source objects;
 absence skipped restoration without failing or declaring a mode change.
 Preparation wrote its catalog before discovering an empty object archive.
