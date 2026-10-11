@@ -1,0 +1,27 @@
+member,line_in_preview,record,key,value
+proto-hrtimer-compiled-steps-20261011/launch.json.gz,0,json,pid,3318382
+proto-hrtimer-compiled-steps-20261011/launch.json.gz,0,json,log,/tmp/hrtimer-compiled-steps.log
+proto-hrtimer-compiled-steps-20261011/attempt-1/assemble-saved-unit.log.gz,1,observation,text,"{""argv"": [""llvm-as-18"", ""/workspaces/repository/results/proto-hrtimer-compiled-steps-20261011/attempt-1/work/unit.ll"", ""-o"", ""/workspaces/repository/results/proto-hrtimer-compiled-steps-20261011/attempt-1/work/unit.bc""], ""rc"": 0}"
+proto-hrtimer-compiled-steps-20261011/attempt-1/assemble-saved-unit.log.gz,1,json_log_field,rc,0
+proto-hrtimer-compiled-steps-20261011/attempt-1/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-hrtimer-compiled-steps-20261011/attempt-1/compiler.log.gz,1,json_log_field,rc,0
+proto-hrtimer-compiled-steps-20261011/attempt-1/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-hrtimer-compiled-steps-20261011/attempt-1/qemu-version.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-hrtimer-compiled-steps-20261011/attempt-1/qemu-version.log.gz,1,json_log_field,rc,0
+proto-hrtimer-compiled-steps-20261011/attempt-1/qemu-version.log.gz,2,observation,text,QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+proto-hrtimer-compiled-steps-20261011/attempt-1/qemu-version.log.gz,3,observation,text,Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+proto-hrtimer-compiled-steps-20261011/attempt-1/input-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-core-verifier-loop-cuts-20261010/work/hrtimer_active/types.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-hrtimer-compiled-steps-20261011/attempt-1/input-ir.log.gz,1,json_log_field,rc,0
+proto-hrtimer-compiled-steps-20261011/attempt-1/input-ir.log.gz,170,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-hrtimer-compiled-steps-20261011/attempt-1/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/hrtimer-compiled-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-hrtimer-compiled-steps-20261011/attempt-1/work/shape""], ""rc"": 1}"
+proto-hrtimer-compiled-steps-20261011/attempt-1/shape-build.log.gz,1,json_log_field,rc,1
+proto-hrtimer-compiled-steps-20261011/attempt-1/shape-build.log.gz,1,field,std,"c++17"","
+proto-hrtimer-compiled-steps-20261011/attempt-1/shape-build.log.gz,1,field,std,"c++17"","
+proto-hrtimer-compiled-steps-20261011/attempt-1/shape-build.log.gz,2,observation,text,/workspaces/repository/experiments/proto/hrtimer-compiled-steps/shape.cpp:138:62: error: no member named 'NoModuleLevelChanges' in 'llvm::CloneFunctionChangeType'
+proto-hrtimer-compiled-steps-20261011/attempt-1/shape-build.log.gz,5,observation,text,1 error generated.
+proto-hrtimer-compiled-steps-20261011:artifact-counts,0,json,regular_files,15
+proto-hrtimer-compiled-steps-20261011:artifact-counts,0,json,member_bytes,4364667
+proto-hrtimer-compiled-steps-20261011:artifact-counts,0,json,extensions..gz,12
+proto-hrtimer-compiled-steps-20261011:artifact-counts,0,json,extensions..bc,1
+proto-hrtimer-compiled-steps-20261011:artifact-counts,0,json,extensions.[no suffix],1
+proto-hrtimer-compiled-steps-20261011:artifact-counts,0,json,extensions..ll,1

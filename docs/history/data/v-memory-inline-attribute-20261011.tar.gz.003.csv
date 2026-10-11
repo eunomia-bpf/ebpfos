@@ -1,0 +1,1318 @@
+member,line_in_preview,record,key,value
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[12][7],bpf_ebpfos_kop_rdseed64
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[12][8],u64(u8*)
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[12][9],bind_recipe_abi
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[12][10],EBPFOS_KOP_HOST_RDSEED
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[13].length,11
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[13][0],CPUID
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[13][1],CPUID
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[13][2],cpuid
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[13][3],0fa2
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[13][4],5389f889f14989d00fa248c1e3204809d848c1e2204809d14989085b
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[13][5],typed_effect
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[13][6],c2d94051dda2011fb8a9fdbc16b124fc6ee336d74f58a6678501b76a07ae01cb
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[13][7],bpf_ebpfos_kop_cpuid
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[13][8],"u64(u32,u32,u64*)"
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[13][9],bind_recipe_abi
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[13][10],true
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[14].length,11
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[14][0],CLFLUSH
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[14][1],CLFLUSH
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[14][2],clflush (%rdi)
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[14][3],0fae3f
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[14][4],0fae3f31c0
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[14][5],typed_effect
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[14][6],4509269603b79330ec17915a5a403333b599b7cf53818dce7a42c72404c40a2e
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[14][7],bpf_ebpfos_kop_clflush
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[14][8],u64(u8*)
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[14][9],bind_recipe_abi
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[14][10],EBPFOS_KOP_HOST_CLFLUSH
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[15].length,11
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[15][0],CLFLUSHOPT
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[15][1],CLFLUSHOPT
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[15][2],clflushopt (%rdi)
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[15][3],660fae3f
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[15][4],660fae3f31c0
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[15][5],typed_effect
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[15][6],43fc7afeeda5cfa770141de794bdffe14d4469a0d96697422887f0ff290f9482
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[15][7],bpf_ebpfos_kop_clflushopt
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[15][8],u64(u8*)
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[15][9],bind_recipe_abi
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[15][10],boot_cpu_has(X86_FEATURE_CLFLUSHOPT)
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[16].length,11
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[16][0],CLWB
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[16][1],CLWB
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[16][2],clwb (%rdi)
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[16][3],660fae37
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[16][4],660fae3731c0
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[16][5],typed_effect
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[16][6],3245742ef1d4e24cde49e83d7b8cde415aef405879e161a7c708463caa5ddc48
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[16][7],bpf_ebpfos_kop_clwb
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[16][8],u64(u8*)
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[16][9],bind_recipe_abi
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[16][10],boot_cpu_has(X86_FEATURE_CLWB)
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[17].length,11
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[17][0],INVLPG
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[17][1],INVLPG
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[17][2],invlpg (%rdi)
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[17][3],0f013f
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[17][4],0f013f31c0
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[17][5],typed_effect
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[17][6],cddbf18028c122ee7458fd6ed5aad2f7b957a7e0164f0ea5012b39117a595337
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[17][7],bpf_ebpfos_kop_invlpg
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[17][8],u64(u64)
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[17][9],address_scalar_preserved
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[17][10],true
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[18].length,11
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[18][0],PREFETCHT0
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[18][1],PREFETCHT0
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[18][2],prefetcht0 (%rdi)
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[18][3],0f180f
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[18][4],0f180f31c0
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[18][5],typed_effect
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[18][6],5154470a91036df75966fd54c311f66940deda5ce4f588d301bc42eaf88d5eed
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[18][7],bpf_ebpfos_kop_prefetcht0
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[18][8],u64(u8*)
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[18][9],bind_recipe_abi
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[18][10],true
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[19].length,11
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[19][0],PREFETCHW
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[19][1],PREFETCHW
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[19][2],prefetchw (%rdi)
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[19][3],0f0d0f
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[19][4],0f0d0f31c0
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[19][5],typed_effect
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[19][6],2187be46ceff1ef439a877b514328d5d63b9643ceb57d893f9daffbc74831274
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[19][7],bpf_ebpfos_kop_prefetchw
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[19][8],u64(u8*)
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[19][9],bind_recipe_abi
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[19][10],boot_cpu_has(X86_FEATURE_3DNOWPREFETCH)
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,.length,3
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].instructions.length,4
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].instructions[0].encoding,4889f8
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].instructions[0].opcode,MOV64rr
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].instructions[1].encoding,4889f1
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].instructions[1].opcode,MOV64rr
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].instructions[2].encoding,4883e101
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].instructions[2].opcode,AND64ri8
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].instructions[3].encoding,48890a
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].instructions[3].opcode,MOV64mr
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].mask,1
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].native,4889f84889f14883e10148890a
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].opcode,AND64ri8
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].proof.length,4
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].proof[0],"BPF_MOV64_REG(BPF_REG_0, BPF_REG_1)"
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].proof[1],"BPF_MOV64_REG(BPF_REG_4, BPF_REG_2)"
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].proof[2],"BPF_ALU64_IMM(BPF_AND, BPF_REG_4, 1)"
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].proof[3],"BPF_STX_MEM(BPF_DW, BPF_REG_3, BPF_REG_4, 0)"
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].semantic,ptr-tag-parts-v1:pointer-out=pointer-in;flags-out=flags-in&1
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].semantic_sha256,41a5c5124fe1602d11c8e92d28b96547b26546a84553a780fce65160d5b86be3
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].signature,"ptr(ptr pointer,u64 flags,u64 *flags_out)"
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].source_requirement,separate_typed_pointer_and_scalar_flags
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].instructions.length,4
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].instructions[0].encoding,4889f8
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].instructions[0].opcode,MOV64rr
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].instructions[1].encoding,4889f1
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].instructions[1].opcode,MOV64rr
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].instructions[2].encoding,4883e103
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].instructions[2].opcode,AND64ri8
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].instructions[3].encoding,48890a
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].instructions[3].opcode,MOV64mr
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].mask,3
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].native,4889f84889f14883e10348890a
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].opcode,AND64ri8
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].proof.length,4
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].proof[0],"BPF_MOV64_REG(BPF_REG_0, BPF_REG_1)"
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].proof[1],"BPF_MOV64_REG(BPF_REG_4, BPF_REG_2)"
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].proof[2],"BPF_ALU64_IMM(BPF_AND, BPF_REG_4, 3)"
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].proof[3],"BPF_STX_MEM(BPF_DW, BPF_REG_3, BPF_REG_4, 0)"
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].semantic,ptr-tag-parts-v1:pointer-out=pointer-in;flags-out=flags-in&3
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].semantic_sha256,039c5845d9d8644e65fb57bbde3f30c94b4e18f1bf3ded33821f9902d1130d52
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].signature,"ptr(ptr pointer,u64 flags,u64 *flags_out)"
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].source_requirement,separate_typed_pointer_and_scalar_flags
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].instructions.length,4
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].instructions[0].encoding,4889f8
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].instructions[0].opcode,MOV64rr
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].instructions[1].encoding,4889f1
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].instructions[1].opcode,MOV64rr
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].instructions[2].encoding,4883e107
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].instructions[2].opcode,AND64ri8
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].instructions[3].encoding,48890a
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].instructions[3].opcode,MOV64mr
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].mask,7
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].native,4889f84889f14883e10748890a
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].opcode,AND64ri8
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].proof.length,4
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].proof[0],"BPF_MOV64_REG(BPF_REG_0, BPF_REG_1)"
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].proof[1],"BPF_MOV64_REG(BPF_REG_4, BPF_REG_2)"
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].proof[2],"BPF_ALU64_IMM(BPF_AND, BPF_REG_4, 7)"
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].proof[3],"BPF_STX_MEM(BPF_DW, BPF_REG_3, BPF_REG_4, 0)"
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].semantic,ptr-tag-parts-v1:pointer-out=pointer-in;flags-out=flags-in&7
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].semantic_sha256,5a6eef793afb9651bdcfffe9e287b77d26faad0763c7cd9067313a30f948f3cc
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].signature,"ptr(ptr pointer,u64 flags,u64 *flags_out)"
+v-memory-inline-attribute-20261011/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].source_requirement,separate_typed_pointer_and_scalar_flags
+v-memory-inline-attribute-20261011/compiler-source/tools/ownership/README.md,3,observation,text,`ir_pass.cpp` is a new pass-manager plugin loaded by Clang with
+v-memory-inline-attribute-20261011/compiler-source/tools/ownership/README.md,14,observation,text,Build the plugin with `sh tools/ownership/build-ir-pass.sh /tmp/ownership.so`.
+v-memory-inline-attribute-20261011/compiler-source/tools/ownership/README.md,16,observation,text,"/tmp/ownership.so`. For a configured pinned kernel build, pass"
+v-memory-inline-attribute-20261011/compiler-source/tools/ownership/README.md,26,observation,text,in `summary.tsv` are excluded from crossing counts. A candidate lock/RCU
+v-memory-inline-attribute-20261011/compiler-source/tools/ownership/README.md,61,observation,text,"`sync_static.py` reads the pass's `mustlock`, `callmust`, and `function`"
+v-memory-inline-attribute-20261011/compiler-source/tools/ownership/README.md,81,observation,text,"With `E2_WHOLE_IR=1`, the pass also emits `bulk_access` records for LLVM"
+v-memory-inline-attribute-20261011/compiler-source/tools/ownership/README.md,81,field,E2_WHOLE_IR,"1`,"
+v-memory-inline-attribute-20261011/control-baseline-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-memory-inline-attribute-20261011/control-baseline-prepare.log,4,field,functions,0
+v-memory-inline-attribute-20261011/control-candidate-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-memory-inline-attribute-20261011/control-candidate-prepare.log,4,field,functions,0
+v-memory-inline-attribute-20261011/control-commands.json,0,json,.length,3
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[0].argv.length,10
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[0].argv[0],clang-18
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[0].argv[1],-O0
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[0].argv[2],-Xclang
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[0].argv[3],-disable-O0-optnone
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[0].argv[4],-g
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[0].argv[5],-emit-llvm
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[0].argv[6],-c
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[0].argv[7],tools/componentizer/idioms/fixtures/memory_call_arguments.c
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[0].argv[8],-o
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[0].argv[9],.build/v-memory-inline-attribute-20261011/control-native.bc
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[0].rc,0
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[1].argv.length,6
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[1].argv[0],.build/v-memory-inline-attribute-20261011/baseline-units
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[1].argv[1],--prepare
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[1].argv[2],--input
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[1].argv[3],.build/v-memory-inline-attribute-20261011/control-native.bc
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[1].argv[4],--out
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[1].argv[5],.build/v-memory-inline-attribute-20261011/control-baseline
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[1].rc,0
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[2].argv.length,6
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[2].argv[0],.build/v-memory-inline-attribute-20261011/candidate-units
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[2].argv[1],--prepare
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[2].argv[2],--input
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[2].argv[3],.build/v-memory-inline-attribute-20261011/control-native.bc
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[2].argv[4],--out
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[2].argv[5],.build/v-memory-inline-attribute-20261011/control-candidate
+v-memory-inline-attribute-20261011/control-commands.json,0,json,[2].rc,0
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,.length,4
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].argv.length,22
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].argv[0],opt-18
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].argv[1],-mtriple=bpf
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].argv[2],"-passes=function(mem2reg,simplifycfg),forceattrs,internalize,globaldce,verify"
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].argv[3],"-internalize-public-api-list=__v_scalar_driver,memory_configure,memory_step,memory_observe"
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].argv[4],-force-remove-attribute=memory_apply:target-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].argv[5],-force-remove-attribute=memory_apply:target-features
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].argv[6],-force-remove-attribute=memory_apply:tune-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].argv[7],-force-remove-attribute=memory_configure:target-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].argv[8],-force-remove-attribute=memory_configure:target-features
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].argv[9],-force-remove-attribute=memory_configure:tune-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].argv[10],-force-remove-attribute=memory_step:target-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].argv[11],-force-remove-attribute=memory_step:target-features
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].argv[12],-force-remove-attribute=memory_step:tune-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].argv[13],-force-remove-attribute=memory_observe:target-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].argv[14],-force-remove-attribute=memory_observe:target-features
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].argv[15],-force-remove-attribute=memory_observe:tune-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].argv[16],-force-remove-attribute=__v_scalar_driver:target-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].argv[17],-force-remove-attribute=__v_scalar_driver:target-features
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].argv[18],-force-remove-attribute=__v_scalar_driver:tune-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].argv[19],.build/v-memory-inline-attribute-20261011/control-baseline/linked.bc
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].argv[20],-o
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].argv[21],.build/v-memory-inline-attribute-20261011/control-baseline.bc
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[0].rc,0
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].argv.length,22
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].argv[0],opt-18
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].argv[1],-mtriple=bpf
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].argv[2],"-passes=function(mem2reg,simplifycfg),forceattrs,internalize,globaldce,verify"
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].argv[3],"-internalize-public-api-list=__v_scalar_driver,memory_configure,memory_step,memory_observe"
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].argv[4],-force-remove-attribute=memory_apply:target-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].argv[5],-force-remove-attribute=memory_apply:target-features
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].argv[6],-force-remove-attribute=memory_apply:tune-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].argv[7],-force-remove-attribute=memory_configure:target-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].argv[8],-force-remove-attribute=memory_configure:target-features
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].argv[9],-force-remove-attribute=memory_configure:tune-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].argv[10],-force-remove-attribute=memory_step:target-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].argv[11],-force-remove-attribute=memory_step:target-features
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].argv[12],-force-remove-attribute=memory_step:tune-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].argv[13],-force-remove-attribute=memory_observe:target-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].argv[14],-force-remove-attribute=memory_observe:target-features
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].argv[15],-force-remove-attribute=memory_observe:tune-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].argv[16],-force-remove-attribute=__v_scalar_driver:target-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].argv[17],-force-remove-attribute=__v_scalar_driver:target-features
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].argv[18],-force-remove-attribute=__v_scalar_driver:tune-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].argv[19],.build/v-memory-inline-attribute-20261011/control-candidate/linked.bc
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].argv[20],-o
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].argv[21],.build/v-memory-inline-attribute-20261011/control-candidate.bc
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[1].rc,0
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].argv.length,22
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].argv[0],opt-18
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].argv[1],-mtriple=bpf
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].argv[2],"-passes=forceattrs,default<O2>,internalize,globaldce,verify"
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].argv[3],"-internalize-public-api-list=__v_scalar_driver,memory_configure,memory_step,memory_observe"
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].argv[4],-force-remove-attribute=memory_apply:target-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].argv[5],-force-remove-attribute=memory_apply:target-features
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].argv[6],-force-remove-attribute=memory_apply:tune-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].argv[7],-force-remove-attribute=memory_configure:target-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].argv[8],-force-remove-attribute=memory_configure:target-features
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].argv[9],-force-remove-attribute=memory_configure:tune-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].argv[10],-force-remove-attribute=memory_step:target-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].argv[11],-force-remove-attribute=memory_step:target-features
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].argv[12],-force-remove-attribute=memory_step:tune-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].argv[13],-force-remove-attribute=memory_observe:target-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].argv[14],-force-remove-attribute=memory_observe:target-features
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].argv[15],-force-remove-attribute=memory_observe:tune-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].argv[16],-force-remove-attribute=__v_scalar_driver:target-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].argv[17],-force-remove-attribute=__v_scalar_driver:target-features
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].argv[18],-force-remove-attribute=__v_scalar_driver:tune-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].argv[19],.build/v-memory-inline-attribute-20261011/control-baseline/linked.bc
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].argv[20],-o
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].argv[21],.build/v-memory-inline-attribute-20261011/control-baseline.bc
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[2].rc,0
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].argv.length,22
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].argv[0],opt-18
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].argv[1],-mtriple=bpf
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].argv[2],"-passes=forceattrs,default<O2>,internalize,globaldce,verify"
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].argv[3],"-internalize-public-api-list=__v_scalar_driver,memory_configure,memory_step,memory_observe"
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].argv[4],-force-remove-attribute=memory_apply:target-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].argv[5],-force-remove-attribute=memory_apply:target-features
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].argv[6],-force-remove-attribute=memory_apply:tune-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].argv[7],-force-remove-attribute=memory_configure:target-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].argv[8],-force-remove-attribute=memory_configure:target-features
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].argv[9],-force-remove-attribute=memory_configure:tune-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].argv[10],-force-remove-attribute=memory_step:target-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].argv[11],-force-remove-attribute=memory_step:target-features
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].argv[12],-force-remove-attribute=memory_step:tune-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].argv[13],-force-remove-attribute=memory_observe:target-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].argv[14],-force-remove-attribute=memory_observe:target-features
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].argv[15],-force-remove-attribute=memory_observe:tune-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].argv[16],-force-remove-attribute=__v_scalar_driver:target-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].argv[17],-force-remove-attribute=__v_scalar_driver:target-features
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].argv[18],-force-remove-attribute=__v_scalar_driver:tune-cpu
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].argv[19],.build/v-memory-inline-attribute-20261011/control-candidate/linked.bc
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].argv[20],-o
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].argv[21],.build/v-memory-inline-attribute-20261011/control-candidate.bc
+v-memory-inline-attribute-20261011/control-optimized-placement.json,0,json,[3].rc,0
+v-memory-inline-attribute-20261011/control-placement.json,0,json,.length,2
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].argv.length,22
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].argv[0],opt-18
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].argv[1],-mtriple=bpf
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].argv[2],"-passes=function(mem2reg,simplifycfg),forceattrs,internalize,globaldce,verify"
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].argv[3],"-internalize-public-api-list=__v_scalar_driver,memory_configure,memory_step,memory_observe"
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].argv[4],-force-remove-attribute=memory_apply:target-cpu
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].argv[5],-force-remove-attribute=memory_apply:target-features
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].argv[6],-force-remove-attribute=memory_apply:tune-cpu
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].argv[7],-force-remove-attribute=memory_configure:target-cpu
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].argv[8],-force-remove-attribute=memory_configure:target-features
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].argv[9],-force-remove-attribute=memory_configure:tune-cpu
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].argv[10],-force-remove-attribute=memory_step:target-cpu
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].argv[11],-force-remove-attribute=memory_step:target-features
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].argv[12],-force-remove-attribute=memory_step:tune-cpu
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].argv[13],-force-remove-attribute=memory_observe:target-cpu
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].argv[14],-force-remove-attribute=memory_observe:target-features
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].argv[15],-force-remove-attribute=memory_observe:tune-cpu
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].argv[16],-force-remove-attribute=__v_scalar_driver:target-cpu
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].argv[17],-force-remove-attribute=__v_scalar_driver:target-features
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].argv[18],-force-remove-attribute=__v_scalar_driver:tune-cpu
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].argv[19],.build/v-memory-inline-attribute-20261011/control-baseline/linked.bc
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].argv[20],-o
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].argv[21],.build/v-memory-inline-attribute-20261011/control-baseline.bc
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[0].rc,0
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].argv.length,22
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].argv[0],opt-18
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].argv[1],-mtriple=bpf
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].argv[2],"-passes=function(mem2reg,simplifycfg),forceattrs,internalize,globaldce,verify"
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].argv[3],"-internalize-public-api-list=__v_scalar_driver,memory_configure,memory_step,memory_observe"
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].argv[4],-force-remove-attribute=memory_apply:target-cpu
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].argv[5],-force-remove-attribute=memory_apply:target-features
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].argv[6],-force-remove-attribute=memory_apply:tune-cpu
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].argv[7],-force-remove-attribute=memory_configure:target-cpu
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].argv[8],-force-remove-attribute=memory_configure:target-features
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].argv[9],-force-remove-attribute=memory_configure:tune-cpu
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].argv[10],-force-remove-attribute=memory_step:target-cpu
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].argv[11],-force-remove-attribute=memory_step:target-features
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].argv[12],-force-remove-attribute=memory_step:tune-cpu
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].argv[13],-force-remove-attribute=memory_observe:target-cpu
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].argv[14],-force-remove-attribute=memory_observe:target-features
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].argv[15],-force-remove-attribute=memory_observe:tune-cpu
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].argv[16],-force-remove-attribute=__v_scalar_driver:target-cpu
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].argv[17],-force-remove-attribute=__v_scalar_driver:target-features
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].argv[18],-force-remove-attribute=__v_scalar_driver:tune-cpu
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].argv[19],.build/v-memory-inline-attribute-20261011/control-candidate/linked.bc
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].argv[20],-o
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].argv[21],.build/v-memory-inline-attribute-20261011/control-candidate.bc
+v-memory-inline-attribute-20261011/control-placement.json,0,json,[1].rc,0
+v-memory-inline-attribute-20261011/differential/bpf-kvm.log,13,observation,text,ADMITTED btf=13 functions=4 globals=4 instructions=109
+v-memory-inline-attribute-20261011/differential/bpf-kvm.log,13,field,btf,13
+v-memory-inline-attribute-20261011/differential/bpf-kvm.log,13,field,functions,4
+v-memory-inline-attribute-20261011/differential/bpf-kvm.log,13,field,globals,4
+v-memory-inline-attribute-20261011/differential/bpf-kvm.log,13,field,instructions,109
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,.length,10
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[0].label,native-source
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[0].argv.length,4
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[0].argv[0],opt-18
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[0].argv[1],-passes=verify
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/native.bc
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[0].argv[3],-disable-output
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[0].returncode,0
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[1].label,bpf-source
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[1].argv.length,4
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[1].argv[0],opt-18
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[1].argv[1],-passes=verify
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/bpf.bc
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[1].argv[3],-disable-output
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[1].returncode,0
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[2].label,bpf-argument-types
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[2].argv.length,7
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[2].argv[0],opt-18
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[2].argv[1],-load-pass-plugin
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[2].argv[2],/workspaces/repository/.build/v-memory-inline-attribute-20261011/types.so
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[2].argv[3],"-passes=ebpfos-btf-call-types,verify"
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/bpf.bc
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[2].argv[5],-o
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/argument-types.bc
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[2].returncode,0
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[3].label,bpf-scalar-packets
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[3].argv.length,7
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[3].argv[0],opt-18
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[3].argv[1],-load-pass-plugin
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[3].argv[2],/workspaces/repository/.build/v-memory-inline-attribute-20261011/arg-packets.so
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[3].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/argument-types.bc
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[3].argv[5],-o
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/packets.bc
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[3].returncode,0
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[4].label,bpf-export-linkage
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[4].argv.length,8
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[4].argv[0],opt-18
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[4].argv[2],-load-pass-plugin
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[4].argv[3],/workspaces/repository/.build/v-memory-inline-attribute-20261011/subprograms.so
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[4].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/packets.bc
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[4].argv[6],-o
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/fixed.bc
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[4].returncode,0
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[5].label,bpf-object
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[5].argv.length,7
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[5].argv[0],llc-18
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[5].argv[1],-mtriple=bpf
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[5].argv[2],-mcpu=v3
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[5].argv[3],-filetype=obj
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/fixed.bc
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[5].argv[5],-o
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[5].argv[6],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/program.o
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[5].returncode,0
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[6].label,native-runner
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[6].argv.length,8
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[6].argv[0],clang-18
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[6].argv[1],-O2
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[6].argv[2],-static
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[6].argv[3],-DNATIVE_ORACLE
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[6].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/native.bc
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[6].argv[6],-o
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/native
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[6].returncode,0
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[7].label,bpf-runner
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[7].argv.length,14
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[7].argv[0],clang-18
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[7].argv[1],-O2
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[7].argv[2],-static
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[7].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[7].argv[4],-I
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[7].argv[5],/workspaces/repository/kernel/tools/lib
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[7].argv[6],-I
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[7].argv[7],/workspaces/repository/kernel/tools/include
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[7].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[7].argv[9],-lelf
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[7].argv[10],-lz
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[7].argv[11],-lzstd
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[7].argv[12],-o
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[7].argv[13],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/bpf
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[7].returncode,0
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[8].label,native-kvm
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[8].argv.length,16
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[8].argv[0],qemu-system-x86_64
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[8].argv[1],-enable-kvm
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[8].argv[2],-cpu
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[8].argv[3],host
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[8].argv[4],-smp
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[8].argv[5],4
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[8].argv[6],-m
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[8].argv[7],1024
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[8].argv[8],-kernel
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[8].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[8].argv[10],-initrd
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[8].argv[11],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/native-initramfs.gz
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[8].argv[12],-append
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[8].argv[14],-nographic
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[8].argv[15],-no-reboot
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[8].returncode,0
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[8].stopped_after_marker,true
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[9].label,bpf-kvm
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[9].argv.length,16
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[9].argv[0],qemu-system-x86_64
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[9].argv[1],-enable-kvm
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[9].argv[2],-cpu
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[9].argv[3],host
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[9].argv[4],-smp
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[9].argv[5],4
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[9].argv[6],-m
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[9].argv[7],1024
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[9].argv[8],-kernel
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[9].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[9].argv[10],-initrd
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[9].argv[11],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/bpf-initramfs.gz
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[9].argv[12],-append
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[9].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[9].argv[14],-nographic
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[9].argv[15],-no-reboot
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[9].returncode,0
+v-memory-inline-attribute-20261011/differential/commands.json,0,json,[9].stopped_after_marker,true
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,entry,memory_step
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,paired_cases,8192
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,differences,0
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,writer_address_input_mask,null
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,scalar_input_limit,null
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,scalar_argument_masks.length,0
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,percpu_scalar_storage,false
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,observation_start,null
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,observation_selector,false
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,writer_view,null
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,pinned_guest_cpu,null
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,verifier_entry,__wk_btf_6d656d6f72795f73746570
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,distinct_results.length,8000
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,first_argument_range.length,2
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,first_argument_range[0],1
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,first_argument_range[1],64
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,vcpus,4
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,input_seed_stride,1009
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,scalar_global_words.length,0
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,linker_map,null
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,linker_map_sha256,null
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,native_source,/workspaces/repository/tools/componentizer/idioms/fixtures/memory_call_arguments.c
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,native_control_bitcode,/workspaces/repository/.build/v-memory-inline-attribute-20261011/optimized-native.bc
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,bpf_unit,null
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-memory-inline-attribute-20261011/optimized-candidate.bc
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-memory-inline-attribute-20261011/differential/comparison.json,0,json,plugin_sha256,1b754bab9902749ca1feba7a7ac7ff3ef303e3cf3cda3c5a81fa6190d26195c1
+v-memory-inline-attribute-20261011/differential/stock-verifier.log,601,observation,text,processed 158 insns (limit 1000000) max_states_per_insn 1 total_states 4 peak_states 4 mark_read 0
+v-memory-inline-attribute-20261011/differential-o0-writer/bpf-kvm.log,13,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-memory-inline-attribute-20261011/differential-o0-writer/bpf-kvm.log,14,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-memory-inline-attribute-20261011/differential-o0-writer/bpf-kvm.log,15,observation,text,libbpf: failed to load object '/program.o'
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,.length,10
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[0].label,native-source
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[0].argv.length,4
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[0].argv[0],opt-18
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[0].argv[1],-passes=verify
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/native.bc
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[0].argv[3],-disable-output
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[0].returncode,0
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[1].label,bpf-source
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[1].argv.length,4
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[1].argv[0],opt-18
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[1].argv[1],-passes=verify
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/bpf.bc
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[1].argv[3],-disable-output
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[1].returncode,0
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[2].label,bpf-argument-types
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[2].argv.length,7
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[2].argv[0],opt-18
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[2].argv[1],-load-pass-plugin
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[2].argv[2],/workspaces/repository/.build/v-memory-inline-attribute-20261011/types.so
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[2].argv[3],"-passes=ebpfos-btf-call-types,verify"
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/bpf.bc
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[2].argv[5],-o
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/argument-types.bc
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[2].returncode,0
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[3].label,bpf-scalar-packets
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[3].argv.length,7
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[3].argv[0],opt-18
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[3].argv[1],-load-pass-plugin
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[3].argv[2],/workspaces/repository/.build/v-memory-inline-attribute-20261011/arg-packets.so
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[3].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/argument-types.bc
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[3].argv[5],-o
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/packets.bc
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[3].returncode,0
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[4].label,bpf-export-linkage
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[4].argv.length,8
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[4].argv[0],opt-18
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[4].argv[2],-load-pass-plugin
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[4].argv[3],/workspaces/repository/.build/v-memory-inline-attribute-20261011/subprograms.so
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[4].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/packets.bc
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[4].argv[6],-o
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/fixed.bc
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[4].returncode,0
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[5].label,bpf-object
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[5].argv.length,7
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[5].argv[0],llc-18
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[5].argv[1],-mtriple=bpf
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[5].argv[2],-mcpu=v3
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[5].argv[3],-filetype=obj
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/fixed.bc
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[5].argv[5],-o
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[5].argv[6],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/program.o
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[5].returncode,0
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[6].label,native-runner
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[6].argv.length,8
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[6].argv[0],clang-18
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[6].argv[1],-O2
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[6].argv[2],-static
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[6].argv[3],-DNATIVE_ORACLE
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[6].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/native.bc
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[6].argv[6],-o
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/native
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[6].returncode,0
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[7].label,bpf-runner
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[7].argv.length,14
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[7].argv[0],clang-18
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[7].argv[1],-O2
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[7].argv[2],-static
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[7].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[7].argv[4],-I
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[7].argv[5],/workspaces/repository/kernel/tools/lib
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[7].argv[6],-I
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[7].argv[7],/workspaces/repository/kernel/tools/include
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[7].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[7].argv[9],-lelf
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[7].argv[10],-lz
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[7].argv[11],-lzstd
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[7].argv[12],-o
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[7].argv[13],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/bpf
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[7].returncode,0
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[8].label,native-kvm
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[8].argv.length,16
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[8].argv[0],qemu-system-x86_64
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[8].argv[1],-enable-kvm
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[8].argv[2],-cpu
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[8].argv[3],host
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[8].argv[4],-smp
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[8].argv[5],4
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[8].argv[6],-m
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[8].argv[7],1024
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[8].argv[8],-kernel
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[8].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[8].argv[10],-initrd
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[8].argv[11],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/native-initramfs.gz
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[8].argv[12],-append
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[8].argv[14],-nographic
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[8].argv[15],-no-reboot
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[8].returncode,0
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[8].stopped_after_marker,true
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[9].label,bpf-kvm
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[9].argv.length,16
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[9].argv[0],qemu-system-x86_64
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[9].argv[1],-enable-kvm
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[9].argv[2],-cpu
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[9].argv[3],host
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[9].argv[4],-smp
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[9].argv[5],4
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[9].argv[6],-m
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[9].argv[7],1024
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[9].argv[8],-kernel
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[9].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[9].argv[10],-initrd
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[9].argv[11],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/bpf-initramfs.gz
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[9].argv[12],-append
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[9].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[9].argv[14],-nographic
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[9].argv[15],-no-reboot
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[9].returncode,0
+v-memory-inline-attribute-20261011/differential-o0-writer/commands.json,0,json,[9].stopped_after_marker,true
+v-memory-inline-attribute-20261011/differential-o0-writer/stock-verifier.log,590,observation,text,R1 invalid mem access 'mem_or_null'
+v-memory-inline-attribute-20261011/differential-o0-writer/stock-verifier.log,591,observation,text,processed 149 insns (limit 1000000) max_states_per_insn 1 total_states 4 peak_states 4 mark_read 0
+v-memory-inline-attribute-20261011/differential-o0-writer.log,9,observation,text,RuntimeError: bpf KVM did not complete; see raw serial
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/bpf-kvm.log,13,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/bpf-kvm.log,14,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/bpf-kvm.log,15,observation,text,libbpf: failed to load object '/program.o'
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,.length,10
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[0].label,native-source
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[0].argv.length,4
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[0].argv[0],opt-18
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[0].argv[1],-passes=verify
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/native.bc
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[0].argv[3],-disable-output
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[0].returncode,0
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[1].label,bpf-source
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[1].argv.length,4
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[1].argv[0],opt-18
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[1].argv[1],-passes=verify
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/bpf.bc
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[1].argv[3],-disable-output
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[1].returncode,0
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[2].label,bpf-argument-types
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[2].argv.length,7
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[2].argv[0],opt-18
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[2].argv[1],-load-pass-plugin
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[2].argv[2],/workspaces/repository/.build/v-memory-inline-attribute-20261011/types.so
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[2].argv[3],"-passes=ebpfos-btf-call-types,verify"
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/bpf.bc
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[2].argv[5],-o
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/argument-types.bc
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[2].returncode,0
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[3].label,bpf-scalar-packets
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[3].argv.length,7
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[3].argv[0],opt-18
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[3].argv[1],-load-pass-plugin
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[3].argv[2],/workspaces/repository/.build/v-memory-inline-attribute-20261011/arg-packets.so
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[3].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/argument-types.bc
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[3].argv[5],-o
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/packets.bc
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[3].returncode,0
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[4].label,bpf-export-linkage
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[4].argv.length,8
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[4].argv[0],opt-18
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[4].argv[2],-load-pass-plugin
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[4].argv[3],/workspaces/repository/.build/v-memory-inline-attribute-20261011/subprograms.so
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[4].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/packets.bc
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[4].argv[6],-o
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/fixed.bc
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[4].returncode,0
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[5].label,bpf-object
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[5].argv.length,7
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[5].argv[0],llc-18
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[5].argv[1],-mtriple=bpf
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[5].argv[2],-mcpu=v3
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[5].argv[3],-filetype=obj
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/fixed.bc
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[5].argv[5],-o
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[5].argv[6],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/program.o
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[5].returncode,0
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[6].label,native-runner
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[6].argv.length,8
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[6].argv[0],clang-18
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[6].argv[1],-O2
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[6].argv[2],-static
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[6].argv[3],-DNATIVE_ORACLE
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[6].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/native.bc
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[6].argv[6],-o
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/native
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[6].returncode,0
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[7].label,bpf-runner
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[7].argv.length,14
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[7].argv[0],clang-18
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[7].argv[1],-O2
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[7].argv[2],-static
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[7].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[7].argv[4],-I
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[7].argv[5],/workspaces/repository/kernel/tools/lib
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[7].argv[6],-I
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[7].argv[7],/workspaces/repository/kernel/tools/include
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[7].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[7].argv[9],-lelf
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[7].argv[10],-lz
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[7].argv[11],-lzstd
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[7].argv[12],-o
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[7].argv[13],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/bpf
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[7].returncode,0
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[8].label,native-kvm
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[8].argv.length,16
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[8].argv[0],qemu-system-x86_64
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[8].argv[1],-enable-kvm
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[8].argv[2],-cpu
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[8].argv[3],host
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[8].argv[4],-smp
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[8].argv[5],4
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[8].argv[6],-m
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[8].argv[7],1024
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[8].argv[8],-kernel
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[8].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[8].argv[10],-initrd
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[8].argv[11],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/native-initramfs.gz
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[8].argv[12],-append
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[8].argv[14],-nographic
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[8].argv[15],-no-reboot
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[8].returncode,0
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[8].stopped_after_marker,true
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[9].label,bpf-kvm
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[9].argv.length,16
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[9].argv[0],qemu-system-x86_64
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[9].argv[1],-enable-kvm
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[9].argv[2],-cpu
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[9].argv[3],host
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[9].argv[4],-smp
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[9].argv[5],4
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[9].argv[6],-m
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[9].argv[7],1024
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[9].argv[8],-kernel
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[9].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[9].argv[10],-initrd
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[9].argv[11],/workspaces/repository/.build/v-memory-inline-attribute-20261011/differential/bpf-initramfs.gz
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[9].argv[12],-append
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[9].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[9].argv[14],-nographic
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[9].argv[15],-no-reboot
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[9].returncode,0
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/commands.json,0,json,[9].stopped_after_marker,true
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/stock-verifier.log,689,observation,text,R1 invalid mem access 'mem_or_null'
+v-memory-inline-attribute-20261011/differential-unoptimized-writer/stock-verifier.log,690,observation,text,processed 184 insns (limit 1000000) max_states_per_insn 1 total_states 9 peak_states 9 mark_read 0
+v-memory-inline-attribute-20261011/differential-unoptimized-writer.log,9,observation,text,RuntimeError: bpf KVM did not complete; see raw serial
+v-memory-inline-attribute-20261011/differential.log,1,observation,text,"{""entry"": ""memory_step"", ""paired_cases"": 8192, ""differences"": 0, ""distinct_results"": 8000}"
+v-memory-inline-attribute-20261011/differential.log,1,json_log_field,entry,memory_step
+v-memory-inline-attribute-20261011/differential.log,1,json_log_field,paired_cases,8192
+v-memory-inline-attribute-20261011/differential.log,1,json_log_field,differences,0
+v-memory-inline-attribute-20261011/differential.log,1,json_log_field,distinct_results,8000
+v-memory-inline-attribute-20261011/failed-control-baseline-placement.log,1,observation,text,opt-18: unknown function pass 'forceattrs'
+v-memory-inline-attribute-20261011/failed-differential.log,11,observation,text,FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/repository/.build/v-memory-inline-attribute-20261011/control-candidate.bc'
+v-memory-inline-attribute-20261011/failed-scoped-lower-import.log,12,observation,text,ImportError: dynamic module does not define module export function (PyInit_types)
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,source_key,707a85dd1a3d15903337573b7356c01cdaa10e1958a0ca6b32065eec7de70786
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,input.vmlinux.btf,e13e42b7c001378deba22f098e7eebb65dafe11b3553434631d55e79017c8caf
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,input.image.bzImage,2c01257669eaa8e031f08b74790628626bd6a1b57a1f5248620a2f4911e3ca58
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,input.linker.map,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.types.so,dcda3175d93e943f390b9fc2a8df6dbf1d752cfd531e9da87fe927560db9b258
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.fences.so,b97e8f36e7e295de1fbac8809c424ff81b1f8a9e11d1413e85e7fa5cc1ae6a23
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.kop-bindings.so,f0fd9cb711fecd83195969093cdf0a56e0930efc1fe7ee9aa87e140dec27daf9
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.loader,9458bae607de450fc70208e9bef8a1545916a91344da22e7a3fc1e876f1330e4
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.linker,35e8539bc005a836dab681b985dccd125737abc75c4dda9782f8981f0dc9b970
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.asm-files.so,3da790638d71ff3880f51b2fa3c6699c78e3768b3390f1f0fdba0e137e4c9fc0
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.field_authority_load.o,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.loop-counts.so,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.bindings.so,fffe160611b70f955bb2832cf1e2d1a47199eb38ce0870ab7cbe87cb0eba6838
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.arg-packets.so,050ba67b6d4ecd8cc0ec1580584027904fa488e2aeda29475037a9a5806e593e
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.subprograms.so,9a83140330cf68253d63a56b8612d8828c7305159e0c29f3d0612e111aed2db0
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.offsets.so,e822c249e275e2fa914fac375fe428241c54230cb9329a9f2a826f047fce4aae
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.abi.so,ef68b99dc052a90dbbb3c1976e3b7b10153d896426e992d591ebe97fd3ffe1ca
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.field_authority.o,4f437d25ef7f6b5d91687850bcf8a77cb5ebb266d8f747dc4114fb8a4494af70
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.units,884e5a75856985ead9403933531f440fb0cbb0037fb166811a10f3005e6fd7cd
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.driver,e0d773e70ad77c73ac4f0e7a8209688eb3c58ac61387e1caa85500928a0e12f6
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.assembly.so,f526809a5a53d78255fda8d42a722c614d4f90f8414d5b96c8d22b6081a10565
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.field-tool,af0fd86c04f27644fc1a373792dec8fca83173019f68c2d6051265ffe9c22707
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,kernel_build,/workspaces/repository/.build/wk-typed-store-094d11884/image
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,git,7fef4444871fba1bca0d7227544dbb182bedd96d
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,measurement_protocol.verifier_log_level,2
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,measurement_protocol.section_layout,ordinary BPF sections
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,compiler_snapshot,null
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,stock_baseline,null
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages.length,7
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[0].length,3
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[0][0],idioms
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[0][1].length,3
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[0][1][0],sections
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[0][1][1],clamp
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[0][1][2],fences
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[1].length,3
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[1][0],assembly
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[1][1].length,2
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[1][1][0],kop-bindings
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[1][1][1],assembly
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[2].length,3
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[2][0],optimize
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[2][1].length,5
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[2][1][0],memory
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[2][1][1],bounds
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[2][1][2],cttz
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[2][1][3],returns
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[2][1][4],offsets
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[3].length,3
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[3][0],memory-lowering
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[3][1].length,1
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[3][1][0],assembly
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[3][2],p-x86-memory-lower
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[4].length,3
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[4][0],refine
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[4][1].length,8
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[4][1][0],induction
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[4][1][1],loop-counts
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[4][1][2],scaled
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[4][1][3],rounded
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[4][1][4],identities
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[4][1][5],roundtrips
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[4][1][6],tables
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[4][1][7],scalar-switches
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[5].length,3
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[5][0],types
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[5][1].length,6
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[5][1][0],types
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[5][1][1],abi
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[5][1][2],arg-packets
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[5][1][3],subprograms
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[5][1][4],fences
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[5][1][5],wide-integers
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[6].length,3
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[6][0],assembly-requirements
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[6][1].length,1
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[6][1][0],assembly
+v-memory-inline-attribute-20261011/lowering-identity.json,0,json,lowering_stages[6][2],"p-x86-require-lowered,verify"
+v-memory-inline-attribute-20261011/optimized-baseline-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-memory-inline-attribute-20261011/optimized-baseline-prepare.log,4,field,functions,0
+v-memory-inline-attribute-20261011/optimized-candidate-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-memory-inline-attribute-20261011/optimized-candidate-prepare.log,4,field,functions,0
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,.length,6
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[0].label,optimized-native-build
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[0].argv.length,8
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[0].argv[0],clang-18
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[0].argv[1],-O2
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[0].argv[2],-g
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[0].argv[3],-emit-llvm
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[0].argv[4],-c
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[0].argv[5],tools/componentizer/idioms/fixtures/memory_call_arguments.c
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[0].argv[6],-o
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[0].argv[7],.build/v-memory-inline-attribute-20261011/optimized-native.bc
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[0].rc,0
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[1].label,norecurse-fact-remove
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[1].argv.length,6
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[1].argv[0],opt-18
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[1].argv[1],"-passes=forceattrs,verify"
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[1].argv[2],-force-remove-attribute=memory_apply:norecurse
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[1].argv[3],.build/v-memory-inline-attribute-20261011/optimized-native.bc
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[1].argv[4],-o
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[1].argv[5],.build/v-memory-inline-attribute-20261011/optimized-input.bc
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[1].rc,0
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[2].label,optimized-baseline-prepare
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[2].argv.length,6
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[2].argv[0],.build/v-memory-inline-attribute-20261011/baseline-units
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[2].argv[1],--prepare
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[2].argv[2],--input
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[2].argv[3],.build/v-memory-inline-attribute-20261011/optimized-input.bc
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[2].argv[4],--out
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[2].argv[5],.build/v-memory-inline-attribute-20261011/optimized-baseline
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[2].rc,0
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[3].label,optimized-baseline-placement
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[3].argv.length,7
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[3].argv[0],opt-18
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[3].argv[2],"-passes=internalize,globaldce,verify"
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[3].argv[3],"-internalize-public-api-list=__v_scalar_driver,memory_configure,memory_step,memory_observe"
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[3].argv[4],.build/v-memory-inline-attribute-20261011/optimized-baseline/linked.bc
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[3].argv[5],-o
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[3].argv[6],.build/v-memory-inline-attribute-20261011/optimized-baseline.bc
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[3].rc,0
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[4].label,optimized-candidate-prepare
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[4].argv.length,6
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[4].argv[0],.build/v-memory-inline-attribute-20261011/candidate-units
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[4].argv[1],--prepare
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[4].argv[2],--input
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[4].argv[3],.build/v-memory-inline-attribute-20261011/optimized-input.bc
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[4].argv[4],--out
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[4].argv[5],.build/v-memory-inline-attribute-20261011/optimized-candidate
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[4].rc,0
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[5].label,optimized-candidate-placement
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[5].argv.length,7
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[5].argv[0],opt-18
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[5].argv[1],-mtriple=bpf
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[5].argv[2],"-passes=internalize,globaldce,verify"
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[5].argv[3],"-internalize-public-api-list=__v_scalar_driver,memory_configure,memory_step,memory_observe"
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[5].argv[4],.build/v-memory-inline-attribute-20261011/optimized-candidate/linked.bc
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[5].argv[5],-o
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[5].argv[6],.build/v-memory-inline-attribute-20261011/optimized-candidate.bc
+v-memory-inline-attribute-20261011/optimized-control-commands.json,0,json,[5].rc,0
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,.length,4
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[0].arm,baseline
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[0].stage,prepare
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[0].argv.length,6
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[0].argv[0],.build/v-memory-inline-attribute-20261011/baseline-units
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[0].argv[1],--prepare
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[0].argv[2],--input
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[0].argv[3],.build/v-memory-inline-attribute-20261011/source.bc
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[0].argv[4],--out
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[0].argv[5],.build/v-memory-inline-attribute-20261011/baseline-prepared
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[0].rc,0
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[1].arm,baseline
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[1].stage,extract
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[1].argv.length,6
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[1].argv[0],.build/v-memory-inline-attribute-20261011/baseline-units
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[1].argv[1],--input
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[1].argv[2],.build/v-memory-inline-attribute-20261011/baseline-prepared/linked.bc
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[1].argv[3],--out
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[1].argv[4],.build/v-memory-inline-attribute-20261011/baseline-selected
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[1].argv[5],"--select-function=update_iter,__vfs_setxattr_noperm"
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[1].rc,0
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[2].arm,candidate
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[2].stage,prepare
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[2].argv.length,6
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[2].argv[0],.build/v-memory-inline-attribute-20261011/candidate-units
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[2].argv[1],--prepare
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[2].argv[2],--input
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[2].argv[3],.build/v-memory-inline-attribute-20261011/source.bc
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[2].argv[4],--out
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[2].argv[5],.build/v-memory-inline-attribute-20261011/candidate-prepared
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[2].rc,0
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[3].arm,candidate
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[3].stage,extract
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[3].argv.length,6
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[3].argv[0],.build/v-memory-inline-attribute-20261011/candidate-units
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[3].argv[1],--input
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[3].argv[2],.build/v-memory-inline-attribute-20261011/candidate-prepared/linked.bc
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[3].argv[3],--out
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[3].argv[4],.build/v-memory-inline-attribute-20261011/candidate-selected
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[3].argv[5],"--select-function=update_iter,__vfs_setxattr_noperm"
+v-memory-inline-attribute-20261011/prepare-commands.json,0,json,[3].rc,0
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,.length,4
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[0].arm,baseline
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[0].function,update_iter
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[0].stage,codegen
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[0].message,"error: kernel-src/kernel/kallsyms.c:629:12: in function update_iter i32 (ptr, i64): 0x585928257030: i64 = GlobalAddress<ptr @ftrace_mod_get_kallsym> 0, kernel-src/kernel/kallsyms.c:629:12 @[ kernel-src/kernel/kallsyms.c:713:6 @[ kernel-src/kernel/kallsyms.c:728:10 ] ] too many arguments
+
+"
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[0].compiled,false
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[0].input_sha256,91a2076dcb0f83794711848213f879052af2d75336e0fa73b5a498c457fe86f1
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[1].arm,baseline
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[1].function,__vfs_setxattr_noperm
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[1].stage,codegen
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[1].message,"error: kernel-src/fs/xattr.c:257:11: in function __vfs_setxattr_noperm i32 (ptr, ptr, ptr, ptr, ptr): 0x5fb20436eb10: i64 = GlobalAddress<ptr @__vfs_setxattr> 0, kernel-src/fs/xattr.c:257:11 too many arguments
+
+"
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[1].compiled,false
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[1].input_sha256,197723a7db618e3d68753d060f687a5998a840b30c2f9f9162f7339842ab9992
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[2].arm,candidate
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[2].function,update_iter
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[2].stage,codegen
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[2].message,"error: kernel-src/kernel/kallsyms.c:629:12: in function update_iter i32 (ptr, i64): 0x5e22f0c95270: i64 = GlobalAddress<ptr @ftrace_mod_get_kallsym> 0, kernel-src/kernel/kallsyms.c:629:12 @[ kernel-src/kernel/kallsyms.c:713:6 @[ kernel-src/kernel/kallsyms.c:728:10 ] ] too many arguments
+
+"
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[2].compiled,false
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[2].input_sha256,91a2076dcb0f83794711848213f879052af2d75336e0fa73b5a498c457fe86f1
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[3].arm,candidate
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[3].function,__vfs_setxattr_noperm
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[3].stage,types
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[3].message,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+pointer_result_abi xattr_resolve_name
+pointer_result_abi bad_inode_lookup
+pointer_result_abi bad_inode_get_link
+pointer_result_abi bad_inode_get_acl
+pointer_result_abi bad_inode_mkdir
+ADDRESS_VALUE_ARGUMENTS strncmp arguments=2 unused=0 read=2
+ADDRESS_VALUE_ARGUMENTS strcmp arguments=2 unused=0 read=2
+ADDRESS_VALUE_ARGUMENTS xattr_resolve_name arguments=1 unused=0 read=1
+SCALAR_ARG_PACKETS functions=4 calls=4 parameter_projections=0 address_values=5
+unresolved indirect call in __vfs_setxattr_noperm: i32 (ptr, ptr, ptr, ptr, ptr, ptr, i64, i32) struct xattr_handler.set btf_prototype_mismatch call_prototype_mismatch unattributed_memory_writes line=223
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""call_parameters"":2,""container_relations"":0,""field_accesses"":5,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":24,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":10,""prototypes"":1,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[3].compiled,false
+v-memory-inline-attribute-20261011/scoped-compilation.json,0,json,[3].input_sha256,aab3f6698da8f8b5995bfed764af015715356173c98d4abc47368eeab0d842cb
+v-memory-inline-attribute-20261011/scoped-lower.log,1,observation,text,"{""arm"": ""baseline"", ""function"": ""update_iter"", ""stage"": ""codegen"", ""message"": ""error: kernel-src/kernel/kallsyms.c:629:12: in function update_iter i32 (ptr, i64): 0x585928257030: i64 = GlobalAddress<ptr @ftrace_mod_get_kallsym> 0, kernel-src/kernel/kallsyms.c:629:12 @[ kernel-src/kernel/kallsyms.c:713:6 @[ kernel-src/kernel/kallsyms.c:728:10 ] ] too many arguments\n\n"", ""compiled"": false, ""input_sha256"": ""91a2076dcb0f83794711848213f879052af2d75336e0fa73b5a498c457fe86f1""}"
+v-memory-inline-attribute-20261011/scoped-lower.log,1,json_log_field,arm,baseline
+v-memory-inline-attribute-20261011/scoped-lower.log,1,json_log_field,function,update_iter
+v-memory-inline-attribute-20261011/scoped-lower.log,1,json_log_field,stage,codegen
+v-memory-inline-attribute-20261011/scoped-lower.log,1,json_log_field,message,"error: kernel-src/kernel/kallsyms.c:629:12: in function update_iter i32 (ptr, i64): 0x585928257030: i64 = GlobalAddress<ptr @ftrace_mod_get_kallsym> 0, kernel-src/kernel/kallsyms.c:629:12 @[ kernel-src/kernel/kallsyms.c:713:6 @[ kernel-src/kernel/kallsyms.c:728:10 ] ] too many arguments
+
+"
+v-memory-inline-attribute-20261011/scoped-lower.log,1,json_log_field,compiled,false
+v-memory-inline-attribute-20261011/scoped-lower.log,1,json_log_field,input_sha256,91a2076dcb0f83794711848213f879052af2d75336e0fa73b5a498c457fe86f1
+v-memory-inline-attribute-20261011/scoped-lower.log,2,observation,text,"{""arm"": ""baseline"", ""function"": ""__vfs_setxattr_noperm"", ""stage"": ""codegen"", ""message"": ""error: kernel-src/fs/xattr.c:257:11: in function __vfs_setxattr_noperm i32 (ptr, ptr, ptr, ptr, ptr): 0x5fb20436eb10: i64 = GlobalAddress<ptr @__vfs_setxattr> 0, kernel-src/fs/xattr.c:257:11 too many arguments\n\n"", ""compiled"": false, ""input_sha256"": ""197723a7db618e3d68753d060f687a5998a840b30c2f9f9162f7339842ab9992""}"
+v-memory-inline-attribute-20261011/scoped-lower.log,2,json_log_field,arm,baseline
+v-memory-inline-attribute-20261011/scoped-lower.log,2,json_log_field,function,__vfs_setxattr_noperm
+v-memory-inline-attribute-20261011/scoped-lower.log,2,json_log_field,stage,codegen
+v-memory-inline-attribute-20261011/scoped-lower.log,2,json_log_field,message,"error: kernel-src/fs/xattr.c:257:11: in function __vfs_setxattr_noperm i32 (ptr, ptr, ptr, ptr, ptr): 0x5fb20436eb10: i64 = GlobalAddress<ptr @__vfs_setxattr> 0, kernel-src/fs/xattr.c:257:11 too many arguments
+
+"
+v-memory-inline-attribute-20261011/scoped-lower.log,2,json_log_field,compiled,false
+v-memory-inline-attribute-20261011/scoped-lower.log,2,json_log_field,input_sha256,197723a7db618e3d68753d060f687a5998a840b30c2f9f9162f7339842ab9992
+v-memory-inline-attribute-20261011/scoped-lower.log,3,observation,text,"{""arm"": ""candidate"", ""function"": ""update_iter"", ""stage"": ""codegen"", ""message"": ""error: kernel-src/kernel/kallsyms.c:629:12: in function update_iter i32 (ptr, i64): 0x5e22f0c95270: i64 = GlobalAddress<ptr @ftrace_mod_get_kallsym> 0, kernel-src/kernel/kallsyms.c:629:12 @[ kernel-src/kernel/kallsyms.c:713:6 @[ kernel-src/kernel/kallsyms.c:728:10 ] ] too many arguments\n\n"", ""compiled"": false, ""input_sha256"": ""91a2076dcb0f83794711848213f879052af2d75336e0fa73b5a498c457fe86f1""}"
+v-memory-inline-attribute-20261011/scoped-lower.log,3,json_log_field,arm,candidate
+v-memory-inline-attribute-20261011/scoped-lower.log,3,json_log_field,function,update_iter
+v-memory-inline-attribute-20261011/scoped-lower.log,3,json_log_field,stage,codegen
+v-memory-inline-attribute-20261011/scoped-lower.log,3,json_log_field,message,"error: kernel-src/kernel/kallsyms.c:629:12: in function update_iter i32 (ptr, i64): 0x5e22f0c95270: i64 = GlobalAddress<ptr @ftrace_mod_get_kallsym> 0, kernel-src/kernel/kallsyms.c:629:12 @[ kernel-src/kernel/kallsyms.c:713:6 @[ kernel-src/kernel/kallsyms.c:728:10 ] ] too many arguments
+
+"
+v-memory-inline-attribute-20261011/scoped-lower.log,3,json_log_field,compiled,false
+v-memory-inline-attribute-20261011/scoped-lower.log,3,json_log_field,input_sha256,91a2076dcb0f83794711848213f879052af2d75336e0fa73b5a498c457fe86f1
+v-memory-inline-attribute-20261011/scoped-lower.log,4,observation,text,"{""arm"": ""candidate"", ""function"": ""__vfs_setxattr_noperm"", ""stage"": ""types"", ""message"": ""bpf_full_fences lowered=0 functions=0 scratch_bytes=0\npointer_result_abi xattr_resolve_name\npointer_result_abi bad_inode_lookup\npointer_result_abi bad_inode_get_link\npointer_result_abi bad_inode_get_acl\npointer_result_abi bad_inode_mkdir\nADDRESS_VALUE_ARGUMENTS strncmp arguments=2 unused=0 read=2\nADDRESS_VALUE_ARGUMENTS strcmp arguments=2 unused=0 read=2\nADDRESS_VALUE_ARGUMENTS xattr_resolve_name arguments=1 unused=0 read=1\nSCALAR_ARG_PACKETS functions=4 calls=4 parameter_projections=0 address_values=5\nunresolved indirect call in __vfs_setxattr_noperm: i32 (ptr, ptr, ptr, ptr, ptr, ptr, i64, i32) struct xattr_handler.set btf_prototype_mismatch call_prototype_mismatch unattributed_memory_writes line=223\nLLVM ERROR: unresolved indirect call target set before BPF code generation\n{\""functions\"":0,\""wide_products\"":0,\""wide_shifts\"":0}\n{\""call_parameters\"":2,\""container_relations\"":0,\""field_accesses\"":5,\""fixed_memory_equalities\"":0,\""forward_enums\"":0,\""global_storage_roots\"":0,\""import_prototypes\"":24,\""integer_pointer_values\"":1,\""koperation_pointer_results\"":0,\""loop_pointer_values\"":0,\""pointer_exchanges\"":0,\""pointer_values\"":10,\""prototypes\"":1,\""read_chain_loads\"":0,\""same_object_pointer_differences\"":0,\""typed_object_parameters\"":0,\""unused_pointer_operands\"":0,\""user_address_copies\"":0}\n"", ""compiled"": false, ""input_sha256"": ""aab3f6698da8f8b5995bfed764af015715356173c98d4abc47368eeab0d842cb""}"
+v-memory-inline-attribute-20261011/scoped-lower.log,4,json_log_field,arm,candidate
+v-memory-inline-attribute-20261011/scoped-lower.log,4,json_log_field,function,__vfs_setxattr_noperm
+v-memory-inline-attribute-20261011/scoped-lower.log,4,json_log_field,stage,types
+v-memory-inline-attribute-20261011/scoped-lower.log,4,json_log_field,message,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+pointer_result_abi xattr_resolve_name
+pointer_result_abi bad_inode_lookup
+pointer_result_abi bad_inode_get_link
+pointer_result_abi bad_inode_get_acl
+pointer_result_abi bad_inode_mkdir
+ADDRESS_VALUE_ARGUMENTS strncmp arguments=2 unused=0 read=2
+ADDRESS_VALUE_ARGUMENTS strcmp arguments=2 unused=0 read=2
+ADDRESS_VALUE_ARGUMENTS xattr_resolve_name arguments=1 unused=0 read=1
+SCALAR_ARG_PACKETS functions=4 calls=4 parameter_projections=0 address_values=5
+unresolved indirect call in __vfs_setxattr_noperm: i32 (ptr, ptr, ptr, ptr, ptr, ptr, i64, i32) struct xattr_handler.set btf_prototype_mismatch call_prototype_mismatch unattributed_memory_writes line=223
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""call_parameters"":2,""container_relations"":0,""field_accesses"":5,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":24,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":10,""prototypes"":1,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+v-memory-inline-attribute-20261011/scoped-lower.log,4,json_log_field,compiled,false
+v-memory-inline-attribute-20261011/scoped-lower.log,4,json_log_field,input_sha256,aab3f6698da8f8b5995bfed764af015715356173c98d4abc47368eeab0d842cb
+v-memory-inline-attribute-20261011/scoped-lower.log,4,field,lowered,0
+v-memory-inline-attribute-20261011/scoped-lower.log,4,field,functions,0
+v-memory-inline-attribute-20261011/scoped-lower.log,4,field,scratch_bytes,0\npointer_result_abi
+v-memory-inline-attribute-20261011/scoped-lower.log,4,field,arguments,2
+v-memory-inline-attribute-20261011/scoped-lower.log,4,field,unused,0
+v-memory-inline-attribute-20261011/scoped-lower.log,4,field,read,2\nADDRESS_VALUE_ARGUMENTS
+v-memory-inline-attribute-20261011/scoped-lower.log,4,field,arguments,2
+v-memory-inline-attribute-20261011/scoped-lower.log,4,field,unused,0
+v-memory-inline-attribute-20261011/scoped-lower.log,4,field,read,2\nADDRESS_VALUE_ARGUMENTS
+v-memory-inline-attribute-20261011/scoped-lower.log,4,field,arguments,1
+v-memory-inline-attribute-20261011/scoped-lower.log,4,field,unused,0
+v-memory-inline-attribute-20261011/scoped-lower.log,4,field,read,1\nSCALAR_ARG_PACKETS
+v-memory-inline-attribute-20261011/scoped-lower.log,4,field,functions,4
+v-memory-inline-attribute-20261011/scoped-lower.log,4,field,calls,4
+v-memory-inline-attribute-20261011/scoped-lower.log,4,field,parameter_projections,0
+v-memory-inline-attribute-20261011/scoped-lower.log,4,field,address_values,5\nunresolved
+v-memory-inline-attribute-20261011/scoped-lower.log,4,field,line,223\nLLVM
+v-memory-inline-attribute-20261011/source-extract.json,0,json,argv.length,13
+v-memory-inline-attribute-20261011/source-extract.json,0,json,argv[0],.build/wk-whole-kernel/20261011T052645Z/linker
+v-memory-inline-attribute-20261011/source-extract.json,0,json,argv[1],--input
+v-memory-inline-attribute-20261011/source-extract.json,0,json,argv[2],.build/wk-whole-kernel/20261011T052645Z/prepared/linked.bc
+v-memory-inline-attribute-20261011/source-extract.json,0,json,argv[3],--members
+v-memory-inline-attribute-20261011/source-extract.json,0,json,argv[4],results/v-memory-inline-attribute-20261011/members.txt
+v-memory-inline-attribute-20261011/source-extract.json,0,json,argv[5],--entry
+v-memory-inline-attribute-20261011/source-extract.json,0,json,argv[6],update_iter
+v-memory-inline-attribute-20261011/source-extract.json,0,json,argv[7],--entry
+v-memory-inline-attribute-20261011/source-extract.json,0,json,argv[8],__vfs_setxattr_noperm
+v-memory-inline-attribute-20261011/source-extract.json,0,json,argv[9],--out
+v-memory-inline-attribute-20261011/source-extract.json,0,json,argv[10],.build/v-memory-inline-attribute-20261011/source.bc
+v-memory-inline-attribute-20261011/source-extract.json,0,json,argv[11],--graph
+v-memory-inline-attribute-20261011/source-extract.json,0,json,argv[12],results/v-memory-inline-attribute-20261011/source-graph.tsv
+v-memory-inline-attribute-20261011/source-extract.json,0,json,rc,0
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,rows,19
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,columns.length,3
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,columns[0],caller
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,columns[1],callee
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,columns[2],kind
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,malformed_rows,0
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,header_recognized,true
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,preface.length,0
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,schema_known,true
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,schema_source,named header
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,counts.kind.compiled_direct,2
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,counts.kind.import_boundary,12
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,counts.kind.indirect_or_machine,5
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,outcomes.length,0
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows.length,19
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[0].length,3
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[0][0],update_iter
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[0][1],ftrace_mod_get_kallsym
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[0][2],compiled_direct
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[1].length,3
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[1][0],update_iter
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[1][1],sized_strscpy
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[1][2],import_boundary
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[2].length,3
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[2][0],update_iter
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[2][1],bpf_get_kallsym
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[2][2],import_boundary
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[3].length,3
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[3][0],update_iter
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[3][1],sized_strscpy
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[3][2],import_boundary
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[4].length,3
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[4][0],update_iter
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[4][1],get_symbol_offset
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[4][2],import_boundary
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[5].length,3
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[5][0],update_iter
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[5][1],kallsyms_expand_symbol
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[5][2],import_boundary
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[6].length,3
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[6][0],ftrace_mod_get_kallsym
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[6][1],?
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[6][2],indirect_or_machine
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[7].length,3
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[7][0],ftrace_mod_get_kallsym
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[7][1],?
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[7][2],indirect_or_machine
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[8].length,3
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[8][0],ftrace_mod_get_kallsym
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[8][1],sized_strscpy
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[8][2],import_boundary
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[9].length,3
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[9][0],ftrace_mod_get_kallsym
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[9][1],sized_strscpy
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[9][2],import_boundary
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[10].length,3
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[10][0],ftrace_mod_get_kallsym
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[10][1],?
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[10][2],indirect_or_machine
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[11].length,3
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[11][0],ftrace_mod_get_kallsym
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[11][1],?
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[11][2],indirect_or_machine
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[12].length,3
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[12][0],ftrace_mod_get_kallsym
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[12][1],preempt_schedule_thunk
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[12][2],import_boundary
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[13].length,3
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[13][0],__vfs_setxattr_noperm
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[13][1],strncmp
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[13][2],import_boundary
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[14].length,3
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[14][0],__vfs_setxattr_noperm
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[14][1],__vfs_setxattr
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[14][2],compiled_direct
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[15].length,3
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[15][0],__vfs_setxattr
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[15][1],strcmp
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[15][2],import_boundary
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[16].length,3
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[16][0],__vfs_setxattr
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[16][1],strcmp
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[16][2],import_boundary
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[17].length,3
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[17][0],__vfs_setxattr
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[17][1],xattr_resolve_name
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[17][2],import_boundary
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[18].length,3
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[18][0],__vfs_setxattr
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[18][1],?
+v-memory-inline-attribute-20261011/source-graph.tsv,0,json,small_rows[18][2],indirect_or_machine
+v-memory-inline-attribute-20261011/source.json,0,json,base,53a632ff98dae9c77275a920c94f3b1ff9725496
+v-memory-inline-attribute-20261011/source.json,0,json,shared_prepared_reference,.build/wk-whole-kernel/20261011T052645Z/prepared/linked.bc
+v-memory-inline-attribute-20261011/source.json,0,json,WK_run,20261011T020934Z
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,regular_files,932
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,member_bytes,87824930
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,extensions..so,27
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,extensions..bc,18
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,extensions.[no suffix],9
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,extensions..c,93
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,extensions..o,3
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,extensions..cpp,134
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,extensions..py,290
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,extensions..json,18
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,extensions..log,65
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,extensions..gz,30
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,extensions..h,158
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,extensions..patch,1
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,extensions..md,13
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,extensions..sh,19
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,extensions..ll,27
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,extensions..lds,1
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,extensions..tsv,6
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,extensions..S,18
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,extensions..cc,1
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,extensions..txt,1
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,27
+v-memory-inline-attribute-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,3
