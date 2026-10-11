@@ -1,0 +1,4 @@
+run,mode,status,trials,source_entries,writes,reads,claims,prefix_calls,prefix_applied,prefix_skipped,suffix_applied,wrong_counter_histories,build_rc,controller_rc,errors
+proto-migration-prefix-reentry-20261011-01,host,build_failed_missing_helper_header,0,0,0,0,0,0,0,0,0,0,1,,1
+proto-migration-prefix-reentry-20261011-02,native,completed_and_extracted,64,544,128,192,96,80,64,16,48,16,0,0,0
+proto-migration-prefix-reentry-20261011-02,compiled,completed_and_extracted,64,544,128,192,96,80,64,16,48,16,0,0,0
