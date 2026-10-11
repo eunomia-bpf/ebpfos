@@ -1,6 +1,6 @@
 # Whole-image compiler batch
 
-This is a retained report snapshot. Current whole-image admission is tracked by [WK](STATUS.md); earlier pilot, fixture or native-route results do not establish end-state closure coverage.
+Current whole-image admission and the sole controller's active snapshot are tracked by [WK](STATUS.md). The runbook below describes the measurement loop; historical pilot, fixture and native-route results retain their recorded scopes.
 
 ## Recorded result
 
@@ -92,6 +92,22 @@ pass/binary/settings prefix; an early failure can survive an unrelated later
 pass change. Missing/damaged outputs and transient failures fall back to the
 ordinary stage caches. This is offline experiment reuse, not a runtime cache.
 
+Successful memory-lowering prefixes retain their actual IR and original stage
+logs. If only a later pass changes, compilation resumes from that validated
+prefix; earlier-pass, input or context changes miss. Damaged prefix outputs
+fall back to real-unit compilation. The [prefix control and CSV](../../docs/history/wk-runs/wk-lowering-prefix-20261011T0601.md)
+measure selected host restoration costs, separately from the changed pass.
+Generated compiler output also reuses validated gzip payloads ([control/CSV](../../docs/history/wk-runs/wk-compiler-output-pack-20261011.md)).
+Warm leaf preparation reuses the actual ELF undefined-symbol query, keyed by
+complete object, tool and compiler context ([control/CSV](../../docs/history/wk-runs/wk-leaf-symbol-cache-20261011.md));
+source-call closure alone does not establish that data bindings are available.
+
+The [081925 descriptor baseline startup and CSV](../../docs/history/wk-runs/wk-20261011T081925Z-start.md)
+confirm adoption of these three changes. Its queued single-plugin replay
+measures the complete incremental rerun after prefix population, including
+reporting/audit/publication. The latest completed replay is **34.37 minutes**
+([analysis/CSV](../../docs/history/wk-runs/wk-20261011T045218Z.md)); the minutes target remains unmet.
+
 Load preparation shares immutable source closures among mutually recursive
 functions. It retains every source member, unavailable callee and indirect
 edge, while avoiding repeated walks through the same recursive group. It
@@ -118,9 +134,12 @@ snapshot and changes only the requested plugin.
 
 ## Open problems and evidence
 
-After U lands the approved generic typed-pointer-store rule and publishes its
-decisive control, select its completed L1 build with the same configuration and
-unchanged verifier limits. Keep one audited canonical stock arm and run:
+The [first paired stock/L1 result and CSV](../../docs/history/wk-runs/wk-l1-delta-20261011T003008Z.md)
+are published: compiled **+263**, own-body admitted **+25**, closure-complete
+**+17**, with every named gain/loss retained. Both arms use the same
+configuration and verifier limits. This is a combined image/BTF delta,
+including other L1 additions; all-eBPF boot/BusyBox remains untested.
+The paired invocation, with an already audited stock arm, is:
 
 ```sh
 python3 experiments/wk-whole-kernel/run.py --kernel-build L1_BUILD \
@@ -135,14 +154,13 @@ with both original verdicts in `kernel-comparison-functions.jsonl.gz` and
 both-arm analysis/CSV beside the L1 run's history record. Subsequent watch
 rounds use current compiler changes on L1. This measures the image/BTF delta,
 including other L1 additions, rather than isolating the typed-store rule.
-The corrected generic rule is pushed as kernel `094d11884`. WK's
-[clean committed-image build and CSV](../../docs/history/wk-runs/wk-typed-store-image-094d11884.md)
-retain the unchanged canonical configuration and limits, excluding U's private
-execution fixture. Its request switches the sole controller at the current
-stock arm's completed audit boundary. The paired result remains pending;
-host build/report controls supply no L1 admission claim. Reports retain their
-actual image in the rerun command, so later L1 compiler-change rounds keep
-that verifier rather than silently selecting canonical stock.
+The sole controller subsequently adopted the verified [a79e8e343 descriptor
+image and CSV](../../docs/history/wk-runs/wk-typed-store-image-a79e8e343.md),
+with 46 generic operations and unchanged configuration/limits. Descriptor
+refreshes require fresh matching BTF compilation and verdicts; old numeric
+KOperation bindings are not relabeled. Reports retain the actual image in
+their rerun command. The initial paired result remains distinct from later
+compiler/descriptor deltas.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
