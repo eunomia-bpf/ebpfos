@@ -17,3 +17,5 @@ initial,native_oracle_names,duplicate_symbols,2,kernel-build.log
 initial,premature_native_guest,image3_no_cases,0,family/native-kvm.log
 identity,image_sha256,e2c26560980f633693bbb0094d4d6186a5a4b1a4f96293775387a297cecd856e,2872320,source-base.json
 publication,rebound_matches_guest_object,byte_equal,1,rebound-equality.json
+publication,runner_syntax,initial_failure,1,runner-syntax-initial.log
+publication,runner_syntax_and_actual_warning_assertion,repaired,0,runner-correction-check.json

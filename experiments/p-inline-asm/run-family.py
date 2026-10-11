@@ -464,8 +464,8 @@ try:
                 raise RuntimeError('unchecked RDMSR source invariant failed; raw retained')
         for mode in ('native','bpf'):
             kernel_log=(out/(mode+'-kernel.log')).read_text()
-            if kernel_log.count('unchecked MSR access error: RDMSR')!=1 or
-                    'unchecked MSR access error: RDMSR from 0xdeadbeef ' not in kernel_log or 'Call Trace:' not in kernel_log:
+            if (kernel_log.count('unchecked MSR access error: RDMSR')!=1 or
+                    'unchecked MSR access error: RDMSR from 0xdeadbeef ' not in kernel_log or 'Call Trace:' not in kernel_log):
                 raise RuntimeError('unchecked RDMSR shared warning/stack observation failed; raw retained')
     if args.family=='memory-compare':
         for line in native:

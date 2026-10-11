@@ -209,3 +209,10 @@ LF extraction preserves all **4,552** parsed records; only the two repaired
 publication paths are restaged after checking the existing explicit index.
 Raw `results/u-pair-progress-20261011/publication-crlf.csv.gz` and
 `publication-whitespace-refusal.log.gz` retain the original extract and refusal.
+
+The [RDMSR step/CSV](../../experiments/p-asm-files/rdmsr-unchecked-20261011.md)
+repeats the failure-stop trap: an unparenthesized multiline runner assertion
+fails `py_compile`, but the enclosing shell continues into publication
+`84dc44052`. A forward fix preserves the actual KVM evidence, passes parsing
+and executes the exact warning assertion on both saved logs. Raw failure and
+correction checks remain under `results/p-rdmsr-unchecked-20261011/`.
