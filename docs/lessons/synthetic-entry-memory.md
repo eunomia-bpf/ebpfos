@@ -29,3 +29,16 @@ Keeping a private callee static can retain caller facts that independent global 
 Record which inputs reach the checked root and which source caller would supply them. Distinguish scalar NULL, bounded fixture memory and live source objects; inspect every loaded pointer edge. Report emission, synthetic admission and source execution separately.
 
 Inspect the final BTF linkage and each actual verifier path before attributing a rejection to object size. Keep a global nullable-parameter stop separate from a static nested-pointer stop, and require the nested pointer's real producer rather than inferring it from the outer allocation. [Retained paired comparison](../history/toolchain-before-end-state/orphaned-bindings/p-entry-root/timer-linkage.md).
+
+## String fixture extent recurrence, 2026-10-11
+
+The [string-step prototype](../../experiments/proto/strcmp-verified-steps/analysis.md)
+retains `results/proto-strcmp-verified-steps-20261011-01/`: all compared scalar
+results match, but two input-byte checks fail because an 8,192-byte string
+plus NUL overlaps the next 8,192-byte fixture slot. The controller returns 6.
+The `-02` retry keeps the strings plus terminators within their slots and
+checks capacity before copying; all 748 separate-native/JIT comparisons and
+input checks pass with unchanged program objects. Fixture extents must include
+terminators. These diagnostic nofault reads still do not establish the actual
+Linux string pointer/lifetime contract; matching results alone did not detect
+the overwrite.

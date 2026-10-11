@@ -210,8 +210,11 @@ publish retained separate native/stock-JIT KVM: the original rejects at 8,193
 pending jumps; one-/four-/sixteen-call steps load and all 1,632 completed
 comparisons match. Four-/sixteen-call groups verify independently. A 264-byte
 record retains source progress; diagnostic nofault reads and userspace re-entry
-leave typed pointer and compiled-runtime admission open. Next: the next ranked
-unmeasured core loop, `strcmp`; no whole-image gain claimed.
+leave typed pointer and compiled-runtime admission open. The next-ranked
+[string comparison](../experiments/proto/strcmp-verified-steps/README.md)
+also admits a generic backedge cut: all 748 separate-native/JIT comparisons
+match through 8,191 bytes, with a 160-byte record. The first fixture-overlap
+failure is retained and repaired. No whole-image gain claimed.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

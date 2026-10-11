@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,record_bytes,processed,limit,total_states,peak_states,max_states_per_insn,independent_group,cases,pending,calls,errors,rejection,raw
+0,-22,0,0,0,151,1000000,12,12,2,0,0,0,0,0,infinite loop at insn 20,results/proto-strcmp-verified-steps-20261011-02
+1,0,97,541,160,142,1000000,11,11,1,0,374,214582,215704,0,,results/proto-strcmp-verified-steps-20261011-02
+16,0,160,826,160,2010,1000000,146,146,3,1,374,13232,14354,0,,results/proto-strcmp-verified-steps-20261011-02
