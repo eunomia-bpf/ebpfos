@@ -85,3 +85,5 @@ Measure actual emitted stack size after optimization, not source local size or a
 ## Related lessons
 
 [bpf call abi](bpf-call-abi.md), [loop scalar range](loop-scalar-range.md), [configured machine features](configured-machine-features.md), [caller/PHI frame bounds](assembly-frame-bounds-need-path-and-phi-correlations.md).
+
+The [private-frame column trial](../history/data/p-private-frame-columns-20261010.md) reduces selected SHA RORX source storage while both frozen compiler arms still fail the stock-sized backend frame limit. Its pre-layout objects and spill counts are host diagnostics, not final admitted stack sizes or execution. Partitioning private storage can expose words for optimization but leaves register pressure and spills; a smaller source allocation alone does not establish successful BPF code generation. The trial retains no product rule or KVM result and does not use the diagnostic's suggestion to raise the stack budget.

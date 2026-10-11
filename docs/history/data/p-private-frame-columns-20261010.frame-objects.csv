@@ -1,0 +1,12 @@
+arm,name,bytes
+baseline,pshufb.data,32
+baseline,pshufb.mask,32
+baseline,pshufb.output,32
+baseline,native.local.frame,536
+columns32,pshufb.data,32
+columns32,pshufb.mask,32
+columns32,pshufb.output,32
+columns32,frame.column4,64
+columns32,frame.column5,64
+columns32,frame.column6,64
+columns32,frame.column7,64

@@ -81,3 +81,5 @@ a GEP type name. The actual hlist store is a counterexample to that shortcut.
 [debug type comparison](cloned-debug-prototype-identity.md).
 
 [BTF member numbers and offsets](llvm-btf-member-index-mismatch.md).
+
+The [debug-type follow-up](../history/data/proto-debug-list-tree-field-identity-20261010.md) retains interrupted host attempts separately. Partial dominating source-debug claims recover some hlist identities where equal-layout LLVM names differ, and identify an out-of-target hlist_bl_node. One analyzer is explicitly stopped; another session disappears without an exit record. Those candidate rows neither complete selected coverage nor grant pointer validity or write authority. Source-debug recovery must preserve inline-frame scope, ambiguous/unavailable identities and incomplete execution separately from byte layout.
