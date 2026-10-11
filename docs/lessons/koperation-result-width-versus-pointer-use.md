@@ -23,3 +23,15 @@ The old packer excluded the enumerated void/narrow result shapes. Today's [Desig
 ## Notice it early
 
 Inspect the producer's actual result type before following its return-register uses. Compare no-result operations, narrow scalars, pointer-sized scalars, pointers and aggregates containing either kind; distinguish a loaded numeric offset added to an independent pointer from a pointer reload. These are proposed controls based on the filter, not tests executed in that commit. [Result filter](https://github.com/eunomia-bpf/ebpfos/commit/86e274856d7ae6a9e36276154e5f0df01d6f7e8f), [independent-pointer offset lesson](loaded-offset-versus-pointer-value.md).
+
+## Argument-free emitter result shape, 2026-10-11
+
+The [withheld per-CPU read check/CSV](../../experiments/sc-static-calls/CPU-READ-STAGE-20261011.md)
+initially casts an argument-free emitted result to `ExtractValueInst`; the
+frozen native-record control aborts at LLVM's cast assertion. The emitter in
+`plan/koperation_emitter.h` returns the direct `CallInst` when arguments are
+empty, and an extract of the aggregate when arguments exist. Correcting that
+shape preserves the actual result and passes the existing compiler controls.
+Raw `results/sc-cpu-read-effects-20261011.tar.gz` retains the failed and
+corrected sources/logs. This is a host assertion and toolchain fact, with no
+pointer authority, native Linux execution or admission claim.

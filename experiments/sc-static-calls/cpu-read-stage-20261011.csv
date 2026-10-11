@@ -1,0 +1,16 @@
+stage,function,baseline_writers,candidate_writers,writers_removed,read_operations,LLVM_verified,newly_admitted
+binding-input,__schedule,34,34,0,0,yes,not_measured
+binding-input,__mutex_lock,49,49,0,0,yes,not_measured
+binding-input,ktime_get_with_offset,1,1,0,0,yes,not_measured
+binding-input,trace_buffer_unlock_commit_regs,18,18,0,0,yes,not_measured
+binding-input,handle_mm_fault,119,119,0,0,yes,not_measured
+binding-only,__schedule,34,34,0,0,yes,not_measured
+binding-only,__mutex_lock,49,49,0,0,yes,not_measured
+binding-only,ktime_get_with_offset,1,1,0,0,yes,not_measured
+binding-only,trace_buffer_unlock_commit_regs,18,18,0,0,yes,not_measured
+binding-only,handle_mm_fault,119,119,0,0,yes,not_measured
+after-MC,__schedule,54,49,5,5,yes,not_measured
+after-MC,__mutex_lock,87,87,0,0,yes,not_measured
+after-MC,ktime_get_with_offset,6,6,0,0,yes,not_measured
+after-MC,trace_buffer_unlock_commit_regs,26,22,4,4,yes,not_measured
+after-MC,handle_mm_fault,213,213,0,0,yes,not_measured

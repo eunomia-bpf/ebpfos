@@ -49,6 +49,13 @@ incorporating each current function repaired the diagnostic before its
 successful twelve-body query. The raw archive preserves the failed source,
 compiler diagnostic and completed rebuild; this adds no product rule.
 
+The [per-CPU read diagnostic/CSV](../../experiments/sc-static-calls/CPU-READ-STAGE-20261011.md)
+also failed before its query: `IRReader.h` leaves `llvm::Module` incomplete,
+so iteration and the parsed module's `unique_ptr` destruction require an
+explicit `llvm/IR/Module.h` include. The retained first compiler diagnostic
+and corrected snapshot query are in `results/sc-cpu-read-effects-20261011.tar.gz`;
+no product rule or execution result follows from that rebuild.
+
 When a small query over a large debug-rich module spends time reporting each
 row, inspect the LLVM printing overload and reuse its documented metadata
 storage before blaming source analysis or running a broader image batch.

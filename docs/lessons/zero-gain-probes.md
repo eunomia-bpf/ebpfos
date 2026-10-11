@@ -213,3 +213,15 @@ its counts cannot replace WK's linked-image counts. No compiler control
 fixture, guest or product rule follows. Raw
 `results/sc-core-source-spans-20261011.tar.gz` retains all three outputs and
 LLVM-verification scope; current clock/APIC closure remains pending.
+
+## Effect generation after binding discovery, 2026-10-11
+
+The [per-CPU read check/CSV](../../experiments/sc-static-calls/CPU-READ-STAGE-20261011.md)
+removes nine false writers after per-function MC lowering, but the five saved
+WK binding inputs contain no matching operations and retain identical counts.
+WK's `prepare_call_bindings` precedes that lowering; the later source-effect
+delta cannot establish a target-table gain. The argument-free extension also
+has no scoped coverage. The C++ candidate is withheld, with all variants and
+controls in `results/sc-cpu-read-effects-20261011.tar.gz`. Establish the rule's
+coverage at the consumer's actual stage before treating a later diagnostic
+improvement as whole-image progress. No new KVM or admission result follows.

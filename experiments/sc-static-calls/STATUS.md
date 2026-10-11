@@ -10,6 +10,7 @@ Rule ledger (rule → functions newly admitted → differential test):
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Preserve complete per-CPU read effects | 0 claimed; [candidate withheld](CPU-READ-STAGE-20261011.md): nine later MC writers removed, zero changed sites in five saved WK binding inputs | Five actual CORE bodies LLVM-verified; 11 static/53 indirect compiler groups pass; no KVM |
 | Retain original source variables on per-CPU area operations and validate their exact member offsets before callback-effect discovery | Pending WK; [43 false writers removed across four CORE bodies](CPU-AREA-SOURCE-20261011.md), APIC/clock remain open | Five actual bodies LLVM-verified; source-effect metadata is the only IR difference; compiler controls pass; no KVM |
 | Validate enclosing views and recover source-private caller inputs after hidden-global promotion | 0; [both candidates withheld](CORE-SOURCE-SPANS-20261011.md), all 47 scoped unmatched stores unchanged | Five actual CORE/hub bodies LLVM-verified; no KVM |
 | Consume existing complete per-CPU store/arithmetic footprints using execution descriptors and native source spans | Pending WK; [42 false writers removed across four CORE bodies](CPU-WRITE-EFFECTS-20261011.md), clock/APIC remain open | Five actual bodies LLVM-verified with unchanged printed instructions; existing compiler controls; no KVM |
