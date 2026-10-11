@@ -3,9 +3,13 @@ partial compilation,attempted,13744,functions,progress.json.gz
 partial compilation,compiled,8811,functions,progress.json.gz
 partial compilation,inventory,21330,functions,progress.json.gz
 incomplete run,stock_admission_complete,False,boolean,no summary.json.gz
-partial snapshot,inflight_excluded,0,observation,progress.json.gz
-partial snapshot,completed_cohort,False,observation,progress.json.gz
-partial snapshot,stock_admission_complete,False,observation,progress.json.gz
-partial snapshot,observed_utc,2026-10-11 00:34:03 UTC,observation,progress.json.gz
-current compiler identity,L1 image,2c01257669eaa8e031f08b74790628626bd6a1b57a1f5248620a2f4911e3ca58,image,identity.json.gz
-current compiler identity,source_key,1387cf45dad4327b88bfac331d96ab86626340604fd5bf769bdeb8d4d76b94e6,compiler source,identity.json.gz
+completed compilation only,compiled_originals,14198,functions,compiler-checkpoint.json.gz
+completed compilation only,compiled_auxiliary,234,functions,compiler-checkpoint.json.gz
+completed compilation only,original_denominator,20965,functions,compiler-checkpoint.json.gz
+completed compilation only,compiled_total,14432,functions,compiler-checkpoint.json.gz
+compile cache operation,extraction_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,function_result_reused,21330,operations,compiler-checkpoint.json.gz
+compile cache operation,image/assembly_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,image/bindings_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,image/prepare_executed,1,operations,compiler-checkpoint.json.gz
+compile phase before preparation,cache_elapsed,775.8023716183379,seconds,compiler-checkpoint.json.gz
