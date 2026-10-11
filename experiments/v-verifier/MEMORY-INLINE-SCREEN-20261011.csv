@@ -11,7 +11,7 @@ baseline/update_iter,failure,ftrace_mod_get_kallsym has too many arguments
 baseline/__vfs_setxattr_noperm,stage,codegen
 baseline/__vfs_setxattr_noperm,compiled,0
 baseline/__vfs_setxattr_noperm,input_sha256,197723a7db618e3d68753d060f687a5998a840b30c2f9f9162f7339842ab9992
-baseline/__vfs_setxattr_noperm,failure,ftrace_mod_get_kallsym has too many arguments
+baseline/__vfs_setxattr_noperm,failure,__vfs_setxattr has too many arguments
 candidate/update_iter,stage,codegen
 candidate/update_iter,compiled,0
 candidate/update_iter,input_sha256,91a2076dcb0f83794711848213f879052af2d75336e0fa73b5a498c457fe86f1

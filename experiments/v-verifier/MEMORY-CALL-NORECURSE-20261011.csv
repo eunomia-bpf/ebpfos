@@ -1,0 +1,55 @@
+scope,metric,value
+baseline/sysfs_add_file_mode_ns,source_sha256,1463e5c018bc68f8523f04ad5234cdb23374c4e8a37be69fcb841bbe0fac6f5b
+baseline/sysfs_add_file_mode_ns,stage,codegen
+baseline/sysfs_add_file_mode_ns,object_bytes,0
+baseline/sysfs_add_file_mode_ns,diagnostic,"error: kernel-src/fs/sysfs/file.c:317:7: in function sysfs_add_file_mode_ns i32 (ptr, ptr, ptr, i16, ptr): 0x6334dbe988f0: i64 = GlobalAddress<ptr @__kernfs_create_file> 0, kernel-src/fs/sysfs/file.c:317:7 too many arguments
+
+"
+baseline/sysfs_add_bin_file_mode_ns,source_sha256,9783267c126077499915fb364154c80f53c9b5c4110f257e5e72d37df78b8826
+baseline/sysfs_add_bin_file_mode_ns,stage,codegen
+baseline/sysfs_add_bin_file_mode_ns,object_bytes,0
+baseline/sysfs_add_bin_file_mode_ns,diagnostic,"error: kernel-src/fs/sysfs/file.c:352:7: in function sysfs_add_bin_file_mode_ns i32 (ptr, ptr, ptr, i16, ptr): 0x6081815f42b0: i64 = GlobalAddress<ptr @__kernfs_create_file> 0, kernel-src/fs/sysfs/file.c:352:7 too many arguments
+
+"
+baseline/acpi_run_osc,source_sha256,ea2bd81a765a1786eabb9b1b3992f941863066dff8aec6c1b66bb92521df2d0d
+baseline/acpi_run_osc,stage,codegen
+baseline/acpi_run_osc,object_bytes,0
+baseline/acpi_run_osc,diagnostic,"error: kernel-src/drivers/acpi/bus.c:301:8: in function acpi_run_osc i32 (ptr, ptr): 0x63f36cf0de30: i64 = GlobalAddress<ptr @acpi_eval_osc> 0, kernel-src/drivers/acpi/bus.c:301:8 too many arguments
+
+"
+baseline/acpi_osc_handshake,source_sha256,079eee8e69e05b2f6c1dbb1ab023b7b442273a1685e536dff0d812de00b9c00d
+baseline/acpi_osc_handshake,stage,codegen
+baseline/acpi_osc_handshake,object_bytes,0
+baseline/acpi_osc_handshake,diagnostic,"error: kernel-src/drivers/acpi/bus.c:348:8: in function acpi_osc_handshake i32 (ptr, ptr, ptr, i64): 0x56226ef69840: i64 = GlobalAddress<ptr @acpi_eval_osc> 0, kernel-src/drivers/acpi/bus.c:348:8 too many arguments
+
+"
+candidate/sysfs_add_file_mode_ns,source_sha256,65724951156228b350040f9111170b395354c8c2d0771e7c515313a0bc1d75a1
+candidate/sysfs_add_file_mode_ns,stage,compiled
+candidate/sysfs_add_file_mode_ns,object_bytes,532584
+candidate/sysfs_add_file_mode_ns,diagnostic,
+candidate/sysfs_add_bin_file_mode_ns,source_sha256,c88c32e19eeb6fab2408cce583c2377d3c3b5c8201100c2153af34fa35b36e0d
+candidate/sysfs_add_bin_file_mode_ns,stage,compiled
+candidate/sysfs_add_bin_file_mode_ns,object_bytes,533232
+candidate/sysfs_add_bin_file_mode_ns,diagnostic,
+candidate/acpi_run_osc,source_sha256,fb1af45920a783bd0719063dac2dce14ef3a43961f5899d08d532e3f1ff66f78
+candidate/acpi_run_osc,stage,compiled
+candidate/acpi_run_osc,object_bytes,17536
+candidate/acpi_run_osc,diagnostic,
+candidate/acpi_osc_handshake,source_sha256,d3928c299b36cf4d78de90532868b298927c026285e3aaf39e4c84737439b450
+candidate/acpi_osc_handshake,stage,compiled
+candidate/acpi_osc_handshake,object_bytes,18208
+candidate/acpi_osc_handshake,diagnostic,
+differential,paired_cases,8192
+differential,differences,0
+differential,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+differential,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+differential,plugin_sha256,1b754bab9902749ca1feba7a7ac7ff3ef303e3cf3cda3c5a81fa6190d26195c1
+differential,ordinary_exports_independently_verified,3
+differential,processed_instructions,158
+host,eligibility_controls,14
+decision,whole_image_admission_delta,pending WK
+decision,scoped_Linux_compile_gains,4
+raw,archive_bytes,120013927
+raw,archive_sha256,48187b11dbe789069317c3b6e1736d2ae9d81c2bd054756a8003825ac757a065
+raw,regular_files_read,1058
+raw,manifest_matches,1056

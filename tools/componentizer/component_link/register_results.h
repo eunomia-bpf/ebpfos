@@ -19,8 +19,10 @@ inline bool inlineRegisterBodies(llvm::Module &module, bool memoryInputs) {
     if (!memoryInputs)return function.getReturnType()->isAggregateType();
     // Five memory capabilities leave no register for a scalar tail record.
     // Existing value/unused descriptions are transported by the scalar ABI.
-    if (function.arg_size()<=5 || !function.hasFnAttribute(Attribute::NoRecurse) ||
-        function.size()>16)return false;
+    // LLVM's norecurse fact can be absent on small helpers calling ordinary
+    // kernel exports. Check the selected call graph below instead of requiring
+    // that optimization fact; every remaining call still needs verification.
+    if (function.arg_size()<=5 || function.size()>16)return false;
     unsigned pointers=0, operations=0;
     for (Argument &argument:function.args()) {
       if (argument.hasByValAttr() || argument.hasStructRetAttr() ||

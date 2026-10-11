@@ -18,9 +18,10 @@ def main():
     signature='ptr %a,ptr %b,ptr %c,ptr %d,ptr %e,i64 %seed,i64 %flags'
     actual='ptr @a,ptr @b,ptr @c,ptr @d,ptr @e,i64 %seed,i64 7'
     for name in ('normal','weak','preemptable','escaped','optnone','binding',
-                 'musttail','large','assembly','four-capabilities','no-norecurse','open-leaf'):
+                 'musttail','large','assembly','four-capabilities','no-norecurse','open-leaf',
+                 'self-recursive','mutual-recursive'):
         linkage='weak dso_local' if name=='weak' else '' if name=='preemptable' else 'dso_local'
-        attrs='noinline' + ('' if name=='no-norecurse' else ' norecurse') + (' optnone' if name=='optnone' else '')
+        attrs='noinline' + ('' if name in ('no-norecurse','self-recursive','mutual-recursive') else ' norecurse') + (' optnone' if name=='optnone' else '')
         extra='@escape=global ptr @apply\n' if name=='escaped' else 'declare i64 @open_leaf(i64)\n' if name=='open-leaf' else ''
         body='%v=load volatile i64,ptr %a\n'
         body+=''.join(f'%read{n}=load volatile i64,ptr %{n}\n' for n in 'bcd')
@@ -29,11 +30,16 @@ def main():
         if name=='large':body+=''.join(f'%extra{i}=add i64 %seed,{i}\n' for i in range(140))
         if name=='assembly':body+='call void asm sideeffect "nop", ""()\n'
         if name=='open-leaf':body+='%leaf=call i64 @open_leaf(i64 %seed)\n'
+        if name in ('self-recursive','mutual-recursive'):
+            target='apply' if name=='self-recursive' else 'other'
+            body+=f'%recursive=call i64 @{target}({signature})\n'
         body+='ret i64 %next\n'
         formals=signature.replace('ptr %e','ptr "ebpfos.address.value"="i64" %e') if name=='four-capabilities' else signature
         ir='target datalayout="e-m:e-p:64:64-i64:64-n32:64-S128"\n'
         ir+=''.join(f'@{n}=global i64 0,align 8\n' for n in 'abcde')+extra
         ir+=f'define {linkage} i64 @apply({formals}) {attrs} !ebpfos.source.write.fields !0 !ebpfos.source.write.ranges !1 !ebpfos.source.write.globals !2 !ebpfos.source.write.bitfields !3 {{\n{body}}}\n'
+        if name=='mutual-recursive':
+            ir+=f'define dso_local i64 @other({signature}) noinline {{\n{body.replace("@other(","@apply(")}}}\n'
         entry_formals=signature if name=='musttail' else 'i64 %seed'
         call_actual=signature if name=='musttail' else actual
         binding=', !ebpfos.binding !0' if name=='binding' else ''
@@ -44,7 +50,7 @@ def main():
         prepared=a.out/(name+'-prepared');run(name+'-prepare',[a.units.resolve(),'--prepare','--input',source,'--out',prepared])
         text=run(name+'-ir',['llvm-dis-18',prepared/'linked.bc','-o','-'])
         entry=re.search(r'(?ms)^define[^\n]*@entry\([^\n]*\n(.*?)^}',text)[1]
-        wanted=name in ('normal','open-leaf')
+        wanted=name in ('normal','open-leaf','no-norecurse')
         assert ('call i64 @apply(' not in entry)==wanted,(name,entry)
         assert re.search(r'^define[^\n]*@apply\(',text,re.M),name
         if wanted:

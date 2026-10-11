@@ -133,6 +133,16 @@ effects. The generic control matches 8,192 separate native/eBPF pairs, which
 does not close those source obligations. The compiler candidate is withheld;
 raw `results/v-memory-inline-attribute-20261011.tar.gz` retains both arms.
 
+The [follow-up caller check and CSV](../../experiments/v-verifier/MEMORY-CALL-NORECURSE-20261011.md)
+finds two small helpers actually excluded by that optimization fact:
+`__kernfs_create_file` and `acpi_eval_osc`. Their four sysfs/ACPI callers
+reproduce argument-count errors in the baseline and compile with the same
+candidate. Fourteen eligibility controls retain recursion and open edges;
+a fresh 8,192-pair KVM comparison matches. The rule now ships for WK to
+measure; neither the earlier two failed callers nor these four compilation
+gains establish an image-wide admission delta. Raw:
+`results/v-memory-inline-callers-20261011.tar.gz`.
+
 The [core atomic-result screen](../../experiments/sc-static-calls/CORE-ATOMIC-SOURCES-20261011.md)
 checks twelve highly reached CORE bodies before implementing pointer-result
 recovery. Across 71 decoded read/write sites, neither an actual BTF pointer
