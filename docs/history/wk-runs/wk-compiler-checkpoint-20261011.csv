@@ -20,3 +20,14 @@ host checkpoint control,initial_host_tests_passed,179,checkpoint-control/control
 host checkpoint control,initial_host_suite_seconds,3.231,checkpoint-control/control.json.gz
 host checkpoint control,final_host_controls_utc,2026-10-11T08:42:02.999642+00:00,checkpoint-control/control.json.gz
 schema readback,run_field_present,False,checkpoint-control/schema-readback.json.gz
+observer startup,observed_utc,2026-10-11T08:44:11.855048+00:00,checkpoint-control/observer-startup.json.gz
+observer startup,observer_pid,3636165,checkpoint-control/observer-startup.json.gz
+observer startup,observer_argv,/usr/bin/python3 /workspaces/repository/.build/wk-whole-kernel/checkpoint-observer-081925.py ,checkpoint-control/observer-startup.json.gz
+observer startup,controller_pid,2549854,checkpoint-control/observer-startup.json.gz
+observer startup,controller_argv,/usr/bin/python3 /workspaces/repository/experiments/wk-whole-kernel/run.py --jobs 16 --batch-size 128 --watch --kernel-build /workspaces/repository/.build/wk-typed-store-a79e8e343/image --load-jobs 6 ,checkpoint-control/observer-startup.json.gz
+observer startup,state,waiting for joined compiler ZIP,checkpoint-control/observer-startup.json.gz
+observer startup,new_compiler_calls,0,checkpoint-control/observer-startup.json.gz
+observer startup,new_KVM_calls,0,checkpoint-control/observer-startup.json.gz
+observer startup,implementation_commit,1ac517c35,checkpoint-control/observer-startup.json.gz
+observer startup,parent,results/wk-20261011T081925Z,checkpoint-control/observer-startup.json.gz
+observer startup,full_compiler_checkpoint,False,checkpoint-control/observer-startup.json.gz
