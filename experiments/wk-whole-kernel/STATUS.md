@@ -1,5 +1,17 @@
 # Whole-image batch
 
+<!-- WK HUB BOARD -->
+| Hub | Compiled | Own body | Current blocking reason | Owner |
+|---|---|---|---|---|
+| `_copy_from_user` | no | not compiled | inline asm: STAC | P |
+| `copy_from_kernel_nofault` | yes | not checked | linked preparation: typed CPU/context storage | V (U storage) |
+| `__ebpfos_bound_apic_call_read` | no | not compiled | binding unavailable: unknown updates/writers; nullable | SC |
+| `__ebpfos_bound_apic_call_write` | no | not compiled | binding unavailable: unknown updates/writers; nullable | SC |
+| `__mod_zone_page_state` | no | not compiled | inline asm: segmented MOV8rm / CPU storage | U |
+| `_prb_read_valid` | yes | not checked | linked preparation: typed CPU/context storage | U |
+Frozen WK `210138` baseline; [hub evidence/CSV](../../docs/history/wk-runs/wk-20261011T210138Z-hub-board-baseline.md). Pushed-rule checks run separately; full batch continues.
+<!-- END WK HUB BOARD -->
+
 Last completed run: compiled **17638/20,965**; own-body admitted **3012/20,965**; closure-complete **2784/20,965**. All-eBPF boot/BusyBox untested.
 
 Compiler/image-context delta versus `wk-20261011T145603Z`: compiled +13 (13 gained/0 lost); own-body admitted +34 (34 gained/0 lost); closure-complete +31 (31 gained/0 lost). Canonical IR/source BTF match; verifier context changed. No isolated compiler-rule or kernel-effect attribution. [Named delta/CSV](../../docs/history/wk-runs/wk-20261011T175901Z-completed-name-delta.md): only `amd_fill_cpuid4_info` admits/closes among the 13 new emissions. Other own gains recover 23 rejected and ten previously unchecked bodies; `ct_kernel_enter`, `ct_nmi_enter`, `ct_nmi_exit` remain admitted without closure.
@@ -19,16 +31,6 @@ Cold context population: 176.09 minutes before reporting/audit; **181.88 minutes
 | loop_bound: infinite loop detected at insn # | 193 | U |
 | inline assembly: opcode=STAC; effect instruction requires its lowering: STAC | 150 | P |
 | pointer_provenance: # invalid mem access 'scalar' | 128 | V |
-| btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 113 | V |
-| inline assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2 | 97 | P |
-| pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first | 97 | V |
-| inline assembly: opcode=CLI; effect instruction requires its lowering: CLI | 86 | P |
-| other: pointer store: destination is not writable | 85 | V |
-| inline assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI | 70 | V |
-| verifier_limit: BPF program is too large. Processed # insn | 70 | U |
-| inline assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2 | 62 | P |
-| return_abi: At subprogram exit the register # is not a scalar value (map_value) | 54 | V |
-| offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed | 52 | V |
 | codegen: unimplemented opcode | 0 | U |
 
 Blocking callees and extern bindings ranked by compiled functions blocked (overlapping sets): `_copy_from_user` 12656 (not compiled, P); `copy_from_kernel_nofault` 12631 (not compiled, V); `__ebpfos_bound_apic_call_read` 12629 (unavailable body or binding, SC); `__ebpfos_bound_apic_call_write` 12628 (unavailable body or binding, SC); `__mod_zone_page_state` 12625 (not compiled, U). Unresolved extern bindings to compiled functions (SC): `strlen` 1.

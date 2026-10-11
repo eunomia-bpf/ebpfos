@@ -1,0 +1,184 @@
+"""Committed source capture and real offline cache recipe reuse (host controls)."""
+import gzip
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+from cache import Cache
+from hub_sources import Snapshot, build_all, build_sources, normalized_build_recipe, snapshot
+import run
+
+
+class CommittedSources(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.repository = self.root / 'repository'
+        self.repository.mkdir()
+        self.git('init', '-q', '-b', 'main')
+        self.write('tools/componentizer/plan/pass.cpp', '#include "../idioms/rule.h"\n')
+        self.write('tools/componentizer/idioms/rule.h', 'committed header\n')
+        self.write('tools/ownership/btf_model.cpp', 'committed implementation\n')
+        self.write('experiments/wk-whole-kernel/run.py', 'committed runner\n')
+        self.write('experiments/wk-whole-kernel/cache.py', 'committed cache\n')
+        self.write('experiments/p-asm-files/prepare-batch.py', 'committed preparation\n')
+        self.write('tools/componentizer/data.csv', 'not a compiler input\n')
+        self.write('canonical/linked-ir.bc', 'canonical must stay in place\n')
+        self.git('add', '--', 'tools', 'experiments', 'canonical')
+        self.git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid',
+                 'commit', '-qm', 'fixture')
+        self.first = self.git('rev-parse', 'HEAD').strip()
+
+    def git(self, *args):
+        return subprocess.check_output(['git', '-C', str(self.repository), *args], text=True)
+
+    def write(self, name, contents):
+        path = self.repository / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(contents)
+        return path
+
+    def capture(self, revision='HEAD'):
+        return snapshot(self.repository, revision, self.root / 'snapshots')
+
+    def test_ignores_foreign_dirt_and_preserves_committed_relative_includes(self):
+        self.write('tools/componentizer/idioms/rule.h', 'foreign unfinished rule\n')
+        self.write('tools/componentizer/plan/untracked.h', 'foreign untracked rule\n')
+        captured = self.capture()
+        self.assertEqual(captured.revision, self.first)
+        self.assertEqual((captured.root / 'tools/componentizer/plan/../idioms/rule.h').read_text(),
+                         'committed header\n')
+        self.assertEqual(captured.runner.read_text(), 'committed runner\n')
+        self.assertFalse((captured.root / 'tools/componentizer/plan/untracked.h').exists())
+        self.assertFalse((captured.root / 'tools/componentizer/data.csv').exists())
+        self.assertFalse((captured.root / 'canonical').exists())
+        self.assertEqual((captured.root / 'kernel').readlink(), self.repository / 'kernel')
+        self.assertEqual(self.capture(), captured)
+
+    def test_two_revisions_keep_their_sources_and_do_not_overwrite_mutated_private_input(self):
+        old = self.capture()
+        self.write('tools/componentizer/idioms/rule.h', 'new committed rule\n')
+        self.git('add', '--', 'tools/componentizer/idioms/rule.h')
+        self.git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid',
+                 'commit', '-qm', 'new rule')
+        new = self.capture()
+        self.assertNotEqual(old.root, new.root)
+        self.assertEqual((old.root / 'tools/componentizer/idioms/rule.h').read_text(), 'committed header\n')
+        changed = old.root / 'tools/componentizer/idioms/rule.h'
+        changed.write_text('another controller modified this source\n')
+        with self.assertRaisesRegex(ValueError, 'snapshot differs'):
+            self.capture(self.first)
+        self.assertEqual(changed.read_text(), 'another controller modified this source\n')
+
+    def test_git_export_attributes_cannot_rewrite_or_omit_sources(self):
+        self.write('.gitattributes', '*.h export-ignore\n*.cpp export-subst\n')
+        self.write('tools/componentizer/plan/pass.cpp', '$Format:%H$\n')
+        self.git('add', '--', '.gitattributes', 'tools/componentizer/plan/pass.cpp')
+        self.git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid',
+                 'commit', '-qm', 'archive attributes')
+        captured = self.capture()
+        self.assertEqual((captured.root / 'tools/componentizer/plan/pass.cpp').read_text(), '$Format:%H$\n')
+        self.assertEqual((captured.root / 'tools/componentizer/idioms/rule.h').read_text(), 'committed header\n')
+
+
+class PrivateBuildRecipes(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.repository = self.root / 'repository'
+        self.private = self.root / 'private-sources'
+        for root in (self.repository, self.private):
+            (root / 'tools/componentizer/idioms').mkdir(parents=True)
+            (root / 'kernel/tools/lib').mkdir(parents=True)
+            (root / 'tools/componentizer/idioms/pass.cpp').write_bytes(b'committed pass')
+            (root / 'tools/componentizer/idioms/rule.h').write_bytes(b'committed dependency')
+        self.cache = Cache(self.root / 'cache', self.root / 'scope')
+        self.addCleanup(self.cache.close)
+        self.cache.context = {'llvm': 'fixed', 'image': 'fixed', 'libbpf': 'fixed'}
+        self.compiler = self.root / 'fake-clang'
+        self.compiler.write_bytes(b'host test tool identity')
+        self.calls = []
+
+    def invoke(self, argv, log, env=None, timeout=180, input_bytes=None):
+        self.calls.append(list(map(str, argv)))
+        Path(argv[-1]).write_bytes(b'fixture compiler output')
+        run.packed(log, json.dumps({'argv': list(map(str, argv)), 'rc': 0}).encode() + b'\nfixture only')
+        return 0, 'fixture only'
+
+    def command(self, source_root, output):
+        source = source_root / 'tools/componentizer/idioms/pass.cpp'
+        header = source_root / 'tools/componentizer/idioms/rule.h'
+        return run.cached_command('build/pass.so',
+            [self.compiler, '-I', source_root / 'kernel/tools/lib', source, '-o', output],
+            self.root / 'build.log.gz', {str(source): source, str(header): header}, {'binary': output})
+
+    def test_private_paths_hit_existing_recipe_but_changed_actual_header_misses(self):
+        with patch.object(run, 'CACHE', self.cache), patch.object(run, 'invoke', self.invoke):
+            self.command(self.repository, self.root / 'first.so')
+            original = gzip.decompress((self.root / 'build.log.gz').read_bytes())
+            with build_sources(run, Snapshot('fixture', self.private), self.repository):
+                self.command(self.private, self.root / 'second.so')
+                self.assertEqual(len(self.calls), 1)
+                self.assertEqual(gzip.decompress((self.root / 'build.log.gz').read_bytes()), original)
+                (self.private / 'tools/componentizer/idioms/rule.h').write_bytes(b'changed reached header')
+                self.command(self.private, self.root / 'third.so')
+                self.assertEqual(len(self.calls), 2)
+                # Only recipe labels changed: invocation still consumes private bytes.
+                self.assertIn(str(self.private / 'tools/componentizer/idioms/pass.cpp'), self.calls[-1])
+                self.assertNotIn(str(self.repository / 'tools/componentizer/idioms/pass.cpp'), self.calls[-1])
+        self.assertNotIn('command', self.cache.__dict__)
+
+    def test_validation_still_checks_private_dependency_after_label_normalization(self):
+        def changes_header(*args, **kwargs):
+            result = self.invoke(*args, **kwargs)
+            (self.private / 'tools/componentizer/idioms/rule.h').write_bytes(b'changed during compiler invocation')
+            return result
+        with patch.object(run, 'CACHE', self.cache), patch.object(run, 'invoke', changes_header):
+            with build_sources(run, Snapshot('fixture', self.private), self.repository):
+                self.command(self.private, self.root / 'first.so')
+            self.assertEqual(len(list((self.cache.root / 'records').rglob('*.zip'))), 0)
+
+    def test_path_boundaries_nonbuild_receipts_and_context_hashes_are_not_normalized(self):
+        p = str(self.private)
+        recipe = {'kind': 'build/pass', 'argv': [p + '/source', '$INPUT:' + p + '/rule', p + '-other/file'],
+                  'inputs': {p + '/rule': 'actual bytes hash'}, 'context': {'opaque': p},
+                  'binaries': [('clang', 'actual compiler hash')], 'stdin': 'actual stdin hash'}
+        result = normalized_build_recipe(recipe, self.private, self.repository)
+        self.assertEqual(result['argv'][:2], [str(self.repository) + '/source', '$INPUT:' + str(self.repository) + '/rule'])
+        self.assertEqual(result['argv'][2], p + '-other/file')
+        self.assertEqual(result['inputs'], {str(self.repository) + '/rule': 'actual bytes hash'})
+        self.assertEqual(result['context'], recipe['context'])
+        self.assertEqual(result['binaries'], recipe['binaries'])
+        self.assertEqual(recipe['argv'][0], p + '/source')
+        other = dict(recipe, kind='lower/types')
+        self.assertIs(normalized_build_recipe(other, self.private, self.repository), other)
+
+    def test_delegation_restores_globals_and_preexisting_cache_wrapper_on_failure(self):
+        original_command = self.cache.command
+        self.cache.command = lambda *args, **kwargs: original_command(*args, **kwargs)
+        wrapper = self.cache.command
+        runner = SimpleNamespace(ROOT=self.repository, TOOLS=self.repository / 'tools/componentizer',
+                                 HERE=self.repository / 'experiments/wk-whole-kernel', CACHE=self.cache)
+        before = vars(runner).copy()
+        def existing_builder(build, raw, jobs):
+            self.assertEqual(runner.ROOT, self.private)
+            self.assertEqual(runner.TOOLS, self.private / 'tools/componentizer')
+            self.assertEqual(runner.HERE, self.private / 'experiments/wk-whole-kernel')
+            self.assertEqual((build, raw, jobs), ('build', 'raw', 2))
+            raise RuntimeError('existing build failed')
+        runner.build_all = existing_builder
+        with self.assertRaisesRegex(RuntimeError, 'existing build failed'):
+            build_all(runner, Snapshot('fixture', self.private), self.repository, 'build', 'raw', 2)
+        for name, value in before.items():
+            self.assertIs(getattr(runner, name), value)
+        self.assertIs(self.cache.command, wrapper)
+
+
+if __name__ == '__main__':
+    unittest.main()

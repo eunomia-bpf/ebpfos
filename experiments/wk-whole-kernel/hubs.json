@@ -1,0 +1,139 @@
+{
+  "rows": [
+    {
+      "function": "_copy_from_user",
+      "compiled": false,
+      "own_body_verdict": "not compiled",
+      "reason": "inline asm: STAC",
+      "owner": "P",
+      "measurement": {
+        "compiled": false,
+        "compiler_cause": "assembly: opcode=STAC; effect instruction requires its lowering: STAC",
+        "compiler_diagnostic": "opcode=STAC; effect instruction requires its lowering: STAC",
+        "compiler_message": "error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in _copy_from_user",
+        "compiler_stage": "assembly-requirements",
+        "function": "_copy_from_user",
+        "id": 15345,
+        "input_ir_hash": "8d5568b4e41886485a640b6fb82b1395950c94b92875b508fecf28e3d7068291",
+        "instructions": null
+      }
+    },
+    {
+      "function": "copy_from_kernel_nofault",
+      "compiled": true,
+      "own_body_verdict": "not checked",
+      "reason": "linked preparation: typed CPU/context storage",
+      "owner": "V (U storage)",
+      "measurement": {
+        "compiled": true,
+        "compiler_cause": null,
+        "compiler_diagnostic": null,
+        "compiler_message": "",
+        "compiler_stage": "compiled",
+        "function": "copy_from_kernel_nofault",
+        "id": 11038,
+        "input_ir_hash": "f32d8588d1cac6682838160cd53fb9f4a20255d12575f4dc7c8124cba0cc94b8",
+        "instructions": 91,
+        "verification": "link_failure",
+        "admitted": false,
+        "own_body_verdict": "not_checked",
+        "verifier_class": "linked_assembly-requirements",
+        "verifier_message": "error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault at line 2149175997",
+        "preparation_stage": "assembly-requirements",
+        "preparation_rc": 1,
+        "preparation_cause": "assembly: typed CPU/context storage binding required"
+      }
+    },
+    {
+      "function": "__ebpfos_bound_apic_call_read",
+      "compiled": false,
+      "own_body_verdict": "not compiled",
+      "reason": "binding unavailable: unknown updates/writers; nullable",
+      "owner": "SC",
+      "binding": {
+        "call_sites": 79,
+        "complete": false,
+        "entry": "__ebpfos_bound_apic_call_read",
+        "key": "__SCK__apic_call_read",
+        "nullable": true,
+        "prototype": 4182,
+        "targets": [
+          "native_apic_mem_read",
+          "noop_apic_read"
+        ],
+        "unknown": [
+          "unassociated_update_sites",
+          "unattributed_memory_writes"
+        ]
+      }
+    },
+    {
+      "function": "__ebpfos_bound_apic_call_write",
+      "compiled": false,
+      "own_body_verdict": "not compiled",
+      "reason": "binding unavailable: unknown updates/writers; nullable",
+      "owner": "SC",
+      "binding": {
+        "call_sites": 65,
+        "complete": false,
+        "entry": "__ebpfos_bound_apic_call_write",
+        "key": "__SCK__apic_call_write",
+        "nullable": true,
+        "prototype": 4180,
+        "targets": [
+          "native_apic_mem_write",
+          "noop_apic_write"
+        ],
+        "unknown": [
+          "unassociated_update_sites",
+          "unattributed_memory_writes"
+        ]
+      }
+    },
+    {
+      "function": "__mod_zone_page_state",
+      "compiled": false,
+      "own_body_verdict": "not compiled",
+      "reason": "inline asm: segmented MOV8rm / CPU storage",
+      "owner": "U",
+      "measurement": {
+        "compiled": false,
+        "compiler_cause": "assembly: typed CPU/context storage binding required",
+        "compiler_diagnostic": "assembly: typed CPU/context storage binding required",
+        "compiler_message": "error: unlowered x86 assembly: segmented opcode=MOV8rm; typed CPU/context storage binding required in __mod_zone_page_state",
+        "compiler_stage": "assembly-requirements",
+        "function": "__mod_zone_page_state",
+        "id": 11514,
+        "input_ir_hash": "67f9960d9c4788001060001f4819848f0fa7a1856554f22dd254329c845c5475",
+        "instructions": null
+      }
+    },
+    {
+      "function": "_prb_read_valid",
+      "compiled": true,
+      "own_body_verdict": "not checked",
+      "reason": "linked preparation: typed CPU/context storage",
+      "owner": "U",
+      "measurement": {
+        "compiled": true,
+        "compiler_cause": null,
+        "compiler_diagnostic": null,
+        "compiler_message": "",
+        "compiler_stage": "compiled",
+        "function": "_prb_read_valid",
+        "id": 5300,
+        "input_ir_hash": "438ddf9674ee92f6d08e3487e308008d176d945fe5ae854205a6a0b6bb6a3164",
+        "instructions": 205,
+        "verification": "link_failure",
+        "admitted": false,
+        "own_body_verdict": "not_checked",
+        "verifier_class": "linked_assembly-requirements",
+        "verifier_message": "error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681",
+        "preparation_stage": "assembly-requirements",
+        "preparation_rc": 1,
+        "preparation_cause": "assembly: typed CPU/context storage binding required"
+      }
+    }
+  ],
+  "note": "Frozen WK `210138` baseline; [hub evidence/CSV](../../docs/history/wk-runs/wk-20261011T210138Z-hub-board-baseline.md). Pushed-rule checks run separately; full batch continues."
+}

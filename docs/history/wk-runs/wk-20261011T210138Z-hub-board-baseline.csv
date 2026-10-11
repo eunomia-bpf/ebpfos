@@ -1,0 +1,7 @@
+function,compiled,own_body_verdict,current_blocking_reason,owner,id,compiler_stage,instructions,preparation_stage,preparation_rc,raw_source
+_copy_from_user,False,not compiled,inline asm: STAC,P,15345,assembly-requirements,,,,board.json.gz
+copy_from_kernel_nofault,True,not checked,linked preparation: typed CPU/context storage,V (U storage),11038,compiled,91,assembly-requirements,1,board.json.gz
+__ebpfos_bound_apic_call_read,False,not compiled,binding unavailable: unknown updates/writers; nullable,SC,,,,,,board.json.gz
+__ebpfos_bound_apic_call_write,False,not compiled,binding unavailable: unknown updates/writers; nullable,SC,,,,,,board.json.gz
+__mod_zone_page_state,False,not compiled,inline asm: segmented MOV8rm / CPU storage,U,11514,assembly-requirements,,,,board.json.gz
+_prb_read_valid,True,not checked,linked preparation: typed CPU/context storage,U,5300,compiled,205,assembly-requirements,1,board.json.gz

@@ -1,0 +1,11 @@
+# Six-hub board baseline
+
+Raw: `results/wk-20261011T210138Z/hub-board-baseline/`. [CSV extract](wk-20261011T210138Z-hub-board-baseline.csv).
+
+The top of WK STATUS now separates six scoped hub measurements from the last completed full-run totals. This baseline reads the current frozen `wk-20261011T210138Z` compilation table, original preparation logs and static-binding report; it does not claim to have replayed the newest pushed rules. No compiler or KVM is launched by this readback.
+
+`_copy_from_user` does not compile: STAC remains unlowered. `__mod_zone_page_state` does not compile: segmented MOV8rm requires typed CPU/context storage. `copy_from_kernel_nofault` emits 91 instructions and `_prb_read_valid` emits 205, but both actual image-route preparations stop on typed CPU/context storage before codegen; their own bodies remain unchecked. The APIC read/write binding entries have no definitions. Their real binding records retain unknown update sites, unattributed memory writes and nullable target sets. Known native/noop targets are retained as evidence, without fabricated wrapper bodies or admission.
+
+The board names P, V with U storage, SC and U owners. It links this measured baseline explicitly while pushed-rule replay is introduced separately. The full-report publisher preserves the board from `hubs.json`; its one-page cause view retains ranked causes and the explicit unimplemented-opcode zero row. Complete cause/idiom/callee tables remain in the full-run extracts and compressed summaries.
+
+The initial readback assumed compiler logs still existed as loose files and failed on `_copy_from_user`'s terminal log. The corrected readback uses the existing `RawDirectory` adapter to recover the original compressed member from `compile.zip`. Original source, reproduced failure and corrected output are retained. A reproduction initially refused an existing directory because its relative and absolute paths did not match; that host adapter failure also remains compressed. Neither error changed a compiler result or guest. All 245 WK host tests pass, including board preservation and exact committed-source/P9 build controls. The full watcher remains live; private readback helpers are removed only after this analysis and extract are pushed.

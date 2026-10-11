@@ -168,3 +168,5 @@ called; content corruption/missing-output controls still test invalidation.
 [result transport compression](result-transport-compression.md),
 [damaged generated outputs](damaged-generated-cache-output.md),
 [new stock loads versus changed objects](new-stock-loads-versus-changed-objects.md).
+
+The [six-hub board baseline/CSV](../history/wk-runs/wk-20261011T210138Z-hub-board-baseline.md) repeats the loose-file readback trap during an active run: `_copy_from_user`'s terminal log already lives in `compile.zip`. The first observer fails before publishing; the existing `RawDirectory` adapter recovers the exact original gzip member. Failed source, reproduced file refusal and corrected output remain under `results/wk-20261011T210138Z/hub-board-baseline/`. A reproduction also initially refuses its pre-existing raw directory because a relative path does not match the absolute path; that adapter failure is retained. Packaging changes neither compiler outcomes nor admission, and no compiler/KVM is rerun by this board readback.

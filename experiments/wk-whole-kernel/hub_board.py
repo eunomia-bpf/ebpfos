@@ -1,0 +1,62 @@
+"""Keep scoped hub measurements beside, and distinct from, full-run totals."""
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+START, END = '<!-- WK HUB BOARD -->', '<!-- END WK HUB BOARD -->'
+HUBS = {
+    '_copy_from_user': 'P',
+    'copy_from_kernel_nofault': 'V (U storage)',
+    '__ebpfos_bound_apic_call_read': 'SC',
+    '__ebpfos_bound_apic_call_write': 'SC',
+    '__mod_zone_page_state': 'U',
+    '_prb_read_valid': 'U',
+}
+
+
+def render(board):
+    lines = [START, '| Hub | Compiled | Own body | Current blocking reason | Owner |',
+             '|---|---|---|---|---|']
+    for row in board['rows']:
+        reason = row['reason'].replace('|', '/').replace('\n', ' ')
+        lines.append(f"| `{row['function']}` | {'yes' if row['compiled'] else 'no'} | "
+                     f"{row['own_body_verdict']} | {reason} | {HUBS[row['function']]} |")
+    lines.extend([board['note'], END])
+    return '\n'.join(lines)
+
+
+def merge(text, board):
+    if START in text:
+        before, rest = text.split(START, 1)
+        _, after = rest.split(END, 1)
+        text = before.rstrip()+'\n\n'+after.lstrip()
+    # The full table remains in the committed extracts and compressed summary.
+    # Bound this one-page view by cause alone, retaining the explicit zero row.
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        if line.startswith('| Normalized cause |'):
+            end = i+2
+            while end < len(lines) and lines[end].startswith('|'): end += 1
+            rows = lines[i+2:end]
+            kept = rows[:9]
+            kept += [row for row in rows[9:] if 'unimplemented opcode' in row]
+            lines[i+2:end] = kept
+            break
+    text = '\n'.join(lines).rstrip()+'\n'
+    first, rest = text.split('\n', 1)
+    lines = (first+'\n\n'+render(board)+'\n\n'+rest.lstrip()).splitlines()
+    # Join adjacent prose paragraphs if needed; keep table separation intact.
+    while len(lines) > 40:
+        for i in range(1, len(lines)-1):
+            if (not lines[i] and lines[i-1] and lines[i+1]
+                    and not lines[i-1].startswith(('#', '|', '<'))
+                    and not lines[i+1].startswith(('#', '|', '<'))):
+                lines[i-1:i+2] = [lines[i-1]+' '+lines[i+1]]
+                break
+        else: break
+    return '\n'.join(lines).rstrip()+'\n'
+
+
+def preserve(text):
+    path = HERE/'hubs.json'
+    return merge(text, json.loads(path.read_text())) if path.is_file() else text
