@@ -3723,3 +3723,12 @@ blocking callee overlapping sets,x86_pmu_prepare_cpu,1,functions,summary.json.gz
 blocking callee overlapping sets,x86_pmu_starting_cpu,1,functions,summary.json.gz
 lost body,tk_xtime_add,"{""function"": ""tk_xtime_add"", ""id"": 6443, ""compiled"": true, ""admitted"": false, ""closure_complete"": false, ""own_body_verdict"": ""rejected"", ""verifier_class"": ""loop_bound"", ""verifier_message"": ""infinite loop detected at insn 35"", ""verifier_instruction"": 38, ""own_body_evidence"": {""function"": ""tk_xtime_add"", ""instruction"": 38, ""load_id"": 6443, ""message"": ""infinite loop detected at insn 35"", ""raw_function"": ""__wk_btf_746b5f7874696d655f616464"", ""subprogram"": 1, ""verdict"": ""rejected""}}",row,registration-reparse/readback.json.gz
 preserved phase clock,pre_report_seconds,1455.6915196059272,seconds,registration-reparse/readback.json.gz
+published helper retirement,.build/wk-whole-kernel/reparse-111520.py,3615,bytes,registration-reparse/retirement.json.gz
+published helper retirement,.build/wk-whole-kernel/reparse-111520.log,221,bytes,registration-reparse/retirement.json.gz
+published helper retirement,.build/wk-whole-kernel/reparse-111520-audit.log,1042,bytes,registration-reparse/retirement.json.gz
+published helper retirement,.build/wk-whole-kernel/source-input-tests.log,1406,bytes,registration-reparse/retirement.json.gz
+published helper retirement,.build/wk-whole-kernel/source-input-prepare-tests.log,1435,bytes,registration-reparse/retirement.json.gz
+published helper retirement,.build/wk-whole-kernel/source-input-prepare-tests-final.log,102,bytes,registration-reparse/retirement.json.gz
+published helper retirement,.build/wk-whole-kernel/source-input-recovery.log,498,bytes,registration-reparse/retirement.json.gz
+published helper retirement,.build/wk-whole-kernel/source-input-recovery/catalog.json,125863,bytes,registration-reparse/retirement.json.gz
+published helper retirement,.build/wk-whole-kernel/source-input-recovery/assembly-input-tools/rebind-objects,50272,bytes,registration-reparse/retirement.json.gz
