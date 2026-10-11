@@ -1,0 +1,22 @@
+scope,metric,value,raw_source
+incomplete KVM guest observation,scope,"""real KVM incomplete guest evidence; no body verdict or complete whole-image result""",results/wk-20261011T115921Z/guest-memory-95-readback/readback.json.gz
+incomplete KVM guest observation,observed_at,"""2026-10-11T14:45:54Z""",results/wk-20261011T115921Z/guest-memory-95-readback/readback.json.gz
+incomplete KVM guest observation,run,"""wk-20261011T115921Z""",results/wk-20261011T115921Z/guest-memory-95-readback/readback.json.gz
+incomplete KVM guest observation,batch,95,results/wk-20261011T115921Z/guest-memory-95-readback/readback.json.gz
+incomplete KVM guest observation,qemu_returncode,0,results/wk-20261011T115921Z/guest-memory-95-readback/readback.json.gz
+incomplete KVM guest observation,kvm,true,results/wk-20261011T115921Z/guest-memory-95-readback/readback.json.gz
+incomplete KVM guest observation,image,"""5249affa16bb2b5be23864d6b51ab0e0a46ea502af1b1058550bf12f4bc42570""",results/wk-20261011T115921Z/guest-memory-95-readback/readback.json.gz
+incomplete KVM guest observation,guest_cpus,4,results/wk-20261011T115921Z/guest-memory-95-readback/readback.json.gz
+incomplete KVM guest observation,guest_memory_mib,4096,results/wk-20261011T115921Z/guest-memory-95-readback/readback.json.gz
+incomplete KVM guest observation,boot_marker,true,results/wk-20261011T115921Z/guest-memory-95-readback/readback.json.gz
+incomplete KVM guest observation,loader_killed_signal,9,results/wk-20261011T115921Z/guest-memory-95-readback/readback.json.gz
+incomplete KVM guest observation,guest_panic,"""Kernel panic - not syncing: System is deadlocked on memory""",results/wk-20261011T115921Z/guest-memory-95-readback/readback.json.gz
+incomplete KVM guest observation,results_begin,true,results/wk-20261011T115921Z/guest-memory-95-readback/readback.json.gz
+incomplete KVM guest observation,results_end,false,results/wk-20261011T115921Z/guest-memory-95-readback/readback.json.gz
+incomplete KVM guest observation,complete_marker,false,results/wk-20261011T115921Z/guest-memory-95-readback/readback.json.gz
+incomplete KVM guest observation,saved_batch_archive,false,results/wk-20261011T115921Z/guest-memory-95-readback/readback.json.gz
+incomplete KVM guest observation,individual_retry_batch_size,1,results/wk-20261011T115921Z/guest-memory-95-readback/readback.json.gz
+incomplete KVM guest observation,host_oom_counter_comparison,false,results/wk-20261011T115921Z/guest-memory-95-readback/readback.json.gz
+incomplete KVM guest observation,full_run_audit_complete,false,results/wk-20261011T115921Z/guest-memory-95-readback/readback.json.gz
+incomplete KVM guest observation,individual_function_cause_established,false,results/wk-20261011T115921Z/guest-memory-95-readback/readback.json.gz
+incomplete KVM guest observation,serial_source,"""results/wk-20261011T115921Z/kvm/95.serial.gz""",results/wk-20261011T115921Z/guest-memory-95-readback/readback.json.gz

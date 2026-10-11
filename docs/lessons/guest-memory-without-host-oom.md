@@ -31,3 +31,18 @@ Keep guest panic text, loader return, complete result markers and host counters 
 ## Related lessons
 
 [Host group OOM](workspace-group-oom.md), [guest output attribution](interleaved-serial-records.md), [deferred BPF destruction](deferred-bpf-object-destruction.md), [offline cache validity](offline-cache-validity.md).
+
+## Recurrence during the C6 whole-image run, 2026-10-11
+
+The [guest 95 observation and CSV](../history/wk-runs/wk-20261011T115921Z-guest-memory-95.md)
+retain the same failure on the frozen C6 image: actual KVM, four vCPUs,
+4 GiB RAM, a loader killed by signal 9, and the guest memory-deadlock panic.
+QEMU again returns zero without result-end or completion markers; no batch
+archive exists. Raw `results/wk-20261011T115921Z/kvm/95.serial.gz` remains
+alongside the compressed host readback. This recurrence includes no host
+OOM-counter comparison and establishes no allocation or individual-function
+cause. The existing collector retries only missing measurements in individual
+guests with the same RAM, CPUs, compiled objects and verifier limits; recovery
+and the whole saved-log audit remain pending at the observation. A generic
+boot/transport warning must be read together with the actual guest panic,
+without turning missing records into compiler or verifier rejections.
