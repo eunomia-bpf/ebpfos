@@ -1,0 +1,396 @@
+scope,metric,value,raw_source
+completed compilation only,originals,20965,compiler-delta/readback.json.gz
+completed compilation only,inventory,21481,compiler-delta/readback.json.gz
+completed compilation only,compiled_previous,17625,compiler-delta/readback.json.gz
+completed compilation only,compiled_current,17638,compiler-delta/readback.json.gz
+completed compilation only,net,13,compiler-delta/readback.json.gz
+completed compilation only,compiler_failures_matching_raw_logs,3403,compiler-delta/readback.json.gz
+completed compilation only,compiler_processes,0,compiler-delta/readback.json.gz
+completed compilation only,kvm_processes,0,compiler-delta/readback.json.gz
+compiler phase before KVM,compiled_auxiliary,440,compiler-checkpoint.json.gz
+compiler phase before KVM,auxiliary_total,516,compiler-checkpoint.json.gz
+compiler phase before KVM,source_roots_with_uncompiled_callees,12527,compiler-checkpoint.json.gz
+compiler phase before KVM,cache_elapsed_seconds,2309.117477825843,compiler-checkpoint.json.gz
+original compilation delta,gained_count,13,compiler-delta/readback.json.gz
+named gained previous,__ftrace_trace_stack,assembly: typed CPU/context storage binding required,compiler-delta/changed-originals.json.gz
+named gained current,__ftrace_trace_stack,compiled,compiler-delta/changed-originals.json.gz
+named gained previous,__lapic_update_tsc_freq,assembly: typed CPU/context storage binding required,compiler-delta/changed-originals.json.gz
+named gained current,__lapic_update_tsc_freq,compiled,compiler-delta/changed-originals.json.gz
+named gained previous,acpi_processor_get_throttling_ptc,assembly: typed CPU/context storage binding required,compiler-delta/changed-originals.json.gz
+named gained current,acpi_processor_get_throttling_ptc,compiled,compiler-delta/changed-originals.json.gz
+named gained previous,acpi_processor_set_throttling_ptc,assembly: typed CPU/context storage binding required,compiler-delta/changed-originals.json.gz
+named gained current,acpi_processor_set_throttling_ptc,compiled,compiler-delta/changed-originals.json.gz
+named gained previous,amd_fill_cpuid4_info,assembly: typed CPU/context storage binding required,compiler-delta/changed-originals.json.gz
+named gained current,amd_fill_cpuid4_info,compiled,compiler-delta/changed-originals.json.gz
+named gained previous,bpf_event_output,assembly: typed CPU/context storage binding required,compiler-delta/changed-originals.json.gz
+named gained current,bpf_event_output,compiled,compiler-delta/changed-originals.json.gz
+named gained previous,bpf_get_stack_raw_tp,assembly: typed CPU/context storage binding required,compiler-delta/changed-originals.json.gz
+named gained current,bpf_get_stack_raw_tp,compiled,compiler-delta/changed-originals.json.gz
+named gained previous,bpf_get_stackid_raw_tp,assembly: typed CPU/context storage binding required,compiler-delta/changed-originals.json.gz
+named gained current,bpf_get_stackid_raw_tp,compiled,compiler-delta/changed-originals.json.gz
+named gained previous,bpf_perf_event_output,assembly: typed CPU/context storage binding required,compiler-delta/changed-originals.json.gz
+named gained current,bpf_perf_event_output,compiled,compiler-delta/changed-originals.json.gz
+named gained previous,bpf_perf_event_output_raw_tp,assembly: typed CPU/context storage binding required,compiler-delta/changed-originals.json.gz
+named gained current,bpf_perf_event_output_raw_tp,compiled,compiler-delta/changed-originals.json.gz
+named gained previous,bpf_perf_event_output_tp,assembly: typed CPU/context storage binding required,compiler-delta/changed-originals.json.gz
+named gained current,bpf_perf_event_output_tp,compiled,compiler-delta/changed-originals.json.gz
+named gained previous,bpf_try_get_buffers,assembly: typed CPU/context storage binding required,compiler-delta/changed-originals.json.gz
+named gained current,bpf_try_get_buffers,compiled,compiler-delta/changed-originals.json.gz
+named gained previous,trace_event_buffer_lock_reserve,assembly: typed CPU/context storage binding required,compiler-delta/changed-originals.json.gz
+named gained current,trace_event_buffer_lock_reserve,compiled,compiler-delta/changed-originals.json.gz
+original compilation delta,lost_count,0,compiler-delta/readback.json.gz
+original compilation delta,changed_uncompiled_count,2,compiler-delta/readback.json.gz
+named changed_uncompiled previous,__const_udelay,assembly: typed CPU/context storage binding required,compiler-delta/changed-originals.json.gz
+named changed_uncompiled current,__const_udelay,assembly: opcode=MUL32r; unsupported opcode (semantics or KOperation required): MUL32r,compiler-delta/changed-originals.json.gz
+named changed_uncompiled previous,hlt_play_dead,assembly: typed CPU/context storage binding required,compiler-delta/changed-originals.json.gz
+named changed_uncompiled current,hlt_play_dead,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,compiler-delta/changed-originals.json.gz
+normalized compiler cause current,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2189,compiler-delta/readback.json.gz
+normalized compiler cause previous,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2189,compiler-delta/readback.json.gz
+normalized compiler cause delta,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,306,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,306,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=STAC; effect instruction requires its lowering: STAC,150,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=STAC; effect instruction requires its lowering: STAC,150,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=STAC; effect instruction requires its lowering: STAC,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: typed CPU/context storage binding required,102,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: typed CPU/context storage binding required,117,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: typed CPU/context storage binding required,-15,compiler-delta/readback.json.gz
+normalized compiler cause current,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",97,compiler-delta/readback.json.gz
+normalized compiler cause previous,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",97,compiler-delta/readback.json.gz
+normalized compiler cause delta,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=CLI; effect instruction requires its lowering: CLI,86,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=CLI; effect instruction requires its lowering: CLI,86,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=CLI; effect instruction requires its lowering: CLI,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,70,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,70,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,0,compiler-delta/readback.json.gz
+normalized compiler cause current,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",62,compiler-delta/readback.json.gz
+normalized compiler cause previous,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",62,compiler-delta/readback.json.gz
+normalized compiler cause delta,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=STI; effect instruction requires its lowering: STI,43,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=STI; effect instruction requires its lowering: STI,43,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=STI; effect instruction requires its lowering: STI,0,compiler-delta/readback.json.gz
+normalized compiler cause current,codegen: unsupported argument ABI,41,compiler-delta/readback.json.gz
+normalized compiler cause previous,codegen: unsupported argument ABI,41,compiler-delta/readback.json.gz
+normalized compiler cause delta,codegen: unsupported argument ABI,0,compiler-delta/readback.json.gz
+normalized compiler cause current,codegen: BPF stack limit exceeded,34,compiler-delta/readback.json.gz
+normalized compiler cause previous,codegen: BPF stack limit exceeded,34,compiler-delta/readback.json.gz
+normalized compiler cause delta,codegen: BPF stack limit exceeded,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,22,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,22,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,17,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,17,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,13,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,13,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,12,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,12,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,9,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,9,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,7,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,6,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,1,compiler-delta/readback.json.gz
+normalized compiler cause current,codegen: unsupported LLVM opcode,7,compiler-delta/readback.json.gz
+normalized compiler cause previous,codegen: unsupported LLVM opcode,7,compiler-delta/readback.json.gz
+normalized compiler cause delta,codegen: unsupported LLVM opcode,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,6,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,6,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=LIDT64m; effect instruction requires its lowering: LIDT64m,5,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=LIDT64m; effect instruction requires its lowering: LIDT64m,5,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=LIDT64m; effect instruction requires its lowering: LIDT64m,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,4,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,4,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,4,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,4,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,0,compiler-delta/readback.json.gz
+normalized compiler cause current,codegen: aggregate returns are not supported,4,compiler-delta/readback.json.gz
+normalized compiler cause previous,codegen: aggregate returns are not supported,4,compiler-delta/readback.json.gz
+normalized compiler cause delta,codegen: aggregate returns are not supported,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=LGDT64m; effect instruction requires its lowering: LGDT64m,3,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=LGDT64m; effect instruction requires its lowering: LGDT64m,3,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=LGDT64m; effect instruction requires its lowering: LGDT64m,0,compiler-delta/readback.json.gz
+normalized compiler cause current,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",3,compiler-delta/readback.json.gz
+normalized compiler cause previous,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",3,compiler-delta/readback.json.gz
+normalized compiler cause delta,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=SGDT64m; effect instruction requires its lowering: SGDT64m,2,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=SGDT64m; effect instruction requires its lowering: SGDT64m,2,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=SGDT64m; effect instruction requires its lowering: SGDT64m,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,0,compiler-delta/readback.json.gz
+normalized compiler cause current,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",2,compiler-delta/readback.json.gz
+normalized compiler cause previous,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",2,compiler-delta/readback.json.gz
+normalized compiler cause delta,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",0,compiler-delta/readback.json.gz
+normalized compiler cause current,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",2,compiler-delta/readback.json.gz
+normalized compiler cause previous,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",2,compiler-delta/readback.json.gz
+normalized compiler cause delta,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,2,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,2,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: function reads incoming state not bound by its caller ABI: unbound.register.8,1,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: function reads incoming state not bound by its caller ABI: unbound.register.8,1,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: function reads incoming state not bound by its caller ABI: unbound.register.8,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,1,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,1,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=HLT; effect instruction requires its lowering: HLT,1,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=HLT; effect instruction requires its lowering: HLT,1,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=HLT; effect instruction requires its lowering: HLT,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,1,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,1,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,1,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,1,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,0,compiler-delta/readback.json.gz
+normalized compiler cause current,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1,compiler-delta/readback.json.gz
+normalized compiler cause previous,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1,compiler-delta/readback.json.gz
+normalized compiler cause delta,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=MUL32r; unsupported opcode (semantics or KOperation required): MUL32r,1,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=MUL32r; unsupported opcode (semantics or KOperation required): MUL32r,0,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=MUL32r; unsupported opcode (semantics or KOperation required): MUL32r,1,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,1,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,1,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,0,compiler-delta/readback.json.gz
+normalized compiler cause current,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",1,compiler-delta/readback.json.gz
+normalized compiler cause previous,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",1,compiler-delta/readback.json.gz
+normalized compiler cause delta,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",0,compiler-delta/readback.json.gz
+normalized compiler cause current,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,compiler-delta/readback.json.gz
+normalized compiler cause previous,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,compiler-delta/readback.json.gz
+normalized compiler cause delta,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",0,compiler-delta/readback.json.gz
+normalized compiler cause current,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,compiler-delta/readback.json.gz
+normalized compiler cause previous,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,compiler-delta/readback.json.gz
+normalized compiler cause delta,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",0,compiler-delta/readback.json.gz
+normalized compiler cause current,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,compiler-delta/readback.json.gz
+normalized compiler cause previous,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,compiler-delta/readback.json.gz
+normalized compiler cause delta,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,0,compiler-delta/readback.json.gz
+normalized compiler cause current,codegen: unimplemented opcode,0,compiler-delta/readback.json.gz
+normalized compiler cause previous,codegen: unimplemented opcode,0,compiler-delta/readback.json.gz
+normalized compiler cause delta,codegen: unimplemented opcode,0,compiler-delta/readback.json.gz
+source dependency only,dependency not compiled,12527,compiler-checkpoint.json.gz
+overlapping blocker functions,_copy_from_user,12302,compiler-delta/readback.json.gz
+overlapping blocker state,_copy_from_user,not compiled,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,_copy_from_user,assembly-requirements,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,_copy_from_user,assembly: opcode=STAC; effect instruction requires its lowering: STAC,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,_copy_from_user,12302,compiler-delta/readback.json.gz
+overlapping blocker functions,copy_from_kernel_nofault,12277,compiler-delta/readback.json.gz
+overlapping blocker state,copy_from_kernel_nofault,not compiled,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,copy_from_kernel_nofault,assembly-requirements,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,copy_from_kernel_nofault,assembly: function reads incoming state not bound by its caller ABI: unbound.register.8,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,copy_from_kernel_nofault,12277,compiler-delta/readback.json.gz
+overlapping blocker functions,__ebpfos_bound_apic_call_read,12275,compiler-delta/readback.json.gz
+overlapping blocker state,__ebpfos_bound_apic_call_read,unavailable body or binding,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,__ebpfos_bound_apic_call_read,,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,__ebpfos_bound_apic_call_read,,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,__ebpfos_bound_apic_call_read,12275,compiler-delta/readback.json.gz
+overlapping blocker functions,__ebpfos_bound_apic_call_write,12274,compiler-delta/readback.json.gz
+overlapping blocker state,__ebpfos_bound_apic_call_write,unavailable body or binding,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,__ebpfos_bound_apic_call_write,,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,__ebpfos_bound_apic_call_write,,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,__ebpfos_bound_apic_call_write,12274,compiler-delta/readback.json.gz
+overlapping blocker functions,__mod_zone_page_state,12271,compiler-delta/readback.json.gz
+overlapping blocker state,__mod_zone_page_state,not compiled,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,__mod_zone_page_state,assembly-requirements,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,__mod_zone_page_state,assembly: typed CPU/context storage binding required,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,__mod_zone_page_state,12271,compiler-delta/readback.json.gz
+overlapping blocker functions,fwnode_property_read_int_array,12270,compiler-delta/readback.json.gz
+overlapping blocker state,fwnode_property_read_int_array,not compiled,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,fwnode_property_read_int_array,types,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,fwnode_property_read_int_array,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,fwnode_property_read_int_array,12270,compiler-delta/readback.json.gz
+overlapping blocker functions,ktime_get_with_offset,12270,compiler-delta/readback.json.gz
+overlapping blocker state,ktime_get_with_offset,not compiled,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,ktime_get_with_offset,types,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,ktime_get_with_offset,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,ktime_get_with_offset,12270,compiler-delta/readback.json.gz
+overlapping blocker functions,strncpy_from_user,12269,compiler-delta/readback.json.gz
+overlapping blocker state,strncpy_from_user,not compiled,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,strncpy_from_user,assembly-requirements,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,strncpy_from_user,assembly: opcode=STAC; effect instruction requires its lowering: STAC,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,strncpy_from_user,12269,compiler-delta/readback.json.gz
+overlapping blocker functions,mod_node_page_state,12268,compiler-delta/readback.json.gz
+overlapping blocker state,mod_node_page_state,not compiled,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,mod_node_page_state,assembly-requirements,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,mod_node_page_state,assembly: typed CPU/context storage binding required,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,mod_node_page_state,12268,compiler-delta/readback.json.gz
+overlapping blocker functions,native_write_cr4,12268,compiler-delta/readback.json.gz
+overlapping blocker state,native_write_cr4,not compiled,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,native_write_cr4,assembly-requirements,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,native_write_cr4,assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,native_write_cr4,12268,compiler-delta/readback.json.gz
+overlapping blocker functions,ktime_get_real_ts64,12266,compiler-delta/readback.json.gz
+overlapping blocker state,ktime_get_real_ts64,not compiled,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,ktime_get_real_ts64,types,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,ktime_get_real_ts64,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,ktime_get_real_ts64,12266,compiler-delta/readback.json.gz
+overlapping blocker functions,simple_read_from_buffer,12266,compiler-delta/readback.json.gz
+overlapping blocker state,simple_read_from_buffer,not compiled,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,simple_read_from_buffer,assembly-requirements,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,simple_read_from_buffer,assembly: opcode=STAC; effect instruction requires its lowering: STAC,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,simple_read_from_buffer,12266,compiler-delta/readback.json.gz
+overlapping blocker functions,emulate_push_stack,12265,compiler-delta/readback.json.gz
+overlapping blocker state,emulate_push_stack,not compiled,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,emulate_push_stack,assembly-requirements,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,emulate_push_stack,assembly: opcode=STAC; effect instruction requires its lowering: STAC,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,emulate_push_stack,12265,compiler-delta/readback.json.gz
+overlapping blocker functions,fwnode_get_next_child_node,12265,compiler-delta/readback.json.gz
+overlapping blocker state,fwnode_get_next_child_node,not compiled,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,fwnode_get_next_child_node,types,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,fwnode_get_next_child_node,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,fwnode_get_next_child_node,12265,compiler-delta/readback.json.gz
+overlapping blocker functions,ktime_get,12265,compiler-delta/readback.json.gz
+overlapping blocker state,ktime_get,not compiled,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,ktime_get,types,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,ktime_get,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,ktime_get,12265,compiler-delta/readback.json.gz
+overlapping blocker functions,strnlen_user,12265,compiler-delta/readback.json.gz
+overlapping blocker state,strnlen_user,not compiled,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,strnlen_user,assembly-requirements,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,strnlen_user,assembly: opcode=STAC; effect instruction requires its lowering: STAC,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,strnlen_user,12265,compiler-delta/readback.json.gz
+overlapping blocker functions,__next_mem_range,12264,compiler-delta/readback.json.gz
+overlapping blocker state,__next_mem_range,not compiled,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,__next_mem_range,codegen,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,__next_mem_range,codegen: unsupported argument ABI,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,__next_mem_range,12264,compiler-delta/readback.json.gz
+overlapping blocker functions,__ns_ref_active_get,12264,compiler-delta/readback.json.gz
+overlapping blocker state,__ns_ref_active_get,not compiled,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,__ns_ref_active_get,types,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,__ns_ref_active_get,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,__ns_ref_active_get,12264,compiler-delta/readback.json.gz
+overlapping blocker functions,__ns_ref_active_put,12264,compiler-delta/readback.json.gz
+overlapping blocker state,__ns_ref_active_put,not compiled,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,__ns_ref_active_put,types,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,__ns_ref_active_put,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,__ns_ref_active_put,12264,compiler-delta/readback.json.gz
+overlapping blocker functions,__wake_up_common,12264,compiler-delta/readback.json.gz
+overlapping blocker state,__wake_up_common,not compiled,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,__wake_up_common,types,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,__wake_up_common,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,__wake_up_common,12264,compiler-delta/readback.json.gz
+overlapping blocker functions,check_zeroed_user,12264,compiler-delta/readback.json.gz
+overlapping blocker state,check_zeroed_user,not compiled,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,check_zeroed_user,assembly-requirements,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,check_zeroed_user,assembly: opcode=STAC; effect instruction requires its lowering: STAC,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,check_zeroed_user,12264,compiler-delta/readback.json.gz
+overlapping blocker functions,return_to_handler,12264,compiler-delta/readback.json.gz
+overlapping blocker state,return_to_handler,unavailable body or binding,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,return_to_handler,,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,return_to_handler,,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,return_to_handler,12264,compiler-delta/readback.json.gz
+overlapping blocker functions,__apply_microcode,12263,compiler-delta/readback.json.gz
+overlapping blocker state,__apply_microcode,not compiled,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,__apply_microcode,assembly-requirements,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,__apply_microcode,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,__apply_microcode,12263,compiler-delta/readback.json.gz
+overlapping blocker functions,__irq_disable,12263,compiler-delta/readback.json.gz
+overlapping blocker state,__irq_disable,not compiled,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,__irq_disable,types,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,__irq_disable,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,__irq_disable,12263,compiler-delta/readback.json.gz
+overlapping blocker functions,__irq_domain_activate_irq,12263,compiler-delta/readback.json.gz
+overlapping blocker state,__irq_domain_activate_irq,not compiled,compiler-delta/readback.json.gz
+overlapping blocker compiler_stage,__irq_domain_activate_irq,types,compiler-delta/readback.json.gz
+overlapping blocker compiler_cause,__irq_domain_activate_irq,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,compiler-delta/readback.json.gz
+overlapping blocker independently_blocked,__irq_domain_activate_irq,12263,compiler-delta/readback.json.gz
+gain source partition,dependency not compiled,12,compiler-delta/readback.json.gz
+gain source partition,complete source graph,1,compiler-delta/readback.json.gz
+compiled gain source state,__ftrace_trace_stack,dependency not compiled,compiler-delta/readback.json.gz
+compiled gain source state,__lapic_update_tsc_freq,dependency not compiled,compiler-delta/readback.json.gz
+compiled gain source state,acpi_processor_get_throttling_ptc,dependency not compiled,compiler-delta/readback.json.gz
+compiled gain source state,acpi_processor_set_throttling_ptc,dependency not compiled,compiler-delta/readback.json.gz
+compiled gain source state,amd_fill_cpuid4_info,complete source graph,compiler-delta/readback.json.gz
+compiled gain source state,bpf_event_output,dependency not compiled,compiler-delta/readback.json.gz
+compiled gain source state,bpf_get_stack_raw_tp,dependency not compiled,compiler-delta/readback.json.gz
+compiled gain source state,bpf_get_stackid_raw_tp,dependency not compiled,compiler-delta/readback.json.gz
+compiled gain source state,bpf_perf_event_output,dependency not compiled,compiler-delta/readback.json.gz
+compiled gain source state,bpf_perf_event_output_raw_tp,dependency not compiled,compiler-delta/readback.json.gz
+compiled gain source state,bpf_perf_event_output_tp,dependency not compiled,compiler-delta/readback.json.gz
+compiled gain source state,bpf_try_get_buffers,dependency not compiled,compiler-delta/readback.json.gz
+compiled gain source state,trace_event_buffer_lock_reserve,dependency not compiled,compiler-delta/readback.json.gz
+changed compiler artifact,bindings.so,1,identity.json.gz
+changed compiler artifact,driver,1,identity.json.gz
+changed compiler artifact,field-tool,1,identity.json.gz
+changed compiler artifact,kop-bindings.so,1,identity.json.gz
+changed compiler artifact,linker,1,identity.json.gz
+changed compiler artifact,loader,1,identity.json.gz
+changed compiler artifact,loop-counts.so,1,identity.json.gz
+changed compiler artifact,types.so,1,identity.json.gz
+changed compiler artifact,units,1,identity.json.gz
+compile cache operation,blob_decode_executed,36156,compiler-checkpoint.json.gz
+compile cache operation,build/abi.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/arg-packets.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/asm-files.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/assembly.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/bindings.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/bounds.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/clamp.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/cttz.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/driver_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/fences.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/field-tool_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/field_authority_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/field_authority_load_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/identities.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/induction.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/kop-bindings.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/linker_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/loader_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/loop-counts.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/memory.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/offsets.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/result-codec_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/returns.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/rounded.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/roundtrips.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/scalar-switches.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/scaled.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/sections.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/subprograms.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/tables.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/types.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/units_executed,1,compiler-checkpoint.json.gz
+compile cache operation,build/wide-integers.so_executed,1,compiler-checkpoint.json.gz
+compile cache operation,extraction_executed,1,compiler-checkpoint.json.gz
+compile cache operation,function_prefix_executed,21481,compiler-checkpoint.json.gz
+compile cache operation,function_prefix_saved_executed,21481,compiler-checkpoint.json.gz
+compile cache operation,function_result_executed,21481,compiler-checkpoint.json.gz
+compile cache operation,image/assembly_executed,1,compiler-checkpoint.json.gz
+compile cache operation,image/bindings_executed,1,compiler-checkpoint.json.gz
+compile cache operation,image/original-inventory_executed,1,compiler-checkpoint.json.gz
+compile cache operation,image/prepare_executed,1,compiler-checkpoint.json.gz
+compile cache operation,image/prepared-inventory_executed,1,compiler-checkpoint.json.gz
+compile cache operation,image/source-names_executed,1,compiler-checkpoint.json.gz
+compile cache operation,lower/assembly-requirements_executed,19238,compiler-checkpoint.json.gz
+compile cache operation,lower/assembly_executed,21481,compiler-checkpoint.json.gz
+compile cache operation,lower/codegen_executed,18168,compiler-checkpoint.json.gz
+compile cache operation,lower/idioms_executed,21481,compiler-checkpoint.json.gz
+compile cache operation,lower/memory-lowering_executed,21481,compiler-checkpoint.json.gz
+compile cache operation,lower/optimize_executed,21481,compiler-checkpoint.json.gz
+compile cache operation,lower/refine_executed,21481,compiler-checkpoint.json.gz
+compile cache operation,lower/types_executed,21481,compiler-checkpoint.json.gz
+host saved-output readback only,observer_seconds,5.534899676218629,compiler-delta/observer-clock.json.gz
