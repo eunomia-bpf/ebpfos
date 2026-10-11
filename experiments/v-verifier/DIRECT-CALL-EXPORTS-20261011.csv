@@ -1,0 +1,30 @@
+scope,item,before,after,evidence_relative_to_raw_unless_absolute
+scoped compiler,__register_sysctl_table,baseline-codegen: rc=1,candidate-codegen: rc=0,sysctl-writers-commands.json
+scoped diagnostic,__register_sysctl_table:baseline,,"error: kernel-src/fs/proc/proc_sysctl.c:1385:2: in function __register_sysctl_table ptr (ptr, ptr, ptr, i64): 0x5f97f3537a10: i64 = GlobalAddress<ptr @init_header> 0, kernel-src/fs/proc/proc_sysctl.c:1385:2 too many arguments",sysctl-writers-baseline-codegen.log
+scoped diagnostic,__register_sysctl_table:candidate,,,sysctl-writers-candidate-codegen.log
+scoped object bytes,__register_sysctl_table:candidate,,38824,candidate-sysctl-writers-lower/body.bpf.o
+scoped compiler,insert_header,baseline-codegen: rc=1,candidate-codegen: rc=0,sysctl-insert-commands.json
+scoped diagnostic,insert_header:baseline,,"error: kernel-src/fs/proc/proc_sysctl.c:1217:2: in function insert_header i32 (ptr, ptr): 0x64c6c6a46d60: i64 = GlobalAddress<ptr @init_header> 0, kernel-src/fs/proc/proc_sysctl.c:1217:2 @[ kernel-src/fs/proc/proc_sysctl.c:1277:10 @[ kernel-src/fs/proc/proc_sysctl.c:248:8 ] ] too many arguments",sysctl-insert-baseline-codegen.log
+scoped diagnostic,insert_header:candidate,,,sysctl-insert-candidate-codegen.log
+scoped object bytes,insert_header:candidate,,33264,candidate-sysctl-insert-lower/body.bpf.o
+scoped compiler,HUF_readDTableX1_wksp,baseline-codegen: rc=1,candidate-codegen: rc=1,final-huffman-commands.json
+scoped diagnostic,HUF_readDTableX1_wksp:baseline,,"error: kernel-src/lib/zstd/decompress/huf_decompress.c:397:13: in function HUF_readDTableX1_wksp i64 (ptr, ptr, i64, ptr, ptr): 0x6540847ca2b0: i64 = GlobalAddress<ptr @HUF_readStats_wksp> 0, kernel-src/lib/zstd/decompress/huf_decompress.c:397:13 too many arguments",final-huffman-baseline-codegen.log
+scoped diagnostic,HUF_readDTableX1_wksp:candidate,,"error: kernel-src/lib/zstd/common/entropy_common.c:336:16: in function HUF_readDTableX1_wksp i64 (ptr, ptr, i64, ptr, ptr): 0x5eaa64afde50: i64 = GlobalAddress<ptr @HUF_readStats_body_bmi2> 0, kernel-src/lib/zstd/common/entropy_common.c:336:16 @[ kernel-src/lib/zstd/decompress/huf_decompress.c:397:13 ] too many arguments",final-huffman-candidate-codegen.log
+scoped compiler,__vfs_setxattr_noperm,baseline-codegen: rc=1,candidate-types: rc=1,xattr-commands.json
+scoped diagnostic,__vfs_setxattr_noperm:baseline,,"error: kernel-src/fs/xattr.c:257:11: in function __vfs_setxattr_noperm i32 (ptr, ptr, ptr, ptr, ptr): 0x5e0c6e24ab90: i64 = GlobalAddress<ptr @__vfs_setxattr> 0, kernel-src/fs/xattr.c:257:11 too many arguments",xattr-baseline-codegen.log
+scoped diagnostic,__vfs_setxattr_noperm:candidate,,LLVM ERROR: unresolved indirect call target set before BPF code generation,xattr-candidate-types.log
+host controls,eligibility/prototypes/effects/idempotence,,16,final-host/summary.json
+interface retained,sysctl-writers,,original definition and source writer table retained,candidate-sysctl-writers-prepared/linked.bc
+interface retained,sysctl-insert,,original definition and source writer table retained,candidate-sysctl-insert-prepared/linked.bc
+separate KVM differential,paired cases,,8192,differential-final/comparison.json
+separate KVM differential,differences,,0,differential-final/comparison.json
+stock verifier,named safe globals,,3,differential-final/stock-verifier.log
+stock verifier,processed instructions,,158,differential-final/stock-verifier.log
+executed artifact,final rule ELF equality,bca78f0bd598d723955af8b742cd9de2bef4d7f1ece65e471acc9c5a8a38bb79,bca78f0bd598d723955af8b742cd9de2bef4d7f1ece65e471acc9c5a8a38bb79,final-control-artifacts/comparison.json
+KVM image,native Linux image,,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+KVM image,BPF stock image,,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,.build/kernel-x86_64/arch/x86/boot/bzImage
+toolchain,compiler,,LLVM 18.1.3,differential-final/comparison.json
+compiler snapshot,git baseline,,2e5ed17db767a4c64bbe559ac285b7d8ed491b19,source-references.json
+whole image,newly admitted,,pending WK next full run,experiments/wk-whole-kernel/STATUS.md
+raw archive,bytes,,83619543,results/v-memory-call-blocks-20261011.tar.gz
+raw archive,sha256,,77729d86d20bdc7542e08de28116183079aa228ff54affe44ec2b7253e5a88f5,results/v-memory-call-blocks-20261011.tar.gz

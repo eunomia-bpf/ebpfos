@@ -22,7 +22,9 @@ inline bool inlineRegisterBodies(llvm::Module &module, bool memoryInputs) {
     // LLVM's norecurse fact can be absent on small helpers calling ordinary
     // kernel exports. Check the selected call graph below instead of requiring
     // that optimization fact; every remaining call still needs verification.
-    if (function.arg_size()<=5 || function.size()>16)return false;
+    // Count every instruction below, including each block's terminator.
+    // Small branching bodies need no separate block-count restriction.
+    if (function.arg_size()<=5)return false;
     unsigned pointers=0, operations=0;
     for (Argument &argument:function.args()) {
       if (argument.hasByValAttr() || argument.hasStructRetAttr() ||
@@ -80,17 +82,23 @@ inline bool inlineRegisterBodies(llvm::Module &module, bool memoryInputs) {
           function.hasFnAttribute(Attribute::OptimizeNone) ||
           !isInlineViable(function).isSuccess() || !acyclicAggregateCalls(&function))continue;
       bool direct=true;
+      SmallVector<CallInst *,8> callers;
       for (User *user:function.users()) {
         auto *call=dyn_cast<CallInst>(user);
-        direct &= call && call->getCalledFunction()==&function &&
+        bool eligible=call && call->getCalledFunction()==&function &&
             call->getFunctionType()==function.getFunctionType() &&
             !call->isMustTailCall() && call->getFunction()!=&function &&
             (!memoryInputs || (!call->hasOperandBundles() &&
               !call->getMetadata("ebpfos.binding") &&
               call->getCallingConv()==function.getCallingConv()));
+        // An addressable export still has real bound direct callers. Keep
+        // its definition, prototype and every other use; only these calls
+        // acquire the complete body through ordinary LLVM inlining.
+        if (eligible)callers.push_back(call);
+        else if (!memoryInputs)direct=false;
       }
-      if (!direct)continue; // Escaping/indirect interfaces need a linked ABI.
-      for (User *user:function.users())selected.push_back(cast<CallInst>(user));
+      if (!direct)continue;
+      selected.append(callers);
     }
     if (selected.empty())break;
     unsigned inlined=0;

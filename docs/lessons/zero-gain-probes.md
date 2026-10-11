@@ -46,16 +46,20 @@ The October 9 [fixed native stack-code trial](../history/data/sc-stack-code-tran
 
 The subsequent [non-overlapping native bitfield trial](../history/data/sc-bitfield-code-transport-20261009.tar.gz.md) changed source effects without closing a target set: 22 unassigned writes became 18 data writes and four scoped callback writes in device construction, with no CORE member effect site or repair to either prioritized hub. Its saved final checks preserve targets/calls while allowing writer accounting to grow; an initial comparison failure remains explicit. [Publication `b0232b93`](https://github.com/eunomia-bpf/ebpfos/commit/b0232b932d7d1bc444f3173ce126214e02865ed7) records the candidate deferred and product source restored. Passing host suites and improved effect bookkeeping supplied no measured admission or KVM differential. The adjacent CSVs retain that distinction rather than treating the summary's pending-full-WK text as a shipped rule.
 
+The [October 11 retained-interface repair and CSV](../../experiments/v-verifier/DIRECT-CALL-EXPORTS-20261011.md) corrects a scoped extraction trap: retaining `llvm.compiler.used` did not reproduce sysctl's production failure because the actual non-call user of `init_header` was `__ebpfos_field_writers.2882`. Retain the real source writer table as well as the definitions when comparing eligibility. With that table present, both sysctl callers fail baseline code generation and compile after ordinary bound direct-call inlining; the table, interfaces and copied source write declarations remain. Export references similarly block xattr/Huffman inlining, but both still hit later compiler failures. Sixteen host controls and 8,192 matching separate native/eBPF KVM pairs support the rule; WK's full admission delta remains pending. Raw: `results/v-memory-call-blocks-20261011.tar.gz`. This supersedes the earlier readback's zero-delta inference for the incomplete sysctl scope, without treating source writer metadata as disposable retention.
+
 ## Root cause
 
 The [October 11 bound-call readback and CSV](../../experiments/v-verifier/BOUND-CALL-READBACK-20261011.md)
 withholds an explicit hidden-visibility predicate for memory-helper inlining.
 LLVM 18's actual parsed `init_header` already has `isDSOLocal() == true`,
 despite the printed definition saying `hidden` without `dso_local`.
-Baseline and candidate preparation bytes are identical; the existing rule
-already removes the two callers' argument overflow. Check the parsed binding
-and current production result before inferring a missing LLVM fact from its
-printed spelling. No new compiler rule or KVM result follows.
+Baseline and candidate preparation bytes were identical in that extracted
+scope. The later retained-interface check above shows that it omitted the
+source writer table and did not reproduce production eligibility. The parsed
+binding fact remains valid: check it independently of printed spelling, and
+retain actual non-call users before predicting a production delta. The earlier
+readback itself introduced no rule or KVM result.
 
 The [October 11 callback-return screen and CSV](../../experiments/sc-static-calls/CORE-RETURN-SCREEN-20261011.md)
 recovers two scheduler return identities from native callback signatures,

@@ -17,8 +17,8 @@ def main():
         r.check_returncode();return r.stdout
     signature='ptr %a,ptr %b,ptr %c,ptr %d,ptr %e,i64 %seed,i64 %flags'
     actual='ptr @a,ptr @b,ptr @c,ptr @d,ptr @e,i64 %seed,i64 7'
-    for name in ('normal','weak','preemptable','escaped','optnone','binding',
-                 'musttail','large','assembly','four-capabilities','no-norecurse','open-leaf',
+    for name in ('normal','weak','preemptable','escaped','optnone','binding','mixed-binding',
+                 'musttail','large','many-blocks','assembly','four-capabilities','no-norecurse','open-leaf',
                  'self-recursive','mutual-recursive'):
         linkage='weak dso_local' if name=='weak' else '' if name=='preemptable' else 'dso_local'
         attrs='noinline' + ('' if name in ('no-norecurse','self-recursive','mutual-recursive') else ' norecurse') + (' optnone' if name=='optnone' else '')
@@ -34,6 +34,8 @@ def main():
             target='apply' if name=='self-recursive' else 'other'
             body+=f'%recursive=call i64 @{target}({signature})\n'
         body+='ret i64 %next\n'
+        if name=='many-blocks':
+            body='br label %block0\n'+''.join(f'block{i}:\n%bit{i}=icmp eq i64 %flags,{i}\nbr i1 %bit{i},label %write{i},label %block{i+1}\nwrite{i}:\nstore volatile i64 %seed,ptr %a\nbr label %block{i+1}\n' for i in range(9))+'block9:\n'+body
         formals=signature.replace('ptr %e','ptr "ebpfos.address.value"="i64" %e') if name=='four-capabilities' else signature
         ir='target datalayout="e-m:e-p:64:64-i64:64-n32:64-S128"\n'
         ir+=''.join(f'@{n}=global i64 0,align 8\n' for n in 'abcde')+extra
@@ -44,15 +46,21 @@ def main():
         call_actual=signature if name=='musttail' else actual
         binding=', !ebpfos.binding !0' if name=='binding' else ''
         ir+=f'define dso_local i64 @entry({entry_formals}) {{\n%value={"musttail " if name=="musttail" else ""}call i64 @apply({call_actual}){binding}\nret i64 %value\n}}\n'
+        if name=='mixed-binding':
+            ir+=f'define dso_local i64 @bound_entry(i64 %seed) {{\n%value=call i64 @apply({actual}), !ebpfos.binding !0\nret i64 %value\n}}\n'
         ir+='!0=!{}\n!1=!{!"source-ranges"}\n!2=!{!"source-globals"}\n!3=!{!"source-bitfields"}\n'
         source=a.out/(name+'.ll');source.write_text(ir)
         run(name+'-source-verify',['opt-18','-passes=verify',source,'-disable-output'])
         prepared=a.out/(name+'-prepared');run(name+'-prepare',[a.units.resolve(),'--prepare','--input',source,'--out',prepared])
         text=run(name+'-ir',['llvm-dis-18',prepared/'linked.bc','-o','-'])
         entry=re.search(r'(?ms)^define[^\n]*@entry\([^\n]*\n(.*?)^}',text)[1]
-        wanted=name in ('normal','open-leaf','no-norecurse')
+        wanted=name in ('normal','open-leaf','no-norecurse','escaped','mixed-binding','many-blocks')
         assert ('call i64 @apply(' not in entry)==wanted,(name,entry)
         assert re.search(r'^define[^\n]*@apply\(',text,re.M),name
+        if name=='escaped':assert '@escape = global ptr @apply' in text
+        if name=='mixed-binding':
+            blocked=re.search(r'(?ms)^define[^\n]*@bound_entry\([^\n]*\n(.*?)^}',text)[1]
+            assert 'call i64 @apply(' in blocked and '!ebpfos.binding' in blocked
         if wanted:
             assert 'load volatile i64' in entry and 'store volatile i64' in entry
             assert '!ebpfos.source.write.function' in entry
