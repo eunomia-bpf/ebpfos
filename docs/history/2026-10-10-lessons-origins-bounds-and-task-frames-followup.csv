@@ -1,0 +1,86 @@
+kind,item,value,evidence,scope
+boundary,base,7fee1ec14fa14c795713f9dde415aa5e6a3e330d,git parent history,previous source review cutoff
+boundary,source,50922b86b1023a56e7b4025052d0dbfd9f30cc9c,git parent history,fixed outcomes; later publications excluded
+commit body,d06a1fb36b7a75a72b9dba5b56c40bf58959c522,compiler: retain packed table cell bounds across constant PHIs,d06a1fb36b7a75a72b9dba5b56c40bf58959c522,complete parent body read
+commit body,e4ce62a0960ebd1638d9b758174b3ec762dee487,proto: measure task stack handover and stock frame limits,e4ce62a0960ebd1638d9b758174b3ec762dee487,complete parent body read
+commit body,c17cd39448c2992d937e5135656a42d69b292db5,reports: normalize packed table evidence CSV line endings,c17cd39448c2992d937e5135656a42d69b292db5,complete parent body read
+commit body,34770b77112d1e2d51d478f4b2b65cbc8ab45f5f,docs: complete source field identity and private callback lessons,34770b77112d1e2d51d478f4b2b65cbc8ab45f5f,complete parent body read
+commit body,411ddc507a2537bc1a11c13b1222ed458544afea,docs: retain L1 rerun identity and timer producer shutdown trade-offs,411ddc507a2537bc1a11c13b1222ed458544afea,complete parent body read
+commit body,36b3d42904734c857f8ea0ded55c03647302f749,docs(data): preserve measured scope for px3-task-switch-handover-20261010-01,36b3d42904734c857f8ea0ded55c03647302f749,complete parent body read
+commit body,a68d24a9b5db4cf7e9f48a28563b29c5329cc3b2,docs(data): preserve measured scope for px3-task-switch-handover-20261010-02,a68d24a9b5db4cf7e9f48a28563b29c5329cc3b2,complete parent body read
+commit body,3bca42d8ca8b0dddc4356b26731320fde238c4e8,U: keep integer origins out of nonnull field candidates,3bca42d8ca8b0dddc4356b26731320fde238c4e8,complete parent body read
+commit body,969efa4bb5bcca11777ffd90bd0fd8a033e40954,perf(wk): defer unused load source-member files,969efa4bb5bcca11777ffd90bd0fd8a033e40954,complete parent body read
+commit body,014de58718d551f5940b28c749750847f5848a6e,docs(data): preserve measured scope for u-pointer-origins-20261010,014de58718d551f5940b28c749750847f5848a6e,complete parent body read
+commit body,94bf9c504ffbbb2b52b28c91cabecb68c695c670,docs: publish source field and L1 replay history review,94bf9c504ffbbb2b52b28c91cabecb68c695c670,complete parent body read
+commit body,ab176f752772f49dde04e1868e0363846706c515,U: retain byte-verified pointer-origin control evidence,ab176f752772f49dde04e1868e0363846706c515,complete parent body read
+commit body,5c5906761e02e50c4045db4fe01a23302c84f8a0,data(wk): retire published preparation-control payloads,5c5906761e02e50c4045db4fe01a23302c84f8a0,complete parent body read
+commit body,563efbd8aebb2d76938d60562b848d114c042a07,docs: hand-link L1 replay review and update lessons lane handoff,563efbd8aebb2d76938d60562b848d114c042a07,complete parent body read
+commit body,dd1cd1ec5c15e8f2951c58b9e068804272cf5fca,docs(data): preserve measured scope for sc-private-callback-helper-20261010.tar.gz,dd1cd1ec5c15e8f2951c58b9e068804272cf5fca,complete parent body read
+commit body,745ba9d530a862eb77b6df0d6321fdcbefa055de,docs(data): recover frozen LFENCE comparison and host failures,745ba9d530a862eb77b6df0d6321fdcbefa055de,complete parent body read
+commit body,50922b86b1023a56e7b4025052d0dbfd9f30cc9c,docs(data): preserve measured scope for px1-rcu-work-timer-shutdown-20261010a,50922b86b1023a56e7b4025052d0dbfd9f30cc9c,complete parent body read
+document,docs/history/data/p-inline-lfence-20261008.tar.gz.md,complete body,50922b86b1023a56e7b4025052d0dbfd9f30cc9c:docs/history/data/p-inline-lfence-20261008.tar.gz.md,six data analyses; one WK report; six primary documents; two idioms
+document,docs/history/data/px1-rcu-work-timer-shutdown-20261010a.md,complete body,50922b86b1023a56e7b4025052d0dbfd9f30cc9c:docs/history/data/px1-rcu-work-timer-shutdown-20261010a.md,six data analyses; one WK report; six primary documents; two idioms
+document,docs/history/data/px3-task-switch-handover-20261010-01.md,complete body,50922b86b1023a56e7b4025052d0dbfd9f30cc9c:docs/history/data/px3-task-switch-handover-20261010-01.md,six data analyses; one WK report; six primary documents; two idioms
+document,docs/history/data/px3-task-switch-handover-20261010-02.md,complete body,50922b86b1023a56e7b4025052d0dbfd9f30cc9c:docs/history/data/px3-task-switch-handover-20261010-02.md,six data analyses; one WK report; six primary documents; two idioms
+document,docs/history/data/sc-private-callback-helper-20261010.tar.gz.md,complete body,50922b86b1023a56e7b4025052d0dbfd9f30cc9c:docs/history/data/sc-private-callback-helper-20261010.tar.gz.md,six data analyses; one WK report; six primary documents; two idioms
+document,docs/history/data/u-pointer-origins-20261010.md,complete body,50922b86b1023a56e7b4025052d0dbfd9f30cc9c:docs/history/data/u-pointer-origins-20261010.md,six data analyses; one WK report; six primary documents; two idioms
+document,docs/history/wk-runs/wk-20261010T181917Z-deferred-members.md,complete body,50922b86b1023a56e7b4025052d0dbfd9f30cc9c:docs/history/wk-runs/wk-20261010T181917Z-deferred-members.md,six data analyses; one WK report; six primary documents; two idioms
+document,docs/idioms/constant-tables.md,complete body,50922b86b1023a56e7b4025052d0dbfd9f30cc9c:docs/idioms/constant-tables.md,six data analyses; one WK report; six primary documents; two idioms
+document,docs/idioms/memory-model.md,complete body,50922b86b1023a56e7b4025052d0dbfd9f30cc9c:docs/idioms/memory-model.md,six data analyses; one WK report; six primary documents; two idioms
+document,experiments/proto/task-switch-handover/README.md,complete body,50922b86b1023a56e7b4025052d0dbfd9f30cc9c:experiments/proto/task-switch-handover/README.md,six data analyses; one WK report; six primary documents; two idioms
+document,experiments/proto/task-switch-handover/analysis.md,complete body,50922b86b1023a56e7b4025052d0dbfd9f30cc9c:experiments/proto/task-switch-handover/analysis.md,six data analyses; one WK report; six primary documents; two idioms
+document,experiments/u-imports/pointer-origins-20261010.md,complete body,50922b86b1023a56e7b4025052d0dbfd9f30cc9c:experiments/u-imports/pointer-origins-20261010.md,six data analyses; one WK report; six primary documents; two idioms
+document,experiments/v-verifier/PACKED-CELL-BOUNDS-20261010.md,complete body,50922b86b1023a56e7b4025052d0dbfd9f30cc9c:experiments/v-verifier/PACKED-CELL-BOUNDS-20261010.md,six data analyses; one WK report; six primary documents; two idioms
+document,experiments/wk-whole-kernel/STATUS.md,complete body,50922b86b1023a56e7b4025052d0dbfd9f30cc9c:experiments/wk-whole-kernel/STATUS.md,six data analyses; one WK report; six primary documents; two idioms
+document,tools/componentizer/idioms/field-write-table.md,complete body,50922b86b1023a56e7b4025052d0dbfd9f30cc9c:tools/componentizer/idioms/field-write-table.md,six data analyses; one WK report; six primary documents; two idioms
+patch,tools/componentizer/idioms/constant_table_loads.cpp,complete changed patch,d06a1fb3,not a rerun or full unchanged source audit
+patch,tools/componentizer/idioms/fixtures/constant_data_tables.c,complete changed patch,d06a1fb3,not a rerun or full unchanged source audit
+patch,tools/componentizer/idioms/test_constant_table_loads.py,complete changed patch,d06a1fb3,not a rerun or full unchanged source audit
+patch,tools/componentizer/idioms/test_selected_constant_tables.py,complete changed patch,d06a1fb3,not a rerun or full unchanged source audit
+patch,tools/componentizer/idioms/field_write_table.cpp,complete changed patch,3bca42d8,not a rerun or full unchanged source audit
+patch,tools/componentizer/idioms/test_pointer_field_facts.py,complete changed patch,3bca42d8,not a rerun or full unchanged source audit
+patch,experiments/wk-whole-kernel/run.py,complete changed patch,969efa4b,not a rerun or full unchanged source audit
+delta,docs/lessons/frozen-compiler-header-layout.md,scoped changed lines,50922b86b1023a56e7b4025052d0dbfd9f30cc9c,not complete prior history reread
+delta,docs/lessons/selected-constant-table-addresses.md,scoped changed lines,50922b86b1023a56e7b4025052d0dbfd9f30cc9c,not complete prior history reread
+delta,docs/lessons/shared-checkout-commits.md,scoped changed lines,50922b86b1023a56e7b4025052d0dbfd9f30cc9c,not complete prior history reread
+delta,docs/lessons.md,scoped changed lines,50922b86b1023a56e7b4025052d0dbfd9f30cc9c,not complete prior history reread
+ledger projection,px1-rcu-work-timer-shutdown-20261010a,49152,docs/history/data/inventory-002.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,retained directory; ledger status only; producer reports determine outcomes
+ledger projection,px3-task-switch-handover-20261010-01,24576,docs/history/data/inventory-002.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,retained directory; ledger status only; producer reports determine outcomes
+ledger projection,px3-task-switch-handover-20261010-02,2256896,docs/history/data/inventory-002.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,retained directory; ledger status only; producer reports determine outcomes
+ledger projection,sc-private-callback-helper-20261010,113119232,docs/history/data/inventory-002.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,retained directory; further review: active private-callback-helper query; completed before/after outcome and producer assessment pending; ledger status only; producer reports determine outcomes
+ledger projection,sc-private-callback-helper-20261010.tar.gz,29798400,docs/history/data/inventory-002.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,retained archive (further review retained); ledger status only; producer reports determine outcomes
+ledger projection,u-pointer-origins-20261010,1499136,docs/history/data/inventory-002.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,retained directory (further review retained); ledger status only; producer reports determine outcomes
+ledger projection,v-packed-cell-bounds-20261010,31584256,docs/history/data/inventory-002.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,retained directory; further review: packed-cell trial rejected; producer transformation assessment pending; ledger status only; producer reports determine outcomes
+ledger projection,v-packed-cell-bounds-20261010.tar.gz,11264000,docs/history/data/inventory-002.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,retained archive; ledger status only; producer reports determine outcomes
+ledger projection,wk-20261010T181917Z,3636625408,docs/history/data/inventory-002.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,retained WK (excluded from cleanup) (further review retained); ledger status only; producer reports determine outcomes
+ledger projection,wk-cache,3173928960,docs/history/data/inventory-002.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,retained WK (excluded from cleanup) (further review retained); ledger status only; producer reports determine outcomes
+validation,lessons,4,four lesson documents,documentation only
+validation,local_paths,69,four lesson documents,documentation only
+validation,anchors,2,four lesson documents,documentation only
+validation,original_nonheading_lines_preserved,True,four lesson documents,documentation only
+lesson update,docs/lessons/immutable-table-bounds.md,original prose preserved; six sections,"7debf0595f13fd7ffc22df88ff5bbb2f27df5238,691005a6a883660dca5beb91da3cecdebb0ba631",existing file; no new lesson
+lesson update,docs/lessons/nullable-reload-is-not-a-valid-write-destination.md,original prose preserved; six sections,"7debf0595f13fd7ffc22df88ff5bbb2f27df5238,691005a6a883660dca5beb91da3cecdebb0ba631",existing file; no new lesson
+lesson update,docs/lessons/repeated-recursive-source-closure-walks.md,original prose preserved; six sections,"7debf0595f13fd7ffc22df88ff5bbb2f27df5238,691005a6a883660dca5beb91da3cecdebb0ba631",existing file; no new lesson
+lesson update,docs/lessons/task-switch-suspended-frame-proof.md,original prose preserved; six sections,"7debf0595f13fd7ffc22df88ff5bbb2f27df5238,691005a6a883660dca5beb91da3cecdebb0ba631",existing file; no new lesson
+key finding,origin candidate before,2,experiments/u-imports/pointer-origins-counterexample-20261010.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,host accounting; effective nullable stays true
+key finding,origin candidate after,1,experiments/u-imports/pointer-origins-counterexample-20261010.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,one integer-address event; no read promotion
+key finding,origin host controls,20,experiments/u-imports/pointer-origins-controls-20261010.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,source preserved; not admission
+key finding,selected canonical bodies,9,experiments/u-imports/pointer-origins-core-20261010.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,not complete closures or image
+key finding,packed result scoped gain,1,experiments/v-verifier/PACKED-CELL-BOUNDS-20261010.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,acpi_ps_get_opcode_name independent stock; full WK pending
+key finding,ACPI root slots,26 -> 252,experiments/v-verifier/PACKED-CELL-BOUNDS-20261010.md at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,complete lowering; no isolated runtime cost
+key finding,ACPI processed instructions,24 -> 963,experiments/v-verifier/PACKED-CELL-BOUNDS-20261010.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,unchanged stock budgets
+key finding,argument-reader admission gain,0,experiments/v-verifier/PACKED-CELL-BOUNDS-20261010.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,map issue crossed; 8193-jump limit still rejects
+key finding,packed differential pairs,8192,experiments/v-verifier/PACKED-CELL-BOUNDS-20261010-cases.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,separate native/eBPF KVM; zero differences six output words
+key finding,checked native handovers,2048,experiments/proto/task-switch-handover/measurements.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,native ring-0 KVM; not eBPF scheduler
+key finding,timed native handovers,880000,experiments/proto/task-switch-handover/measurements.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,88000 warmups excluded
+key finding,split/direct medians,28.490 / 28.361,experiments/proto/task-switch-handover/measurements.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,virtual TSC ticks per handover
+key finding,paired extra spread,-1.901 .. 1.818; median 0.052,experiments/proto/task-switch-handover/measurements.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,one native guest; unresolved added cost
+key finding,frame stock controls,2 admit / 2 reject,docs/history/data/px3-task-switch-handover-20261010-02.stock-loads.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,load/JIT only; none attached/executed
+key finding,cached terminal restores,288 per arm,docs/history/wk-runs/wk-20261010T181917Z-deferred-members.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,four alternating six-worker arms; exact outcomes
+key finding,unused member files,288 -> 0,docs/history/wk-runs/wk-20261010T181917Z-deferred-members.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,11912663 bytes removed per hit arm
+key finding,injected stage-cache routes,3,docs/history/wk-runs/wk-20261010T181917Z-deferred-members.csv at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,no compiler; image link still needs six members
+key finding,WK host tests,124,docs/history/wk-runs/wk-20261010T181917Z-deferred-members.md at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,0.639 seconds; not KVM
+key finding,completed compiled,13964 / 20965,experiments/wk-whole-kernel/STATUS.md at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,fixed-source completed headline
+key finding,completed own-body admitted,2910 / 20965,experiments/wk-whole-kernel/STATUS.md at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,fixed-source completed headline
+key finding,completed closure-complete,2699 / 20965,experiments/wk-whole-kernel/STATUS.md at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,fixed-source completed headline
+key finding,LS execution/results/raw deletion,0 / 0 / 0,this review at 50922b86b1023a56e7b4025052d0dbfd9f30cc9c,documentation checks only; canonical assets not copied
