@@ -6,23 +6,15 @@ kernel_build,"""/workspaces/repository/.build/wk-typed-store-a79e8e343/image""",
 jobs,4,state.json.gz
 canonical_configuration,"""/workspaces/canonical/20261006-2d3e88d9f/kernel.config""",state.json.gz
 configuration_delta,{},state.json.gz
-state,"""building""",state.json.gz
-queued,false,state.json.gz
+state,"""built""",state.json.gz
+queued,true,state.json.gz
 canonical_assets_copied,false,state.json.gz
 private_fixture_source,false,state.json.gz
 refresh,true,state.json.gz
 controller_pid,3435006,state.json.gz
+image_sha256,"""29ff660fa443c51d2c73e0d179cf8f0db222638828465e696e76088703d7be58""",state.json.gz
+btf_sha256,"""e1b7de3c60a2647e43b84078cb6a4a8e21890117be3ac49aa64ce550e6a08b76""",state.json.gz
+elapsed_seconds,400.1530753066763,state.json.gz
 command_0,"[""git"", ""-C"", ""/workspaces/repository/kernel"", ""archive"", ""a79e8e34305ff077a06191ee7240b05ae5852d2a""]",commands.json.gz
 command_1,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-a79e8e343/source"", ""O=/workspaces/repository/.build/wk-typed-store-a79e8e343/image"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-j4"", ""olddefconfig""]",commands.json.gz
 command_2,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-a79e8e343/source"", ""O=/workspaces/repository/.build/wk-typed-store-a79e8e343/image"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-j4"", ""bzImage""]",commands.json.gz
-startup/scope,"""live detached committed logical-effects host build startup; no completion, KVM or incremental timing claim""",startup-observation.json.gz
-startup/observed_unix,1791703187.3359208,startup-observation.json.gz
-startup/builder_pid,3435006,startup-observation.json.gz
-startup/main_controller_pid,2549854,startup-observation.json.gz
-startup/pin,"""a79e8e34305ff077a06191ee7240b05ae5852d2a""",startup-observation.json.gz
-startup/logical_source_operations,"[""BPF_AND"", ""BPF_OR"", ""BPF_XOR""]",startup-observation.json.gz
-startup/private_fixture_source,false,startup-observation.json.gz
-startup/queue_installed,false,startup-observation.json.gz
-startup/configuration_delta_observed,{},startup-observation.json.gz
-startup/previous_pending_queue,"{""kernel_build"": ""/workspaces/repository/.build/wk-typed-store-e87ba7d05/image"", ""pin"": ""e87ba7d05ee5abef69ca792f3fc2f0c737dc11ec""}",startup-observation.json.gz
-startup/actual_kernel_upstream,"""origin/ebpfos/v7.1.8""",startup-observation.json.gz
