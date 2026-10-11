@@ -73,6 +73,14 @@ independent global contracts are checked. Negative programs are never executed.
 | Current-task helper / actual slot | Helper admits, 9; slot rejects, 4: `R1 invalid mem access 'scalar'` |
 | Scalar CPU slots | Reads admit, 4; writes reject, 3: `R0 cannot write into rdonly_mem` |
 
+The [typed-area control/CSVs](../../experiments/u-imports/percpu-area-20261011.md)
+now admits scalar-field reads/writes through the original section's typed
+base: 3 admits / 6 required rejects, 1,024 private-field effects matching
+separate native Linux. Bounds, wrong pointees, missing authority and
+NULL-reload destinations reject. Area metadata remains opt-in until compiler
+bindings and writer tables migrate; no canonical admission, annotation or
+read-side promotion is claimed.
+
 ## Implementation and remaining obligations
 
 Kernel **`094d11884` is pushed**: generic stored-value/lifetime checks,

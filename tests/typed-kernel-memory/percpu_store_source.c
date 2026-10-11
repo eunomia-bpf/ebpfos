@@ -15,7 +15,7 @@ unsigned long this_cpu_off __attribute__((section(".data..percpu")));
 #endif
 
 __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
-#if defined(REGISTER_STORE_CONTROL) || defined(LOCKED_BITS_CONTROL) || defined(ARITHMETIC_CONTROL) || defined(LOGICAL_CONTROL) || defined(READ_CHOICE_CONTROL)
+#if defined(REGISTER_STORE_CONTROL) || defined(LOCKED_BITS_CONTROL) || defined(ARITHMETIC_CONTROL) || defined(LOGICAL_CONTROL) || defined(READ_CHOICE_CONTROL) || defined(AREA_CONTROL)
   // The diagnostic interface accepts NULL; the source performs its check.
   if (!io) return 0;
 #endif
@@ -48,6 +48,8 @@ __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
   // chooses the CPU, independently of the earlier initialization selection.
   asm volatile("movq %%gs:%1,%0":"=r"(read):
       "m"(((unsigned long *)&ebpfos_percpu_store_sample)[choice ? 2 : 0]):"memory");
+#elif defined(AREA_CONTROL)
+  asm volatile("incl %%gs:%0":"+m"(ebpfos_percpu_store_sample.word): :"memory");
 #elif defined(LOGICAL_CONTROL)
   unsigned char zero,sign,byteZero,halfSign;
   unsigned long amount=io->input.before ^ io->input.full;

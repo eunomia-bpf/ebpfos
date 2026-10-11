@@ -25,3 +25,19 @@ Load the exact BTF producer prototype before implementing consumers. Separate BT
 ## Related lessons
 
 [percpu delta](percpu-delta.md), [percpu instance arrays](percpu-instance-arrays.md), [typed memory model](typed-memory-model.md).
+
+## A section alias must not overlap its members in DATASEC
+
+The [October 11 typed-area control/CSVs](../../experiments/u-imports/percpu-area-20261011.md),
+raw `results/u-percpu-area-20261011/`, found that adding a full-size alias
+alongside the original DATASEC entries violates stock non-overlap validation.
+The repair describes storage once and retains the source variable types and
+offsets as members of a BTF struct. A zero-storage linker alias supplies the
+real template address; ELF validation refuses `this_cpu_off` as that alias.
+Stock selection plus exact field authority admits the read and write;
+six required negative cases reject, including NULL-reload destinations.
+One GS ADD selects the real area; 1,024 private-field records match separate
+native Linux. No pointer-to-DATASEC, copied storage, annotation or validator
+relaxation is used. This producer control does not migrate compiler consumers
+or establish canonical admission. Enable its metadata only when consumers
+and writer tables migrate together.

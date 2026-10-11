@@ -41,4 +41,14 @@ The historical build used DWARF4 with BTF retained. The exact pahole defect rema
 
 ## Notice it early
 
+The [October 11 typed-area control/CSVs](../../experiments/u-imports/percpu-area-20261011.md)
+reproduces optional `global_var` DATASEC overlap (`init_uts_ns` duplicate
+range) in `results/u-percpu-area-20261011/first/dmesg.gz`. Standard supported
+Kbuild features, excluding that optional producer, repair kernel BTF without
+changing validation. The separately attempted full-section alias also needed
+a non-overlapping DATASEC description; the [DATASEC lesson](btf-datasec-pointer.md)
+owns that distinct repair. Final KVM controls admit three valid cases and
+reject six; 1,024 effects match native. Read the first kernel BTF error before
+attributing zero-instruction failures to a pointer rule.
+
 Keep the first failing build stage and tool version. Distinguish debug-information generation from C++ compilation and BPF admission before changing a type-information requirement. Inspect the merged `.config` and the exact producer stage, since a requested fragment and an available executable do not establish completed BTF generation. This is an early diagnostic suggested by the observed failure, not a new gate or an executed control.

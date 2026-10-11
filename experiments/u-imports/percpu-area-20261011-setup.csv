@@ -1,0 +1,7 @@
+step,scope,result,evidence
+first,KVM setup,reject before verification: malformed BTF; 0 instructions checked,results/u-percpu-area-20261011/first/candidate/area_scalar_read.verifier.gz
+first,BTF generator,overlapping optional global_var records and area/member DATASEC entries,results/u-percpu-area-20261011/first/dmesg.gz
+standard,KVM execution,1024 matching records after restoring dropped CSV header,results/u-percpu-area-20261011/standard/candidate/execution.txt.gz
+final,KVM control,3 admits/4 required rejects; 1024 matching records,results/u-percpu-area-20261011/final/candidate/matrix.txt.gz
+matrix-final,KVM control,3 admits/6 required rejects; 1024 matching records,results/u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz
+invalid-alias,host metadata validation,this_cpu_off refused: not a zero-storage section-start alias,results/u-percpu-area-20261011/invalid-alias.log.gz

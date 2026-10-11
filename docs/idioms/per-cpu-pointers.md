@@ -1,40 +1,37 @@
 # Per-CPU pointers
 
-Linux areas, layouts, template addresses and dynamic allocations stay put.
-`this_cpu_off` is the relocation delta: an object address is its original
-symbol (section base plus offset) plus that delta. Another CPU uses
-`__per_cpu_offset[cpu]`; a DATASEC-wide pointer remains unsupported.
+Linux per-CPU areas, layouts, template addresses and dynamic allocations stay
+put. This CPU's typed base is the original `__per_cpu_start` plus the
+`this_cpu_off` relocation delta, selected by one GS ADD KOperation. The
+stock per-CPU helper/JIT already supplies that operation. A zero-storage
+linker alias has a BTF struct containing the original DATASEC members with
+unchanged types, offsets and extent. The DATASEC describes that area once;
+listing overlapping alias and member allocations violates stock BTF rules.
+No instance array, wrapper allocation or pointer-to-DATASEC is used.
 
-The compiler binds source symbols only to matching native `.data..percpu`
-BTF VARs and complete storage layouts. Stock `BPF_PSEUDO_BTF_ID` supplies
-`MEM_PERCPU`; `this_cpu_ptr` returns bounded struct `PTR_TO_BTF_ID` or
-read-only scalar memory. L1 inlines selection as GS ADD. Explicit source
-selection occurs at the original GS read; reused deltas remain unresolved.
-Direct GS reads use width-specific single-instruction KOperations, proved by
-stock selection plus the same field load. A proved two-address source index
-retains its exact alternatives and chooses one GS read at the effect point.
-Scalar slots (`preempt_count`,
-`cpu_number`) remain scalars. The existing current-task typed producer emits
-one GS MOV; arbitrary pointer-field reloads remain nullable under the
-[generic memory rule](memory-model.md).
+Stock `BPF_PSEUDO_BTF_ID` types the area template as `MEM_PERCPU`;
+`this_cpu_ptr` returns its bounded `PTR_TO_BTF_ID`. Variable access is base
+plus the original section offset. Scalar variables remain scalar fields.
+Pointer reloads remain nullable under the [memory rule](memory-model.md);
+a source NULL condition is required before a nullable destination is used.
+Another CPU's address is its original template plus `__per_cpu_offset[cpu]`;
+stock remote selection remains nullable, so unchecked scalar-delta uses and
+dynamically allocated per-CPU pointers still need sound producers.
 
-Writes use source field authority and typed-store checks. Immediate and
-register GS MOVs use width-specific KOperations: stock selection and the
-identical field store prove one native GS write. Register-store proofs retain
-the actual input type in r6 across selection; the compiler declares this
-scratch register clobbered. Register MOVs provide scratch/return bookkeeping.
-Exact field footprints feed the ordinary write table.
-GS INC/DEC/ADD/SUB use 32/64-bit single-instruction KOperations;
-AND/OR/XOR use 8/16/32/64 bits. Both retain ZF/SF results and the same field
-checks. Source boolean/select indices keep their
-exact alternatives at the effect point. RMW write footprints carry no
-stored-value or non-null fact. Other RMW/cmpxchg, scalar writes, remote and
-allocated-object typing still need sound producers. No split GS store/RMW,
-inserted NULL check, instance array or read-side promotion is adopted.
-Selection is never cached across a source re-selection: retained pointers
-keep their original CPU identity after migration. Switching preserves the
-areas and Linux's exclusion/lifetime conditions; incompatible layouts require
-quiescence and migration of all users.
+Writes use the exact function's IR field authority and the generic typed-store
+checks, including pointee, nullability and modeled lifetime. Bounds and
+padding are checked; unknown or overlapping layouts grant nothing. Direct GS
+reads/writes/RMW keep their original width, flags and single memory effect.
+Selection occurs at the source instruction and is never cached across a
+source re-selection. Retained pointers keep their original CPU identity after
+migration. Switching preserves Linux's exclusion/lifetime discipline; changed
+layouts require quiescence and migration of all users.
+
+[Typed area control and CSVs](../../experiments/u-imports/percpu-area-20261011.md):
+3 admits / 6 required rejects; 1,024 private-field effects match a separate
+native Linux guest. No annotation or canonical admission is claimed.
+Area metadata is opt-in until the compiler's original-symbol bindings and
+write tables migrate together; WK retains its existing metadata meanwhile.
 
 [Four-vCPU KVM control and CSVs](../../experiments/u-imports/percpu-symbols-20261011.md):
 five valid admissions/six required refusals; canonical RCU global admits;

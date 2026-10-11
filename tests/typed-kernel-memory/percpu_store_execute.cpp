@@ -111,6 +111,10 @@ int main(int argc,char **argv) {
       full=before&1 ? full : before;
       memcpy(expected+16,&full,8);
       unsigned expectedAnswer=static_cast<unsigned>(full);
+#elif defined(AREA_CONTROL)
+      uint32_t word;uint16_t half;memcpy(&word,io+12,4);memcpy(&half,io+10,2);
+      word+=1;memcpy(expected+12,&word,4);
+      unsigned expectedAnswer=io[8]+half+word;
 #elif defined(LOGICAL_CONTROL)
       uint64_t before,full;uint32_t word;
       memcpy(&before,io,8);memcpy(&full,io+16,8);memcpy(&word,io+12,4);

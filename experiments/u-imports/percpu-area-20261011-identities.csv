@@ -1,0 +1,6 @@
+label,path,sha256
+candidate_image,/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage,584773d4f0f899d864d79712dbbc5233ab063a0d058ef979d02c67f3ac50a34b
+candidate_vmlinux,/workspaces/repository/.build/u-percpu-symbols/kernel/vmlinux,81c53bf9ea2e84ffa4bbaa33e6bf0beed65660050056fd48b297c9a1eaca7db2
+native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+matrix,/workspaces/repository/.build/u-percpu-area/matrix,aa3c2f3347f2af32c96ea0719fc05e519f7ef9022f694dbe166de774fedcc310
+native_driver,/workspaces/repository/.build/u-percpu-area/native,31cfe64d91b9e5cce297ad2b199ba43e9f15c3d7cc6bc5d167721bb053f05adf
