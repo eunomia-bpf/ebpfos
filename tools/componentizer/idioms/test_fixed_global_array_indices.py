@@ -40,6 +40,7 @@ target triple = "bpf"
 @float_rows = internal global [17 x { i32, float }] zeroinitializer
 @atomic_rows = internal global [10 x i64] zeroinitializer
 @records = internal global [17 x { i64, i32, i8, ptr }] zeroinitializer
+@tagged_fields = internal global [17 x { ptr addrspace(1) }] zeroinitializer
 @nested = internal global [17 x { i32, [2 x i64] }] zeroinitializer
 @sink = internal global ptr null
 declare void @may_not_return()
@@ -180,7 +181,23 @@ declare void @may_not_return()
         ('record_wrapping', 'i32', 'i64 %index', field_gep + '%value = load i32, ptr %p\nret i32 %value'),
         ('nested_dynamic', 'i64', 'i32 %i, i64 %j', narrow + '%p = getelementptr [17 x { i32, [2 x i64] }], ptr @nested, i64 0, i64 %index, i32 1, i64 %j\n%value = load i64, ptr %p\nret i64 %value'),
     ):
-        cases[name] = (result, args, body, 0)
+        cases[name] = (result, args, body, int(name in ('record_store', 'record_pointer')))
+    pointer_field = field_gep.replace('i32 1\n', 'i32 3\n')
+    cases['record_code_update'] = ('i64', 'i32 %i, ptr %bits', narrow + pointer_field +
+        '%old = load volatile ptr, ptr %p\nstore volatile ptr %bits, ptr %p\n'
+        '%value = ptrtoint ptr %old to i64\nret i64 %value', 1)
+    cases['record_word_update'] = ('i64', 'i32 %i, i64 %bits', narrow + pointer_field +
+        '%old = load volatile i64, ptr %p\nstore volatile i64 %bits, ptr %p\nret i64 %old', 1)
+    cases['record_pointer_partial'] = ('i32', 'i32 %i', narrow + pointer_field +
+        '%value = load i32, ptr %p\nret i32 %value', 0)
+    cases['record_pointer_escape'] = ('ptr', 'i32 %i', narrow + pointer_field + 'ret ptr %p', 0)
+    cases['record_pointer_atomic'] = ('ptr', 'i32 %i', narrow + pointer_field +
+        '%value = load atomic ptr, ptr %p monotonic, align 8\nret ptr %value', 0)
+    cases['record_pointer_wrapping'] = ('ptr', 'i64 %index', pointer_field +
+        '%value = load ptr, ptr %p\nret ptr %value', 0)
+    cases['record_pointer_address_space'] = ('ptr addrspace(1)', 'i32 %i', narrow +
+        '%p = getelementptr [17 x { ptr addrspace(1) }], ptr @tagged_fields, i64 0, i64 %index, i32 0\n'
+        '%value = load ptr addrspace(1), ptr %p\nret ptr addrspace(1) %value', 0)
     loop = '''%end = sext i32 %count to i64
 %enter = icmp sgt i32 %count, 0
 br i1 %enter, label %preheader, label %done
@@ -436,6 +453,18 @@ ret i64 -1
                     assert before == after, (name, args, before, after)
                     if bits is not None: assert before == bits
                     pairs += 1
+    for name in ('record_code_update', 'record_word_update'):
+        for library in libraries:
+            function = getattr(library, name)
+            function.argtypes = [ctypes.c_int32, ctypes.c_void_p if name == 'record_code_update' else ctypes.c_uint64]
+            function.restype = ctypes.c_uint64
+        for index in range(17):
+            for bits in (0, 1, 0x8000000000000001, 0xffffffffffffffff):
+                before, after = (getattr(library, name)(index, bits) for library in libraries)
+                assert before == after, (name, index, bits, before, after)
+                assert [library.record_first(index) for library in libraries] == [index * 7001] * len(libraries)
+                assert [library.record_field(index) for library in libraries] == [9001 + index * 237] * len(libraries)
+                pairs += 1
     summary = {'positive_functions': sum(case[3] > 0 for case in cases.values()),
                'bounded_geps': sum(case[3] for case in cases.values()),
                'bounded_loop_counts': 6,

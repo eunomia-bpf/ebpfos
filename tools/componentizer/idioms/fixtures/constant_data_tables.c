@@ -1,7 +1,38 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Generic controls: immutable integer cells and pointers to real mutable data.
 typedef unsigned long word;
-#ifdef SELECTED_ALLOCATIONS
+#ifdef RECORD_FIELD_ACCESS
+typedef void (*callback)(void);
+static volatile struct { word untouched, guard; callback handler; unsigned tail; } field_records[4];
+__attribute__((noinline)) void field_configure(word guard, callback initial) {
+  for (unsigned i = 0; i < 4; ++i) {
+    field_records[i].guard = guard + i * 17;
+    field_records[i].handler = initial;
+    field_records[i].tail = (unsigned)(guard ^ (i * 67 + 31));
+  }
+}
+__attribute__((noinline)) word field_update(unsigned index, callback handler) {
+  callback old = field_records[index].handler;
+  if (old != handler) field_records[index].handler = handler;
+  return (word)old;
+}
+__attribute__((noinline)) word field_read(unsigned index) {
+  return field_records[index].guard ^ (word)field_records[index].handler ^
+      ((word)field_records[index].tail << 32);
+}
+struct input { word argument[5]; word result; };
+__attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input *input) {
+  unsigned index = (unsigned)(input->argument[0] % 4);
+  field_configure(input->argument[1], (callback)input->argument[2]);
+  word old = field_update(index, (callback)input->argument[3]);
+  word again = field_update(index, (callback)input->argument[3]);
+  word changed = field_read(index), neighbor = field_read((index + 1) % 4);
+  input->argument[3] = old;
+  input->argument[4] = again;
+  input->result = changed ^ (neighbor * 1009) ^ input->argument[4];
+  return 0;
+}
+#elif defined(SELECTED_ALLOCATIONS)
 static volatile word choice_a[8], choice_b[8];
 __attribute__((noinline)) void choice_configure(word bits, word salt) {
   for (unsigned i = 0; i < 8; ++i) {

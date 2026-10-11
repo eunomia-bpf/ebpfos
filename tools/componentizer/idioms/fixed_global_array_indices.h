@@ -328,17 +328,19 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function,
     if (!zero || !zero->isZero() || !integer || isa<Constant>(index) ||
         !element->isSized() || layout.getTypeAllocSize(element).isScalable()) continue;
     uint64_t stride = layout.getTypeAllocSize(element).getFixedValue();
-    // A whole scalar cell keeps the existing access graph. An exact integer
-    // field of a larger record may instead be read directly: its constant
+    // A whole scalar cell keeps the existing access graph. An exact scalar
+    // field of a larger record may instead be accessed directly: its constant
     // displacement must stay wholly within one row of the actual allocation.
-    bool fieldRead = gep->getNumIndices() > 2;
+    // Bounding that address changes no loaded/stored pointer capability.
+    bool fieldAccess = gep->getNumIndices() > 2;
     Type *field = gep->getResultElementType();
     APInt displacement(layout.getIndexSizeInBits(0), 0);
-    if (fieldRead) {
-      if (layout.getIndexSizeInBits(0) != 64 ||
-          !field->isIntegerTy() || field->getIntegerBitWidth() < 8 ||
-          field->getIntegerBitWidth() > 64 ||
-          !isPowerOf2_32(field->getIntegerBitWidth())) continue;
+    if (fieldAccess) {
+      bool integerField = field->isIntegerTy() && field->getIntegerBitWidth() >= 8 &&
+          field->getIntegerBitWidth() <= 64 && isPowerOf2_32(field->getIntegerBitWidth());
+      bool pointerField = field->isPointerTy() && !field->getPointerAddressSpace() &&
+          !layout.isNonIntegralPointerType(field);
+      if (layout.getIndexSizeInBits(0) != 64 || (!integerField && !pointerField)) continue;
       MapVector<Value *, APInt> terms;
       if (!gep->collectOffset(layout, displacement.getBitWidth(), terms, displacement) ||
           terms.size() != 1 || terms.begin()->first != index ||
@@ -349,11 +351,11 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function,
         if (!isa<ConstantInt>(gep->getOperand(i))) { field = nullptr; break; }
       if (!field) continue;
     }
-    if (auto *record = dyn_cast<StructType>(element); record && !fieldRead) {
+    if (auto *record = dyn_cast<StructType>(element); record && !fieldAccess) {
       if (record->getNumElements() != 1) continue;
       element = record->getElementType(0);
     }
-    if (!stride || (!fieldRead && ((!element->isIntegerTy() && !element->isPointerTy()) ||
+    if (!stride || (!fieldAccess && ((!element->isIntegerTy() && !element->isPointerTy()) ||
         stride > 8 || layout.getTypeStoreSize(element) != stride))) continue;
     unsigned width = integer->getBitWidth();
     unsigned pointerWidth = layout.getIndexSizeInBits(0);
@@ -401,20 +403,22 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function,
         if (auto *load = dyn_cast<LoadInst>(user); load &&
             &use == &load->getOperandUse(0) && !load->isAtomic() &&
             (load->getType()->isIntegerTy() || load->getType()->isPointerTy()) &&
-            (fieldRead ? load->getType() == field :
+            (fieldAccess ? layout.getTypeStoreSize(load->getType()) ==
+                 layout.getTypeStoreSize(field) :
              layout.getTypeStoreSize(load->getType()) == stride)) {
           accessed = true;
           if (value == gep && load->getType()->isIntegerTy()) directIntegerReads.push_back(load);
           continue;
         }
-        if (fieldRead) { supported = false; break; }
         if (auto *store = dyn_cast<StoreInst>(user); store &&
             &use == &store->getOperandUse(1) && !store->isAtomic() &&
             (store->getValueOperand()->getType()->isIntegerTy() ||
              store->getValueOperand()->getType()->isPointerTy()) &&
-            layout.getTypeStoreSize(store->getValueOperand()->getType()) == stride) {
+            layout.getTypeStoreSize(store->getValueOperand()->getType()) ==
+                (fieldAccess ? layout.getTypeStoreSize(field) : stride)) {
           accessed = true; continue;
         }
+        if (fieldAccess) { supported = false; break; }
         if (auto *select = dyn_cast<SelectInst>(user); select && select->getType()->isPointerTy()) {
           pending.push_back(select); continue;
         }

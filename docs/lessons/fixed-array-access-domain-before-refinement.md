@@ -10,6 +10,16 @@ The [analysis and CSV](../../experiments/v-verifier/FIXED-ARRAY-BOUNDS-20261010.
 
 ## Root cause
 
+The [complete-field follow-up/CSVs](../../experiments/v-verifier/RECORD-FIELD-BOUNDS-20261011.md)
+recurs in `set_emergency_nmi_handler`: the four-row allocation is known,
+but the earlier field rule excludes its callback load/store. The same complete
+field access establishes the row domain independently of the payload's type.
+Refining only the index leaves the original pointer values, accesses and
+barrier intact; the existing code-value ABI still supplies the physical
+representation. Scoped stock KVM admits the body with its original 13 slots.
+Partial/escaping/wrapping/atomic fields remain excluded. This supplies no
+memory, write or invocation contract; WK's full-run credit remains pending.
+
 The [selected-allocation follow-up/CSVs](../../experiments/v-verifier/SELECTED-ALLOCATIONS-20261011.md)
 recurs after LLVM moves a PHI/select before the GEP. The existing bounds cover
 individual globals, but miss `processor_validated_ids_update`'s final choice

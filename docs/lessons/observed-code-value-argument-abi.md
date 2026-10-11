@@ -22,6 +22,15 @@ was added.
 
 ## Root cause
 
+The [2026-10-11 complete-field control/CSVs](../../experiments/v-verifier/RECORD-FIELD-BOUNDS-20261011.md)
+repeats this failure when its first diagnostic recipe runs only the offset and
+export passes. The callback parameter reaches BTF as `FUNC_PROTO`; the real
+KVM verifier rejects before any eBPF case executes. The corrected recipe runs
+the existing scalar argument pass, retaining logical source types and actual
+code bits. Both attempts stay in `results/v-record-field-bounds-20261011.tar.gz`.
+An export/linkage pass does not replace the physical argument lowering; check
+the executed recipe before changing source prototypes or verifier rules.
+
 The physical argument description conflated an observed code representation with sized readable storage. This is separate from an unobserved pointer: source stores and equality require the original value. The [implemented use analysis](https://github.com/eunomia-bpf/ebpfos/blob/6cc328d2/tools/componentizer/idioms/address_value_arguments.h) requires a 64-bit ordinary integral-address-space function-pointer source and a closed graph of supported stores/equality and value joins. A descriptor on an extracted declaration cannot authorize a later changed definition; the real source type and available body are rechecked. The retained stale-descriptor failures explain that guard, rather than a hypothetical provenance requirement.
 
 ## Options and trade-offs
