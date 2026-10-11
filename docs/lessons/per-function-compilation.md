@@ -2,6 +2,24 @@
 
 Extracting and compiling every root’s whole call closure repeatedly makes one common callee block many roots before their own bodies can be measured.
 
+## MC-named declarations lost during extraction, 2026-10-11
+
+[Source-prototype analysis/CSV](../../experiments/v-verifier/LINKED-CALL-PROTOTYPES-20261011.md)
+records two core bodies whose existing C declarations were dropped because
+assembly symbol names are not LLVM operand uses. Retaining the actual source
+declarations after GlobalDCE clears both scoped emission stops. MC discovers
+names; it does not infer a missing ABI or close the callee graph. In particular,
+`arch_prctl_spec_ctrl_set` still imports real `write_ibpb`, while the canonical
+`__alt_reloc_selftest` body already has no effects. Neither emission supplies
+WK admission. The generic extracted-unit representative matches 8,192 separate
+native/eBPF KVM pairs with two independent scalar-global checks. Initial runs
+failed because the driver returned void instead of the shared runner's integer
+status, then lacked its program section; both sources and traces remain in
+`results/v-linked-call-abi-screen-20261011/raw.tar.gz`. An ignored feature-variable
+spelling and absent archived codegen command were controller diagnostics,
+corrected before the final matched source checks. Check the actual entry ABI,
+ELF program section and recipe before attributing failures to the rule.
+
 ## What happened
 
 The [completed October 11 `145603Z` named delta/CSV](../history/wk-runs/wk-20261011T145603Z-completed-name-delta.md)

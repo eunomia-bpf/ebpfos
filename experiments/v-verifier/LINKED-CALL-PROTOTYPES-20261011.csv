@@ -1,0 +1,292 @@
+kind,name,baseline,candidate,evidence
+rule,MC-named existing source declarations,missing after extraction,retained after GlobalDCE,No guessed prototype; source instructions and actual attributes preserved; admission pending next containing WK run
+WK,linked scalar C register ABI original cluster,70,70,WK145603 completed; WK175901 compilation-only table: 70 originals plus 1 auxiliary
+MC,scoped original bodies inspected,70,70,Lazy canonical read; no full extraction or load; 163 call sites in 69 originals; one has no raw canonical call after preparation
+MC,source prototype matches,0,2,__alt_reloc_selftest and write_ibpb; only declarations retained; discovery includes alternatives and is not first-refusal attribution
+source,alt_reloc_selftest,assembly-requirements rc1,BPFv3 object emitted,Matched source snapshots; 1 function slots; no original load
+source,arch_prctl_spec_ctrl_set,assembly-requirements rc1,BPFv3 object emitted,Matched source snapshots; 209 function slots; no original load
+source,__alt_reloc_selftest,canonical void(ptr) body returns void,exact attributes retained,Canonical source already memory(none)/willreturn; normal lifting and optimization yield an exit-only alt_reloc_selftest; no Linux warning removed by this rule
+source,arch_prctl_spec_ctrl_set imports,not emitted,real write_ibpb import remains,Also speculation_ctrl_update_current and source data/function relocations; no placeholder body or closure claim
+stage,final-stage-commands.json:baseline:idioms,not run,0,Exact command/environment and raw output archived
+stage,final-stage-commands.json:baseline:assembly,not run,0,Exact command/environment and raw output archived
+stage,final-stage-commands.json:baseline:optimize,not run,0,Exact command/environment and raw output archived
+stage,final-stage-commands.json:baseline:memory-lowering,not run,0,Exact command/environment and raw output archived
+stage,final-stage-commands.json:baseline:refine,not run,0,Exact command/environment and raw output archived
+stage,final-stage-commands.json:baseline:types,not run,0,Exact command/environment and raw output archived
+stage,final-stage-commands.json:baseline:assembly-requirements,not run,1,Exact command/environment and raw output archived
+stage,final-stage-commands.json:candidate:idioms,not run,0,Exact command/environment and raw output archived
+stage,final-stage-commands.json:candidate:assembly,not run,0,Exact command/environment and raw output archived
+stage,final-stage-commands.json:candidate:optimize,not run,0,Exact command/environment and raw output archived
+stage,final-stage-commands.json:candidate:memory-lowering,not run,0,Exact command/environment and raw output archived
+stage,final-stage-commands.json:candidate:refine,not run,0,Exact command/environment and raw output archived
+stage,final-stage-commands.json:candidate:types,not run,0,Exact command/environment and raw output archived
+stage,final-stage-commands.json:candidate:assembly-requirements,not run,0,Exact command/environment and raw output archived
+stage,final-stage-commands.json:candidate:codegen,not run,0,Exact command/environment and raw output archived
+stage,ibpb-commands.json:baseline:extract,not run,0,Exact command/environment and raw output archived
+stage,ibpb-commands.json:baseline:idioms,not run,0,Exact command/environment and raw output archived
+stage,ibpb-commands.json:baseline:assembly,not run,0,Exact command/environment and raw output archived
+stage,ibpb-commands.json:baseline:optimize,not run,0,Exact command/environment and raw output archived
+stage,ibpb-commands.json:baseline:memory-lowering,not run,0,Exact command/environment and raw output archived
+stage,ibpb-commands.json:baseline:refine,not run,0,Exact command/environment and raw output archived
+stage,ibpb-commands.json:baseline:types,not run,0,Exact command/environment and raw output archived
+stage,ibpb-commands.json:baseline:assembly-requirements,not run,1,Exact command/environment and raw output archived
+stage,ibpb-commands.json:candidate:extract,not run,0,Exact command/environment and raw output archived
+stage,ibpb-commands.json:candidate:idioms,not run,0,Exact command/environment and raw output archived
+stage,ibpb-commands.json:candidate:assembly,not run,0,Exact command/environment and raw output archived
+stage,ibpb-commands.json:candidate:optimize,not run,0,Exact command/environment and raw output archived
+stage,ibpb-commands.json:candidate:memory-lowering,not run,0,Exact command/environment and raw output archived
+stage,ibpb-commands.json:candidate:refine,not run,0,Exact command/environment and raw output archived
+stage,ibpb-commands.json:candidate:types,not run,0,Exact command/environment and raw output archived
+stage,ibpb-commands.json:candidate:assembly-requirements,not run,0,Exact command/environment and raw output archived
+stage,ibpb-commands.json:candidate:codegen,not run,0,Exact command/environment and raw output archived
+host,source_prototype_retained,not run,True,Five selected functions; source prototype retained; local/unknown excluded; three unrelated units byte-identical except ModuleID
+host,local_labels_excluded,not run,True,Five selected functions; source prototype retained; local/unknown excluded; three unrelated units byte-identical except ModuleID
+host,unknown_targets_excluded,not run,True,Five selected functions; source prototype retained; local/unknown excluded; three unrelated units byte-identical except ModuleID
+host,unaffected_units_identical,not run,True,Five selected functions; source prototype retained; local/unknown excluded; three unrelated units byte-identical except ModuleID
+host,source_instructions_unchanged,not run,True,Five selected functions; source prototype retained; local/unknown excluded; three unrelated units byte-identical except ModuleID
+host,kvm_execution,not run,False,Five selected functions; source prototype retained; local/unknown excluded; three unrelated units byte-identical except ModuleID
+MC site,__emulate_vsyscall:1:__get_user_8,source prototype=0,mc,local=0; kernel-src/arch/x86/entry/vsyscall/vsyscall_64.c; ()
+MC site,__emulate_vsyscall:2:__put_user_8,source prototype=0,mc,local=0; kernel-src/arch/x86/entry/vsyscall/vsyscall_64.c; ()
+MC site,perf_callchain_user:4:__get_user_8,source prototype=0,mc,local=0; kernel-src/arch/x86/events/core.c; ()
+MC site,perf_callchain_user:6:__get_user_nocheck_8,source prototype=0,mc,local=0; kernel-src/arch/x86/events/core.c; ()
+MC site,perf_callchain_user:7:__get_user_nocheck_8,source prototype=0,mc,local=0; kernel-src/arch/x86/events/core.c; ()
+MC site,__x64_sys_rt_sigreturn:3:__get_user_nocheck_8,source prototype=0,mc,local=0; kernel-src/arch/x86/kernel/signal_64.c; ()
+MC site,__x64_sys_rt_sigreturn:4:__get_user_nocheck_8,source prototype=0,mc,local=0; kernel-src/arch/x86/kernel/signal_64.c; ()
+MC site,alt_reloc_selftest:1:__alt_reloc_selftest,source prototype=1,mc,local=0; kernel-src/arch/x86/kernel/alternative.c; void(ptr)
+MC site,get_tsc_mode:2:__put_user_4,source prototype=0,mc,local=0; kernel-src/arch/x86/kernel/process.c; ()
+MC site,fpu_xstate_prctl:1:__put_user_8,source prototype=0,mc,local=0; kernel-src/arch/x86/kernel/fpu/xstate.c; ()
+MC site,fpu_xstate_prctl:3:__put_user_8,source prototype=0,mc,local=0; kernel-src/arch/x86/kernel/fpu/xstate.c; ()
+MC site,fpu_xstate_prctl:5:__put_user_8,source prototype=0,mc,local=0; kernel-src/arch/x86/kernel/fpu/xstate.c; ()
+MC site,arch_prctl_spec_ctrl_set:25:write_ibpb,source prototype=1,mc,local=0; kernel-src/arch/x86/kernel/cpu/bugs.c; void()
+MC site,copy_process:6:preempt_schedule_thunk,source prototype=0,mc,local=0; kernel-src/kernel/fork.c; ()
+MC site,copy_process:7:__put_user_4,source prototype=0,mc,local=0; kernel-src/kernel/fork.c; ()
+MC site,copy_process:28:preempt_schedule_thunk,source prototype=0,mc,local=0; kernel-src/kernel/fork.c; ()
+MC site,kernel_clone:3:__put_user_4,source prototype=0,mc,local=0; kernel-src/kernel/fork.c; ()
+MC site,kernel_clone:11:preempt_schedule_thunk,source prototype=0,mc,local=0; kernel-src/kernel/fork.c; ()
+MC site,kernel_wait4:2:__put_user_4,source prototype=0,mc,local=0; kernel-src/kernel/exit.c; ()
+MC site,__x64_sys_capget:1:__get_user_4,source prototype=0,mc,local=0; kernel-src/kernel/capability.c; ()
+MC site,__x64_sys_capget:9:preempt_schedule_thunk,source prototype=0,mc,local=0; kernel-src/kernel/capability.c; ()
+MC site,__x64_sys_capget:12:preempt_schedule_thunk,source prototype=0,mc,local=0; kernel-src/kernel/capability.c; ()
+MC site,__x64_sys_capget:18:preempt_schedule_thunk,source prototype=0,mc,local=0; kernel-src/kernel/capability.c; ()
+MC site,__x64_sys_capget:21:rep_movs_alternative,source prototype=0,mc,local=0; kernel-src/kernel/capability.c; ()
+MC site,cap_validate_magic:1:__get_user_4,source prototype=0,mc,local=0; kernel-src/kernel/capability.c; ()
+MC site,cap_validate_magic:4:__put_user_4,source prototype=0,mc,local=0; kernel-src/kernel/capability.c; ()
+MC site,__x64_sys_capset:1:__get_user_4,source prototype=0,mc,local=0; kernel-src/kernel/capability.c; ()
+MC site,ptrace_request:1:__put_user_8,source prototype=0,mc,local=0; kernel-src/kernel/ptrace.c; ()
+MC site,ptrace_request:5:rep_movs_alternative,source prototype=0,mc,local=0; kernel-src/kernel/ptrace.c; ()
+MC site,ptrace_request:13:__get_user_nocheck_8,source prototype=0,mc,local=0; kernel-src/kernel/ptrace.c; ()
+MC site,ptrace_request:14:__get_user_nocheck_8,source prototype=0,mc,local=0; kernel-src/kernel/ptrace.c; ()
+MC site,ptrace_request:15:__put_user_nocheck_8,source prototype=0,mc,local=0; kernel-src/kernel/ptrace.c; ()
+MC site,ptrace_request:18:rep_movs_alternative,source prototype=0,mc,local=0; kernel-src/kernel/ptrace.c; ()
+MC site,generic_ptrace_peekdata:1:__put_user_8,source prototype=0,mc,local=0; kernel-src/kernel/ptrace.c; ()
+MC site,__save_altstack:2:__put_user_nocheck_8,source prototype=0,mc,local=0; kernel-src/kernel/signal.c; ()
+MC site,__save_altstack:3:__put_user_nocheck_4,source prototype=0,mc,local=0; kernel-src/kernel/signal.c; ()
+MC site,__save_altstack:4:__put_user_nocheck_8,source prototype=0,mc,local=0; kernel-src/kernel/signal.c; ()
+MC site,__x64_sys_getresuid:2:__put_user_4,source prototype=0,mc,local=0; kernel-src/kernel/sys.c; ()
+MC site,__x64_sys_getresuid:3:__put_user_4,source prototype=0,mc,local=0; kernel-src/kernel/sys.c; ()
+MC site,__x64_sys_getresuid:4:__put_user_4,source prototype=0,mc,local=0; kernel-src/kernel/sys.c; ()
+MC site,__x64_sys_getresgid:2:__put_user_4,source prototype=0,mc,local=0; kernel-src/kernel/sys.c; ()
+MC site,__x64_sys_getresgid:3:__put_user_4,source prototype=0,mc,local=0; kernel-src/kernel/sys.c; ()
+MC site,__x64_sys_getresgid:4:__put_user_4,source prototype=0,mc,local=0; kernel-src/kernel/sys.c; ()
+MC site,__x64_sys_prctl:2:__put_user_4,source prototype=0,mc,local=0; kernel-src/kernel/sys.c; ()
+MC site,__x64_sys_prctl:5:rep_movs_alternative,source prototype=0,mc,local=0; kernel-src/kernel/sys.c; ()
+MC site,__x64_sys_prctl:7:__put_user_4,source prototype=0,mc,local=0; kernel-src/kernel/sys.c; ()
+MC site,__x64_sys_prctl:8:__put_user_4,source prototype=0,mc,local=0; kernel-src/kernel/sys.c; ()
+MC site,__x64_sys_getcpu:2:__put_user_4,source prototype=0,mc,local=0; kernel-src/kernel/sys.c; ()
+MC site,__x64_sys_getcpu:3:__put_user_4,source prototype=0,mc,local=0; kernel-src/kernel/sys.c; ()
+MC site,schedule_tail:3:preempt_schedule_thunk,source prototype=0,mc,local=0; kernel-src/kernel/sched/core.c; ()
+MC site,schedule_tail:5:__put_user_4,source prototype=0,mc,local=0; kernel-src/kernel/sched/core.c; ()
+MC site,__x64_sys_sched_setattr:1:__get_user_4,source prototype=0,mc,local=0; kernel-src/kernel/sched/syscalls.c; ()
+MC site,__x64_sys_sched_setattr:2:__put_user_4,source prototype=0,mc,local=0; kernel-src/kernel/sched/syscalls.c; ()
+MC site,syscall_user_dispatch:2:__get_user_nocheck_1,source prototype=0,mc,local=0; kernel-src/kernel/entry/syscall_user_dispatch.c; ()
+MC site,unwind_user_next_common:1:__get_user_8,source prototype=0,mc,local=0; kernel-src/kernel/unwind/user.c; ()
+MC site,unwind_user_next_common:2:__get_user_8,source prototype=0,mc,local=0; kernel-src/kernel/unwind/user.c; ()
+MC site,__x64_sys_time:1:__put_user_8,source prototype=0,mc,local=0; kernel-src/kernel/time/time.c; ()
+MC site,__x64_sys_stime:1:__get_user_8,source prototype=0,mc,local=0; kernel-src/kernel/time/time.c; ()
+MC site,__x64_sys_gettimeofday:1:__put_user_8,source prototype=0,mc,local=0; kernel-src/kernel/time/time.c; ()
+MC site,__x64_sys_gettimeofday:2:__put_user_8,source prototype=0,mc,local=0; kernel-src/kernel/time/time.c; ()
+MC site,__x64_sys_gettimeofday:5:rep_movs_alternative,source prototype=0,mc,local=0; kernel-src/kernel/time/time.c; ()
+MC site,__x64_sys_settimeofday:1:__get_user_8,source prototype=0,mc,local=0; kernel-src/kernel/time/time.c; ()
+MC site,__x64_sys_settimeofday:2:__get_user_8,source prototype=0,mc,local=0; kernel-src/kernel/time/time.c; ()
+MC site,exit_robust_list:1:__get_user_8,source prototype=0,mc,local=0; kernel-src/kernel/futex/core.c; ()
+MC site,exit_robust_list:2:__get_user_8,source prototype=0,mc,local=0; kernel-src/kernel/futex/core.c; ()
+MC site,exit_robust_list:3:__get_user_8,source prototype=0,mc,local=0; kernel-src/kernel/futex/core.c; ()
+MC site,exit_robust_list:4:__get_user_8,source prototype=0,mc,local=0; kernel-src/kernel/futex/core.c; ()
+MC site,handle_futex_death:1:__get_user_4,source prototype=0,mc,local=0; kernel-src/kernel/futex/core.c; ()
+MC site,handle_futex_death:10:__get_user_4,source prototype=0,mc,local=0; kernel-src/kernel/futex/core.c; ()
+MC site,__x64_sys_get_robust_list:7:preempt_schedule_thunk,source prototype=0,mc,local=0; kernel-src/kernel/futex/syscalls.c; ()
+MC site,__x64_sys_get_robust_list:12:__put_user_8,source prototype=0,mc,local=0; kernel-src/kernel/futex/syscalls.c; ()
+MC site,__x64_sys_get_robust_list:13:__put_user_8,source prototype=0,mc,local=0; kernel-src/kernel/futex/syscalls.c; ()
+MC site,trace_get_user:1:__get_user_1,source prototype=0,mc,local=0; kernel-src/kernel/trace/trace.c; ()
+MC site,trace_get_user:2:__get_user_1,source prototype=0,mc,local=0; kernel-src/kernel/trace/trace.c; ()
+MC site,trace_get_user:3:__get_user_1,source prototype=0,mc,local=0; kernel-src/kernel/trace/trace.c; ()
+MC site,bpf_obj_get_next_id:2:__put_user_4,source prototype=0,mc,local=0; kernel-src/kernel/bpf/syscall.c; ()
+MC site,bpf_perf_link_fill_common:1:__put_user_1,source prototype=0,mc,local=0; kernel-src/kernel/bpf/syscall.c; ()
+MC site,bpf_task_fd_query_copy:1:__put_user_4,source prototype=0,mc,local=0; kernel-src/kernel/bpf/syscall.c; ()
+MC site,bpf_task_fd_query_copy:2:__put_user_1,source prototype=0,mc,local=0; kernel-src/kernel/bpf/syscall.c; ()
+MC site,bpf_task_fd_query_copy:3:__put_user_4,source prototype=0,mc,local=0; kernel-src/kernel/bpf/syscall.c; ()
+MC site,bpf_task_fd_query_copy:4:__put_user_4,source prototype=0,mc,local=0; kernel-src/kernel/bpf/syscall.c; ()
+MC site,bpf_task_fd_query_copy:5:__put_user_8,source prototype=0,mc,local=0; kernel-src/kernel/bpf/syscall.c; ()
+MC site,bpf_task_fd_query_copy:6:__put_user_8,source prototype=0,mc,local=0; kernel-src/kernel/bpf/syscall.c; ()
+MC site,generic_map_update_batch:1:__put_user_4,source prototype=0,mc,local=0; kernel-src/kernel/bpf/syscall.c; ()
+MC site,generic_map_update_batch:4:rep_movs_alternative,source prototype=0,mc,local=0; kernel-src/kernel/bpf/syscall.c; ()
+MC site,bpf_vlog_reset:1:__put_user_1,source prototype=0,mc,local=0; kernel-src/kernel/bpf/log.c; ()
+MC site,perf_copy_attr:1:__get_user_4,source prototype=0,mc,local=0; kernel-src/kernel/events/core.c; ()
+MC site,perf_copy_attr:2:__put_user_4,source prototype=0,mc,local=0; kernel-src/kernel/events/core.c; ()
+MC site,find_active_uprobe_rcu:8:preempt_schedule_thunk,source prototype=0,mc,local=0; kernel-src/kernel/events/uprobes.c; ()
+MC site,find_active_uprobe_rcu:10:__get_user_nocheck_1,source prototype=0,mc,local=0; kernel-src/kernel/events/uprobes.c; ()
+MC site,__x64_sys_sendfile:1:__get_user_8,source prototype=0,mc,local=0; kernel-src/fs/read_write.c; ()
+MC site,__x64_sys_sendfile:2:__put_user_8,source prototype=0,mc,local=0; kernel-src/fs/read_write.c; ()
+MC site,__x64_sys_sendfile64:1:__put_user_8,source prototype=0,mc,local=0; kernel-src/fs/read_write.c; ()
+MC site,count:1:__get_user_8,source prototype=0,mc,local=0; kernel-src/fs/exec.c; ()
+MC site,count:3:__get_user_8,source prototype=0,mc,local=0; kernel-src/fs/exec.c; ()
+MC site,pipe_ioctl:4:__put_user_4,source prototype=0,mc,local=0; kernel-src/fs/pipe.c; ()
+MC site,__getname_maybe_null:1:__get_user_1,source prototype=0,mc,local=0; kernel-src/fs/namei.c; ()
+MC site,file_ioctl:2:__get_user_4,source prototype=0,mc,local=0; kernel-src/fs/ioctl.c; ()
+MC site,file_ioctl:3:__put_user_4,source prototype=0,mc,local=0; kernel-src/fs/ioctl.c; ()
+MC site,__x64_sys_getdents:1:__put_user_8,source prototype=0,mc,local=0; kernel-src/fs/readdir.c; ()
+MC site,__x64_sys_getdents64:1:__put_user_8,source prototype=0,mc,local=0; kernel-src/fs/readdir.c; ()
+MC site,receive_fd:3:__put_user_4,source prototype=0,mc,local=0; kernel-src/fs/file.c; ()
+MC site,copy_mnt_id_req:1:__get_user_4,source prototype=0,mc,local=0; kernel-src/fs/namespace.c; ()
+MC site,__x64_sys_utime:1:__get_user_8,source prototype=0,mc,local=0; kernel-src/fs/utimes.c; ()
+MC site,__x64_sys_utime:2:__get_user_8,source prototype=0,mc,local=0; kernel-src/fs/utimes.c; ()
+MC site,pidfd_ioctl:1:__put_user_4,source prototype=0,mc,local=0; kernel-src/fs/pidfs.c; ()
+MC site,pidfd_ioctl:10:preempt_schedule_thunk,source prototype=0,mc,local=0; kernel-src/fs/pidfs.c; ()
+MC site,pidfd_ioctl:13:rep_stos_alternative,source prototype=0,mc,local=0; kernel-src/fs/pidfs.c; ()
+MC site,pidfd_ioctl:17:rep_movs_alternative,source prototype=0,mc,local=0; kernel-src/fs/pidfs.c; ()
+MC site,ioctl_setflags:1:__get_user_4,source prototype=0,mc,local=0; kernel-src/fs/file_attr.c; ()
+MC site,tiocsetd:1:__get_user_4,source prototype=0,mc,local=0; kernel-src/drivers/tty/tty_io.c; ()
+MC site,tty_mode_ioctl:2:__put_user_4,source prototype=0,mc,local=0; kernel-src/drivers/tty/tty_ioctl.c; ()
+MC site,tty_mode_ioctl:3:__get_user_4,source prototype=0,mc,local=0; kernel-src/drivers/tty/tty_ioctl.c; ()
+MC site,tty_jobctrl_ioctl:4:__put_user_4,source prototype=0,mc,local=0; kernel-src/drivers/tty/tty_jobctrl.c; ()
+MC site,tty_jobctrl_ioctl:5:__get_user_4,source prototype=0,mc,local=0; kernel-src/drivers/tty/tty_jobctrl.c; ()
+MC site,tty_jobctrl_ioctl:12:preempt_schedule_thunk,source prototype=0,mc,local=0; kernel-src/drivers/tty/tty_jobctrl.c; ()
+MC site,tty_jobctrl_ioctl:14:__put_user_4,source prototype=0,mc,local=0; kernel-src/drivers/tty/tty_jobctrl.c; ()
+MC site,pty_unix98_ioctl:1:__put_user_4,source prototype=0,mc,local=0; kernel-src/drivers/tty/pty.c; ()
+MC site,pty_unix98_ioctl:2:__put_user_4,source prototype=0,mc,local=0; kernel-src/drivers/tty/pty.c; ()
+MC site,pty_unix98_ioctl:3:__put_user_4,source prototype=0,mc,local=0; kernel-src/drivers/tty/pty.c; ()
+MC site,pty_set_lock:1:__get_user_4,source prototype=0,mc,local=0; kernel-src/drivers/tty/pty.c; ()
+MC site,pty_set_pktmode:1:__get_user_4,source prototype=0,mc,local=0; kernel-src/drivers/tty/pty.c; ()
+MC site,pty_bsd_ioctl:1:__put_user_4,source prototype=0,mc,local=0; kernel-src/drivers/tty/pty.c; ()
+MC site,pty_bsd_ioctl:2:__put_user_4,source prototype=0,mc,local=0; kernel-src/drivers/tty/pty.c; ()
+MC site,vt_ioctl:2:__put_user_1,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/vt_ioctl.c; ()
+MC site,vt_ioctl:5:rep_movs_alternative,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/vt_ioctl.c; ()
+MC site,vt_ioctl:7:__put_user_4,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/vt_ioctl.c; ()
+MC site,vt_ioctl:8:__put_user_4,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/vt_ioctl.c; ()
+MC site,vt_ioctl:9:__put_user_4,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/vt_ioctl.c; ()
+MC site,vt_ioctl:13:rep_movs_alternative,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/vt_ioctl.c; ()
+MC site,vt_ioctl:18:rep_movs_alternative,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/vt_ioctl.c; ()
+MC site,vt_ioctl:20:__put_user_2,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/vt_ioctl.c; ()
+MC site,vt_ioctl:21:__put_user_2,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/vt_ioctl.c; ()
+MC site,vt_ioctl:22:__put_user_4,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/vt_ioctl.c; ()
+MC site,vt_ioctl:25:__get_user_2,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/vt_ioctl.c; ()
+MC site,vt_ioctl:26:__get_user_2,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/vt_ioctl.c; ()
+MC site,vt_ioctl:27:__put_user_2,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/vt_ioctl.c; ()
+MC site,vt_ioctl:30:rep_movs_alternative,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/vt_ioctl.c; ()
+MC site,vt_do_diacrit:1:__put_user_4,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/keyboard.c; ()
+MC site,vt_do_diacrit:4:rep_movs_alternative,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/keyboard.c; ()
+MC site,vt_do_diacrit:6:__put_user_4,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/keyboard.c; ()
+MC site,vt_do_diacrit:9:rep_movs_alternative,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/keyboard.c; ()
+MC site,vt_do_diacrit:11:__get_user_4,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/keyboard.c; ()
+MC site,vt_do_diacrit:12:__get_user_4,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/keyboard.c; ()
+MC site,vt_do_kbkeycode_ioctl:1:__put_user_4,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/keyboard.c; ()
+MC site,vt_do_kbkeycode_ioctl:6:preempt_schedule_thunk,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/keyboard.c; ()
+MC site,vt_do_kdsk_ioctl:1:__put_user_2,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/keyboard.c; ()
+MC site,vt_do_kdgkb_ioctl:1:__get_user_1,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/keyboard.c; ()
+MC site,vt_do_kdgkb_ioctl:5:rep_movs_alternative,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/keyboard.c; ()
+MC site,vt_do_kdskled:1:__put_user_1,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/keyboard.c; ()
+MC site,vt_do_kdskled:3:__put_user_1,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/keyboard.c; ()
+MC site,tioclinux:2:__get_user_1,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/vt.c; ()
+MC site,tioclinux:3:__put_user_1,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/vt.c; ()
+MC site,tioclinux:4:__put_user_1,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/vt.c; ()
+MC site,tioclinux:5:__put_user_1,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/vt.c; ()
+MC site,tioclinux:6:__get_user_1,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/vt.c; ()
+MC site,tioclinux:8:__get_user_4,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/vt.c; ()
+MC site,set_vesa_blanking:1:__get_user_1,source prototype=0,mc,local=0; kernel-src/drivers/tty/vt/vt.c; ()
+MC site,random_ioctl:1:__put_user_4,source prototype=0,mc,local=0; kernel-src/drivers/char/random.c; ()
+MC site,random_ioctl:3:__get_user_4,source prototype=0,mc,local=0; kernel-src/drivers/char/random.c; ()
+MC site,random_ioctl:5:__get_user_4,source prototype=0,mc,local=0; kernel-src/drivers/char/random.c; ()
+MC site,random_ioctl:6:__get_user_4,source prototype=0,mc,local=0; kernel-src/drivers/char/random.c; ()
+MC site,serport_ldisc_ioctl:1:__get_user_8,source prototype=0,mc,local=0; kernel-src/drivers/input/serio/serport.c; ()
+WK row,__emulate_vsyscall,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,perf_callchain_user,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,__x64_sys_rt_sigreturn,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,alt_reloc_selftest,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,get_tsc_mode,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,fpu_xstate_prctl,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,arch_prctl_spec_ctrl_set,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,copy_process,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,kernel_clone,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,kernel_wait4,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,__x64_sys_capget,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,cap_validate_magic,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,__x64_sys_capset,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,ptrace_request,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,generic_ptrace_peekdata,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,__save_altstack,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,__x64_sys_getresuid,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,__x64_sys_getresgid,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,__x64_sys_prctl,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,__x64_sys_getcpu,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,schedule_tail,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,__x64_sys_sched_setattr,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,syscall_user_dispatch,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,unwind_user_next_common,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,__x64_sys_time,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,__x64_sys_stime,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,__x64_sys_gettimeofday,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,__x64_sys_settimeofday,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,exit_robust_list,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,handle_futex_death,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,__x64_sys_get_robust_list,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,trace_get_user,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,bpf_obj_get_next_id,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,bpf_perf_link_fill_link_info,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,bpf_perf_link_fill_common,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,bpf_task_fd_query_copy,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,generic_map_update_batch,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,bpf_vlog_reset,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,perf_copy_attr,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,find_active_uprobe_rcu,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,__x64_sys_sendfile,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,__x64_sys_sendfile64,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,count,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,pipe_ioctl,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,__getname_maybe_null,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,file_ioctl,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,__x64_sys_getdents,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,__x64_sys_getdents64,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,receive_fd,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,copy_mnt_id_req,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,__x64_sys_utime,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,pidfd_ioctl,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,ioctl_setflags,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,tiocsetd,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,tty_mode_ioctl,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,tty_jobctrl_ioctl,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,pty_unix98_ioctl,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,pty_set_lock,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,pty_set_pktmode,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,pty_bsd_ioctl,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,vt_ioctl,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,vt_do_diacrit,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,vt_do_kbkeycode_ioctl,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,vt_do_kdsk_ioctl,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,vt_do_kdgkb_ioctl,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,vt_do_kdskled,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,tioclinux,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,set_vesa_blanking,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,random_ioctl,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,serport_ldisc_ioctl,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+WK row,__ebpfos_null_args_bpf_perf_link_fill_common_3_4_5,False,None,WK175901 frozen compiler predates rule; assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+KVM,paired six-word cases,8192,8192,Separate canonical native/L1 guests; zero differences; no original body load
+KVM,differences,not run,0,Full raw serial traces retained
+KVM,distinct six-word tuples,not run,8000,Scalar result values=3571
+KVM,native image,canonical,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,Linux7.1.8; 4 vCPUs; 1GiB
+KVM,eBPF image,approved L1 3fde97bea,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1,Linux7.1.8; 4 vCPUs; 1GiB; LLVM18.1.3 BPFv3; original limits unchanged
+verifier,asm_forward,not run,independent global admitted,__wk_btf_61736d5f666f7277617264
+verifier,named_leaf,not run,independent global admitted,__wk_btf_6e616d65645f6c656166
+verifier,processed instructions,not run,29,Limit1000000 unchanged; one generic object; 3 global functions and private MC helper
+KVM failed attempt,void driver,native marker rc1,repaired integer status,No cases; no BPF guest; exact source retained under host-void-driver
+KVM failed attempt,missing program section,native8192/BPF0 cases,repaired syscall section,libbpf found no __v_scalar_driver program; no verifier load; exact source under host-missing-section
+diagnostic failed attempt,wrong feature env/missing archive codegen,no completed codegen,correct full source scoped recipe,Initial env EBPFOS_ASM_FEATURES ignored; corrected EBPFOS_ASM_FILES_FEATURES; missing1200/codegen.gz was controller error; raw retained
