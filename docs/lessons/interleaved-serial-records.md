@@ -4,6 +4,15 @@ An otherwise complete guest run can emit a structured record split by asynchrono
 
 ## What happened
 
+The [October 11 WK two-root KVM checkpoint/CSV](../history/wk-runs/wk-20261011T210138Z-ready-kvm.md)
+finds a host extraction variant: `uname` follows terminal reset/control bytes,
+so a line-start `Linux` query raises `StopIteration` after both real global
+verdicts have been checked. The initial recipe and actual failed reproduction
+remain compressed under `results/wk-20261011T210138Z/ready-kvm-checkpoint/`.
+The corrected view locates the observed `Linux (none)` substring; raw serial,
+both verdicts and counts stay unchanged. No guest is repeated and no general
+console filter is added. Serial display bytes are not structured line framing.
+
 The October 11 [WK saved-load coverage readback/CSV](../history/wk-runs/wk-20261011T145603Z-transport-readback.md)
 audits 12,800 complete triplets in 100 fixed archives. Guest 50 has QEMU
 return zero but no readiness or result marker; its serial ends after boot-ROM

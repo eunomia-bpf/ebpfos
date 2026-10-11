@@ -1,0 +1,100 @@
+scope,function,metric_or_cause,value,raw_source
+selected KVM,,scope,selected two-root KVM checkpoint; full-image admission/closure pending,result.json.gz
+selected KVM,,parent,results/wk-20261011T210138Z,result.json.gz
+selected KVM,,selected_compiled,2,result.json.gz
+selected KVM,,selected_own_body_admitted,2,result.json.gz
+selected KVM,,selected_closure_complete,2,result.json.gz
+selected KVM,,fresh_kvm_loads,2,result.json.gz
+selected KVM,,reused_verdicts,0,result.json.gz
+selected KVM,,previous_admission_retained,['init_scattered_cpuid_features'],result.json.gz
+selected KVM,,new_compilation_gains_admitted,['alt_reloc_selftest'],result.json.gz
+selected KVM,,closed_names,"['alt_reloc_selftest', 'init_scattered_cpuid_features']",result.json.gz
+selected KVM,,protocol,"{'verifier_log_level': 2, 'section_layout': 'ordinary BPF sections', 'guest_sysfs': 'mounted before loading', 'guest_cpus': 4, 'guest_memory_mb': 4096, 'field_authority_sha256': '864b45370428c4ed2d6be3992de8c1b6e8728d9d2eca2c9f5019666cf394c794'}",result.json.gz
+selected KVM,,image,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1,result.json.gz
+selected KVM,,btf,f1a04c50800327f51d1561e35b6e0b0c2bf3bda99b15324f5c9020d8d17e3491,result.json.gz
+selected KVM,,loader,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea,result.json.gz
+selected KVM,,compiler_calls,0,result.json.gz
+selected KVM,,preparation_calls,0,result.json.gz
+selected KVM,,entries_executed,False,result.json.gz
+selected KVM,,parent_rows_changed,False,result.json.gz
+selected KVM,,load_phase_seconds,9.981056185439229,result.json.gz
+selected KVM,,control_seconds,15.063253780826926,result.json.gz
+named root,init_scattered_cpuid_features,id,1473,per-function.jsonl.gz
+named root,init_scattered_cpuid_features,compiled,True,per-function.jsonl.gz
+named root,init_scattered_cpuid_features,instructions,508,per-function.jsonl.gz
+named root,init_scattered_cpuid_features,admitted,True,per-function.jsonl.gz
+named root,init_scattered_cpuid_features,own_body_verdict,admitted,per-function.jsonl.gz
+named root,init_scattered_cpuid_features,verification,admitted,per-function.jsonl.gz
+named root,init_scattered_cpuid_features,load_verification,admitted,per-function.jsonl.gz
+named root,init_scattered_cpuid_features,rc,0,per-function.jsonl.gz
+named root,init_scattered_cpuid_features,errno,22,per-function.jsonl.gz
+named root,init_scattered_cpuid_features,stage,load,per-function.jsonl.gz
+named root,init_scattered_cpuid_features,global_functions,2,per-function.jsonl.gz
+named root,init_scattered_cpuid_features,load_instructions,419,per-function.jsonl.gz
+named root,init_scattered_cpuid_features,verifier_class,,per-function.jsonl.gz
+named root,init_scattered_cpuid_features,verifier_message,,per-function.jsonl.gz
+named root,init_scattered_cpuid_features,failed_subprogram,,per-function.jsonl.gz
+named root,init_scattered_cpuid_features,verdict_cache_key,b80b90583f63af45d863867baa6e27a1747f4148163cc882549b1021903c1130,per-function.jsonl.gz
+named root,init_scattered_cpuid_features,object_sha256,68f55af36f6e8a15cdcb9f0b87cdcf942bd93aa03f6888d08e67986523b6e897,per-function.jsonl.gz
+named root,init_scattered_cpuid_features,normalized cause,,per-function.jsonl.gz
+previous root,init_scattered_cpuid_features,compiled,True,previous-selected.json.gz
+previous root,init_scattered_cpuid_features,compiler_stage,compiled,previous-selected.json.gz
+previous root,init_scattered_cpuid_features,compiler_message,,previous-selected.json.gz
+previous root,init_scattered_cpuid_features,admitted,True,previous-selected.json.gz
+previous root,init_scattered_cpuid_features,own_body_verdict,admitted,previous-selected.json.gz
+previous root,init_scattered_cpuid_features,verification,admitted,previous-selected.json.gz
+previous root,init_scattered_cpuid_features,verifier_message,,previous-selected.json.gz
+named root,alt_reloc_selftest,id,1200,per-function.jsonl.gz
+named root,alt_reloc_selftest,compiled,True,per-function.jsonl.gz
+named root,alt_reloc_selftest,instructions,1,per-function.jsonl.gz
+named root,alt_reloc_selftest,admitted,True,per-function.jsonl.gz
+named root,alt_reloc_selftest,own_body_verdict,admitted,per-function.jsonl.gz
+named root,alt_reloc_selftest,verification,admitted,per-function.jsonl.gz
+named root,alt_reloc_selftest,load_verification,admitted,per-function.jsonl.gz
+named root,alt_reloc_selftest,rc,0,per-function.jsonl.gz
+named root,alt_reloc_selftest,errno,22,per-function.jsonl.gz
+named root,alt_reloc_selftest,stage,load,per-function.jsonl.gz
+named root,alt_reloc_selftest,global_functions,2,per-function.jsonl.gz
+named root,alt_reloc_selftest,load_instructions,4,per-function.jsonl.gz
+named root,alt_reloc_selftest,verifier_class,,per-function.jsonl.gz
+named root,alt_reloc_selftest,verifier_message,,per-function.jsonl.gz
+named root,alt_reloc_selftest,failed_subprogram,,per-function.jsonl.gz
+named root,alt_reloc_selftest,verdict_cache_key,692f0bb1cd6f0492b58a559019cdfb394cb9e1336de92a8ba48802bf789ddb70,per-function.jsonl.gz
+named root,alt_reloc_selftest,object_sha256,94d044e4afe21dbb46baf772bc71166ecebd0251373d97841032075afca66b9c,per-function.jsonl.gz
+named root,alt_reloc_selftest,normalized cause,,per-function.jsonl.gz
+previous root,alt_reloc_selftest,compiled,False,previous-selected.json.gz
+previous root,alt_reloc_selftest,compiler_stage,assembly-requirements,previous-selected.json.gz
+previous root,alt_reloc_selftest,compiler_message,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in alt_reloc_selftest at line 2157909542,previous-selected.json.gz
+previous root,alt_reloc_selftest,admitted,False,previous-selected.json.gz
+previous root,alt_reloc_selftest,own_body_verdict,not_compiled,previous-selected.json.gz
+previous root,alt_reloc_selftest,verification,not_compiled,previous-selected.json.gz
+previous root,alt_reloc_selftest,verifier_message,,previous-selected.json.gz
+named subprogram,alt_reloc_selftest,1,admitted,per-function.jsonl.gz
+named subprogram,init_scattered_cpuid_features,1,admitted,per-function.jsonl.gz
+actual load protocol,,verifier_log_level,2,result.json.gz
+actual load protocol,,section_layout,ordinary BPF sections,result.json.gz
+actual load protocol,,guest_sysfs,mounted before loading,result.json.gz
+actual load protocol,,guest_cpus,4,result.json.gz
+actual load protocol,,guest_memory_mb,4096,result.json.gz
+actual load protocol,,field_authority_sha256,864b45370428c4ed2d6be3992de8c1b6e8728d9d2eca2c9f5019666cf394c794,result.json.gz
+selected failure cause,,inline assembly,0,per-function.jsonl.gz
+selected failure cause,,codegen: unimplemented opcode,0,per-function.jsonl.gz
+selected failure cause,,dependency not compiled,0,per-function.jsonl.gz
+independent raw audit,,complete_raw_triplets,2,audit.json.gz
+independent raw audit,,named_global_successes,2,audit.json.gz
+independent raw audit,,exact_cache_receipts,2,audit.json.gz
+independent raw audit,,guest_cpus,4,audit.json.gz
+independent raw audit,,guest_memory_mb,4096,audit.json.gz
+independent raw audit,,uname,Linux (none) 7.1.8 #1 SMP PREEMPT Sun Oct 11 15:04:16 UTC 2026 x86_64 GNU/Linux,audit.json.gz
+independent raw audit,,field_authority_before,62687c96e5262fd187c901ed0ef41bd755445d08bd37d47622625bfd6baff63b,audit.json.gz
+independent raw audit,,field_authority_after,864b45370428c4ed2d6be3992de8c1b6e8728d9d2eca2c9f5019666cf394c794,audit.json.gz
+real compiled root,init_scattered_cpuid_features,global_binding,1,audit.json.gz
+real compiled root,init_scattered_cpuid_features,body_bytes,4064,audit.json.gz
+real compiled root,init_scattered_cpuid_features,real_compiled_body_bytes_identical,True,audit.json.gz
+real compiled root,init_scattered_cpuid_features,load_global_functions,2,audit.json.gz
+real compiled root,init_scattered_cpuid_features,loaded_ELF_changed,False,audit.json.gz
+real compiled root,alt_reloc_selftest,global_binding,1,audit.json.gz
+real compiled root,alt_reloc_selftest,body_bytes,8,audit.json.gz
+real compiled root,alt_reloc_selftest,real_compiled_body_bytes_identical,True,audit.json.gz
+real compiled root,alt_reloc_selftest,load_global_functions,2,audit.json.gz
+real compiled root,alt_reloc_selftest,loaded_ELF_changed,True,audit.json.gz
