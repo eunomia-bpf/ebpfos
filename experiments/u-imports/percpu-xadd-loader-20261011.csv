@@ -3,3 +3,4 @@ canonical prebuilt,/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.
 executed control,/workspaces/repository/.build/u-gs-xadd/kernel-source/tools/lib/bpf/libbpf.a,1,b1ef087c2471348519e3779ceafe1d0ded2d924ffabbecefa2d2bfc4ea90cf8c,candidate/source.verifier.gz
 fixture-free committed source,/workspaces/repository/.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a,1,c7da3eac53bd43ecb1e453c5225dafca958e198b37189ad95c77b58bb6296669,loader-transport.log.gz
 host archive selection,"4 tests: stock, matching L1, missing L1 no fallback, explicit override",,,library-host-tests.log.gz
+fixture-free image handoff,/workspaces/repository/.build/wk-typed-store-3fde97bea/image,,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1,results/wk-typed-store-image-3fde97bea/state.json.gz
