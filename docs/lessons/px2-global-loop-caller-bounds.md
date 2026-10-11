@@ -76,3 +76,27 @@ pair as a comparison of verification boundaries alone.
 [global success attribution](global-verification-attribution.md),
 [log capacity](px2-verifier-log-capacity.md),
 [typed-memory contracts](typed-memory-model.md).
+
+## Real allocator recurrence, 2026-10-11
+
+The [allocation-order boundary prototype](../../experiments/proto/zone-order-call-boundary/README.md)
+loads the archived real `__zone_watermark_ok` body in stock canonical KVM.
+Its unsigned order becomes a signed outer-loop start; the existing signed
+upper test alone does not exclude negative starts over an unrestricted u32.
+A synthetic diagnostic caller supplies order 0–10, leaving the actual body
+unchanged. The static bounded control admits with 2,402 processed instructions
+and 54 total states. Its 156 emitted slots are byte-identical to global
+unbounded, global bounded and static unbounded controls, all rejected at
+`The sequence of 8193 jumps is too complex.` The globals process 323,447 and
+323,448 instructions with 3,854 states; static unbounded processes 323,445
+with 3,853. Inner three-visit unrolling is unnecessary for bounded static
+admission: it admits at 170 slots, 2,015 processed instructions and 62 states.
+
+Only the two global roots have named independent checks, and neither succeeds.
+The two admitted static roots use caller context; the entry and three read
+helpers remain global. Five loads, zero executions, no valid-object or
+all-Linux-caller proof. The synthetic range does not authorize a Linux guard
+or a new scalar contract. Splitting at basic-block boundaries still needs
+facts that survive the resulting verification boundary.
+[Analysis and CSV](../../experiments/proto/zone-order-call-boundary/analysis.md),
+raw `results/proto-zone-order-call-boundary-20261011/final-corrected/loads/`.

@@ -1,0 +1,6 @@
+attempt,stage,rc,kvm_runs,raw
+initial,2-shape,-6,0,results/proto-zone-order-call-boundary-20261011/2-shape.log.gz
+retry,shape-build,1,0,results/proto-zone-order-call-boundary-20261011/retry/shape-build.log.gz
+final,2-shape,8,0,results/proto-zone-order-call-boundary-20261011/final/2-shape.log.gz
+final-corrected,shape-build,0,1,results/proto-zone-order-call-boundary-20261011/final-corrected/shape-build.log.gz
+extract-first,guest-version-parser,1,0,results/proto-zone-order-call-boundary-20261011/extract-first.py.gz

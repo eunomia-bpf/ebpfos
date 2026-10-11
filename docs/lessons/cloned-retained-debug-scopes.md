@@ -77,3 +77,27 @@ raw `results/u-modeled-store-20261010/field-source-prepare.log` and
 
 
 The [October 5 returned-import archive](../history/data/lk-import-returned-20261005.tar.gz.md) adds a parameter-ownership instance. Unoptimized producers already supplied formal variables through debug intrinsics or records without listing them in `retainedNodes`. Synthesizing a second variable for the same parameter left an unattached DWARF DIE; host Clang and BPF llc crashed in `DIE::getUnitDie`/`DwarfDebug::finalizeModuleInfo`. [Failed attempts](../history/data/lk-import-returned-20261005.tar.gz.host-attempts.csv) preserve failures with call-site emission disabled and provider linking omitted, so neither option repaired the metadata defect. [d3d7c33ae](https://github.com/eunomia-bpf/ebpfos/commit/d3d7c33aec5b5fb56a3acaa4a428fe5882119e99) retains the existing named parameter variables from both producer representations before synthesizing absent ones. Final controls preserve BTF prototypes, equal intrinsic/record objects and repeat finalization; successful guest scalar-fixture execution remains separately scoped. Stripping debug in the old host wrong-result oracle was a diagnostic workaround, not a faithful typed product repair.
+
+## Allocation diagnostic linkage, 2026-10-11
+
+The [allocation-order boundary prototype](../../experiments/proto/zone-order-call-boundary/analysis.md)
+reencountered this graph-ownership trap when changing only a diagnostic
+root's linkage. Replacing all uses of its permanent `DISubprogram` asserted
+`Expected temporary/replaceable node`; assigning a pointer directly to the
+metadata tracking reference then failed compilation. After using the
+reference's `reset`, general `MapMetadata` again cloned a compile unit outside
+`llvm.dbg.cu`; module verification rejected it. All three host attempts are
+retained and ran no guest.
+
+The final C++ transformer creates a distinct local-to-unit subprogram, maps
+each existing compile unit to itself, remaps retained nodes and the full
+function's local scopes, and retains the remaining source/type metadata.
+LLVM verification and actual BTF emission complete: roots have the intended
+global/static FUNC linkage, and their first four emitted bodies are equal.
+One canonical stock KVM run makes five loads, admitting two in caller context;
+neither global root admits, and no entry executes. Repairing debug ownership
+is separate from establishing the source contract or admission.
+[Attempts CSV](../../experiments/proto/zone-order-call-boundary/attempts.csv),
+raw `results/proto-zone-order-call-boundary-20261011/`, including the failed
+`2-shape.log.gz`, `retry/shape-build.log.gz`, `final/2-shape.log.gz` and successful
+`final-corrected/` build/load output.
