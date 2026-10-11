@@ -15,6 +15,11 @@ in four paired core KVM loads; remaining BTF-parent/zone-outer loops reject.
 Product edits withdrawn; existing halving gains and remote CPU regressions
 remain as recorded below.
 
+[Remote producer construction screen/CSV](percpu-producer-writers-20261011.md):
+1,753 scoped storage-use records expose separate publication of unit offsets,
+base and relocation table; mask escapes and allocation lifetime remain open.
+No product change, new annotation, KVM run or admission gain in this step.
+
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
 | [Original template addresses](cpu-template-addresses-20261011.md) | **0 gains**: `_cea_offset` now uses native section storage; both remote regressions still reject unbounded scalar CPU deltas. | **1,024/1,024** separate-native records on the unchanged valid GS path; 17 host binding controls pass. Rejected remote consumers never executed. Annotations +0. |

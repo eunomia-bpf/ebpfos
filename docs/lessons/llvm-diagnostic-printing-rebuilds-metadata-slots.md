@@ -59,3 +59,12 @@ no product rule or execution result follows from that rebuild.
 When a small query over a large debug-rich module spends time reporting each
 row, inspect the LLVM printing overload and reuse its documented metadata
 storage before blaming source analysis or running a broader image batch.
+
+The [U per-CPU producer query/CSV](../../experiments/u-imports/percpu-producer-writers-20261011.md)
+repeats both traps: the initial build omits `Module.h`, then uncached
+`Value::print` is stopped after 279.930 seconds with 8,192 partial bytes.
+The explicit include and shared `ModuleSlotTracker`, incorporating each
+printed instruction/argument's function in an unchanged module, complete
+1,753 storage records in 43.499 seconds. The interrupted attempt remains
+exit -15, not a completed census or controlled timing baseline. Commands,
+sources and partial/full outputs remain in `results/u-cpu-producer-writers-20261011/`.

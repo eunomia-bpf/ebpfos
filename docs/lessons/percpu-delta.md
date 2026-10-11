@@ -63,3 +63,13 @@ explicit source offsets must select at their original read, while shared
 deltas stay unresolved. Fourteen host controls cover that refusal. The real
 RCU global admits; current-task/source task_prio matches five separate native
 priority cases. Remote scalar-delta regressions remain open, not promoted.
+
+## Construction publication recurrence, 2026-10-11
+
+The [scoped producer storage query/CSV](../../experiments/u-imports/percpu-producer-writers-20261011.md),
+raw `results/u-cpu-producer-writers-20261011/`, finds one direct writer each for
+the relocation table, allocation base and unit-offset pointer. Original source
+publishes the unit-offset pointer before the base and fills the table afterward.
+Those separate non-NULL states cannot stand for a completed construction phase.
+The possible-CPU mask retains 103 unresolved escapes; the query is not an
+all-writer or allocation-lifetime proof. No annotation or KVM gain follows.

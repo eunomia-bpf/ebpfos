@@ -211,3 +211,12 @@ and **4,466** separate-native KVM matches. Their scalar helpers grant no
 pointer, NULL, allocation, lifetime, field phase or write-authority fact.
 Annotations +0; both remote CPU-offset regressions and the core zone producer
 remain open. Next containing WK full run pending.
+
+[Remote producer construction screen/CSV](../../experiments/u-imports/percpu-producer-writers-20261011.md):
+the original unit-offset pointer is published before the allocation base, then
+the CPU relocation table is filled. A non-NULL field alone cannot certify the
+completed phase. The possible-CPU mask has 103 unresolved storage escapes;
+this host query proves neither all its writers nor allocation lifetime.
+Choice: retain scalar deltas and nullable remote results until construction,
+CPU validity and lifetime are checked. No annotation, promotion or guard added;
+both regressions remain open, no new KVM or admission claim.
