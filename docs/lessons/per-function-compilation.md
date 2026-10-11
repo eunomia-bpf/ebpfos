@@ -4,6 +4,16 @@ Extracting and compiling every root’s whole call closure repeatedly makes one 
 
 ## What happened
 
+The [completed October 11 `145603Z` named delta/CSV](../history/wk-runs/wk-20261011T145603Z-completed-name-delta.md)
+records 377 new original emissions, none admitted, while three already compiled
+bodies recover named own-body admission after prior nonnull-ABI preparation
+stops. Closure gains stay zero. The full audit independently retains 228 failed
+loads with successful global-subprogram checks and recovers all 259 missing
+records without changing limits. Compilation, a whole-load return and named
+body admission are distinct measurements; none substitutes for the source and
+auxiliary closure fixed point. Actual artifacts/image context changed, so no
+isolated-rule gain follows. Raw: `results/wk-20261011T145603Z/`.
+
 The [October 11 ready-gain cohort/CSV](../history/wk-runs/wk-ready-gains-20261011T0709.md)
 partitions all 451 newly compiled originals before observing verdicts:
 182 unprepared, 241 prepared with uncompiled callees, one unavailable binding,

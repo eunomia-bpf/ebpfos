@@ -1,0 +1,31 @@
+scope,metric,value,evidence
+audited-boundary startup,observed_utc,"""2026-10-11T18:01:51.499164+00:00""",readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,pid,4042110,readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,current_run,"""wk-20261011T175901Z""",readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,source_key,"""dcdfbba6e0ef029ed48e704b7618d3e00ca152d718a35dcf087852235bd76e30""",readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,kernel_build,"""/workspaces/repository/.build/wk-typed-store-3fde97bea/image""",readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,image,"""2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1""",readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,descriptor_btf,"""f1a04c50800327f51d1561e35b6e0b0c2bf3bda99b15324f5c9020d8d17e3491""",readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,canonical_ir_unchanged,true,readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,source_btf_unchanged,true,readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,configuration_delta,{},readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,selected_loader,"""34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea""",readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,actual_loader_field_setter_defined,true,readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,actual_linked_library,"""/workspaces/repository/.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a""",readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,library_sha256,"""c7da3eac53bd43ecb1e453c5225dafca958e198b37189ad95c77b58bb6296669""",readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,compiler_jobs,16,readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,batch_size,128,readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,load_preparation_workers,6,readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,own_body_admission,"""pending new full KVM run""",readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,closure,"""pending new full KVM run""",readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,before_complete_seconds,10947.669863796793,readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,before_complete_scope,"""through first report/audit/publication and payload retention; before cache pruning""",readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,before_originals_compiled,17625,readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,before_own_body_admitted,2978,readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,before_closure_complete,2753,readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,before_kvm_loads,17817,readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,before_kvm_archives,397,readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,before_recovered_partial_triplets,3,readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,observer_compiler_calls,0,readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,observer_kvm_calls,0,readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz
+audited-boundary startup,observer_seconds,0.36049993801862,readback.json.gz; identity.json.gz; loader-build.log.gz; loader-nm.log.gz

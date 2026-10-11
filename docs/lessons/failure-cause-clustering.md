@@ -4,6 +4,21 @@ Grouping each failure by both its cause and the entire idiom set makes one commo
 
 ## What happened
 
+The [completed `145603Z` named delta/CSV](../history/wk-runs/wk-20261011T145603Z-completed-name-delta.md)
+retains an observer mistake: passing the successful label “own-body admitted”
+to the failure-owner classifier assigned SC to three admissions. The original
+source/rows/CSV remain compressed as `*.initial.gz`; the corrected projection
+leaves successful ownership empty and reports the preceding V nonnull-ABI
+barrier separately. All gradient counts and names match. Failure ownership
+does not assign causal credit for an admission, especially across ten changed
+compiler artifacts and a changed verifier context. Its full cause-only ranking
+still partitions all 17,987 nonadmitted originals with idioms only as breakdown.
+The following extract check catches an omitted zero-opcode row: saved full
+clusters contain observed causes, while the page renderer inserts that required
+zero row. The final CSV retains it explicitly; the preceding table and expected
+failure remain compressed. A display-only zero row changes no verdict or
+partition count.
+
 [45aaf968](https://github.com/eunomia-bpf/ebpfos/commit/45aaf968) fixes cause-first ranking; the starting lessons records roughly 4,800 unlifted-inline-assembly functions obscured by crossed sets. The [WK archive](../history/2026-10-10-wk-whole-kernel-rounds.md) preserves normalized causes, raw diagnostic breakdowns and candidate idioms separately. [Idiom census history](../history/m2-busybox-native-route-measurements.md) documents candidate/first-failure disagreements.
 
 The distinct October 10 [raw-row enrichment failure](report-enrichment-after-load.md) stopped checkpoint reporting after guest loads; recovery retained those load verdicts without repeating KVM.

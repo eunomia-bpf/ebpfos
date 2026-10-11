@@ -1,0 +1,533 @@
+scope,metric,function,before,after,before_state,after_state,before_cause,after_cause,owner,evidence
+gradient,compiled/before,,17248,,,,,,,gradient-delta.json.gz
+gradient,compiled/after,,17625,,,,,,,gradient-delta.json.gz
+gradient,compiled/net,,377,,,,,,,gradient-delta.json.gz
+gained,compiled,__bpf_prog_enter_sleepable,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__bpf_prog_exit_recur,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__bpf_prog_exit_recur_rcu,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__bpf_prog_exit_sleepable,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__bpf_prog_exit_sleepable_recur,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_alarmtimer_cancel,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_alarmtimer_fired,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_alarmtimer_start,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_alloc_vmap_area,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_amd_pstate_cppc_req2,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_balance_dirty_pages,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_bdi_dirty_ratelimit,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_bpf_trace_printk,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_call_function_entry,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_call_function_exit,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_call_function_single_entry,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_call_function_single_exit,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_cap_capable,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_cdev_update,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_console,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_contention_begin,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_contention_begin.10967,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_contention_begin.5427,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_contention_begin.5440,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_contention_begin.5457,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_contention_begin.5500,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_contention_begin.5507,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_contention_begin.5522,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_contention_end,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_contention_end.10968,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_contention_end.5428,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_contention_end.5441,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_contention_end.5458,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_contention_end.5501,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_contention_end.5508,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_contention_end.5523,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_cpu_frequency,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_cpu_frequency.24353,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_cpu_frequency_limits,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_cpu_idle,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_cpu_idle.24438,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_cpu_idle_miss,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_cpuhp_enter,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_cpuhp_exit,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_cpuhp_multi_enter,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_csd_function_entry,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_csd_function_exit,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_csd_queue_cpu,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_ctime_ns_xchg,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_ctime_xchg_skip,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_dma_alloc,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_dma_alloc_pages,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_dma_alloc_sgt,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_dma_alloc_sgt_err,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_dma_free,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_dma_free_pages,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_dma_free_sgt,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_dma_map_phys,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_dma_map_sg,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_dma_map_sg_err,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_dma_sync_sg_for_cpu,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_dma_sync_sg_for_device,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_dma_sync_single_for_cpu,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_dma_sync_single_for_device,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_dma_unmap_phys,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_dma_unmap_sg,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_emulate_vsyscall,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_error_apic_entry,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_error_apic_exit,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_error_report_end,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_exit_mmap,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_file_check_and_advance_wb_err,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_filemap_set_wb_err,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_fill_mg_cmtime,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_folio_wait_writeback,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_free_vmap_area_noflush,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_global_dirty_state,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_hrtimer_cancel,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_hrtimer_setup,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_hrtimer_start,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_initcall_finish,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_initcall_finish.5612,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_initcall_level,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_initcall_level.5610,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_initcall_start,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_initcall_start.5611,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_inode_set_ctime_to_ts,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_ipi_send_cpu,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_ipi_send_cpu.7212,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_ipi_send_cpumask,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_irq_handler_entry,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_irq_handler_entry.5838,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_irq_handler_exit,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_irq_handler_exit.5839,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_irq_matrix_alloc,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_irq_matrix_alloc_managed,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_irq_matrix_assign,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_irq_matrix_assign_system,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_irq_matrix_free,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_irq_matrix_offline,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_irq_matrix_online,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_irq_matrix_remove_managed,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_irq_matrix_remove_reserved,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_irq_matrix_reserve,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_irq_matrix_reserve_managed,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_irq_work_entry,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_irq_work_exit,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_kfree,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_kmalloc,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_kmem_cache_alloc,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_kmem_cache_free,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_local_timer_entry,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_local_timer_exit,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_ma_op,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_ma_read,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_ma_write,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mark_victim,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_calculate_totalreserve_pages,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_filemap_add_to_page_cache,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_filemap_delete_from_page_cache,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_filemap_fault,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_filemap_get_pages,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_filemap_map_pages,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_lru_activate,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_lru_insertion,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_page_alloc,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_page_alloc_extfrag,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_page_alloc_zone_locked,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_page_free,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_page_free_batched,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_setup_per_zone_wmarks,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_shrink_slab_end,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_shrink_slab_start,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_vmscan_direct_reclaim_begin,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_vmscan_direct_reclaim_end,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_vmscan_kswapd_clear_hopeless,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_vmscan_kswapd_reclaim_fail,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_vmscan_lru_isolate,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_vmscan_reclaim_pages,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_vmscan_throttled,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_vmscan_wakeup_kswapd,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mm_vmscan_write_folio,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mmap_lock_acquire_returned,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mmap_lock_released,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_mmap_lock_start_locking,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_nmi_handler,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_notifier_register,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_notifier_run,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_notifier_unregister,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_oom_score_adj_update,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_page_cache_async_ra,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_page_cache_ra_order,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_page_cache_ra_unbounded,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_page_cache_sync_ra,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_page_fault_kernel,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_page_fault_user,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_pelt_cfs_tp,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_pelt_cfs_tp.4967,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_pelt_dl_tp,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_pelt_rt_tp,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_pelt_se_tp,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_percpu_alloc_percpu,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_percpu_alloc_percpu_fail,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_percpu_create_chunk,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_percpu_destroy_chunk,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_percpu_free_percpu,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_pm_qos_add_request,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_pm_qos_remove_request,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_pm_qos_update_flags,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_pm_qos_update_request,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_pm_qos_update_target,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_pstate_sample,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_purge_vmap_area_lazy,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_rcu_stall_warning,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_rcu_utilization,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_rdpmc,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_read_msr,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_reclaim_retry_zone,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_reschedule_entry,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_reschedule_exit,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_rss_stat,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sb_clear_inode_writeback,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sb_mark_inode_writeback,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_cpu_capacity_tp,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_dl_replenish_tp,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_dl_server_start_tp,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_dl_server_stop_tp,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_dl_throttle_tp,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_dl_update_tp,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_entry_tp,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_exit_tp,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_kthread_stop,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_kthread_stop_ret,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_kthread_work_execute_end,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_kthread_work_execute_start,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_kthread_work_queue_work,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_migrate_task,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_pi_setprio,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_prepare_exec,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_process_exec,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_process_exit,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_process_fork,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_process_free,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_process_wait,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_set_need_resched_tp,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_set_state_tp,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_stat_runtime,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_switch,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_update_nr_running_tp,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_util_est_cfs_tp,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_util_est_se_tp,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_wait_task,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_wake_idle_without_ipi,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_wakeup,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_wakeup_new,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sched_waking,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_set_migration_pte,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_signal_deliver,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_signal_generate,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_softirq_raise,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_spurious_apic_entry,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_spurious_apic_exit,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_swiotlb_bounced,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sys_enter,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_sys_exit,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_task_newtask,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_task_prctl_unknown,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_task_rename,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_tasklet_entry,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_tasklet_exit,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_thermal_apic_entry,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_thermal_apic_exit,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_thermal_temperature,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_thermal_zone_trip,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_thermal_zone_trip.24068,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_timer_cancel,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_timer_expire_entry,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_timer_expire_exit,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_timer_init,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_timer_start,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_tlb_flush,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_vector_activate,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_vector_alloc,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_vector_alloc_managed,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_vector_clear,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_vector_config,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_vector_deactivate,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_vector_free_moved,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_vector_reserve,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_vector_reserve_managed,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_vector_setup,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_vector_teardown,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_vector_update,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_vm_unmapped_area,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_wake_reaper,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_wbc_writepage,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_workqueue_activate_work,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_workqueue_execute_end,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_workqueue_execute_start,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_workqueue_queue_work,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_write_msr,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_writeback_bdi_register,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_writeback_dirty_folio,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_writeback_dirty_inode,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_writeback_dirty_inode_enqueue,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_writeback_dirty_inode_start,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_writeback_lazytime,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_writeback_mark_inode_dirty,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_writeback_pages_written,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_writeback_queue,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_writeback_queue_io,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_writeback_sb_inodes_requeue,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_writeback_single_inode,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_writeback_single_inode_start,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_writeback_start,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_writeback_wait,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_writeback_wake_background,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_writeback_write_inode,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_writeback_write_inode_start,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_writeback_written,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_x86_fpu_after_save,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_x86_fpu_before_save,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_x86_fpu_copy_dst,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_x86_fpu_dropped,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_x86_fpu_regs_activated,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_x86_fpu_regs_activated.1377,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_x86_fpu_regs_activated.1438,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_x86_fpu_regs_deactivated,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_x86_fpu_regs_deactivated.1364,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_x86_fpu_xstate_check_failed,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_x86_platform_ipi_entry,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__do_trace_x86_platform_ipi_exit,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__irq_work_queue_local,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__legitimize_mnt,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__percpu_counter_limited_add,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__percpu_down_read_trylock,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__show_mem,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__srcu_read_lock,False,True,not_compiled,rejected,assembly: typed CPU/context storage binding required,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__trace_array_vprintk,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__trace_trigger_soft_disabled,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__x64_sys_file_setattr,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__x64_sys_fsmount,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__x64_sys_move_mount,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__zap_vma_range,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,alloc_file_pseudo,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,alloc_file_pseudo_noaccount,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,alloc_htab_elem,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,alloc_vfsmnt,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,bp_constraints_lock,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,bp_constraints_unlock,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,console_srcu_read_lock,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,copy_page_range,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,cpus_read_lock,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,cpus_read_trylock,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,cpus_read_unlock,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,current_chrooted,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,dec_elem_count,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,device_links_read_lock,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,devpts_acquire,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,devpts_mntget,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,do_ftruncate,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,do_lock_mount,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,eventfs_remount_lock,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,fifo_pipe_write,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,file_end_write,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,file_start_write,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,filemap_page_mkwrite,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,follow_up,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,free_pcppages_bulk,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,futex_hash_allocate,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,futex_private_hash_get,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,futex_private_hash_put,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,futex_ref_rcu,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,grab_requested_root,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,handle_bad_irq,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,handle_simple_irq,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,handle_syscall_uprobe,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,kernel_read_file_from_path_initns,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,kernel_write,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,kstat_incr_irq_this_cpu,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,kswapd,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,mnt_drop_write,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,mnt_drop_write_file,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,mnt_get_write_access,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,mnt_put_write_access,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,mnt_want_write,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,mnt_want_write_file,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,mntget,False,True,not_compiled,rejected,assembly: typed CPU/context storage binding required,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,mntput_no_expire,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,mntput_no_expire_slowpath,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,mounts_open_common,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,msr_set_epp,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,oom_reaper,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,path_get,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,path_pivot_root,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,percpu_counter_sync,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,perf_event_fork,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,run_timer_softirq,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,setup_per_zone_lowmem_reserve,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,shmem_set_epp,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,shmem_update_perf,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,shrink_node,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,simple_pin_fs,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,synchronize_srcu,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,timers_dead_cpu,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,trace_event_buffer_reserve,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,trace_event_ignore_this_pid,False,True,not_compiled,rejected,assembly: typed CPU/context storage binding required,pointer_provenance: # invalid mem access 'mem_or_null',V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,trace_vbprintk,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,uprobe_apply,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,uprobe_dispatcher,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,uprobe_end_dup_mmap,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,uprobe_notify_resume,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,uprobe_start_dup_mmap,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,vfs_iter_write,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,vfs_open_tree,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,vfs_writev,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,wb_workfn,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gradient,admitted/before,,2975,,,,,,,gradient-delta.json.gz
+gradient,admitted/after,,2978,,,,,,,gradient-delta.json.gz
+gradient,admitted/net,,3,,,,,,,gradient-delta.json.gz
+gained,admitted,acpi_gpe_set_masked_gpes,False,True,not_checked,admitted,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object,own-body admitted,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,atkbd_set_force_release,False,True,not_checked,admitted,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object,own-body admitted,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,stable_page_flags,False,True,not_checked,admitted,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object,own-body admitted,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gradient,closure_complete/before,,2753,,,,,,,gradient-delta.json.gz
+gradient,closure_complete/after,,2753,,,,,,,gradient-delta.json.gz
+gradient,closure_complete/net,,0,,,,,,,gradient-delta.json.gz
+normalized cause,1,dependency not compiled,,12705,,,,,P/U/V/SC (callees),cause-ranks.json.gz
+normalized cause,2,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2189,,,,,SC,cause-ranks.json.gz
+normalized cause,3,assembly: typed CPU/context storage binding required,,362,,,,,U,cause-ranks.json.gz
+normalized cause,4,pointer_provenance: # invalid mem access 'mem_or_null',,338,,,,,V,cause-ranks.json.gz
+normalized cause,5,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,306,,,,,P,cause-ranks.json.gz
+normalized cause,6,verifier_limit: The sequence of # jumps is too complex.,,224,,,,,U,cause-ranks.json.gz
+normalized cause,7,loop_bound: infinite loop detected at insn #,,194,,,,,U,cause-ranks.json.gz
+normalized cause,8,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,150,,,,,P,cause-ranks.json.gz
+normalized cause,9,pointer_provenance: # invalid mem access 'scalar',,127,,,,,V,cause-ranks.json.gz
+normalized cause,10,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,113,,,,,V,cause-ranks.json.gz
+normalized cause,11,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",,102,,,,,V,cause-ranks.json.gz
+normalized cause,12,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",,97,,,,,P,cause-ranks.json.gz
+normalized cause,13,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,86,,,,,P,cause-ranks.json.gz
+normalized cause,14,other: pointer store: destination is not writable,,86,,,,,V,cause-ranks.json.gz
+normalized cause,15,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,70,,,,,V,cause-ranks.json.gz
+normalized cause,16,verifier_limit: BPF program is too large. Processed # insn,,69,,,,,U,cause-ranks.json.gz
+normalized cause,17,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",,62,,,,,P,cause-ranks.json.gz
+normalized cause,18,return_abi: At subprogram exit the register # is not a scalar value (map_value),,60,,,,,V,cause-ranks.json.gz
+normalized cause,19,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,,53,,,,,V,cause-ranks.json.gz
+normalized cause,20,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,46,,,,,V,cause-ranks.json.gz
+normalized cause,21,codegen: unsupported argument ABI,,44,,,,,V,cause-ranks.json.gz
+normalized cause,22,assembly: opcode=STI; effect instruction requires its lowering: STI,,43,,,,,P,cause-ranks.json.gz
+normalized cause,23,codegen: BPF stack limit exceeded,,34,,,,,U,cause-ranks.json.gz
+normalized cause,24,pointer_provenance: # invalid mem access '<symbol>',,31,,,,,V,cause-ranks.json.gz
+normalized cause,25,call_structure: recursive call,,27,,,,,SC,cause-ranks.json.gz
+normalized cause,26,field_authority: pointer store: field authority missing for func## type=# off=# size=#,,26,,,,,U,cause-ranks.json.gz
+normalized cause,27,memory_bounds: access beyond BTF type bounds,,23,,,,,V,cause-ranks.json.gz
+normalized cause,28,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,,22,,,,,P,cause-ranks.json.gz
+normalized cause,29,other: # type=scalar expected=fp,,21,,,,,V,cause-ranks.json.gz
+normalized cause,30,no_diagnostic,,19,,,,,V,cause-ranks.json.gz
+normalized cause,31,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,,17,,,,,V,cause-ranks.json.gz
+normalized cause,32,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",,15,,,,,V,cause-ranks.json.gz
+normalized cause,33,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,,13,,,,,V,cause-ranks.json.gz
+normalized cause,34,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,,12,,,,,P,cause-ranks.json.gz
+normalized cause,35,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",,12,,,,,V,cause-ranks.json.gz
+normalized cause,36,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",,12,,,,,V,cause-ranks.json.gz
+normalized cause,37,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,11,,,,,V,cause-ranks.json.gz
+normalized cause,38,other: # cannot write into rdonly_untrusted_mem,,10,,,,,V,cause-ranks.json.gz
+normalized cause,39,assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,,9,,,,,P,cause-ranks.json.gz
+normalized cause,40,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,7,,,,,V,cause-ranks.json.gz
+normalized cause,41,codegen: unsupported LLVM opcode,,7,,,,,U,cause-ranks.json.gz
+normalized cause,42,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,,6,,,,,P,cause-ranks.json.gz
+normalized cause,43,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,,6,,,,,P,cause-ranks.json.gz
+normalized cause,44,"memory_bounds: invalid access to map value, value_size=# off=# size=-#",,6,,,,,V,cause-ranks.json.gz
+normalized cause,45,pointer_provenance: # #-bit pointer arithmetic prohibited,,6,,,,,V,cause-ranks.json.gz
+normalized cause,46,assembly: opcode=LIDT64m; effect instruction requires its lowering: LIDT64m,,5,,,,,P,cause-ranks.json.gz
+normalized cause,47,offset_bounds: value -# makes map_value pointer be out of bounds,,5,,,,,V,cause-ranks.json.gz
+normalized cause,48,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,,4,,,,,P,cause-ranks.json.gz
+normalized cause,49,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,,4,,,,,P,cause-ranks.json.gz
+normalized cause,50,codegen: aggregate returns are not supported,,4,,,,,V,cause-ranks.json.gz
+normalized cause,51,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,,4,,,,,V,cause-ranks.json.gz
+normalized cause,52,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,,4,,,,,V,cause-ranks.json.gz
+normalized cause,53,assembly: opcode=LGDT64m; effect instruction requires its lowering: LGDT64m,,3,,,,,P,cause-ranks.json.gz
+normalized cause,54,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",,3,,,,,P,cause-ranks.json.gz
+normalized cause,55,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,,3,,,,,P,cause-ranks.json.gz
+normalized cause,56,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,,2,,,,,P,cause-ranks.json.gz
+normalized cause,57,assembly: opcode=SGDT64m; effect instruction requires its lowering: SGDT64m,,2,,,,,P,cause-ranks.json.gz
+normalized cause,58,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,,2,,,,,P,cause-ranks.json.gz
+normalized cause,59,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",,2,,,,,P,cause-ranks.json.gz
+normalized cause,60,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",,2,,,,,P,cause-ranks.json.gz
+normalized cause,61,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,,2,,,,,P,cause-ranks.json.gz
+normalized cause,62,btf_prototype: arg## has invalid combination of tags,,2,,,,,V,cause-ranks.json.gz
+normalized cause,63,memory_alignment: misaligned access off (#; #)+# size #,,2,,,,,V,cause-ranks.json.gz
+normalized cause,64,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,,2,,,,,V,cause-ranks.json.gz
+normalized cause,65,"other: # is ptr_range invalid variable offset: off=#, var_off=(#; #)",,2,,,,,V,cause-ranks.json.gz
+normalized cause,66,"other: # is ptr_ucounts invalid variable offset: off=#, var_off=(#; #)",,2,,,,,V,cause-ranks.json.gz
+normalized cause,67,other: type_id=# offset=# size=# Invalid size,,2,,,,,V,cause-ranks.json.gz
+normalized cause,68,pointer_provenance: # bitwise operator |= on pointer prohibited,,2,,,,,V,cause-ranks.json.gz
+normalized cause,69,return_abi: At subprogram exit the register # is not a scalar value (mem),,2,,,,,V,cause-ranks.json.gz
+normalized cause,70,return_abi: At subprogram exit the register # is not a scalar value (mem_or_null),,2,,,,,V,cause-ranks.json.gz
+normalized cause,71,stack: invalid write to stack # off=# size=#,,2,,,,,U,cause-ranks.json.gz
+normalized cause,72,assembly: function reads incoming state not bound by its caller ABI: unbound.register.8,,1,,,,,V,cause-ranks.json.gz
+normalized cause,73,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,,1,,,,,P,cause-ranks.json.gz
+normalized cause,74,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,,1,,,,,P,cause-ranks.json.gz
+normalized cause,75,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,,1,,,,,P,cause-ranks.json.gz
+normalized cause,76,assembly: opcode=HLT; effect instruction requires its lowering: HLT,,1,,,,,P,cause-ranks.json.gz
+normalized cause,77,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,,1,,,,,P,cause-ranks.json.gz
+normalized cause,78,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,,1,,,,,P,cause-ranks.json.gz
+normalized cause,79,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,,1,,,,,P,cause-ranks.json.gz
+normalized cause,80,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",,1,,,,,P,cause-ranks.json.gz
+normalized cause,81,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,,1,,,,,V,cause-ranks.json.gz
+normalized cause,82,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,,1,,,,,P,cause-ranks.json.gz
+normalized cause,83,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",,1,,,,,P,cause-ranks.json.gz
+normalized cause,84,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",,1,,,,,P,cause-ranks.json.gz
+normalized cause,85,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",,1,,,,,P,cause-ranks.json.gz
+normalized cause,86,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,,1,,,,,P,cause-ranks.json.gz
+normalized cause,87,dependency binding unresolved,,1,,,,,SC,cause-ranks.json.gz
+normalized cause,88,memory_bounds: access beyond the end of member envp_idx (mend:#) in struct kobj_uevent_env with off # siz,,1,,,,,V,cause-ranks.json.gz
+normalized cause,89,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",,1,,,,,V,cause-ranks.json.gz
+normalized cause,90,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,,1,,,,,V,cause-ranks.json.gz
+normalized cause,91,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,,1,,,,,V,cause-ranks.json.gz
+normalized cause,92,offset_bounds: value -# makes mem pointer be out of bounds,,1,,,,,V,cause-ranks.json.gz
+normalized cause,93,offset_bounds: value -# makes ptr_ pointer be out of bounds,,1,,,,,V,cause-ranks.json.gz
+normalized cause,94,"other: # is ptr___percpu_layout invalid variable offset: off=#, var_off=(#; #)",,1,,,,,V,cause-ranks.json.gz
+normalized cause,95,"other: # is ptr_bpf_lru_list invalid variable offset: off=#, var_off=(#; #)",,1,,,,,V,cause-ranks.json.gz
+normalized cause,96,"other: # is ptr_btf_field_info invalid variable offset: off=#, var_off=(#; #)",,1,,,,,V,cause-ranks.json.gz
+normalized cause,97,"other: # is ptr_cpupri invalid variable offset: off=#, var_off=(#; #)",,1,,,,,V,cause-ranks.json.gz
+normalized cause,98,other: # is ptr_device invalid negative access: off=-#,,1,,,,,V,cause-ranks.json.gz
+normalized cause,99,other: # is ptr_device_driver invalid negative access: off=-#,,1,,,,,V,cause-ranks.json.gz
+normalized cause,100,"other: # is ptr_insn invalid variable offset: off=#, var_off=(#; #)",,1,,,,,V,cause-ranks.json.gz
+normalized cause,101,other: # is ptr_rb_node invalid negative access: off=-#,,1,,,,,V,cause-ranks.json.gz
+normalized cause,102,"other: # is ptr_topo_scan invalid variable offset: off=#, var_off=(#; #)",,1,,,,,V,cause-ranks.json.gz
+normalized cause,103,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",,1,,,,,V,cause-ranks.json.gz
+normalized cause,104,other: cannot access ptr member events with moff # in struct cpu_hw_events with off # size #,,1,,,,,V,cause-ranks.json.gz
+normalized cause,105,pointer_provenance: # pointer arithmetic with >>= operator prohibited,,1,,,,,V,cause-ranks.json.gz
+normalized cause,106,return_abi: At subprogram exit the register # is not a scalar value (ptr_),,1,,,,,V,cause-ranks.json.gz
+normalized cause,107,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),,1,,,,,V,cause-ranks.json.gz
+normalized cause,108,stack: invalid variable-offset read from stack # var_off=(#; #) off=# size=#,,1,,,,,U,cause-ranks.json.gz
+normalized cause,109,stack: invalid variable-offset write to stack # var_off=(#; #) off=# size=#,,1,,,,,U,cause-ranks.json.gz
+normalized cause,110,codegen: unimplemented opcode,,0,,,,,U,cause-ranks.json.gz
+blocking callee (overlapping),1,_copy_from_user,,12644,,,not compiled,,P,blocking-callees.json.gz
+blocking callee (overlapping),2,copy_from_kernel_nofault,,12619,,,not compiled,,V,blocking-callees.json.gz
+blocking callee (overlapping),3,__ebpfos_bound_apic_call_read,,12617,,,unavailable body or binding,,SC,blocking-callees.json.gz
+blocking callee (overlapping),4,__ebpfos_bound_apic_call_write,,12616,,,unavailable body or binding,,SC,blocking-callees.json.gz
+blocking callee (overlapping),5,__mod_zone_page_state,,12613,,,not compiled,,U,blocking-callees.json.gz
+blocking callee (overlapping),6,fwnode_property_read_int_array,,12612,,,not compiled,,SC,blocking-callees.json.gz
+blocking callee (overlapping),7,ktime_get_with_offset,,12612,,,not compiled,,SC,blocking-callees.json.gz
+blocking callee (overlapping),8,strncpy_from_user,,12611,,,not compiled,,P,blocking-callees.json.gz
+blocking callee (overlapping),9,mod_node_page_state,,12610,,,not compiled,,U,blocking-callees.json.gz
+blocking callee (overlapping),10,native_write_cr4,,12610,,,not compiled,,P,blocking-callees.json.gz
+blocking callee (overlapping),11,ktime_get_real_ts64,,12608,,,not compiled,,SC,blocking-callees.json.gz
+blocking callee (overlapping),12,simple_read_from_buffer,,12608,,,not compiled,,P,blocking-callees.json.gz
+blocking callee (overlapping),13,emulate_push_stack,,12607,,,not compiled,,P,blocking-callees.json.gz
+blocking callee (overlapping),14,fwnode_get_next_child_node,,12607,,,not compiled,,SC,blocking-callees.json.gz
+blocking callee (overlapping),15,ktime_get,,12607,,,not compiled,,SC,blocking-callees.json.gz
+blocking callee (overlapping),16,strnlen_user,,12607,,,not compiled,,P,blocking-callees.json.gz
+blocking callee (overlapping),17,__next_mem_range,,12606,,,not compiled,,V,blocking-callees.json.gz
+blocking callee (overlapping),18,__ns_ref_active_get,,12606,,,not compiled,,SC,blocking-callees.json.gz
+blocking callee (overlapping),19,__ns_ref_active_put,,12606,,,not compiled,,SC,blocking-callees.json.gz
+blocking callee (overlapping),20,__wake_up_common,,12606,,,not compiled,,SC,blocking-callees.json.gz
+blocking callee (overlapping),21,check_zeroed_user,,12606,,,not compiled,,P,blocking-callees.json.gz
+blocking callee (overlapping),22,return_to_handler,,12606,,,unavailable body or binding,,SC,blocking-callees.json.gz
+blocking callee (overlapping),23,__apply_microcode,,12605,,,not compiled,,P,blocking-callees.json.gz
+blocking callee (overlapping),24,__irq_disable,,12605,,,not compiled,,SC,blocking-callees.json.gz
+blocking callee (overlapping),25,__irq_domain_activate_irq,,12605,,,not compiled,,SC,blocking-callees.json.gz
+readback,distinct_changed_names,,,380,,,,,,readback.json.gz
+readback,canonical_source_inputs_same,,,True,,,,,,readback.json.gz
+readback,compiler_artifacts_changed,,,"['abi.so', 'assembly.so', 'bindings.so', 'driver', 'field-tool', 'kop-bindings.so', 'returns.so', 'subprograms.so', 'types.so', 'units']",,,,,,readback.json.gz
+readback,image_changed,,,True,,,,,,readback.json.gz
+readback,descriptor_btf_changed,,,True,,,,,,readback.json.gz
+readback,observer_seconds,,,11.294163047336042,,,,,,readback.json.gz
+readback,observer_compiler_calls,,,0,,,,,,readback.json.gz
+readback,observer_kvm_calls,,,0,,,,,,readback.json.gz
