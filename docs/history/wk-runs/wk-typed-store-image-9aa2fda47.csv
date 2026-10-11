@@ -6,20 +6,15 @@ kernel_build,"""/workspaces/repository/.build/wk-typed-store-9aa2fda47/image""",
 jobs,4,state.json.gz
 canonical_configuration,"""/workspaces/canonical/20261006-2d3e88d9f/kernel.config""",state.json.gz
 configuration_delta,{},state.json.gz
-state,"""building""",state.json.gz
-queued,false,state.json.gz
+state,"""built""",state.json.gz
+queued,true,state.json.gz
 canonical_assets_copied,false,state.json.gz
 private_fixture_source,false,state.json.gz
 refresh,true,state.json.gz
 controller_pid,2964530,state.json.gz
+image_sha256,"""02f0344391264e5dd7de3d15a8ed600074cfe9f6887c734bbeaa8481accb4e89""",state.json.gz
+btf_sha256,"""e2bce75af19bc3c3f5614db6e28880e7da0c72183748aef5f455a2a3537abea3""",state.json.gz
+elapsed_seconds,1186.4987246813253,state.json.gz
 command_0,"[""git"", ""-C"", ""/workspaces/repository/kernel"", ""archive"", ""9aa2fda47d8fd7f8ff2fad49ae1c248715062040""]",commands.json.gz
 command_1,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-9aa2fda47/source"", ""O=/workspaces/repository/.build/wk-typed-store-9aa2fda47/image"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-j4"", ""olddefconfig""]",commands.json.gz
 command_2,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-9aa2fda47/source"", ""O=/workspaces/repository/.build/wk-typed-store-9aa2fda47/image"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-j4"", ""bzImage""]",commands.json.gz
-startup/scope,"""live host build startup only; no completed build, KVM or latency claim""",startup-observation.json.gz
-startup/observed_unix,1791692739.055385,startup-observation.json.gz
-startup/builder_pid,2964530,startup-observation.json.gz
-startup/main_controller_pid,2549854,startup-observation.json.gz
-startup/pin,"""9aa2fda47d8fd7f8ff2fad49ae1c248715062040""",startup-observation.json.gz
-startup/actual_committed_register_store_source,true,startup-observation.json.gz
-startup/private_store_fixture_source,false,startup-observation.json.gz
-startup/initial_report_elapsed_is_unfinished,true,startup-observation.json.gz
