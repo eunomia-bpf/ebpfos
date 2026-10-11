@@ -29,6 +29,16 @@ attempts and final recipes remain together in the cited compressed raw.
 
 ## What happened
 
+The [next prepared inventory/CSV](../history/wk-runs/wk-20261011T210138Z-prepared-inventory.md)
+keeps all 20,965 original names while adding two real `__uuid_parse`
+specializations, increasing auxiliaries 516→518. Four callers target the new
+bodies; their emissions and named verdicts remain pending. The other changed
+row exposes a reader-field distinction: `assembly` counts LLVM inline-assembly
+call sites (`isInlineAsm()` increments the counter), not decoded instructions.
+Its `account_system_time` value 3→5 cannot be reported as an instruction delta.
+Compressed original membership and selected rows retain this toolchain fact;
+neither a specialization edge nor an inventory count supplies admission.
+
 The [completed October 11 `145603Z` named delta/CSV](../history/wk-runs/wk-20261011T145603Z-completed-name-delta.md)
 records 377 new original emissions, none admitted, while three already compiled
 bodies recover named own-body admission after prior nonnull-ABI preparation

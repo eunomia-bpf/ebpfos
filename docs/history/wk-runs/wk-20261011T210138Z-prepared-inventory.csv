@@ -1,0 +1,32 @@
+scope,function,key,before,after_or_value,evidence
+context,,observed_utc,,2026-10-11T21:18:21.833274+00:00,observation.json.gz
+context,,previous,,wk-20261011T175901Z,observation.json.gz
+context,,run,,wk-20261011T210138Z,observation.json.gz
+context,,originals_before,,20965,observation.json.gz
+context,,originals_after,,20965,observation.json.gz
+context,,auxiliary_before,,516,observation.json.gz
+context,,auxiliary_after,,518,observation.json.gz
+context,,added_auxiliaries,,2,observation.json.gz
+context,,removed_units,,0,observation.json.gz
+context,,changed_inventory_rows,,5,observation.json.gz
+context,,original_membership,,"joined to actual canonical-source inventory, not numeric IDs",observation.json.gz
+context,,prepared_bytes_before,,146319316,observation.json.gz
+context,,prepared_bytes_after,,146325232,observation.json.gz
+context,,prepared_hash_before,,57dd2738faca4a7a8ac9a3dac8a3de83c7cc1f5bdb979099aded5a52d4cca623,observation.json.gz
+context,,prepared_hash_after,,b34b69e9711effef56dd0e3631e4c81b51030f57c0dfcf29821d107e39bf681a,observation.json.gz
+context,,canonical_and_descriptor_context_same,,True,observation.json.gz
+context,,compiler_emitted_call_scan,,pending until all compilation attempts join,observation.json.gz
+context,,compilation_admission_closure,,pending,observation.json.gz
+context,,observer_compiler_calls,,0,observation.json.gz
+context,,observer_kvm_calls,,0,observation.json.gz
+changed original,account_system_time,assembly,3,5,changed-inventory.json.gz
+changed original,acpi_osc_handshake,callees,"__ebpfos_direct_varargs_acpi_handle_printk,__uuid_parse,acpi_eval_osc,acpi_evaluate_object,kfree","__ebpfos_constant_args___uuid_parse_2_0,__ebpfos_direct_varargs_acpi_handle_printk,acpi_eval_osc,acpi_evaluate_object,kfree",changed-inventory.json.gz
+changed original,acpi_run_osc,callees,"__kmalloc_node_track_caller_noprof,__uuid_parse,acpi_eval_osc,kfree","__ebpfos_constant_args___uuid_parse_2_0,__kmalloc_node_track_caller_noprof,acpi_eval_osc,kfree",changed-inventory.json.gz
+changed original,guid_parse,callees,__uuid_parse,__ebpfos_constant_args___uuid_parse_2_0,changed-inventory.json.gz
+changed original,uuid_parse,callees,__uuid_parse,__ebpfos_constant_args___uuid_parse_2_1,changed-inventory.json.gz
+added auxiliary,__ebpfos_constant_args___uuid_parse_2_0,callees,,,added-auxiliaries.json.gz
+added auxiliary,__ebpfos_constant_args___uuid_parse_2_0,indirect,,0,added-auxiliaries.json.gz
+added auxiliary,__ebpfos_constant_args___uuid_parse_2_0,assembly,,0,added-auxiliaries.json.gz
+added auxiliary,__ebpfos_constant_args___uuid_parse_2_1,callees,,,added-auxiliaries.json.gz
+added auxiliary,__ebpfos_constant_args___uuid_parse_2_1,indirect,,0,added-auxiliaries.json.gz
+added auxiliary,__ebpfos_constant_args___uuid_parse_2_1,assembly,,0,added-auxiliaries.json.gz
