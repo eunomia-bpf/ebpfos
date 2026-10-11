@@ -89,6 +89,21 @@ The October 5 repair restored the implementation already exercised in the guest.
 
 ## Notice it early
 
+The October 11 [WK optimizer control and CSV](../history/wk-runs/wk-opt-split-20261011T005709Z.md)
+expose a selected-hunk recurrence. `git commit --patch -- run.py` preserved the
+other lane's uncommitted type-recipe lines, but changing their removed line
+to patch context moved the optimizer insertion after type lowering in
+`d5941d216`. The working file still had the correct order, so its passing
+tests did not test that committed recipe. Committed-diff inspection caught
+the ordering error before the sole frozen watcher adopted it. Forward fix
+`647e9dc4d` restores the measured order without including the foreign type
+edit. Actual committed runner/test sources plus the owned order regression
+pass 132 host tests and match the entire 49-function measured recipe; no
+new compiler/KVM result comes from the snapshot readback. Original and fixed
+orders and logs are compressed in the cited raw. Verify the selected commit's
+behavior and source dependencies, including command order, rather than assuming
+that an edited hunk preserves the passing worktree. AGENTS.md owns the rule.
+
 The [packed-result publication/CSVs](../../experiments/v-verifier/PACKED-CELL-BOUNDS-20261010.md)
 repeats the unchecked-command sequence in `d06a1fb36`: Python's CSV writer
 emits CRLF, the staged whitespace check fails, and the following explicit-path

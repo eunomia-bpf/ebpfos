@@ -1125,3 +1125,14 @@ published generated-input retirement,,generated_directory,.build/wk-whole-kernel
 published generated-input retirement,,generated_directory_exists_after,False
 published stage builder host suite,,tests_passed,132
 published stage builder host suite,,seconds,0.644
+selected committed recipe readback,,before_commit,d5941d216
+selected committed recipe readback,,before_order,"[""idioms"", ""assembly"", ""types"", ""optimize"", ""memory-lowering"", ""refine"", ""assembly-requirements""]"
+selected committed recipe readback,,committed_test_sources,True
+selected committed recipe readback,,fixed_commit,647e9dc4d
+selected committed recipe readback,,fixed_order,"[""idioms"", ""assembly"", ""optimize"", ""memory-lowering"", ""refine"", ""types"", ""assembly-requirements""]"
+selected committed recipe readback,,fixed_recipe_matches_measured_control,True
+selected committed recipe readback,,new_KVM_calls,0
+selected committed recipe readback,,pending_owned_order_regression_included,True
+selected committed recipe readback,,tests_passed,132
+selected committed recipe readback,,uncommitted_foreign_type_recipe_and_test_excluded,True
+live integration,,state,hook connected in corrected source; active batch keeps its frozen recipe

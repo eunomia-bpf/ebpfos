@@ -7,10 +7,20 @@ from unittest.mock import patch
 
 from cache import Cache
 from compile_results import CompileResults
+import run
 from pipeline import optimizer_stages
 
 
 class OptimizerDependencies(unittest.TestCase):
+    def test_live_pipeline_refines_source_before_type_and_abi_lowering(self):
+        with patch.object(run, 'FROZEN_STAGES', None):
+            names = [name for name, _, _ in run.stages(None, None, None)]
+        self.assertLess(names.index('assembly'), names.index('optimize'))
+        self.assertLess(names.index('optimize'), names.index('memory-lowering'))
+        self.assertLess(names.index('memory-lowering'), names.index('refine'))
+        self.assertLess(names.index('refine'), names.index('types'))
+        self.assertLess(names.index('types'), names.index('assembly-requirements'))
+
     def test_late_rule_keeps_earlier_keys_but_callback_changes_do_not(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
