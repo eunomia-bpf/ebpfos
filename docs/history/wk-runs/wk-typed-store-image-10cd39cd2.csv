@@ -1,0 +1,26 @@
+key,value,raw_evidence
+scope,"""host-only committed-kernel image preparation; no KVM or whole-image verdict""",state.json.gz
+pin,"""10cd39cd251082f70f44d975c657c602fa7d43e8""",state.json.gz
+source,"""/workspaces/repository/.build/wk-typed-store-10cd39cd2/source""",state.json.gz
+kernel_build,"""/workspaces/repository/.build/wk-typed-store-10cd39cd2/image""",state.json.gz
+jobs,4,state.json.gz
+canonical_configuration,"""/workspaces/canonical/20261006-2d3e88d9f/kernel.config""",state.json.gz
+configuration_delta,{},state.json.gz
+state,"""building""",state.json.gz
+queued,false,state.json.gz
+canonical_assets_copied,false,state.json.gz
+private_fixture_source,false,state.json.gz
+refresh,true,state.json.gz
+controller_pid,2918260,state.json.gz
+command_0,"[""git"", ""-C"", ""/workspaces/repository/kernel"", ""archive"", ""10cd39cd251082f70f44d975c657c602fa7d43e8""]",commands.json.gz
+command_1,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-10cd39cd2/source"", ""O=/workspaces/repository/.build/wk-typed-store-10cd39cd2/image"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-j4"", ""olddefconfig""]",commands.json.gz
+command_2,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-10cd39cd2/source"", ""O=/workspaces/repository/.build/wk-typed-store-10cd39cd2/image"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-j4"", ""bzImage""]",commands.json.gz
+startup/scope,"""detached host-build startup readback only, no completion or KVM claim""",startup-observation.json.gz
+startup/controller_pid,2918260,startup-observation.json.gz
+startup/main_watcher_pid,2549854,startup-observation.json.gz
+startup/elapsed_since_launch_seconds,176.58291029930115,startup-observation.json.gz
+startup/configuration_delta,{},startup-observation.json.gz
+startup/state,"""building""",startup-observation.json.gz
+startup/unchanged_current_guest_refresh,"{""kernel_build"": ""/workspaces/repository/.build/wk-typed-store-600dcfda3/image"", ""pin"": ""600dcfda3920f15e21c054bc16efd3250a697cef""}",startup-observation.json.gz
+startup/committed_generic_percpu_store_source_present,true,startup-observation.json.gz
+startup/private_percpu_store_fixture_source_absent,true,startup-observation.json.gz
