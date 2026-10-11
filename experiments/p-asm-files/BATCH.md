@@ -1,8 +1,11 @@
 # Assembly batch
 
-[Core WK load results/CSV](wk-core-load-115921-20261011.md): all 18 compiled
-exchange/XOR bodies stop at missing callee BTF before verifier checks.
-Own-body verdicts remain unmeasured; the other four retain the stack limit.
+[Completed WK results/CSV](wk-core-load-115921-20261011.md): **17,248 compiled /
+2,975 own-body admitted / 2,753 closure-complete**, zero losses versus `081925`.
+P's 41 MC definitions retain 11 admissions (39 compile, previously 37).
+All 18 compiled exchange/XOR bodies stop at missing callee BTF before checks;
+the other four retain the stack limit. P gains no admissions in these cohorts.
+Image/compiler contexts changed; known qualified-global safety failures remain.
 
 [Core WK compiler readback/CSV](wk-core-compiler-115921-20261011.md): both
 spin-lock slowpaths and 16/20 prior LOCK-XOR stops now compile in WK

@@ -163,6 +163,13 @@ commit. All five extracts were normalized to LF; parsed values are unchanged.
 The reproduced failed check is compressed under
 `results/u-percpu-arithmetic-20261011/final-source/csv-crlf-check.log.gz`.
 
+P's [completed WK assembly extract](../../experiments/p-asm-files/wk-core-load-115921-20261011.md)
+repeats the CSV issue: the unstaged whitespace check catches Python's default
+CRLF before publication. Both retained readers now request LF explicitly;
+all 75 parsed rows survive normalization. The failed check, pre-normalization
+CSV and equality record remain in `results/p-wk-core-load-115921-20261011.tar.gz`.
+This changes no compiler or KVM verdict.
+
 P's [locked-XOR publication/CSVs](../../experiments/p-asm-files/locked-xor-20261011.md)
 exposed a submodule push-target recurrence: using the parent's `HEAD:main`
 created a new remote kernel branch rather than advancing its configured
