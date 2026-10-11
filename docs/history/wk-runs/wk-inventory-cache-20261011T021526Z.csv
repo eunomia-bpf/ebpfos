@@ -38,3 +38,9 @@ actual cache operations,image/original-inventory_reused,4,operations,control-res
 actual content recipe,input,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,sha256,control-result.json.gz
 actual content recipe,reader,884e5a75856985ead9403933531f440fb0cbb0037fb166811a10f3005e6fd7cd,sha256,control-result.json.gz
 actual content recipe,record_key,96ebc8893393070270ff8bf532675188062ac8a626d52a951ab540b14c9ab677,sha256,control-result.json.gz
+post-publication control cleanup,regular_files,4,observation,retirement.json.gz
+post-publication control cleanup,regular_bytes,8132476,observation,retirement.json.gz
+post-publication control cleanup,original_compressed_table_retained,True,observation,retirement.json.gz
+post-publication control cleanup,original_logs_retained,True,observation,retirement.json.gz
+post-publication control cleanup,parent_build_untouched,True,observation,retirement.json.gz
+post-publication control cleanup,canonical_assets_copied,0,observation,retirement.json.gz
