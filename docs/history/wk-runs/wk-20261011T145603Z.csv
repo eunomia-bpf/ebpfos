@@ -1,0 +1,13 @@
+metric,value,unit,raw_source
+observed_utc,2026-10-11T15:05:39.709961+00:00,UTC,../wk-20261011T115921Z/limitation-link-publication/readback.json.gz
+source_key,38795c7250b9c88f02bac4c50c66b4bad7e8261c52c82ebe5655a2fb0830f832,compiler source,identity.json.gz
+kernel_build,/workspaces/repository/.build/wk-typed-store-5c4c21634/image,path,identity.json.gz
+summary_present,False,boolean,../wk-20261011T115921Z/limitation-link-publication/readback.json.gz
+watcher_pid,4042110,process,../wk-20261011T115921Z/limitation-link-publication/readback.json.gz
+linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,SHA256,identity.json.gz
+source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,SHA256,identity.json.gz
+image.bzImage,750abad6919b553f298197f0fa4ce35362e7ad268b8957472342c1198fd3e89c,SHA256,identity.json.gz
+vmlinux.btf,a44cfd41888bada2c96fc496422f415b7be0a21deb191ff8b4f816f6e70f75cb,SHA256,identity.json.gz
+--jobs,16,controller setting,../wk-20261011T115921Z/limitation-link-publication/readback.json.gz
+--load-jobs,6,controller setting,../wk-20261011T115921Z/limitation-link-publication/readback.json.gz
+--batch-size,128,controller setting,../wk-20261011T115921Z/limitation-link-publication/readback.json.gz

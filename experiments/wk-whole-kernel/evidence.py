@@ -4,11 +4,27 @@ import gzip
 import io
 import json
 from pathlib import Path
+import posixpath
+import re
 import subprocess
 import tarfile
 import time
+from urllib.parse import urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def analysis_limitation_text(text):
+    """Saved inline links are relative to STATUS.md, not the history analysis."""
+    def relocate(match):
+        url = urlsplit(match['target'])
+        if url.scheme or url.netloc or not url.path or url.path.startswith('/'):
+            return match.group(0)
+        target = posixpath.normpath(posixpath.join('experiments/wk-whole-kernel', url.path))
+        path = posixpath.relpath(target, 'docs/history/wk-runs')
+        destination = urlunsplit(('', '', path, url.query, url.fragment))
+        return match['prefix']+destination+')'
+    return re.sub(r'(?P<prefix>\[[^\]\n]*\]\()(?P<target>[^)\s]+)\)', relocate, text)
 
 
 def metadata(results, source):
@@ -176,7 +192,7 @@ def render(name, data):
         text += f'kernel build override: `{identity.get("kernel_build")}`. '
         text += 'The raw identity and stock logs record the actual measurement inputs.\n\n'
     if limitation:
-        text += 'Known verifier limitation from saved focused controls: '+limitation['text']+' These controls are separate from the original-function counts above.\n\n'
+        text += 'Known verifier limitation from saved focused controls: '+analysis_limitation_text(limitation['text'])+' These controls are separate from the original-function counts above.\n\n'
     if comparison:
         text += (f'Paired stock arm: `{comparison["stock"]}`; L1 arm: `{comparison["l1"]}`. '
                  'Both completed the saved-row/raw-log audit. The compiler artifacts and pass list are frozen, '

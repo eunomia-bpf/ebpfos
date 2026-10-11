@@ -1,0 +1,33 @@
+metric,value,unit,raw_source
+observed_utc,2026-10-11T15:05:39.709961+00:00,observation,limitation-link-publication/readback.json.gz
+before_link,../../docs/history/wk-runs/wk-20261011T115921Z-contract-boundary-readback.md,observation,limitation-link-publication/readback.json.gz
+before_target,/workspaces/repository/docs/docs/history/wk-runs/wk-20261011T115921Z-contract-boundary-readback.md,observation,limitation-link-publication/readback.json.gz
+before_target_exists,False,observation,limitation-link-publication/readback.json.gz
+after_link,wk-20261011T115921Z-contract-boundary-readback.md,observation,limitation-link-publication/readback.json.gz
+after_target,/workspaces/repository/docs/history/wk-runs/wk-20261011T115921Z-contract-boundary-readback.md,observation,limitation-link-publication/readback.json.gz
+after_target_exists,True,observation,limitation-link-publication/readback.json.gz
+same_target_as_page,True,observation,limitation-link-publication/readback.json.gz
+stored_note_csv_unchanged,True,observation,limitation-link-publication/readback.json.gz
+current_run,results/wk-20261011T145603Z,observation,limitation-link-publication/readback.json.gz
+current_summary_present,False,observation,limitation-link-publication/readback.json.gz
+focused_passed,7,host diagnostic,limitation-link-publication/host-tests-focused.log.gz
+focused_unittest_seconds,0.041,host diagnostic,limitation-link-publication/host-tests-focused.log.gz
+full_passed,208,host diagnostic,limitation-link-publication/host-tests-full.log.gz
+full_unittest_seconds,3.182,host diagnostic,limitation-link-publication/host-tests-full.log.gz
+original,20965,audited measurement,whole-run-audit.json.gz
+compiled,17248,audited measurement,whole-run-audit.json.gz
+own_body_admitted,2975,audited measurement,whole-run-audit.json.gz
+closure_complete,2753,audited measurement,whole-run-audit.json.gz
+kvm_archives,263,audited measurement,whole-run-audit.json.gz
+kvm_loads,17321,audited measurement,whole-run-audit.json.gz
+cached_load_records,0,audited measurement,whole-run-audit.json.gz
+compiler_failures_matching_raw_logs,3792,audited measurement,whole-run-audit.json.gz
+failed_body_evidence,1215,audited measurement,whole-run-audit.json.gz
+failed_loads_retaining_global_success,225,audited measurement,whole-run-audit.json.gz
+closure_fixed_point_rounds,6,audited measurement,whole-run-audit.json.gz
+cluster_partition_and_rank,True,audited measurement,whole-run-audit.json.gz
+blocking_callee_rank,True,audited measurement,whole-run-audit.json.gz
+completed_clock_complete,True,clock,completed-clock.json.gz
+completed_clock_elapsed_seconds,10575.247841733508,clock,completed-clock.json.gz
+completed_clock_scope,through first report/audit/publication and payload retention; before cache pruning,clock,completed-clock.json.gz
+watcher_count,1,processes,limitation-link-publication/readback.json.gz

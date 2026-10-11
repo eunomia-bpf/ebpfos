@@ -3,6 +3,7 @@ import csv
 import gzip
 import io
 import json
+import re
 from pathlib import Path
 import shutil
 import tempfile
@@ -154,6 +155,33 @@ class InputTransitions(unittest.TestCase):
         summary, page = self.publish(identity, verifier_note=note)
         self.assertNotIn(note['text'], page)
         self.assertNotIn('verifier_limitation', summary)
+
+    def test_limitation_control_link_resolves_from_page_and_analysis(self):
+        identity = dict(self.identity, kernel_build='l1-before-repair')
+        target = self.root/'docs/history/wk-runs/focused-controls.md'
+        target.parent.mkdir(parents=True)
+        target.write_text('Saved focused controls.\n')
+        (self.root/'experiments/wk-whole-kernel').mkdir(parents=True)
+        note = dict(image=identity['input']['image.bzImage'], text=(
+            'Known unsafe admissions; [controls/CSV]('
+            '../../docs/history/wk-runs/focused-controls.md#cases). '
+            '[external](https://example.org/controls) [local](#counts).'))
+        summary, page = self.publish(identity, verifier_note=note)
+        analysis, table = render('host-fixture', {'summary.json.gz':summary,
+                                                 'identity.json.gz':identity})
+        for document, directory in ((page, self.root/'experiments/wk-whole-kernel'),
+                                    (analysis, target.parent)):
+            link = re.search(r'\[controls/CSV\]\(([^)]+)\)', document).group(1)
+            path, fragment = link.split('#')
+            self.assertEqual((directory/path).resolve(), target.resolve())
+            self.assertTrue((directory/path).is_file())
+            self.assertEqual(fragment, 'cases')
+            self.assertIn('[external](https://example.org/controls) [local](#counts)', document)
+        self.assertEqual(summary['verifier_limitation'], note)
+        records = list(csv.DictReader(io.StringIO(table)))
+        self.assertTrue(any(row['scope']=='known verifier limitation' and
+                            row['metric']=='text' and row['value']==note['text']
+                            for row in records))
 
 
 if __name__ == '__main__': unittest.main()

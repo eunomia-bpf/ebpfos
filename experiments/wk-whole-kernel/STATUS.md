@@ -6,7 +6,7 @@ Compiler/image-context delta versus `wk-20261011T081925Z`: compiled +31 (31 gain
 
 Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `5249affa16bb` KVM, limits unchanged. Known unsafe qualified-global admissions on this image; [controls/CSV](../../docs/history/wk-runs/wk-20261011T115921Z-contract-boundary-readback.md). Own-body admission is this verifier’s named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
-Initial compile-cache population: 10195.9s before reporting/audit; 0 reused stock loads, 17321 new KVM loads. Cached raw logs undergo the same named-body/closure audit.
+Initial context-cache population: 169.93 minutes before report/audit; final clock **176.25 minutes** through first reporting/publication and payload retention, before cache pruning. All 17321 fresh KVM loads audited in 263 archives; 0 reused. The memory-panic batch's 128 missing loads recovered individually under unchanged limits.
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|
@@ -35,4 +35,4 @@ Blocking callees and extern bindings ranked by compiled functions blocked (overl
 
 U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261011T115921Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained.
 
-Rerun: `python3 experiments/wk-whole-kernel/run.py --watch --kernel-build /workspaces/repository/.build/wk-typed-store-c6e040983/image` (all cores).
+Sole watcher PID 4042110 now compiling `wk-20261011T145603Z` on repaired L1 `5c4c21634`, image `750abad6919b`, fresh matching descriptors (16 jobs, batch 128, 6 load workers); verdicts pending. [Completed analysis/CSV](../../docs/history/wk-runs/wk-20261011T115921Z.md); [live handoff/CSV](../../docs/history/wk-runs/wk-20261011T145603Z.md). Caches remain content-addressed; changed image context requires fresh loads.
