@@ -16,7 +16,12 @@ Normalized rejection causes rank by cause alone:
 |---|---:|---|
 | pointer_provenance: # invalid mem access '<symbol>' | 3 | V |
 | pointer_provenance: # invalid mem access 'mem_or_null' | 1 | V |
+| inline assembly (explicit total) | 0 | P/U |
+| codegen: unimplemented opcode | 0 | U |
+| dependency not compiled | 0 | callees |
 
-Selected mandatory display rows: inline assembly **0**, unimplemented opcode **0**, dependency not compiled **0**. This prepared cohort has no uncompiled source callee/binding blockers, so its blocking-callee ranking is empty. Twenty-three admitted roots remain outside the partial closed lower bound because not all source members have a named admission in this selection.
+This prepared cohort has no uncompiled source callee/binding blockers, so its blocking-callee ranking is empty. Twenty-three admitted roots remain outside the partial closed lower bound because not all source members have a named admission in this selection.
 
 No new full-image compiler/readiness gate or verifier limit is introduced. Selected evidence does not measure the remaining loss cohort or other admissions. The sole whole-image controller continues load preparation and the newer committed descriptor image is prepared for its next audited boundary. Only derived load-object symlinks and the private loader/codec scratch are retired after this analysis and CSV are pushed; parent objects, shared cache and compressed raw remain.
+
+After publication `5fa68d6e9` reached `origin/main`, retirement removed 140 derived load-object symlinks and the two private loader/codec files (5650696 bytes). All 140 selected parent objects remain, as do the shared verdict receipts, compressed per-function/named tables, KVM raw records and control/audit recipes. `retirement.json.gz` and its recipe retain the readback. No parent object/unit, canonical input or other lane’s output was deleted.

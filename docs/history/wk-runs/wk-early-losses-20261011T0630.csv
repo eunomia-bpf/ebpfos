@@ -450,3 +450,12 @@ selected mandatory display,inline assembly,,0,functions,result.json.gz
 selected mandatory display,unimplemented opcode,,0,functions,result.json.gz
 selected mandatory display,dependency not compiled,,0,functions,result.json.gz
 selected mandatory display,source missing-callee ranking entries,,0,functions,result.json.gz
+post-publication retirement,scope,,"""post-publication derived selected-load symlink and loader/codec retirement only; parent objects/cache/raw KVM tables retained""",count,retirement.json.gz
+post-publication retirement,publication_commit,,"""5fa68d6e9""",count,retirement.json.gz
+post-publication retirement,load_object_symlinks_removed,,140,count,retirement.json.gz
+post-publication retirement,parent_selected_objects_retained,,140,count,retirement.json.gz
+post-publication retirement,parent_load_objects_present,,3497,count,retirement.json.gz
+post-publication retirement,scratch_files_removed,,2,count,retirement.json.gz
+post-publication retirement,scratch_bytes_removed,,5650696,bytes,retirement.json.gz
+post-publication retirement,new_compiler_calls,,0,count,retirement.json.gz
+post-publication retirement,new_KVM_calls,,0,count,retirement.json.gz
