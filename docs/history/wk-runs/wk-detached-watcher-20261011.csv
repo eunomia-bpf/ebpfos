@@ -1,0 +1,31 @@
+scope,metric,value,unit,raw_source
+detached launch,argv,"[""/usr/bin/python3"", ""/workspaces/repository/experiments/wk-whole-kernel/run.py"", ""--jobs"", ""16"", ""--load-jobs"", ""6"", ""--batch-size"", ""128"", ""--watch"", ""--kernel-build"", ""/workspaces/repository/.build/wk-typed-store-094d11884/image""]",observation,results/wk-cache/detached-watcher-20261011.json.gz
+detached launch,log,.build/wk-whole-kernel/verified-recovery-11.log,observation,results/wk-cache/detached-watcher-20261011.json.gz
+detached launch,pgid,2549853,observation,results/wk-cache/detached-watcher-20261011.json.gz
+detached launch,pid,2549854,observation,results/wk-cache/detached-watcher-20261011.json.gz
+detached launch,scope,detached whole-image watcher launch; no result completion claimed,observation,results/wk-cache/detached-watcher-20261011.json.gz
+detached launch,sid,2549853,observation,results/wk-cache/detached-watcher-20261011.json.gz
+detached launch,started_unix,1791684574.069035,observation,results/wk-cache/detached-watcher-20261011.json.gz
+subsequent process readback,scope,observed absent original controller; no signal/exit cause established,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
+subsequent process readback,old_pid,2543733,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
+subsequent process readback,old_pid_absent,True,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
+subsequent process readback,observed_unix,1791684627.5853305,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
+subsequent process readback,old_summary_exists,False,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
+subsequent process readback,old_function_table_exists,False,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
+subsequent process readback,old_compilation_progress_exists,False,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
+subsequent process readback,old_assembly_rc,0,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
+subsequent process readback,memory_events,"low 0
+high 0
+max 0
+oom 0
+oom_kill 11
+oom_group_kill 0
+",observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
+subsequent process readback,successor,results/wk-20261011T020934Z,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
+subsequent process readback,successor_pid,2549854,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
+subsequent process readback,successor_ppid,1,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
+subsequent process readback,successor_sid,2549853,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
+subsequent process readback,successor_pgid,2549853,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
+subsequent process readback,successor_stdin,/dev/null,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
+subsequent process readback,sequential_request_pending,True,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
+subsequent process readback,old_attempt_abandoned,True,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz

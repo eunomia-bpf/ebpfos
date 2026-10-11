@@ -12,3 +12,26 @@ active baseline startup,catalog_sha256,8ffad261e26048c9d2848ec08d4cd22938c25ef84
 active baseline startup,sequential_request_queued,True,observation,startup-readback.json.gz;identity.json.gz
 active baseline startup,compiler_snapshot_complete,False,observation,startup-readback.json.gz;identity.json.gz
 active baseline startup,verdicts_complete,False,observation,startup-readback.json.gz;identity.json.gz
+subsequent controller absence,scope,observed absent original controller; no signal/exit cause established,observation,controller-disappearance.json.gz
+subsequent controller absence,old_pid,2543733,observation,controller-disappearance.json.gz
+subsequent controller absence,old_pid_absent,True,observation,controller-disappearance.json.gz
+subsequent controller absence,observed_unix,1791684627.5853305,observation,controller-disappearance.json.gz
+subsequent controller absence,old_summary_exists,False,observation,controller-disappearance.json.gz
+subsequent controller absence,old_function_table_exists,False,observation,controller-disappearance.json.gz
+subsequent controller absence,old_compilation_progress_exists,False,observation,controller-disappearance.json.gz
+subsequent controller absence,old_assembly_rc,0,observation,controller-disappearance.json.gz
+subsequent controller absence,memory_events,"low 0
+high 0
+max 0
+oom 0
+oom_kill 11
+oom_group_kill 0
+",observation,controller-disappearance.json.gz
+subsequent controller absence,successor,results/wk-20261011T020934Z,observation,controller-disappearance.json.gz
+subsequent controller absence,successor_pid,2549854,observation,controller-disappearance.json.gz
+subsequent controller absence,successor_ppid,1,observation,controller-disappearance.json.gz
+subsequent controller absence,successor_sid,2549853,observation,controller-disappearance.json.gz
+subsequent controller absence,successor_pgid,2549853,observation,controller-disappearance.json.gz
+subsequent controller absence,successor_stdin,/dev/null,observation,controller-disappearance.json.gz
+subsequent controller absence,sequential_request_pending,True,observation,controller-disappearance.json.gz
+subsequent controller absence,old_attempt_abandoned,True,observation,controller-disappearance.json.gz
