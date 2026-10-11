@@ -1,0 +1,6 @@
+scope,function_or_cluster,count,source_sha256,observation
+canonical-source,__do_trace_initcall_start,,5d1b9dd4e84e9b70abc8617c21b4b818600a41856b1ea536251a7dd2e8458526,volatile loaded pointer from tracepoint_srcu feeds GS INC64 without source NULL check
+canonical-source,kstat_incr_irq_this_cpu,,476a9a0b07111723638c2e41815d286e4abea17faf4251f563b349f37f1d7127,irq_desc loaded pointer feeds GS INC32; kstat also has static GS INC64
+canonical-source,account_system_time,,01214a84f11dc251323dad705bcad5dd2f8a606bfa6a502e2ee91c626a729b67,core source retained; compound per-CPU accounting barrier
+saved-WK-compiler,typed-CPU,501,,"compilation-only,not admission;WK owns full run"
+saved-WK-compiler,INC64m,346,,first stop within typed-CPU cluster

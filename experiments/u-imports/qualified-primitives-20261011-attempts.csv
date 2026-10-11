@@ -1,0 +1,6 @@
+attempt,result,evidence,scope
+before,incomplete,cases.rc=3;9 rows,void BTF type id 0 incorrectly rejected by control tool;6 unsafe load-only admits retained
+before-complete,complete,cases.rc=0;15 rows,"only control void lookup repaired;10 admit/5 reject,including6 unsafe read/global admits"
+fixed,pass,cases.rc=0;15 rows,4 ordinary admits/11 rejects;negatives never executed
+checkpatch,pass,0 errors/0 warnings/96 lines,kernel product patch only
+product-build,pass,bzImage #27,private tags removed;same config and budgets

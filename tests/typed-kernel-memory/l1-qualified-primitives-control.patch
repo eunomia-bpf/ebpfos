@@ -1,0 +1,35 @@
+--- a/tools/bpf/resolve_btfids/percpu_layout.c
++++ b/tools/bpf/resolve_btfids/percpu_layout.c
+@@ -10,0 +11,30 @@
++/* Test-only: canonical source qualifiers absent from the GCC image BTF. */
++static int primitive_qualification_fixture(struct btf *btf)
++{
++ unsigned int count = btf__type_cnt(btf), id, i;
++ for (id = 1; id < count; ++id) {
++  const struct btf_type *type = btf__type_by_id(btf, id);
++  const char *record;
++  if (!btf_is_struct(type)) continue;
++  record = btf__name_by_offset(btf, type->name_off);
++  for (i = 0; i < btf_vlen(type); ++i) {
++   const struct btf_member *m = btf_members(type) + i;
++   const char *field = btf__name_by_offset(btf, m->name_off), *tag;
++   const struct btf_type *pointer;
++   int qualified, ptr;
++   if (!strcmp(record, "task_struct") && !strcmp(field, "set_child_tid")) tag = "user";
++   else if (!strcmp(record, "bpf_map") && !strcmp(field, "elem_count")) tag = "percpu";
++   else continue;
++   pointer = btf__type_by_id(btf, m->type);
++   if (!btf_is_ptr(pointer)) return -EINVAL;
++   qualified = btf__add_type_tag(btf, tag, pointer->type);
++   if (qualified < 0) return qualified;
++   ptr = btf__add_ptr(btf, qualified);
++   if (ptr < 0) return ptr;
++   type = btf__type_by_id(btf, id);
++   ((struct btf_member *)btf_members(type))[i].type = ptr;
++  }
++ }
++ return 0;
++}
++
+@@ -98,0 +129 @@
++	if (primitive_qualification_fixture(result)) goto out;

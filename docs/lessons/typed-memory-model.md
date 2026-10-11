@@ -251,3 +251,20 @@ removed metadata-only fixture. Initial stock globals stopped on ambiguous BTF;
 that setup failure is not a qualifier verdict. Canonical ordinary-memory
 replay matches 4,096 sequential pairs and 32 separate-native four-CPU rounds;
 it proves neither qualified writes nor fault fidelity. No annotation is added.
+
+### Primitive pointees still erased address spaces, 2026-10-11
+
+The struct-walk repair did not cover `WALK_PTR_UNTRUSTED`: primitive/void
+pointees lost their field tags and became ordinary read-only probe memory.
+A 15-case focused KVM control on actual canonical fields admitted six
+qualified direct reads/global calls before repair; none was executed. Scanning
+all pointer tags and retaining user/per-CPU address spaces in this ABI makes
+all nine qualified cases reject while four ordinary reads/calls still admit.
+The private metadata fixture is removed before the product build. A separate
+original-Linux valid-memory replay matches 4,096 pairs and 32 four-CPU rounds;
+it proves neither native source-tag availability nor phase/fault fidelity.
+BTF void is ID 0: an initial control-tool refusal stopped after nine cases;
+that incomplete output remains evidence, not a verifier rejection.
+[Analysis and every message/identity](../../experiments/u-imports/qualified-primitives-20261011.md),
+raw `results/u-qualified-primitives-20261011/`. No new field annotation or read
+promotion. The generic check lives in [the memory rule](../idioms/memory-model.md).
