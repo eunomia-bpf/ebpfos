@@ -287,8 +287,8 @@ def stages(build, source, work):
     return [
         ('idioms', early, 'u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify'),
         ('assembly', ['kop-bindings', 'assembly'], 'ebpfos-koperation-bindings,p-x86-lower,verify'),
-        ('types', ['types', 'abi', 'arg-packets', 'subprograms', 'fences', 'wide-integers'], 'ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify'),
         *optimizer_stages(),
+        ('types', ['types', 'abi', 'arg-packets', 'subprograms', 'fences', 'wide-integers'], 'ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify'),
         ('assembly-requirements', ['assembly'], 'p-x86-require-lowered,verify'),
     ]
 
