@@ -30,6 +30,14 @@ raw triplets and 51 named records pass independent readback. Its repaired
 sysfs protocol differs from the prior 214-root cohorts and active parent;
 its short 10.58-second load window cannot be combined into a same-protocol
 whole-image or single-rule claim. Raw: `results/wk-early-losses-20261011T0642/`.
+The [next 21-root mounted tail/CSV](../history/wk-runs/wk-early-losses-20261011T0704.md)
+recovers 18 previously map-stopped bodies; two old pointer rejections remain,
+and `btf_member_is_reg_int` now reaches its named bounds rejection
+(`mem_size=0 off=0 size=248`). All 21 actual ELF/log keys, 37 named records
+and the selected 15-root closure lower bound pass independent readback.
+This recurrence makes the first-stop distinction concrete: removal of an
+internal-map loader barrier can expose a later body failure rather than
+supply admission. It is selected load feedback, not a full-image delta.
 
 ## What happened
 
