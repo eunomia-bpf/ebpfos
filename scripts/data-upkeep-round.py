@@ -60,14 +60,14 @@ def main():
     finally:
         batches.publish = original_publish
 
+    # Include any data paths a throttled earlier round left staged, so a
+    # carried-over record is committed together with its index row.
     data_paths = set(batches.inventory_paths()) | {
         p for p in collected if p.startswith("docs/history/data/")}
     batches.git(["add", "--", *sorted(data_paths)])
-    # Committed index rows for runs with no record file yet count as work.
-    index_path = "docs/history/data/INDEX.md"
-    index_changed = bool(staged_changes(index_path))
-    pending = any(not p.startswith(index_path) for p in collected)
-    if not pending and index_changed:
+    changed = batches.git(["diff", "--cached", "--name-only", "--",
+                           "docs/history/data/"]).splitlines()
+    if not changed:
         print("No data changes this round; no commit", flush=True)
         return
 
@@ -75,10 +75,10 @@ def main():
     if not args.force and time.time() - last < INTERVAL:
         remaining = int((INTERVAL - (time.time() - last)) / 60) + 1
         print(f"Throttled: last round commit {int((time.time() - last) / 60)} min ago; "
-              f"leaving {len(data_paths)} paths staged for the next commit (~{remaining} min)", flush=True)
+              f"leaving {len(changed)} paths staged for the next commit (~{remaining} min)", flush=True)
         return
 
-    batches.publish(sorted(data_paths), args.message)
+    batches.publish(sorted(changed), args.message)
     STAMP.parent.mkdir(parents=True, exist_ok=True)
     STAMP.write_text(str(time.time()))
 
