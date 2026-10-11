@@ -1,5 +1,9 @@
 # Assembly batch
 
+[Core WK load results/CSV](wk-core-load-115921-20261011.md): all 18 compiled
+exchange/XOR bodies stop at missing callee BTF before verifier checks.
+Own-body verdicts remain unmeasured; the other four retain the stack limit.
+
 [Core WK compiler readback/CSV](wk-core-compiler-115921-20261011.md): both
 spin-lock slowpaths and 16/20 prior LOCK-XOR stops now compile in WK
 `115921Z`. Four retain the BPF stack limit; all selected verifier verdicts
