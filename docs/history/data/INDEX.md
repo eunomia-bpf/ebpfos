@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-11T02:38:00.188937+00:00. 3207 entries.
+Inventory updated 2026-10-11T02:38:54.761363+00:00. 3207 entries.
 
 Recorded retained storage: 24,627,548,160 allocated bytes (22.936 GiB). Raw storage freed and recorded in this inventory: 65,501,421,568 allocated bytes (61.003 GiB).
 
@@ -3192,7 +3192,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | v-abi-shapes-20261011 | 30,830,592 | 2026-10-11 | V: v-abi-shapes-20261011 | [v-abi-shapes-20261011.md](../../../docs/history/data/v-abi-shapes-20261011.md) | [v-abi-shapes-20261011.001.csv](../../../docs/history/data/v-abi-shapes-20261011.001.csv) | missing since prior inventory (removed outside DA) |
 | v-abi-shapes-20261011.tar.gz | 14,475,264 | 2026-10-11 | V: v-abi-shapes-20261011 | [v-abi-shapes-20261011.tar.gz.md](../../../docs/history/data/v-abi-shapes-20261011.tar.gz.md) | [v-abi-shapes-20261011.tar.gz.001.csv](../../../docs/history/data/v-abi-shapes-20261011.tar.gz.001.csv) | retained archive |
 | v-bitmap-row-bounds-20261011 | 138,260,480 | 2026-10-11 | V: v-bitmap-row-bounds-20261011 | [v-bitmap-row-bounds-20261011.md](../../../docs/history/data/v-bitmap-row-bounds-20261011.md) | [v-bitmap-row-bounds-20261011.001.csv](../../../docs/history/data/v-bitmap-row-bounds-20261011.001.csv) | retained directory |
-| v-bitmap-row-bounds-20261011.tar.gz | 57,700,352 | 2026-10-11 | V: v-bitmap-row-bounds-20261011 |  |  | retained archive |
+| v-bitmap-row-bounds-20261011.tar.gz | 57,700,352 | 2026-10-11 | V: v-bitmap-row-bounds-20261011 | [v-bitmap-row-bounds-20261011.tar.gz.md](../../../docs/history/data/v-bitmap-row-bounds-20261011.tar.gz.md) | [v-bitmap-row-bounds-20261011.tar.gz.001.csv](../../../docs/history/data/v-bitmap-row-bounds-20261011.tar.gz.001.csv) | retained archive |
 | v-global-record-allocation-20261011.tar.gz | 9,527,296 | 2026-10-11 | V: v-global-record-allocation-20261011 | [v-global-record-allocation-20261011.tar.gz.md](../../../docs/history/data/v-global-record-allocation-20261011.tar.gz.md) | [v-global-record-allocation-20261011.tar.gz.001.csv](../../../docs/history/data/v-global-record-allocation-20261011.tar.gz.001.csv) | retained archive |
 | v-global-record-atomics-20261011 | 24,285,184 | 2026-10-11 | V: v-global-record-atomics-20261011 | [v-global-record-atomics-20261011.md](../../../docs/history/data/v-global-record-atomics-20261011.md) | [v-global-record-atomics-20261011.001.csv](../../../docs/history/data/v-global-record-atomics-20261011.001.csv) | missing since prior inventory (removed outside DA) |
 | v-global-record-atomics-20261011.tar.gz | 9,281,536 | 2026-10-11 | V: v-global-record-atomics-20261011 | [v-global-record-atomics-20261011.tar.gz.md](../../../docs/history/data/v-global-record-atomics-20261011.tar.gz.md) | [v-global-record-atomics-20261011.tar.gz.001.csv](../../../docs/history/data/v-global-record-atomics-20261011.tar.gz.001.csv) | retained archive |

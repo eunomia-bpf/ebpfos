@@ -1,0 +1,777 @@
+member,line_in_preview,record,key,value
+v-bitmap-row-bounds-20261011/differential-final/bpf-kvm.log,10,observation,text,ADMITTED btf=13 functions=5 globals=5 instructions=131
+v-bitmap-row-bounds-20261011/differential-final/bpf-kvm.log,10,field,btf,13
+v-bitmap-row-bounds-20261011/differential-final/bpf-kvm.log,10,field,functions,5
+v-bitmap-row-bounds-20261011/differential-final/bpf-kvm.log,10,field,globals,5
+v-bitmap-row-bounds-20261011/differential-final/bpf-kvm.log,10,field,instructions,131
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,.length,9
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[0].label,native-source
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[0].argv.length,8
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[0].argv[0],clang-18
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[0].argv[1],-O2
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[0].argv[2],-g
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[0].argv[3],-emit-llvm
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[0].argv[4],-c
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[0].argv[5],/workspaces/repository/experiments/v-verifier/fixed_bitmap_rows.c
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[0].argv[6],-o
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[0].argv[7],/workspaces/repository/.build/v-abi-readers-20261011/differential-final/native.bc
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[0].returncode,0
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[1].label,bpf-source
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[1].argv.length,4
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[1].argv[0],opt-18
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[1].argv[1],-passes=verify
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-abi-readers-20261011/differential-final/bpf.bc
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[1].argv[3],-disable-output
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[1].returncode,0
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[2].label,bpf-scalar-packets
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[2].argv.length,7
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[2].argv[0],opt-18
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[2].argv[1],-load-pass-plugin
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[2].argv[2],/workspaces/repository/results/v-bitmap-row-bounds-20261011/compiler/arg-packets.so
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[2].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-abi-readers-20261011/differential-final/bpf.bc
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[2].argv[5],-o
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-abi-readers-20261011/differential-final/packets.bc
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[2].returncode,0
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[3].label,bpf-export-linkage
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[3].argv.length,8
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[3].argv[0],opt-18
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[3].argv[2],-load-pass-plugin
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[3].argv[3],/workspaces/repository/results/v-bitmap-row-bounds-20261011/compiler/subprograms.so
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[3].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/v-abi-readers-20261011/differential-final/packets.bc
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[3].argv[6],-o
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-abi-readers-20261011/differential-final/fixed.bc
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[3].returncode,0
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[4].label,bpf-object
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[4].argv.length,7
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[4].argv[0],llc-18
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[4].argv[2],-mcpu=v3
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[4].argv[3],-filetype=obj
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/v-abi-readers-20261011/differential-final/fixed.bc
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[4].argv[5],-o
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[4].argv[6],/workspaces/repository/.build/v-abi-readers-20261011/differential-final/program.o
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[4].returncode,0
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[5].label,native-runner
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[5].argv.length,8
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[5].argv[0],clang-18
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[5].argv[1],-O2
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[5].argv[2],-static
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[5].argv[3],-DNATIVE_ORACLE
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[5].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[5].argv[5],/workspaces/repository/.build/v-abi-readers-20261011/differential-final/native.bc
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[5].argv[6],-o
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[5].argv[7],/workspaces/repository/.build/v-abi-readers-20261011/differential-final/native
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[5].returncode,0
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[6].label,bpf-runner
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[6].argv.length,14
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[6].argv[0],clang-18
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[6].argv[1],-O2
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[6].argv[2],-static
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[6].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[6].argv[4],-I
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[6].argv[5],/workspaces/repository/kernel/tools/lib
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[6].argv[6],-I
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[6].argv[7],/workspaces/repository/kernel/tools/include
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[6].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[6].argv[9],-lelf
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[6].argv[10],-lz
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[6].argv[11],-lzstd
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[6].argv[12],-o
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[6].argv[13],/workspaces/repository/.build/v-abi-readers-20261011/differential-final/bpf
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[6].returncode,0
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[7].label,native-kvm
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[7].argv.length,16
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[7].argv[1],-enable-kvm
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[7].argv[2],-cpu
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[7].argv[3],host
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[7].argv[4],-smp
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[7].argv[5],4
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[7].argv[6],-m
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[7].argv[7],1024
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[7].argv[8],-kernel
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[7].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[7].argv[10],-initrd
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-abi-readers-20261011/differential-final/native-initramfs.gz
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[7].argv[12],-append
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[7].argv[14],-nographic
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[7].argv[15],-no-reboot
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[7].returncode,0
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[7].stopped_after_marker,true
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[8].label,bpf-kvm
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[8].argv.length,16
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[8].argv[0],qemu-system-x86_64
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[8].argv[1],-enable-kvm
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[8].argv[2],-cpu
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[8].argv[3],host
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[8].argv[4],-smp
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[8].argv[5],4
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[8].argv[6],-m
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[8].argv[7],1024
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[8].argv[8],-kernel
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[8].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[8].argv[10],-initrd
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[8].argv[11],/workspaces/repository/.build/v-abi-readers-20261011/differential-final/bpf-initramfs.gz
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[8].argv[12],-append
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[8].argv[14],-nographic
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[8].argv[15],-no-reboot
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[8].returncode,0
+v-bitmap-row-bounds-20261011/differential-final/commands.json,0,json,[8].stopped_after_marker,true
+v-bitmap-row-bounds-20261011/differential-final/verifier.log,664,observation,text,processed 128 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,entry,bitmap_read
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,paired_cases,8192
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,differences,0
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,writer_address_input_mask,null
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,scalar_input_limit,null
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,scalar_argument_masks.length,0
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,percpu_scalar_storage,false
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,observation_start,null
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,observation_selector,false
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,writer_view,null
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,pinned_guest_cpu,null
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,verifier_entry,__wk_btf_6269746d61705f72656164
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,distinct_results.length,877
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,first_argument_range.length,2
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,first_argument_range[0],1
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,first_argument_range[1],7
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,vcpus,4
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,input_seed_stride,1009
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,scalar_global_words.length,0
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,linker_map,null
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,linker_map_sha256,null
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,native_source,/workspaces/repository/experiments/v-verifier/fixed_bitmap_rows.c
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,native_control_bitcode,null
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,bpf_unit,null
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-abi-readers-20261011/control-final.bc
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-bitmap-row-bounds-20261011/differential-final/comparison.json,0,json,plugin_sha256,9a83140330cf68253d63a56b8612d8828c7305159e0c29f3d0612e111aed2db0
+v-bitmap-row-bounds-20261011/differential-final/stock-verifier.log,664,observation,text,processed 128 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+v-bitmap-row-bounds-20261011/differential/bpf-kvm.log,11,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-bitmap-row-bounds-20261011/differential/bpf-kvm.log,12,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-bitmap-row-bounds-20261011/differential/bpf-kvm.log,13,observation,text,libbpf: failed to load object '/program.o'
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,.length,9
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[0].label,native-source
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[0].argv.length,8
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[0].argv[0],clang-18
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[0].argv[1],-O2
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[0].argv[2],-g
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[0].argv[3],-emit-llvm
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[0].argv[4],-c
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[0].argv[5],/workspaces/repository/experiments/v-verifier/fixed_bitmap_rows.c
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[0].argv[6],-o
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[0].argv[7],/workspaces/repository/.build/v-abi-readers-20261011/differential/native.bc
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[0].returncode,0
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[1].label,bpf-source
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[1].argv.length,4
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[1].argv[0],opt-18
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[1].argv[1],-passes=verify
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-abi-readers-20261011/differential/bpf.bc
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[1].argv[3],-disable-output
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[1].returncode,0
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[2].label,bpf-scalar-packets
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[2].argv.length,7
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[2].argv[0],opt-18
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[2].argv[1],-load-pass-plugin
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[2].argv[2],/workspaces/repository/results/v-bitmap-row-bounds-20261011/compiler/arg-packets.so
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[2].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-abi-readers-20261011/differential/bpf.bc
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[2].argv[5],-o
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-abi-readers-20261011/differential/packets.bc
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[2].returncode,0
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[3].label,bpf-export-linkage
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[3].argv.length,8
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[3].argv[0],opt-18
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[3].argv[2],-load-pass-plugin
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[3].argv[3],/workspaces/repository/results/v-bitmap-row-bounds-20261011/compiler/subprograms.so
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[3].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/v-abi-readers-20261011/differential/packets.bc
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[3].argv[6],-o
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-abi-readers-20261011/differential/fixed.bc
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[3].returncode,0
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[4].label,bpf-object
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[4].argv.length,7
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[4].argv[0],llc-18
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[4].argv[2],-mcpu=v3
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[4].argv[3],-filetype=obj
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/v-abi-readers-20261011/differential/fixed.bc
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[4].argv[5],-o
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[4].argv[6],/workspaces/repository/.build/v-abi-readers-20261011/differential/program.o
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[4].returncode,0
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[5].label,native-runner
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[5].argv.length,8
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[5].argv[0],clang-18
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[5].argv[1],-O2
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[5].argv[2],-static
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[5].argv[3],-DNATIVE_ORACLE
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[5].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[5].argv[5],/workspaces/repository/.build/v-abi-readers-20261011/differential/native.bc
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[5].argv[6],-o
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[5].argv[7],/workspaces/repository/.build/v-abi-readers-20261011/differential/native
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[5].returncode,0
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[6].label,bpf-runner
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[6].argv.length,14
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[6].argv[0],clang-18
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[6].argv[1],-O2
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[6].argv[2],-static
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[6].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[6].argv[4],-I
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[6].argv[5],/workspaces/repository/kernel/tools/lib
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[6].argv[6],-I
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[6].argv[7],/workspaces/repository/kernel/tools/include
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[6].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[6].argv[9],-lelf
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[6].argv[10],-lz
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[6].argv[11],-lzstd
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[6].argv[12],-o
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[6].argv[13],/workspaces/repository/.build/v-abi-readers-20261011/differential/bpf
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[6].returncode,0
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[7].label,native-kvm
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[7].argv.length,16
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[7].argv[1],-enable-kvm
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[7].argv[2],-cpu
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[7].argv[3],host
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[7].argv[4],-smp
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[7].argv[5],4
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[7].argv[6],-m
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[7].argv[7],1024
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[7].argv[8],-kernel
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[7].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[7].argv[10],-initrd
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-abi-readers-20261011/differential/native-initramfs.gz
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[7].argv[12],-append
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[7].argv[14],-nographic
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[7].argv[15],-no-reboot
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[7].returncode,0
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[7].stopped_after_marker,true
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[8].label,bpf-kvm
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[8].argv.length,16
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[8].argv[0],qemu-system-x86_64
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[8].argv[1],-enable-kvm
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[8].argv[2],-cpu
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[8].argv[3],host
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[8].argv[4],-smp
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[8].argv[5],4
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[8].argv[6],-m
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[8].argv[7],1024
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[8].argv[8],-kernel
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[8].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[8].argv[10],-initrd
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[8].argv[11],/workspaces/repository/.build/v-abi-readers-20261011/differential/bpf-initramfs.gz
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[8].argv[12],-append
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[8].argv[14],-nographic
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[8].argv[15],-no-reboot
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[8].returncode,0
+v-bitmap-row-bounds-20261011/differential/commands.json,0,json,[8].stopped_after_marker,true
+v-bitmap-row-bounds-20261011/differential/verifier.log,615,observation,text,R1 invalid mem access 'mem_or_null'
+v-bitmap-row-bounds-20261011/differential/verifier.log,616,observation,text,processed 112 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+v-bitmap-row-bounds-20261011/differential/stock-verifier.log,615,observation,text,R1 invalid mem access 'mem_or_null'
+v-bitmap-row-bounds-20261011/differential/stock-verifier.log,616,observation,text,processed 112 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,.length,5
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[0].argv.length,7
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[0].argv[0],opt-18
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-abi-readers-20261011/compiler/offsets.so
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[0].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[0].argv[3],-S
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[0].argv[4],results/v-bitmap-row-bounds-20261011/host-controls-final2/controls.ll
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[0].argv[5],-o
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[0].argv[6],results/v-bitmap-row-bounds-20261011/host-controls-final2/lowered.ll
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[0].rc,0
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[1].argv.length,7
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[1].argv[0],opt-18
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-abi-readers-20261011/compiler/offsets.so
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[1].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[1].argv[3],-S
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[1].argv[4],results/v-bitmap-row-bounds-20261011/host-controls-final2/lowered.ll
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[1].argv[5],-o
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[1].argv[6],results/v-bitmap-row-bounds-20261011/host-controls-final2/repeated.ll
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[1].rc,0
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[2].argv.length,7
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[2].argv[0],opt-18
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-abi-readers-20261011/compiler/offsets.so
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[2].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[2].argv[3],-S
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[2].argv[4],results/v-bitmap-row-bounds-20261011/host-controls-final2/native.ll
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[2].argv[5],-o
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[2].argv[6],results/v-bitmap-row-bounds-20261011/host-controls-final2/native-after.ll
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[2].rc,0
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[3].argv.length,7
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[3].argv[0],clang-18
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[3].argv[1],-shared
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[3].argv[2],-fPIC
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[3].argv[3],-O2
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[3].argv[4],results/v-bitmap-row-bounds-20261011/host-controls-final2/before.ll
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[3].argv[5],-o
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[3].argv[6],results/v-bitmap-row-bounds-20261011/host-controls-final2/before.so
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[3].rc,0
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[4].argv.length,7
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[4].argv[0],clang-18
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[4].argv[1],-shared
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[4].argv[2],-fPIC
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[4].argv[3],-O2
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[4].argv[4],results/v-bitmap-row-bounds-20261011/host-controls-final2/after.ll
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[4].argv[5],-o
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[4].argv[6],results/v-bitmap-row-bounds-20261011/host-controls-final2/after.so
+v-bitmap-row-bounds-20261011/host-controls-final2/commands.json,0,json,[4].rc,0
+v-bitmap-row-bounds-20261011/host-controls-final2/summary.json,0,json,positive_functions,40
+v-bitmap-row-bounds-20261011/host-controls-final2/summary.json,0,json,bounded_geps,42
+v-bitmap-row-bounds-20261011/host-controls-final2/summary.json,0,json,bounded_loop_counts,6
+v-bitmap-row-bounds-20261011/host-controls-final2/summary.json,0,json,implicit_and_early_exit_counts_unchanged,true
+v-bitmap-row-bounds-20261011/host-controls-final2/summary.json,0,json,excluded_functions,62
+v-bitmap-row-bounds-20261011/host-controls-final2/summary.json,0,json,idempotent,true
+v-bitmap-row-bounds-20261011/host-controls-final2/summary.json,0,json,native_no_change,true
+v-bitmap-row-bounds-20261011/host-controls-final2/summary.json,0,json,wrapping_pointer_identity_controls,2
+v-bitmap-row-bounds-20261011/host-controls-final2/summary.json,0,json,host_pairs,1514
+v-bitmap-row-bounds-20261011/host-controls-final2/summary.json,0,json,host_differences,0
+v-bitmap-row-bounds-20261011/focused/commands.json,0,json,.length,2
+v-bitmap-row-bounds-20261011/focused/commands.json,0,json,[0].argv.length,9
+v-bitmap-row-bounds-20261011/focused/commands.json,0,json,[0].argv[0],/workspaces/repository/results/v-bitmap-row-bounds-20261011/compiler/driver
+v-bitmap-row-bounds-20261011/focused/commands.json,0,json,[0].argv[1],--input
+v-bitmap-row-bounds-20261011/focused/commands.json,0,json,[0].argv[2],/workspaces/repository/results/v-bitmap-row-bounds-20261011/focused/topology-selected.bc
+v-bitmap-row-bounds-20261011/focused/commands.json,0,json,[0].argv[3],--entry
+v-bitmap-row-bounds-20261011/focused/commands.json,0,json,[0].argv[4],topology_get_logical_id
+v-bitmap-row-bounds-20261011/focused/commands.json,0,json,[0].argv[5],--btf
+v-bitmap-row-bounds-20261011/focused/commands.json,0,json,[0].argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-bitmap-row-bounds-20261011/focused/commands.json,0,json,[0].argv[7],--out
+v-bitmap-row-bounds-20261011/focused/commands.json,0,json,[0].argv[8],/workspaces/repository/.build/v-abi-readers-20261011/before/driver.bc
+v-bitmap-row-bounds-20261011/focused/commands.json,0,json,[0].rc,0
+v-bitmap-row-bounds-20261011/focused/commands.json,0,json,[1].argv.length,9
+v-bitmap-row-bounds-20261011/focused/commands.json,0,json,[1].argv[0],/workspaces/repository/results/v-bitmap-row-bounds-20261011/compiler/driver
+v-bitmap-row-bounds-20261011/focused/commands.json,0,json,[1].argv[1],--input
+v-bitmap-row-bounds-20261011/focused/commands.json,0,json,[1].argv[2],/workspaces/repository/results/v-bitmap-row-bounds-20261011/focused/topology-selected.bc
+v-bitmap-row-bounds-20261011/focused/commands.json,0,json,[1].argv[3],--entry
+v-bitmap-row-bounds-20261011/focused/commands.json,0,json,[1].argv[4],topology_get_logical_id
+v-bitmap-row-bounds-20261011/focused/commands.json,0,json,[1].argv[5],--btf
+v-bitmap-row-bounds-20261011/focused/commands.json,0,json,[1].argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-bitmap-row-bounds-20261011/focused/commands.json,0,json,[1].argv[7],--out
+v-bitmap-row-bounds-20261011/focused/commands.json,0,json,[1].argv[8],/workspaces/repository/.build/v-abi-readers-20261011/after/driver.bc
+v-bitmap-row-bounds-20261011/focused/commands.json,0,json,[1].rc,0
+v-bitmap-row-bounds-20261011/focused/before/slots.json,0,json,slots,35
+v-bitmap-row-bounds-20261011/focused/after/slots.json,0,json,slots,36
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,rows,4
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,columns.length,3
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,columns[0],caller
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,columns[1],callee
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,columns[2],kind
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,malformed_rows,0
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,header_recognized,true
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,preface.length,0
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,schema_known,true
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,schema_source,named header
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,counts.kind.indirect_or_machine,3
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,counts.kind.compiled_direct,1
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,outcomes.length,0
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,small_rows.length,4
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,small_rows[0].length,3
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,small_rows[0][0],topology_get_logical_id
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,small_rows[0][1],?
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,small_rows[0][2],indirect_or_machine
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,small_rows[1].length,3
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,small_rows[1][0],topology_get_logical_id
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,small_rows[1][1],__bitmap_weight
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,small_rows[1][2],compiled_direct
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,small_rows[2].length,3
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,small_rows[2][0],__bitmap_weight
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,small_rows[2][1],?
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,small_rows[2][2],indirect_or_machine
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,small_rows[3].length,3
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,small_rows[3][0],__bitmap_weight
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,small_rows[3][1],?
+v-bitmap-row-bounds-20261011/focused/topology-graph.tsv,0,json,small_rows[3][2],indirect_or_machine
+v-bitmap-row-bounds-20261011/focused/fixed-verdicts.json,0,json,0.rc,-13
+v-bitmap-row-bounds-20261011/focused/fixed-verdicts.json,0,json,0.errno,13
+v-bitmap-row-bounds-20261011/focused/fixed-verdicts.json,0,json,0.stage,load
+v-bitmap-row-bounds-20261011/focused/fixed-verdicts.json,0,json,0.load_instructions,133
+v-bitmap-row-bounds-20261011/focused/fixed-verdicts.json,0,json,0.global_functions,0
+v-bitmap-row-bounds-20261011/focused/fixed-verdicts.json,0,json,0.verifier_log,"func#0 @0
+func#1 @8
+func#2 @43
+func#3 @131
+R4 unbounded memory access, make sure to bounds check any such access
+processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-bitmap-row-bounds-20261011/focused/fixed-verdicts.json,0,json,0.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/0.o'
+"
+v-bitmap-row-bounds-20261011/focused/fixed-verdicts.json,0,json,1.rc,-28
+v-bitmap-row-bounds-20261011/focused/fixed-verdicts.json,0,json,1.errno,28
+v-bitmap-row-bounds-20261011/focused/fixed-verdicts.json,0,json,1.stage,load
+v-bitmap-row-bounds-20261011/focused/fixed-verdicts.json,0,json,1.load_instructions,134
+v-bitmap-row-bounds-20261011/focused/fixed-verdicts.json,0,json,1.global_functions,0
+v-bitmap-row-bounds-20261011/focused/fixed-verdicts.json,0,json,1.verifier_log,"func#0 @0
+func#1 @8
+func#2 @44
+func#3 @132
+Func#3 ('__wk_btf_5f5f656270666f735f726561645f36345f6138') is global and assumed valid.
+63: R0=scalar()"
+v-bitmap-row-bounds-20261011/focused/fixed-verdicts.json,0,json,1.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+libbpf: failed to load object '/objects/1.o'
+"
+v-bitmap-row-bounds-20261011/focused/verdicts.json,0,json,0.rc,-13
+v-bitmap-row-bounds-20261011/focused/verdicts.json,0,json,0.errno,13
+v-bitmap-row-bounds-20261011/focused/verdicts.json,0,json,0.stage,load
+v-bitmap-row-bounds-20261011/focused/verdicts.json,0,json,0.load_instructions,133
+v-bitmap-row-bounds-20261011/focused/verdicts.json,0,json,0.global_functions,0
+v-bitmap-row-bounds-20261011/focused/verdicts.json,0,json,0.verifier_log,"func#0 @0
+func#1 @8
+func#2 @43
+func#3 @131
+R4 unbounded memory access, make sure to bounds check any such access
+processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-bitmap-row-bounds-20261011/focused/verdicts.json,0,json,0.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/0.o'
+"
+v-bitmap-row-bounds-20261011/focused/verdicts.json,0,json,1.rc,-28
+v-bitmap-row-bounds-20261011/focused/verdicts.json,0,json,1.errno,28
+v-bitmap-row-bounds-20261011/focused/verdicts.json,0,json,1.stage,load
+v-bitmap-row-bounds-20261011/focused/verdicts.json,0,json,1.load_instructions,134
+v-bitmap-row-bounds-20261011/focused/verdicts.json,0,json,1.global_functions,0
+v-bitmap-row-bounds-20261011/focused/verdicts.json,0,json,1.verifier_log,"270666f735f726561645f36345f6138') is global and assumed valid.
+63: R0=scalar()
+frame 0: propagating fp-24
+mark_precise: frame0: last_idx 88 first_idx 87 subseq_idx -1
+BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 4 total_states 8629 peak_states 8629 mark_read 0"
+v-bitmap-row-bounds-20261011/focused/verdicts.json,0,json,1.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+libbpf: failed to load object '/objects/1.o'
+"
+v-bitmap-row-bounds-20261011/identities.json,0,json,head,a998bb87cc09f35709d7f89905b3c6281127e3d3
+v-bitmap-row-bounds-20261011/identities.json,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-bitmap-row-bounds-20261011/identities.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/original-loader,9458bae607de450fc70208e9bef8a1545916a91344da22e7a3fc1e876f1330e4
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/baseline-offsets.so,e822c249e275e2fa914fac375fe428241c54230cb9329a9f2a826f047fce4aae
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/types.so,dcda3175d93e943f390b9fc2a8df6dbf1d752cfd531e9da87fe927560db9b258
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/fences.so,b97e8f36e7e295de1fbac8809c424ff81b1f8a9e11d1413e85e7fa5cc1ae6a23
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/kop-bindings.so,f0fd9cb711fecd83195969093cdf0a56e0930efc1fe7ee9aa87e140dec27daf9
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/loader,9458bae607de450fc70208e9bef8a1545916a91344da22e7a3fc1e876f1330e4
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/linker,35e8539bc005a836dab681b985dccd125737abc75c4dda9782f8981f0dc9b970
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/asm-files.so,3da790638d71ff3880f51b2fa3c6699c78e3768b3390f1f0fdba0e137e4c9fc0
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/loop-counts.so,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/bindings.so,fffe160611b70f955bb2832cf1e2d1a47199eb38ce0870ab7cbe87cb0eba6838
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/arg-packets.so,050ba67b6d4ecd8cc0ec1580584027904fa488e2aeda29475037a9a5806e593e
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/subprograms.so,9a83140330cf68253d63a56b8612d8828c7305159e0c29f3d0612e111aed2db0
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/fixed-log-loader,adf032e528a3fb212a6a2814a90cdd57d6d61f952095644f70479ffc3e2310c1
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/candidate-offsets.so,7435e32836045edad3f3e49d49bf7bffe6c967397c12bd6a91df88f59807167c
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/offsets.so,7435e32836045edad3f3e49d49bf7bffe6c967397c12bd6a91df88f59807167c
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/abi.so,ef68b99dc052a90dbbb3c1976e3b7b10153d896426e992d591ebe97fd3ffe1ca
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/driver,e0d773e70ad77c73ac4f0e7a8209688eb3c58ac61387e1caa85500928a0e12f6
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/assembly.so,f526809a5a53d78255fda8d42a722c614d4f90f8414d5b96c8d22b6081a10565
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+v-bitmap-row-bounds-20261011/identities.json,0,json,files.results/v-bitmap-row-bounds-20261011/compiler/scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+v-bitmap-row-bounds-20261011/identities.json,0,json,source.results/v-bitmap-row-bounds-20261011/source/test_fixed_global_array_indices.py,5e30dbc11815c630077e74cd4e307cef6e450b3df468ef9839e9400fbb558201
+v-bitmap-row-bounds-20261011/identities.json,0,json,source.results/v-bitmap-row-bounds-20261011/source/fixed_global_array_indices.h,c963fb6f8de1dd593dcd77fec594584e4c7cc2b0d7feb49aeecf9a7d770692a7
+v-bitmap-row-bounds-20261011/identities.json,0,json,source.results/v-bitmap-row-bounds-20261011/source/constant_pointer_offsets.cpp,52223de0158b31885f2abef453b2a1830a1fcf059dc0b975b747ae792c1e8935
+v-bitmap-row-bounds-20261011/identities.json,0,json,final_control_matches_executed,true
+v-bitmap-row-bounds-20261011/identities.json,0,json,executed_objects.differential,724c4986ae85adcd0bbfca6d4dabe107996d81c10ae0cd56cf53693a0d5427c9
+v-bitmap-row-bounds-20261011/identities.json,0,json,executed_objects.differential-final,b279999f9750596958163a1f5a08beccd7e3207c4f75dd172cd735b9b15c049e
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,.length,5
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[0].argv.length,7
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[0].argv[0],opt-18
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-abi-readers-20261011/compiler/offsets.so
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[0].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[0].argv[3],-S
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[0].argv[4],.build/v-abi-readers-20261011/controls-new/controls.ll
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[0].argv[5],-o
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[0].argv[6],.build/v-abi-readers-20261011/controls-new/lowered.ll
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[0].rc,0
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[1].argv.length,7
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[1].argv[0],opt-18
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-abi-readers-20261011/compiler/offsets.so
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[1].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[1].argv[3],-S
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[1].argv[4],.build/v-abi-readers-20261011/controls-new/lowered.ll
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[1].argv[5],-o
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[1].argv[6],.build/v-abi-readers-20261011/controls-new/repeated.ll
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[1].rc,0
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[2].argv.length,7
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[2].argv[0],opt-18
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-abi-readers-20261011/compiler/offsets.so
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[2].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[2].argv[3],-S
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[2].argv[4],.build/v-abi-readers-20261011/controls-new/native.ll
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[2].argv[5],-o
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[2].argv[6],.build/v-abi-readers-20261011/controls-new/native-after.ll
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[2].rc,0
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[3].argv.length,7
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[3].argv[0],clang-18
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[3].argv[1],-shared
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[3].argv[2],-fPIC
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[3].argv[3],-O2
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[3].argv[4],.build/v-abi-readers-20261011/controls-new/before.ll
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[3].argv[5],-o
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[3].argv[6],.build/v-abi-readers-20261011/controls-new/before.so
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[3].rc,0
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[4].argv.length,7
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[4].argv[0],clang-18
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[4].argv[1],-shared
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[4].argv[2],-fPIC
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[4].argv[3],-O2
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[4].argv[4],.build/v-abi-readers-20261011/controls-new/after.ll
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[4].argv[5],-o
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[4].argv[6],.build/v-abi-readers-20261011/controls-new/after.so
+v-bitmap-row-bounds-20261011/host-controls/commands.json,0,json,[4].rc,0
+v-bitmap-row-bounds-20261011/host-controls/summary.json,0,json,positive_functions,39
+v-bitmap-row-bounds-20261011/host-controls/summary.json,0,json,bounded_geps,41
+v-bitmap-row-bounds-20261011/host-controls/summary.json,0,json,bounded_loop_counts,6
+v-bitmap-row-bounds-20261011/host-controls/summary.json,0,json,implicit_and_early_exit_counts_unchanged,true
+v-bitmap-row-bounds-20261011/host-controls/summary.json,0,json,excluded_functions,61
+v-bitmap-row-bounds-20261011/host-controls/summary.json,0,json,idempotent,true
+v-bitmap-row-bounds-20261011/host-controls/summary.json,0,json,native_no_change,true
+v-bitmap-row-bounds-20261011/host-controls/summary.json,0,json,wrapping_pointer_identity_controls,2
+v-bitmap-row-bounds-20261011/host-controls/summary.json,0,json,host_pairs,1245
+v-bitmap-row-bounds-20261011/host-controls/summary.json,0,json,host_differences,0
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,.length,5
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[0].argv.length,7
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[0].argv[0],opt-18
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-abi-readers-20261011/compiler/offsets.so
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[0].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[0].argv[3],-S
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[0].argv[4],results/v-bitmap-row-bounds-20261011/host-controls-final/controls.ll
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[0].argv[5],-o
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[0].argv[6],results/v-bitmap-row-bounds-20261011/host-controls-final/lowered.ll
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[0].rc,0
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[1].argv.length,7
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[1].argv[0],opt-18
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-abi-readers-20261011/compiler/offsets.so
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[1].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[1].argv[3],-S
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[1].argv[4],results/v-bitmap-row-bounds-20261011/host-controls-final/lowered.ll
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[1].argv[5],-o
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[1].argv[6],results/v-bitmap-row-bounds-20261011/host-controls-final/repeated.ll
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[1].rc,0
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[2].argv.length,7
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[2].argv[0],opt-18
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-abi-readers-20261011/compiler/offsets.so
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[2].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[2].argv[3],-S
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[2].argv[4],results/v-bitmap-row-bounds-20261011/host-controls-final/native.ll
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[2].argv[5],-o
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[2].argv[6],results/v-bitmap-row-bounds-20261011/host-controls-final/native-after.ll
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[2].rc,0
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[3].argv.length,7
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[3].argv[0],clang-18
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[3].argv[1],-shared
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[3].argv[2],-fPIC
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[3].argv[3],-O2
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[3].argv[4],results/v-bitmap-row-bounds-20261011/host-controls-final/before.ll
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[3].argv[5],-o
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[3].argv[6],results/v-bitmap-row-bounds-20261011/host-controls-final/before.so
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[3].rc,0
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[4].argv.length,7
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[4].argv[0],clang-18
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[4].argv[1],-shared
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[4].argv[2],-fPIC
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[4].argv[3],-O2
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[4].argv[4],results/v-bitmap-row-bounds-20261011/host-controls-final/after.ll
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[4].argv[5],-o
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[4].argv[6],results/v-bitmap-row-bounds-20261011/host-controls-final/after.so
+v-bitmap-row-bounds-20261011/host-controls-final/commands.json,0,json,[4].rc,0
+v-bitmap-row-bounds-20261011/host-controls-final/summary.json,0,json,positive_functions,39
+v-bitmap-row-bounds-20261011/host-controls-final/summary.json,0,json,bounded_geps,41
+v-bitmap-row-bounds-20261011/host-controls-final/summary.json,0,json,bounded_loop_counts,6
+v-bitmap-row-bounds-20261011/host-controls-final/summary.json,0,json,implicit_and_early_exit_counts_unchanged,true
+v-bitmap-row-bounds-20261011/host-controls-final/summary.json,0,json,excluded_functions,61
+v-bitmap-row-bounds-20261011/host-controls-final/summary.json,0,json,idempotent,true
+v-bitmap-row-bounds-20261011/host-controls-final/summary.json,0,json,native_no_change,true
+v-bitmap-row-bounds-20261011/host-controls-final/summary.json,0,json,wrapping_pointer_identity_controls,2
+v-bitmap-row-bounds-20261011/host-controls-final/summary.json,0,json,host_pairs,1413
+v-bitmap-row-bounds-20261011/host-controls-final/summary.json,0,json,host_differences,0
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,.length,4
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[0].length,17
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[0][0],clang++-18
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[0][1],-fPIC
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[0][2],-shared
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[0][3],-O2
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[0][4],tools/componentizer/idioms/constant_pointer_offsets.cpp
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[0][5],-I/usr/lib/llvm-18/include
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[0][6],-std=c++17
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[0][7],-fno-exceptions
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[0][8],-funwind-tables
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[0][9],-D_GNU_SOURCE
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[0][10],-D__STDC_CONSTANT_MACROS
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[0][11],-D__STDC_FORMAT_MACROS
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[0][12],-D__STDC_LIMIT_MACROS
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[0][13],-L/usr/lib/llvm-18/lib
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[0][14],-lLLVM-18
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[0][15],-o
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[0][16],.build/v-abi-readers-20261011/compiler/offsets.so
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[1].length,5
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[1][0],llvm-link-18
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[1][1],.build/v-abi-readers-20261011/selected/1673.bc
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[1][2],.build/v-abi-readers-20261011/callee/15135.bc
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[1][3],-o
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[1][4],results/v-bitmap-row-bounds-20261011/focused/topology-selected.bc
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[2].length,10
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[2][0],clang-18
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[2][1],-target
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[2][2],bpf
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[2][3],-O2
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[2][4],-g
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[2][5],-emit-llvm
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[2][6],-c
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[2][7],experiments/v-verifier/fixed_bitmap_rows.c
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[2][8],-o
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[2][9],.build/v-abi-readers-20261011/control-original-final.bc
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[3].length,6
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[3][0],opt-18
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[3][1],-load-pass-plugin=.build/v-abi-readers-20261011/compiler/offsets.so
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[3][2],"-passes=function(ebpfos-constant-pointer-offsets),default<O2>,verify"
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[3][3],.build/v-abi-readers-20261011/control-original-final.bc
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[3][4],-o
+v-bitmap-row-bounds-20261011/build-commands.json,0,json,[3][5],.build/v-abi-readers-20261011/control-final.bc
+v-bitmap-row-bounds-20261011.tar.gz:artifact-counts,0,json,regular_files,182
+v-bitmap-row-bounds-20261011.tar.gz:artifact-counts,0,json,member_bytes,137809798
+v-bitmap-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..bc,21
+v-bitmap-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..log,40
+v-bitmap-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..json,16
+v-bitmap-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions.[no suffix],11
+v-bitmap-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..gz,27
+v-bitmap-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..o,4
+v-bitmap-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..ll,21
+v-bitmap-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..so,33
+v-bitmap-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..py,3
+v-bitmap-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..tsv,1
+v-bitmap-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..cpp,2
+v-bitmap-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..c,1
+v-bitmap-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..h,2
+v-bitmap-row-bounds-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,2
+v-bitmap-row-bounds-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,33
+v-bitmap-row-bounds-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,2
