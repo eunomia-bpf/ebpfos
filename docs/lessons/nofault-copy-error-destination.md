@@ -34,6 +34,15 @@ that caller cannot repair this source. The candidate was withdrawn.
 scoped compiler logs, the withheld patch and the differential logs. Actual
 faults and the original copy were not executed in this control.
 
+The later focused WK `020934` replay with selector-read image `7b676bf60`
+confirms the same three observed fault stores and `unbound.register.8` stop.
+The initial diagnostic idea repeated the already-withdrawn candidate;
+reading this existing lesson and the complete source uses stopped it before
+any product edit or differential rerun. The six existing direct/PHI controls
+pass. [Readback CSV](../../experiments/p-asm-files/callbr-output-readback-20261011.csv)
+and `results/p-callbr-outputs-20261011.tar.gz` retain the scoped compiler log,
+source function and actual image/plugin identities. No new admission follows.
+
 ## Options and trade-offs
 
 Run 02 records native status explicitly and checks copy data only on success.

@@ -6,6 +6,23 @@ IR-body denominator; full-run changes have no per-rule attribution.
 Execution rows compare native/BPF separately in KVM. Retired CPU arrays violate design;
 U owns routing.
 
+[Core output readback CSV](callbr-output-readback-20261011.csv) cites
+[`results/p-callbr-outputs-20261011.tar.gz`](../../results/p-callbr-outputs-20261011.tar.gz)
+(expanded `results/p-callbr-outputs-20261011/`). One original compilation
+attempt uses frozen WK `020934` stages and the selector-read image/BTF; LLVM
+18.1.3. No new rule, KVM execution or full-image batch.
+
+| Rule | Functions newly admitted | Differential test |
+|---|---:|---|
+| Retain observed output-only register values on fault recovery | 0. `copy_from_kernel_nofault` still stops at unbound incoming state: its 64/32/16-bit recovery paths store that value | No new execution; six direct/PHI fault-store controls pass. Earlier unused-output family cannot repair these observed stores |
+
+This repeats the withdrawn goto-output candidate below; no candidate was
+applied. Completed WK `045218` replay has **15,578 compiled / 2,548 admitted /
+2,398 closure-complete**; its three gains and zero losses belong to its
+loop-plugin comparison, with no P-rule attribution. The source's fault
+register state remains an execution-context obligation; zero, a copied word
+or the destination's initializer would change its observable stores.
+
 [Selector-read CSV](selector-read-20261011.csv) cites
 [`results/p-segment-read-20261011.tar.gz`](../../results/p-segment-read-20261011.tar.gz)
 (expanded `results/p-segment-read-20261011/`). LLVM 18.1.3; final product

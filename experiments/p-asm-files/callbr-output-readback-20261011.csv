@@ -1,0 +1,16 @@
+kind,function,width,fault_edge,observation,outcome,evidence
+focused compiler,copy_from_kernel_nofault,,,incoming source register unbound.register.8,assembly-requirements; not compiled,baseline-row.json
+observed recovery output,copy_from_kernel_nofault,64,21,%15 through %.lcssa PHI,cannot omit or substitute,core-original.ll
+observed recovery output,copy_from_kernel_nofault,32,32,%27,cannot omit or substitute,core-original.ll
+observed recovery output,copy_from_kernel_nofault,16,44,%39,cannot omit or substitute,core-original.ll
+host controls,observed fault stores,16/32/64,direct and PHI,6 subcases,1 unittest passed,fault-output-controls.log
+completed WK replay,wk-20261011T045218Z,,,compiled,15578,current-WK-summary.json
+completed WK replay,wk-20261011T045218Z,,,admitted,2548,current-WK-summary.json
+completed WK replay,wk-20261011T045218Z,,,closure_complete,2398,current-WK-summary.json
+completed WK replay delta,compiled,,,gained/lost,0/0,current-WK-summary.json
+completed WK replay delta,admitted,,,gained/lost,3/0,current-WK-summary.json
+completed WK replay delta,closure_complete,,,gained/lost,0/0,current-WK-summary.json
+scoped input,image,,,/workspaces/repository/.build/p-segment-read-20261011/image/arch/x86/boot/bzImage,c38c00f9e37624aa395f6334410c442f245eeb2d9b3f67e5c805f18492c5f1fd,identity.json
+scoped input,btf,,,/workspaces/repository/.build/p-segment-read-20261011/image/vmlinux,790a17c8e1a11608652ef3e2571a4b339d2d2c9dbb16753f346da879ede3c742,identity.json
+scoped input,assembly,,,/workspaces/repository/.build/p-segment-read-20261011/assembly.so,aa1031638a87f1d7aa8c890489298b9d1feffe05737fcfb89cb22ee1238feeb8,identity.json
+scoped input,bindings,,,/workspaces/repository/.build/p-segment-read-20261011/kop-bindings.so,108635cecb43ae903b8af71fa05825523ff121091fc8bd0dc9173f0f37ee2f02,identity.json
