@@ -6,6 +6,25 @@ IR-body denominator; full-run changes have no per-rule attribution.
 Execution rows compare native/BPF separately in KVM. Retired CPU arrays violate design;
 U owns routing.
 
+[Trap-context CSV](trap-context-20261011.csv) cites
+[`results/p-trap-context-20261011.tar.gz`](../../results/p-trap-context-20261011.tar.gz)
+(expanded `results/p-trap-context-20261011/`). LLVM 18.1.3; diagnostic change
+only. No KVM, new instruction semantics or whole-image compilation/load run.
+
+| Rule | Functions newly admitted | Differential test |
+|---|---:|---|
+| MC UD2/TRAP: report the typed invalid-opcode exception context and compiled Linux handler requirement in both inline and file lifting | 0; active WK `020934` has 274 first-failure bodies, including 22 frozen CORE members | No execution change. Paired LLVM structural comparison preserves executable IR in all 22 CORE units (31 trap sites); three new host methods and nine existing refusal methods pass |
+
+Canonical `CONFIG_BUG` is disabled; its ELF has no `__bug_table`. A record
+reader would remove none of these barriers. Trap lifting still needs P7/P8's
+typed exception register frame (including PC/RFLAGS), the compiled
+`exc_invalid_op`/Linux recovery policy, and code-location binding. Missing
+records establish neither continuation nor termination. The all-120 MC pass
+retains **35 lifted / 47 aliases / 38 unavailable**, five caller variants and
+zero changed named outcomes. The archive retains the failed baseline controls,
+frozen compiler source, selected units, commands and both reports. WK owns the
+next full admission measurement.
+
 [FS-base CSV](fsbase-read-20261011.csv) cites
 [`results/p-fsbase-20261011.tar.gz`](../../results/p-fsbase-20261011.tar.gz)
 (expanded `results/p-fsbase-20261011/`). LLVM 18.1.3; matching canonical

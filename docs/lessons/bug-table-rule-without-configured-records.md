@@ -28,6 +28,19 @@ whole-image batch. Failed setup and the candidate patch remain retained.
 
 ## Root cause
 
+On 2026-10-11 the active WK `020934` table again had bare UD2 as the first
+failure in 274 originals, including 22 frozen CORE members. The initial plan
+to add a record reader repeated this trap: canonical `CONFIG_BUG` remained
+disabled and its ELF still lacked `__bug_table`. No reader was retained.
+The small MC diagnostic repair names the required typed invalid-opcode frame
+and compiled Linux handler instead of a memory lowering. All 22 paired CORE
+units retain structurally identical executable IR, with 31 remaining traps;
+three new and nine existing host methods pass. The all-120 body outcomes stay
+35 lifted/47 aliases/38 unavailable plus five caller variants. There is no
+new execution, compilation or admission gain. [Analysis/CSV](../../experiments/p-asm-files/BATCH.md)
+cite `results/p-trap-context-20261011.tar.gz`, including the failed baseline
+controls, selected source units, configuration/section output and comparisons.
+
 The candidate needed configured metadata that this image did not emit.
 The selected failures established residual trap instructions, not that their
 source semantics were described by BUG records. This is distinct from

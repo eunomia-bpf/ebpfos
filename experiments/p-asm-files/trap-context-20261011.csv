@@ -1,0 +1,459 @@
+scope,subject,metric,value,evidence
+WK_checkpoint,repair_env_string,first_TRAP,62,affected.json
+WK_checkpoint,init_vdso_image,first_TRAP,125,affected.json
+WK_checkpoint,topa_insert_table,first_TRAP,662,affected.json
+WK_checkpoint,x86_64_start_kernel,first_TRAP,721,affected.json
+WK_checkpoint,idt_setup_apic_and_irq_gates,first_TRAP,817,affected.json
+WK_checkpoint,idt_install_sysvec,first_TRAP,820,affected.json
+WK_checkpoint,extend_brk,first_TRAP,996,affected.json
+WK_checkpoint,__e820__range_update,first_TRAP,1095,affected.json
+WK_checkpoint,e820__update_table,first_TRAP,1105,affected.json
+WK_checkpoint,e820__reallocate_tables,first_TRAP,1113,affected.json
+WK_checkpoint,force_hpet_resume,first_TRAP,1170,affected.json
+WK_checkpoint,BUG_func,first_TRAP,1177,affected.json
+WK_checkpoint,__apply_relocation,first_TRAP,1179,affected.json
+WK_checkpoint,analyze_patch_site,first_TRAP,1182,affected.json
+WK_checkpoint,prep_patch_site,first_TRAP,1183,affected.json
+WK_checkpoint,__text_poke,first_TRAP,1193,affected.json
+WK_checkpoint,alternatives_enable_smp,first_TRAP,1196,affected.json
+WK_checkpoint,int3_selftest,first_TRAP,1200,affected.json
+WK_checkpoint,smp_text_poke_batch_add,first_TRAP,1214,affected.json
+WK_checkpoint,__static_call_validate,first_TRAP,1286,affected.json
+WK_checkpoint,__static_call_update_early,first_TRAP,1289,affected.json
+WK_checkpoint,mpparse_get_smp_config,first_TRAP,1977,affected.json
+WK_checkpoint,arch_early_irq_init,first_TRAP,2120,affected.json
+WK_checkpoint,x86_vector_alloc_irqs,first_TRAP,2122,affected.json
+WK_checkpoint,chip_data_update,first_TRAP,2138,affected.json
+WK_checkpoint,mp_unregister_ioapic,first_TRAP,2245,affected.json
+WK_checkpoint,mp_irqdomain_free,first_TRAP,2249,affected.json
+WK_checkpoint,branch_post_xol_op,first_TRAP,2320,affected.json
+WK_checkpoint,do_kernel_cp_fault,first_TRAP,2345,affected.json
+WK_checkpoint,alloc_low_pages,first_TRAP,2358,affected.json
+WK_checkpoint,early_alloc_pgt_buf,first_TRAP,2359,affected.json
+WK_checkpoint,poking_init,first_TRAP,2370,affected.json
+WK_checkpoint,update_cache_mode_entry,first_TRAP,2377,affected.json
+WK_checkpoint,sync_global_pgds,first_TRAP_CORE,2386,affected.json
+paired_CORE,sync_global_pgds,executable_IR_equal,1,2386-ir-diff.log
+paired_CORE,sync_global_pgds,trap_sites,3,2386-candidate-require.log
+WK_checkpoint,__init_extra_mapping,first_TRAP,2398,affected.json
+WK_checkpoint,iounmap,first_TRAP,2451,affected.json
+WK_checkpoint,__early_set_fixmap,first_TRAP,2469,affected.json
+WK_checkpoint,pgd_free,first_TRAP_CORE,2490,affected.json
+paired_CORE,pgd_free,executable_IR_equal,1,2490-ir-diff.log
+paired_CORE,pgd_free,trap_sites,1,2490-candidate-require.log
+WK_checkpoint,__native_set_fixmap,first_TRAP,2496,affected.json
+WK_checkpoint,native_set_fixmap,first_TRAP,2497,affected.json
+WK_checkpoint,pud_free_pmd_page,first_TRAP,2504,affected.json
+WK_checkpoint,slow_virt_to_phys,first_TRAP,2551,affected.json
+WK_checkpoint,change_page_attr_set_clr,first_TRAP,2555,affected.json
+WK_checkpoint,__change_page_attr_set_clr,first_TRAP_CORE,2556,affected.json
+paired_CORE,__change_page_attr_set_clr,executable_IR_equal,1,2556-ir-diff.log
+paired_CORE,__change_page_attr_set_clr,trap_sites,1,2556-candidate-require.log
+WK_checkpoint,cpa_flush_all,first_TRAP,2557,affected.json
+WK_checkpoint,try_to_free_pmd_page,first_TRAP_CORE,2568,affected.json
+paired_CORE,try_to_free_pmd_page,executable_IR_equal,1,2568-ir-diff.log
+paired_CORE,try_to_free_pmd_page,trap_sites,1,2568-candidate-require.log
+WK_checkpoint,init_cache_modes,first_TRAP,2624,affected.json
+WK_checkpoint,bpf_int_jit_compile,first_TRAP,2672,affected.json
+WK_checkpoint,bpf_arch_poke_desc_update,first_TRAP,2688,affected.json
+WK_checkpoint,__mmdrop,first_TRAP_CORE,2718,affected.json
+paired_CORE,__mmdrop,executable_IR_equal,1,2718-ir-diff.log
+paired_CORE,__mmdrop,trap_sites,1,2718-candidate-require.log
+WK_checkpoint,__cpuhp_state_remove_instance,first_TRAP,2884,affected.json
+WK_checkpoint,cpuhp_issue_call,first_TRAP,2885,affected.json
+WK_checkpoint,__cpuhp_remove_state_cpuslocked,first_TRAP,2891,affected.json
+WK_checkpoint,cpuhp_threads_init,first_TRAP,2902,affected.json
+WK_checkpoint,smp_shutdown_nonboot_cpus,first_TRAP,2910,affected.json
+WK_checkpoint,do_exit,first_TRAP,2925,affected.json
+WK_checkpoint,abort,first_TRAP,2934,affected.json
+WK_checkpoint,spawn_ksoftirqd,first_TRAP,3004,affected.json
+WK_checkpoint,allocate_resource,first_TRAP,3051,affected.json
+WK_checkpoint,ns_capable_common,first_TRAP,3116,affected.json
+WK_checkpoint,__ptrace_link,first_TRAP,3131,affected.json
+WK_checkpoint,__ptrace_unlink,first_TRAP,3132,affected.json
+WK_checkpoint,ptrace_link,first_TRAP,3146,affected.json
+WK_checkpoint,task_clear_jobctl_pending,first_TRAP_CORE,3180,affected.json
+paired_CORE,task_clear_jobctl_pending,executable_IR_equal,1,3180-ir-diff.log
+paired_CORE,task_clear_jobctl_pending,trap_sites,1,3180-candidate-require.log
+WK_checkpoint,task_set_jobctl_pending,first_TRAP,3184,affected.json
+WK_checkpoint,ptrace_notify,first_TRAP,3230,affected.json
+WK_checkpoint,wq_calc_pod_cpumask,first_TRAP,3385,affected.json
+WK_checkpoint,init_pwq,first_TRAP,3394,affected.json
+WK_checkpoint,mayday_cursor_func,first_TRAP,3396,affected.json
+WK_checkpoint,workqueue_init_early,first_TRAP,3532,affected.json
+WK_checkpoint,init_cpu_worker_pool,first_TRAP,3534,affected.json
+WK_checkpoint,workqueue_init,first_TRAP,3537,affected.json
+WK_checkpoint,wq_cpu_intensive_thresh_init,first_TRAP,3538,affected.json
+WK_checkpoint,init_pod_type,first_TRAP,3541,affected.json
+WK_checkpoint,__initstub__kmod_pid__670_877_pid_namespace_sysctl_init4,first_TRAP,3560,affected.json
+WK_checkpoint,kernel_add_sysfs_param,first_TRAP,3642,affected.json
+WK_checkpoint,add_sysfs_param,first_TRAP,3644,affected.json
+WK_checkpoint,srcu_init_notifier_head,first_TRAP,3963,affected.json
+WK_checkpoint,__put_cred,first_TRAP_CORE,3994,affected.json
+paired_CORE,__put_cred,executable_IR_equal,1,3994-ir-diff.log
+paired_CORE,__put_cred,trap_sites,3,3994-candidate-require.log
+WK_checkpoint,abort_creds,first_TRAP,3997,affected.json
+WK_checkpoint,commit_creds,first_TRAP,3999,affected.json
+WK_checkpoint,async_init,first_TRAP,4069,affected.json
+WK_checkpoint,user_namespace_sysctl_init,first_TRAP,4088,affected.json
+WK_checkpoint,select_fallback_rq,first_TRAP_CORE,4319,affected.json
+paired_CORE,select_fallback_rq,executable_IR_equal,1,4319-ir-diff.log
+paired_CORE,select_fallback_rq,trap_sites,1,4319-candidate-require.log
+WK_checkpoint,sched_init_smp,first_TRAP,4447,affected.json
+WK_checkpoint,sched_init,first_TRAP,4449,affected.json
+WK_checkpoint,__enqueue_entity,first_TRAP,4495,affected.json
+WK_checkpoint,pick_next_pushable_task,first_TRAP,4589,affected.json
+WK_checkpoint,pick_task_rt,first_TRAP,4599,affected.json
+WK_checkpoint,dequeue_rt_stack,first_TRAP,4622,affected.json
+WK_checkpoint,switching_to_idle,first_TRAP,4759,affected.json
+WK_checkpoint,prio_changed_idle,first_TRAP,4760,affected.json
+WK_checkpoint,yield_task_stop,first_TRAP,4938,affected.json
+WK_checkpoint,switching_to_stop,first_TRAP,4946,affected.json
+WK_checkpoint,prio_changed_stop,first_TRAP,4947,affected.json
+WK_checkpoint,mark_wakeup_next_waiter,first_TRAP,5072,affected.json
+WK_checkpoint,try_to_take_rt_mutex,first_TRAP,5076,affected.json
+WK_checkpoint,task_blocks_on_rt_mutex,first_TRAP,5080,affected.json
+WK_checkpoint,rt_mutex_slowlock_block,first_TRAP,5081,affected.json
+WK_checkpoint,remove_waiter,first_TRAP,5082,affected.json
+WK_checkpoint,rt_mutex_adjust_prio_chain,first_TRAP,5085,affected.json
+WK_checkpoint,irq_move_masked_irq,first_TRAP,5609,affected.json
+WK_checkpoint,cblist_init_generic,first_TRAP,5746,affected.json
+WK_checkpoint,dma_unmap_sg_attrs,first_TRAP,6046,affected.json
+WK_checkpoint,dma_unmap_phys,first_TRAP,6049,affected.json
+WK_checkpoint,__dma_map_sg_attrs,first_TRAP,6062,affected.json
+WK_checkpoint,dma_map_phys,first_TRAP,6067,affected.json
+WK_checkpoint,dma_alloc_noncontiguous,first_TRAP,6080,affected.json
+WK_checkpoint,__dma_sync_single_for_device,first_TRAP,6084,affected.json
+WK_checkpoint,__dma_sync_single_for_cpu,first_TRAP,6086,affected.json
+WK_checkpoint,__dma_sync_sg_for_device,first_TRAP,6088,affected.json
+WK_checkpoint,__dma_sync_sg_for_cpu,first_TRAP,6090,affected.json
+WK_checkpoint,dma_direct_sync_sg_for_device,first_TRAP,6101,affected.json
+WK_checkpoint,dma_direct_sync_sg_for_cpu,first_TRAP,6102,affected.json
+WK_checkpoint,dma_direct_unmap_sg,first_TRAP,6103,affected.json
+WK_checkpoint,dma_direct_get_sgtable,first_TRAP,6105,affected.json
+WK_checkpoint,__swiotlb_tbl_unmap_single,first_TRAP,6136,affected.json
+WK_checkpoint,__swiotlb_sync_single_for_device,first_TRAP,6137,affected.json
+WK_checkpoint,__swiotlb_sync_single_for_cpu,first_TRAP,6138,affected.json
+WK_checkpoint,nanosleep_copyout,first_TRAP,6382,affected.json
+WK_checkpoint,do_nanosleep,first_TRAP,6384,affected.json
+WK_checkpoint,tick_offline_cpu,first_TRAP,6594,affected.json
+WK_checkpoint,tick_setup_device,first_TRAP,6602,affected.json
+WK_checkpoint,tick_install_broadcast_device,first_TRAP,6617,affected.json
+WK_checkpoint,tick_device_uses_broadcast,first_TRAP,6620,affected.json
+WK_checkpoint,futex_init,first_TRAP,6637,affected.json
+WK_checkpoint,futex_unqueue_pi,first_TRAP,6659,affected.json
+WK_checkpoint,futex_wait_requeue_pi,first_TRAP,6698,affected.json
+WK_checkpoint,cpu_stop_init,first_TRAP,6801,affected.json
+WK_checkpoint,trace_seq_acquire,first_TRAP,7491,affected.json
+WK_checkpoint,uprobe_buffer_disable,first_TRAP,8243,affected.json
+WK_checkpoint,irq_work_run_list,first_TRAP,8259,affected.json
+WK_checkpoint,bpf_patch_insn_single,first_TRAP,8332,affected.json
+WK_checkpoint,__bpf_map_area_alloc,first_TRAP,8554,affected.json
+WK_checkpoint,fd_array_map_free,first_TRAP,9334,affected.json
+WK_checkpoint,env_type_is_resolve_sink,first_TRAP,9683,affected.json
+WK_checkpoint,bpf_ebpfos_effect_fatal_bug,first_TRAP,10153,affected.json
+WK_checkpoint,uprobes_init,first_TRAP,10824,affected.json
+WK_checkpoint,__filemap_remove_folio,first_TRAP_CORE,10962,affected.json
+paired_CORE,__filemap_remove_folio,executable_IR_equal,1,10962-ir-diff.log
+paired_CORE,__filemap_remove_folio,trap_sites,1,10962-candidate-require.log
+WK_checkpoint,filemap_remove_folio,first_TRAP_CORE,10965,affected.json
+paired_CORE,filemap_remove_folio,executable_IR_equal,1,10965-ir-diff.log
+paired_CORE,filemap_remove_folio,trap_sites,1,10965-candidate-require.log
+WK_checkpoint,mempool_free_bulk,first_TRAP,10983,affected.json
+WK_checkpoint,mempool_alloc_from_pool,first_TRAP,10988,affected.json
+WK_checkpoint,writeback_iter,first_TRAP,11068,affected.json
+WK_checkpoint,pagecache_isize_extended,first_TRAP,11220,affected.json
+WK_checkpoint,kswapd_run,first_TRAP,11340,affected.json
+WK_checkpoint,shmem_write_end,first_TRAP,11398,affected.json
+WK_checkpoint,shmem_tmpfile,first_TRAP,11432,affected.json
+WK_checkpoint,pcpu_depopulate_chunk,first_TRAP,11714,affected.json
+WK_checkpoint,pcpu_setup_first_chunk,first_TRAP,11731,affected.json
+WK_checkpoint,pcpu_dump_alloc_info,first_TRAP,11732,affected.json
+WK_checkpoint,pcpu_embed_first_chunk,first_TRAP,11734,affected.json
+WK_checkpoint,pcpu_page_first_chunk,first_TRAP,11736,affected.json
+WK_checkpoint,fixup_user_fault,first_TRAP,11918,affected.json
+WK_checkpoint,vmf_insert_pfn_prot,first_TRAP,11973,affected.json
+WK_checkpoint,__pud_alloc,first_TRAP_CORE,11980,affected.json
+paired_CORE,__pud_alloc,executable_IR_equal,1,11980-ir-diff.log
+paired_CORE,__pud_alloc,trap_sites,1,11980-candidate-require.log
+WK_checkpoint,__pmd_alloc,first_TRAP_CORE,11981,affected.json
+paired_CORE,__pmd_alloc,executable_IR_equal,1,11981-ir-diff.log
+paired_CORE,__pmd_alloc,trap_sites,1,11981-candidate-require.log
+WK_checkpoint,do_remap_pfn_range,first_TRAP,11997,affected.json
+WK_checkpoint,vm_insert_page,first_TRAP,11999,affected.json
+WK_checkpoint,mincore_hugetlb,first_TRAP,12052,affected.json
+WK_checkpoint,change_protection,first_TRAP,12152,affected.json
+WK_checkpoint,folio_mkclean,first_TRAP_CORE,12231,affected.json
+paired_CORE,folio_mkclean,executable_IR_equal,1,12231-ir-diff.log
+paired_CORE,folio_mkclean,trap_sites,1,12231-candidate-require.log
+WK_checkpoint,folio_add_new_anon_rmap,first_TRAP_CORE,12257,affected.json
+paired_CORE,folio_add_new_anon_rmap,executable_IR_equal,1,12257-ir-diff.log
+paired_CORE,folio_add_new_anon_rmap,trap_sites,1,12257-candidate-require.log
+WK_checkpoint,__vmap_pages_range_noflush,first_TRAP,12299,affected.json
+WK_checkpoint,free_vm_area,first_TRAP,12301,affected.json
+WK_checkpoint,free_vmap_block,first_TRAP_CORE,12315,affected.json
+paired_CORE,free_vmap_block,executable_IR_equal,1,12315-ir-diff.log
+paired_CORE,free_vmap_block,trap_sites,1,12315-candidate-require.log
+WK_checkpoint,__vunmap_range_noflush,first_TRAP_CORE,12322,affected.json
+paired_CORE,__vunmap_range_noflush,executable_IR_equal,1,12322-ir-diff.log
+paired_CORE,__vunmap_range_noflush,trap_sites,1,12322-candidate-require.log
+WK_checkpoint,vmap_range_noflush,first_TRAP,12323,affected.json
+WK_checkpoint,vm_unmap_ram,first_TRAP,12346,affected.json
+WK_checkpoint,vm_area_add_early,first_TRAP,12370,affected.json
+WK_checkpoint,vm_area_register_early,first_TRAP,12371,affected.json
+WK_checkpoint,vread_iter,first_TRAP,12376,affected.json
+WK_checkpoint,pcpu_get_vm_areas,first_TRAP,12380,affected.json
+WK_checkpoint,mm_take_all_locks,first_TRAP,12427,affected.json
+WK_checkpoint,mm_drop_all_locks,first_TRAP,12428,affected.json
+WK_checkpoint,insert_vm_struct,first_TRAP,12437,affected.json
+WK_checkpoint,relocate_vma_down,first_TRAP,12439,affected.json
+WK_checkpoint,memblock_insert_region,first_TRAP,12565,affected.json
+WK_checkpoint,memblock_double_array,first_TRAP,12566,affected.json
+WK_checkpoint,memblock_merge_regions,first_TRAP,12567,affected.json
+WK_checkpoint,__kmem_cache_shutdown,first_TRAP,12707,affected.json
+WK_checkpoint,__kmem_cache_shrink,first_TRAP,12711,affected.json
+WK_checkpoint,do_kmem_cache_create,first_TRAP,12717,affected.json
+WK_checkpoint,sparse_init_early_section,first_TRAP,12732,affected.json
+WK_checkpoint,early_iounmap,first_TRAP,12763,affected.json
+WK_checkpoint,finish_open,first_TRAP,12796,affected.json
+WK_checkpoint,dentry_open,first_TRAP,12805,affected.json
+WK_checkpoint,setup_arg_pages,first_TRAP,13049,affected.json
+WK_checkpoint,begin_new_exec,first_TRAP,13060,affected.json
+WK_checkpoint,pipe_double_lock,first_TRAP,13096,affected.json
+WK_checkpoint,may_delete_dentry,first_TRAP,13130,affected.json
+WK_checkpoint,__page_get_link,first_TRAP,13214,affected.json
+WK_checkpoint,d_mark_tmpfile,first_TRAP,13367,affected.json
+WK_checkpoint,d_instantiate,first_TRAP,13368,affected.json
+WK_checkpoint,d_splice_alias_ops,first_TRAP,13372,affected.json
+WK_checkpoint,__d_move,first_TRAP,13374,affected.json
+WK_checkpoint,d_instantiate_new,first_TRAP,13398,affected.json
+WK_checkpoint,clear_inode,first_TRAP_CORE,13484,affected.json
+paired_CORE,clear_inode,executable_IR_equal,1,13484-ir-diff.log
+paired_CORE,clear_inode,trap_sites,4,13484-candidate-require.log
+WK_checkpoint,expand_files,first_TRAP,13584,affected.json
+WK_checkpoint,register_filesystem,first_TRAP,13627,affected.json
+WK_checkpoint,copy_mnt_ns,first_TRAP,13750,affected.json
+WK_checkpoint,seq_path,first_TRAP,13800,affected.json
+WK_checkpoint,seq_hex_dump,first_TRAP,13820,affected.json
+WK_checkpoint,seq_escape_mem,first_TRAP,13822,affected.json
+WK_checkpoint,seq_dentry,first_TRAP,13823,affected.json
+WK_checkpoint,seq_path_root,first_TRAP,13826,affected.json
+WK_checkpoint,simple_write_begin,first_TRAP,13899,affected.json
+WK_checkpoint,simple_transaction_set,first_TRAP,13902,affected.json
+WK_checkpoint,simple_read_folio,first_TRAP,13945,affected.json
+WK_checkpoint,simple_write_end,first_TRAP,13946,affected.json
+WK_checkpoint,inode_wait_for_writeback,first_TRAP_CORE,14110,affected.json
+paired_CORE,inode_wait_for_writeback,executable_IR_equal,1,14110-ir-diff.log
+paired_CORE,inode_wait_for_writeback,trap_sites,1,14110-candidate-require.log
+WK_checkpoint,inode_cgwb_move_to_attached,first_TRAP_CORE,14112,affected.json
+paired_CORE,inode_cgwb_move_to_attached,executable_IR_equal,1,14112-ir-diff.log
+paired_CORE,inode_cgwb_move_to_attached,trap_sites,2,14112-candidate-require.log
+WK_checkpoint,redirty_tail_locked,first_TRAP_CORE,14113,affected.json
+paired_CORE,redirty_tail_locked,executable_IR_equal,1,14113-ir-diff.log
+paired_CORE,redirty_tail_locked,trap_sites,1,14113-candidate-require.log
+WK_checkpoint,inode_io_list_move_locked,first_TRAP_CORE,14114,affected.json
+paired_CORE,inode_io_list_move_locked,executable_IR_equal,1,14114-ir-diff.log
+paired_CORE,inode_io_list_move_locked,trap_sites,2,14114-candidate-require.log
+WK_checkpoint,inode_sync_complete,first_TRAP_CORE,14115,affected.json
+paired_CORE,inode_sync_complete,executable_IR_equal,1,14115-ir-diff.log
+paired_CORE,inode_sync_complete,trap_sites,1,14115-candidate-require.log
+WK_checkpoint,queue_io,first_TRAP,14150,affected.json
+WK_checkpoint,inode_sleep_on_writeback,first_TRAP,14154,affected.json
+WK_checkpoint,propagate_mount_unlock,first_TRAP,14168,affected.json
+WK_checkpoint,proc_get_inode,first_TRAP,14519,affected.json
+WK_checkpoint,proc_pid_cmdline_read,first_TRAP,14592,affected.json
+WK_checkpoint,sysctl_head_grab,first_TRAP,14770,affected.json
+WK_checkpoint,kernfs_node_dentry,first_TRAP,14808,affected.json
+WK_checkpoint,kernfs_get_inode,first_TRAP,14830,affected.json
+WK_checkpoint,ramfs_tmpfile,first_TRAP,15009,affected.json
+WK_checkpoint,tracefs_create_file,first_TRAP,15023,affected.json
+WK_checkpoint,lockref_mark_dead,first_TRAP,15108,affected.json
+WK_checkpoint,sg_last,first_TRAP,15184,affected.json
+WK_checkpoint,sg_init_one,first_TRAP,15186,affected.json
+WK_checkpoint,sg_alloc_append_table_from_pages,first_TRAP,15192,affected.json
+WK_checkpoint,extract_iter_to_sg,first_TRAP,15196,affected.json
+WK_checkpoint,iov_iter_xarray,first_TRAP,15211,affected.json
+WK_checkpoint,iov_iter_revert,first_TRAP,15213,affected.json
+WK_checkpoint,first_iovec_segment,first_TRAP,15221,affected.json
+WK_checkpoint,iov_iter_get_pages2,first_TRAP,15229,affected.json
+WK_checkpoint,iov_iter_folio_queue,first_TRAP,15231,affected.json
+WK_checkpoint,iov_iter_discard,first_TRAP,15238,affected.json
+WK_checkpoint,memweight,first_TRAP,15288,affected.json
+WK_checkpoint,__kfifo_dma_out_prepare_r,first_TRAP,15309,affected.json
+WK_checkpoint,setup_sgl_buf,first_TRAP,15311,affected.json
+WK_checkpoint,__kfifo_dma_in_prepare_r,first_TRAP,15313,affected.json
+WK_checkpoint,once_deferred,first_TRAP,15361,affected.json
+WK_checkpoint,__devm_ioremap_resource,first_TRAP,15545,affected.json
+WK_checkpoint,acpi_os_delete_semaphore,first_TRAP,15972,affected.json
+WK_checkpoint,acpi_os_initialize1,first_TRAP,15986,affected.json
+WK_checkpoint,acpi_processor_set_per_cpu,first_TRAP,16266,affected.json
+WK_checkpoint,acpi_ec_unmask_events,first_TRAP,16287,affected.json
+WK_checkpoint,acpi_ec_mask_events,first_TRAP,16289,affected.json
+WK_checkpoint,__initstub__kmod_n_null__317_44_n_null_init6,first_TRAP,17852,affected.json
+WK_checkpoint,con_shutdown,first_TRAP,18075,affected.json
+WK_checkpoint,uart_register_driver,first_TRAP,18159,affected.json
+WK_checkpoint,serial_do_unlink,first_TRAP,18277,affected.json
+WK_checkpoint,remove_nodes,first_TRAP,18891,affected.json
+WK_checkpoint,add_dr,first_TRAP,18898,affected.json
+WK_checkpoint,attribute_container_add_attrs,first_TRAP,18944,affected.json
+WK_checkpoint,anon_transport_class_unregister,first_TRAP,18965,affected.json
+WK_checkpoint,cpufreq_notify_transition,first_TRAP,19905,affected.json
+WK_checkpoint,cpufreq_core_init,first_TRAP,19986,affected.json
+WK_checkpoint,amd_pstate_register_driver,first_TRAP,20057,affected.json
+WK_checkpoint,mas_wr_store_entry,first_TRAP,20607,affected.json
+WK_checkpoint,mas_update_gap,first_TRAP,20609,affected.json
+WK_checkpoint,cp_data_write,first_TRAP,20616,affected.json
+WK_checkpoint,mas_wmb_replace,first_TRAP,20619,affected.json
+WK_checkpoint,mas_store_prealloc,first_TRAP,20663,affected.json
+WK_checkpoint,mas_store,first_TRAP,20664,affected.json
+WK_checkpoint,plist_requeue,first_TRAP,20686,affected.json
+WK_checkpoint,radix_tree_tag_set,first_TRAP,20688,affected.json
+WK_checkpoint,radix_tree_insert,first_TRAP,20706,affected.json
+WK_checkpoint,radix_tree_extend,first_TRAP,20707,affected.json
+WK_checkpoint,seq_buf_path,first_TRAP,20743,affected.json
+WK_checkpoint,strlcat,first_TRAP,20772,affected.json
+WK_checkpoint,__ebpfos_callback_83,first_TRAP,21086,affected.json
+WK_checkpoint,__ebpfos_callback_84,first_TRAP,21087,affected.json
+WK_checkpoint,__ebpfos_callback_85,first_TRAP,21088,affected.json
+WK_checkpoint,__ebpfos_null_args_rt_mutex_adjust_prio_chain_2_4,first_TRAP,21357,affected.json
+WK_checkpoint,__ebpfos_null_args_rt_mutex_adjust_prio_chain_4,first_TRAP,21358,affected.json
+all_120,copy_mc_enhanced_fast_string,MC_status,unavailable,assembly-report.json
+all_120,__switch_to_asm,MC_status,unavailable,assembly-report.json
+all_120,blake2s_compress_avx512,MC_status,lifted,assembly-report.json
+all_120,blake2s_compress_ssse3,MC_status,lifted,assembly-report.json
+all_120,asm_load_gs_index,MC_status,unavailable,assembly-report.json
+all_120,ibt_selftest,MC_status,unavailable,assembly-report.json
+all_120,int3_selftest_asm,MC_status,unavailable,assembly-report.json
+all_120,copy_to_nontemporal,MC_status,lifted,assembly-report.json
+all_120,csum_partial_copy_generic,MC_status,lifted,assembly-report.json
+all_120,asm_acpi_mp_play_dead,MC_status,unavailable,assembly-report.json
+all_120,rdmsr_safe_regs,MC_status,lifted,assembly-report.json
+all_120,wrmsr_safe_regs,MC_status,lifted,assembly-report.json
+all_120,__memcpy,MC_status,lifted,assembly-report.json
+all_120,__pi_startup_64_load_idt,MC_status,unavailable,assembly-report.json
+all_120,copy_page,MC_status,lifted,assembly-report.json
+all_120,sha256_ni_finup2x,MC_status,unavailable,assembly-report.json
+all_120,sha256_ni_transform,MC_status,lifted,assembly-report.json
+all_120,sha256_transform_avx,MC_status,lifted,assembly-report.json
+all_120,sha256_transform_rorx,MC_status,lifted,assembly-report.json
+all_120,sha256_transform_ssse3,MC_status,lifted,assembly-report.json
+all_120,write_ibpb,MC_status,unavailable,assembly-report.json
+all_120,__WARN_trap,MC_status,unavailable,assembly-report.json
+all_120,__clear_pages_unrolled,MC_status,lifted,assembly-report.json
+all_120,__fentry__,MC_status,lifted,assembly-report.json
+all_120,__get_user_1,MC_status,unavailable,assembly-report.json
+all_120,__get_user_2,MC_status,unavailable,assembly-report.json
+all_120,__get_user_4,MC_status,unavailable,assembly-report.json
+all_120,__get_user_8,MC_status,unavailable,assembly-report.json
+all_120,__get_user_nocheck_1,MC_status,unavailable,assembly-report.json
+all_120,__get_user_nocheck_2,MC_status,unavailable,assembly-report.json
+all_120,__get_user_nocheck_4,MC_status,unavailable,assembly-report.json
+all_120,__get_user_nocheck_8,MC_status,unavailable,assembly-report.json
+all_120,__memmove,MC_status,lifted,assembly-report.json
+all_120,__memset,MC_status,lifted,assembly-report.json
+all_120,__pi___startup_64,MC_status,unavailable,assembly-report.json
+all_120,__pi_memcpy,MC_status,lifted,assembly-report.json
+all_120,__pi_memset,MC_status,lifted,assembly-report.json
+all_120,__pi_startup_64_setup_gdt_idt,MC_status,unavailable,assembly-report.json
+all_120,__put_user_1,MC_status,unavailable,assembly-report.json
+all_120,__put_user_2,MC_status,unavailable,assembly-report.json
+all_120,__put_user_4,MC_status,unavailable,assembly-report.json
+all_120,__put_user_8,MC_status,unavailable,assembly-report.json
+all_120,__put_user_nocheck_1,MC_status,unavailable,assembly-report.json
+all_120,__put_user_nocheck_2,MC_status,unavailable,assembly-report.json
+all_120,__put_user_nocheck_4,MC_status,unavailable,assembly-report.json
+all_120,__put_user_nocheck_8,MC_status,unavailable,assembly-report.json
+all_120,__static_call_return,MC_status,lifted,assembly-report.json
+all_120,__sw_hweight32,MC_status,lifted,assembly-report.json
+all_120,__sw_hweight64,MC_status,lifted,assembly-report.json
+all_120,arch_bpf_timed_may_goto,MC_status,unavailable,assembly-report.json
+all_120,clear_bhb_loop,MC_status,unavailable,assembly-report.json
+all_120,compat_sys_epoll_pwait,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_epoll_pwait2,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_fadvise64_64,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_fanotify_mark,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_get_robust_list,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_getitimer,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_getsockopt,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_io_pgetevents,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_io_pgetevents_time64,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_io_setup,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_io_submit,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_ipc,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_kexec_load,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_keyctl,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_mq_getsetattr,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_mq_notify,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_mq_open,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_msgctl,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_msgrcv,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_msgsnd,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_old_msgctl,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_old_semctl,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_old_shmctl,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_open_by_handle_at,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_ppoll_time32,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_process_vm_readv,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_process_vm_writev,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_pselect6_time32,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_recv,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_recvfrom,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_recvmmsg_time32,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_recvmmsg_time64,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_recvmsg,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_rt_sigtimedwait_time32,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_s390_ipc,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_semctl,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_sendmmsg,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_sendmsg,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_set_robust_list,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_setitimer,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_setsockopt,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_shmat,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_shmctl,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_signalfd,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_signalfd4,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_socketcall,MC_status,assembly alias,assembly-report.json
+all_120,compat_sys_timer_create,MC_status,assembly alias,assembly-report.json
+all_120,copy_page_regs,MC_status,lifted,assembly-report.json
+all_120,ftrace_caller,MC_status,unavailable,assembly-report.json
+all_120,ftrace_regs_caller,MC_status,unavailable,assembly-report.json
+all_120,ftrace_stub,MC_status,lifted,assembly-report.json
+all_120,ftrace_stub_direct_tramp,MC_status,unavailable,assembly-report.json
+all_120,ftrace_stub_graph,MC_status,lifted,assembly-report.json
+all_120,int3_selftest_callee,MC_status,lifted,assembly-report.json
+all_120,memcpy,MC_status,lifted,assembly-report.json
+all_120,memcpy_orig,MC_status,lifted,assembly-report.json
+all_120,memmove,MC_status,lifted,assembly-report.json
+all_120,memset,MC_status,lifted,assembly-report.json
+all_120,memset_orig,MC_status,lifted,assembly-report.json
+all_120,native_save_fl,MC_status,unavailable,assembly-report.json
+all_120,nop_func,MC_status,lifted,assembly-report.json
+all_120,preempt_schedule_notrace_thunk,MC_status,lifted,assembly-report.json
+all_120,preempt_schedule_thunk,MC_status,lifted,assembly-report.json
+all_120,rep_movs_alternative,MC_status,lifted,assembly-report.json
+all_120,rep_stos_alternative,MC_status,lifted,assembly-report.json
+all_120,sev_verify_cbit,MC_status,unavailable,assembly-report.json
+all_120,this_cpu_cmpxchg16b_emu,MC_status,unavailable,assembly-report.json
+all_120,verify_cpu,MC_status,unavailable,assembly-report.json
+all_120,warn_thunk_thunk,MC_status,unavailable,assembly-report.json
+all_120,batch,selected,120,all-assembly-summary.json
+all_120,batch,lifted,35,all-assembly-summary.json
+all_120,batch,assembly_aliases,47,all-assembly-summary.json
+all_120,batch,unavailable,38,all-assembly-summary.json
+all_120,batch,caller_variants,5,all-assembly-summary.json
+all_120,batch,changed_named_outcomes,0,all-assembly-summary.json
+all_120,batch,failure_changes,[],all-assembly-summary.json
+control,CORE,selected_functions,22,scoped-summary.json
+control,CORE,remaining_trap_sites,31,scoped-summary.json
+control,inline_host,new_methods_passed,3,candidate-controls.log
+control,inline_host,existing_methods_passed,9,existing-refusals.log
+control,baseline_host,failed_subcases,4,baseline-controls.log
+control,canonical,CONFIG_BUG,0,canonical-config.txt
+control,canonical,bug_table_sections,0,canonical-sections.txt
+control,scope,new_KVM_runs,0,identity.json
+control,scope,newly_compiled,0,scoped-summary.json
+control,scope,newly_admitted,0,scoped-summary.json
+publication,CSV,first_staged_check_rc,2,publication-notes.json
+publication,CSV,parsed_records_equal,1,csv-publication.json
+publication,CSV,no_index_replay_rc,3,csv-whitespace-replay.log

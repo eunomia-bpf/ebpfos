@@ -109,6 +109,7 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
     const auto &desc=decoder.opcodes->get(item.inst.getOpcode());
     StringRef opcode=decoder.opcodes->getName(item.inst.getOpcode());
     checkedInstruction={opcode.str(),item.inst.getFlags()};
+    if (opcode=="TRAP") return refuseInstruction(trapContextRequirement(object));
     if (opcode=="LOCK_PREFIX") {
       // LLVM's disassembler can return the standalone prefix separately.
       // Report its contiguous memory update, retaining LOCK. This does not

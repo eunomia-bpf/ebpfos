@@ -47,6 +47,17 @@ struct InstructionRefusal {
   unsigned flags=0;
 };
 
+// UD2 (MC TRAP) is an invalid-opcode exception, not a memory access.
+// Linux decides whether to resume in its compiled
+// exception handler, using the trap PC, register frame and, where present,
+// its bug records. Keep that context obligation in both lifting entry points.
+inline std::string trapContextRequirement(const object::ObjectFile &object) {
+  for (auto section:object.sections())
+    if (cantFail(section.getName())=="__bug_table" && section.getSize())
+      return "typed invalid-opcode exception context, Linux bug-table binding and compiled handler required";
+  return "typed invalid-opcode exception context and compiled Linux handler required";
+}
+
 // An alternative can put a NOP or an internal direct branch at an original
 // exception site. Neither instruction faults on a data access, so Linux never
 // consults that entry. In particular, do not make its otherwise dead fixup an
@@ -697,6 +708,8 @@ public:
       const auto &item=instructions[i];indices[item.offset]=i;
       current=&item;
       auto &desc=decoder.opcodes->get(item.inst.getOpcode());
+      if (decoder.opcodes->getName(item.inst.getOpcode())=="TRAP")
+        return fail(trapContextRequirement(object));
       if (item.branch) boundaries.insert(*item.branch);
       if (item.recovery) {
         boundaries.insert(*item.recovery);

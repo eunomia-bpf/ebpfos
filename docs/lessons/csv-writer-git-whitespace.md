@@ -118,3 +118,11 @@ attempt. `results/u-percpu-symbols-20261011/csv-whitespace-before.log.gz`
 retains the diagnostics. Explicit LF records pass the final guard without
 changing parsed verdicts or execution. [Analysis/CSVs](../../experiments/u-imports/percpu-symbols-20261011.md).
 The retained report writer now sets its record terminator explicitly.
+
+The October 11 [P trap-context extract](../../experiments/p-asm-files/BATCH.md)
+repeated default CRLF on 456 physical lines. LF preserves every parsed field;
+`results/p-trap-context-20261011.tar.gz` retains the reproducer, whitespace
+diagnostic and `csv-publication.json`. The staged check returns 2; the
+`--no-index` reproduction returns 3, which also includes its ordinary diff
+status. An initial assertion expecting 2 for that reproduction was corrected.
+Neither publication repair changes the scoped compiler results.
