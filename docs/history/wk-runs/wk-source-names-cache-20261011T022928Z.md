@@ -9,3 +9,5 @@ The control imports the active baseline's already completed successful reader ou
 All 137 working-checkout WK host tests pass. These include mocked orchestration cases and are separate from genuine KVM verdict evidence. No cold-reader timing, isolated speedup ratio, new admission or end-to-end single-plugin result follows from this warm host control. The active detached baseline keeps its original in-memory orchestration; the completed-boundary replay will adopt the cache. The prior completed single-plugin comparison remains 25.34 minutes, and the minutes target remains unverified for the pending comparison.
 
 Canonical IR/BTF/images are referenced in place; no copies are created. Raw table/log/data remain compressed. The temporary alternate-driver symlink is retained until this analysis and CSV are pushed, then removed without touching the active build.
+
+After the analysis and CSV were pushed in `caadc4a79`, the alternate-driver symlink and empty directory were removed. Zero regular payload files were removed; the active driver remains intact. All compressed tables, logs and control data remain. `retirement.json.gz` records this cleanup.

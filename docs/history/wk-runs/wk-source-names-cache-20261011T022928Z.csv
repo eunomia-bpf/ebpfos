@@ -37,3 +37,11 @@ warm arm 3,rows,20965,value,control-result.json.gz
 warm arm 3,table_bytes,899428,value,control-result.json.gz
 warm arm 3,table_sha256,db37d885faf26753de3147c8850c0e82d117d40190e66e4124060121a07c7400,value,control-result.json.gz
 host regression diagnostics,tests_passed,137,tests,host-tests.log.gz
+post-publication cleanup,analysis_commit,caadc4a79,value,retirement.json.gz
+post-publication cleanup,removed_symlinks,1,value,retirement.json.gz
+post-publication cleanup,removed_regular_files,0,value,retirement.json.gz
+post-publication cleanup,removed_regular_bytes,0,value,retirement.json.gz
+post-publication cleanup,canonical_copies,0,value,retirement.json.gz
+post-publication cleanup,active_build_unchanged,True,value,retirement.json.gz
+post-publication cleanup,former_link_target,/workspaces/repository/.build/wk-whole-kernel/20261011T020934Z/driver,value,retirement.json.gz
+post-publication cleanup,observed_unix,1791685852.0319443,value,retirement.json.gz
