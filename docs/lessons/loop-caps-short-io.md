@@ -59,3 +59,38 @@ Inspect outer and inner budgets together. A proposed chain control should retain
 ## Related lessons
 
 [loop scalar range](loop-scalar-range.md), [native fallback](native-fallback.md), [copy in staging](copy-in-staging.md).
+
+## A bounded timer-reader phase still had no Boolean answer
+
+The [2026-10-11 hrtimer retry-step prototype](../../experiments/proto/hrtimer-retry-steps/analysis.md),
+raw `results/proto-hrtimer-retry-steps-20261011/`, measured 120 final native
+KVM cases with separate reader functions. An initial 120-case run passed
+but GCC inlined its readers; the follow-up retained both functions with
+`noinline` and reproduced every answer/event/phase count. Both runs remain
+in the adjacent CSVs. A source-style reader and four-phase reader matched
+all final answers and instrumented read-event arrays under identical staged private-object
+changes. Linux's exported `hrtimer_active` agreed on every final stable state;
+it did not observe the staged intermediate mutations. Across 1,932 pending
+returns, sampled CPU identity and preempt count remained unchanged.
+
+In 59 cases the first quantum was pending and eventual completion was true.
+Mapping that pending result to false would report an active timer as inactive;
+this is a comparison of measured outputs, not an installed capped kernel
+implementation. The longest case used 264 one-phase calls with a selected
+257-poll odd-sequence delay. The selected delay bounds this test schedule,
+not Linux's writer-dependent retry count.
+
+The reader must retain its original timer, selected base, sampled sequence
+and phase. An odd-sequence wait keeps its old base even if the timer's current
+base changes. Sequence/base validation can restart selection after inactive
+reads; a true activity result returns before validation. The logical tuple
+is 24 bytes on this guest, not a compiled transport measurement or a pointer
+authority certificate.
+
+These staged native objects stay live until the test finishes; no real timer
+is enqueued, concurrent writer protocol or BPF admission is tested. Keeping
+preemption disabled around direct step calls preserves the measured context
+but proves no arbitrary scheduling boundary. Faithful C++ lowering still
+needs typed references, ordering, context and a compiled re-entry runtime
+under the unchanged verifier. The design's Execution/P4/P7 requirements
+remain the rule; a quantum is a work partition, never a source return value.

@@ -1,0 +1,3 @@
+cases,failures,cap_false_negatives,state_bytes,phase_offset,base_offset,seq_offset,pending_returns,max_calls,max_events,bpf_loads,bpf_executions,guest,separate_step_function,raw
+120,0,59,24,276,264,272,1932,264,268,0,0,native,0,results/proto-hrtimer-retry-steps-20261011/native
+120,0,59,24,276,264,272,1932,264,268,0,0,separate,1,results/proto-hrtimer-retry-steps-20261011/separate
