@@ -76,6 +76,6 @@ file. reproduce with
 `python3 experiments/a-asm/scan-inline-asm.py [--whole-tree]`, and
 `experiments/a-asm/check.sh`.
 
-- [Full method, class rules and limits](../../docs/history/2026-10-11-lane-a-layer4-assembly-catalog.md)
+- [Full method, class rules and limits](../../2026-10-11-lane-a-layer4-assembly-catalog.md)
 - `SUMMARY-S.md`, `SUMMARY-C.md`, `SUMMARY-nonarch.md`, `SUMMARY-nonarch-C.md`
 - `SUMMARY-cross-surface.md`, `SUMMARY-form-coverage.md`
