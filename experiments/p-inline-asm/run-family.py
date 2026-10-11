@@ -34,6 +34,7 @@ parser.add_argument('--native-integer-definitions',action='store_true',help='cal
 parser.add_argument('--register-widths',action='store_true',help='arithmetic: constraint widths, decoded 32-bit definitions and subsequent full-register reads')
 parser.add_argument('--unused-goto-results',action='store_true',help='branches: outputs defined only on successors that observe them')
 parser.add_argument('--register-progress',action='store_true',help='configured-cfg: prove pointer/count progress at every return')
+parser.add_argument('--register-alignment',action='store_true',help='configured-cfg: aligned addresses and word/tail count splitting')
 parser.add_argument('--nonvolatile-cmov',action='store_true',help='conditional-moves: test non-sideeffect assembly and its unconditional memory source')
 parser.add_argument('--baseline-plugin',type=Path,help='nonvolatile-cmov: compare admission of the false-predicate scalar source control')
 parser.add_argument('--retired-source-objects',action='store_true',help='configured-cfg: recover missing census objects from exact linked image extents')
@@ -169,6 +170,9 @@ try:
     if args.register_progress:
         if args.family!='configured-cfg':raise ValueError('--register-progress requires configured-cfg')
         source=HERE/'register_progress_driver.c'
+    if args.register_alignment:
+        if args.family!='configured-cfg':raise ValueError('--register-alignment requires configured-cfg')
+        source=HERE/'register_alignment_driver.c'
     if args.locked_xor:
         if args.family!='memory-logical' or not args.kop_bindings_plugin:raise ValueError('--locked-xor requires memory-logical and instruction bindings')
         source=HERE/'locked_xor_driver.c'
@@ -240,6 +244,7 @@ try:
         if args.phase_frames:fixture='asm_phase_frames.S';names=('phase_frame_state',)
         if args.constant_tables:fixture='asm_constant_tables.S'
         if args.register_progress:fixture='asm_register_progress_tail.S';names=('progress_transfer',)
+        if args.register_alignment:fixture='asm_register_alignment.S';names=('alignment_transfer',)
         command('assemble',['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
             ROOT/'tools/componentizer/plan/fixtures'/fixture,'-o',build/'calls.o'])
         catalog=dict(functions=[dict(function=name,size=1,
@@ -460,13 +465,18 @@ try:
         summary['instructions']=['TEST32rr','TEST64rr','TEST32ri','TEST64ri32',
             'BT32rr','BT64rr','MOV32rr','MOV64rr','SETCCr','JCC_1','JCC_4','MOVSB']
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
-    if args.register_progress:
+    if args.register_progress or args.register_alignment:
         if any(line.split()[3:5]!=['0','0'] for line in native+bpf):
             raise RuntimeError('register progress relation failed; raw cases retained')
         summary=json.loads((out/'summary.json').read_text())
         summary['register_progress']=True
         summary['instructions']=['CMP64ri8','TEST32rr','TEST64rr','JCC_1','MOV8mr','ADD64ri8','SUB32ri8','SUB64ri8','RET64']
         summary['observables']='zero through 31 byte stores, wide-count loops and bounded 32-bit tail decrements, full completion and explicit early exits, remaining count, final pointer, independent stop counter and whole-buffer hash; no fault is provoked'
+        if args.register_alignment:
+            summary.pop('register_progress')
+            summary['register_alignment']=True
+            summary['instructions']=['CMP64ri8','MOV64rm','MOV64mr','LEA64r','AND64ri8','ADD64rr','SUB64rr','SHR64ri','TEST64rr','MOVSQ','SUB64ri8','SHL64ri','JCC_1','RET64']
+            summary['observables']='counts zero through 95, eight destination and source alignments; both final pointers, remaining byte count and complete source/destination hashes; straight-line word copies with scalar alignment offsets and unchanged small-count exits; no fault is provoked'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='selector-read':
         summary=json.loads((out/'summary.json').read_text())

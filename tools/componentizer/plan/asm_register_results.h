@@ -109,7 +109,7 @@ inline RegisterResultProjection projectRegisterResults(Function *&function,
         for (unsigned j=0;j<count;++j) {
           if (!structure->getElementType(j)->isIntegerTy(64)) continue;
           bool valid=llvm::all_of(returns,[&](ReturnInst *ret) {
-            return RegisterProgressProof(&pointer,&counter,values).holds(element(ret,i),element(ret,j));
+            return RegisterProgressProof(&pointer,&counter,values).holds(element(ret,i),element(ret,j),ret);
           });
           if (!valid) continue;
           projection.progress.emplace(i,RegisterResultProjection::Progress{pointer.getArgNo(),counter.getArgNo(),j});

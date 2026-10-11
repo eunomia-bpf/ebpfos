@@ -29,3 +29,19 @@ Name the units of every extent, remaining count and pointer increment. Test `UIN
 ## Related lessons
 
 [Exception types](exception-table-types.md), [record-stride wrap](record-stride-wrap.md), [shared callee entry facts](shared-callee-entry-facts.md), [BPF call ABI](bpf-call-abi.md).
+
+## Word/tail result transport, 2026-10-11
+
+The [register-equation rule and CSVs](../../experiments/p-asm-files/register-alignment-20261011.md)
+remove the actual `rep_movs_alternative` aggregate-return barrier: both pointers
+follow input base + input byte count - returned byte count, including recovery.
+The 146-instruction body still stops before verification at an unsized prototype.
+Returning a scalar count does not supply a verifier range for a fault operation's
+result. A protected-copy family rejects on unbounded pointer arithmetic, even
+when its C driver checks the count: LLVM puts the reconstructed GEP before that
+check. A plain REP loop also rejects its pointer bound; enlarging the fixture
+buffer moves the offending offset rather than repairing the induction. Those
+KVM rejections remain in `results/p-register-alignment-20261011.tar.gz`.
+The final straight-line word-step family admits and matches 1,024 pairs, but
+establishes arithmetic transport only, with no fault or REP-loop admission.
+Its finite sequence belongs to test source and is not a product loop cap.

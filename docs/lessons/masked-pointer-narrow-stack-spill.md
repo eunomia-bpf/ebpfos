@@ -35,3 +35,13 @@ The old packer added the self-move for its recognized cases. The arena route is 
 Inspect both the emitted store width and the register kind immediately before it. Preserve high-bit numeric observations and genuine later dereferences when testing a scalar extraction. Two stores, a load or LDDW overwriting the register, and ALU64 operations are available unexecuted controls for the historical scan; an existing positive store fixture cannot establish their liveness behavior. [Whole scanner and fixtures](https://github.com/eunomia-bpf/ebpfos/commit/d9da97ad80ee1657cde9dde202a7df7e07d1ab9c).
 
 For this scanner, compare two shapes with the same first narrow store: one genuinely dead value and one later address/arithmetic use before the same call. Vary the register while keeping the cast index fixed, and distinguish one pair from colliding pairs. Report the actual pointer-leak permission before claiming ALU32 admission; never obtain a pass by changing it. These are unexecuted controls inferred from the [retained fixture and helper](https://github.com/eunomia-bpf/ebpfos/blob/d9da97ad80ee1657cde9dde202a7df7e07d1ab9c/tests/target-upstream-jit-request/test_arena_address_space_cast.py) and [verifier source](https://github.com/eunomia-bpf/ebpfos-linux/blob/a673b1cc7c1cb9292a478e98c36ddd2fafc8112e/kernel/bpf/verifier.c). A fixture that rejects because no narrow store exists cannot establish rejection of its later pointer use.
+
+## Alignment mask recurrence, 2026-10-11
+
+The [register-equation control and CSV](../../experiments/p-asm-files/register-alignment-20261011.md)
+fails in real KVM at `R1 bitwise operator &= on pointer prohibited`. Proving
+that an aligned address plus remaining count preserves the input equation does
+not authorize a pointer mask. The successful arithmetic representative supplies
+the buffer's byte offset as a scalar and leaves the original pointer-mask
+refusal explicit. Raw `results/p-register-alignment-20261011.tar.gz` retains
+both controls; no pointer-kind conversion or bytecode repair was introduced.

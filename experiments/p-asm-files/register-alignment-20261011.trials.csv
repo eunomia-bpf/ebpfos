@@ -1,0 +1,8 @@
+"trial","verdict","diagnostic"
+"family","host setup failed","canonical BTF lacks fault_rep_movsq"
+"family-final","KVM rejected","R1 bitwise operator &= on pointer prohibited"
+"family-offset","KVM rejected","unbounded returned count at observed pointer arithmetic"
+"family-bounded","KVM rejected","reconstructed GEP precedes caller count check"
+"family-unprotected","KVM rejected","plain REP loop pointer bound: map access off 277, size 1, value_size 272"
+"family-plain","KVM rejected","larger buffer did not repair loop pointer bound: off 389, size 1, value_size 384"
+"family-steps","KVM admitted/executed","1024 matching pairs; scalar offsets and straight-line source word-copy steps"
