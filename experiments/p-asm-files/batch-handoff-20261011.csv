@@ -1,0 +1,136 @@
+scope,function_or_metric,count_or_status,census_closures_blocked,requirement,evidence
+MC batch,selected,120,,,assembly-report.json
+MC batch,lifted,35,,,assembly-report.json
+MC batch,assembly_aliases,47,,,assembly-report.json
+MC batch,unavailable,38,,,assembly-report.json
+MC batch,caller_variants,5,,,assembly-report.json
+comparison,changed body statuses,0,,same 120 names; no compiler/admission causal delta,comparison.json
+MC body,copy_mc_enhanced_fast_string,unavailable,8643,function reads incoming state not bound by its caller ABI: unbound.register.2,assembly-report.json
+MC body,__switch_to_asm,unavailable,8639,function reads incoming state not bound by its caller ABI: unbound.register.4,assembly-report.json
+MC body,blake2s_compress_avx512,lifted,355,,assembly-report.json
+MC body,blake2s_compress_ssse3,lifted,355,,assembly-report.json
+MC body,asm_load_gs_index,unavailable,81,"exception recovery required at offset 3: type/data 1, fixup section .entry.text offset 5196",assembly-report.json
+MC body,ibt_selftest,unavailable,9,symbolic data relocation requires typed data binding,assembly-report.json
+MC body,int3_selftest_asm,unavailable,6,unsupported opcode (semantics or KOperation required): INT3,assembly-report.json
+MC body,copy_to_nontemporal,lifted,3,,assembly-report.json
+MC body,csum_partial_copy_generic,lifted,3,,assembly-report.json
+MC body,asm_acpi_mp_play_dead,unavailable,2,unresolved external/indirect branch: ,assembly-report.json
+MC body,rdmsr_safe_regs,lifted,2,,assembly-report.json
+MC body,wrmsr_safe_regs,lifted,2,,assembly-report.json
+MC body,__memcpy,lifted,1,,assembly-report.json
+MC body,__pi_startup_64_load_idt,unavailable,1,non-general-purpose memory base requires typed data binding,assembly-report.json
+MC body,copy_page,lifted,1,,assembly-report.json
+MC body,sha256_ni_finup2x,unavailable,1,indexed local memory access lacks a proved frame bound at pc.2042,assembly-report.json
+MC body,sha256_ni_transform,lifted,1,,assembly-report.json
+MC body,sha256_transform_avx,lifted,1,,assembly-report.json
+MC body,sha256_transform_rorx,lifted,1,,assembly-report.json
+MC body,sha256_transform_ssse3,lifted,1,,assembly-report.json
+MC body,write_ibpb,unavailable,1,symbolic data relocation requires typed data binding,assembly-report.json
+MC body,__WARN_trap,unavailable,0,unsupported declared ABI,assembly-report.json
+MC body,__clear_pages_unrolled,lifted,0,,assembly-report.json
+MC body,__fentry__,lifted,0,,assembly-report.json
+MC body,__get_user_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,assembly-report.json
+MC body,__get_user_2,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,assembly-report.json
+MC body,__get_user_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,assembly-report.json
+MC body,__get_user_8,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,assembly-report.json
+MC body,__get_user_nocheck_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,assembly-report.json
+MC body,__get_user_nocheck_2,unavailable,0,no observed caller ABI,assembly-report.json
+MC body,__get_user_nocheck_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,assembly-report.json
+MC body,__get_user_nocheck_8,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,assembly-report.json
+MC body,__memmove,lifted,0,,assembly-report.json
+MC body,__memset,lifted,0,,assembly-report.json
+MC body,__pi___startup_64,unavailable,0,no observed caller ABI,assembly-report.json
+MC body,__pi_memcpy,lifted,0,,assembly-report.json
+MC body,__pi_memset,lifted,0,,assembly-report.json
+MC body,__pi_startup_64_setup_gdt_idt,unavailable,0,no observed caller ABI,assembly-report.json
+MC body,__put_user_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,assembly-report.json
+MC body,__put_user_2,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,assembly-report.json
+MC body,__put_user_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,assembly-report.json
+MC body,__put_user_8,unavailable,0,incompatible single-call register ABIs,assembly-report.json
+MC body,__put_user_nocheck_1,unavailable,0,no observed caller ABI,assembly-report.json
+MC body,__put_user_nocheck_2,unavailable,0,no observed caller ABI,assembly-report.json
+MC body,__put_user_nocheck_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,assembly-report.json
+MC body,__put_user_nocheck_8,unavailable,0,incompatible single-call register ABIs,assembly-report.json
+MC body,__static_call_return,lifted,0,,assembly-report.json
+MC body,__sw_hweight32,lifted,0,,assembly-report.json
+MC body,__sw_hweight64,lifted,0,,assembly-report.json
+MC body,arch_bpf_timed_may_goto,unavailable,0,local frame call requires stack argument and escape analysis,assembly-report.json
+MC body,clear_bhb_loop,unavailable,0,call requires a linked scalar C register ABI,assembly-report.json
+MC body,compat_sys_epoll_pwait,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_epoll_pwait2,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_fadvise64_64,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_fanotify_mark,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_get_robust_list,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_getitimer,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_getsockopt,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_io_pgetevents,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_io_pgetevents_time64,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_io_setup,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_io_submit,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_ipc,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_kexec_load,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_keyctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_mq_getsetattr,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_mq_notify,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_mq_open,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_msgctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_msgrcv,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_msgsnd,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_old_msgctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_old_semctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_old_shmctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_open_by_handle_at,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_ppoll_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_process_vm_readv,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_process_vm_writev,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_pselect6_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_recv,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_recvfrom,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_recvmmsg_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_recvmmsg_time64,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_recvmsg,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_rt_sigtimedwait_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_s390_ipc,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_semctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_sendmmsg,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_sendmsg,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_set_robust_list,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_setitimer,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_setsockopt,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_shmat,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_shmctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_signalfd,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_signalfd4,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_socketcall,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,compat_sys_timer_create,assembly alias,0,alias requires prototype-compatible linking to existing IR body,assembly-report.json
+MC body,copy_page_regs,lifted,0,,assembly-report.json
+MC body,ftrace_caller,unavailable,0,symbolic data relocation requires typed data binding,assembly-report.json
+MC body,ftrace_regs_caller,unavailable,0,symbolic data relocation requires typed data binding,assembly-report.json
+MC body,ftrace_stub,lifted,0,,assembly-report.json
+MC body,ftrace_stub_direct_tramp,unavailable,0,no observed caller ABI,assembly-report.json
+MC body,ftrace_stub_graph,lifted,0,,assembly-report.json
+MC body,int3_selftest_callee,lifted,0,,assembly-report.json
+MC body,memcpy,lifted,0,,assembly-report.json
+MC body,memcpy_orig,lifted,0,,assembly-report.json
+MC body,memmove,lifted,0,,assembly-report.json
+MC body,memset,lifted,0,,assembly-report.json
+MC body,memset_orig,lifted,0,,assembly-report.json
+MC body,native_save_fl,unavailable,0,no observed caller ABI,assembly-report.json
+MC body,nop_func,lifted,0,,assembly-report.json
+MC body,preempt_schedule_notrace_thunk,lifted,0,,assembly-report.json
+MC body,preempt_schedule_thunk,lifted,0,,assembly-report.json
+MC body,rep_movs_alternative,lifted,0,,assembly-report.json
+MC body,rep_stos_alternative,lifted,0,,assembly-report.json
+MC body,sev_verify_cbit,unavailable,0,no observed caller ABI,assembly-report.json
+MC body,this_cpu_cmpxchg16b_emu,unavailable,0,no observed caller ABI,assembly-report.json
+MC body,verify_cpu,unavailable,0,no observed caller ABI,assembly-report.json
+MC body,warn_thunk_thunk,unavailable,0,no observed caller ABI,assembly-report.json
+original DF probe,genregs_set,0,,loop/helper return does not establish clear DF in extracted source,1432-df.log
+original DF probe,is_prefetch,2,,loop/helper return does not establish clear DF in extracted source,2442-df.log
+original DF probe,__x64_sys_getgroups,1,,loop/helper return does not establish clear DF in extracted source,4119-df.log
+original DF probe,__x64_sys_setgroups,1,,loop/helper return does not establish clear DF in extracted source,4121-df.log
+original DF probe,futex_unlock_pi,1,,loop/helper return does not establish clear DF in extracted source,6695-df.log
+original DF probe,copy_strings,0,,loop/helper return does not establish clear DF in extracted source,13083-df.log
+original DF probe,__x64_sys_mount,0,,loop/helper return does not establish clear DF in extracted source,13751-df.log
+original DF probe,con_set_trans_old,0,,loop/helper return does not establish clear DF in extracted source,18125-df.log
+scope,new admissions,0,,not measured; no new rule or KVM,identity.json

@@ -4,6 +4,18 @@ A probe may be semantically useful yet have no chance of increasing admission in
 
 ## What happened
 
+P's [current all-120 handoff/CSV](../../experiments/p-asm-files/batch-handoff-20261011.md)
+retains eight read-only original source DF probes in
+`results/p-source-df-transfer-20261011/`. Their reported CALL failures occur
+in loops over user-access assembly helpers. A local DF fact does not supply
+the helpers' missing user-memory/fault contexts. The all-120 MC replay still
+reports STAC or ABI requirements at those bodies and changes no body status.
+P withheld a DF-analysis change and ran no new differential or stock load;
+this is dependency screening, not an accepted compiler rule. The earlier
+narrow-exchange rule's two compilation gains and pending WK admissions remain
+separate. This repeats the existing expected-gain lesson rather than adding
+a new gate or changing a source precondition.
+
 The 2026-10-09 original lessons list U [252a3441](https://github.com/eunomia-bpf/ebpfos/commit/252a3441), [e780e908](https://github.com/eunomia-bpf/ebpfos/commit/e780e908), [9f3f8ed2](https://github.com/eunomia-bpf/ebpfos/commit/9f3f8ed2) and [840e833a](https://github.com/eunomia-bpf/ebpfos/commit/840e833a), each with zero gain. [U history](../history/2026-10-10-u-imports-rounds.md) retains failed bitmap, effect-loop and GS candidates and separates targeted admissions from pending WK deltas.
 
 The [2026-10-06 pointer-join trial](../history/toolchain-before-end-state/v-native-read-trials/BTF-POINTER-JOINS.md), [7c3965fe](https://github.com/eunomia-bpf/ebpfos/commit/7c3965fe), propagated agreeing native pointer descriptions through PHI/select joins. None of the 84 scalar-failure targets gained an eligible read; every paired object was byte-identical and every target still rejected. Full paired KVM stayed 790 emitted/22 admitted; the unchanged admitted providers' 20→21 observed executions were workload variation. One freshly extracted unit differed for an uncharacterized reason, so both arms explicitly used the retained unit. Raw: `results/v-pointer-merges-6531-20261006.tar.gz`. This earlier example shows why a successful host rule needs an applicable measured target before rollout, and why reused versus fresh source must be reported honestly.

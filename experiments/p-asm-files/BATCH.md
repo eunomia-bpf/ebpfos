@@ -1,5 +1,10 @@
 # Assembly batch
 
+Current all-120 [handoff and key CSV](batch-handoff-20261011.md): 35 lifted
+bodies / 47 aliases / 38 unavailable, plus five caller variants; no changed
+body statuses or new admission claim. Remaining core assembly requires
+execution/user-access contexts. WK alone supplies whole-image verification.
+
 Current step: [narrow exchange contracts and CSVs](narrow-exchange-contract-20261011.md).
 The two core spin-lock slowpaths now compile; unresolved callees keep both
 unadmitted. All 1,024 native/eBPF KVM family pairs match; two safety controls reject.
