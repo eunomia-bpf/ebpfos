@@ -57,3 +57,10 @@ This was a host prerequisite, not a verifier rejection.
 `results/u-percpu-symbols-20261011/`. WK's `-l:libbpf.so.1` recipe repairs
 plugin linkage without rebuilding the canonical archive. These failures
 precede all final host controls and establish no verifier outcome.
+
+The [unused dynptr regression check/CSVs](../../experiments/v-verifier/DYNPTR-UNUSED-REGRESSION-20261011.md)
+repeats both failures: the canonical executable archive rejects with
+`R_X86_64_TPOFF32`, and `-lbpf` has no development alias on this host.
+The unchanged WK recipe, `-l:libbpf.so.1`, builds the type plugin. Raw
+`results/v-dynptr-unused-20261011.tar.gz` retains both failed commands/logs
+separately from the later independent Linux admission and differential run.

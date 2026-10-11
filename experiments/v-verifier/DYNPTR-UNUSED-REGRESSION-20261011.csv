@@ -1,0 +1,32 @@
+scope,metric,value,raw_evidence
+WK 020934,id,8643,wk-row.json
+WK 020934,function,bpf_dynptr_from_skb_rdonly,wk-row.json
+WK 020934,own_body_verdict,not_checked,wk-row.json
+WK 020934,input_ir_hash,8af57371c1788d6b5964ed19826fddded3f48559885993301f6abe5f18696635,wk-row.json
+WK 020934,verifier_message,arg#2 has invalid combination of tags,wk-row.json
+whole_image,newly_admitted,pending,experiments/wk-whole-kernel/STATUS.md
+baseline,rc,-22,named-loads.json; kvm/0.tar.gz
+baseline,errno,22,named-loads.json; kvm/0.tar.gz
+baseline,stage,load,named-loads.json; kvm/0.tar.gz
+baseline,load_instructions,11,named-loads.json; kvm/0.tar.gz
+baseline,global_functions,0,named-loads.json; kvm/0.tar.gz
+baseline,processed,5,named-loads.json
+baseline,independent_root_safe,False,named-loads.json
+candidate,rc,0,named-loads.json; kvm/0.tar.gz
+candidate,errno,22,named-loads.json; kvm/0.tar.gz
+candidate,stage,load,named-loads.json; kvm/0.tar.gz
+candidate,load_instructions,13,named-loads.json; kvm/0.tar.gz
+candidate,global_functions,2,named-loads.json; kvm/0.tar.gz
+candidate,processed,10,named-loads.json
+candidate,independent_root_safe,True,named-loads.json
+differential KVM,paired_cases,8192,differential/comparison.json
+differential KVM,differences,0,differential/comparison.json
+differential KVM,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,differential/comparison.json
+differential KVM,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential/comparison.json
+differential KVM,plugin_sha256,9a83140330cf68253d63a56b8612d8828c7305159e0c29f3d0612e111aed2db0,differential/comparison.json
+differential KVM,type_plugin_sha256,25adefe6b72aaf144fb1e261875125ce84127ba7eee9a0dc9abf2cfdbc14f9b7,artifacts/types.so
+differential KVM,independent_exports,4,differential/stock-verifier.log
+differential KVM,processed,85,differential/stock-verifier.log
+build attempt1,failure,R_X86_64_TPOFF32: non-PIC static archive,failed-static-build.log
+build attempt2,failure,no -lbpf development alias,failed-library-alias-build.log
+build final,rc,0,build.log; build.json
