@@ -1,0 +1,1631 @@
+member,line_in_preview,record,key,value
+v-argument-symbol-results-20261011/host-final/twice-ir.log,283,observation,text,"ret i32 %symbol.result, !dbg !240"
+v-argument-symbol-results-20261011/host-final/twice-ir.log,292,observation,text,"ret i32 %symbol.result, !dbg !246"
+v-argument-symbol-results-20261011/host-final/twice-ir.log,317,observation,text,"ret i32 %symbol.result, !dbg !261"
+v-argument-symbol-results-20261011/host-final/twice-ir.log,356,observation,text,"ret i32 %symbol.result, !dbg !283"
+v-argument-symbol-results-20261011/host-final/twice-ir.log,374,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !11, splitDebugInlining: false, nameTableKind: None)"
+v-argument-symbol-results-20261011/host-final/twice-ir.log,419,observation,text,"!47 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-argument-symbol-results-20261011/host-final/twice-ir.log,420,observation,text,"!48 = distinct !DISubprogram(name: ""public_result"", scope: !3, file: !3, line: 20, type: !15, scopeLine: 20, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2)"
+v-argument-symbol-results-20261011/host-final/twice-ir.log,422,observation,text,"!50 = distinct !DISubprogram(name: ""mutable_result"", scope: !3, file: !3, line: 22, type: !15, scopeLine: 22, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2)"
+v-argument-symbol-results-20261011/host-final/twice-ir.log,460,observation,text,"!88 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !82, file: !3, line: 52, baseType: !9, size: 64, offset: 320)"
+v-argument-symbol-results-20261011/host-final/twice-ir.log,595,observation,text,"!223 = !DIBasicType(name: ""__ebpfos_symbol_result"", size: 32, encoding: DW_ATE_unsigned)"
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,.length,50
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[0].label,relative-source
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[0].argv.length,8
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[0].argv[0],clang-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[0].argv[1],-O2
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[0].argv[2],-g
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[0].argv[3],-emit-llvm
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[0].argv[4],-c
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[0].argv[5],results/v-argument-symbol-results-20261011/host-final/source.c
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[0].argv[6],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[0].argv[7],results/v-argument-symbol-results-20261011/host-final/relative.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[0].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[1].label,relative-lower
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[1].argv.length,3
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[1].argv[0],/workspaces/repository/.build/v-argument-results/finite
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[1].argv[1],results/v-argument-symbol-results-20261011/host-final/relative.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[1].argv[2],results/v-argument-symbol-results-20261011/host-final/relative-candidate.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[1].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[2].label,relative-ir
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[2].argv.length,4
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[2].argv[0],llvm-dis-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[2].argv[1],results/v-argument-symbol-results-20261011/host-final/relative-candidate.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[2].argv[2],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[2].argv[3],-
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[2].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[3].label,source
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[3].argv.length,9
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[3].argv[0],clang-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[3].argv[1],-fno-jump-tables
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[3].argv[2],-O2
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[3].argv[3],-g
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[3].argv[4],-emit-llvm
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[3].argv[5],-c
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[3].argv[6],results/v-argument-symbol-results-20261011/host-final/source.c
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[3].argv[7],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[3].argv[8],results/v-argument-symbol-results-20261011/host-final/source.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[3].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[4].label,lower
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[4].argv.length,3
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[4].argv[0],/workspaces/repository/.build/v-argument-results/finite
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[4].argv[1],results/v-argument-symbol-results-20261011/host-final/source.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[4].argv[2],results/v-argument-symbol-results-20261011/host-final/candidate.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[4].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[5].label,twice
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[5].argv.length,3
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[5].argv[0],/workspaces/repository/.build/v-argument-results/finite
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[5].argv[1],results/v-argument-symbol-results-20261011/host-final/candidate.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[5].argv[2],results/v-argument-symbol-results-20261011/host-final/twice.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[5].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[6].label,original-ir
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[6].argv.length,4
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[6].argv[0],llvm-dis-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[6].argv[1],results/v-argument-symbol-results-20261011/host-final/source.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[6].argv[2],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[6].argv[3],-
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[6].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[7].label,candidate-ir
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[7].argv.length,4
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[7].argv[0],llvm-dis-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[7].argv[1],results/v-argument-symbol-results-20261011/host-final/candidate.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[7].argv[2],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[7].argv[3],-
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[7].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[8].label,twice-ir
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[8].argv.length,4
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[8].argv[0],llvm-dis-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[8].argv[1],results/v-argument-symbol-results-20261011/host-final/twice.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[8].argv[2],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[8].argv[3],-
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[8].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[9].label,eligibility-source
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[9].argv.length,5
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[9].argv[0],opt-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[9].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[9].argv[2],results/v-argument-symbol-results-20261011/host-final/eligibility.ll
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[9].argv[3],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[9].argv[4],results/v-argument-symbol-results-20261011/host-final/eligibility.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[9].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[10].label,eligibility-lower
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[10].argv.length,3
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[10].argv[0],/workspaces/repository/.build/v-argument-results/finite
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[10].argv[1],results/v-argument-symbol-results-20261011/host-final/eligibility.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[10].argv[2],results/v-argument-symbol-results-20261011/host-final/eligibility-candidate.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[10].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[11].label,eligibility-ir
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[11].argv.length,4
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[11].argv[0],llvm-dis-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[11].argv[1],results/v-argument-symbol-results-20261011/host-final/eligibility-candidate.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[11].argv[2],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[11].argv[3],-
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[11].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[12].label,byval-verify
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[12].argv.length,5
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[12].argv[0],opt-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[12].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[12].argv[2],results/v-argument-symbol-results-20261011/host-final/byval.ll
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[12].argv[3],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[12].argv[4],results/v-argument-symbol-results-20261011/host-final/byval.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[12].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[13].label,byval-lower
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[13].argv.length,3
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[13].argv[0],/workspaces/repository/.build/v-argument-results/finite
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[13].argv[1],results/v-argument-symbol-results-20261011/host-final/byval.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[13].argv[2],results/v-argument-symbol-results-20261011/host-final/byval-candidate.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[13].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[14].label,byval-ir
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[14].argv.length,4
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[14].argv[0],llvm-dis-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[14].argv[1],results/v-argument-symbol-results-20261011/host-final/byval-candidate.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[14].argv[2],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[14].argv[3],-
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[14].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[15].label,baseline-build
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[15].argv.length,6
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[15].argv[0],clang-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[15].argv[1],-O2
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[15].argv[2],results/v-argument-symbol-results-20261011/host-final/host.c
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[15].argv[3],results/v-argument-symbol-results-20261011/host-final/source.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[15].argv[4],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[15].argv[5],results/v-argument-symbol-results-20261011/host-final/baseline
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[15].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[16].label,candidate-build
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[16].argv.length,6
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[16].argv[0],clang-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[16].argv[1],-O2
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[16].argv[2],results/v-argument-symbol-results-20261011/host-final/host.c
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[16].argv[3],results/v-argument-symbol-results-20261011/host-final/candidate.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[16].argv[4],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[16].argv[5],results/v-argument-symbol-results-20261011/host-final/candidate
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[16].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[17].label,baseline-execution
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[17].argv.length,1
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[17].argv[0],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/baseline
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[17].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[18].label,candidate-execution
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[18].argv.length,1
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[18].argv[0],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/candidate
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[18].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[19].label,prepare
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[19].argv.length,6
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[19].argv[0],/workspaces/repository/.build/v-argument-results/units
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[19].argv[1],--prepare
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[19].argv[2],--input
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[19].argv[3],results/v-argument-symbol-results-20261011/host-final/source.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[19].argv[4],--out
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[19].argv[5],results/v-argument-symbol-results-20261011/host-final/prepared
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[19].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[20].label,extract
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[20].argv.length,10
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[20].argv[0],/workspaces/repository/.build/v-argument-results/units
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[20].argv[1],--input
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[20].argv[2],results/v-argument-symbol-results-20261011/host-final/prepared/linked.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[20].argv[3],--out
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[20].argv[4],results/v-argument-symbol-results-20261011/host-final/units
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[20].argv[5],--select-function=chosen
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[20].argv[6],--select-function=one_past
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[20].argv[7],--select-function=chosen_mutable
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[20].argv[8],--select-function=chosen_argument
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[20].argv[9],--select-function=__v_scalar_driver
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[20].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[21].label,prepared-build
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[21].argv.length,6
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[21].argv[0],clang-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[21].argv[1],-O2
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[21].argv[2],results/v-argument-symbol-results-20261011/host-final/host.c
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[21].argv[3],results/v-argument-symbol-results-20261011/host-final/prepared/linked.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[21].argv[4],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[21].argv[5],results/v-argument-symbol-results-20261011/host-final/prepared-host
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[21].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[22].label,prepared-execution
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[22].argv.length,1
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[22].argv[0],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/prepared-host
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[22].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[23].label,__v_scalar_driver-unit-ir
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[23].argv.length,4
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[23].argv[0],llvm-dis-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[23].argv[1],results/v-argument-symbol-results-20261011/host-final/units/6.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[23].argv[2],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[23].argv[3],-
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[23].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[24].label,__v_scalar_driver-state-binding
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[24].argv.length,5
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[24].argv[0],opt-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[24].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[24].argv[2],results/v-argument-symbol-results-20261011/host-final/__v_scalar_driver-bound.ll
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[24].argv[3],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[24].argv[4],results/v-argument-symbol-results-20261011/host-final/units/6.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[24].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[25].label,one_past-unit-ir
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[25].argv.length,4
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[25].argv[0],llvm-dis-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[25].argv[1],results/v-argument-symbol-results-20261011/host-final/units/8.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[25].argv[2],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[25].argv[3],-
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[25].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[26].label,one_past-state-binding
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[26].argv.length,5
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[26].argv[0],opt-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[26].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[26].argv[2],results/v-argument-symbol-results-20261011/host-final/one_past-bound.ll
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[26].argv[3],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[26].argv[4],results/v-argument-symbol-results-20261011/host-final/units/8.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[26].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[27].label,chosen_argument-unit-ir
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[27].argv.length,4
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[27].argv[0],llvm-dis-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[27].argv[1],results/v-argument-symbol-results-20261011/host-final/units/10.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[27].argv[2],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[27].argv[3],-
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[27].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[28].label,chosen_argument-state-binding
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[28].argv.length,5
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[28].argv[0],opt-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[28].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[28].argv[2],results/v-argument-symbol-results-20261011/host-final/chosen_argument-bound.ll
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[28].argv[3],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[28].argv[4],results/v-argument-symbol-results-20261011/host-final/units/10.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[28].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[29].label,chosen-callee-ir
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[29].argv.length,4
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[29].argv[0],llvm-dis-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[29].argv[1],results/v-argument-symbol-results-20261011/host-final/units/7.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[29].argv[2],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[29].argv[3],-
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[29].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[30].label,chosen-matching-ir
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[30].argv.length,5
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[30].argv[0],opt-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[30].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[30].argv[2],results/v-argument-symbol-results-20261011/host-final/chosen-matching.ll
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[30].argv[3],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[30].argv[4],results/v-argument-symbol-results-20261011/host-final/chosen-matching.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[30].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[31].label,chosen-matching-link
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[31].argv.length,9
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[31].argv[0],/workspaces/repository/.build/v-finite-results/linker-current
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[31].argv[1],--members
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[31].argv[2],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/members
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[31].argv[3],--units
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[31].argv[4],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/index.tsv
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[31].argv[5],--out
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[31].argv[6],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/chosen-matching-linked.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[31].argv[7],--graph
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[31].argv[8],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[31].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[32].label,chosen-missing-ir
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[32].argv.length,5
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[32].argv[0],opt-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[32].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[32].argv[2],results/v-argument-symbol-results-20261011/host-final/chosen-missing.ll
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[32].argv[3],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[32].argv[4],results/v-argument-symbol-results-20261011/host-final/chosen-missing.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[32].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[33].label,chosen-missing-link
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[33].argv.length,9
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[33].argv[0],/workspaces/repository/.build/v-finite-results/linker-current
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[33].argv[1],--members
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[33].argv[2],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/members
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[33].argv[3],--units
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[33].argv[4],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/index.tsv
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[33].argv[5],--out
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[33].argv[6],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/chosen-missing-linked.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[33].argv[7],--graph
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[33].argv[8],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/chosen-missing-graph.tsv
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[33].rc,1
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[34].label,chosen-different-order-ir
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[34].argv.length,5
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[34].argv[0],opt-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[34].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[34].argv[2],results/v-argument-symbol-results-20261011/host-final/chosen-different-order.ll
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[34].argv[3],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[34].argv[4],results/v-argument-symbol-results-20261011/host-final/chosen-different-order.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[34].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[35].label,chosen-different-order-link
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[35].argv.length,9
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[35].argv[0],/workspaces/repository/.build/v-finite-results/linker-current
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[35].argv[1],--members
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[35].argv[2],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/members
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[35].argv[3],--units
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[35].argv[4],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/index.tsv
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[35].argv[5],--out
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[35].argv[6],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/chosen-different-order-linked.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[35].argv[7],--graph
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[35].argv[8],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/chosen-different-order-graph.tsv
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[35].rc,1
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[36].label,chosen_mutable-callee-ir
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[36].argv.length,4
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[36].argv[0],llvm-dis-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[36].argv[1],results/v-argument-symbol-results-20261011/host-final/units/9.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[36].argv[2],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[36].argv[3],-
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[36].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[37].label,chosen_mutable-matching-ir
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[37].argv.length,5
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[37].argv[0],opt-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[37].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[37].argv[2],results/v-argument-symbol-results-20261011/host-final/chosen_mutable-matching.ll
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[37].argv[3],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[37].argv[4],results/v-argument-symbol-results-20261011/host-final/chosen_mutable-matching.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[37].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[38].label,chosen_mutable-matching-link
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[38].argv.length,9
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[38].argv[0],/workspaces/repository/.build/v-finite-results/linker-current
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[38].argv[1],--members
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[38].argv[2],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/members
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[38].argv[3],--units
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[38].argv[4],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/index.tsv
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[38].argv[5],--out
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[38].argv[6],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-linked.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[38].argv[7],--graph
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[38].argv[8],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[38].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[39].label,chosen_mutable-missing-ir
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[39].argv.length,5
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[39].argv[0],opt-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[39].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[39].argv[2],results/v-argument-symbol-results-20261011/host-final/chosen_mutable-missing.ll
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[39].argv[3],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[39].argv[4],results/v-argument-symbol-results-20261011/host-final/chosen_mutable-missing.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[39].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[40].label,chosen_mutable-missing-link
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[40].argv.length,9
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[40].argv[0],/workspaces/repository/.build/v-finite-results/linker-current
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[40].argv[1],--members
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[40].argv[2],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/members
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[40].argv[3],--units
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[40].argv[4],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/index.tsv
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[40].argv[5],--out
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[40].argv[6],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/chosen_mutable-missing-linked.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[40].argv[7],--graph
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[40].argv[8],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/chosen_mutable-missing-graph.tsv
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[40].rc,1
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[41].label,chosen_mutable-different-order-ir
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[41].argv.length,5
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[41].argv[0],opt-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[41].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[41].argv[2],results/v-argument-symbol-results-20261011/host-final/chosen_mutable-different-order.ll
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[41].argv[3],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[41].argv[4],results/v-argument-symbol-results-20261011/host-final/chosen_mutable-different-order.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[41].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[42].label,chosen_mutable-different-order-link
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[42].argv.length,9
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[42].argv[0],/workspaces/repository/.build/v-finite-results/linker-current
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[42].argv[1],--members
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[42].argv[2],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/members
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[42].argv[3],--units
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[42].argv[4],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/index.tsv
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[42].argv[5],--out
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[42].argv[6],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/chosen_mutable-different-order-linked.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[42].argv[7],--graph
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[42].argv[8],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/chosen_mutable-different-order-graph.tsv
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[42].rc,1
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[43].label,chosen_argument-callee-ir
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[43].argv.length,4
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[43].argv[0],llvm-dis-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[43].argv[1],results/v-argument-symbol-results-20261011/host-final/units/10.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[43].argv[2],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[43].argv[3],-
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[43].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[44].label,chosen_argument-matching-ir
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[44].argv.length,5
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[44].argv[0],opt-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[44].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[44].argv[2],results/v-argument-symbol-results-20261011/host-final/chosen_argument-matching.ll
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[44].argv[3],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[44].argv[4],results/v-argument-symbol-results-20261011/host-final/chosen_argument-matching.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[44].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[45].label,chosen_argument-matching-link
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[45].argv.length,9
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[45].argv[0],/workspaces/repository/.build/v-finite-results/linker-current
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[45].argv[1],--members
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[45].argv[2],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/members
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[45].argv[3],--units
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[45].argv[4],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/index.tsv
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[45].argv[5],--out
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[45].argv[6],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/chosen_argument-matching-linked.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[45].argv[7],--graph
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[45].argv[8],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[45].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[46].label,chosen_argument-missing-ir
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[46].argv.length,5
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[46].argv[0],opt-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[46].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[46].argv[2],results/v-argument-symbol-results-20261011/host-final/chosen_argument-missing.ll
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[46].argv[3],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[46].argv[4],results/v-argument-symbol-results-20261011/host-final/chosen_argument-missing.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[46].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[47].label,chosen_argument-missing-link
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[47].argv.length,9
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[47].argv[0],/workspaces/repository/.build/v-finite-results/linker-current
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[47].argv[1],--members
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[47].argv[2],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/members
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[47].argv[3],--units
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[47].argv[4],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/index.tsv
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[47].argv[5],--out
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[47].argv[6],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/chosen_argument-missing-linked.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[47].argv[7],--graph
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[47].argv[8],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/chosen_argument-missing-graph.tsv
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[47].rc,1
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[48].label,chosen_argument-different-order-ir
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[48].argv.length,5
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[48].argv[0],opt-18
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[48].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[48].argv[2],results/v-argument-symbol-results-20261011/host-final/chosen_argument-different-order.ll
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[48].argv[3],-o
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[48].argv[4],results/v-argument-symbol-results-20261011/host-final/chosen_argument-different-order.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[48].rc,0
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[49].label,chosen_argument-different-order-link
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[49].argv.length,9
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[49].argv[0],/workspaces/repository/.build/v-finite-results/linker-current
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[49].argv[1],--members
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[49].argv[2],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/members
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[49].argv[3],--units
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[49].argv[4],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/index.tsv
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[49].argv[5],--out
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[49].argv[6],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/chosen_argument-different-order-linked.bc
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[49].argv[7],--graph
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[49].argv[8],/workspaces/repository/results/v-argument-symbol-results-20261011/host-final/chosen_argument-different-order-graph.tsv
+v-argument-symbol-results-20261011/host-final/commands.json,0,json,[49].rc,1
+v-argument-symbol-results-20261011/host-final/__v_scalar_driver-unit-ir.log,242,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-argument-symbol-results-20261011/host-final/__v_scalar_driver-unit-ir.log,284,observation,text,"!44 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !38, file: !3, line: 52, baseType: !5, size: 64, offset: 320)"
+v-argument-symbol-results-20261011/host-final/__v_scalar_driver-unit-ir.log,421,observation,text,"!181 = !DIBasicType(name: ""__ebpfos_symbol_result"", size: 32, encoding: DW_ATE_unsigned)"
+v-argument-symbol-results-20261011/host-final/chosen_mutable-missing-link.log,1,observation,text,component unit source type mismatch: chosen_mutable
+v-argument-symbol-results-20261011/host-final/byval-ir.log,283,observation,text,"ret i32 %symbol.result, !dbg !240"
+v-argument-symbol-results-20261011/host-final/byval-ir.log,292,observation,text,"ret i32 %symbol.result, !dbg !246"
+v-argument-symbol-results-20261011/host-final/byval-ir.log,317,observation,text,"ret i32 %symbol.result, !dbg !261"
+v-argument-symbol-results-20261011/host-final/byval-ir.log,356,observation,text,"ret i32 %symbol.result, !dbg !283"
+v-argument-symbol-results-20261011/host-final/byval-ir.log,374,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !11, splitDebugInlining: false, nameTableKind: None)"
+v-argument-symbol-results-20261011/host-final/byval-ir.log,419,observation,text,"!47 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-argument-symbol-results-20261011/host-final/byval-ir.log,420,observation,text,"!48 = distinct !DISubprogram(name: ""public_result"", scope: !3, file: !3, line: 20, type: !15, scopeLine: 20, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2)"
+v-argument-symbol-results-20261011/host-final/byval-ir.log,422,observation,text,"!50 = distinct !DISubprogram(name: ""mutable_result"", scope: !3, file: !3, line: 22, type: !15, scopeLine: 22, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2)"
+v-argument-symbol-results-20261011/host-final/byval-ir.log,460,observation,text,"!88 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !82, file: !3, line: 52, baseType: !9, size: 64, offset: 320)"
+v-argument-symbol-results-20261011/host-final/byval-ir.log,595,observation,text,"!223 = !DIBasicType(name: ""__ebpfos_symbol_result"", size: 32, encoding: DW_ATE_unsigned)"
+v-argument-symbol-results-20261011/host-final/one_past-unit-ir.log,14,observation,text,"ret i32 %symbol.result, !dbg !29"
+v-argument-symbol-results-20261011/host-final/one_past-unit-ir.log,28,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-argument-symbol-results-20261011/host-final/one_past-unit-ir.log,45,observation,text,"!19 = !DIBasicType(name: ""__ebpfos_symbol_result"", size: 32, encoding: DW_ATE_unsigned)"
+v-argument-symbol-results-20261011/host-final/lower.log,1,observation,text,changed=FINITE_SYMBOL_RESULT_ABI chosen choices=4
+v-argument-symbol-results-20261011/host-final/lower.log,1,field,changed,FINITE_SYMBOL_RESULT_ABI
+v-argument-symbol-results-20261011/host-final/lower.log,1,field,choices,4
+v-argument-symbol-results-20261011/host-final/lower.log,2,observation,text,FINITE_SYMBOL_RESULT_ABI one_past choices=2
+v-argument-symbol-results-20261011/host-final/lower.log,2,field,choices,2
+v-argument-symbol-results-20261011/host-final/lower.log,3,observation,text,FINITE_SYMBOL_RESULT_ABI chosen_mutable choices=4
+v-argument-symbol-results-20261011/host-final/lower.log,3,field,choices,4
+v-argument-symbol-results-20261011/host-final/lower.log,4,observation,text,FINITE_SYMBOL_RESULT_ABI chosen_argument choices=4
+v-argument-symbol-results-20261011/host-final/lower.log,4,field,choices,4
+v-argument-symbol-results-20261011/host-final/relative-ir.log,296,observation,text,"ret i32 %symbol.result, !dbg !254"
+v-argument-symbol-results-20261011/host-final/relative-ir.log,335,observation,text,"ret i32 %symbol.result, !dbg !276"
+v-argument-symbol-results-20261011/host-final/relative-ir.log,353,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !11, splitDebugInlining: false, nameTableKind: None)"
+v-argument-symbol-results-20261011/host-final/relative-ir.log,398,observation,text,"!47 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-argument-symbol-results-20261011/host-final/relative-ir.log,399,observation,text,"!48 = distinct !DISubprogram(name: ""public_result"", scope: !3, file: !3, line: 20, type: !15, scopeLine: 20, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2)"
+v-argument-symbol-results-20261011/host-final/relative-ir.log,401,observation,text,"!50 = distinct !DISubprogram(name: ""mutable_result"", scope: !3, file: !3, line: 22, type: !15, scopeLine: 22, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2)"
+v-argument-symbol-results-20261011/host-final/relative-ir.log,439,observation,text,"!88 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !82, file: !3, line: 52, baseType: !9, size: 64, offset: 320)"
+v-argument-symbol-results-20261011/host-final/relative-ir.log,599,observation,text,"!248 = !DIBasicType(name: ""__ebpfos_symbol_result"", size: 32, encoding: DW_ATE_unsigned)"
+v-argument-symbol-results-20261011/host-final/chosen_mutable-callee-ir.log,31,observation,text,"ret i32 %symbol.result, !dbg !38"
+v-argument-symbol-results-20261011/host-final/chosen_mutable-callee-ir.log,45,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-argument-symbol-results-20261011/host-final/chosen_mutable-callee-ir.log,65,observation,text,"!22 = !DIBasicType(name: ""__ebpfos_symbol_result"", size: 32, encoding: DW_ATE_unsigned)"
+v-argument-symbol-results-20261011/host-final/byval-lower.log,1,observation,text,changed=FINITE_SYMBOL_RESULT_ABI chosen choices=4
+v-argument-symbol-results-20261011/host-final/byval-lower.log,1,field,changed,FINITE_SYMBOL_RESULT_ABI
+v-argument-symbol-results-20261011/host-final/byval-lower.log,1,field,choices,4
+v-argument-symbol-results-20261011/host-final/byval-lower.log,2,observation,text,FINITE_SYMBOL_RESULT_ABI one_past choices=2
+v-argument-symbol-results-20261011/host-final/byval-lower.log,2,field,choices,2
+v-argument-symbol-results-20261011/host-final/byval-lower.log,3,observation,text,FINITE_SYMBOL_RESULT_ABI chosen_mutable choices=4
+v-argument-symbol-results-20261011/host-final/byval-lower.log,3,field,choices,4
+v-argument-symbol-results-20261011/host-final/byval-lower.log,4,observation,text,FINITE_SYMBOL_RESULT_ABI chosen_argument choices=4
+v-argument-symbol-results-20261011/host-final/byval-lower.log,4,field,choices,4
+v-argument-symbol-results-20261011/host-final/chosen-missing-link.log,1,observation,text,component unit source type mismatch: chosen
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,rows,5
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,columns.length,3
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,columns[0],caller
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,columns[1],callee
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,columns[2],kind
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,malformed_rows,0
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,header_recognized,true
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,preface.length,0
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,schema_known,true
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,schema_source,named header
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,counts.kind.compiled_direct,5
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,outcomes.length,0
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,small_rows.length,5
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,small_rows[0].length,3
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,small_rows[0][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,small_rows[0][1],chosen
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,small_rows[0][2],compiled_direct
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,small_rows[1].length,3
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,small_rows[1][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,small_rows[1][1],chosen_mutable
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,small_rows[1][2],compiled_direct
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,small_rows[2].length,3
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,small_rows[2][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,small_rows[2][1],chosen_argument
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,small_rows[2][2],compiled_direct
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,small_rows[3].length,3
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,small_rows[3][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,small_rows[3][1],one_past
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,small_rows[3][2],compiled_direct
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,small_rows[4].length,3
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,small_rows[4][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,small_rows[4][1],one_past
+v-argument-symbol-results-20261011/host-final/chosen_argument-matching-graph.tsv,0,json,small_rows[4][2],compiled_direct
+v-argument-symbol-results-20261011/host-final/candidate-ir.log,283,observation,text,"ret i32 %symbol.result, !dbg !240"
+v-argument-symbol-results-20261011/host-final/candidate-ir.log,292,observation,text,"ret i32 %symbol.result, !dbg !246"
+v-argument-symbol-results-20261011/host-final/candidate-ir.log,317,observation,text,"ret i32 %symbol.result, !dbg !261"
+v-argument-symbol-results-20261011/host-final/candidate-ir.log,356,observation,text,"ret i32 %symbol.result, !dbg !283"
+v-argument-symbol-results-20261011/host-final/candidate-ir.log,374,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !11, splitDebugInlining: false, nameTableKind: None)"
+v-argument-symbol-results-20261011/host-final/candidate-ir.log,419,observation,text,"!47 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-argument-symbol-results-20261011/host-final/candidate-ir.log,420,observation,text,"!48 = distinct !DISubprogram(name: ""public_result"", scope: !3, file: !3, line: 20, type: !15, scopeLine: 20, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2)"
+v-argument-symbol-results-20261011/host-final/candidate-ir.log,422,observation,text,"!50 = distinct !DISubprogram(name: ""mutable_result"", scope: !3, file: !3, line: 22, type: !15, scopeLine: 22, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2)"
+v-argument-symbol-results-20261011/host-final/candidate-ir.log,460,observation,text,"!88 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !82, file: !3, line: 52, baseType: !9, size: 64, offset: 320)"
+v-argument-symbol-results-20261011/host-final/candidate-ir.log,595,observation,text,"!223 = !DIBasicType(name: ""__ebpfos_symbol_result"", size: 32, encoding: DW_ATE_unsigned)"
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,rows,5
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,columns.length,3
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,columns[0],caller
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,columns[1],callee
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,columns[2],kind
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,malformed_rows,0
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,header_recognized,true
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,preface.length,0
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,schema_known,true
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,schema_source,named header
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,counts.kind.compiled_direct,5
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,outcomes.length,0
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,small_rows.length,5
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,small_rows[0].length,3
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,small_rows[0][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,small_rows[0][1],chosen
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,small_rows[0][2],compiled_direct
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,small_rows[1].length,3
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,small_rows[1][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,small_rows[1][1],chosen_mutable
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,small_rows[1][2],compiled_direct
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,small_rows[2].length,3
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,small_rows[2][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,small_rows[2][1],chosen_argument
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,small_rows[2][2],compiled_direct
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,small_rows[3].length,3
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,small_rows[3][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,small_rows[3][1],one_past
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,small_rows[3][2],compiled_direct
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,small_rows[4].length,3
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,small_rows[4][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,small_rows[4][1],one_past
+v-argument-symbol-results-20261011/host-final/chosen-matching-graph.tsv,0,json,small_rows[4][2],compiled_direct
+v-argument-symbol-results-20261011/host-final/original-ir.log,345,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !11, splitDebugInlining: false, nameTableKind: None)"
+v-argument-symbol-results-20261011/host-final/original-ir.log,390,observation,text,"!47 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-argument-symbol-results-20261011/host-final/original-ir.log,391,observation,text,"!48 = distinct !DISubprogram(name: ""public_result"", scope: !3, file: !3, line: 20, type: !15, scopeLine: 20, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2)"
+v-argument-symbol-results-20261011/host-final/original-ir.log,393,observation,text,"!50 = distinct !DISubprogram(name: ""mutable_result"", scope: !3, file: !3, line: 22, type: !15, scopeLine: 22, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2)"
+v-argument-symbol-results-20261011/host-final/original-ir.log,431,observation,text,"!88 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !82, file: !3, line: 52, baseType: !9, size: 64, offset: 320)"
+v-argument-symbol-results-20261011/host-final/eligibility-ir.log,283,observation,text,"ret i32 %symbol.result, !dbg !247"
+v-argument-symbol-results-20261011/host-final/eligibility-ir.log,292,observation,text,"ret i32 %symbol.result, !dbg !253"
+v-argument-symbol-results-20261011/host-final/eligibility-ir.log,317,observation,text,"ret i32 %symbol.result, !dbg !268"
+v-argument-symbol-results-20261011/host-final/eligibility-ir.log,356,observation,text,"ret i32 %symbol.result, !dbg !290"
+v-argument-symbol-results-20261011/host-final/eligibility-ir.log,376,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !11, splitDebugInlining: false, nameTableKind: None)"
+v-argument-symbol-results-20261011/host-final/eligibility-ir.log,421,observation,text,"!47 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-argument-symbol-results-20261011/host-final/eligibility-ir.log,422,observation,text,"!48 = distinct !DISubprogram(name: ""public_result"", scope: !3, file: !3, line: 20, type: !15, scopeLine: 20, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2)"
+v-argument-symbol-results-20261011/host-final/eligibility-ir.log,453,observation,text,"!79 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !73, file: !3, line: 52, baseType: !9, size: 64, offset: 320)"
+v-argument-symbol-results-20261011/host-final/eligibility-ir.log,585,observation,text,"!211 = distinct !DISubprogram(name: ""mutable_result"", scope: !3, file: !3, line: 22, type: !212, scopeLine: 22, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !215)"
+v-argument-symbol-results-20261011/host-final/eligibility-ir.log,588,observation,text,"!214 = !DIBasicType(name: ""__ebpfos_symbol_result"", size: 32, encoding: DW_ATE_unsigned)"
+v-argument-symbol-results-20261011/host-final/chosen-callee-ir.log,37,observation,text,"ret i32 %symbol.result, !dbg !54"
+v-argument-symbol-results-20261011/host-final/chosen-callee-ir.log,51,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-argument-symbol-results-20261011/host-final/chosen-callee-ir.log,78,observation,text,"!29 = !DIBasicType(name: ""__ebpfos_symbol_result"", size: 32, encoding: DW_ATE_unsigned)"
+v-argument-symbol-results-20261011/host-final/chosen_argument-missing-link.log,1,observation,text,component unit source type mismatch: chosen_argument
+v-argument-symbol-results-20261011/host-final/chosen_argument-different-order-link.log,1,observation,text,component unit source type mismatch: chosen_argument
+v-argument-symbol-results-20261011/host-final/prepare.log,1,observation,text,IMPLICIT_INTEGER_RESULT_ABI functions=0
+v-argument-symbol-results-20261011/host-final/prepare.log,1,field,functions,0
+v-argument-symbol-results-20261011/host-final/prepare.log,6,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-argument-symbol-results-20261011/host-final/prepare.log,6,field,functions,0
+v-argument-symbol-results-20261011/host-final/prepare.log,7,observation,text,FINITE_SYMBOL_RESULT_CONTRACTS functions=FINITE_SYMBOL_RESULT_ABI chosen choices=4
+v-argument-symbol-results-20261011/host-final/prepare.log,7,field,functions,FINITE_SYMBOL_RESULT_ABI
+v-argument-symbol-results-20261011/host-final/prepare.log,7,field,choices,4
+v-argument-symbol-results-20261011/host-final/prepare.log,8,observation,text,FINITE_SYMBOL_RESULT_ABI one_past choices=2
+v-argument-symbol-results-20261011/host-final/prepare.log,8,field,choices,2
+v-argument-symbol-results-20261011/host-final/prepare.log,9,observation,text,FINITE_SYMBOL_RESULT_ABI chosen_mutable choices=4
+v-argument-symbol-results-20261011/host-final/prepare.log,9,field,choices,4
+v-argument-symbol-results-20261011/host-final/prepare.log,10,observation,text,FINITE_SYMBOL_RESULT_ABI chosen_argument choices=4
+v-argument-symbol-results-20261011/host-final/prepare.log,10,field,choices,4
+v-argument-symbol-results-20261011/host-final/chosen_argument-unit-ir.log,45,observation,text,"ret i32 %symbol.result, !dbg !47"
+v-argument-symbol-results-20261011/host-final/chosen_argument-unit-ir.log,59,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-argument-symbol-results-20261011/host-final/chosen_argument-unit-ir.log,79,observation,text,"!22 = !DIBasicType(name: ""__ebpfos_symbol_result"", size: 32, encoding: DW_ATE_unsigned)"
+v-argument-symbol-results-20261011/host-final/chosen_argument-callee-ir.log,45,observation,text,"ret i32 %symbol.result, !dbg !47"
+v-argument-symbol-results-20261011/host-final/chosen_argument-callee-ir.log,59,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-argument-symbol-results-20261011/host-final/chosen_argument-callee-ir.log,79,observation,text,"!22 = !DIBasicType(name: ""__ebpfos_symbol_result"", size: 32, encoding: DW_ATE_unsigned)"
+v-argument-symbol-results-20261011/host-final/summary.json,0,json,host_pairs,8192
+v-argument-symbol-results-20261011/host-final/summary.json,0,json,mismatches,0
+v-argument-symbol-results-20261011/host-final/summary.json,0,json,lowered,4
+v-argument-symbol-results-20261011/host-final/summary.json,0,json,public_c_results_unchanged,6
+v-argument-symbol-results-20261011/host-final/summary.json,0,json,private_graph_exclusions,3
+v-argument-symbol-results-20261011/host-final/summary.json,0,json,forced_fast_mutable_lowered,true
+v-argument-symbol-results-20261011/host-final/summary.json,0,json,source_effects_preserved,true
+v-argument-symbol-results-20261011/host-final/summary.json,0,json,null_and_identity,true
+v-argument-symbol-results-20261011/host-final/summary.json,0,json,one_past_identity,true
+v-argument-symbol-results-20261011/host-final/summary.json,0,json,mutable_contents_and_writes,true
+v-argument-symbol-results-20261011/host-final/summary.json,0,json,argument_identity_null_aliasing,true
+v-argument-symbol-results-20261011/host-final/summary.json,0,json,byval_argument_excluded,true
+v-argument-symbol-results-20261011/host-final/summary.json,0,json,idempotent,true
+v-argument-symbol-results-20261011/host-final/summary.json,0,json,unit_link_checks,true
+v-argument-symbol-results-20261011/host-final/summary.json,0,json,kvm_execution,false
+v-argument-symbol-results-20261011/host-final/eligibility-lower.log,1,observation,text,changed=FINITE_SYMBOL_RESULT_ABI mutable_result choices=1
+v-argument-symbol-results-20261011/host-final/eligibility-lower.log,1,field,changed,FINITE_SYMBOL_RESULT_ABI
+v-argument-symbol-results-20261011/host-final/eligibility-lower.log,1,field,choices,1
+v-argument-symbol-results-20261011/host-final/eligibility-lower.log,2,observation,text,FINITE_SYMBOL_RESULT_ABI incoming choices=1
+v-argument-symbol-results-20261011/host-final/eligibility-lower.log,2,field,choices,1
+v-argument-symbol-results-20261011/host-final/eligibility-lower.log,3,observation,text,FINITE_SYMBOL_RESULT_ABI chosen choices=4
+v-argument-symbol-results-20261011/host-final/eligibility-lower.log,3,field,choices,4
+v-argument-symbol-results-20261011/host-final/eligibility-lower.log,4,observation,text,FINITE_SYMBOL_RESULT_ABI one_past choices=2
+v-argument-symbol-results-20261011/host-final/eligibility-lower.log,4,field,choices,2
+v-argument-symbol-results-20261011/host-final/eligibility-lower.log,5,observation,text,FINITE_SYMBOL_RESULT_ABI chosen_mutable choices=4
+v-argument-symbol-results-20261011/host-final/eligibility-lower.log,5,field,choices,4
+v-argument-symbol-results-20261011/host-final/eligibility-lower.log,6,observation,text,FINITE_SYMBOL_RESULT_ABI chosen_argument choices=4
+v-argument-symbol-results-20261011/host-final/eligibility-lower.log,6,field,choices,4
+v-argument-symbol-results-20261011/host-final/relative-lower.log,1,observation,text,changed=FINITE_SYMBOL_RESULT_ABI one_past choices=2
+v-argument-symbol-results-20261011/host-final/relative-lower.log,1,field,changed,FINITE_SYMBOL_RESULT_ABI
+v-argument-symbol-results-20261011/host-final/relative-lower.log,1,field,choices,2
+v-argument-symbol-results-20261011/host-final/relative-lower.log,2,observation,text,FINITE_SYMBOL_RESULT_ABI chosen_argument choices=4
+v-argument-symbol-results-20261011/host-final/relative-lower.log,2,field,choices,4
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,rows,5
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,columns.length,3
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,columns[0],caller
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,columns[1],callee
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,columns[2],kind
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,malformed_rows,0
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,header_recognized,true
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,preface.length,0
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,schema_known,true
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,schema_source,named header
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,counts.kind.compiled_direct,5
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,outcomes.length,0
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,small_rows.length,5
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,small_rows[0].length,3
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,small_rows[0][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,small_rows[0][1],chosen
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,small_rows[0][2],compiled_direct
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,small_rows[1].length,3
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,small_rows[1][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,small_rows[1][1],chosen_mutable
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,small_rows[1][2],compiled_direct
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,small_rows[2].length,3
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,small_rows[2][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,small_rows[2][1],chosen_argument
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,small_rows[2][2],compiled_direct
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,small_rows[3].length,3
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,small_rows[3][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,small_rows[3][1],one_past
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,small_rows[3][2],compiled_direct
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,small_rows[4].length,3
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,small_rows[4][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,small_rows[4][1],one_past
+v-argument-symbol-results-20261011/host-final/chosen_mutable-matching-graph.tsv,0,json,small_rows[4][2],compiled_direct
+v-argument-symbol-results-20261011/host-final/chosen_mutable-different-order-link.log,1,observation,text,component unit source type mismatch: chosen_mutable
+v-argument-symbol-results-20261011/host-final/chosen-different-order-link.log,1,observation,text,component unit source type mismatch: chosen
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,rows,5
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,columns.length,2
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,columns[0],function
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,columns[1],unit
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,malformed_rows,0
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,header_recognized,true
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,preface.length,0
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,schema_known,true
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,schema_source,named header
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,outcomes.length,0
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,small_rows.length,5
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,small_rows[0].length,2
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,small_rows[0][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,small_rows[0][1],units/6.bc
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,small_rows[1].length,2
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,small_rows[1][0],chosen
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,small_rows[1][1],units/7.bc
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,small_rows[2].length,2
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,small_rows[2][0],one_past
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,small_rows[2][1],units/8.bc
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,small_rows[3].length,2
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,small_rows[3][0],chosen_mutable
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,small_rows[3][1],units/9.bc
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,small_rows[4].length,2
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,small_rows[4][0],chosen_argument
+v-argument-symbol-results-20261011/host-final/index.tsv,0,json,small_rows[4][1],chosen_argument-different-order.bc
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,rows,5
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,columns.length,5
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,columns[0],id
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,columns[1],function
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,columns[2],callees
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,columns[3],indirect
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,columns[4],assembly
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,malformed_rows,0
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,header_recognized,true
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,preface.length,0
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,schema_known,true
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,schema_source,named header
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,outcomes.length,0
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows.length,5
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[0].length,5
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[0][0],6
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[0][1],__v_scalar_driver
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[0][2],"chosen,chosen_argument,chosen_mutable,one_past"
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[0][3],0
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[0][4],0
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[1].length,5
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[1][0],7
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[1][1],chosen
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[1][2],
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[1][3],0
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[1][4],0
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[2].length,5
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[2][0],8
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[2][1],one_past
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[2][2],
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[2][3],0
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[2][4],0
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[3].length,5
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[3][0],9
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[3][1],chosen_mutable
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[3][2],
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[3][3],0
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[3][4],0
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[4].length,5
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[4][0],10
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[4][1],chosen_argument
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[4][2],
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[4][3],0
+v-argument-symbol-results-20261011/host-final/units/functions-0.tsv,0,json,small_rows[4][4],0
+v-argument-symbol-results-20261011/differential/bpf-kvm.log,13,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-argument-symbol-results-20261011/differential/bpf-kvm.log,14,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-argument-symbol-results-20261011/differential/bpf-kvm.log,15,observation,text,libbpf: failed to load object '/program.o'
+v-argument-symbol-results-20261011/differential/commands.json,0,json,.length,12
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[0].label,native-source
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[0].argv.length,4
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[0].argv[0],opt-18
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[0].argv[1],-passes=verify
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-argument-results/differential/native.bc
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[0].argv[3],-disable-output
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[0].returncode,0
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[1].label,bpf-source
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[1].argv.length,4
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[1].argv[0],opt-18
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[1].argv[1],-passes=verify
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-argument-results/differential/bpf.bc
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[1].argv[3],-disable-output
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[1].returncode,0
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[2].label,build-export-driver
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[2].argv.length,15
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[2].argv[0],clang++-18
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[2].argv[1],-I/usr/lib/llvm-18/include
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[2].argv[2],-std=c++17
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[2].argv[3],-fno-exceptions
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[2].argv[4],-funwind-tables
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[2].argv[5],-D_GNU_SOURCE
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[2].argv[6],-D__STDC_CONSTANT_MACROS
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[2].argv[7],-D__STDC_FORMAT_MACROS
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[2].argv[8],-D__STDC_LIMIT_MACROS
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[2].argv[9],-O2
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[2].argv[10],/workspaces/repository/tools/componentizer/whole_kernel/scalar_test_driver.cpp
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[2].argv[11],-L/usr/lib/llvm-18/lib
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[2].argv[12],-lLLVM-18
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[2].argv[13],-o
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[2].argv[14],/workspaces/repository/.build/v-argument-results/differential/driver
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[2].returncode,0
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[3].label,bpf-export-test-helper
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[3].argv.length,8
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[3].argv[0],/workspaces/repository/.build/v-argument-results/differential/driver
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[3].argv[1],--export-only
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[3].argv[2],--input
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[3].argv[3],/workspaces/repository/.build/v-argument-results/differential/bpf.bc
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[3].argv[4],--entry
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[3].argv[5],chosen_argument
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[3].argv[6],--out
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-argument-results/differential/export.bc
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[3].returncode,0
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[4].label,bpf-argument-types
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[4].argv.length,7
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[4].argv[0],opt-18
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[4].argv[1],-load-pass-plugin
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[4].argv[2],/workspaces/repository/.build/v-hidden-result/types-candidate.so
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[4].argv[3],"-passes=ebpfos-btf-call-types,verify"
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/v-argument-results/differential/export.bc
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[4].argv[5],-o
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[4].argv[6],/workspaces/repository/.build/v-argument-results/differential/argument-types.bc
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[4].returncode,0
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[5].label,bpf-register-abi
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[5].argv.length,8
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[5].argv[0],opt-18
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[5].argv[1],-mtriple=bpf
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[5].argv[2],-load-pass-plugin
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[5].argv[3],/workspaces/repository/.build/v-hidden-result/abi.so
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[5].argv[4],"-passes=ebpfos-abi-debug,verify"
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[5].argv[5],/workspaces/repository/.build/v-argument-results/differential/argument-types.bc
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[5].argv[6],-o
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[5].argv[7],/workspaces/repository/.build/v-argument-results/differential/register-abi.bc
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[5].returncode,0
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[6].label,bpf-export-linkage
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[6].argv.length,8
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[6].argv[0],opt-18
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[6].argv[1],-mtriple=bpf
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[6].argv[2],-load-pass-plugin
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[6].argv[3],/workspaces/repository/.build/v-hidden-result/subprograms.so
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[6].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-argument-results/differential/register-abi.bc
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[6].argv[6],-o
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-argument-results/differential/fixed.bc
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[6].returncode,0
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[7].label,bpf-object
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[7].argv.length,7
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[7].argv[0],llc-18
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[7].argv[1],-mtriple=bpf
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[7].argv[2],-mcpu=v3
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[7].argv[3],-filetype=obj
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[7].argv[4],/workspaces/repository/.build/v-argument-results/differential/fixed.bc
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[7].argv[5],-o
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[7].argv[6],/workspaces/repository/.build/v-argument-results/differential/program.o
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[7].returncode,0
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[8].label,native-runner
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[8].argv.length,8
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[8].argv[0],clang-18
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[8].argv[1],-O2
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[8].argv[2],-static
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[8].argv[3],-DNATIVE_ORACLE
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[8].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[8].argv[5],/workspaces/repository/.build/v-argument-results/differential/native.bc
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[8].argv[6],-o
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[8].argv[7],/workspaces/repository/.build/v-argument-results/differential/native
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[8].returncode,0
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[9].label,bpf-runner
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[9].argv.length,14
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[9].argv[0],clang-18
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[9].argv[1],-O2
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[9].argv[2],-static
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[9].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[9].argv[4],-I
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[9].argv[5],/workspaces/repository/kernel/tools/lib
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[9].argv[6],-I
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[9].argv[7],/workspaces/repository/kernel/tools/include
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[9].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[9].argv[9],-lelf
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[9].argv[10],-lz
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[9].argv[11],-lzstd
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[9].argv[12],-o
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[9].argv[13],/workspaces/repository/.build/v-argument-results/differential/bpf
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[9].returncode,0
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[10].label,native-kvm
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[10].argv.length,16
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[10].argv[0],qemu-system-x86_64
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[10].argv[1],-enable-kvm
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[10].argv[2],-cpu
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[10].argv[3],host
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[10].argv[4],-smp
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[10].argv[5],4
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[10].argv[6],-m
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[10].argv[7],1024
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[10].argv[8],-kernel
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[10].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[10].argv[10],-initrd
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[10].argv[11],/workspaces/repository/.build/v-argument-results/differential/native-initramfs.gz
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[10].argv[12],-append
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[10].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[10].argv[14],-nographic
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[10].argv[15],-no-reboot
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[10].returncode,0
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[10].stopped_after_marker,true
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[11].label,bpf-kvm
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[11].argv.length,16
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[11].argv[0],qemu-system-x86_64
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[11].argv[1],-enable-kvm
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[11].argv[2],-cpu
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[11].argv[3],host
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[11].argv[4],-smp
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[11].argv[5],4
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[11].argv[6],-m
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[11].argv[7],1024
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[11].argv[8],-kernel
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[11].argv[9],/workspaces/repository/.build/wk-typed-store-abcf8e9b6/image/arch/x86/boot/bzImage
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[11].argv[10],-initrd
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[11].argv[11],/workspaces/repository/.build/v-argument-results/differential/bpf-initramfs.gz
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[11].argv[12],-append
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[11].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[11].argv[14],-nographic
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[11].argv[15],-no-reboot
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[11].returncode,0
+v-argument-symbol-results-20261011/differential/commands.json,0,json,[11].stopped_after_marker,true
+v-argument-symbol-results-20261011/differential/bpf-register-abi.log,1,observation,text,pointer_result_abi public_result
+v-argument-symbol-results-20261011/differential/bpf-register-abi.log,2,observation,text,pointer_result_abi mutable_result
+v-argument-symbol-results-20261011/differential/bpf-register-abi.log,3,observation,text,pointer_result_abi incoming
+v-argument-symbol-results-20261011/differential/bpf-register-abi.log,4,observation,text,pointer_result_abi dynamic
+v-argument-symbol-results-20261011/differential/bpf-register-abi.log,5,observation,text,pointer_result_abi integer_address
+v-argument-symbol-results-20261011/differential/bpf-register-abi.log,6,observation,text,pointer_result_abi escaped
+v-argument-symbol-results-20261011/differential/stock-verifier.log,1051,observation,text,R9 bitwise operator &= on pointer prohibited
+v-argument-symbol-results-20261011/differential/stock-verifier.log,1052,observation,text,processed 95 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,.length,4
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[0].arm,baseline
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[0].argv.length,9
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[0].argv[0],opt-18
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[0].argv[1],-load-pass-plugin=.build/v-finite-results/assembly.so
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[0].argv[2],-load-pass-plugin=.build/v-hidden-result/types-candidate.so
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[0].argv[3],-load-pass-plugin=.build/v-hidden-result/abi.so
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[0].argv[4],-load-pass-plugin=.build/v-hidden-result/subprograms.so
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[0].argv[5],"-passes=p-x86-lower,default<O2>,ebpfos-btf-call-types,ebpfos-abi-debug,ebpfos-component-subprograms,verify"
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[0].argv[6],results/v-argument-symbol-results-20261011/scoped/baseline.bc
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[0].argv[7],-o
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[0].argv[8],results/v-argument-symbol-results-20261011/scoped/baseline-fixed.bc
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[0].rc,0
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[1].arm,baseline
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[1].argv.length,7
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[1].argv[0],llc-18
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[1].argv[1],-mtriple=bpf
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[1].argv[2],-mcpu=v3
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[1].argv[3],-filetype=obj
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[1].argv[4],results/v-argument-symbol-results-20261011/scoped/baseline-fixed.bc
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[1].argv[5],-o
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[1].argv[6],results/v-argument-symbol-results-20261011/scoped/baseline.o
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[1].rc,0
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[2].arm,candidate
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[2].argv.length,9
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[2].argv[0],opt-18
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[2].argv[1],-load-pass-plugin=.build/v-finite-results/assembly.so
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[2].argv[2],-load-pass-plugin=.build/v-hidden-result/types-candidate.so
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[2].argv[3],-load-pass-plugin=.build/v-hidden-result/abi.so
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[2].argv[4],-load-pass-plugin=.build/v-hidden-result/subprograms.so
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[2].argv[5],"-passes=p-x86-lower,default<O2>,ebpfos-btf-call-types,ebpfos-abi-debug,ebpfos-component-subprograms,verify"
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[2].argv[6],results/v-argument-symbol-results-20261011/scoped/candidate.bc
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[2].argv[7],-o
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[2].argv[8],results/v-argument-symbol-results-20261011/scoped/candidate-fixed.bc
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[2].rc,0
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[3].arm,candidate
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[3].argv.length,7
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[3].argv[0],llc-18
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[3].argv[2],-mcpu=v3
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[3].argv[3],-filetype=obj
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[3].argv[4],results/v-argument-symbol-results-20261011/scoped/candidate-fixed.bc
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[3].argv[5],-o
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[3].argv[6],results/v-argument-symbol-results-20261011/scoped/candidate.o
+v-argument-symbol-results-20261011/scoped/commands.json,0,json,[3].rc,0
+v-argument-symbol-results-20261011/scoped/baseline-opt.log,3,observation,text,pointer_result_abi scalar_reg_for_stack
+v-argument-symbol-results-20261011/scoped/candidate.log,1,observation,text,changed=FINITE_SYMBOL_RESULT_ABI scalar_reg_for_stack choices=3
+v-argument-symbol-results-20261011/scoped/candidate.log,1,field,changed,FINITE_SYMBOL_RESULT_ABI
+v-argument-symbol-results-20261011/scoped/candidate.log,1,field,choices,3
+v-argument-symbol-results-20261011/host/twice-ir.log,283,observation,text,"ret i32 %symbol.result, !dbg !240"
+v-argument-symbol-results-20261011/host/twice-ir.log,292,observation,text,"ret i32 %symbol.result, !dbg !246"
+v-argument-symbol-results-20261011/host/twice-ir.log,317,observation,text,"ret i32 %symbol.result, !dbg !261"
+v-argument-symbol-results-20261011/host/twice-ir.log,356,observation,text,"ret i32 %symbol.result, !dbg !283"
+v-argument-symbol-results-20261011/host/twice-ir.log,374,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !11, splitDebugInlining: false, nameTableKind: None)"
+v-argument-symbol-results-20261011/host/twice-ir.log,419,observation,text,"!47 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-argument-symbol-results-20261011/host/twice-ir.log,420,observation,text,"!48 = distinct !DISubprogram(name: ""public_result"", scope: !3, file: !3, line: 20, type: !15, scopeLine: 20, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2)"
+v-argument-symbol-results-20261011/host/twice-ir.log,422,observation,text,"!50 = distinct !DISubprogram(name: ""mutable_result"", scope: !3, file: !3, line: 22, type: !15, scopeLine: 22, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2)"
+v-argument-symbol-results-20261011/host/twice-ir.log,460,observation,text,"!88 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !82, file: !3, line: 52, baseType: !9, size: 64, offset: 320)"
+v-argument-symbol-results-20261011/host/twice-ir.log,595,observation,text,"!223 = !DIBasicType(name: ""__ebpfos_symbol_result"", size: 32, encoding: DW_ATE_unsigned)"
+v-argument-symbol-results-20261011/host/commands.json,0,json,.length,45
+v-argument-symbol-results-20261011/host/commands.json,0,json,[0].label,relative-source
+v-argument-symbol-results-20261011/host/commands.json,0,json,[0].argv.length,8
+v-argument-symbol-results-20261011/host/commands.json,0,json,[0].argv[0],clang-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[0].argv[1],-O2
+v-argument-symbol-results-20261011/host/commands.json,0,json,[0].argv[2],-g
+v-argument-symbol-results-20261011/host/commands.json,0,json,[0].argv[3],-emit-llvm
+v-argument-symbol-results-20261011/host/commands.json,0,json,[0].argv[4],-c
+v-argument-symbol-results-20261011/host/commands.json,0,json,[0].argv[5],results/v-argument-symbol-results-20261011/host/source.c
+v-argument-symbol-results-20261011/host/commands.json,0,json,[0].argv[6],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[0].argv[7],results/v-argument-symbol-results-20261011/host/relative.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[0].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[1].label,relative-lower
+v-argument-symbol-results-20261011/host/commands.json,0,json,[1].argv.length,3
+v-argument-symbol-results-20261011/host/commands.json,0,json,[1].argv[0],/workspaces/repository/.build/v-argument-results/finite
+v-argument-symbol-results-20261011/host/commands.json,0,json,[1].argv[1],results/v-argument-symbol-results-20261011/host/relative.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[1].argv[2],results/v-argument-symbol-results-20261011/host/relative-candidate.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[1].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[2].label,relative-ir
+v-argument-symbol-results-20261011/host/commands.json,0,json,[2].argv.length,4
+v-argument-symbol-results-20261011/host/commands.json,0,json,[2].argv[0],llvm-dis-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[2].argv[1],results/v-argument-symbol-results-20261011/host/relative-candidate.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[2].argv[2],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[2].argv[3],-
+v-argument-symbol-results-20261011/host/commands.json,0,json,[2].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[3].label,source
+v-argument-symbol-results-20261011/host/commands.json,0,json,[3].argv.length,9
+v-argument-symbol-results-20261011/host/commands.json,0,json,[3].argv[0],clang-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[3].argv[1],-fno-jump-tables
+v-argument-symbol-results-20261011/host/commands.json,0,json,[3].argv[2],-O2
+v-argument-symbol-results-20261011/host/commands.json,0,json,[3].argv[3],-g
+v-argument-symbol-results-20261011/host/commands.json,0,json,[3].argv[4],-emit-llvm
+v-argument-symbol-results-20261011/host/commands.json,0,json,[3].argv[5],-c
+v-argument-symbol-results-20261011/host/commands.json,0,json,[3].argv[6],results/v-argument-symbol-results-20261011/host/source.c
+v-argument-symbol-results-20261011/host/commands.json,0,json,[3].argv[7],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[3].argv[8],results/v-argument-symbol-results-20261011/host/source.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[3].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[4].label,lower
+v-argument-symbol-results-20261011/host/commands.json,0,json,[4].argv.length,3
+v-argument-symbol-results-20261011/host/commands.json,0,json,[4].argv[0],/workspaces/repository/.build/v-argument-results/finite
+v-argument-symbol-results-20261011/host/commands.json,0,json,[4].argv[1],results/v-argument-symbol-results-20261011/host/source.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[4].argv[2],results/v-argument-symbol-results-20261011/host/candidate.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[4].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[5].label,twice
+v-argument-symbol-results-20261011/host/commands.json,0,json,[5].argv.length,3
+v-argument-symbol-results-20261011/host/commands.json,0,json,[5].argv[0],/workspaces/repository/.build/v-argument-results/finite
+v-argument-symbol-results-20261011/host/commands.json,0,json,[5].argv[1],results/v-argument-symbol-results-20261011/host/candidate.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[5].argv[2],results/v-argument-symbol-results-20261011/host/twice.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[5].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[6].label,original-ir
+v-argument-symbol-results-20261011/host/commands.json,0,json,[6].argv.length,4
+v-argument-symbol-results-20261011/host/commands.json,0,json,[6].argv[0],llvm-dis-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[6].argv[1],results/v-argument-symbol-results-20261011/host/source.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[6].argv[2],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[6].argv[3],-
+v-argument-symbol-results-20261011/host/commands.json,0,json,[6].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[7].label,candidate-ir
+v-argument-symbol-results-20261011/host/commands.json,0,json,[7].argv.length,4
+v-argument-symbol-results-20261011/host/commands.json,0,json,[7].argv[0],llvm-dis-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[7].argv[1],results/v-argument-symbol-results-20261011/host/candidate.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[7].argv[2],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[7].argv[3],-
+v-argument-symbol-results-20261011/host/commands.json,0,json,[7].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[8].label,twice-ir
+v-argument-symbol-results-20261011/host/commands.json,0,json,[8].argv.length,4
+v-argument-symbol-results-20261011/host/commands.json,0,json,[8].argv[0],llvm-dis-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[8].argv[1],results/v-argument-symbol-results-20261011/host/twice.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[8].argv[2],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[8].argv[3],-
+v-argument-symbol-results-20261011/host/commands.json,0,json,[8].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[9].label,eligibility-source
+v-argument-symbol-results-20261011/host/commands.json,0,json,[9].argv.length,5
+v-argument-symbol-results-20261011/host/commands.json,0,json,[9].argv[0],opt-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[9].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host/commands.json,0,json,[9].argv[2],results/v-argument-symbol-results-20261011/host/eligibility.ll
+v-argument-symbol-results-20261011/host/commands.json,0,json,[9].argv[3],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[9].argv[4],results/v-argument-symbol-results-20261011/host/eligibility.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[9].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[10].label,eligibility-lower
+v-argument-symbol-results-20261011/host/commands.json,0,json,[10].argv.length,3
+v-argument-symbol-results-20261011/host/commands.json,0,json,[10].argv[0],/workspaces/repository/.build/v-argument-results/finite
+v-argument-symbol-results-20261011/host/commands.json,0,json,[10].argv[1],results/v-argument-symbol-results-20261011/host/eligibility.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[10].argv[2],results/v-argument-symbol-results-20261011/host/eligibility-candidate.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[10].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[11].label,eligibility-ir
+v-argument-symbol-results-20261011/host/commands.json,0,json,[11].argv.length,4
+v-argument-symbol-results-20261011/host/commands.json,0,json,[11].argv[0],llvm-dis-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[11].argv[1],results/v-argument-symbol-results-20261011/host/eligibility-candidate.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[11].argv[2],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[11].argv[3],-
+v-argument-symbol-results-20261011/host/commands.json,0,json,[11].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[12].label,baseline-build
+v-argument-symbol-results-20261011/host/commands.json,0,json,[12].argv.length,6
+v-argument-symbol-results-20261011/host/commands.json,0,json,[12].argv[0],clang-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[12].argv[1],-O2
+v-argument-symbol-results-20261011/host/commands.json,0,json,[12].argv[2],results/v-argument-symbol-results-20261011/host/host.c
+v-argument-symbol-results-20261011/host/commands.json,0,json,[12].argv[3],results/v-argument-symbol-results-20261011/host/source.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[12].argv[4],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[12].argv[5],results/v-argument-symbol-results-20261011/host/baseline
+v-argument-symbol-results-20261011/host/commands.json,0,json,[12].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[13].label,candidate-build
+v-argument-symbol-results-20261011/host/commands.json,0,json,[13].argv.length,6
+v-argument-symbol-results-20261011/host/commands.json,0,json,[13].argv[0],clang-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[13].argv[1],-O2
+v-argument-symbol-results-20261011/host/commands.json,0,json,[13].argv[2],results/v-argument-symbol-results-20261011/host/host.c
+v-argument-symbol-results-20261011/host/commands.json,0,json,[13].argv[3],results/v-argument-symbol-results-20261011/host/candidate.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[13].argv[4],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[13].argv[5],results/v-argument-symbol-results-20261011/host/candidate
+v-argument-symbol-results-20261011/host/commands.json,0,json,[13].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[14].label,baseline-execution
+v-argument-symbol-results-20261011/host/commands.json,0,json,[14].argv.length,1
+v-argument-symbol-results-20261011/host/commands.json,0,json,[14].argv[0],/workspaces/repository/results/v-argument-symbol-results-20261011/host/baseline
+v-argument-symbol-results-20261011/host/commands.json,0,json,[14].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[15].label,candidate-execution
+v-argument-symbol-results-20261011/host/commands.json,0,json,[15].argv.length,1
+v-argument-symbol-results-20261011/host/commands.json,0,json,[15].argv[0],/workspaces/repository/results/v-argument-symbol-results-20261011/host/candidate
+v-argument-symbol-results-20261011/host/commands.json,0,json,[15].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[16].label,prepare
+v-argument-symbol-results-20261011/host/commands.json,0,json,[16].argv.length,6
+v-argument-symbol-results-20261011/host/commands.json,0,json,[16].argv[0],/workspaces/repository/.build/v-argument-results/units
+v-argument-symbol-results-20261011/host/commands.json,0,json,[16].argv[1],--prepare
+v-argument-symbol-results-20261011/host/commands.json,0,json,[16].argv[2],--input
+v-argument-symbol-results-20261011/host/commands.json,0,json,[16].argv[3],results/v-argument-symbol-results-20261011/host/source.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[16].argv[4],--out
+v-argument-symbol-results-20261011/host/commands.json,0,json,[16].argv[5],results/v-argument-symbol-results-20261011/host/prepared
+v-argument-symbol-results-20261011/host/commands.json,0,json,[16].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[17].label,extract
+v-argument-symbol-results-20261011/host/commands.json,0,json,[17].argv.length,10
+v-argument-symbol-results-20261011/host/commands.json,0,json,[17].argv[0],/workspaces/repository/.build/v-argument-results/units
+v-argument-symbol-results-20261011/host/commands.json,0,json,[17].argv[1],--input
+v-argument-symbol-results-20261011/host/commands.json,0,json,[17].argv[2],results/v-argument-symbol-results-20261011/host/prepared/linked.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[17].argv[3],--out
+v-argument-symbol-results-20261011/host/commands.json,0,json,[17].argv[4],results/v-argument-symbol-results-20261011/host/units
+v-argument-symbol-results-20261011/host/commands.json,0,json,[17].argv[5],--select-function=chosen
+v-argument-symbol-results-20261011/host/commands.json,0,json,[17].argv[6],--select-function=one_past
+v-argument-symbol-results-20261011/host/commands.json,0,json,[17].argv[7],--select-function=chosen_mutable
+v-argument-symbol-results-20261011/host/commands.json,0,json,[17].argv[8],--select-function=chosen_argument
+v-argument-symbol-results-20261011/host/commands.json,0,json,[17].argv[9],--select-function=__v_scalar_driver
+v-argument-symbol-results-20261011/host/commands.json,0,json,[17].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[18].label,__v_scalar_driver-unit-ir
+v-argument-symbol-results-20261011/host/commands.json,0,json,[18].argv.length,4
+v-argument-symbol-results-20261011/host/commands.json,0,json,[18].argv[0],llvm-dis-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[18].argv[1],results/v-argument-symbol-results-20261011/host/units/6.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[18].argv[2],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[18].argv[3],-
+v-argument-symbol-results-20261011/host/commands.json,0,json,[18].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[19].label,__v_scalar_driver-state-binding
+v-argument-symbol-results-20261011/host/commands.json,0,json,[19].argv.length,5
+v-argument-symbol-results-20261011/host/commands.json,0,json,[19].argv[0],opt-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[19].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host/commands.json,0,json,[19].argv[2],results/v-argument-symbol-results-20261011/host/__v_scalar_driver-bound.ll
+v-argument-symbol-results-20261011/host/commands.json,0,json,[19].argv[3],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[19].argv[4],results/v-argument-symbol-results-20261011/host/units/6.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[19].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[20].label,one_past-unit-ir
+v-argument-symbol-results-20261011/host/commands.json,0,json,[20].argv.length,4
+v-argument-symbol-results-20261011/host/commands.json,0,json,[20].argv[0],llvm-dis-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[20].argv[1],results/v-argument-symbol-results-20261011/host/units/8.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[20].argv[2],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[20].argv[3],-
+v-argument-symbol-results-20261011/host/commands.json,0,json,[20].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[21].label,one_past-state-binding
+v-argument-symbol-results-20261011/host/commands.json,0,json,[21].argv.length,5
+v-argument-symbol-results-20261011/host/commands.json,0,json,[21].argv[0],opt-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[21].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host/commands.json,0,json,[21].argv[2],results/v-argument-symbol-results-20261011/host/one_past-bound.ll
+v-argument-symbol-results-20261011/host/commands.json,0,json,[21].argv[3],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[21].argv[4],results/v-argument-symbol-results-20261011/host/units/8.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[21].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[22].label,chosen_argument-unit-ir
+v-argument-symbol-results-20261011/host/commands.json,0,json,[22].argv.length,4
+v-argument-symbol-results-20261011/host/commands.json,0,json,[22].argv[0],llvm-dis-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[22].argv[1],results/v-argument-symbol-results-20261011/host/units/10.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[22].argv[2],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[22].argv[3],-
+v-argument-symbol-results-20261011/host/commands.json,0,json,[22].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[23].label,chosen_argument-state-binding
+v-argument-symbol-results-20261011/host/commands.json,0,json,[23].argv.length,5
+v-argument-symbol-results-20261011/host/commands.json,0,json,[23].argv[0],opt-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[23].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host/commands.json,0,json,[23].argv[2],results/v-argument-symbol-results-20261011/host/chosen_argument-bound.ll
+v-argument-symbol-results-20261011/host/commands.json,0,json,[23].argv[3],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[23].argv[4],results/v-argument-symbol-results-20261011/host/units/10.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[23].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[24].label,chosen-callee-ir
+v-argument-symbol-results-20261011/host/commands.json,0,json,[24].argv.length,4
+v-argument-symbol-results-20261011/host/commands.json,0,json,[24].argv[0],llvm-dis-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[24].argv[1],results/v-argument-symbol-results-20261011/host/units/7.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[24].argv[2],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[24].argv[3],-
+v-argument-symbol-results-20261011/host/commands.json,0,json,[24].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[25].label,chosen-matching-ir
+v-argument-symbol-results-20261011/host/commands.json,0,json,[25].argv.length,5
+v-argument-symbol-results-20261011/host/commands.json,0,json,[25].argv[0],opt-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[25].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host/commands.json,0,json,[25].argv[2],results/v-argument-symbol-results-20261011/host/chosen-matching.ll
+v-argument-symbol-results-20261011/host/commands.json,0,json,[25].argv[3],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[25].argv[4],results/v-argument-symbol-results-20261011/host/chosen-matching.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[25].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[26].label,chosen-matching-link
+v-argument-symbol-results-20261011/host/commands.json,0,json,[26].argv.length,9
+v-argument-symbol-results-20261011/host/commands.json,0,json,[26].argv[0],/workspaces/repository/.build/v-finite-results/linker-current
+v-argument-symbol-results-20261011/host/commands.json,0,json,[26].argv[1],--members
+v-argument-symbol-results-20261011/host/commands.json,0,json,[26].argv[2],/workspaces/repository/results/v-argument-symbol-results-20261011/host/members
+v-argument-symbol-results-20261011/host/commands.json,0,json,[26].argv[3],--units
+v-argument-symbol-results-20261011/host/commands.json,0,json,[26].argv[4],/workspaces/repository/results/v-argument-symbol-results-20261011/host/index.tsv
+v-argument-symbol-results-20261011/host/commands.json,0,json,[26].argv[5],--out
+v-argument-symbol-results-20261011/host/commands.json,0,json,[26].argv[6],/workspaces/repository/results/v-argument-symbol-results-20261011/host/chosen-matching-linked.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[26].argv[7],--graph
+v-argument-symbol-results-20261011/host/commands.json,0,json,[26].argv[8],/workspaces/repository/results/v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv
+v-argument-symbol-results-20261011/host/commands.json,0,json,[26].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[27].label,chosen-missing-ir
+v-argument-symbol-results-20261011/host/commands.json,0,json,[27].argv.length,5
+v-argument-symbol-results-20261011/host/commands.json,0,json,[27].argv[0],opt-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[27].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host/commands.json,0,json,[27].argv[2],results/v-argument-symbol-results-20261011/host/chosen-missing.ll
+v-argument-symbol-results-20261011/host/commands.json,0,json,[27].argv[3],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[27].argv[4],results/v-argument-symbol-results-20261011/host/chosen-missing.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[27].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[28].label,chosen-missing-link
+v-argument-symbol-results-20261011/host/commands.json,0,json,[28].argv.length,9
+v-argument-symbol-results-20261011/host/commands.json,0,json,[28].argv[0],/workspaces/repository/.build/v-finite-results/linker-current
+v-argument-symbol-results-20261011/host/commands.json,0,json,[28].argv[1],--members
+v-argument-symbol-results-20261011/host/commands.json,0,json,[28].argv[2],/workspaces/repository/results/v-argument-symbol-results-20261011/host/members
+v-argument-symbol-results-20261011/host/commands.json,0,json,[28].argv[3],--units
+v-argument-symbol-results-20261011/host/commands.json,0,json,[28].argv[4],/workspaces/repository/results/v-argument-symbol-results-20261011/host/index.tsv
+v-argument-symbol-results-20261011/host/commands.json,0,json,[28].argv[5],--out
+v-argument-symbol-results-20261011/host/commands.json,0,json,[28].argv[6],/workspaces/repository/results/v-argument-symbol-results-20261011/host/chosen-missing-linked.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[28].argv[7],--graph
+v-argument-symbol-results-20261011/host/commands.json,0,json,[28].argv[8],/workspaces/repository/results/v-argument-symbol-results-20261011/host/chosen-missing-graph.tsv
+v-argument-symbol-results-20261011/host/commands.json,0,json,[28].rc,1
+v-argument-symbol-results-20261011/host/commands.json,0,json,[29].label,chosen-different-order-ir
+v-argument-symbol-results-20261011/host/commands.json,0,json,[29].argv.length,5
+v-argument-symbol-results-20261011/host/commands.json,0,json,[29].argv[0],opt-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[29].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host/commands.json,0,json,[29].argv[2],results/v-argument-symbol-results-20261011/host/chosen-different-order.ll
+v-argument-symbol-results-20261011/host/commands.json,0,json,[29].argv[3],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[29].argv[4],results/v-argument-symbol-results-20261011/host/chosen-different-order.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[29].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[30].label,chosen-different-order-link
+v-argument-symbol-results-20261011/host/commands.json,0,json,[30].argv.length,9
+v-argument-symbol-results-20261011/host/commands.json,0,json,[30].argv[0],/workspaces/repository/.build/v-finite-results/linker-current
+v-argument-symbol-results-20261011/host/commands.json,0,json,[30].argv[1],--members
+v-argument-symbol-results-20261011/host/commands.json,0,json,[30].argv[2],/workspaces/repository/results/v-argument-symbol-results-20261011/host/members
+v-argument-symbol-results-20261011/host/commands.json,0,json,[30].argv[3],--units
+v-argument-symbol-results-20261011/host/commands.json,0,json,[30].argv[4],/workspaces/repository/results/v-argument-symbol-results-20261011/host/index.tsv
+v-argument-symbol-results-20261011/host/commands.json,0,json,[30].argv[5],--out
+v-argument-symbol-results-20261011/host/commands.json,0,json,[30].argv[6],/workspaces/repository/results/v-argument-symbol-results-20261011/host/chosen-different-order-linked.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[30].argv[7],--graph
+v-argument-symbol-results-20261011/host/commands.json,0,json,[30].argv[8],/workspaces/repository/results/v-argument-symbol-results-20261011/host/chosen-different-order-graph.tsv
+v-argument-symbol-results-20261011/host/commands.json,0,json,[30].rc,1
+v-argument-symbol-results-20261011/host/commands.json,0,json,[31].label,chosen_mutable-callee-ir
+v-argument-symbol-results-20261011/host/commands.json,0,json,[31].argv.length,4
+v-argument-symbol-results-20261011/host/commands.json,0,json,[31].argv[0],llvm-dis-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[31].argv[1],results/v-argument-symbol-results-20261011/host/units/9.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[31].argv[2],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[31].argv[3],-
+v-argument-symbol-results-20261011/host/commands.json,0,json,[31].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[32].label,chosen_mutable-matching-ir
+v-argument-symbol-results-20261011/host/commands.json,0,json,[32].argv.length,5
+v-argument-symbol-results-20261011/host/commands.json,0,json,[32].argv[0],opt-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[32].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host/commands.json,0,json,[32].argv[2],results/v-argument-symbol-results-20261011/host/chosen_mutable-matching.ll
+v-argument-symbol-results-20261011/host/commands.json,0,json,[32].argv[3],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[32].argv[4],results/v-argument-symbol-results-20261011/host/chosen_mutable-matching.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[32].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[33].label,chosen_mutable-matching-link
+v-argument-symbol-results-20261011/host/commands.json,0,json,[33].argv.length,9
+v-argument-symbol-results-20261011/host/commands.json,0,json,[33].argv[0],/workspaces/repository/.build/v-finite-results/linker-current
+v-argument-symbol-results-20261011/host/commands.json,0,json,[33].argv[1],--members
+v-argument-symbol-results-20261011/host/commands.json,0,json,[33].argv[2],/workspaces/repository/results/v-argument-symbol-results-20261011/host/members
+v-argument-symbol-results-20261011/host/commands.json,0,json,[33].argv[3],--units
+v-argument-symbol-results-20261011/host/commands.json,0,json,[33].argv[4],/workspaces/repository/results/v-argument-symbol-results-20261011/host/index.tsv
+v-argument-symbol-results-20261011/host/commands.json,0,json,[33].argv[5],--out
+v-argument-symbol-results-20261011/host/commands.json,0,json,[33].argv[6],/workspaces/repository/results/v-argument-symbol-results-20261011/host/chosen_mutable-matching-linked.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[33].argv[7],--graph
+v-argument-symbol-results-20261011/host/commands.json,0,json,[33].argv[8],/workspaces/repository/results/v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv
+v-argument-symbol-results-20261011/host/commands.json,0,json,[33].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[34].label,chosen_mutable-missing-ir
+v-argument-symbol-results-20261011/host/commands.json,0,json,[34].argv.length,5
+v-argument-symbol-results-20261011/host/commands.json,0,json,[34].argv[0],opt-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[34].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host/commands.json,0,json,[34].argv[2],results/v-argument-symbol-results-20261011/host/chosen_mutable-missing.ll
+v-argument-symbol-results-20261011/host/commands.json,0,json,[34].argv[3],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[34].argv[4],results/v-argument-symbol-results-20261011/host/chosen_mutable-missing.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[34].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[35].label,chosen_mutable-missing-link
+v-argument-symbol-results-20261011/host/commands.json,0,json,[35].argv.length,9
+v-argument-symbol-results-20261011/host/commands.json,0,json,[35].argv[0],/workspaces/repository/.build/v-finite-results/linker-current
+v-argument-symbol-results-20261011/host/commands.json,0,json,[35].argv[1],--members
+v-argument-symbol-results-20261011/host/commands.json,0,json,[35].argv[2],/workspaces/repository/results/v-argument-symbol-results-20261011/host/members
+v-argument-symbol-results-20261011/host/commands.json,0,json,[35].argv[3],--units
+v-argument-symbol-results-20261011/host/commands.json,0,json,[35].argv[4],/workspaces/repository/results/v-argument-symbol-results-20261011/host/index.tsv
+v-argument-symbol-results-20261011/host/commands.json,0,json,[35].argv[5],--out
+v-argument-symbol-results-20261011/host/commands.json,0,json,[35].argv[6],/workspaces/repository/results/v-argument-symbol-results-20261011/host/chosen_mutable-missing-linked.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[35].argv[7],--graph
+v-argument-symbol-results-20261011/host/commands.json,0,json,[35].argv[8],/workspaces/repository/results/v-argument-symbol-results-20261011/host/chosen_mutable-missing-graph.tsv
+v-argument-symbol-results-20261011/host/commands.json,0,json,[35].rc,1
+v-argument-symbol-results-20261011/host/commands.json,0,json,[36].label,chosen_mutable-different-order-ir
+v-argument-symbol-results-20261011/host/commands.json,0,json,[36].argv.length,5
+v-argument-symbol-results-20261011/host/commands.json,0,json,[36].argv[0],opt-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[36].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host/commands.json,0,json,[36].argv[2],results/v-argument-symbol-results-20261011/host/chosen_mutable-different-order.ll
+v-argument-symbol-results-20261011/host/commands.json,0,json,[36].argv[3],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[36].argv[4],results/v-argument-symbol-results-20261011/host/chosen_mutable-different-order.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[36].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[37].label,chosen_mutable-different-order-link
+v-argument-symbol-results-20261011/host/commands.json,0,json,[37].argv.length,9
+v-argument-symbol-results-20261011/host/commands.json,0,json,[37].argv[0],/workspaces/repository/.build/v-finite-results/linker-current
+v-argument-symbol-results-20261011/host/commands.json,0,json,[37].argv[1],--members
+v-argument-symbol-results-20261011/host/commands.json,0,json,[37].argv[2],/workspaces/repository/results/v-argument-symbol-results-20261011/host/members
+v-argument-symbol-results-20261011/host/commands.json,0,json,[37].argv[3],--units
+v-argument-symbol-results-20261011/host/commands.json,0,json,[37].argv[4],/workspaces/repository/results/v-argument-symbol-results-20261011/host/index.tsv
+v-argument-symbol-results-20261011/host/commands.json,0,json,[37].argv[5],--out
+v-argument-symbol-results-20261011/host/commands.json,0,json,[37].argv[6],/workspaces/repository/results/v-argument-symbol-results-20261011/host/chosen_mutable-different-order-linked.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[37].argv[7],--graph
+v-argument-symbol-results-20261011/host/commands.json,0,json,[37].argv[8],/workspaces/repository/results/v-argument-symbol-results-20261011/host/chosen_mutable-different-order-graph.tsv
+v-argument-symbol-results-20261011/host/commands.json,0,json,[37].rc,1
+v-argument-symbol-results-20261011/host/commands.json,0,json,[38].label,chosen_argument-callee-ir
+v-argument-symbol-results-20261011/host/commands.json,0,json,[38].argv.length,4
+v-argument-symbol-results-20261011/host/commands.json,0,json,[38].argv[0],llvm-dis-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[38].argv[1],results/v-argument-symbol-results-20261011/host/units/10.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[38].argv[2],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[38].argv[3],-
+v-argument-symbol-results-20261011/host/commands.json,0,json,[38].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[39].label,chosen_argument-matching-ir
+v-argument-symbol-results-20261011/host/commands.json,0,json,[39].argv.length,5
+v-argument-symbol-results-20261011/host/commands.json,0,json,[39].argv[0],opt-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[39].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host/commands.json,0,json,[39].argv[2],results/v-argument-symbol-results-20261011/host/chosen_argument-matching.ll
+v-argument-symbol-results-20261011/host/commands.json,0,json,[39].argv[3],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[39].argv[4],results/v-argument-symbol-results-20261011/host/chosen_argument-matching.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[39].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[40].label,chosen_argument-matching-link
+v-argument-symbol-results-20261011/host/commands.json,0,json,[40].argv.length,9
+v-argument-symbol-results-20261011/host/commands.json,0,json,[40].argv[0],/workspaces/repository/.build/v-finite-results/linker-current
+v-argument-symbol-results-20261011/host/commands.json,0,json,[40].argv[1],--members
+v-argument-symbol-results-20261011/host/commands.json,0,json,[40].argv[2],/workspaces/repository/results/v-argument-symbol-results-20261011/host/members
+v-argument-symbol-results-20261011/host/commands.json,0,json,[40].argv[3],--units
+v-argument-symbol-results-20261011/host/commands.json,0,json,[40].argv[4],/workspaces/repository/results/v-argument-symbol-results-20261011/host/index.tsv
+v-argument-symbol-results-20261011/host/commands.json,0,json,[40].argv[5],--out
+v-argument-symbol-results-20261011/host/commands.json,0,json,[40].argv[6],/workspaces/repository/results/v-argument-symbol-results-20261011/host/chosen_argument-matching-linked.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[40].argv[7],--graph
+v-argument-symbol-results-20261011/host/commands.json,0,json,[40].argv[8],/workspaces/repository/results/v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv
+v-argument-symbol-results-20261011/host/commands.json,0,json,[40].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[41].label,chosen_argument-missing-ir
+v-argument-symbol-results-20261011/host/commands.json,0,json,[41].argv.length,5
+v-argument-symbol-results-20261011/host/commands.json,0,json,[41].argv[0],opt-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[41].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host/commands.json,0,json,[41].argv[2],results/v-argument-symbol-results-20261011/host/chosen_argument-missing.ll
+v-argument-symbol-results-20261011/host/commands.json,0,json,[41].argv[3],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[41].argv[4],results/v-argument-symbol-results-20261011/host/chosen_argument-missing.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[41].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[42].label,chosen_argument-missing-link
+v-argument-symbol-results-20261011/host/commands.json,0,json,[42].argv.length,9
+v-argument-symbol-results-20261011/host/commands.json,0,json,[42].argv[0],/workspaces/repository/.build/v-finite-results/linker-current
+v-argument-symbol-results-20261011/host/commands.json,0,json,[42].argv[1],--members
+v-argument-symbol-results-20261011/host/commands.json,0,json,[42].argv[2],/workspaces/repository/results/v-argument-symbol-results-20261011/host/members
+v-argument-symbol-results-20261011/host/commands.json,0,json,[42].argv[3],--units
+v-argument-symbol-results-20261011/host/commands.json,0,json,[42].argv[4],/workspaces/repository/results/v-argument-symbol-results-20261011/host/index.tsv
+v-argument-symbol-results-20261011/host/commands.json,0,json,[42].argv[5],--out
+v-argument-symbol-results-20261011/host/commands.json,0,json,[42].argv[6],/workspaces/repository/results/v-argument-symbol-results-20261011/host/chosen_argument-missing-linked.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[42].argv[7],--graph
+v-argument-symbol-results-20261011/host/commands.json,0,json,[42].argv[8],/workspaces/repository/results/v-argument-symbol-results-20261011/host/chosen_argument-missing-graph.tsv
+v-argument-symbol-results-20261011/host/commands.json,0,json,[42].rc,1
+v-argument-symbol-results-20261011/host/commands.json,0,json,[43].label,chosen_argument-different-order-ir
+v-argument-symbol-results-20261011/host/commands.json,0,json,[43].argv.length,5
+v-argument-symbol-results-20261011/host/commands.json,0,json,[43].argv[0],opt-18
+v-argument-symbol-results-20261011/host/commands.json,0,json,[43].argv[1],-passes=verify
+v-argument-symbol-results-20261011/host/commands.json,0,json,[43].argv[2],results/v-argument-symbol-results-20261011/host/chosen_argument-different-order.ll
+v-argument-symbol-results-20261011/host/commands.json,0,json,[43].argv[3],-o
+v-argument-symbol-results-20261011/host/commands.json,0,json,[43].argv[4],results/v-argument-symbol-results-20261011/host/chosen_argument-different-order.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[43].rc,0
+v-argument-symbol-results-20261011/host/commands.json,0,json,[44].label,chosen_argument-different-order-link
+v-argument-symbol-results-20261011/host/commands.json,0,json,[44].argv.length,9
+v-argument-symbol-results-20261011/host/commands.json,0,json,[44].argv[0],/workspaces/repository/.build/v-finite-results/linker-current
+v-argument-symbol-results-20261011/host/commands.json,0,json,[44].argv[1],--members
+v-argument-symbol-results-20261011/host/commands.json,0,json,[44].argv[2],/workspaces/repository/results/v-argument-symbol-results-20261011/host/members
+v-argument-symbol-results-20261011/host/commands.json,0,json,[44].argv[3],--units
+v-argument-symbol-results-20261011/host/commands.json,0,json,[44].argv[4],/workspaces/repository/results/v-argument-symbol-results-20261011/host/index.tsv
+v-argument-symbol-results-20261011/host/commands.json,0,json,[44].argv[5],--out
+v-argument-symbol-results-20261011/host/commands.json,0,json,[44].argv[6],/workspaces/repository/results/v-argument-symbol-results-20261011/host/chosen_argument-different-order-linked.bc
+v-argument-symbol-results-20261011/host/commands.json,0,json,[44].argv[7],--graph
+v-argument-symbol-results-20261011/host/commands.json,0,json,[44].argv[8],/workspaces/repository/results/v-argument-symbol-results-20261011/host/chosen_argument-different-order-graph.tsv
+v-argument-symbol-results-20261011/host/commands.json,0,json,[44].rc,1
+v-argument-symbol-results-20261011/host/__v_scalar_driver-unit-ir.log,242,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-argument-symbol-results-20261011/host/__v_scalar_driver-unit-ir.log,284,observation,text,"!44 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !38, file: !3, line: 52, baseType: !5, size: 64, offset: 320)"
+v-argument-symbol-results-20261011/host/__v_scalar_driver-unit-ir.log,421,observation,text,"!181 = !DIBasicType(name: ""__ebpfos_symbol_result"", size: 32, encoding: DW_ATE_unsigned)"
+v-argument-symbol-results-20261011/host/chosen_mutable-missing-link.log,1,observation,text,component unit source type mismatch: chosen_mutable
+v-argument-symbol-results-20261011/host/one_past-unit-ir.log,14,observation,text,"ret i32 %symbol.result, !dbg !29"
+v-argument-symbol-results-20261011/host/one_past-unit-ir.log,28,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-argument-symbol-results-20261011/host/one_past-unit-ir.log,45,observation,text,"!19 = !DIBasicType(name: ""__ebpfos_symbol_result"", size: 32, encoding: DW_ATE_unsigned)"
+v-argument-symbol-results-20261011/host/lower.log,1,observation,text,changed=FINITE_SYMBOL_RESULT_ABI chosen choices=4
+v-argument-symbol-results-20261011/host/lower.log,1,field,changed,FINITE_SYMBOL_RESULT_ABI
+v-argument-symbol-results-20261011/host/lower.log,1,field,choices,4
+v-argument-symbol-results-20261011/host/lower.log,2,observation,text,FINITE_SYMBOL_RESULT_ABI one_past choices=2
+v-argument-symbol-results-20261011/host/lower.log,2,field,choices,2
+v-argument-symbol-results-20261011/host/lower.log,3,observation,text,FINITE_SYMBOL_RESULT_ABI chosen_mutable choices=4
+v-argument-symbol-results-20261011/host/lower.log,3,field,choices,4
+v-argument-symbol-results-20261011/host/lower.log,4,observation,text,FINITE_SYMBOL_RESULT_ABI chosen_argument choices=4
+v-argument-symbol-results-20261011/host/lower.log,4,field,choices,4
+v-argument-symbol-results-20261011/host/relative-ir.log,296,observation,text,"ret i32 %symbol.result, !dbg !254"
+v-argument-symbol-results-20261011/host/relative-ir.log,335,observation,text,"ret i32 %symbol.result, !dbg !276"
+v-argument-symbol-results-20261011/host/relative-ir.log,353,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !11, splitDebugInlining: false, nameTableKind: None)"
+v-argument-symbol-results-20261011/host/relative-ir.log,398,observation,text,"!47 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-argument-symbol-results-20261011/host/relative-ir.log,399,observation,text,"!48 = distinct !DISubprogram(name: ""public_result"", scope: !3, file: !3, line: 20, type: !15, scopeLine: 20, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2)"
+v-argument-symbol-results-20261011/host/relative-ir.log,401,observation,text,"!50 = distinct !DISubprogram(name: ""mutable_result"", scope: !3, file: !3, line: 22, type: !15, scopeLine: 22, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2)"
+v-argument-symbol-results-20261011/host/relative-ir.log,439,observation,text,"!88 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !82, file: !3, line: 52, baseType: !9, size: 64, offset: 320)"
+v-argument-symbol-results-20261011/host/relative-ir.log,599,observation,text,"!248 = !DIBasicType(name: ""__ebpfos_symbol_result"", size: 32, encoding: DW_ATE_unsigned)"
+v-argument-symbol-results-20261011/host/chosen_mutable-callee-ir.log,31,observation,text,"ret i32 %symbol.result, !dbg !38"
+v-argument-symbol-results-20261011/host/chosen_mutable-callee-ir.log,45,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-argument-symbol-results-20261011/host/chosen_mutable-callee-ir.log,65,observation,text,"!22 = !DIBasicType(name: ""__ebpfos_symbol_result"", size: 32, encoding: DW_ATE_unsigned)"
+v-argument-symbol-results-20261011/host/chosen-missing-link.log,1,observation,text,component unit source type mismatch: chosen
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,rows,5
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,columns.length,3
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,columns[0],caller
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,columns[1],callee
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,columns[2],kind
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,malformed_rows,0
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,header_recognized,true
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,preface.length,0
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,schema_known,true
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,schema_source,named header
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,counts.kind.compiled_direct,5
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,outcomes.length,0
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,small_rows.length,5
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,small_rows[0].length,3
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,small_rows[0][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,small_rows[0][1],chosen
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,small_rows[0][2],compiled_direct
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,small_rows[1].length,3
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,small_rows[1][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,small_rows[1][1],chosen_mutable
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,small_rows[1][2],compiled_direct
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,small_rows[2].length,3
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,small_rows[2][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,small_rows[2][1],chosen_argument
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,small_rows[2][2],compiled_direct
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,small_rows[3].length,3
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,small_rows[3][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,small_rows[3][1],one_past
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,small_rows[3][2],compiled_direct
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,small_rows[4].length,3
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,small_rows[4][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,small_rows[4][1],one_past
+v-argument-symbol-results-20261011/host/chosen_argument-matching-graph.tsv,0,json,small_rows[4][2],compiled_direct
+v-argument-symbol-results-20261011/host/candidate-ir.log,283,observation,text,"ret i32 %symbol.result, !dbg !240"
+v-argument-symbol-results-20261011/host/candidate-ir.log,292,observation,text,"ret i32 %symbol.result, !dbg !246"
+v-argument-symbol-results-20261011/host/candidate-ir.log,317,observation,text,"ret i32 %symbol.result, !dbg !261"
+v-argument-symbol-results-20261011/host/candidate-ir.log,356,observation,text,"ret i32 %symbol.result, !dbg !283"
+v-argument-symbol-results-20261011/host/candidate-ir.log,374,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !11, splitDebugInlining: false, nameTableKind: None)"
+v-argument-symbol-results-20261011/host/candidate-ir.log,419,observation,text,"!47 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-argument-symbol-results-20261011/host/candidate-ir.log,420,observation,text,"!48 = distinct !DISubprogram(name: ""public_result"", scope: !3, file: !3, line: 20, type: !15, scopeLine: 20, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2)"
+v-argument-symbol-results-20261011/host/candidate-ir.log,422,observation,text,"!50 = distinct !DISubprogram(name: ""mutable_result"", scope: !3, file: !3, line: 22, type: !15, scopeLine: 22, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2)"
+v-argument-symbol-results-20261011/host/candidate-ir.log,460,observation,text,"!88 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !82, file: !3, line: 52, baseType: !9, size: 64, offset: 320)"
+v-argument-symbol-results-20261011/host/candidate-ir.log,595,observation,text,"!223 = !DIBasicType(name: ""__ebpfos_symbol_result"", size: 32, encoding: DW_ATE_unsigned)"
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,rows,5
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,columns.length,3
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,columns[0],caller
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,columns[1],callee
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,columns[2],kind
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,malformed_rows,0
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,header_recognized,true
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,preface.length,0
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,schema_known,true
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,schema_source,named header
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,counts.kind.compiled_direct,5
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,outcomes.length,0
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,small_rows.length,5
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,small_rows[0].length,3
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,small_rows[0][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,small_rows[0][1],chosen
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,small_rows[0][2],compiled_direct
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,small_rows[1].length,3
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,small_rows[1][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,small_rows[1][1],chosen_mutable
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,small_rows[1][2],compiled_direct
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,small_rows[2].length,3
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,small_rows[2][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,small_rows[2][1],chosen_argument
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,small_rows[2][2],compiled_direct
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,small_rows[3].length,3
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,small_rows[3][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,small_rows[3][1],one_past
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,small_rows[3][2],compiled_direct
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,small_rows[4].length,3
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,small_rows[4][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,small_rows[4][1],one_past
+v-argument-symbol-results-20261011/host/chosen-matching-graph.tsv,0,json,small_rows[4][2],compiled_direct
+v-argument-symbol-results-20261011/host/original-ir.log,345,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !11, splitDebugInlining: false, nameTableKind: None)"
+v-argument-symbol-results-20261011/host/original-ir.log,390,observation,text,"!47 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-argument-symbol-results-20261011/host/original-ir.log,391,observation,text,"!48 = distinct !DISubprogram(name: ""public_result"", scope: !3, file: !3, line: 20, type: !15, scopeLine: 20, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2)"
+v-argument-symbol-results-20261011/host/original-ir.log,393,observation,text,"!50 = distinct !DISubprogram(name: ""mutable_result"", scope: !3, file: !3, line: 22, type: !15, scopeLine: 22, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2)"
+v-argument-symbol-results-20261011/host/original-ir.log,431,observation,text,"!88 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !82, file: !3, line: 52, baseType: !9, size: 64, offset: 320)"
+v-argument-symbol-results-20261011/host/eligibility-ir.log,283,observation,text,"ret i32 %symbol.result, !dbg !247"
+v-argument-symbol-results-20261011/host/eligibility-ir.log,292,observation,text,"ret i32 %symbol.result, !dbg !253"
+v-argument-symbol-results-20261011/host/eligibility-ir.log,317,observation,text,"ret i32 %symbol.result, !dbg !268"
+v-argument-symbol-results-20261011/host/eligibility-ir.log,356,observation,text,"ret i32 %symbol.result, !dbg !290"
+v-argument-symbol-results-20261011/host/eligibility-ir.log,376,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !11, splitDebugInlining: false, nameTableKind: None)"
+v-argument-symbol-results-20261011/host/eligibility-ir.log,421,observation,text,"!47 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-argument-symbol-results-20261011/host/eligibility-ir.log,422,observation,text,"!48 = distinct !DISubprogram(name: ""public_result"", scope: !3, file: !3, line: 20, type: !15, scopeLine: 20, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2)"
+v-argument-symbol-results-20261011/host/eligibility-ir.log,453,observation,text,"!79 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !73, file: !3, line: 52, baseType: !9, size: 64, offset: 320)"
+v-argument-symbol-results-20261011/host/eligibility-ir.log,585,observation,text,"!211 = distinct !DISubprogram(name: ""mutable_result"", scope: !3, file: !3, line: 22, type: !212, scopeLine: 22, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !215)"
+v-argument-symbol-results-20261011/host/eligibility-ir.log,588,observation,text,"!214 = !DIBasicType(name: ""__ebpfos_symbol_result"", size: 32, encoding: DW_ATE_unsigned)"
+v-argument-symbol-results-20261011/host/chosen-callee-ir.log,37,observation,text,"ret i32 %symbol.result, !dbg !54"
+v-argument-symbol-results-20261011/host/chosen-callee-ir.log,51,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-argument-symbol-results-20261011/host/chosen-callee-ir.log,78,observation,text,"!29 = !DIBasicType(name: ""__ebpfos_symbol_result"", size: 32, encoding: DW_ATE_unsigned)"
+v-argument-symbol-results-20261011/host/chosen_argument-missing-link.log,1,observation,text,component unit source type mismatch: chosen_argument
+v-argument-symbol-results-20261011/host/chosen_argument-different-order-link.log,1,observation,text,component unit source type mismatch: chosen_argument
+v-argument-symbol-results-20261011/host/prepare.log,1,observation,text,IMPLICIT_INTEGER_RESULT_ABI functions=0
+v-argument-symbol-results-20261011/host/prepare.log,1,field,functions,0
+v-argument-symbol-results-20261011/host/prepare.log,6,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-argument-symbol-results-20261011/host/prepare.log,6,field,functions,0
+v-argument-symbol-results-20261011/host/prepare.log,7,observation,text,FINITE_SYMBOL_RESULT_CONTRACTS functions=FINITE_SYMBOL_RESULT_ABI chosen choices=4
+v-argument-symbol-results-20261011/host/prepare.log,7,field,functions,FINITE_SYMBOL_RESULT_ABI
+v-argument-symbol-results-20261011/host/prepare.log,7,field,choices,4
+v-argument-symbol-results-20261011/host/prepare.log,8,observation,text,FINITE_SYMBOL_RESULT_ABI one_past choices=2
+v-argument-symbol-results-20261011/host/prepare.log,8,field,choices,2
+v-argument-symbol-results-20261011/host/prepare.log,9,observation,text,FINITE_SYMBOL_RESULT_ABI chosen_mutable choices=4
+v-argument-symbol-results-20261011/host/prepare.log,9,field,choices,4
+v-argument-symbol-results-20261011/host/prepare.log,10,observation,text,FINITE_SYMBOL_RESULT_ABI chosen_argument choices=4
+v-argument-symbol-results-20261011/host/prepare.log,10,field,choices,4
+v-argument-symbol-results-20261011/host/chosen_argument-unit-ir.log,45,observation,text,"ret i32 %symbol.result, !dbg !47"
+v-argument-symbol-results-20261011/host/chosen_argument-unit-ir.log,59,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-argument-symbol-results-20261011/host/chosen_argument-unit-ir.log,79,observation,text,"!22 = !DIBasicType(name: ""__ebpfos_symbol_result"", size: 32, encoding: DW_ATE_unsigned)"
+v-argument-symbol-results-20261011/host/chosen_argument-callee-ir.log,45,observation,text,"ret i32 %symbol.result, !dbg !47"
+v-argument-symbol-results-20261011/host/chosen_argument-callee-ir.log,59,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-argument-symbol-results-20261011/host/chosen_argument-callee-ir.log,79,observation,text,"!22 = !DIBasicType(name: ""__ebpfos_symbol_result"", size: 32, encoding: DW_ATE_unsigned)"
+v-argument-symbol-results-20261011/host/summary.json,0,json,host_pairs,8192
+v-argument-symbol-results-20261011/host/summary.json,0,json,mismatches,0
+v-argument-symbol-results-20261011/host/summary.json,0,json,lowered,4
+v-argument-symbol-results-20261011/host/summary.json,0,json,public_c_results_unchanged,6
+v-argument-symbol-results-20261011/host/summary.json,0,json,private_graph_exclusions,3
+v-argument-symbol-results-20261011/host/summary.json,0,json,forced_fast_mutable_lowered,true
+v-argument-symbol-results-20261011/host/summary.json,0,json,source_effects_preserved,true
+v-argument-symbol-results-20261011/host/summary.json,0,json,null_and_identity,true
+v-argument-symbol-results-20261011/host/summary.json,0,json,one_past_identity,true
+v-argument-symbol-results-20261011/host/summary.json,0,json,mutable_contents_and_writes,true
+v-argument-symbol-results-20261011/host/summary.json,0,json,argument_identity_null_aliasing,true
+v-argument-symbol-results-20261011/host/summary.json,0,json,idempotent,true
+v-argument-symbol-results-20261011/host/summary.json,0,json,unit_link_checks,true
+v-argument-symbol-results-20261011/host/summary.json,0,json,kvm_execution,false
+v-argument-symbol-results-20261011/host/eligibility-lower.log,1,observation,text,changed=FINITE_SYMBOL_RESULT_ABI mutable_result choices=1
+v-argument-symbol-results-20261011/host/eligibility-lower.log,1,field,changed,FINITE_SYMBOL_RESULT_ABI
+v-argument-symbol-results-20261011/host/eligibility-lower.log,1,field,choices,1
+v-argument-symbol-results-20261011/host/eligibility-lower.log,2,observation,text,FINITE_SYMBOL_RESULT_ABI incoming choices=1
+v-argument-symbol-results-20261011/host/eligibility-lower.log,2,field,choices,1
+v-argument-symbol-results-20261011/host/eligibility-lower.log,3,observation,text,FINITE_SYMBOL_RESULT_ABI chosen choices=4
+v-argument-symbol-results-20261011/host/eligibility-lower.log,3,field,choices,4
+v-argument-symbol-results-20261011/host/eligibility-lower.log,4,observation,text,FINITE_SYMBOL_RESULT_ABI one_past choices=2
+v-argument-symbol-results-20261011/host/eligibility-lower.log,4,field,choices,2
+v-argument-symbol-results-20261011/host/eligibility-lower.log,5,observation,text,FINITE_SYMBOL_RESULT_ABI chosen_mutable choices=4
+v-argument-symbol-results-20261011/host/eligibility-lower.log,5,field,choices,4
+v-argument-symbol-results-20261011/host/eligibility-lower.log,6,observation,text,FINITE_SYMBOL_RESULT_ABI chosen_argument choices=4
+v-argument-symbol-results-20261011/host/eligibility-lower.log,6,field,choices,4
+v-argument-symbol-results-20261011/host/relative-lower.log,1,observation,text,changed=FINITE_SYMBOL_RESULT_ABI one_past choices=2
+v-argument-symbol-results-20261011/host/relative-lower.log,1,field,changed,FINITE_SYMBOL_RESULT_ABI
+v-argument-symbol-results-20261011/host/relative-lower.log,1,field,choices,2
+v-argument-symbol-results-20261011/host/relative-lower.log,2,observation,text,FINITE_SYMBOL_RESULT_ABI chosen_argument choices=4
+v-argument-symbol-results-20261011/host/relative-lower.log,2,field,choices,4
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,rows,5
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,columns.length,3
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,columns[0],caller
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,columns[1],callee
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,columns[2],kind
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,malformed_rows,0
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,header_recognized,true
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,preface.length,0
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,schema_known,true
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,schema_source,named header
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,counts.kind.compiled_direct,5
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,outcomes.length,0
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,small_rows.length,5
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,small_rows[0].length,3
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,small_rows[0][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,small_rows[0][1],chosen
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,small_rows[0][2],compiled_direct
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,small_rows[1].length,3
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,small_rows[1][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,small_rows[1][1],chosen_mutable
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,small_rows[1][2],compiled_direct
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,small_rows[2].length,3
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,small_rows[2][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,small_rows[2][1],chosen_argument
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,small_rows[2][2],compiled_direct
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,small_rows[3].length,3
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,small_rows[3][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,small_rows[3][1],one_past
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,small_rows[3][2],compiled_direct
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,small_rows[4].length,3
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,small_rows[4][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,small_rows[4][1],one_past
+v-argument-symbol-results-20261011/host/chosen_mutable-matching-graph.tsv,0,json,small_rows[4][2],compiled_direct
+v-argument-symbol-results-20261011/host/chosen_mutable-different-order-link.log,1,observation,text,component unit source type mismatch: chosen_mutable
+v-argument-symbol-results-20261011/host/chosen-different-order-link.log,1,observation,text,component unit source type mismatch: chosen
+v-argument-symbol-results-20261011/host/index.tsv,0,json,rows,5
+v-argument-symbol-results-20261011/host/index.tsv,0,json,columns.length,2
+v-argument-symbol-results-20261011/host/index.tsv,0,json,columns[0],function
+v-argument-symbol-results-20261011/host/index.tsv,0,json,columns[1],unit
+v-argument-symbol-results-20261011/host/index.tsv,0,json,malformed_rows,0
+v-argument-symbol-results-20261011/host/index.tsv,0,json,header_recognized,true
+v-argument-symbol-results-20261011/host/index.tsv,0,json,preface.length,0
+v-argument-symbol-results-20261011/host/index.tsv,0,json,schema_known,true
+v-argument-symbol-results-20261011/host/index.tsv,0,json,schema_source,named header
+v-argument-symbol-results-20261011/host/index.tsv,0,json,outcomes.length,0
+v-argument-symbol-results-20261011/host/index.tsv,0,json,small_rows.length,5
+v-argument-symbol-results-20261011/host/index.tsv,0,json,small_rows[0].length,2
+v-argument-symbol-results-20261011/host/index.tsv,0,json,small_rows[0][0],__v_scalar_driver
+v-argument-symbol-results-20261011/host/index.tsv,0,json,small_rows[0][1],units/6.bc
+v-argument-symbol-results-20261011/host/index.tsv,0,json,small_rows[1].length,2
+v-argument-symbol-results-20261011/host/index.tsv,0,json,small_rows[1][0],chosen
+v-argument-symbol-results-20261011/host/index.tsv,0,json,small_rows[1][1],units/7.bc
+v-argument-symbol-results-20261011/host/index.tsv,0,json,small_rows[2].length,2
+v-argument-symbol-results-20261011/host/index.tsv,0,json,small_rows[2][0],one_past
+v-argument-symbol-results-20261011/host/index.tsv,0,json,small_rows[2][1],units/8.bc
+v-argument-symbol-results-20261011/host/index.tsv,0,json,small_rows[3].length,2
+v-argument-symbol-results-20261011/host/index.tsv,0,json,small_rows[3][0],chosen_mutable
+v-argument-symbol-results-20261011/host/index.tsv,0,json,small_rows[3][1],units/9.bc
+v-argument-symbol-results-20261011/host/index.tsv,0,json,small_rows[4].length,2
+v-argument-symbol-results-20261011/host/index.tsv,0,json,small_rows[4][0],chosen_argument
+v-argument-symbol-results-20261011/host/index.tsv,0,json,small_rows[4][1],chosen_argument-different-order.bc
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,rows,5
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,columns.length,5
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,columns[0],id
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,columns[1],function
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,columns[2],callees
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,columns[3],indirect
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,columns[4],assembly
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,malformed_rows,0
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,header_recognized,true
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,preface.length,0
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,schema_known,true
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,schema_source,named header
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,outcomes.length,0
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows.length,5
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[0].length,5
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[0][0],6
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[0][1],__v_scalar_driver
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[0][2],"chosen,chosen_argument,chosen_mutable,one_past"
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[0][3],0
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[0][4],0
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[1].length,5
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[1][0],7
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[1][1],chosen
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[1][2],
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[1][3],0
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[1][4],0
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[2].length,5
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[2][0],8
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[2][1],one_past
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[2][2],
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[2][3],0
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[2][4],0
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[3].length,5
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[3][0],9
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[3][1],chosen_mutable
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[3][2],
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[3][3],0
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[3][4],0
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[4].length,5
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[4][0],10
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[4][1],chosen_argument
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[4][2],
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[4][3],0
+v-argument-symbol-results-20261011/host/units/functions-0.tsv,0,json,small_rows[4][4],0
+v-argument-symbol-results-20261011:artifact-counts,0,json,regular_files,236
+v-argument-symbol-results-20261011:artifact-counts,0,json,member_bytes,10015544
+v-argument-symbol-results-20261011:artifact-counts,0,json,extensions..bc,56
+v-argument-symbol-results-20261011:artifact-counts,0,json,extensions..ll,29
+v-argument-symbol-results-20261011:artifact-counts,0,json,extensions..log,118
+v-argument-symbol-results-20261011:artifact-counts,0,json,extensions..json,6
+v-argument-symbol-results-20261011:artifact-counts,0,json,extensions..c,4
+v-argument-symbol-results-20261011:artifact-counts,0,json,extensions..tsv,10
+v-argument-symbol-results-20261011:artifact-counts,0,json,extensions.[no suffix],9
+v-argument-symbol-results-20261011:artifact-counts,0,json,extensions..txt,2
+v-argument-symbol-results-20261011:artifact-counts,0,json,extensions..o,2
+v-argument-symbol-results-20261011:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,2
