@@ -55,9 +55,10 @@ def render(name, data):
                     for function in checkpoint['delta'][state]:writer.writerow(['compiler delta '+state,function,1,'function','compiler-checkpoint.json.gz'])
             for cluster in checkpoint.get('compiler_failure_causes', []):
                 writer.writerow(['normalized compiler cause', cluster['cause'], cluster['functions'], 'functions', 'compiler-checkpoint.json.gz'])
-            writer.writerow(['normalized compiler cause explicit total', 'unimplemented opcode',
-                sum(c['functions'] for c in checkpoint.get('compiler_failure_causes', []) if 'unimplemented opcode' in c['cause']),
-                'functions', 'compiler-checkpoint.json.gz'])
+            if 'compiler_failure_causes' in checkpoint:
+                writer.writerow(['normalized compiler cause explicit total', 'unimplemented opcode',
+                    sum(c['functions'] for c in checkpoint['compiler_failure_causes'] if 'unimplemented opcode' in c['cause']),
+                    'functions', 'compiler-checkpoint.json.gz'])
             for callee in checkpoint.get('blocking_callees', [])[:25]:
                 writer.writerow(['source dependency (overlapping sets)', callee['callee'], callee['functions'], 'compiled original functions', 'compiler-checkpoint.json.gz'])
             if 'source_roots_with_uncompiled_callees' in checkpoint:

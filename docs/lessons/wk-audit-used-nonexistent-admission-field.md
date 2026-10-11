@@ -21,9 +21,11 @@ caught the same trap during review: its unexecuted draft queried a summary
 and real key readback are compressed under
 `results/wk-20261011T081925Z/checkpoint-control/`. The corrected publisher
 tests matching live and archived baselines and declines a comparison when
-IR/image/BTF changes. All 180 host tests pass; this review supplied no new
+IR/image/BTF changes. All 181 host tests pass; this review supplied no new
 compiler/KVM call, body verdict or completed rerun timing. Inspecting the
 producer schema before invoking the draft avoided publishing a broken delta.
+The additional host legacy-format fixture keeps an absent cause census unknown;
+only a present empty census authorizes an explicit zero opcode count.
 
 ## Root cause
 

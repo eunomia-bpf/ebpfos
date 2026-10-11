@@ -101,5 +101,14 @@ class Checkpoint(unittest.TestCase):
         failure = json.loads(gzip.decompress((self.run/'compiler-checkpoint-publication-failure.json.gz').read_bytes()))
         self.assertEqual(failure, dict(error='git push failed', raw_retained=True))
 
+    def test_legacy_checkpoint_without_cause_census_is_not_reported_as_zero(self):
+        data, _ = self.record()
+        del data['compiler_failure_causes']
+        _, table = render(self.run.name, {'compiler-checkpoint.json.gz': data})
+        self.assertNotIn('unimplemented opcode', table)
+        data['compiler_failure_causes'] = []
+        _, table = render(self.run.name, {'compiler-checkpoint.json.gz': data})
+        self.assertIn('unimplemented opcode,0', table)
+
 
 if __name__ == '__main__': unittest.main()
