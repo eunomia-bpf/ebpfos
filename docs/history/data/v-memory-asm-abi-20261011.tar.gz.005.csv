@@ -1,0 +1,851 @@
+member,line_in_preview,record,key,value
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4489].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4490].function,update_per_cpu_data_slice_size
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4490].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4491].function,update_per_cpu_data_slice_size
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4491].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4492].function,trace_event_raw_event_devres
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4492].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4493].function,trace_event_raw_event_devres
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4493].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4494].function,perf_trace_devres
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4494].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4495].function,perf_trace_devres
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4495].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4496].function,serport_ldisc_ioctl
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4496].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4497].function,serport_ldisc_ioctl
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4497].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4498].function,input_pass_values
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4498].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4499].function,input_pass_values
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4499].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4500].function,input_register_device
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4500].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4501].function,input_register_device
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4501].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4502].function,input_inject_event
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4502].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4503].function,input_inject_event
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4503].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4504].function,input_handler_for_each_handle
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4504].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4505].function,input_handler_for_each_handle
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4505].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4506].function,input_event_to_user
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4506].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4507].function,input_event_to_user
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4507].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4508].function,trace_event_raw_event_thermal_zone_trip
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4508].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4509].function,trace_event_raw_event_thermal_zone_trip
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4509].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4510].function,perf_trace_thermal_zone_trip
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4510].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4511].function,perf_trace_thermal_zone_trip
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4511].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4512].function,trace_event_raw_event_thermal_temperature
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4512].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4513].function,trace_event_raw_event_thermal_temperature
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4513].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4514].function,perf_trace_thermal_temperature
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4514].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4515].function,perf_trace_thermal_temperature
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4515].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4516].function,trace_event_raw_event_cdev_update
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4516].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4517].function,trace_event_raw_event_cdev_update
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4517].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4518].function,perf_trace_cdev_update
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4518].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4519].function,perf_trace_cdev_update
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4519].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4520].function,therm_throt_device_show_core_throttle_total_time_ms
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4520].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4521].function,therm_throt_device_show_core_throttle_total_time_ms
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4521].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4522].function,therm_throt_device_show_core_throttle_max_time_ms
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4522].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4523].function,therm_throt_device_show_core_throttle_max_time_ms
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4523].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4524].function,therm_throt_device_show_core_throttle_count
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4524].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4525].function,therm_throt_device_show_core_throttle_count
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4525].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4526].function,therm_throt_device_show_package_power_limit_count
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4526].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4527].function,therm_throt_device_show_package_power_limit_count
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4527].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4528].function,therm_throt_device_show_package_throttle_total_time_ms
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4528].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4529].function,therm_throt_device_show_package_throttle_total_time_ms
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4529].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4530].function,therm_throt_device_show_package_throttle_max_time_ms
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4530].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4531].function,therm_throt_device_show_package_throttle_max_time_ms
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4531].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4532].function,therm_throt_device_show_package_throttle_count
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4532].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4533].function,therm_throt_device_show_package_throttle_count
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4533].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4534].function,therm_throt_device_show_core_power_limit_count
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4534].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4535].function,therm_throt_device_show_core_power_limit_count
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4535].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4536].function,trace_event_raw_event_amd_pstate_perf
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4536].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4537].function,trace_event_raw_event_amd_pstate_perf
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4537].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4538].function,perf_trace_amd_pstate_perf
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4538].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4539].function,perf_trace_amd_pstate_perf
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4539].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4540].function,trace_event_raw_event_amd_pstate_epp_perf
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4540].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4541].function,trace_event_raw_event_amd_pstate_epp_perf
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4541].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4542].function,perf_trace_amd_pstate_epp_perf
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4542].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4543].function,perf_trace_amd_pstate_epp_perf
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4543].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4544].function,trace_event_raw_event_amd_pstate_cppc_req2
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4544].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4545].function,trace_event_raw_event_amd_pstate_cppc_req2
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4545].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4546].function,perf_trace_amd_pstate_cppc_req2
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4546].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4547].function,perf_trace_amd_pstate_cppc_req2
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4547].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4548].function,cpuidle_use_deepest_state
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4548].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4549].function,cpuidle_use_deepest_state
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4549].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4550].function,cpuidle_get_driver
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4550].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4551].function,cpuidle_get_driver
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4551].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4552].function,current_is_single_threaded
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4552].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4553].function,current_is_single_threaded
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4553].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4554].function,find_io_range_by_fwnode
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4554].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4555].function,find_io_range_by_fwnode
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4555].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4556].function,logic_pio_to_hwaddr
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4556].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4557].function,logic_pio_to_hwaddr
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4557].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4558].function,logic_pio_trans_cpuaddr
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4558].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4559].function,logic_pio_trans_cpuaddr
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4559].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4560].function,logic_pio_trans_cpuaddr
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4560].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4561].function,logic_pio_trans_cpuaddr
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4561].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4562].function,trace_event_raw_event_ma_write
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4562].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4563].function,trace_event_raw_event_ma_write
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4563].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4564].function,perf_trace_ma_write
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4564].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4565].function,perf_trace_ma_write
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4565].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4566].function,trace_event_raw_event_ma_read
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4566].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4567].function,trace_event_raw_event_ma_read
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4567].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4568].function,perf_trace_ma_read
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4568].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4569].function,perf_trace_ma_read
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4569].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4570].function,trace_event_raw_event_ma_op
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4570].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4571].function,trace_event_raw_event_ma_op
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4571].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4572].function,perf_trace_ma_op
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4572].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4573].function,perf_trace_ma_op
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4573].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4574].function,mtree_load
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4574].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4575].function,mtree_load
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4575].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4576].function,mt_prev
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4576].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4577].function,mt_prev
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4577].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4578].function,mt_next
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4578].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4579].function,mt_next
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4579].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4580].function,mt_find
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4580].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4581].function,mt_find
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4581].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4582].function,nmi_trigger_cpumask_backtrace
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4582].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4583].function,nmi_trigger_cpumask_backtrace
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4583].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4584].function,nmi_trigger_cpumask_backtrace
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4584].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4585].function,__radix_tree_preload
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4585].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4586].function,__radix_tree_preload
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4586].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4587].function,seq_buf_to_user
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4587].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4588].function,seq_buf_to_user
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4588].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4589].function,dentry_name
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4589].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4590].function,dentry_name
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4590].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4591].function,dentry_name
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4591].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4592].function,dentry_name
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4592].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4593].function,xa_load
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4593].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4594].function,xa_load
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4594].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4595].function,xa_get_mark
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4595].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4596].function,xa_get_mark
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4596].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4597].function,xa_get_mark
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4597].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4598].function,xa_find_after
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4598].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4599].function,xa_find_after
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4599].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4600].function,xa_find
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4600].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4601].function,xa_find
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4601].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4602].function,xa_extract
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4602].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4603].function,xa_extract
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4603].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4604].function,xa_extract
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4604].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4605].function,copy_mc_to_user
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4605].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4606].function,copy_mc_to_user
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4606].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4607].function,delay_tsc
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4607].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4608].function,delay_tsc
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4608].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4609].function,delay_tsc
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4609].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4610].function,delay_tsc
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4610].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4611].function,insn_fetch_from_user_inatomic
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4611].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4612].function,insn_fetch_from_user_inatomic
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4612].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4613].function,copy_from_user_nmi
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4613].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4614].function,copy_from_user_nmi
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4614].lowering_status,not_lowered
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,small_rows.length,0
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,rows,19
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns.length,7
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[0],recipe_id
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[1],mc_opcode
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[2],encoding_hex
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[3],operation
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[4],descriptor
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[5],service
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[6],abi
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,malformed_rows,0
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,header_recognized,true
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,preface.length,0
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_known,true
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_source,named header
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CLI,1
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.POPF64,1
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.STI,1
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.MOV64rc,4
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.MOV64cr,1
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.RDTSC,1
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.RDTSCP,1
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.RDSEED64r,1
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CPUID,1
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CLFLUSH,1
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CLFLUSHOPT,1
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CLWB,1
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.INVLPG,1
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PREFETCHT0,1
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PREFETCHW,1
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,outcomes.length,0
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows.length,19
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0].length,7
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][0],PUSHF64
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][1],PUSHF64
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][2],9c
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][3],pushf64
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][4],bpf_ebpfos_kop_pushf64
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][5],bpf_ebpfos_x86_pushf64
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][6],u64()
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1].length,7
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][0],CLI
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][1],CLI
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][2],fa
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][3],cli_save
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][4],bpf_ebpfos_kop_cli_save
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][5],bpf_local_irq_save
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][6],void(unsigned long*)
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2].length,7
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][0],POPF64
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][1],POPF64
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][2],9d
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][3],popf64_restore
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][4],bpf_ebpfos_kop_popf64_restore
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][5],bpf_local_irq_restore
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][6],void(unsigned long*)
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3].length,7
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][0],STI
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][1],STI
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][2],fb
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][3],sti_restore
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][4],bpf_ebpfos_kop_sti_restore
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][5],bpf_local_irq_restore
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][6],void(unsigned long*)
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4].length,7
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][0],MOV64rc
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][1],MOV64rc
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][2],0f20d8
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][3],read_cr3
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][4],bpf_ebpfos_kop_read_cr3
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][5],bpf_ebpfos_x86_read_cr3
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][6],u64()
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5].length,7
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][0],READ_CR0
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][1],MOV64rc
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][2],0f20c0
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][3],read_cr0
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][4],bpf_ebpfos_kop_read_cr0
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][5],bpf_ebpfos_x86_read_cr0
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][6],u64()
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6].length,7
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][0],READ_CR2
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][1],MOV64rc
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][2],0f20d0
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][3],read_cr2
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][4],bpf_ebpfos_kop_read_cr2
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][5],bpf_ebpfos_x86_read_cr2
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][6],u64()
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7].length,7
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][0],READ_CR4
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][1],MOV64rc
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][2],0f20e0
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][3],read_cr4
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][4],bpf_ebpfos_kop_read_cr4
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][5],bpf_ebpfos_x86_read_cr4
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][6],u64()
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8].length,7
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][0],RELOAD_CR3
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][1],MOV64cr
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][2],0f22d8
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][3],reload_cr3
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][4],bpf_ebpfos_kop_reload_cr3
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][5],bpf_ebpfos_x86_reload_cr3
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][6],u64()
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9].length,7
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][0],RDTSC
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][1],RDTSC
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][2],0f31
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][3],rdtsc
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][4],bpf_ebpfos_kop_rdtsc
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][5],bpf_ebpfos_x86_rdtsc
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][6],u64()
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10].length,7
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][0],RDTSCP
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][1],RDTSCP
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][2],0f01f9
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][3],rdtscp
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][4],bpf_ebpfos_kop_rdtscp
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][5],bpf_ebpfos_x86_rdtscp
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][6],u64(u32*)
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11].length,7
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][0],RDSEED64
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][1],RDSEED64r
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][2],480fc7f8
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][3],rdseed64
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][4],bpf_ebpfos_kop_rdseed64
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][5],bpf_ebpfos_x86_rdseed64
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][6],u64(u8*)
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12].length,7
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][0],CPUID
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][1],CPUID
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][2],0fa2
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][3],cpuid
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][4],bpf_ebpfos_kop_cpuid
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][5],bpf_ebpfos_x86_cpuid
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][6],"u64(u32,u32,u64*)"
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13].length,7
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][0],CLFLUSH
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][1],CLFLUSH
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][2],0fae3f
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][3],clflush
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][4],bpf_ebpfos_kop_clflush
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][5],bpf_ebpfos_x86_clflush
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][6],u64(u8*)
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14].length,7
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][0],CLFLUSHOPT
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][1],CLFLUSHOPT
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][2],660fae3f
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][3],clflushopt
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][4],bpf_ebpfos_kop_clflushopt
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][5],bpf_ebpfos_x86_clflushopt
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][6],u64(u8*)
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15].length,7
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][0],CLWB
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][1],CLWB
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][2],660fae37
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][3],clwb
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][4],bpf_ebpfos_kop_clwb
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][5],bpf_ebpfos_x86_clwb
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][6],u64(u8*)
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16].length,7
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][0],INVLPG
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][1],INVLPG
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][2],0f013f
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][3],invlpg
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][4],bpf_ebpfos_kop_invlpg
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][5],bpf_ebpfos_x86_invlpg
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][6],u64(u64)
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17].length,7
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][0],PREFETCHT0
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][1],PREFETCHT0
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][2],0f180f
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][3],prefetcht0
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][4],bpf_ebpfos_kop_prefetcht0
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][5],bpf_ebpfos_x86_prefetcht0
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][6],u64(u8*)
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18].length,7
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][0],PREFETCHW
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][1],PREFETCHW
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][2],0f0d0f
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][3],prefetchw
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][4],bpf_ebpfos_kop_prefetchw
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][5],bpf_ebpfos_x86_prefetchw
+v-memory-asm-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][6],u64(u8*)
+v-memory-asm-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,3,observation,text,Build and run the C++ LLVM pass with the matching native BTF:
+v-memory-asm-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,8,observation,text,-load-pass-plugin=.build/v-btf-types/btf-types.so \
+v-memory-asm-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,8,field,load-pass-plugin,.build/v-btf-types/btf-types.so
+v-memory-asm-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,25,observation,text,"When its prototype changes, the C++ pass updates both"
+v-memory-asm-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,37,observation,text,and ordinary compiled-call type checking. Unsupported signature declaration tags cause
+v-memory-asm-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,40,observation,text,"parameter, value and unknown declaration annotations remain unsupported."
+v-memory-asm-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,60,observation,text,edges. Unsupported members also invalidate graphs reached through cached
+v-memory-asm-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,79,observation,text,"pointer field loads and homogeneous joins, the pass records:"
+v-memory-asm-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,102,observation,text,and ambiguous native VARs are skipped. The pass reports `global_storage_roots`.
+v-memory-asm-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,141,observation,text,other native declaration annotations remain unsupported. The marker stays
+v-memory-asm-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,154,observation,text,no generated non-null `arg:untrusted` contract. The C++ pass follows direct
+v-memory-asm-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,157,observation,text,"calls pass NULL for an unused pointer operand, avoiding stock's whole-record"
+v-memory-asm-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,164,observation,text,`ebpfos-btf-call-types` pass applies only the call descriptions.
+v-memory-asm-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,171,observation,text,verified in its compiled caller context; it still needs complete admission
+v-memory-asm-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,172,observation,text,"and a closure test. No native caller entry, argument helper or result channel"
+v-memory-asm-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,183,observation,text,[earlier standalone trial](../../experiments/v-verifier/BTF-LLVM-PASS.md).
+v-memory-asm-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,186,observation,text,"and tags, a skipped ABI mismatch, and repeated-pass idempotence:"
+v-memory-asm-abi-20261011/compiler/tools/componentizer/idioms/field-write-table.md,14,observation,text,"`btf_id, offset, size` triples by source function. Before loading, pass named"
+v-memory-asm-abi-20261011/compiler/tools/componentizer/idioms/field-write-table.md,27,observation,text,and pass it to the loader; stock and older frozen snapshots retain their
+v-memory-asm-abi-20261011/compiler/tools/componentizer/idioms/field-write-table.md,28,observation,text,recorded interface. Verdict-cache inputs include the authority table.
+v-memory-asm-abi-20261011/compiler/tools/componentizer/idioms/field-write-table.md,55,observation,text,KVM differential result.
+v-memory-asm-abi-20261011/compiler/tools/componentizer/idioms/README.md,43,observation,text,Aggregate result-buffer checks retain their stricter structural agreement.
+v-memory-asm-abi-20261011/compiler/tools/componentizer/idioms/README.md,81,observation,text,on both sides. The fetching exchange remains even if its result dies;
+v-memory-asm-abi-20261011/compiler/tools/componentizer/idioms/README.md,88,observation,text,"`test_hardware_fences.py --plugin PASS.so --out RESULTS` checks 200,000 host"
+v-memory-asm-abi-20261011/compiler/tools/componentizer/idioms/README.md,98,observation,text,`btf_type_pass.cpp` uses stock `arg:untrusted` for source void/primitive
+v-memory-asm-abi-20261011/compiler/tools/componentizer/idioms/README.md,160,observation,text,result is nonwrapping and at most `a`. In the analysis copy combine LLVM known
+v-memory-asm-abi-20261011/compiler/tools/componentizer/idioms/README.md,172,observation,text,and unsupported/undefined folds supply no extra fact. Executable undef/poison
+v-memory-asm-abi-20261011/compiler/tools/componentizer/idioms/README.md,177,observation,text,now passes with 32 bytes of backing rather than 64; 16 bytes remain rejected.
+v-memory-asm-abi-20261011/compiler/tools/componentizer/idioms/README.md,189,observation,text,"unions, integer addresses and wider/function pointer payloads stay unsupported."
+v-memory-asm-abi-20261011/compiler/tools/componentizer/indirect_calls/README.md,35,observation,text,A fixed local data object can be passed to a private writing helper when its
+v-memory-asm-abi-20261011/compiler/tools/componentizer/indirect_calls/README.md,40,observation,text,argument copies remain unsupported. This classifies source effects; it adds
+v-memory-asm-abi-20261011/compiler/tools/componentizer/indirect_calls/README.md,51,observation,text,this summary does not lower an instruction or grant pointer authority.
+v-memory-asm-abi-20261011/compiler/tools/componentizer/indirect_calls/README.md,157,observation,text,raw-bit result and conservative memory clobber stay intact. Missing or
+v-memory-asm-abi-20261011/compiler/tools/componentizer/static_calls/README.md,3,observation,text,"`pass.cpp` is an LLVM18 C++ plugin, built with `build.sh OUTPUT.so`."
+v-memory-asm-abi-20261011/compiler/tools/componentizer/static_calls/README.md,29,observation,text,The `ebpfos.static.calls` list makes the module-assembly pass exclude these
+v-memory-asm-abi-20261011/compiler/tools/componentizer/static_calls/README.md,68,observation,text,Exact object addresses pass through private actual arguments and defined
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,4,observation,text,`p-x86-koperation-data` module pass emits the existing L1 data headers and
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,8,observation,text,clang++ -fPIC -shared -O2 tools/componentizer/plan/x86_ir_pass.cpp \
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,12,observation,text,opt -load-pass-plugin=results/p.so -passes=p-x86-koperation-data \
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,12,field,load-pass-plugin,results/p.so
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,12,field,passes,p-x86-koperation-data
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,25,observation,text,rejected: the latter reach a separate MC callback whose default implementation
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,29,observation,text,"and symbolic data expressions, require source lifting and are rejected here."
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,50,observation,text,P can also pass an existing parsed `MCInst` directly to
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,54,observation,text,the reviewed ABI. The `Expected<const OpcodeRecipe *>` result is an error for
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,57,observation,text,the shared encoder behind this API and the data pass's streamer. Neither API
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,67,observation,text,"The result is an error for unresolved fixups, null for an unreviewed encoding,"
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,141,observation,text,discovered optional operations. The C++ pass continues to emit the same
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,146,observation,text,"pass, discover matching-image IDs from its manifest, then run the C++"
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,158,observation,text,"Unified builds with `lowering.lifter` also invoke the C++ data pass once,"
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,161,observation,text,that directory. A failed data pass stops preparation with its raw diagnostic.
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,178,observation,text,execution unmeasured in its host summary.
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/README.md,3,observation,text,`inventory_pass.cpp` runs in Kbuild beside E2's `ir_pass.cpp`. It emits typed
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/README.md,23,observation,text,pass in the build. This is an inventory of statically discoverable table-backed
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/README.md,39,observation,text,bounded type result and provider. Per-call rows are in raw
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/README.md,44,observation,text,to constant-offset struct stores. Pass that report as `--table-flow-report`
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/README.md,53,observation,text,`caller_result_uses`; a store into caller memory stops the trace.
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/README.md,68,observation,text,sh tools/ownership/build-ir-pass.sh results/p-planner-20261001/ownership-current.so
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/README.md,91,observation,text,pass the exact `vmlinux` used for the in-Kbuild records:
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/README.md,105,observation,text,were tried in KVM. None reached the verifier or a takeover: 23 fail external
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/README.md,110,observation,text,Round 4 reuses M2's `ebpfos-arena-abi` LLVM pass after retargeting and links
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/README.md,114,observation,text,`p-x86-aggregate-imports` pass also converts by-value aggregate arguments
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/README.md,120,observation,text,"one at missing program type, and one at no program. The full M2 pass alone"
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/README.md,136,observation,text,the Linux error code. The pass removes the paired x86 `rsp` read/write
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/README.md,146,observation,text,result slot to zero for the fault path and removes only the paired x86 `rsp`
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/README.md,161,observation,text,"pass was removed. Of the 30 current call-ABI stops, a diagnostic grouping"
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/README.md,167,observation,text,Round 9 applies U's committed `u-bound-imports` pass after M2's arena ABI
+v-memory-asm-abi-20261011/compiler/tools/componentizer/plan/README.md,168,observation,text,"pass, using U's generated `pairs.tsv`. The pass renames only bound `fget`"
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,rows,6
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,columns.length,1
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,columns[0],column_1
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,malformed_rows,0
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,header_recognized,false
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,preface.length,0
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,schema_known,false
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,schema_source,unknown
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,outcomes.length,0
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows.length,6
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[0].length,1
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[0][0],"# Owned array cardinality is a semantic ownership fact, not encoded in BTF."
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[1].length,1
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[1][0],# owner_type pointer_field scalar_count_field
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[2].length,1
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[2][0],pipe_inode_info bufs ring_size
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[3].length,1
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[3][0],"# BTF calls private an integer, but pipe_buf_operations can use it as an"
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[4].length,1
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[4][0],# opaque pointer. Only the zero-valued anonymous-buffer case is portable.
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[5].length,1
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[5][0],zero pipe_buffer private
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/README.md,3,observation,text,`version_pass.cpp` reads old/new BTF through libbpf and emits
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/README.md,6,observation,text,reorders need no added field; unchanged layouts and unsupported field changes
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/README.md,58,observation,text,"restrictions on undeclared deletion, unsupported types and bitfields remain"
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/README.md,61,observation,text,Build with `build-version-pass.sh OUTPUT`. Test with
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/README.md,62,observation,text,`python3 test_version_pass.py OUTPUT`. Native execution in this test is a
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/README.md,64,observation,text,compiled to eBPF and admitted with its complete runtime closure.
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/README.md,78,observation,text,The M2 [migration prerequisite](../../../docs/idioms/component-switching.md#admitted-migration-prerequisite-2026-10-07)
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/README.md,108,observation,text,"retained values (160 valid, 224 invalid). The report independently checks all"
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/README.md,117,observation,text,callers pass canonical stock admission; separate four-vCPU native/eBPF guests
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/README.md,118,observation,text,"match 768 cases per caller, including complete post-states and invalid requests."
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/README.md,142,observation,text,"reverse projections,224 invalid extent/null/overlap requests and80"
+v-memory-asm-abi-20261011/compiler/tools/componentizer/migrate/README.md,158,observation,text,invalid requests with unchanged target. The report independently reconstructs
+v-memory-asm-abi-20261011/candidate-perf-units/functions-0.tsv,0,json,rows,1
+v-memory-asm-abi-20261011/candidate-perf-units/functions-0.tsv,0,json,columns.length,5
+v-memory-asm-abi-20261011/candidate-perf-units/functions-0.tsv,0,json,columns[0],id
+v-memory-asm-abi-20261011/candidate-perf-units/functions-0.tsv,0,json,columns[1],function
+v-memory-asm-abi-20261011/candidate-perf-units/functions-0.tsv,0,json,columns[2],callees
+v-memory-asm-abi-20261011/candidate-perf-units/functions-0.tsv,0,json,columns[3],indirect
+v-memory-asm-abi-20261011/candidate-perf-units/functions-0.tsv,0,json,columns[4],assembly
+v-memory-asm-abi-20261011/candidate-perf-units/functions-0.tsv,0,json,malformed_rows,0
+v-memory-asm-abi-20261011/candidate-perf-units/functions-0.tsv,0,json,header_recognized,true
+v-memory-asm-abi-20261011/candidate-perf-units/functions-0.tsv,0,json,preface.length,0
+v-memory-asm-abi-20261011/candidate-perf-units/functions-0.tsv,0,json,schema_known,true
+v-memory-asm-abi-20261011/candidate-perf-units/functions-0.tsv,0,json,schema_source,named header
+v-memory-asm-abi-20261011/candidate-perf-units/functions-0.tsv,0,json,outcomes.length,0
+v-memory-asm-abi-20261011/candidate-perf-units/functions-0.tsv,0,json,small_rows.length,1
+v-memory-asm-abi-20261011/candidate-perf-units/functions-0.tsv,0,json,small_rows[0].length,5
+v-memory-asm-abi-20261011/candidate-perf-units/functions-0.tsv,0,json,small_rows[0][0],0
+v-memory-asm-abi-20261011/candidate-perf-units/functions-0.tsv,0,json,small_rows[0][1],bpf_perf_link_fill_link_info
+v-memory-asm-abi-20261011/candidate-perf-units/functions-0.tsv,0,json,small_rows[0][2],"__ebpfos_null_args_bpf_perf_link_fill_common_3_4_5,bpf_copy_to_user,bpf_get_uprobe_info,strlen"
+v-memory-asm-abi-20261011/candidate-perf-units/functions-0.tsv,0,json,small_rows[0][3],0
+v-memory-asm-abi-20261011/candidate-perf-units/functions-0.tsv,0,json,small_rows[0][4],1
+v-memory-asm-abi-20261011/perf-commands.json,0,json,.length,19
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[0].label,baseline-prepare
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[0].argv.length,6
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[0].argv[0],/workspaces/repository/results/v-memory-asm-abi-20261011/tools/baseline-units
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[0].argv[1],--prepare
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[0].argv[2],--input
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[0].argv[3],/workspaces/repository/results/v-memory-asm-abi-20261011/perf.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[0].argv[4],--out
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[0].argv[5],/workspaces/repository/results/v-memory-asm-abi-20261011/baseline-perf-prepared
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[0].rc,0
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[1].label,baseline-extract
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[1].argv.length,6
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[1].argv[0],/workspaces/repository/results/v-memory-asm-abi-20261011/tools/baseline-units
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[1].argv[1],--input
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[1].argv[2],/workspaces/repository/results/v-memory-asm-abi-20261011/baseline-perf-prepared/linked.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[1].argv[3],--select-function=bpf_perf_link_fill_link_info
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[1].argv[4],--out
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[1].argv[5],/workspaces/repository/results/v-memory-asm-abi-20261011/baseline-perf-units
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[1].rc,0
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[2].label,baseline-idioms
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[2].argv.length,8
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[2].argv[0],opt-18
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/sections.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[2].argv[2],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/clamp.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[2].argv[3],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/fences.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[2].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[2].argv[5],/workspaces/repository/results/v-memory-asm-abi-20261011/baseline-perf-units/0.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[2].argv[6],-o
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[2].argv[7],/workspaces/repository/results/v-memory-asm-abi-20261011/baseline-perf-lower/idioms.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[2].rc,0
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[3].label,baseline-assembly
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[3].argv.length,7
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[3].argv[0],opt-18
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/kop-bindings.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[3].argv[2],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/assembly.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[3].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[3].argv[4],/workspaces/repository/results/v-memory-asm-abi-20261011/baseline-perf-lower/idioms.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[3].argv[5],-o
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[3].argv[6],/workspaces/repository/results/v-memory-asm-abi-20261011/baseline-perf-lower/assembly.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[3].rc,0
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[4].label,baseline-optimize
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[4].argv.length,10
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[4].argv[0],opt-18
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[4].argv[1],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/memory.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[4].argv[2],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/bounds.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[4].argv[3],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/cttz.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[4].argv[4],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/returns.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[4].argv[5],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/offsets.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[4].argv[6],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[4].argv[7],/workspaces/repository/results/v-memory-asm-abi-20261011/baseline-perf-lower/assembly.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[4].argv[8],-o
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[4].argv[9],/workspaces/repository/results/v-memory-asm-abi-20261011/baseline-perf-lower/optimize.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[4].rc,0
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[5].label,baseline-memory-lowering
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[5].argv.length,6
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[5].argv[0],opt-18
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[5].argv[1],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/assembly.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[5].argv[2],-passes=p-x86-memory-lower
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[5].argv[3],/workspaces/repository/results/v-memory-asm-abi-20261011/baseline-perf-lower/optimize.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[5].argv[4],-o
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[5].argv[5],/workspaces/repository/results/v-memory-asm-abi-20261011/baseline-perf-lower/memory-lowering.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[5].rc,0
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[6].label,baseline-refine
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[6].argv.length,13
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[6].argv[0],opt-18
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[6].argv[1],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/induction.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[6].argv[2],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/loop-counts.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[6].argv[3],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/scaled.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[6].argv[4],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/rounded.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[6].argv[5],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/identities.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[6].argv[6],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/roundtrips.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[6].argv[7],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/tables.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[6].argv[8],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/scalar-switches.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[6].argv[9],"-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[6].argv[10],/workspaces/repository/results/v-memory-asm-abi-20261011/baseline-perf-lower/memory-lowering.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[6].argv[11],-o
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[6].argv[12],/workspaces/repository/results/v-memory-asm-abi-20261011/baseline-perf-lower/refine.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[6].rc,0
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[7].label,baseline-types
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[7].argv.length,11
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[7].argv[0],opt-18
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[7].argv[1],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/types.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[7].argv[2],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/abi.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[7].argv[3],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/arg-packets.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[7].argv[4],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/subprograms.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[7].argv[5],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/fences.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[7].argv[6],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/wide-integers.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[7].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[7].argv[8],/workspaces/repository/results/v-memory-asm-abi-20261011/baseline-perf-lower/refine.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[7].argv[9],-o
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[7].argv[10],/workspaces/repository/results/v-memory-asm-abi-20261011/baseline-perf-lower/types.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[7].rc,0
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[8].label,baseline-assembly-requirements
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[8].argv.length,6
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[8].argv[0],opt-18
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[8].argv[1],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/assembly.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[8].argv[2],"-passes=p-x86-require-lowered,verify"
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[8].argv[3],/workspaces/repository/results/v-memory-asm-abi-20261011/baseline-perf-lower/types.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[8].argv[4],-o
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[8].argv[5],/workspaces/repository/results/v-memory-asm-abi-20261011/baseline-perf-lower/assembly-requirements.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[8].rc,0
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[9].label,baseline-codegen
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[9].argv.length,7
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[9].argv[0],llc-18
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[9].argv[1],-march=bpf
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[9].argv[2],-mcpu=v3
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[9].argv[3],-filetype=obj
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[9].argv[4],/workspaces/repository/results/v-memory-asm-abi-20261011/baseline-perf-lower/assembly-requirements.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[9].argv[5],-o
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[9].argv[6],/workspaces/repository/results/v-memory-asm-abi-20261011/baseline-perf-lower/body.bpf.o
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[9].rc,1
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[10].label,candidate-prepare
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[10].argv.length,6
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[10].argv[0],/workspaces/repository/results/v-memory-asm-abi-20261011/tools/units
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[10].argv[1],--prepare
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[10].argv[2],--input
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[10].argv[3],/workspaces/repository/results/v-memory-asm-abi-20261011/perf.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[10].argv[4],--out
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[10].argv[5],/workspaces/repository/results/v-memory-asm-abi-20261011/candidate-perf-prepared
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[10].rc,0
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[11].label,candidate-extract
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[11].argv.length,6
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[11].argv[0],/workspaces/repository/results/v-memory-asm-abi-20261011/tools/units
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[11].argv[1],--input
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[11].argv[2],/workspaces/repository/results/v-memory-asm-abi-20261011/candidate-perf-prepared/linked.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[11].argv[3],--select-function=bpf_perf_link_fill_link_info
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[11].argv[4],--out
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[11].argv[5],/workspaces/repository/results/v-memory-asm-abi-20261011/candidate-perf-units
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[11].rc,0
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[12].label,candidate-idioms
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[12].argv.length,8
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[12].argv[0],opt-18
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[12].argv[1],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/sections.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[12].argv[2],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/clamp.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[12].argv[3],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/fences.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[12].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[12].argv[5],/workspaces/repository/results/v-memory-asm-abi-20261011/candidate-perf-units/0.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[12].argv[6],-o
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[12].argv[7],/workspaces/repository/results/v-memory-asm-abi-20261011/candidate-perf-lower/idioms.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[12].rc,0
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[13].label,candidate-assembly
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[13].argv.length,7
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[13].argv[0],opt-18
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[13].argv[1],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/kop-bindings.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[13].argv[2],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/assembly.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[13].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[13].argv[4],/workspaces/repository/results/v-memory-asm-abi-20261011/candidate-perf-lower/idioms.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[13].argv[5],-o
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[13].argv[6],/workspaces/repository/results/v-memory-asm-abi-20261011/candidate-perf-lower/assembly.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[13].rc,0
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[14].label,candidate-optimize
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[14].argv.length,10
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[14].argv[0],opt-18
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[14].argv[1],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/memory.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[14].argv[2],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/bounds.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[14].argv[3],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/cttz.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[14].argv[4],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/returns.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[14].argv[5],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/offsets.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[14].argv[6],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[14].argv[7],/workspaces/repository/results/v-memory-asm-abi-20261011/candidate-perf-lower/assembly.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[14].argv[8],-o
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[14].argv[9],/workspaces/repository/results/v-memory-asm-abi-20261011/candidate-perf-lower/optimize.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[14].rc,0
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[15].label,candidate-memory-lowering
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[15].argv.length,6
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[15].argv[0],opt-18
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[15].argv[1],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/assembly.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[15].argv[2],-passes=p-x86-memory-lower
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[15].argv[3],/workspaces/repository/results/v-memory-asm-abi-20261011/candidate-perf-lower/optimize.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[15].argv[4],-o
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[15].argv[5],/workspaces/repository/results/v-memory-asm-abi-20261011/candidate-perf-lower/memory-lowering.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[15].rc,0
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[16].label,candidate-refine
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[16].argv.length,13
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[16].argv[0],opt-18
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[16].argv[1],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/induction.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[16].argv[2],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/loop-counts.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[16].argv[3],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/scaled.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[16].argv[4],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/rounded.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[16].argv[5],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/identities.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[16].argv[6],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/roundtrips.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[16].argv[7],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/tables.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[16].argv[8],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/scalar-switches.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[16].argv[9],"-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[16].argv[10],/workspaces/repository/results/v-memory-asm-abi-20261011/candidate-perf-lower/memory-lowering.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[16].argv[11],-o
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[16].argv[12],/workspaces/repository/results/v-memory-asm-abi-20261011/candidate-perf-lower/refine.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[16].rc,0
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[17].label,candidate-types
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[17].argv.length,11
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[17].argv[0],opt-18
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[17].argv[1],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/types.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[17].argv[2],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/abi.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[17].argv[3],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/arg-packets.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[17].argv[4],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/subprograms.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[17].argv[5],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/fences.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[17].argv[6],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/wide-integers.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[17].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[17].argv[8],/workspaces/repository/results/v-memory-asm-abi-20261011/candidate-perf-lower/refine.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[17].argv[9],-o
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[17].argv[10],/workspaces/repository/results/v-memory-asm-abi-20261011/candidate-perf-lower/types.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[17].rc,0
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[18].label,candidate-assembly-requirements
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[18].argv.length,6
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[18].argv[0],opt-18
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[18].argv[1],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/assembly.so
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[18].argv[2],"-passes=p-x86-require-lowered,verify"
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[18].argv[3],/workspaces/repository/results/v-memory-asm-abi-20261011/candidate-perf-lower/types.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[18].argv[4],-o
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[18].argv[5],/workspaces/repository/results/v-memory-asm-abi-20261011/candidate-perf-lower/assembly-requirements.bc
+v-memory-asm-abi-20261011/perf-commands.json,0,json,[18].rc,1
+v-memory-asm-abi-20261011/perf-baseline-codegen.log,1,observation,text,"error: kernel-src/kernel/bpf/syscall.c:4112:8: in function bpf_perf_link_fill_link_info i32 (ptr, ptr): 0x5ac412ab57e0: i64 = GlobalAddress<ptr @bpf_perf_link_fill_common> 0, kernel-src/kernel/bpf/syscall.c:4112:8 @[ kernel-src/kernel/bpf/syscall.c:4163:10 @[ kernel-src/kernel/bpf/syscall.c:4214:10 ] ] too many arguments"
+v-memory-asm-abi-20261011/unknown-assembly-check.log,1,observation,text,error: unlowered x86 assembly: MC assembly: caller template did not assemble in apply
+v-memory-asm-abi-20261011/unknown-assembly-command.json,0,json,argv.length,5
+v-memory-asm-abi-20261011/unknown-assembly-command.json,0,json,argv[0],opt-18
+v-memory-asm-abi-20261011/unknown-assembly-command.json,0,json,argv[1],-load-pass-plugin=/workspaces/repository/results/v-memory-asm-abi-20261011/tools/assembly.so
+v-memory-asm-abi-20261011/unknown-assembly-command.json,0,json,argv[2],"-passes=p-x86-require-lowered,verify"
+v-memory-asm-abi-20261011/unknown-assembly-command.json,0,json,argv[3],results/v-memory-asm-abi-20261011/host/assembly-unknown-prepared/linked.bc
+v-memory-asm-abi-20261011/unknown-assembly-command.json,0,json,argv[4],-disable-output
+v-memory-asm-abi-20261011/unknown-assembly-command.json,0,json,rc,1
+v-memory-asm-abi-20261011/candidate-kallsyms-units/functions-0.tsv,0,json,rows,1
+v-memory-asm-abi-20261011/candidate-kallsyms-units/functions-0.tsv,0,json,columns.length,5
+v-memory-asm-abi-20261011/candidate-kallsyms-units/functions-0.tsv,0,json,columns[0],id
+v-memory-asm-abi-20261011/candidate-kallsyms-units/functions-0.tsv,0,json,columns[1],function
+v-memory-asm-abi-20261011/candidate-kallsyms-units/functions-0.tsv,0,json,columns[2],callees
+v-memory-asm-abi-20261011/candidate-kallsyms-units/functions-0.tsv,0,json,columns[3],indirect
+v-memory-asm-abi-20261011/candidate-kallsyms-units/functions-0.tsv,0,json,columns[4],assembly
+v-memory-asm-abi-20261011/candidate-kallsyms-units/functions-0.tsv,0,json,malformed_rows,0
+v-memory-asm-abi-20261011/candidate-kallsyms-units/functions-0.tsv,0,json,header_recognized,true
+v-memory-asm-abi-20261011/candidate-kallsyms-units/functions-0.tsv,0,json,preface.length,0
+v-memory-asm-abi-20261011/candidate-kallsyms-units/functions-0.tsv,0,json,schema_known,true
+v-memory-asm-abi-20261011/candidate-kallsyms-units/functions-0.tsv,0,json,schema_source,named header
+v-memory-asm-abi-20261011/candidate-kallsyms-units/functions-0.tsv,0,json,outcomes.length,0
+v-memory-asm-abi-20261011/candidate-kallsyms-units/functions-0.tsv,0,json,small_rows.length,1
+v-memory-asm-abi-20261011/candidate-kallsyms-units/functions-0.tsv,0,json,small_rows[0].length,5
+v-memory-asm-abi-20261011/candidate-kallsyms-units/functions-0.tsv,0,json,small_rows[0][0],0
+v-memory-asm-abi-20261011/candidate-kallsyms-units/functions-0.tsv,0,json,small_rows[0][1],update_iter
+v-memory-asm-abi-20261011/candidate-kallsyms-units/functions-0.tsv,0,json,small_rows[0][2],"bpf_get_kallsym,get_symbol_offset,kallsyms_expand_symbol,preempt_schedule_thunk,sized_strscpy"
+v-memory-asm-abi-20261011/candidate-kallsyms-units/functions-0.tsv,0,json,small_rows[0][3],0
+v-memory-asm-abi-20261011/candidate-kallsyms-units/functions-0.tsv,0,json,small_rows[0][4],4
+v-memory-asm-abi-20261011/control-candidate.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-memory-asm-abi-20261011/control-candidate.log,4,field,functions,0
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,.length,24
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[0],clang++-18
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[1],-O2
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[2],-I/usr/lib/llvm-18/include
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[3],-std=c++17
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[4],-fno-exceptions
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[5],-funwind-tables
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[6],-D_GNU_SOURCE
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[7],-D__STDC_CONSTANT_MACROS
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[8],-D__STDC_FORMAT_MACROS
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[9],-D__STDC_LIMIT_MACROS
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[10],-L/usr/lib/llvm-18/lib
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[11],-lLLVM-18
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[12],-std=c++17
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[13],-I
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[14],kernel/tools/lib
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[15],-I
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[16],kernel/tools/include
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[17],results/v-memory-asm-abi-20261011/baseline-compiler/tools/componentizer/whole_kernel/batch_units.cpp
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[18],-l:libbpf.so.1
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[19],-lelf
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[20],-lz
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[21],-lzstd
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[22],-o
+v-memory-asm-abi-20261011/baseline-build-command.json,0,json,[23],results/v-memory-asm-abi-20261011/tools/baseline-units
+v-memory-asm-abi-20261011/kallsyms-baseline-codegen.log,1,observation,text,"error: kernel-src/kernel/kallsyms.c:629:12: in function update_iter i32 (ptr, i64): 0x619bdd659440: i64 = GlobalAddress<ptr @ftrace_mod_get_kallsym> 0, kernel-src/kernel/kallsyms.c:629:12 @[ kernel-src/kernel/kallsyms.c:713:6 @[ kernel-src/kernel/kallsyms.c:728:10 ] ] too many arguments"
+v-memory-asm-abi-20261011/perf-candidate-assembly-requirements.log,1,observation,text,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in bpf_perf_link_fill_link_info at line 2162159304
+v-memory-asm-abi-20261011/perf-candidate-assembly-requirements.log,1,field,opcode,CALL64pcrel32;
+v-memory-asm-abi-20261011.tar.gz:artifact-counts,0,json,regular_files,1998
+v-memory-asm-abi-20261011.tar.gz:artifact-counts,0,json,member_bytes,76660965
+v-memory-asm-abi-20261011.tar.gz:artifact-counts,0,json,extensions..log,236
+v-memory-asm-abi-20261011.tar.gz:artifact-counts,0,json,extensions..json,22
+v-memory-asm-abi-20261011.tar.gz:artifact-counts,0,json,extensions..bc,133
+v-memory-asm-abi-20261011.tar.gz:artifact-counts,0,json,extensions..ll,94
+v-memory-asm-abi-20261011.tar.gz:artifact-counts,0,json,extensions.[no suffix],11
+v-memory-asm-abi-20261011.tar.gz:artifact-counts,0,json,extensions..gz,2
+v-memory-asm-abi-20261011.tar.gz:artifact-counts,0,json,extensions..o,4
+v-memory-asm-abi-20261011.tar.gz:artifact-counts,0,json,extensions..so,25
+v-memory-asm-abi-20261011.tar.gz:artifact-counts,0,json,extensions..py,584
+v-memory-asm-abi-20261011.tar.gz:artifact-counts,0,json,extensions..tsv,18
+v-memory-asm-abi-20261011.tar.gz:artifact-counts,0,json,extensions..c,185
+v-memory-asm-abi-20261011.tar.gz:artifact-counts,0,json,extensions..sh,38
+v-memory-asm-abi-20261011.tar.gz:artifact-counts,0,json,extensions..cpp,266
+v-memory-asm-abi-20261011.tar.gz:artifact-counts,0,json,extensions..cc,2
+v-memory-asm-abi-20261011.tar.gz:artifact-counts,0,json,extensions..md,26
+v-memory-asm-abi-20261011.tar.gz:artifact-counts,0,json,extensions..h,314
+v-memory-asm-abi-20261011.tar.gz:artifact-counts,0,json,extensions..lds,2
+v-memory-asm-abi-20261011.tar.gz:artifact-counts,0,json,extensions..S,36
+v-memory-asm-abi-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,4
+v-memory-asm-abi-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,25

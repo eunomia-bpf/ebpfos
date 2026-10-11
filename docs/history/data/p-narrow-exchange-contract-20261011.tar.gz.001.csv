@@ -1,0 +1,1303 @@
+member,line_in_preview,record,key,value
+p-narrow-exchange-contract-20261011/clang-18-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+p-narrow-exchange-contract-20261011/clang-18-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+p-narrow-exchange-contract-20261011/clang-18-version.txt,3,observation,text,Thread model: posix
+p-narrow-exchange-contract-20261011/clang-18-version.txt,4,observation,text,InstalledDir: /usr/bin
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,.length,27
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[0],clang++-18
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[1],-I
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[2],kernel/tools/lib
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[3],-I
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[4],kernel/tools/include
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[5],-shared
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[6],-fPIC
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[7],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/compiler-source/tools/componentizer/idioms/koperation_bindings.cpp
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[8],-I/usr/lib/llvm-18/include
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[9],-std=c++17
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[10],-fno-exceptions
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[11],-funwind-tables
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[12],-D_GNU_SOURCE
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[13],-D__STDC_CONSTANT_MACROS
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[14],-D__STDC_FORMAT_MACROS
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[15],-D__STDC_LIMIT_MACROS
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[16],-L/usr/lib/llvm-18/lib
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[17],-lLLVM-18
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[18],-std=c++17
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[19],-O1
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[20],"-Wl,-z,defs"
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[21],-l:libbpf.so.1
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[22],-lelf
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[23],-lz
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[24],-lzstd
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[25],-o
+p-narrow-exchange-contract-20261011/compiler-binding-command-fixed.json,0,json,[26],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/kop-bindings.so
+p-narrow-exchange-contract-20261011/compiler-build-1.log,2,observation,text,/workspaces/repository/.build/p-narrow-exchange-contract-20261011/compiler-source/tools/componentizer/idioms/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
+p-narrow-exchange-contract-20261011/compiler-build-1.log,5,observation,text,1 error generated.
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,.length,2
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[0].length,19
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[0][0],clang++-18
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[0][1],-shared
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[0][2],-fPIC
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[0][3],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/compiler-source/tools/componentizer/plan/x86_ir_pass.cpp
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[0][4],-I/usr/lib/llvm-18/include
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[0][5],-std=c++17
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[0][6],-fno-exceptions
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[0][7],-funwind-tables
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[0][8],-D_GNU_SOURCE
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[0][9],-D__STDC_CONSTANT_MACROS
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[0][10],-D__STDC_FORMAT_MACROS
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[0][11],-D__STDC_LIMIT_MACROS
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[0][12],-L/usr/lib/llvm-18/lib
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[0][13],-lLLVM-18
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[0][14],-std=c++17
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[0][15],-O1
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[0][16],"-Wl,-z,defs"
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[0][17],-o
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[0][18],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/assembly.so
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1].length,23
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1][0],clang++-18
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1][1],-shared
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1][2],-fPIC
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1][3],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/compiler-source/tools/componentizer/idioms/koperation_bindings.cpp
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1][4],-I/usr/lib/llvm-18/include
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1][5],-std=c++17
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1][6],-fno-exceptions
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1][7],-funwind-tables
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1][8],-D_GNU_SOURCE
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1][9],-D__STDC_CONSTANT_MACROS
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1][10],-D__STDC_FORMAT_MACROS
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1][11],-D__STDC_LIMIT_MACROS
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1][12],-L/usr/lib/llvm-18/lib
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1][13],-lLLVM-18
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1][14],-std=c++17
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1][15],-O1
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1][16],"-Wl,-z,defs"
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1][17],-l:libbpf.so.1
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1][18],-lelf
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1][19],-lz
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1][20],-lzstd
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1][21],-o
+p-narrow-exchange-contract-20261011/compiler-commands.json,0,json,[1][22],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/kop-bindings.so
+p-narrow-exchange-contract-20261011/config-comparison.json,0,json,paths.length,3
+p-narrow-exchange-contract-20261011/config-comparison.json,0,json,paths[0],/workspaces/canonical/20261006-2d3e88d9f/kernel.config
+p-narrow-exchange-contract-20261011/config-comparison.json,0,json,paths[1],.build/wk-typed-store-a79e8e343/image/.config
+p-narrow-exchange-contract-20261011/config-comparison.json,0,json,paths[2],.build/p-narrow-exchange-contract-20261011/image/.config
+p-narrow-exchange-contract-20261011/config-comparison.json,0,json,sha256.length,3
+p-narrow-exchange-contract-20261011/config-comparison.json,0,json,sha256[0],758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+p-narrow-exchange-contract-20261011/config-comparison.json,0,json,sha256[1],758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+p-narrow-exchange-contract-20261011/config-comparison.json,0,json,sha256[2],758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+p-narrow-exchange-contract-20261011/config-comparison.json,0,json,canonical_differences.length,0
+p-narrow-exchange-contract-20261011/config-comparison.json,0,json,baseline_differences.length,0
+p-narrow-exchange-contract-20261011/family/admission-short-span-execution.log,3,observation,text,libbpf: prog 'write_closure_driver': BPF program load failed: -EACCES
+p-narrow-exchange-contract-20261011/family/admission-short-span-execution.log,4,observation,text,libbpf: prog 'write_closure_driver': failed to load: -EACCES
+p-narrow-exchange-contract-20261011/family/admission-short-span-execution.log,5,observation,text,libbpf: failed to load object '/closure.o'
+p-narrow-exchange-contract-20261011/family/admission-short-span-verifier.log,8,observation,text,"invalid access to map value, value_size=1 off=0 size=2"
+p-narrow-exchange-contract-20261011/family/admission-short-span-verifier.log,8,field,value_size,1
+p-narrow-exchange-contract-20261011/family/admission-short-span-verifier.log,8,field,off,0
+p-narrow-exchange-contract-20261011/family/admission-short-span-verifier.log,8,field,size,2
+p-narrow-exchange-contract-20261011/family/admission-short-span-verifier.log,10,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-narrow-exchange-contract-20261011/family/admission-unmarked-raw-execution.log,3,observation,text,libbpf: prog 'write_closure_driver': BPF program load failed: -ENOENT
+p-narrow-exchange-contract-20261011/family/admission-unmarked-raw-execution.log,4,observation,text,libbpf: prog 'write_closure_driver': failed to load: -ENOENT
+p-narrow-exchange-contract-20261011/family/admission-unmarked-raw-execution.log,5,observation,text,libbpf: failed to load object '/closure.o'
+p-narrow-exchange-contract-20261011/family/admission-unmarked-raw-verifier.log,2,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-narrow-exchange-contract-20261011/family/bpf-verifier.log,1,observation,text,processed 528 insns (limit 1000000) max_states_per_insn 1 total_states 27 peak_states 27 mark_read 0
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,.length,15
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[0].label,driver
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[0].argv.length,10
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[0].argv[0],clang-18
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[0].argv[1],-target
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[0].argv[2],x86_64-linux-gnu
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[0].argv[3],-O2
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[0].argv[4],-g
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[0].argv[5],-emit-llvm
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[0].argv[6],-c
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[0].argv[7],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/narrow_exchange_driver.c
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[0].argv[8],-o
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[0].argv[9],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/driver.bc
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[1].label,lift
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[1].argv.length,7
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[1].argv[0],opt-18
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/kop-bindings.so
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[1].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/assembly.so
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[1].argv[4],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/driver.bc
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[1].argv[5],-o
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[1].argv[6],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/lifted.bc
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[2].label,codegen
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[2].argv.length,7
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[2].argv[0],llc-18
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[2].argv[1],-mtriple=bpf
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[2].argv[2],-mcpu=v3
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[2].argv[3],-filetype=obj
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/lifted.bc
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[2].argv[5],-o
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/closure.o
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[3].label,native
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[3].argv.length,8
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[3].argv[0],clang-18
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[3].argv[1],-O2
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[3].argv[2],-g
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[3].argv[3],-static
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[3].argv[4],-DNATIVE_ORACLE
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/narrow_exchange_driver.c
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[3].argv[6],-o
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/oracle
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[4].label,runner
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[4].argv.length,14
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[4].argv[0],clang-18
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[4].argv[1],-O2
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[4].argv[2],-static
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[4].argv[3],-I
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[4].argv[4],/workspaces/repository/kernel/tools/lib
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[4].argv[5],-I
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[4].argv[6],/workspaces/repository/kernel/tools/include
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[4].argv[7],/workspaces/repository/experiments/u-imports/write_closure_runner.c
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[4].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[4].argv[9],-lelf
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[4].argv[10],-lz
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[4].argv[11],-lzstd
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[4].argv[12],-o
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[4].argv[13],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/runner
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[5].label,native-kvm
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[5].argv.length,16
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[5].argv[0],qemu-system-x86_64
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[5].argv[1],-enable-kvm
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[5].argv[2],-cpu
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[5].argv[3],host
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[5].argv[4],-smp
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[5].argv[5],4
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[5].argv[6],-m
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[5].argv[7],2048
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[5].argv[8],-kernel
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[5].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[5].argv[10],-initrd
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[5].argv[11],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/native-initramfs.gz
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[5].argv[12],-append
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[5].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[5].argv[14],-nographic
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[5].argv[15],-no-reboot
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[6].label,bpf-kvm
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[6].argv.length,16
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[6].argv[0],qemu-system-x86_64
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[6].argv[1],-enable-kvm
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[6].argv[2],-cpu
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[6].argv[3],host
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[6].argv[4],-smp
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[6].argv[5],4
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[6].argv[6],-m
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[6].argv[7],2048
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[6].argv[8],-kernel
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[6].argv[9],.build/p-narrow-exchange-contract-20261011/image/arch/x86/boot/bzImage
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[6].argv[10],-initrd
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[6].argv[11],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/bpf-initramfs.gz
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[6].argv[12],-append
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[6].argv[14],-nographic
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[6].argv[15],-no-reboot
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[7].label,short-span-driver
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[7].argv.length,11
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[7].argv[0],clang-18
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[7].argv[1],-target
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[7].argv[2],x86_64-linux-gnu
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[7].argv[3],-O2
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[7].argv[4],-g
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[7].argv[5],-DNARROW_XCHG_SHORT_SPAN
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[7].argv[6],-emit-llvm
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[7].argv[7],-c
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[7].argv[8],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/narrow_exchange_driver.c
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[7].argv[9],-o
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[7].argv[10],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/short-span.bc
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[8].label,short-span-lift
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[8].argv.length,7
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[8].argv[0],opt-18
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[8].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/kop-bindings.so
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[8].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/assembly.so
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[8].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[8].argv[4],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/short-span.bc
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[8].argv[5],-o
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[8].argv[6],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/short-span-lifted.bc
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[9].label,short-span-codegen
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[9].argv.length,7
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[9].argv[0],llc-18
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[9].argv[1],-mtriple=bpf
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[9].argv[2],-mcpu=v3
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[9].argv[3],-filetype=obj
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[9].argv[4],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/short-span-lifted.bc
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[9].argv[5],-o
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[9].argv[6],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/short-span.o
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[10].label,admission-short-span-kvm
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[10].argv.length,16
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[10].argv[0],qemu-system-x86_64
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[10].argv[1],-enable-kvm
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[10].argv[2],-cpu
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[10].argv[3],host
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[10].argv[4],-smp
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[10].argv[5],4
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[10].argv[6],-m
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[10].argv[7],2048
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[10].argv[8],-kernel
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[10].argv[9],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/image/arch/x86/boot/bzImage
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[10].argv[10],-initrd
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[10].argv[11],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/admission-short-span-initramfs.gz
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[10].argv[12],-append
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[10].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[10].argv[14],-nographic
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[10].argv[15],-no-reboot
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[11].label,unmarked-raw-driver
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[11].argv.length,11
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[11].argv[0],clang-18
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[11].argv[1],-target
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[11].argv[2],x86_64-linux-gnu
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[11].argv[3],-O2
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[11].argv[4],-g
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[11].argv[5],-DNARROW_XCHG_UNMARKED_RAW
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[11].argv[6],-emit-llvm
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[11].argv[7],-c
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[11].argv[8],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/narrow_exchange_driver.c
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[11].argv[9],-o
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[11].argv[10],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/unmarked-raw.bc
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[12].label,unmarked-raw-lift
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[12].argv.length,7
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[12].argv[0],opt-18
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[12].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/kop-bindings.so
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[12].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/assembly.so
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[12].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[12].argv[4],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/unmarked-raw.bc
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[12].argv[5],-o
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[12].argv[6],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/unmarked-raw-lifted.bc
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[13].label,unmarked-raw-codegen
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[13].argv.length,7
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[13].argv[0],llc-18
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[13].argv[1],-mtriple=bpf
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[13].argv[2],-mcpu=v3
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[13].argv[3],-filetype=obj
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[13].argv[4],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/unmarked-raw-lifted.bc
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[13].argv[5],-o
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[13].argv[6],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/unmarked-raw.o
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[14].label,admission-unmarked-raw-kvm
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[14].argv.length,16
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[14].argv[0],qemu-system-x86_64
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[14].argv[1],-enable-kvm
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[14].argv[2],-cpu
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[14].argv[3],host
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[14].argv[4],-smp
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[14].argv[5],4
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[14].argv[6],-m
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[14].argv[7],2048
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[14].argv[8],-kernel
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[14].argv[9],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/image/arch/x86/boot/bzImage
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[14].argv[10],-initrd
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[14].argv[11],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/admission-unmarked-raw-initramfs.gz
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[14].argv[12],-append
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[14].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[14].argv[14],-nographic
+p-narrow-exchange-contract-20261011/family/commands.json,0,json,[14].argv[15],-no-reboot
+p-narrow-exchange-contract-20261011/family/summary.json,0,json,paired_cases,1024
+p-narrow-exchange-contract-20261011/family/summary.json,0,json,differences,0
+p-narrow-exchange-contract-20261011/family/summary.json,0,json,family,memory-exchange
+p-narrow-exchange-contract-20261011/family/summary.json,0,json,comparison,paired output values
+p-narrow-exchange-contract-20261011/family/summary.json,0,json,inline_call_alternatives,false
+p-narrow-exchange-contract-20261011/family/summary.json,0,json,late_memory,false
+p-narrow-exchange-contract-20261011/family/summary.json,0,json,following_alignment,false
+p-narrow-exchange-contract-20261011/family/summary.json,0,json,atomic_witness,false
+p-narrow-exchange-contract-20261011/family/summary.json,0,json,plain_offsets,false
+p-narrow-exchange-contract-20261011/family/summary.json,0,json,instructions.length,2
+p-narrow-exchange-contract-20261011/family/summary.json,0,json,instructions[0],XCHG8rm
+p-narrow-exchange-contract-20261011/family/summary.json,0,json,instructions[1],XCHG16rm
+p-narrow-exchange-contract-20261011/family/summary.json,0,json,canonical_stock_load,false
+p-narrow-exchange-contract-20261011/family/summary.json,0,json,stock_load,true
+p-narrow-exchange-contract-20261011/family/summary.json,0,json,admission_btf,/workspaces/repository/.build/p-narrow-exchange-contract-20261011/image/vmlinux
+p-narrow-exchange-contract-20261011/family/summary.json,0,json,admission_image,/workspaces/repository/.build/p-narrow-exchange-contract-20261011/image/arch/x86/boot/bzImage
+p-narrow-exchange-contract-20261011/family/summary.json,0,json,execution_image,/workspaces/repository/.build/p-narrow-exchange-contract-20261011/image/arch/x86/boot/bzImage
+p-narrow-exchange-contract-20261011/family/summary.json,0,json,observables,"exact byte/halfword old values, intermediate/final words and all neighboring guards; implicit and explicit LOCK, including odd-address halfwords; no concurrency stress proof"
+p-narrow-exchange-contract-20261011/family/summary.json,0,json,short_span_control,halfword exchange to a one-byte buffer rejected; never executed
+p-narrow-exchange-contract-20261011/family-before-registration-repair/bpf-execution.log,3,observation,text,libbpf: prog 'write_closure_driver': BPF program load failed: -ENOENT
+p-narrow-exchange-contract-20261011/family-before-registration-repair/bpf-execution.log,4,observation,text,libbpf: prog 'write_closure_driver': failed to load: -ENOENT
+p-narrow-exchange-contract-20261011/family-before-registration-repair/bpf-execution.log,5,observation,text,libbpf: failed to load object '/closure.o'
+p-narrow-exchange-contract-20261011/family-before-registration-repair/bpf-verifier.log,2,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,.length,7
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[0].label,driver
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[0].argv.length,10
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[0].argv[0],clang-18
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[0].argv[1],-target
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[0].argv[2],x86_64-linux-gnu
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[0].argv[3],-O2
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[0].argv[4],-g
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[0].argv[5],-emit-llvm
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[0].argv[6],-c
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[0].argv[7],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/narrow_exchange_driver.c
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[0].argv[8],-o
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[0].argv[9],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/driver.bc
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[1].label,lift
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[1].argv.length,7
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[1].argv[0],opt-18
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/kop-bindings.so
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[1].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/assembly.so
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[1].argv[4],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/driver.bc
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[1].argv[5],-o
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[1].argv[6],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/lifted.bc
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[2].label,codegen
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[2].argv.length,7
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[2].argv[0],llc-18
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[2].argv[1],-mtriple=bpf
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[2].argv[2],-mcpu=v3
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[2].argv[3],-filetype=obj
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/lifted.bc
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[2].argv[5],-o
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/closure.o
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[3].label,native
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[3].argv.length,8
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[3].argv[0],clang-18
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[3].argv[1],-O2
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[3].argv[2],-g
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[3].argv[3],-static
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[3].argv[4],-DNATIVE_ORACLE
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/narrow_exchange_driver.c
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[3].argv[6],-o
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/oracle
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[4].label,runner
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[4].argv.length,14
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[4].argv[0],clang-18
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[4].argv[1],-O2
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[4].argv[2],-static
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[4].argv[3],-I
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[4].argv[4],/workspaces/repository/kernel/tools/lib
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[4].argv[5],-I
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[4].argv[6],/workspaces/repository/kernel/tools/include
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[4].argv[7],/workspaces/repository/experiments/u-imports/write_closure_runner.c
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[4].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[4].argv[9],-lelf
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[4].argv[10],-lz
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[4].argv[11],-lzstd
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[4].argv[12],-o
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[4].argv[13],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/runner
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[5].label,native-kvm
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[5].argv.length,16
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[5].argv[0],qemu-system-x86_64
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[5].argv[1],-enable-kvm
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[5].argv[2],-cpu
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[5].argv[3],host
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[5].argv[4],-smp
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[5].argv[5],4
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[5].argv[6],-m
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[5].argv[7],2048
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[5].argv[8],-kernel
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[5].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[5].argv[10],-initrd
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[5].argv[11],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/native-initramfs.gz
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[5].argv[12],-append
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[5].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[5].argv[14],-nographic
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[5].argv[15],-no-reboot
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[6].label,bpf-kvm
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[6].argv.length,16
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[6].argv[0],qemu-system-x86_64
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[6].argv[1],-enable-kvm
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[6].argv[2],-cpu
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[6].argv[3],host
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[6].argv[4],-smp
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[6].argv[5],4
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[6].argv[6],-m
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[6].argv[7],2048
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[6].argv[8],-kernel
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[6].argv[9],.build/p-narrow-exchange-contract-20261011/image/arch/x86/boot/bzImage
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[6].argv[10],-initrd
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[6].argv[11],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/bpf-initramfs.gz
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[6].argv[12],-append
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[6].argv[14],-nographic
+p-narrow-exchange-contract-20261011/family-before-registration-repair/commands.json,0,json,[6].argv[15],-no-reboot
+p-narrow-exchange-contract-20261011/family-run.log,6,observation,text,elif 'ASM_RC=0' not in text:raise RuntimeError(f'{mode} failed: {path}')
+p-narrow-exchange-contract-20261011/family-run.log,6,field,ASM_RC,0'
+p-narrow-exchange-contract-20261011/family-run.log,8,observation,text,RuntimeError: bpf failed: /workspaces/repository/results/p-narrow-exchange-contract-20261011/family/bpf-kvm.log
+p-narrow-exchange-contract-20261011/fixture-native-host-command.json,0,json,.length,8
+p-narrow-exchange-contract-20261011/fixture-native-host-command.json,0,json,[0],clang-18
+p-narrow-exchange-contract-20261011/fixture-native-host-command.json,0,json,[1],-O2
+p-narrow-exchange-contract-20261011/fixture-native-host-command.json,0,json,[2],-g
+p-narrow-exchange-contract-20261011/fixture-native-host-command.json,0,json,[3],-static
+p-narrow-exchange-contract-20261011/fixture-native-host-command.json,0,json,[4],-DNATIVE_ORACLE
+p-narrow-exchange-contract-20261011/fixture-native-host-command.json,0,json,[5],experiments/p-inline-asm/narrow_exchange_driver.c
+p-narrow-exchange-contract-20261011/fixture-native-host-command.json,0,json,[6],-o
+p-narrow-exchange-contract-20261011/fixture-native-host-command.json,0,json,[7],.build/p-narrow-exchange-contract-20261011/native-host-diagnostic
+p-narrow-exchange-contract-20261011/frozen-wk-compile-flags.json.gz,0,json,.length,21368
+p-narrow-exchange-contract-20261011/frozen-wk-functions.tsv.gz,0,json,rows,21368
+p-narrow-exchange-contract-20261011/frozen-wk-functions.tsv.gz,0,json,columns.length,5
+p-narrow-exchange-contract-20261011/frozen-wk-functions.tsv.gz,0,json,columns[0],id
+p-narrow-exchange-contract-20261011/frozen-wk-functions.tsv.gz,0,json,columns[1],function
+p-narrow-exchange-contract-20261011/frozen-wk-functions.tsv.gz,0,json,columns[2],callees
+p-narrow-exchange-contract-20261011/frozen-wk-functions.tsv.gz,0,json,columns[3],indirect
+p-narrow-exchange-contract-20261011/frozen-wk-functions.tsv.gz,0,json,columns[4],assembly
+p-narrow-exchange-contract-20261011/frozen-wk-functions.tsv.gz,0,json,malformed_rows,0
+p-narrow-exchange-contract-20261011/frozen-wk-functions.tsv.gz,0,json,header_recognized,true
+p-narrow-exchange-contract-20261011/frozen-wk-functions.tsv.gz,0,json,preface.length,0
+p-narrow-exchange-contract-20261011/frozen-wk-functions.tsv.gz,0,json,schema_known,true
+p-narrow-exchange-contract-20261011/frozen-wk-functions.tsv.gz,0,json,schema_source,named header
+p-narrow-exchange-contract-20261011/frozen-wk-functions.tsv.gz,0,json,outcomes.length,0
+p-narrow-exchange-contract-20261011/frozen-wk-functions.tsv.gz,0,json,small_rows.length,0
+p-narrow-exchange-contract-20261011/host-existing-words.log,3,observation,text,Ran 7 tests in 3.134s
+p-narrow-exchange-contract-20261011/host-existing-words.log,5,observation,text,OK
+p-narrow-exchange-contract-20261011/host-mc-refusal.log,3,observation,text,Ran 9 tests in 5.357s
+p-narrow-exchange-contract-20261011/host-mc-refusal.log,5,observation,text,OK
+p-narrow-exchange-contract-20261011/host-narrow-xchg.log,3,observation,text,Ran 3 tests in 1.663s
+p-narrow-exchange-contract-20261011/host-narrow-xchg.log,5,observation,text,OK
+p-narrow-exchange-contract-20261011/kernel-build-seconds.json,0,json,seconds,1160.2352999905124
+p-narrow-exchange-contract-20261011/kernel-build.log,927955,repeated_observation,occurrences,31
+p-narrow-exchange-contract-20261011/kernel-build.log,927955,repeated_observation,last_source_line,929383
+p-narrow-exchange-contract-20261011/kernel-build.log,929412,repeated_observation,occurrences,9
+p-narrow-exchange-contract-20261011/kernel-build.log,929412,repeated_observation,last_source_line,934899
+p-narrow-exchange-contract-20261011/kernel-build.log,1405224,repeated_observation,occurrences,38
+p-narrow-exchange-contract-20261011/kernel-build.log,1405224,repeated_observation,last_source_line,1415609
+p-narrow-exchange-contract-20261011/kernel-build.log,51411,observation,text,500 | st  a168t | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#o#c_kn(a.m.e.#)# __t_ cctlxa_sbst_f#_#a_cnqaumier##_constructor(_type *l) \
+p-narrow-exchange-contract-20261011/kernel-build.log,686144,observation,text,294 | stat  i301c |  #_de_failnwea y_s_a_ciqnuliirnees (c.l.a.s)s _        #_#__ancaqumier#e#s__tc tcxl_alsocsk_(#_#__VnAa_mAeR#G#Se_x_t)#
+p-narrow-exchange-contract-20261011/kernel-build.log,927329,observation,text,CC      kernel/panic.o
+p-narrow-exchange-contract-20261011/kernel-build.log,927955,observation,text,In file included from /workspaces/repository/.build/p-narrow-exchange-contract-20261011/kernel-source/kernel/panic.c:14:
+p-narrow-exchange-contract-20261011/kernel-build.log,928732,observation,text,/workspaces/repository/.build/p-narrow-exchange-contract-20261011/kernel-source/kernel/panic.c:14/workspaces/repository/.build/p-narrow-exchange-contract-20261011/kernel-source/include/linux/cleanup.h:
+p-narrow-exchange-contract-20261011/kernel-build.log,929412,observation,text,In file included from /workspaces/repository/.build/p-narrow-exchange-contract-20261011/kernel-source/kernel/panic.c:15:
+p-narrow-exchange-contract-20261011/kernel-build.log,930632,observation,text,"14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS_In file included from _)))/workspaces/repository/.build/p-narrow-exchange-contract-20261011/kernel-source/kernel/panic.c"
+p-narrow-exchange-contract-20261011/kernel-build.log,930797,observation,text,14 | # definIn file included from e _/workspaces/repository/.build/p-narrow-exchange-contract-20261011/kernel-source/kernel/panic.c:_15:
+p-narrow-exchange-contract-20261011/kernel-build.log,1196212,observation,text,| sta  t301i | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_ #        #___naacmqeu#i#r_ets _ccltaxs_sl_o#c#k_(n_a_mVeA#_#A_RcGoSn_s_t)r
+p-narrow-exchange-contract-20261011/kernel-build.log,1405213,observation,text,CC      arch/x86/boot/compressed/error.o
+p-narrow-exchange-contract-20261011/kernel-build.log,1405224,observation,text,In file included from /workspaces/repository/.build/p-narrow-exchange-contract-20261011/kernel-source/arch/x86/boot/compressed/error.c:7:
+p-narrow-exchange-contract-20261011/kernel-build.log,1406364,observation,text,594 | DECLARE_LOCK_GUARD_1_ATTRS(spiIn file included from n/workspaces/repository/.build/p-narrow-exchange-contract-20261011/kernel-source/arch/x86/boot/compressed/error.cl:o7c:
+p-narrow-exchange-contract-20261011/kernel-build.log,1406505,observation,text,"605 | DECLARE_LOCK_GUARD_1_ATTRS(spinlock_irq_try, __acquires(_T), __releases(*(spinIn file included from l/workspaces/repository/.build/p-narrow-exchange-contract-20261011/kernel-source/arch/x86/boot/compressed/error.co:c7k:"
+p-narrow-exchange-contract-20261011/kernel-build.log,1409668,observation,text,In file included from C/workspaces/repository/.build/p-narrow-exchange-contract-20261011/kernel-source/arch/x86/boot/compressed/error.cO:N7C:
+p-narrow-exchange-contract-20261011/kernel-build.log,1411639,observation,text,"616 | DECLARE_LOCK_GUARD_1_ATTRS(spinlock_bh_try, __acquires(_T), __releases(In file included from /workspaces/repository/.build/p-narrow-exchange-contract-20261011/kernel-source/arch/x86/boot/compressed/error.c:7:"
+p-narrow-exchange-contract-20261011/kernel-build.log,1415656,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#1)
+p-narrow-exchange-contract-20261011/kernel-commands.json,0,json,base,a79e8e34305ff077a06191ee7240b05ae5852d2a
+p-narrow-exchange-contract-20261011/kernel-commands.json,0,json,overlaid.length,3
+p-narrow-exchange-contract-20261011/kernel-commands.json,0,json,overlaid[0],Makefile
+p-narrow-exchange-contract-20261011/kernel-commands.json,0,json,overlaid[1],locked_xchg.c
+p-narrow-exchange-contract-20261011/kernel-commands.json,0,json,overlaid[2],koperation_locked_xchg.generated.h
+p-narrow-exchange-contract-20261011/kernel-commands.json,0,json,argv.length,7
+p-narrow-exchange-contract-20261011/kernel-commands.json,0,json,argv[0],make
+p-narrow-exchange-contract-20261011/kernel-commands.json,0,json,argv[1],-C
+p-narrow-exchange-contract-20261011/kernel-commands.json,0,json,argv[2],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/kernel-source
+p-narrow-exchange-contract-20261011/kernel-commands.json,0,json,argv[3],O=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/image
+p-narrow-exchange-contract-20261011/kernel-commands.json,0,json,argv[4],LLVM=-18
+p-narrow-exchange-contract-20261011/kernel-commands.json,0,json,argv[5],PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole
+p-narrow-exchange-contract-20261011/kernel-commands.json,0,json,argv[6],-j8
+p-narrow-exchange-contract-20261011/kernel-publication.json,0,json,commit,66167d80e6c551935b1a4dc8815bc8dd1329309d
+p-narrow-exchange-contract-20261011/kernel-publication.json,0,json,upstream,origin/ebpfos/v7.1.8
+p-narrow-exchange-contract-20261011/llvm-config-18-version.txt,1,observation,text,18.1.3
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,.length,2
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[0].instructions.length,3
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[0].instructions[0].encoding,89f0
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[0].instructions[0].opcode,MOV32rr
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[0].instructions[1].encoding,8607
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[0].instructions[1].opcode,XCHG8rm
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[0].instructions[2].encoding,0fb6c0
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[0].instructions[2].opcode,MOVZX32rr8
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[0].native,89f086070fb6c0
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[0].semantic,"kop-locked-xchg8-v1:seqcst:old=atomic_exchange_u8(ptr,trunc(value));return=zext_u32(old);preserve-r1-r5;preserve-flags-df"
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[0].semantic_sha256,fcf0b47e270d5fa863ec29a218cced91a2f11de208b51135545c3bfb1e78a299
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[0].signature,"u32(u8*,u32)"
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[0].width,8
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[1].instructions.length,3
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[1].instructions[0].encoding,89f0
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[1].instructions[0].opcode,MOV32rr
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[1].instructions[1].encoding,668707
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[1].instructions[1].opcode,XCHG16rm
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[1].instructions[2].encoding,0fb7c0
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[1].instructions[2].opcode,MOVZX32rr16
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[1].native,89f06687070fb7c0
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[1].semantic,"kop-locked-xchg16-v1:seqcst:old=atomic_exchange_u16(ptr,trunc(value));return=zext_u32(old);preserve-r1-r5;preserve-flags-df"
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[1].semantic_sha256,10df236a293ef3d68283128f6631771987dbfb5ff60d52b2a93fa0094318c5cd
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[1].signature,"u32(u16*,u32)"
+p-narrow-exchange-contract-20261011/locked-xchg-manifest.json,0,json,[1].width,16
+p-narrow-exchange-contract-20261011/parent-publication.json,0,json,commit,89439bfd3d275cf98185d174367e18c44e7f8e8f
+p-narrow-exchange-contract-20261011/parent-publication.json,0,json,upstream,origin/main
+p-narrow-exchange-contract-20261011/qemu-system-x86_64-version.txt,1,observation,text,QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+p-narrow-exchange-contract-20261011/qemu-system-x86_64-version.txt,2,observation,text,Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+p-narrow-exchange-contract-20261011/registration-debug-command-fixed.json,0,json,.length,16
+p-narrow-exchange-contract-20261011/registration-debug-command-fixed.json,0,json,[0],qemu-system-x86_64
+p-narrow-exchange-contract-20261011/registration-debug-command-fixed.json,0,json,[1],-enable-kvm
+p-narrow-exchange-contract-20261011/registration-debug-command-fixed.json,0,json,[2],-cpu
+p-narrow-exchange-contract-20261011/registration-debug-command-fixed.json,0,json,[3],host
+p-narrow-exchange-contract-20261011/registration-debug-command-fixed.json,0,json,[4],-smp
+p-narrow-exchange-contract-20261011/registration-debug-command-fixed.json,0,json,[5],4
+p-narrow-exchange-contract-20261011/registration-debug-command-fixed.json,0,json,[6],-m
+p-narrow-exchange-contract-20261011/registration-debug-command-fixed.json,0,json,[7],2048
+p-narrow-exchange-contract-20261011/registration-debug-command-fixed.json,0,json,[8],-kernel
+p-narrow-exchange-contract-20261011/registration-debug-command-fixed.json,0,json,[9],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/image/arch/x86/boot/bzImage
+p-narrow-exchange-contract-20261011/registration-debug-command-fixed.json,0,json,[10],-initrd
+p-narrow-exchange-contract-20261011/registration-debug-command-fixed.json,0,json,[11],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/registration-debug-initramfs.gz
+p-narrow-exchange-contract-20261011/registration-debug-command-fixed.json,0,json,[12],-append
+p-narrow-exchange-contract-20261011/registration-debug-command-fixed.json,0,json,[13],console=ttyS0 loglevel=7 initcall_debug panic=-1 kunit.enable=0 init=/init
+p-narrow-exchange-contract-20261011/registration-debug-command-fixed.json,0,json,[14],-nographic
+p-narrow-exchange-contract-20261011/registration-debug-command-fixed.json,0,json,[15],-no-reboot
+p-narrow-exchange-contract-20261011/registration-debug-command-level8.json,0,json,.length,16
+p-narrow-exchange-contract-20261011/registration-debug-command-level8.json,0,json,[0],qemu-system-x86_64
+p-narrow-exchange-contract-20261011/registration-debug-command-level8.json,0,json,[1],-enable-kvm
+p-narrow-exchange-contract-20261011/registration-debug-command-level8.json,0,json,[2],-cpu
+p-narrow-exchange-contract-20261011/registration-debug-command-level8.json,0,json,[3],host
+p-narrow-exchange-contract-20261011/registration-debug-command-level8.json,0,json,[4],-smp
+p-narrow-exchange-contract-20261011/registration-debug-command-level8.json,0,json,[5],4
+p-narrow-exchange-contract-20261011/registration-debug-command-level8.json,0,json,[6],-m
+p-narrow-exchange-contract-20261011/registration-debug-command-level8.json,0,json,[7],2048
+p-narrow-exchange-contract-20261011/registration-debug-command-level8.json,0,json,[8],-kernel
+p-narrow-exchange-contract-20261011/registration-debug-command-level8.json,0,json,[9],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/image/arch/x86/boot/bzImage
+p-narrow-exchange-contract-20261011/registration-debug-command-level8.json,0,json,[10],-initrd
+p-narrow-exchange-contract-20261011/registration-debug-command-level8.json,0,json,[11],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/registration-debug-initramfs.gz
+p-narrow-exchange-contract-20261011/registration-debug-command-level8.json,0,json,[12],-append
+p-narrow-exchange-contract-20261011/registration-debug-command-level8.json,0,json,[13],console=ttyS0 loglevel=8 initcall_debug panic=-1 kunit.enable=0 init=/init
+p-narrow-exchange-contract-20261011/registration-debug-command-level8.json,0,json,[14],-nographic
+p-narrow-exchange-contract-20261011/registration-debug-command-level8.json,0,json,[15],-no-reboot
+p-narrow-exchange-contract-20261011/registration-debug-command.json,0,json,.length,16
+p-narrow-exchange-contract-20261011/registration-debug-command.json,0,json,[0],qemu-system-x86_64
+p-narrow-exchange-contract-20261011/registration-debug-command.json,0,json,[1],-enable-kvm
+p-narrow-exchange-contract-20261011/registration-debug-command.json,0,json,[2],-cpu
+p-narrow-exchange-contract-20261011/registration-debug-command.json,0,json,[3],host
+p-narrow-exchange-contract-20261011/registration-debug-command.json,0,json,[4],-smp
+p-narrow-exchange-contract-20261011/registration-debug-command.json,0,json,[5],4
+p-narrow-exchange-contract-20261011/registration-debug-command.json,0,json,[6],-m
+p-narrow-exchange-contract-20261011/registration-debug-command.json,0,json,[7],2048
+p-narrow-exchange-contract-20261011/registration-debug-command.json,0,json,[8],-kernel
+p-narrow-exchange-contract-20261011/registration-debug-command.json,0,json,[9],.build/p-narrow-exchange-contract-20261011/image/arch/x86/boot/bzImage
+p-narrow-exchange-contract-20261011/registration-debug-command.json,0,json,[10],-initrd
+p-narrow-exchange-contract-20261011/registration-debug-command.json,0,json,[11],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/bpf-initramfs.gz
+p-narrow-exchange-contract-20261011/registration-debug-command.json,0,json,[12],-append
+p-narrow-exchange-contract-20261011/registration-debug-command.json,0,json,[13],console=ttyS0 loglevel=7 initcall_debug panic=-1 kunit.enable=0 init=/init
+p-narrow-exchange-contract-20261011/registration-debug-command.json,0,json,[14],-nographic
+p-narrow-exchange-contract-20261011/registration-debug-command.json,0,json,[15],-no-reboot
+p-narrow-exchange-contract-20261011/registration-debug-fixed.log,8,observation,text,"Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct 11 08:07:02 UTC 2026"
+p-narrow-exchange-contract-20261011/registration-debug-fixed.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-narrow-exchange-contract-20261011/registration-debug-fixed.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-narrow-exchange-contract-20261011/registration-debug-level8.log,8,observation,text,"Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct 11 08:07:02 UTC 2026"
+p-narrow-exchange-contract-20261011/registration-debug-level8.log,369,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-narrow-exchange-contract-20261011/registration-debug-level8.log,371,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-narrow-exchange-contract-20261011/registration-debug.log,1,observation,text,qemu: error reading initrd /workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/bpf-initramfs.gz: Failed to open file “/workspaces/repository/.build/p-narrow-exchange-contract-20261011/family/bpf-initramfs.gz”: open() failed: No such file or directory
+p-narrow-exchange-contract-20261011/registration-rebuild-command.json,0,json,.length,7
+p-narrow-exchange-contract-20261011/registration-rebuild-command.json,0,json,[0],make
+p-narrow-exchange-contract-20261011/registration-rebuild-command.json,0,json,[1],-C
+p-narrow-exchange-contract-20261011/registration-rebuild-command.json,0,json,[2],/workspaces/repository/.build/p-narrow-exchange-contract-20261011/kernel-source
+p-narrow-exchange-contract-20261011/registration-rebuild-command.json,0,json,[3],O=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/image
+p-narrow-exchange-contract-20261011/registration-rebuild-command.json,0,json,[4],LLVM=-18
+p-narrow-exchange-contract-20261011/registration-rebuild-command.json,0,json,[5],PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole
+p-narrow-exchange-contract-20261011/registration-rebuild-command.json,0,json,[6],-j8
+p-narrow-exchange-contract-20261011/registration-rebuild-seconds.json,0,json,seconds,149.1326128859073
+p-narrow-exchange-contract-20261011/registration-rebuild.log,4722,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#2)
+p-narrow-exchange-contract-20261011/retained-handoff.json,0,json,keep.length,5
+p-narrow-exchange-contract-20261011/retained-handoff.json,0,json,keep[0],.build/p-narrow-exchange-contract-20261011/assembly.so
+p-narrow-exchange-contract-20261011/retained-handoff.json,0,json,keep[1],.build/p-narrow-exchange-contract-20261011/image/.config
+p-narrow-exchange-contract-20261011/retained-handoff.json,0,json,keep[2],.build/p-narrow-exchange-contract-20261011/image/arch/x86/boot/bzImage
+p-narrow-exchange-contract-20261011/retained-handoff.json,0,json,keep[3],.build/p-narrow-exchange-contract-20261011/image/vmlinux
+p-narrow-exchange-contract-20261011/retained-handoff.json,0,json,keep[4],.build/p-narrow-exchange-contract-20261011/kop-bindings.so
+p-narrow-exchange-contract-20261011/retained-handoff.json,0,json,published_analysis,89439bfd3
+p-narrow-exchange-contract-20261011/retained-handoff.json,0,json,raw_archive,results/p-narrow-exchange-contract-20261011.tar.gz
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/baseline-llvm/5067/types.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/baseline-llvm/5067/assembly-requirements.bc""], ""rc"": 1}"
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/assembly-requirements.gz,1,json_log_field,rc,1
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/assembly-requirements.gz,2,observation,text,error: unlowered x86 assembly: opcode=XCHG16rm; KOperation binding missing: locked_xchg16 in queued_spin_lock_slowpath at line 2153769845
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/assembly-requirements.gz,2,field,opcode,XCHG16rm;
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/baseline-llvm/5067/idioms.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/baseline-llvm/5067/assembly.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/assembly.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/kop-bindings.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/p-narrow-exchange-contract-20261011/5067.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/baseline-llvm/5067/idioms.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/idioms.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/sections.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/clamp.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/offsets.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/baseline-llvm/5067/assembly.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/baseline-llvm/5067/optimize.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/optimize.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/memory.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/bounds.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/cttz.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/returns.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/offsets.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/baseline-llvm/5067/refine.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/baseline-llvm/5067/types.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/types.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/abi.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/arg-packets.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/subprograms.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/wide-integers.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,5,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":14,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":6,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,5,json_log_field,call_parameters,1
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,5,json_log_field,container_relations,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,5,json_log_field,field_accesses,14
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,5,json_log_field,fixed_memory_equalities,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,5,json_log_field,forward_enums,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,5,json_log_field,global_storage_roots,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,5,json_log_field,import_prototypes,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,5,json_log_field,integer_pointer_values,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,5,json_log_field,koperation_pointer_results,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,5,json_log_field,loop_pointer_values,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,5,json_log_field,pointer_exchanges,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,5,json_log_field,pointer_values,6
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,5,json_log_field,prototypes,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,5,json_log_field,read_chain_loads,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,5,json_log_field,same_object_pointer_differences,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,5,json_log_field,typed_object_parameters,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,5,json_log_field,unused_pointer_operands,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/5067/types.gz,5,json_log_field,user_address_copies,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/baseline-llvm/9829/types.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/baseline-llvm/9829/assembly-requirements.bc""], ""rc"": 1}"
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/assembly-requirements.gz,1,json_log_field,rc,1
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/assembly-requirements.gz,2,observation,text,error: unlowered x86 assembly: opcode=XCHG16rm; KOperation binding missing: locked_xchg16 in resilient_queued_spin_lock_slowpath at line 2157077682
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/assembly-requirements.gz,2,field,opcode,XCHG16rm;
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/baseline-llvm/9829/idioms.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/baseline-llvm/9829/assembly.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/assembly.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/kop-bindings.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/p-narrow-exchange-contract-20261011/9829.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/baseline-llvm/9829/idioms.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/idioms.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/sections.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/clamp.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/offsets.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/baseline-llvm/9829/assembly.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/baseline-llvm/9829/optimize.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/optimize.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/memory.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/bounds.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/cttz.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/returns.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/offsets.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/baseline-llvm/9829/refine.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/baseline-llvm/9829/types.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/types.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/abi.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/arg-packets.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/subprograms.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/wide-integers.so"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,6,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":25,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":1,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":16,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,6,json_log_field,call_parameters,1
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,6,json_log_field,container_relations,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,6,json_log_field,field_accesses,25
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,6,json_log_field,fixed_memory_equalities,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,6,json_log_field,forward_enums,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,6,json_log_field,global_storage_roots,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,6,json_log_field,import_prototypes,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,6,json_log_field,integer_pointer_values,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,6,json_log_field,koperation_pointer_results,1
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,6,json_log_field,loop_pointer_values,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,6,json_log_field,pointer_exchanges,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,6,json_log_field,pointer_values,16
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,6,json_log_field,prototypes,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,6,json_log_field,read_chain_loads,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,6,json_log_field,same_object_pointer_differences,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,6,json_log_field,typed_object_parameters,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,6,json_log_field,unused_pointer_operands,0
+p-narrow-exchange-contract-20261011/scoped-baseline/compile/9829/types.gz,6,json_log_field,user_address_copies,0
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages.length,7
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[0].length,3
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[0][0],idioms
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[0][1].length,3
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[0][1][0],sections
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[0][1][1],clamp
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[0][1][2],fences
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[1].length,3
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[1][0],assembly
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[1][1].length,2
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[1][1][0],kop-bindings
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[1][1][1],assembly
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[2].length,3
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[2][0],optimize
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[2][1].length,5
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[2][1][0],memory
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[2][1][1],bounds
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[2][1][2],cttz
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[2][1][3],returns
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[2][1][4],offsets
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[3].length,3
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[3][0],memory-lowering
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[3][1].length,1
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[3][1][0],assembly
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[3][2],p-x86-memory-lower
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[4].length,3
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[4][0],refine
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[4][1].length,8
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[4][1][0],induction
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[4][1][1],loop-counts
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[4][1][2],scaled
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[4][1][3],rounded
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[4][1][4],identities
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[4][1][5],roundtrips
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[4][1][6],tables
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[4][1][7],scalar-switches
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[5].length,3
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[5][0],types
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[5][1].length,6
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[5][1][0],types
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[5][1][1],abi
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[5][1][2],arg-packets
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[5][1][3],subprograms
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[5][1][4],fences
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[5][1][5],wide-integers
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[6].length,3
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[6][0],assembly-requirements
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[6][1].length,1
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[6][1][0],assembly
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,stages[6][2],"p-x86-require-lowered,verify"
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,replacements.length,2
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,replacements[0],assembly
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,replacements[1],kop-bindings
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,image,/workspaces/repository/.build/wk-typed-store-a79e8e343/image/arch/x86/boot/bzImage
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,image_sha256,29ff660fa443c51d2c73e0d179cf8f0db222638828465e696e76088703d7be58
+p-narrow-exchange-contract-20261011/scoped-baseline/recipe.json,0,json,btf_sha256,e1b7de3c60a2647e43b84078cb6a4a8e21890117be3ac49aa64ce550e6a08b76
+p-narrow-exchange-contract-20261011/scoped-baseline/rows.json,0,json,5067.id,5067
+p-narrow-exchange-contract-20261011/scoped-baseline/rows.json,0,json,5067.function,queued_spin_lock_slowpath
+p-narrow-exchange-contract-20261011/scoped-baseline/rows.json,0,json,5067.input_ir_hash,da048c7d59c3d24391bf26d1e480dc7051600d8a31b95bff157f70d7e0cd57d7
+p-narrow-exchange-contract-20261011/scoped-baseline/rows.json,0,json,5067.compiled,false
+p-narrow-exchange-contract-20261011/scoped-baseline/rows.json,0,json,5067.compiler_stage,assembly-requirements
+p-narrow-exchange-contract-20261011/scoped-baseline/rows.json,0,json,5067.compiler_message,error: unlowered x86 assembly: opcode=XCHG16rm; KOperation binding missing: locked_xchg16 in queued_spin_lock_slowpath at line 2153769845
+p-narrow-exchange-contract-20261011/scoped-baseline/rows.json,0,json,5067.instructions,null
+p-narrow-exchange-contract-20261011/scoped-baseline/rows.json,0,json,5067.admitted,false
+p-narrow-exchange-contract-20261011/scoped-baseline/rows.json,0,json,5067.verification,pending
+p-narrow-exchange-contract-20261011/scoped-baseline/rows.json,0,json,5067.verifier_class,null
+p-narrow-exchange-contract-20261011/scoped-baseline/rows.json,0,json,5067.verifier_message,
+p-narrow-exchange-contract-20261011/scoped-baseline/rows.json,0,json,9829.id,9829
+p-narrow-exchange-contract-20261011/scoped-baseline/rows.json,0,json,9829.function,resilient_queued_spin_lock_slowpath
+p-narrow-exchange-contract-20261011/scoped-baseline/rows.json,0,json,9829.input_ir_hash,e2c5d69375ac0f3868941219a5a2edbc818ec7c6182368aa25d479aa66f22311
+p-narrow-exchange-contract-20261011/scoped-baseline/rows.json,0,json,9829.compiled,false
+p-narrow-exchange-contract-20261011/scoped-baseline/rows.json,0,json,9829.compiler_stage,assembly-requirements
+p-narrow-exchange-contract-20261011/scoped-baseline/rows.json,0,json,9829.compiler_message,error: unlowered x86 assembly: opcode=XCHG16rm; KOperation binding missing: locked_xchg16 in resilient_queued_spin_lock_slowpath at line 2157077682
+p-narrow-exchange-contract-20261011/scoped-baseline/rows.json,0,json,9829.instructions,null
+p-narrow-exchange-contract-20261011/scoped-baseline/rows.json,0,json,9829.admitted,false
+p-narrow-exchange-contract-20261011/scoped-baseline/rows.json,0,json,9829.verification,pending
+p-narrow-exchange-contract-20261011/scoped-baseline/rows.json,0,json,9829.verifier_class,null
+p-narrow-exchange-contract-20261011/scoped-baseline/rows.json,0,json,9829.verifier_message,
+p-narrow-exchange-contract-20261011/scoped-baseline.log,1,observation,text,"baseline {'id': 5067, 'function': 'queued_spin_lock_slowpath', 'input_ir_hash': 'da048c7d59c3d24391bf26d1e480dc7051600d8a31b95bff157f70d7e0cd57d7', 'compiled': False, 'compiler_stage': 'assembly-requirements', 'compiler_message': 'error: unlowered x86 assembly: opcode=XCHG16rm; KOperation binding missing: locked_xchg16 in queued_spin_lock_slowpath at line 2153769845', 'instructions': None, 'admitted': False, 'verification': 'pending', 'verifier_class': None, 'verifier_message': ''}"
+p-narrow-exchange-contract-20261011/scoped-baseline.log,1,field,opcode,XCHG16rm;
+p-narrow-exchange-contract-20261011/scoped-baseline.log,2,observation,text,"baseline {'id': 9829, 'function': 'resilient_queued_spin_lock_slowpath', 'input_ir_hash': 'e2c5d69375ac0f3868941219a5a2edbc818ec7c6182368aa25d479aa66f22311', 'compiled': False, 'compiler_stage': 'assembly-requirements', 'compiler_message': 'error: unlowered x86 assembly: opcode=XCHG16rm; KOperation binding missing: locked_xchg16 in resilient_queued_spin_lock_slowpath at line 2157077682', 'instructions': None, 'admitted': False, 'verification': 'pending', 'verifier_class': None, 'verifier_message': ''}"
+p-narrow-exchange-contract-20261011/scoped-baseline.log,2,field,opcode,XCHG16rm;
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/5067/types.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/5067/assembly-requirements.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/assembly-requirements.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/5067/idioms.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/5067/assembly.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/assembly.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/kop-bindings.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/5067/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/5067/program.o""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/codegen.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/codegen.gz,1,field,mtriple,"bpf"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/codegen.gz,1,field,mcpu,"v3"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/codegen.gz,1,field,filetype,"obj"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/p-narrow-exchange-contract-20261011/5067.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/5067/idioms.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/idioms.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/sections.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/clamp.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/offsets.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/5067/assembly.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/5067/optimize.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/optimize.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/memory.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/bounds.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/cttz.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/returns.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/offsets.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/5067/refine.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/5067/types.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/types.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/abi.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/arg-packets.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/subprograms.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/wide-integers.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,5,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":14,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":6,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,5,json_log_field,call_parameters,1
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,5,json_log_field,container_relations,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,5,json_log_field,field_accesses,14
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,5,json_log_field,fixed_memory_equalities,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,5,json_log_field,forward_enums,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,5,json_log_field,global_storage_roots,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,5,json_log_field,import_prototypes,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,5,json_log_field,integer_pointer_values,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,5,json_log_field,koperation_pointer_results,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,5,json_log_field,loop_pointer_values,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,5,json_log_field,pointer_exchanges,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,5,json_log_field,pointer_values,6
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,5,json_log_field,prototypes,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,5,json_log_field,read_chain_loads,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,5,json_log_field,same_object_pointer_differences,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,5,json_log_field,typed_object_parameters,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,5,json_log_field,unused_pointer_operands,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/5067/types.gz,5,json_log_field,user_address_copies,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/9829/types.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/9829/assembly-requirements.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/assembly-requirements.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/9829/idioms.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/9829/assembly.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/assembly.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/kop-bindings.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/9829/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/9829/program.o""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/codegen.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/codegen.gz,1,field,mtriple,"bpf"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/codegen.gz,1,field,mcpu,"v3"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/codegen.gz,1,field,filetype,"obj"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/p-narrow-exchange-contract-20261011/9829.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/9829/idioms.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/idioms.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/sections.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/clamp.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/offsets.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/9829/assembly.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/9829/optimize.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/optimize.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/memory.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/bounds.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/cttz.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/returns.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/offsets.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/9829/refine.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/9829/types.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/types.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/abi.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/arg-packets.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/subprograms.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/wide-integers.so"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,6,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":25,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":1,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":16,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,6,json_log_field,call_parameters,1
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,6,json_log_field,container_relations,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,6,json_log_field,field_accesses,25
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,6,json_log_field,fixed_memory_equalities,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,6,json_log_field,forward_enums,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,6,json_log_field,global_storage_roots,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,6,json_log_field,import_prototypes,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,6,json_log_field,integer_pointer_values,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,6,json_log_field,koperation_pointer_results,1
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,6,json_log_field,loop_pointer_values,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,6,json_log_field,pointer_exchanges,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,6,json_log_field,pointer_values,16
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,6,json_log_field,prototypes,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,6,json_log_field,read_chain_loads,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,6,json_log_field,same_object_pointer_differences,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,6,json_log_field,typed_object_parameters,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,6,json_log_field,unused_pointer_operands,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/compile/9829/types.gz,6,json_log_field,user_address_copies,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/link/5067/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/loads/5067/driver.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/loads/5067/program.o""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/link/5067/codegen.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/link/5067/codegen.gz,1,field,mtriple,"bpf"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/link/5067/codegen.gz,1,field,mcpu,"v3"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/link/5067/codegen.gz,1,field,filetype,"obj"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/link/5067/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/driver"", ""--input"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/loads/5067/source.bc"", ""--entry"", ""queued_spin_lock_slowpath"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/loads/5067/driver.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/link/5067/driver.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/link/9829/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/loads/9829/driver.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/loads/9829/program.o""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/link/9829/codegen.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/link/9829/codegen.gz,1,field,mtriple,"bpf"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/link/9829/codegen.gz,1,field,mcpu,"v3"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/link/9829/codegen.gz,1,field,filetype,"obj"","
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/link/9829/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/driver"", ""--input"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/loads/9829/source.bc"", ""--entry"", ""resilient_queued_spin_lock_slowpath"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/loads/9829/driver.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/link/9829/driver.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages.length,7
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[0].length,3
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[0][0],idioms
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[0][1].length,3
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[0][1][0],sections
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[0][1][1],clamp
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[0][1][2],fences
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[1].length,3
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[1][0],assembly
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[1][1].length,2
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[1][1][0],kop-bindings
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[1][1][1],assembly
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[2].length,3
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[2][0],optimize
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[2][1].length,5
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[2][1][0],memory
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[2][1][1],bounds
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[2][1][2],cttz
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[2][1][3],returns
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[2][1][4],offsets
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[3].length,3
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[3][0],memory-lowering
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[3][1].length,1
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[3][1][0],assembly
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[3][2],p-x86-memory-lower
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[4].length,3
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[4][0],refine
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[4][1].length,8
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[4][1][0],induction
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[4][1][1],loop-counts
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[4][1][2],scaled
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[4][1][3],rounded
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[4][1][4],identities
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[4][1][5],roundtrips
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[4][1][6],tables
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[4][1][7],scalar-switches
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[5].length,3
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[5][0],types
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[5][1].length,6
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[5][1][0],types
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[5][1][1],abi
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[5][1][2],arg-packets
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[5][1][3],subprograms
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[5][1][4],fences
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[5][1][5],wide-integers
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[6].length,3
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[6][0],assembly-requirements
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[6][1].length,1
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[6][1][0],assembly
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,stages[6][2],"p-x86-require-lowered,verify"
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,replacements.length,2
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,replacements[0],assembly
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,replacements[1],kop-bindings
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,image,/workspaces/repository/.build/p-narrow-exchange-contract-20261011/image/arch/x86/boot/bzImage
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,image_sha256,8e1bfd3ad067dd85c38647ae21ab9ae49e84726c39f902ab81836a9f34835d9a
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/recipe.json,0,json,btf_sha256,f06e6ef4ec68a98dad171ae9966575f25ec2d4280a23a805af1f7a03e2f2136d
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.id,5067
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.function,queued_spin_lock_slowpath
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.input_ir_hash,da048c7d59c3d24391bf26d1e480dc7051600d8a31b95bff157f70d7e0cd57d7
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.compiled,true
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.compiler_stage,compiled
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.compiler_message,
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.instructions,157
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.admitted,false
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.verification,libbpf_failure
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.verifier_class,unresolved_symbol
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.verifier_message,libbpf: failed to find BTF for extern '__do_trace_contention_end.5501': -2
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.blocking_callees.length,2237
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.closure_blocker,uncompiled_callee
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.rc,-2
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.errno,2
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.stage,open
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.load_instructions,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.global_functions,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.global_root_verified,false
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.stock_verifier_attempted,false
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.verifier_instruction,null
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.load_verification,libbpf_failure
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.load_verifier_message,libbpf: failed to find BTF for extern '__do_trace_contention_end.5501': -2
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.load_verifier_instruction,null
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.load_verifier_class,unresolved_symbol
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.subprogram_verdicts.length,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.failed_subprogram,null
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,5067.own_body_verdict,not_checked
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.id,9829
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.function,resilient_queued_spin_lock_slowpath
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.input_ir_hash,e2c5d69375ac0f3868941219a5a2edbc818ec7c6182368aa25d479aa66f22311
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.compiled,true
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.compiler_stage,compiled
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.compiler_message,
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.instructions,283
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.admitted,false
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.verification,libbpf_failure
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.verifier_class,unresolved_symbol
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.verifier_message,libbpf: failed to find BTF for extern 'check_deadlock_AA' [26] section: -2
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.blocking_callees.length,2237
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.closure_blocker,uncompiled_callee
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.rc,-2
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.errno,2
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.stage,open
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.load_instructions,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.global_functions,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.global_root_verified,false
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.stock_verifier_attempted,false
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.verifier_instruction,null
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.load_verification,libbpf_failure
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.load_verifier_message,libbpf: failed to find BTF for extern 'check_deadlock_AA' [26] section: -2
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.load_verifier_instruction,null
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.load_verifier_class,unresolved_symbol
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.subprogram_verdicts.length,0
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.failed_subprogram,null
+p-narrow-exchange-contract-20261011/scoped-before-registration-repair/rows.json,0,json,9829.own_body_verdict,not_checked
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/5067/types.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/5067/assembly-requirements.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/assembly-requirements.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/5067/idioms.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/5067/assembly.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/assembly.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/kop-bindings.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/5067/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/5067/program.o""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/codegen.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/codegen.gz,1,field,mtriple,"bpf"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/codegen.gz,1,field,mcpu,"v3"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/codegen.gz,1,field,filetype,"obj"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/p-narrow-exchange-contract-20261011/5067.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/5067/idioms.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/idioms.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/sections.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/clamp.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/offsets.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/5067/assembly.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/5067/optimize.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/optimize.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/memory.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/bounds.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/cttz.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/returns.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/offsets.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/5067/refine.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/5067/types.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/types.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/abi.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/arg-packets.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/subprograms.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/wide-integers.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,5,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":14,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":6,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,5,json_log_field,call_parameters,1
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,5,json_log_field,container_relations,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,5,json_log_field,field_accesses,14
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,5,json_log_field,fixed_memory_equalities,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,5,json_log_field,forward_enums,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,5,json_log_field,global_storage_roots,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,5,json_log_field,import_prototypes,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,5,json_log_field,integer_pointer_values,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,5,json_log_field,koperation_pointer_results,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,5,json_log_field,loop_pointer_values,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,5,json_log_field,pointer_exchanges,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,5,json_log_field,pointer_values,6
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,5,json_log_field,prototypes,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,5,json_log_field,read_chain_loads,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,5,json_log_field,same_object_pointer_differences,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,5,json_log_field,typed_object_parameters,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,5,json_log_field,unused_pointer_operands,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/5067/types.gz,5,json_log_field,user_address_copies,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/9829/types.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/9829/assembly-requirements.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/assembly-requirements.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/9829/idioms.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/9829/assembly.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/assembly.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/kop-bindings.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/assembly.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/9829/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/9829/program.o""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/codegen.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/codegen.gz,1,field,mtriple,"bpf"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/codegen.gz,1,field,mcpu,"v3"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/codegen.gz,1,field,filetype,"obj"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/p-narrow-exchange-contract-20261011/9829.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/9829/idioms.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/idioms.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/sections.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/clamp.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/offsets.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/9829/assembly.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/9829/optimize.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/optimize.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/memory.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/bounds.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/cttz.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/returns.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/offsets.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/9829/refine.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/candidate-llvm/9829/types.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/types.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/abi.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/arg-packets.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/subprograms.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/fences.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/wide-integers.so"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,6,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":25,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":1,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":16,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,6,json_log_field,call_parameters,1
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,6,json_log_field,container_relations,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,6,json_log_field,field_accesses,25
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,6,json_log_field,fixed_memory_equalities,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,6,json_log_field,forward_enums,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,6,json_log_field,global_storage_roots,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,6,json_log_field,import_prototypes,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,6,json_log_field,integer_pointer_values,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,6,json_log_field,koperation_pointer_results,1
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,6,json_log_field,loop_pointer_values,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,6,json_log_field,pointer_exchanges,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,6,json_log_field,pointer_values,16
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,6,json_log_field,prototypes,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,6,json_log_field,read_chain_loads,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,6,json_log_field,same_object_pointer_differences,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,6,json_log_field,typed_object_parameters,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,6,json_log_field,unused_pointer_operands,0
+p-narrow-exchange-contract-20261011/scoped-candidate/compile/9829/types.gz,6,json_log_field,user_address_copies,0
+p-narrow-exchange-contract-20261011/scoped-candidate/link/5067/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/loads/5067/driver.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/loads/5067/program.o""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-candidate/link/5067/codegen.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-candidate/link/5067/codegen.gz,1,field,mtriple,"bpf"","
+p-narrow-exchange-contract-20261011/scoped-candidate/link/5067/codegen.gz,1,field,mcpu,"v3"","
+p-narrow-exchange-contract-20261011/scoped-candidate/link/5067/codegen.gz,1,field,filetype,"obj"","
+p-narrow-exchange-contract-20261011/scoped-candidate/link/5067/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/driver"", ""--input"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/loads/5067/source.bc"", ""--entry"", ""queued_spin_lock_slowpath"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/loads/5067/driver.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-candidate/link/5067/driver.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-candidate/link/9829/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/loads/9829/driver.bc"", ""-o"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/loads/9829/program.o""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-candidate/link/9829/codegen.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-candidate/link/9829/codegen.gz,1,field,mtriple,"bpf"","
+p-narrow-exchange-contract-20261011/scoped-candidate/link/9829/codegen.gz,1,field,mcpu,"v3"","
+p-narrow-exchange-contract-20261011/scoped-candidate/link/9829/codegen.gz,1,field,filetype,"obj"","
+p-narrow-exchange-contract-20261011/scoped-candidate/link/9829/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/driver"", ""--input"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/loads/9829/source.bc"", ""--entry"", ""resilient_queued_spin_lock_slowpath"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/p-narrow-exchange-contract-20261011/wk-tools/loads/9829/driver.bc""], ""rc"": 0}"
+p-narrow-exchange-contract-20261011/scoped-candidate/link/9829/driver.gz,1,json_log_field,rc,0
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages.length,7
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[0].length,3
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[0][0],idioms
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[0][1].length,3
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[0][1][0],sections
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[0][1][1],clamp
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[0][1][2],fences
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[1].length,3
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[1][0],assembly
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[1][1].length,2
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[1][1][0],kop-bindings
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[1][1][1],assembly
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[2].length,3
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[2][0],optimize
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[2][1].length,5
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[2][1][0],memory
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[2][1][1],bounds
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[2][1][2],cttz
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[2][1][3],returns
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[2][1][4],offsets
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[3].length,3
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[3][0],memory-lowering
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[3][1].length,1
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[3][1][0],assembly
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[3][2],p-x86-memory-lower
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[4].length,3
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[4][0],refine
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[4][1].length,8
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[4][1][0],induction
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[4][1][1],loop-counts
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[4][1][2],scaled
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[4][1][3],rounded
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[4][1][4],identities
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[4][1][5],roundtrips
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[4][1][6],tables
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[4][1][7],scalar-switches
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[5].length,3
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[5][0],types
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[5][1].length,6
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[5][1][0],types
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[5][1][1],abi
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[5][1][2],arg-packets
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[5][1][3],subprograms
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[5][1][4],fences
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[5][1][5],wide-integers
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[6].length,3
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[6][0],assembly-requirements
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[6][1].length,1
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[6][1][0],assembly
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,stages[6][2],"p-x86-require-lowered,verify"
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,replacements.length,2
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,replacements[0],assembly
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,replacements[1],kop-bindings
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,image,/workspaces/repository/.build/p-narrow-exchange-contract-20261011/image/arch/x86/boot/bzImage
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,image_sha256,39e3f2084fc35d955fd736966551bc1140cac3c4e5342fb7e2d8d077db142b15
+p-narrow-exchange-contract-20261011/scoped-candidate/recipe.json,0,json,btf_sha256,0a7b908c947e588953857e2d0a71a4b64c18e51bd47d30947b79edae05ccb0cf
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.id,5067
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.function,queued_spin_lock_slowpath
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.input_ir_hash,da048c7d59c3d24391bf26d1e480dc7051600d8a31b95bff157f70d7e0cd57d7
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.compiled,true
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.compiler_stage,compiled
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.compiler_message,
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.instructions,157
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.admitted,false
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.verification,libbpf_failure
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.verifier_class,unresolved_symbol
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.verifier_message,libbpf: failed to find BTF for extern '__do_trace_contention_end.5501': -2
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.blocking_callees.length,2237
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.closure_blocker,uncompiled_callee
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.rc,-2
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.errno,2
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.stage,open
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.load_instructions,0
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.global_functions,0
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.global_root_verified,false
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.stock_verifier_attempted,false
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.verifier_instruction,null
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.load_verification,libbpf_failure
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.load_verifier_message,libbpf: failed to find BTF for extern '__do_trace_contention_end.5501': -2
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.load_verifier_instruction,null
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.load_verifier_class,unresolved_symbol
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.subprogram_verdicts.length,0
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.failed_subprogram,null
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,5067.own_body_verdict,not_checked
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.id,9829
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.function,resilient_queued_spin_lock_slowpath
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.input_ir_hash,e2c5d69375ac0f3868941219a5a2edbc818ec7c6182368aa25d479aa66f22311
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.compiled,true
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.compiler_stage,compiled
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.compiler_message,
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.instructions,283
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.admitted,false
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.verification,libbpf_failure
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.verifier_class,unresolved_symbol
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.verifier_message,libbpf: failed to find BTF for extern 'check_deadlock_AA' [26] section: -2
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.blocking_callees.length,2237
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.closure_blocker,uncompiled_callee
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.rc,-2
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.errno,2
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.stage,open
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.load_instructions,0
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.global_functions,0
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.global_root_verified,false
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.stock_verifier_attempted,false
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.verifier_instruction,null
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.load_verification,libbpf_failure
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.load_verifier_message,libbpf: failed to find BTF for extern 'check_deadlock_AA' [26] section: -2
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.load_verifier_instruction,null
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.load_verifier_class,unresolved_symbol
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.subprogram_verdicts.length,0
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.failed_subprogram,null
+p-narrow-exchange-contract-20261011/scoped-candidate/rows.json,0,json,9829.own_body_verdict,not_checked
+p-narrow-exchange-contract-20261011/scoped-candidate.log,0,limitation,unread_bytes,oversized single log line
+p-narrow-exchange-contract-20261011/scoped-candidate.log,3,repeated_observation,occurrences,2
+p-narrow-exchange-contract-20261011/scoped-candidate.log,3,repeated_observation,last_source_line,4
+p-narrow-exchange-contract-20261011/scoped-candidate.log,1,observation,text,"candidate {'id': 5067, 'function': 'queued_spin_lock_slowpath', 'input_ir_hash': 'da048c7d59c3d24391bf26d1e480dc7051600d8a31b95bff157f70d7e0cd57d7', 'compiled': True, 'compiler_stage': 'compiled', 'compiler_message': '', 'instructions': 157, 'admitted': False, 'verification': 'pending', 'verifier_class': None, 'verifier_message': ''}"
+p-narrow-exchange-contract-20261011/scoped-candidate.log,2,observation,text,"candidate {'id': 9829, 'function': 'resilient_queued_spin_lock_slowpath', 'input_ir_hash': 'e2c5d69375ac0f3868941219a5a2edbc818ec7c6182368aa25d479aa66f22311', 'compiled': True, 'compiler_stage': 'compiled', 'compiler_message': '', 'instructions': 283, 'admitted': False, 'verification': 'pending', 'verifier_class': None, 'verifier_message': ''}"
+p-narrow-exchange-contract-20261011/scoped-candidate.log,3,observation,text,KVM batch complete; admitted 0
+p-narrow-exchange-contract-20261011/scoped-final-recovered.log,3,repeated_observation,occurrences,2
+p-narrow-exchange-contract-20261011/scoped-final-recovered.log,3,repeated_observation,last_source_line,4
+p-narrow-exchange-contract-20261011/scoped-final-recovered.log,1,observation,text,"candidate {'id': 5067, 'function': 'queued_spin_lock_slowpath', 'input_ir_hash': 'da048c7d59c3d24391bf26d1e480dc7051600d8a31b95bff157f70d7e0cd57d7', 'compiled': True, 'compiler_stage': 'compiled', 'compiler_message': '', 'instructions': 157, 'admitted': False, 'verification': 'pending', 'verifier_class': None, 'verifier_message': ''}"
+p-narrow-exchange-contract-20261011/scoped-final-recovered.log,2,observation,text,"candidate {'id': 9829, 'function': 'resilient_queued_spin_lock_slowpath', 'input_ir_hash': 'e2c5d69375ac0f3868941219a5a2edbc818ec7c6182368aa25d479aa66f22311', 'compiled': True, 'compiler_stage': 'compiled', 'compiler_message': '', 'instructions': 283, 'admitted': False, 'verification': 'pending', 'verifier_class': None, 'verifier_message': ''}"
+p-narrow-exchange-contract-20261011/scoped-final-recovered.log,3,observation,text,KVM batch complete; admitted 0
+p-narrow-exchange-contract-20261011/scoped-final-recovered.log,5,observation,text,"focused stock verdicts {5067: {'function': 'queued_spin_lock_slowpath', 'compiled': True, 'instructions': 157, 'admitted': False, 'verification': 'libbpf_failure', 'verifier_message': ""libbpf: failed to find BTF for extern '__do_trace_contention_end.5501': -2"", 'stock_verifier_attempted': False, 'own_body_verdict': 'not_checked'}, 9829: {'function': 'resilient_queued_spin_lock_slowpath', 'compiled': True, 'instructions': 283, 'admitted': False, 'verification': 'libbpf_failure', 'verifier_message': ""libbpf: failed to find BTF for extern 'check_deadlock_AA' [26] section: -2"", 'stock_verifier_attempted': False, 'own_body_verdict': 'not_checked'}}"
+p-narrow-exchange-contract-20261011/scoped-final.log,11,observation,text,FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/repository/results/wk-20261011T052645Z/rows/5067.json.gz'
+p-narrow-exchange-contract-20261011/scoped-inputs.json,0,json,.length,2
+p-narrow-exchange-contract-20261011/scoped-inputs.json,0,json,[0].id,5067
+p-narrow-exchange-contract-20261011/scoped-inputs.json,0,json,[0].function,queued_spin_lock_slowpath
+p-narrow-exchange-contract-20261011/scoped-inputs.json,0,json,[0].input_ir_hash,da048c7d59c3d24391bf26d1e480dc7051600d8a31b95bff157f70d7e0cd57d7
+p-narrow-exchange-contract-20261011/scoped-inputs.json,0,json,[1].id,9829
+p-narrow-exchange-contract-20261011/scoped-inputs.json,0,json,[1].function,resilient_queued_spin_lock_slowpath
+p-narrow-exchange-contract-20261011/scoped-inputs.json,0,json,[1].input_ir_hash,e2c5d69375ac0f3868941219a5a2edbc818ec7c6182368aa25d479aa66f22311
+p-narrow-exchange-contract-20261011/source-head.json,0,json,root,2e5ed17db767a4c64bbe559ac285b7d8ed491b19
+p-narrow-exchange-contract-20261011/source-head.json,0,json,kernel,a79e8e34305ff077a06191ee7240b05ae5852d2a
+p-narrow-exchange-contract-20261011.tar.gz:artifact-counts,0,json,regular_files,197
+p-narrow-exchange-contract-20261011.tar.gz:artifact-counts,0,json,member_bytes,153181695
+p-narrow-exchange-contract-20261011.tar.gz:artifact-counts,0,json,extensions..bc,10
+p-narrow-exchange-contract-20261011.tar.gz:artifact-counts,0,json,extensions..so,2
+p-narrow-exchange-contract-20261011.tar.gz:artifact-counts,0,json,extensions..py,7
+p-narrow-exchange-contract-20261011.tar.gz:artifact-counts,0,json,extensions..txt,3
+p-narrow-exchange-contract-20261011.tar.gz:artifact-counts,0,json,extensions..patch,3
+p-narrow-exchange-contract-20261011.tar.gz:artifact-counts,0,json,extensions..json,26
+p-narrow-exchange-contract-20261011.tar.gz:artifact-counts,0,json,extensions..log,56
+p-narrow-exchange-contract-20261011.tar.gz:artifact-counts,0,json,extensions..gz,81
+p-narrow-exchange-contract-20261011.tar.gz:artifact-counts,0,json,extensions..o,4
+p-narrow-exchange-contract-20261011.tar.gz:artifact-counts,0,json,extensions..c,4
+p-narrow-exchange-contract-20261011.tar.gz:artifact-counts,0,json,extensions..h,1
+p-narrow-exchange-contract-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,2
+p-narrow-exchange-contract-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,4
