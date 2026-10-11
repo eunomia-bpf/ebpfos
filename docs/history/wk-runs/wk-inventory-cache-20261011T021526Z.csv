@@ -82,3 +82,9 @@ prepared warm arm 3,table_sha256,34cc222b0a573c8066ffd3facbac4d0d6c7a8d5ee6be853
 prepared actual cache operations,image/prepared-inventory_reused,4,operations,control-result-prepared.json.gz
 prepared actual recipe,input,7847e33a4af4f136cadcdd044b706de1dde69a8288bcd3d066d0ba5d870da13c,sha256,control-result-prepared.json.gz
 prepared actual recipe,reader,884e5a75856985ead9403933531f440fb0cbb0037fb166811a10f3005e6fd7cd,sha256,control-result-prepared.json.gz
+prepared post-publication cleanup,regular_files,4,observation,retirement-prepared.json.gz
+prepared post-publication cleanup,regular_bytes,127395712,observation,retirement-prepared.json.gz
+prepared post-publication cleanup,original_compressed_table_retained,True,observation,retirement-prepared.json.gz
+prepared post-publication cleanup,original_logs_retained,True,observation,retirement-prepared.json.gz
+prepared post-publication cleanup,parent_build_untouched,True,observation,retirement-prepared.json.gz
+prepared post-publication cleanup,canonical_assets_copied,0,observation,retirement-prepared.json.gz
