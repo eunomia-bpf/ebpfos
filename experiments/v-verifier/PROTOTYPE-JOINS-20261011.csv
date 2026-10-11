@@ -1,0 +1,374 @@
+group,name,value,detail,evidence
+scope,WK full-run table,111520Z,125 BTF-class loads:121 unsized;2 invalid tag combinations;2 call-argument failures,results/wk-20261011T111520Z/per-function.jsonl.gz
+source diagnostic,functions inspected,121,lazy materialization of WK unsized-prototype functions only;no full preparation/codegen/load,joined-address-matches.csv
+source diagnostic,pointer formals,227,,joined-address-matches.csv
+source diagnostic,old_numeric,10,source profile only;not verification,joined-address-matches.csv
+source diagnostic,new_numeric,10,source profile only;not verification,joined-address-matches.csv
+source diagnostic,new_only,0,join candidate withheld before product changes or fixture,joined-address-matches.csv
+formal,text_poke_memcpy:0,0,old=0,joined-address-matches.csv
+formal,text_poke_memcpy:1,0,old=0,joined-address-matches.csv
+formal,text_poke_memset:0,0,old=0,joined-address-matches.csv
+formal,text_poke_memset:1,0,old=0,joined-address-matches.csv
+formal,__copy_xstate_to_uabi_buf:0,0,old=0,joined-address-matches.csv
+formal,__copy_xstate_to_uabi_buf:2,0,old=0,joined-address-matches.csv
+formal,copy_xstate_to_uabi_buf:0,0,old=0,joined-address-matches.csv
+formal,copy_xstate_to_uabi_buf:2,0,old=0,joined-address-matches.csv
+formal,clflush_cache_range:0,0,old=0,joined-address-matches.csv
+formal,arch_invalidate_pmem:0,0,old=0,joined-address-matches.csv
+formal,sighand_ctor:0,0,old=0,joined-address-matches.csv
+formal,stack_trace_consume_entry:0,0,old=0,joined-address-matches.csv
+formal,__g_next:0,0,old=0,joined-address-matches.csv
+formal,copy_map_value:1,0,old=0,joined-address-matches.csv
+formal,copy_map_value:2,0,old=0,joined-address-matches.csv
+formal,copy_map_value:3,0,old=0,joined-address-matches.csv
+formal,check_and_init_map_value:0,0,old=0,joined-address-matches.csv
+formal,check_and_init_map_value:1,0,old=0,joined-address-matches.csv
+formal,bpf_refcount_acquire:0,0,old=0,joined-address-matches.csv
+formal,bpf_refcount_acquire:1,0,old=0,joined-address-matches.csv
+formal,bpf_refcount_acquire_impl:0,0,old=0,joined-address-matches.csv
+formal,bpf_refcount_acquire_impl:1,0,old=0,joined-address-matches.csv
+formal,bpf_dynptr_init:0,0,old=0,joined-address-matches.csv
+formal,bpf_dynptr_init:1,1,old=1,joined-address-matches.csv
+formal,pcpu_freelist_populate:0,0,old=0,joined-address-matches.csv
+formal,pcpu_freelist_populate:1,0,old=0,joined-address-matches.csv
+formal,bpf_lru_populate:0,0,old=0,joined-address-matches.csv
+formal,bpf_lru_populate:1,0,old=0,joined-address-matches.csv
+formal,bpf_prog_update_insn_ptrs:0,0,old=0,joined-address-matches.csv
+formal,bpf_prog_update_insn_ptrs:1,0,old=0,joined-address-matches.csv
+formal,bpf_prog_update_insn_ptrs:2,0,old=0,joined-address-matches.csv
+formal,task_storage_ptr:0,0,old=0,joined-address-matches.csv
+formal,bpf_mem_alloc_set_dtor:0,0,old=0,joined-address-matches.csv
+formal,bpf_mem_alloc_set_dtor:1,0,old=0,joined-address-matches.csv
+formal,bpf_mem_alloc_set_dtor:2,1,old=1,joined-address-matches.csv
+formal,bpf_mem_alloc_set_dtor:3,0,old=0,joined-address-matches.csv
+formal,apply_range_clear_cb:0,0,old=0,joined-address-matches.csv
+formal,apply_range_clear_cb:2,0,old=0,joined-address-matches.csv
+formal,bpf_struct_ops_get:0,0,old=0,joined-address-matches.csv
+formal,static_call_site_swap:0,0,old=0,joined-address-matches.csv
+formal,static_call_site_swap:1,0,old=0,joined-address-matches.csv
+formal,uprobe_copy_from_page:0,0,old=0,joined-address-matches.csv
+formal,uprobe_copy_from_page:2,0,old=0,joined-address-matches.csv
+formal,shmem_init_inode:0,0,old=0,joined-address-matches.csv
+formal,vmstat_show:0,0,old=0,joined-address-matches.csv
+formal,vmstat_show:1,0,old=0,joined-address-matches.csv
+formal,anon_vma_ctor:0,0,old=0,joined-address-matches.csv
+formal,__kmem_obj_info:0,0,old=0,joined-address-matches.csv
+formal,__kmem_obj_info:1,0,old=0,joined-address-matches.csv
+formal,__kmem_obj_info:2,0,old=0,joined-address-matches.csv
+formal,exact_lock:1,0,old=0,joined-address-matches.csv
+formal,path_check_mount:0,0,old=0,joined-address-matches.csv
+formal,path_check_mount:1,0,old=0,joined-address-matches.csv
+formal,find_submount:0,0,old=0,joined-address-matches.csv
+formal,find_submount:1,0,old=0,joined-address-matches.csv
+formal,init_once:0,0,old=0,joined-address-matches.csv
+formal,memory_read_from_buffer:0,0,old=0,joined-address-matches.csv
+formal,memory_read_from_buffer:2,0,old=0,joined-address-matches.csv
+formal,memory_read_from_buffer:3,0,old=0,joined-address-matches.csv
+formal,init_once.15498:0,0,old=0,joined-address-matches.csv
+formal,init_once.16116:0,0,old=0,joined-address-matches.csv
+formal,prandom_bytes_state:0,0,old=0,joined-address-matches.csv
+formal,prandom_bytes_state:1,0,old=0,joined-address-matches.csv
+formal,import_ubuf:1,0,old=0,joined-address-matches.csv
+formal,import_ubuf:3,0,old=0,joined-address-matches.csv
+formal,__kfifo_out_r:0,0,old=0,joined-address-matches.csv
+formal,__kfifo_out_r:1,0,old=0,joined-address-matches.csv
+formal,kfifo_out_copy_r:0,0,old=0,joined-address-matches.csv
+formal,kfifo_out_copy_r:1,0,old=0,joined-address-matches.csv
+formal,kfifo_out_copy_r:4,0,old=0,joined-address-matches.csv
+formal,__kfifo_out_peek_r:0,0,old=0,joined-address-matches.csv
+formal,__kfifo_out_peek_r:1,0,old=0,joined-address-matches.csv
+formal,__kfifo_out_peek:0,0,old=0,joined-address-matches.csv
+formal,__kfifo_out_peek:1,0,old=0,joined-address-matches.csv
+formal,__kfifo_out:0,0,old=0,joined-address-matches.csv
+formal,__kfifo_out:1,0,old=0,joined-address-matches.csv
+formal,__kfifo_init:0,0,old=0,joined-address-matches.csv
+formal,__kfifo_init:1,1,old=1,joined-address-matches.csv
+formal,memcpy_and_pad:0,0,old=0,joined-address-matches.csv
+formal,memcpy_and_pad:2,0,old=0,joined-address-matches.csv
+formal,iowrite8_rep:0,0,old=0,joined-address-matches.csv
+formal,iowrite8_rep:1,0,old=0,joined-address-matches.csv
+formal,iowrite8:1,0,old=0,joined-address-matches.csv
+formal,iowrite32be:1,0,old=0,joined-address-matches.csv
+formal,iowrite32_rep:0,0,old=0,joined-address-matches.csv
+formal,iowrite32_rep:1,0,old=0,joined-address-matches.csv
+formal,iowrite32:1,0,old=0,joined-address-matches.csv
+formal,iowrite16be:1,0,old=0,joined-address-matches.csv
+formal,iowrite16_rep:0,0,old=0,joined-address-matches.csv
+formal,iowrite16_rep:1,0,old=0,joined-address-matches.csv
+formal,iowrite16:1,0,old=0,joined-address-matches.csv
+formal,ioread8_rep:0,0,old=0,joined-address-matches.csv
+formal,ioread8_rep:1,0,old=0,joined-address-matches.csv
+formal,ioread8:0,0,old=0,joined-address-matches.csv
+formal,ioread32be:0,0,old=0,joined-address-matches.csv
+formal,ioread32_rep:0,0,old=0,joined-address-matches.csv
+formal,ioread32_rep:1,0,old=0,joined-address-matches.csv
+formal,ioread32:0,0,old=0,joined-address-matches.csv
+formal,ioread16be:0,0,old=0,joined-address-matches.csv
+formal,ioread16_rep:0,0,old=0,joined-address-matches.csv
+formal,ioread16_rep:1,0,old=0,joined-address-matches.csv
+formal,ioread16:0,0,old=0,joined-address-matches.csv
+formal,__iowrite64be_lo_hi:1,0,old=0,joined-address-matches.csv
+formal,__iowrite64be_hi_lo:1,0,old=0,joined-address-matches.csv
+formal,__iowrite64_lo_hi:1,0,old=0,joined-address-matches.csv
+formal,__iowrite64_hi_lo:1,0,old=0,joined-address-matches.csv
+formal,__ioread64be_lo_hi:0,0,old=0,joined-address-matches.csv
+formal,__ioread64be_hi_lo:0,0,old=0,joined-address-matches.csv
+formal,__ioread64_lo_hi:0,0,old=0,joined-address-matches.csv
+formal,__ioread64_hi_lo:0,0,old=0,joined-address-matches.csv
+formal,__iowrite64_copy:0,0,old=0,joined-address-matches.csv
+formal,__iowrite64_copy:1,0,old=0,joined-address-matches.csv
+formal,__ioread32_copy:0,0,old=0,joined-address-matches.csv
+formal,__ioread32_copy:1,0,old=0,joined-address-matches.csv
+formal,xxh64_update:0,0,old=0,joined-address-matches.csv
+formal,xxh64_update:1,0,old=0,joined-address-matches.csv
+formal,zstd_init_dstream:1,0,old=0,joined-address-matches.csv
+formal,zstd_init_dctx:0,0,old=0,joined-address-matches.csv
+formal,zstd_find_frame_compressed_size:0,0,old=0,joined-address-matches.csv
+formal,HUF_decompress1X2_usingDTable_internal:0,0,old=0,joined-address-matches.csv
+formal,HUF_decompress1X2_usingDTable_internal:2,0,old=0,joined-address-matches.csv
+formal,HUF_decompress1X2_usingDTable_internal:4,0,old=0,joined-address-matches.csv
+formal,HUF_decompress1X2_usingDTable_internal_bmi2:0,0,old=0,joined-address-matches.csv
+formal,HUF_decompress1X2_usingDTable_internal_bmi2:2,0,old=0,joined-address-matches.csv
+formal,HUF_decompress1X2_usingDTable_internal_bmi2:4,0,old=0,joined-address-matches.csv
+formal,HUF_decompress1X1_usingDTable_internal:0,0,old=0,joined-address-matches.csv
+formal,HUF_decompress1X1_usingDTable_internal:2,0,old=0,joined-address-matches.csv
+formal,HUF_decompress1X1_usingDTable_internal:4,0,old=0,joined-address-matches.csv
+formal,HUF_decompress1X1_usingDTable_internal_bmi2:0,0,old=0,joined-address-matches.csv
+formal,HUF_decompress1X1_usingDTable_internal_bmi2:2,0,old=0,joined-address-matches.csv
+formal,HUF_decompress1X1_usingDTable_internal_bmi2:4,0,old=0,joined-address-matches.csv
+formal,HUF_decompress1X_usingDTable:0,0,old=0,joined-address-matches.csv
+formal,HUF_decompress1X_usingDTable:2,0,old=0,joined-address-matches.csv
+formal,HUF_decompress1X_usingDTable:4,0,old=0,joined-address-matches.csv
+formal,HUF_decompress4X1_usingDTable_internal:0,0,old=0,joined-address-matches.csv
+formal,HUF_decompress4X1_usingDTable_internal:2,0,old=0,joined-address-matches.csv
+formal,HUF_decompress4X1_usingDTable_internal:4,0,old=0,joined-address-matches.csv
+formal,HUF_decompress4X1_usingDTable_internal_bmi2:0,0,old=0,joined-address-matches.csv
+formal,HUF_decompress4X1_usingDTable_internal_bmi2:2,0,old=0,joined-address-matches.csv
+formal,HUF_decompress4X1_usingDTable_internal_bmi2:4,0,old=0,joined-address-matches.csv
+formal,BIT_initDStream:0,0,old=0,joined-address-matches.csv
+formal,BIT_initDStream:1,0,old=0,joined-address-matches.csv
+formal,HUF_decompress4X1_usingDTable_internal_fast:0,0,old=0,joined-address-matches.csv
+formal,HUF_decompress4X1_usingDTable_internal_fast:2,0,old=0,joined-address-matches.csv
+formal,HUF_decompress4X1_usingDTable_internal_fast:4,0,old=0,joined-address-matches.csv
+formal,HUF_DecompressFastArgs_init:0,0,old=0,joined-address-matches.csv
+formal,HUF_DecompressFastArgs_init:1,1,old=1,joined-address-matches.csv
+formal,HUF_DecompressFastArgs_init:3,0,old=0,joined-address-matches.csv
+formal,HUF_DecompressFastArgs_init:5,0,old=0,joined-address-matches.csv
+formal,HUF_decompress4X2_usingDTable_internal_bmi2:0,0,old=0,joined-address-matches.csv
+formal,HUF_decompress4X2_usingDTable_internal_bmi2:2,0,old=0,joined-address-matches.csv
+formal,HUF_decompress4X2_usingDTable_internal_bmi2:4,0,old=0,joined-address-matches.csv
+formal,ZSTD_readSkippableFrame:0,0,old=0,joined-address-matches.csv
+formal,ZSTD_readSkippableFrame:2,0,old=0,joined-address-matches.csv
+formal,ZSTD_readSkippableFrame:3,0,old=0,joined-address-matches.csv
+formal,ZSTD_findDecompressedSize:0,0,old=0,joined-address-matches.csv
+formal,ZSTD_findFrameSizeInfo:0,0,old=0,joined-address-matches.csv
+formal,ZSTD_findFrameSizeInfo:1,0,old=0,joined-address-matches.csv
+formal,ZSTD_findFrameCompressedSize:0,0,old=0,joined-address-matches.csv
+formal,ZSTD_decompressBound:0,0,old=0,joined-address-matches.csv
+formal,ZSTD_decompressionMargin:0,0,old=0,joined-address-matches.csv
+formal,ZSTD_insertBlock:0,0,old=0,joined-address-matches.csv
+formal,ZSTD_insertBlock:1,1,old=1,joined-address-matches.csv
+formal,ZSTD_buildFSETable:0,0,old=0,joined-address-matches.csv
+formal,ZSTD_buildFSETable:1,0,old=0,joined-address-matches.csv
+formal,ZSTD_buildFSETable:3,0,old=0,joined-address-matches.csv
+formal,ZSTD_buildFSETable:4,0,old=0,joined-address-matches.csv
+formal,ZSTD_buildFSETable:6,0,old=0,joined-address-matches.csv
+formal,ZSTD_buildFSETable_body_bmi2:0,0,old=0,joined-address-matches.csv
+formal,ZSTD_buildFSETable_body_bmi2:1,0,old=0,joined-address-matches.csv
+formal,ZSTD_buildFSETable_body_bmi2:3,0,old=0,joined-address-matches.csv
+formal,ZSTD_buildFSETable_body_bmi2:4,0,old=0,joined-address-matches.csv
+formal,ZSTD_buildFSETable_body_bmi2:6,0,old=0,joined-address-matches.csv
+formal,ZSTD_checkContinuity:0,0,old=0,joined-address-matches.csv
+formal,ZSTD_checkContinuity:1,1,old=1,joined-address-matches.csv
+formal,FSE_buildDTable_wksp:0,0,old=0,joined-address-matches.csv
+formal,FSE_buildDTable_wksp:1,0,old=0,joined-address-matches.csv
+formal,FSE_buildDTable_wksp:4,0,old=0,joined-address-matches.csv
+formal,FSE_buildDTable_internal:0,0,old=0,joined-address-matches.csv
+formal,FSE_buildDTable_internal:1,0,old=0,joined-address-matches.csv
+formal,FSE_buildDTable_internal:4,0,old=0,joined-address-matches.csv
+formal,BIT_initDStream.16695:0,0,old=0,joined-address-matches.csv
+formal,BIT_initDStream.16695:1,0,old=0,joined-address-matches.csv
+formal,memset_io:0,0,old=0,joined-address-matches.csv
+formal,memcpy_toio:0,0,old=0,joined-address-matches.csv
+formal,memcpy_toio:1,0,old=0,joined-address-matches.csv
+formal,memcpy_fromio:0,0,old=0,joined-address-matches.csv
+formal,memcpy_fromio:1,0,old=0,joined-address-matches.csv
+formal,get_acpi_device:0,0,old=0,joined-address-matches.csv
+formal,stop_on_next:0,0,old=0,joined-address-matches.csv
+formal,stop_on_next:1,0,old=0,joined-address-matches.csv
+formal,acpi_ev_get_gpe_device:0,0,old=0,joined-address-matches.csv
+formal,acpi_ev_get_gpe_device:1,0,old=0,joined-address-matches.csv
+formal,acpi_ev_get_gpe_device:2,0,old=0,joined-address-matches.csv
+formal,acpi_rs_move_data:0,0,old=0,joined-address-matches.csv
+formal,acpi_rs_move_data:1,0,old=0,joined-address-matches.csv
+formal,pnpacpi_type_resources:0,0,old=0,joined-address-matches.csv
+formal,pnpacpi_type_resources:1,0,old=0,joined-address-matches.csv
+formal,vc_uniscr_copy_line:0,0,old=0,joined-address-matches.csv
+formal,vc_uniscr_copy_line:1,0,old=0,joined-address-matches.csv
+formal,mc146818_get_time_callback:1,0,old=0,joined-address-matches.csv
+formal,acpi_pmtmr_register_suspend_resume_callback:0,0,old=0,joined-address-matches.csv
+formal,acpi_pmtmr_register_suspend_resume_callback:1,0,old=0,joined-address-matches.csv
+formal,freader_init_from_file:0,0,old=0,joined-address-matches.csv
+formal,freader_init_from_file:1,1,old=1,joined-address-matches.csv
+formal,freader_init_from_file:3,1,old=1,joined-address-matches.csv
+formal,swap_ex:0,0,old=0,joined-address-matches.csv
+formal,swap_ex:1,0,old=0,joined-address-matches.csv
+formal,radix_tree_node_ctor:0,0,old=0,joined-address-matches.csv
+formal,__siphash_unaligned:0,0,old=0,joined-address-matches.csv
+formal,__siphash_unaligned:2,0,old=0,joined-address-matches.csv
+formal,__hsiphash_unaligned:0,0,old=0,joined-address-matches.csv
+formal,__hsiphash_unaligned:2,0,old=0,joined-address-matches.csv
+formal,default_pointer:0,0,old=0,joined-address-matches.csv
+formal,default_pointer:1,0,old=0,joined-address-matches.csv
+formal,default_pointer:2,0,old=0,joined-address-matches.csv
+formal,ip_compute_csum:0,0,old=0,joined-address-matches.csv
+formal,csum_partial:0,0,old=0,joined-address-matches.csv
+formal,csum_partial_copy_nocheck:0,0,old=0,joined-address-matches.csv
+formal,csum_partial_copy_nocheck:1,0,old=0,joined-address-matches.csv
+formal,insn_init:0,0,old=0,joined-address-matches.csv
+formal,insn_init:1,1,old=1,joined-address-matches.csv
+formal,insn_decode:0,0,old=0,joined-address-matches.csv
+formal,insn_decode:1,1,old=1,joined-address-matches.csv
+formal,arch_wb_cache_pmem:0,0,old=0,joined-address-matches.csv
+formal,__memcpy_flushcache:0,0,old=0,joined-address-matches.csv
+formal,__memcpy_flushcache:1,0,old=0,joined-address-matches.csv
+WK regression,is_x86_event,False,R1 invalid mem access 'untrusted_ptr_or_null_',results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,text_poke_memcpy,1192,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,text_poke_memset,1194,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,__copy_xstate_to_uabi_buf,1409,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,copy_xstate_to_uabi_buf,1410,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK regression,init_scattered_cpuid_features,True,,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,clflush_cache_range,2585,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,arch_invalidate_pmem,2587,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,sighand_ctor,2778,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,stack_trace_consume_entry,6199,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,__g_next,7021,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,copy_map_value,8528,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,check_and_init_map_value,8529,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,bpf_dynptr_adjust,8868,arg#0 has invalid combination of tags,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,bpf_dynptr_clone,8869,arg#0 has invalid combination of tags,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,bpf_refcount_acquire,8912,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,bpf_refcount_acquire_impl,8913,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,bpf_dynptr_init,9023,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,pcpu_freelist_populate,9350,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,bpf_lru_populate,9359,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,bpf_prog_update_insn_ptrs,9436,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,task_storage_ptr,9477,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK regression,regsafe,True,,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK regression,regs_exact,True,,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,bpf_mem_alloc_set_dtor,9824,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,apply_range_clear_cb,9852,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,bpf_struct_ops_get,9921,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,static_call_site_swap,10405,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,uprobe_copy_from_page,10780,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,shmem_init_inode,11470,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,vmstat_show,11581,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,pcpu_chunk_populated,11702,Caller passes invalid args into func#2 ('__wk_btf_5f5f6269746d61705f736574'),results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,pcpu_chunk_depopulated,11715,Caller passes invalid args into func#2 ('__wk_btf_5f5f6269746d61705f636c656172'),results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,anon_vma_ctor,12242,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,__kmem_obj_info,12710,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,exact_lock,13000,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,path_check_mount,13359,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,find_submount,13397,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,init_once,13545,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,memory_read_from_buffer,13948,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,init_once.15498,14515,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,init_once.16116,15048,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,prandom_bytes_state,15133,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,import_ubuf,15242,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,__kfifo_out_r,15293,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,kfifo_out_copy_r,15294,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,__kfifo_out_peek_r,15295,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,__kfifo_out_peek,15296,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,__kfifo_out,15299,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,__kfifo_init,15302,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,memcpy_and_pad,15404,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,iowrite8_rep,15509,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,iowrite8,15510,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,iowrite32be,15511,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,iowrite32_rep,15512,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,iowrite32,15513,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,iowrite16be,15514,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,iowrite16_rep,15515,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,iowrite16,15516,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,ioread8_rep,15517,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,ioread8,15518,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,ioread32be,15519,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,ioread32_rep,15520,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,ioread32,15521,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,ioread16be,15522,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,ioread16_rep,15523,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,ioread16,15524,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,__iowrite64be_lo_hi,15527,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,__iowrite64be_hi_lo,15528,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,__iowrite64_lo_hi,15529,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,__iowrite64_hi_lo,15530,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,__ioread64be_lo_hi,15531,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,__ioread64be_hi_lo,15532,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,__ioread64_lo_hi,15533,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,__ioread64_hi_lo,15534,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,__iowrite64_copy,15535,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,__ioread32_copy,15536,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,xxh64_update,15556,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,zstd_init_dstream,15587,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,zstd_init_dctx,15588,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,zstd_find_frame_compressed_size,15594,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,HUF_decompress1X2_usingDTable_internal,15606,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,HUF_decompress1X2_usingDTable_internal_bmi2,15607,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,HUF_decompress1X1_usingDTable_internal,15611,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,HUF_decompress1X1_usingDTable_internal_bmi2,15612,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,HUF_decompress1X_usingDTable,15613,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,HUF_decompress4X1_usingDTable_internal,15616,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,HUF_decompress4X1_usingDTable_internal_bmi2,15617,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,BIT_initDStream,15618,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,HUF_decompress4X1_usingDTable_internal_fast,15619,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,HUF_DecompressFastArgs_init,15620,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,HUF_decompress4X2_usingDTable_internal_bmi2,15621,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,ZSTD_readSkippableFrame,15651,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,ZSTD_findDecompressedSize,15652,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,ZSTD_findFrameSizeInfo,15653,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,ZSTD_findFrameCompressedSize,15654,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,ZSTD_decompressBound,15656,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,ZSTD_decompressionMargin,15657,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,ZSTD_insertBlock,15658,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,ZSTD_buildFSETable,15709,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,ZSTD_buildFSETable_body_bmi2,15710,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,ZSTD_checkContinuity,15724,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,FSE_buildDTable_wksp,15739,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,FSE_buildDTable_internal,15740,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,BIT_initDStream.16695,15744,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,memset_io,15843,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,memcpy_toio,15844,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,memcpy_fromio,15845,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,get_acpi_device,16147,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,stop_on_next,16420,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,acpi_ev_get_gpe_device,16563,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,acpi_rs_move_data,16963,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,pnpacpi_type_resources,17597,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,vc_uniscr_copy_line,18056,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,mc146818_get_time_callback,19661,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,acpi_pmtmr_register_suspend_resume_callback,20284,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,freader_init_from_file,20437,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,swap_ex,20497,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,radix_tree_node_ctor,20720,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,__siphash_unaligned,20756,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,__hsiphash_unaligned,20757,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,default_pointer,20829,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,ip_compute_csum,20916,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,csum_partial,20917,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,csum_partial_copy_nocheck,20918,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK regression,inat_get_avx_attribute,True,,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,insn_init,20962,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,insn_decode,20974,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,arch_wb_cache_pmem,20977,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK failure,__memcpy_flushcache,20978,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK compiler checkpoint,compiled_before,17217,compilation only;no exclusive rule attribution,docs/history/wk-runs/wk-20261011T115921Z-compiler-readback.csv
+WK compiler checkpoint,compiled_current,17248,compilation only;no exclusive rule attribution,docs/history/wk-runs/wk-20261011T115921Z-compiler-readback.csv
+WK compiler checkpoint,compiled_net,31,compilation only;no exclusive rule attribution,docs/history/wk-runs/wk-20261011T115921Z-compiler-readback.csv
+WK compiler checkpoint,misc_register,1,compilation only;no exclusive rule attribution,docs/history/wk-runs/wk-20261011T115921Z-compiler-readback.csv
+WK compiler checkpoint,tty_init,1,compilation only;no exclusive rule attribution,docs/history/wk-runs/wk-20261011T115921Z-compiler-readback.csv
+WK compiler checkpoint,vtconsole_class_init,1,compilation only;no exclusive rule attribution,docs/history/wk-runs/wk-20261011T115921Z-compiler-readback.csv
+WK compiler checkpoint,vty_init,1,compilation only;no exclusive rule attribution,docs/history/wk-runs/wk-20261011T115921Z-compiler-readback.csv
+retention,archive_sha256,acd6cead570a3f18bdd03b5007bf9ec625af787a4d243f6a99a84a45ae31535d,expanded retained until publication,results/v-prototype-joins-20261011.tar.gz
+retention,archive_bytes,11764127,expanded retained until publication,results/v-prototype-joins-20261011.tar.gz
+retention,verified_files,13,expanded retained until publication,results/v-prototype-joins-20261011.tar.gz

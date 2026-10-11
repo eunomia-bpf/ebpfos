@@ -4,6 +4,14 @@ A probe may be semantically useful yet have no chance of increasing admission in
 
 ## What happened
 
+V's [October 11 unsized-prototype diagnostic/CSV](../../experiments/v-verifier/PROTOTYPE-JOINS-20261011.md)
+checks only WK's 121 unsized failures: 227 source pointer formals, ten
+numeric-address matches before and after adding PHI/select traversal, zero
+new matches. The candidate was withheld before product edits or a fixture.
+Raw `results/v-prototype-joins-20261011.tar.gz` retains the diagnostic and
+header snapshots. This source applicability check supplies no prepared-body
+compilation, KVM verdict or admission delta.
+
 P's [IRQ context screen/CSV](../../experiments/p-asm-files/irq-context-screen-20261011.md)
 inspects the 133 first CLI/STI failures from WK `081925`. Eleven original
 units distinguish local scope-proof failures from saved flags passed through
