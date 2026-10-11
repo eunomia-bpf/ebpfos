@@ -1,0 +1,5 @@
+run,mode,admission_error,processed,limit,total_states,peak_states,executed,instructions,jit_bytes
+proto-nmi-faulting-read-20261011-01,typed,-22,347,1000000,18,18,0,,
+proto-nmi-faulting-read-20261011-02,typed,0,780,1000000,40,40,0,,
+proto-nmi-faulting-read-20261011-03,typed,0,780,1000000,40,40,1,534,2655
+proto-nmi-faulting-read-20261011-03,helper,0,819,1000000,42,42,1,540,2667

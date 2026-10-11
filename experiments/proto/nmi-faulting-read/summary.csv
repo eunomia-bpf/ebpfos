@@ -1,0 +1,4 @@
+run,mode,calls,successful_reads,faulting_reads,cr2_changes,cr2_restore_errors,local_errors,context_errors,recursion_misses
+proto-nmi-faulting-read-20261011-03,native,2560,512,2048,2048,0,0,0,0
+proto-nmi-faulting-read-20261011-03,typed,2560,512,2048,2048,0,0,0,0
+proto-nmi-faulting-read-20261011-03,helper,2560,512,2048,2048,0,0,0,0

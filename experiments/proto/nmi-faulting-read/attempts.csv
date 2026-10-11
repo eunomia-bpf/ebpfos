@@ -1,0 +1,8 @@
+run,mode,controller_rc,case_rows,admission_error,executed
+proto-nmi-faulting-read-20261011-01,native,0,40,,1
+proto-nmi-faulting-read-20261011-01,typed,4,0,-22,0
+proto-nmi-faulting-read-20261011-02,native,0,40,,1
+proto-nmi-faulting-read-20261011-02,typed,5,0,0,0
+proto-nmi-faulting-read-20261011-03,native,0,40,,1
+proto-nmi-faulting-read-20261011-03,typed,0,40,0,1
+proto-nmi-faulting-read-20261011-03,helper,0,40,0,1
