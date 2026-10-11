@@ -31,10 +31,10 @@ view while preserving the logical C prototype. Pointer fields, conflicting
 views, fragments, annotations and unresolved callee bodies remain excluded.
 Three positives and fifteen negatives pass; the generic representative matches
 8,192 separate-native/eBPF KVM pairs. Admission of the original remains pending
-WK. Per-function diagnostics must retain selected internal roots through ordinary
-GlobalDCE: the first scoped extraction dropped this unused private callback,
-so that preparation was excluded; the retained-root source and both attempts
-remain in the cited compressed raw.
+WK. Per-function diagnostics retain selected internal roots through ordinary
+GlobalDCE using `llvm.compiler.used`; otherwise this unused private callback
+is removed. The retained-root source and final paired preparations remain in
+the cited compressed raw.
 The caller-order host control initially used nonexistent LLVM
 `SymbolTableList::reverse`; same-list `splice` places the opaque caller before
 its callee. The failed build is retained in `diagnostics/host-order-attempt/`
