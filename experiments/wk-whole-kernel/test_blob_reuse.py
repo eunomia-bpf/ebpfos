@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from cache import Cache, InvalidBlob, content
+import run
 
 
 class DecodedBlobs(unittest.TestCase):
@@ -73,6 +74,31 @@ class DecodedBlobs(unittest.TestCase):
         self.cache.close()
         self.assertFalse(self.cache.decoded)
         self.assertEqual(self.cache.decoded_bytes, 0)
+
+    def test_compiler_output_publication_reuses_validated_compression(self):
+        body = b'actual fresh object, real callee bodies and prototypes' * 100
+        identity = self.cache.blob(body)
+        original = self.cache.path('blobs', identity, '.gz').read_bytes()
+        target = self.root/'compiled/7.o.gz'
+        with patch.object(run, 'CACHE', self.cache), \
+             patch('cache.gzip.compress', side_effect=AssertionError('output compressed again')):
+            run.packed_compiler_output(target, body)
+        self.assertEqual(target.read_bytes(), original)
+        self.assertEqual(gzip.decompress(target.read_bytes()), body)
+
+    def test_compiler_output_publication_repairs_corruption_from_real_producer_bytes(self):
+        body = b'actual freshly compiled body'
+        identity = self.cache.blob(body)
+        self.cache.read_blob(identity)
+        bad = gzip.compress(b'different compiled body', mtime=0)
+        self.cache.path('blobs', identity, '.gz').write_bytes(bad)
+        target = self.root/'compiled/7.o.gz'
+        with patch.object(run, 'CACHE', self.cache):
+            run.packed_compiler_output(target, body)
+        self.assertEqual(gzip.decompress(target.read_bytes()), body)
+        self.assertEqual(self.cache.read_blob(identity), body)
+        evidence = self.root/'raw/invalid-cache-outputs'/identity
+        self.assertEqual(gzip.decompress((evidence/'bytes.gz').read_bytes()), bad)
 
 
 if __name__ == '__main__':

@@ -106,6 +106,20 @@ audits and the ZIP of 13,472 original gzip stage logs. The cited publication
 requires analysis/extracts pushed before diagnostic output retirement. Later
 cleanup is not part of this review's fixed source `8d054f2c`.
 
+#### Fresh compiler-output publication recurrence, October 11
+
+The [320-output control and CSV](../history/wk-runs/wk-compiler-output-pack-20261011.md)
+find the same redundant compression after fresh compilation: actual producer
+bytes are already saved in the stage cache before raw publication. Four
+alternating six-worker host arms take 0.938313/0.928712 seconds with repeated
+compression and 0.247156/0.239097 seconds with validated packed reuse. All
+105,827,916 decoded bytes per arm match complete saved objects/typed IR;
+compressed storage grows by 3,497,306 bytes per arm. The 167 host tests retain
+corrupted-cache evidence and repair from actual producer bytes. Zero compiler,
+reader or KVM calls occur; the active watcher adopts the change at its next
+completed boundary, so no whole-rerun speedup or admission is claimed. Raw:
+`results/wk-compiler-output-pack-20261011/`.
+
 #### Root cause
 
 The [cache](../../experiments/wk-whole-kernel/cache.py) stored level-1 gzip

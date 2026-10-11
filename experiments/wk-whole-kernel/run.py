@@ -126,6 +126,22 @@ def packed(path, data):
     with gzip.open(path, 'wb', compresslevel=6) as stream: stream.write(data)
 
 
+def packed_compiler_output(path, data):
+    """Reuse the cache's validated compression of this actual compiled output."""
+    if CACHE is None:
+        return packed(path, data)
+    from cache import InvalidBlob
+    identity = CACHE.blob(data)
+    try:
+        body = CACHE.read_packed_blob(identity)
+    except (InvalidBlob, FileNotFoundError):
+        # The producer's real bytes are available here. Preserve damaged
+        # cache evidence and repair it; never substitute an older output.
+        body = CACHE.read_packed_blob(CACHE.blob(data))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(body)
+
+
 def packed_rows(path, rows):
     """Publish large per-function rows without retaining the encoded table."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -416,8 +432,8 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
                 if obj:
                     row['instructions'] = instruction_count(obj, names[index])
                     object_bytes = obj.read_bytes(); unit_bytes = (folder/'types.bc').read_bytes()
-                    packed(run/'objects'/f'{index}.o.gz', object_bytes)
-                    packed(run/'units'/f'{index}.bc.gz', unit_bytes)
+                    packed_compiler_output(run/'objects'/f'{index}.o.gz', object_bytes)
+                    packed_compiler_output(run/'units'/f'{index}.bc.gz', unit_bytes)
                 if outcomes is not None:
                     logs = {path.name:path.read_bytes() for path in logdir.glob('*.gz')}
                     outcomes.save(row,object_bytes,unit_bytes,logs)
