@@ -1,0 +1,70 @@
+kind,body_or_field,instruction_or_value,value,detail
+store,dequeue_entities,113,1,width=8; write_span_complete=True
+store,dequeue_entities,233,0,width=4; write_span_complete=False
+store,dequeue_entities,282,0,width=8; write_span_complete=False
+store,dequeue_entities,284,0,width=1; write_span_complete=False
+store,dequeue_entities,294,0,width=4; write_span_complete=False
+store,dequeue_entities,344,0,width=8; write_span_complete=False
+store,dequeue_entities,354,0,width=8; write_span_complete=False
+store,dequeue_entities,356,0,width=1; write_span_complete=False
+store,dequeue_entities,364,0,width=1; write_span_complete=False
+store,dequeue_entities,372,1,width=8; write_span_complete=True
+store,dequeue_entities,374,1,width=4; write_span_complete=True
+store,dequeue_entities,384,1,width=8; write_span_complete=True
+store,dequeue_entities,385,1,width=8; write_span_complete=True
+store,dequeue_entities,387,0,width=8; write_span_complete=False
+store,dequeue_entities,388,0,width=8; write_span_complete=False
+store,dequeue_entities,392,1,width=4; write_span_complete=True
+store,dequeue_entities,395,0,width=1; write_span_complete=False
+store,dequeue_entities,405,0,width=4; write_span_complete=False
+store,dequeue_entities,512,0,width=8; write_span_complete=False
+store,dequeue_entities,542,0,width=8; write_span_complete=False
+store,dequeue_entities,557,0,width=8; write_span_complete=False
+store,dequeue_entities,574,0,width=8; write_span_complete=False
+store,dequeue_entities,579,0,width=8; write_span_complete=False
+store,dequeue_entities,588,0,width=8; write_span_complete=False
+store,dequeue_entities,599,0,width=8; write_span_complete=False
+store,dequeue_entities,602,0,width=8; write_span_complete=False
+store,dequeue_entities,611,0,width=8; write_span_complete=False
+store,dequeue_entities,622,0,width=8; write_span_complete=False
+store,dequeue_entities,641,1,width=4; write_span_complete=True
+store,dequeue_entities,645,1,width=4; write_span_complete=True
+store,dequeue_entities,649,1,width=4; write_span_complete=True
+store,dequeue_entities,656,1,width=4; write_span_complete=True
+store,dequeue_entities,685,1,width=8; write_span_complete=True
+store,dequeue_entities,700,1,width=8; write_span_complete=True
+store,dequeue_entities,715,0,width=4; write_span_complete=False
+actual,dequeue_task_fair,40,1,dequeue_task_fair:instruction:39
+actual,task_dead_fair,22,1,task_dead_fair:instruction:4
+actual,pick_next_entity,150,0,pick_next_entity:instruction:144
+leaf,pick_next_entity,null,0,native_type=0; ptr null
+leaf,pick_next_entity,pick_next_entity:instruction:18,0,"native_type=0;   %9 = getelementptr i8, ptr %7, i64 -16, !dbg !2839161"
+leaf,pick_next_entity,pick_next_entity:instruction:23,1,"native_type=52052;   %12 = load ptr, ptr %11, align 16, !dbg !2839162"
+leaf,pick_next_entity,pick_next_entity:instruction:44,1,"native_type=52052;   %30 = load ptr, ptr %29, align 8, !dbg !2839173"
+leaf,pick_next_entity,pick_next_entity:instruction:124,0,"native_type=0;   %88 = getelementptr i8, ptr %.lcssa, i64 -16"
+call_contract,pick_next_entity,150,1,null_pointer_defined
+call_contract,pick_next_entity,150,0,known_nonzero
+call_contract,pick_next_entity,150,0,nonnull_parameter
+LLVM_body_unchanged,dequeue_entities,,1,
+LLVM_body_unchanged,pick_next_entity,,1,
+binding,__SCK__apic_call_read,,0,"targets=native_apic_mem_read,noop_apic_read; unknown=unassociated_update_sites,unattributed_memory_writes"
+binding,__SCK__apic_call_write,,0,"targets=native_apic_mem_write,noop_apic_write; unknown=unassociated_update_sites,unattributed_memory_writes"
+unassociated_update,tracepoint_probe_unregister,302,310,key_unknown=key_memory_flow; value_unknown=memory_flow
+unassociated_update,tracepoint_update_call,26,310,"key_unknown=key_memory_flow; value_unknown=cyclic_or_deep_value_flow,memory_flow,mutable_memory,parameter_flow"
+unassociated_update,tracepoint_update_call,26,310,"key_unknown=key_memory_flow; value_unknown=cyclic_or_deep_value_flow,memory_flow,mutable_memory,parameter_flow"
+unassociated_update,tracepoint_update_call,26,310,"key_unknown=key_memory_flow; value_unknown=cyclic_or_deep_value_flow,memory_flow,mutable_memory,parameter_flow"
+unassociated_update,tracepoint_update_call,26,310,"key_unknown=key_memory_flow; value_unknown=cyclic_or_deep_value_flow,memory_flow,mutable_memory,parameter_flow"
+unassociated_update,tracepoint_update_call,26,310,"key_unknown=key_memory_flow; value_unknown=cyclic_or_deep_value_flow,memory_flow,mutable_memory,parameter_flow"
+unassociated_update,bpf_dispatcher_change_prog,315,0,key_unknown=key_memory_flow; value_unknown=unresolved_value
+unassociated_update,bpf_dispatcher_change_prog,324,0,key_unknown=key_memory_flow; value_unknown=
+binding,struct clocksource.read,,0,"targets=acpi_pm_read,dummy_clock_read,jiffies_read,read_hpet,read_tsc; unknown=unattributed_memory_writes"
+unknown_write_reason,memory_intrinsic,,1770,
+unknown_write_reason,opaque_call_memory_effect,,3208,
+unknown_write_reason,opaque_indirect_memory_effect,,1715,
+unknown_write_reason,unmapped_code_residence,,12845,
+unknown_writes,,,19538,
+CORE_rank,struct clocksource.read,,1491,M2 132432 image=14389
+CORE_rank,__SCK__apic_call_read,,1485,M2 132432 image=14368
+compiled_root_rank,__ebpfos_bound_apic_call_read,,12275,WK 175901 compiler checkpoint; overlapping
+newly_admitted,,,0,no product change; WK acceptance pending
+KVM_execution,,,0,host LLVM checks only

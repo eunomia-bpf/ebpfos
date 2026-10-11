@@ -292,6 +292,16 @@ fixture, guest or product rule follows. Raw
 `results/sc-core-source-spans-20261011.tar.gz` retains all three outputs and
 LLVM-verification scope; current clock/APIC closure remains pending.
 
+The [caller-leaf follow-up/CSV](../../experiments/sc-static-calls/CORE-MERGED-INPUTS-20261011.md)
+finds the same missing proof in `pick_next_entity`: NULL and two adjusted
+tree-node leaves remain among five inputs. The actual source function has
+`null_pointer_is_valid`; LLVM 18.1.3 finds no known-nonzero call argument or
+nonnull parameter contract despite the preceding field load. Removing those
+leaves from the effect domain would omit source inputs. No parent-view
+relaxation, product change or KVM follows; raw
+`results/sc-core-merged-inputs-20261011.tar.gz` retains both unchanged-body
+queries and the reduced WK binding readback.
+
 ## Effect generation after binding discovery, 2026-10-11
 
 SC's [core tree readback/CSV](../../experiments/sc-static-calls/TREE-NATIVE-EFFECTS-20261011.md)

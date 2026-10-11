@@ -18,6 +18,7 @@ Rule ledger (rule → functions newly admitted → differential test):
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Retain NULL and adjusted tree-node inputs while checking every incoming storage domain | 0; [remaining scheduler input obligations](CORE-MERGED-INPUTS-20261011.md); no product relaxation | Actual call lacks a known-nonzero proof and nonnull contract; unchanged-body LLVM checks; no KVM |
 | Retain known callers' storage domains after export or address escape, independently of callable value closure | 0 claimed; [21 dropped checks restored in a CORE scheduler body](CALLER-STORAGE-EFFECTS-20261011.md); APIC/clock stay open, WK pending | Old compiler fails new export control; repaired compiler suites and paired actual-body checks; no KVM |
 | Bounded leading-array effect candidate withheld after paired applicability check | 0 claimed; [two secondary span repairs leave all 36 data classifications unchanged](CORE-RING-EFFECTS-20261011.md); no product change | Failed baseline/passing candidate compiler controls; four core source diagnostics; no KVM |
 | Retain uncertainty when possibly poison integer callback address bits are frozen | 0 claimed; [compiler correctness repair](FROZEN-CALL-VALUES-20261011.md), WK pending | Failed baseline and five repaired boundaries; static/indirect compiler suites; 41 scoped core store classifications unchanged; no KVM |
@@ -49,8 +50,8 @@ Rule ledger (rule → functions newly admitted → differential test):
 
 - `__switch_to_asm` lacks its incoming RSP binding (**10,588** compiled
   closures blocked in WK `020934`); the saved assembly failure belongs to P.
-  Its unavailable effects remain. APIC/clock still require eight unresolved
-  key updates and 20,272 unattributed writes to be resolved; counts overlap.
+  Its unavailable effects remain. WK `175901` retains eight unresolved key
+  updates and 19,538 unattributed writes; APIC/clock stay open, counts overlap.
 - The source type walk follows fixed-array record elements and the first record
   in a flexible tail. The canonical tracepoint registration writer gains two
   stores to `struct callback_head.func`, both `rcu_free_old_probes`; eight other
