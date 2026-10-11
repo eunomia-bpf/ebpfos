@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-11T02:37:40.813745+00:00. 3206 entries.
+Inventory updated 2026-10-11T02:37:52.371583+00:00. 3206 entries.
 
 Recorded retained storage: 24,375,197,696 allocated bytes (22.701 GiB). Raw storage freed and recorded in this inventory: 65,501,421,568 allocated bytes (61.003 GiB).
 
@@ -3215,4 +3215,4 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | wk-source-names-cache-20261011T022928Z | 1,056,768 | 2026-10-11T02:29:28Z | WK: wk-source-names-cache-20261011T022928Z | [wk-source-names-cache-20261011T022928Z.md](../../../docs/history/data/wk-source-names-cache-20261011T022928Z.md) | [wk-source-names-cache-20261011T022928Z.001.csv](../../../docs/history/data/wk-source-names-cache-20261011T022928Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-guest-refresh-20261011T023615Z | 45,056 | 2026-10-11T02:36:15Z | WK: wk-guest-refresh-20261011T023615Z | [wk-guest-refresh-20261011T023615Z.md](../../../docs/history/data/wk-guest-refresh-20261011T023615Z.md) | [wk-guest-refresh-20261011T023615Z.001.csv](../../../docs/history/data/wk-guest-refresh-20261011T023615Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-cache | 3,132,203,008 | 2026-10-11T02:37:16.747850+00:00 | WK: wk-cache | [wk-cache.md](../../../docs/history/data/wk-cache.md) | [wk-cache.001.csv](../../../docs/history/data/wk-cache.001.csv) | retained WK (excluded from cleanup) (further review retained) |
-| wk-typed-store-image-675d31bd1 | 16,384 | 2026-10-11T02:37:16.800851+00:00 | WK: wk-typed-store-image-675d31bd1 |  |  | retained WK (excluded from cleanup) |
+| wk-typed-store-image-675d31bd1 | 16,384 | 2026-10-11T02:37:16.800851+00:00 | WK: wk-typed-store-image-675d31bd1 | [wk-typed-store-image-675d31bd1.md](../../../docs/history/data/wk-typed-store-image-675d31bd1.md) | [wk-typed-store-image-675d31bd1.001.csv](../../../docs/history/data/wk-typed-store-image-675d31bd1.001.csv) | retained WK (excluded from cleanup) (further review retained) |
