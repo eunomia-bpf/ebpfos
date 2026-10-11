@@ -174,6 +174,13 @@ before verification on the static-call extern; no admission or execution is prov
 The core zone index and remote scalar-delta regressions remain open. Keep those
 as required proofs, with no inserted source checks, new annotations or promotions.
 
+[Matching-L1 remote replay and CSV](../../experiments/u-imports/remote-regressions-matching-L1-20261011.md)
+confirms both failures with the actual WK `175901Z` units, loader and authority
+table: `init_cea_offsets` rejects scalar addition to `map_value` at instruction
+139; `nr_processes` rejects addition to `percpu_ptr_` at 140. Neither is executed.
+A bounded possible-mask index still needs an allocated, live remote-object
+producer; no unchecked non-null fact or source guard is introduced.
+
 [GS exchange-add control/CSVs](../../experiments/u-imports/percpu-xadd-20261011.md): 80 load controls pass (62 admit/18 reject), the source global independently admits, and 1,024 separate-native records match both old values and complete effects. Missing/other-global authority and invalid templates still reject; annotations +0. Indexed core lock-array stores remain unproved. Matching libbpf is required to deliver the pre-load authority table.
 
 Typed JIT reads can yield zero where native Linux faults or exception recovery

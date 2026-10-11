@@ -1,0 +1,8 @@
+kind,function,id,verdict,rc,processed,load_instructions,message,sha256,raw
+KVM_verifier,init_cea_offsets,2542,reject,-22,98,146,math between map_value pointer and register with unbounded min value is not allowed,2d671df9ca18c6343818ad89898575ff2d5d388f5db9e9006d1c64e4f66d0779,init_cea_offsets.verifier.gz
+KVM_verifier,nr_processes,2725,reject,-22,99,155,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,655c43a6b8caec08b7c940c942fed64df1ee43c2d73b2e5202d6fea836cb7729,nr_processes.verifier.gz
+identity,L1_image,,,,,,,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1,.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+identity,loader,,,,,,,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea,.build/wk-whole-kernel/20261011T175901Z/loader
+identity,field_table,,,,,,,62687c96e5262fd187c901ed0ef41bd755445d08bd37d47622625bfd6baff63b,.build/u-remote-regression-replay/fields
+source_identity,init_cea_offsets,2542,,,,,,18983b7777476d35d14572cebe8d05249b6f7665b470c0ee65c995eb414bb241,init_cea_offsets/source.bc.gz
+source_identity,nr_processes,2725,,,,,,2e8384a6968e2b829b11c3d91b947ba2ce2c069a47b488d1de1ab298f2682e34,nr_processes/source.bc.gz

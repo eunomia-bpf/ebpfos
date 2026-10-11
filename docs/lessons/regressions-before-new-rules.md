@@ -208,6 +208,13 @@ The recorded two-function comparison kept section lowering opt-in, followed by a
 
 ## Notice it early
 
+The [matching-L1 remote replay/CSV](../../experiments/u-imports/remote-regressions-matching-L1-20261011.md)
+repeats only the two outstanding U bodies using actual frozen WK `175901Z`
+units and the matching pre-load authority transport. Both fresh KVM loads
+retain their exact scalar-delta rejections (98/99 processed instructions).
+An image/library refresh did not repair the producer obligation; neither
+index bounds nor field authority proves a live remote destination.
+
 Inspect the lost-function set, not just the net total. Replay old and new passes on frozen input and find the first changed IR fact or verifier diagnostic.
 
 Compare the named lost bodies and their actual form inventories, not just the rule’s target count. Preserve controls that emitted a body even if that body later rejected, and keep code-generation losses distinct from admission losses. [MUL32 whole report](https://github.com/eunomia-bpf/ebpfos/blob/0163df21/experiments/u-imports/BUSYBOX-MUL32.md), [INC32 whole report](https://github.com/eunomia-bpf/ebpfos/blob/9904142a/experiments/u-imports/BUSYBOX-PERCPU-INC32.md), [nested-alternatives whole report](https://github.com/eunomia-bpf/ebpfos/blob/4be10083/experiments/u-imports/SECTION-CONVENTIONS-NESTED-ALTERNATIVES.md).

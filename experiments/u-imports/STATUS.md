@@ -4,6 +4,8 @@ WK alone runs the whole image. Completed `145603Z`: **17,625 compiled /
 2,978 own-body admitted / 2,753 closure-complete** of 20,965. Its three own-body
 recoveries have changed verifier context and no isolated U credit; no new
 admission losses. The two historical remote CPU-offset regressions remain open.
+[Matching-L1 regression replay](remote-regressions-matching-L1-20261011.md)
+retains both exact failures in two fresh focused KVM loads; no execution.
 Active `175901Z` uses matching L1 `3fde97bea` and its libbpf; the four halving
 gains are included, full verdicts pending. The new scalar outlining rule needs
 WK's next containing full run. No full batch launched by U.
