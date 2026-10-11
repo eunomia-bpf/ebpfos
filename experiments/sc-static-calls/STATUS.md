@@ -8,6 +8,13 @@ closures; clock and firmware-property calls each block **12,126**. Unresolved
 indirect target sets stop **2,186** bodies. [WK analysis and CSV](../../docs/history/wk-runs/wk-20261011T081925Z.md);
 [named mixed-input delta](../../docs/history/wk-runs/wk-20261011T081925Z-full-delta.md).
 
+WK's later frozen loop-plugin replay `111520` gives **17,217 / 2,962 / 2,734**.
+The call-binding artifact is unchanged; all 2,186 unresolved-call bodies and
+leading APIC/clock ranks remain. Its sole lost admission, `tk_xtime_add`, is
+a loop rejection (U). `a805c24de` postdates that replay and remains pending.
+The next attempt `114649` stopped at a missing source-object archive;
+WK owns recovery. [SC readback and CSV](WK-READBACK-111520-20261011.md).
+
 Rule ledger (rule → functions newly admitted → differential test):
 
 | Rule | Functions newly admitted | Differential test |

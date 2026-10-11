@@ -22,6 +22,14 @@ cite `results/p-live-assembly-20261010.tar.gz`, baseline/candidate reports,
 
 ## Root cause
 
+The [SC readback/CSV for WK `111520`](../../experiments/sc-static-calls/WK-READBACK-111520-20261011.md)
+records a recurrence on 2026-10-11: WK `114649` requested the retired
+`results/p-string-ports-20261010.tar.gz` and stopped in preparation, before
+any new admission result (`batch-failure.json.gz`). The source objects now
+have a durable canonical archive; the unchanged earlier call-binding artifact
+and completed replay remain separate from the interrupted new attempt.
+Retiring published raw evidence does not retire an active compiler input.
+
 Inference: disposable directories were treated as durable experiment inputs. Rebuilding could produce a different configured artifact and could not recover the exact old measurement.
 
 The incomplete report directly identifies deletion of the exact image and IR before the consumer finished; it does not establish who deleted them or why. A different available image could not supply the outstanding same-image result. [Incomplete whole report](https://github.com/eunomia-bpf/ebpfos/blob/e35a684a/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md), [completed whole report](https://github.com/eunomia-bpf/ebpfos/blob/0679b774/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md).

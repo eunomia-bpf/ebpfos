@@ -42,6 +42,13 @@ delta reports +9 own-body / +6 closure and four losses, all U's unregistered
 [WK counts/ranks CSV](../../docs/history/wk-runs/wk-20261011T081925Z.md);
 [named mixed-input delta](../../docs/history/wk-runs/wk-20261011T081925Z-full-delta.md).
 
+The [completed `111520` SC readback/CSV](WK-READBACK-111520-20261011.md)
+retains those same compiled-root ranks and 2,186 unresolved-call bodies.
+Its binding artifact is unchanged; the changed loop plugin gives +5 own-body
+and -1 closure, with `tk_xtime_add` lost to a loop rejection (U). No SC credit
+or SC-owned loss. The later SC output-effect rule awaits WK's next full run;
+`114649` stopped before compilation at a missing source-object archive.
+
 Completed WK `162136` now has **2,910 own-body / 2,699 closure-complete**
 (+6/+3, no losses). Its compiled-closure ranking puts APIC read at **9,146**,
 `do_swap` at **9,146**, `__sort_r` at **9,144** and clock read at **9,142**.

@@ -1,0 +1,28 @@
+run,subject,metric,value,source
+081925,compiler,bindings.so_sha256,8abf446b543c590e3f3fc7e8786903b81af2f6c832ab840d627805d047768ab2,results/wk-20261011T081925Z/identity.json.gz
+111520,compiler,bindings.so_sha256,8abf446b543c590e3f3fc7e8786903b81af2f6c832ab840d627805d047768ab2,results/wk-20261011T111520Z/identity.json.gz
+114649,compiler,bindings.so_sha256,81a7bc1dc7667e2719800b200d99d3bb3d12a545e1f2cd740b3c833e4b87a106,results/wk-20261011T114649Z/identity.json.gz
+111520,original functions,denominator,20965,docs/history/wk-runs/wk-20261011T111520Z.csv
+111520,original functions,compiled,17217,docs/history/wk-runs/wk-20261011T111520Z.csv
+111520,original functions,own_body_admitted,2962,docs/history/wk-runs/wk-20261011T111520Z.csv
+111520,original functions,closure_complete,2734,docs/history/wk-runs/wk-20261011T111520Z.csv
+111520,delta versus results/wk-20261011T081925Z,compiled,0,docs/history/wk-runs/wk-20261011T111520Z.csv
+111520,delta versus results/wk-20261011T081925Z,admitted,5,docs/history/wk-runs/wk-20261011T111520Z.csv
+111520,delta versus results/wk-20261011T081925Z,closure_complete,-1,docs/history/wk-runs/wk-20261011T111520Z.csv
+111520,normalized cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2186,docs/history/wk-runs/wk-20261011T111520Z.csv
+111520,blocking callee (overlapping sets),__ebpfos_bound_apic_call_read,12131,docs/history/wk-runs/wk-20261011T111520Z.csv
+111520,blocking callee (overlapping sets),__ebpfos_bound_apic_call_write,12130,docs/history/wk-runs/wk-20261011T111520Z.csv
+111520,blocking callee (overlapping sets),fwnode_property_read_int_array,12126,docs/history/wk-runs/wk-20261011T111520Z.csv
+111520,blocking callee (overlapping sets),ktime_get_with_offset,12126,docs/history/wk-runs/wk-20261011T111520Z.csv
+111520,early_memblock,admitted_gained,1,results/wk-20261011T111520Z/function-delta.json.gz
+111520,err_pos,admitted_gained,1,results/wk-20261011T111520Z/function-delta.json.gz
+111520,filter_assign_type,admitted_gained,1,results/wk-20261011T111520Z/function-delta.json.gz
+111520,init_rootfs,admitted_gained,1,results/wk-20261011T111520Z/function-delta.json.gz
+111520,regex_match_middle,admitted_gained,1,results/wk-20261011T111520Z/function-delta.json.gz
+111520,strict_iomem,admitted_gained,1,results/wk-20261011T111520Z/function-delta.json.gz
+111520,tk_xtime_add,admitted_lost,1,results/wk-20261011T111520Z/function-delta.json.gz
+111520,tk_xtime_add,closure_complete_lost,1,results/wk-20261011T111520Z/function-delta.json.gz
+111520,tk_xtime_add,verifier_message,infinite loop detected at insn 35,results/wk-20261011T111520Z/per-function.jsonl.gz
+111520,tk_xtime_add,owner_from_WK_lane_table,U,experiments/wk-whole-kernel/STATUS.md
+114649,batch,complete,False,results/wk-20261011T114649Z/batch-failure.json.gz
+114649,preparation,missing_input,results/p-string-ports-20261010.tar.gz,results/wk-20261011T114649Z/batch-failure.json.gz
