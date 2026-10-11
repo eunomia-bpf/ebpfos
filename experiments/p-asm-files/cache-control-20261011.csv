@@ -17,3 +17,10 @@ identity,native-image-sha256,,d512ea093946a2b9aac8753e6e10f5d6870b02ae639cabb458
 opcode,WBINVD,unsupported,0f09,writeback and invalidate; one opcode operation; source registers and arithmetic flags retained
 opcode,WBNOINVD,unsupported,f30f09,writeback without invalidate; X86_FEATURE_WBNOINVD required
 publication,kernel,,675d31bd1,"pushed existing submodule upstream; image is frozen094d plus this descriptor patch, excluding U subsequent changes"
+build-retirement,.build/p-cache-control-20261011/compiler,8019968,0,allocated bytes retired after analysis and key CSV were published; matching image/BTF retained
+build-retirement,.build/p-cache-control-20261011/kernel-source,1810038784,0,allocated bytes retired after analysis and key CSV were published; matching image/BTF retained
+build-retirement,.build/p-cache-control-20261011/scoped,155648,0,allocated bytes retired after analysis and key CSV were published; matching image/BTF retained
+build-retirement,.build/p-cache-control-20261011/units,675840,0,allocated bytes retired after analysis and key CSV were published; matching image/BTF retained
+build-retirement,.build/p-cache-control-20261011/wk-tools,16588800,0,allocated bytes retired after analysis and key CSV were published; matching image/BTF retained
+build-retirement,.build/p-cache-control-20261011/baseline-assembly.so,1396736,0,allocated bytes retired after analysis and key CSV were published; matching image/BTF retained
+build-retirement,.build/p-cache-control-20261011/image,593289216,0,allocated bytes retired after analysis and key CSV were published; matching image/BTF retained

@@ -19,6 +19,8 @@ The privileged family oracle is built only into its separate native image;
 the product image excludes that test entry. Verifier budgets are unchanged.
 Failed host assertions and snapshot restoration attempts remain raw. Completed
 WK has no P-owned regression; the core user-access context remains open.
+After publication, 2,430,164,992 allocated bytes of this build’s intermediates
+were retired; the matching image, BTF, configuration and two plugins remain.
 
 Build cleanup, 2026-10-10: [path/size CSV](build-retirement-20261010.csv)
 records fifteen completed intermediate builds removed, releasing 1,106,710,528
