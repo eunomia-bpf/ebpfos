@@ -48,6 +48,15 @@ The subsequent [non-overlapping native bitfield trial](../history/data/sc-bitfie
 
 ## Root cause
 
+The [October 11 bound-call readback and CSV](../../experiments/v-verifier/BOUND-CALL-READBACK-20261011.md)
+withholds an explicit hidden-visibility predicate for memory-helper inlining.
+LLVM 18's actual parsed `init_header` already has `isDSOLocal() == true`,
+despite the printed definition saying `hidden` without `dso_local`.
+Baseline and candidate preparation bytes are identical; the existing rule
+already removes the two callers' argument overflow. Check the parsed binding
+and current production result before inferring a missing LLVM fact from its
+printed spelling. No new compiler rule or KVM result follows.
+
 The [October 11 callback-return screen and CSV](../../experiments/sc-static-calls/CORE-RETURN-SCREEN-20261011.md)
 recovers two scheduler return identities from native callback signatures,
 but changes none of 105 checked stores in either canonical or WK-prepared

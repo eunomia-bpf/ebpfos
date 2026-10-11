@@ -1,0 +1,39 @@
+scope,metric,value,evidence
+WK compilation checkpoint,argument_ABI_failures,77,results/wk-20261011T052645Z/compiler-checkpoint.json.gz
+host __register_sysctl_table,hidden,1,binding-readback.csv
+host __register_sysctl_table,local,0,binding-readback.csv
+host __register_sysctl_table,dso_local,1,binding-readback.csv
+host __register_sysctl_table,interposable,0,binding-readback.csv
+host __register_sysctl_table,blocks,54,binding-readback.csv
+host __register_sysctl_table,operations,256,binding-readback.csv
+host init_header,hidden,1,binding-readback.csv
+host init_header,local,0,binding-readback.csv
+host init_header,dso_local,1,binding-readback.csv
+host init_header,interposable,0,binding-readback.csv
+host init_header,blocks,5,binding-readback.csv
+host init_header,operations,44,binding-readback.csv
+host insert_header,hidden,1,binding-readback.csv
+host insert_header,local,0,binding-readback.csv
+host insert_header,dso_local,1,binding-readback.csv
+host insert_header,interposable,0,binding-readback.csv
+host insert_header,blocks,36,binding-readback.csv
+host insert_header,operations,214,binding-readback.csv
+scoped __register_sysctl_table,compiled,True,current-compile-results.json
+scoped __register_sysctl_table,stage,codegen,current-compile-results.json
+scoped __register_sysctl_table,bytes,38824,current-compile-results.json
+scoped insert_header,compiled,True,current-compile-results.json
+scoped insert_header,stage,codegen,current-compile-results.json
+scoped insert_header,bytes,33264,current-compile-results.json
+host baseline,prepared_SHA256,e7676f7b2a888e06e6499a0756d30a8b38527e5ea8ae8f99e01be27c64c59756,baseline-prepared/linked.bc
+host candidate,prepared_SHA256,e7676f7b2a888e06e6499a0756d30a8b38527e5ea8ae8f99e01be27c64c59756,candidate-prepared/linked.bc
+candidate,shipped,False,binding-candidate-decision.json
+candidate,new_compilation_gain,0,binding-candidate-decision.json
+this run,new_KVM_calls,0,current-compile-commands.json
+existing memory-call differential,paired_cases,8192,experiments/v-verifier/MEMORY-CALL-ABI-20261011.csv
+existing memory-call differential,differences,0,experiments/v-verifier/MEMORY-CALL-ABI-20261011.csv
+WK selected KVM selected named root,bad_inode_rename2,,docs/history/wk-runs/wk-early-losses-20261011T0716.csv
+WK selected KVM selected closure lower bound,bad_inode_rename2,True,docs/history/wk-runs/wk-early-losses-20261011T0716.csv
+WK selected KVM complete loaded ELF,bad_inode_rename2,26de74a962b6ff667aaff8939cbbaa7e83383050c82ad03d87e790265e8ee619,docs/history/wk-runs/wk-early-losses-20261011T0716.csv
+WK selected KVM,bad_inode_rename2_named_admitted,True,docs/history/wk-runs/wk-early-losses-20261011T0716.md
+WK selected KVM,bad_inode_rename2_selected_closed,True,docs/history/wk-runs/wk-early-losses-20261011T0716.md
+WK,full_image_delta,pending,experiments/wk-whole-kernel/STATUS.md
