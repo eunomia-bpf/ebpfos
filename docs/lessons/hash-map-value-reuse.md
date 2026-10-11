@@ -253,3 +253,31 @@ Payload ownership and count cleanup cannot substitute for rollback success.
 Release after failed restoration may expose failed preparation as accepted work;
 refusal prevents that effect here but leaves progress unrecovered. Other error
 classes, retained recovery state and concurrent ownership protocols remain open.
+
+## Later recovery from retained payload fields (2026-10-11)
+
+[Restoration recovery](../../experiments/proto/migration-access-restoration-recovery/README.md)
+retains original offset/increment and validity in three shared words before
+failed preparation. Publication and initial restoration really fail -E2BIG and
+-EEXIST. The producer removes only its failed count contribution, keeps active
+two and returns. Later recovery claims active 2→3, performs actual successful
+restoration, clears validity and releases active 3→1 without changing pending.
+
+All sixteen saved-field recoveries per guest preserve the accepted increment
+and finish correctly. All sixteen current-field recoveries per guest restore
+the prepared increment and finish with the counter two high. Both balance
+pending/access, copy successfully and preserve markers. The journal exists in
+both policies; the negative control ignores its original values. All 64 repeat
+recoveries per guest refuse on ready or completed phases, without reviving work.
+
+All 64 separate native/stock-JIT cases / 1,088 snapshots / 128 reports / 1,024
+entries match, including wrong sums. Each guest has 32 actual failed publications,
+32 actual initial restoration failures and 32 successful recovery restorations.
+All 32 stock loads admit at unchanged budgets; first builds, guests and extraction
+pass. Timeouts and unexpected execution errors are zero. The three journal words
+persist in the shared state across producer return, rather than a local record.
+
+Exclusive recovery and a successful store cannot reconstruct original values
+from a payload already changed by failed preparation. Retained original fields
+recover accepted work in this finite schedule; concurrent recovery, reuse,
+interrupted journal publication and another recovery failure remain open.
