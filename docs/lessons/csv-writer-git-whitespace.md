@@ -126,3 +126,6 @@ diagnostic and `csv-publication.json`. The staged check returns 2; the
 `--no-index` reproduction returns 3, which also includes its ordinary diff
 status. An initial assertion expecting 2 for that reproduction was corrected.
 Neither publication repair changes the scoped compiler results.
+
+
+The [WK preparation checkpoint/CSV](../history/wk-runs/wk-20261011T081925Z-preparation-checkpoint.md) repeats the default writer trap on October 11. The staged check stops the dependent commit; `results/wk-20261011T081925Z/preparation-checkpoint/csv-whitespace-error.log.gz` retains it. Explicit LF emission preserves all 1,336 parsed records; compiled/preparation counts and parent rows are unchanged.

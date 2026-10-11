@@ -36,3 +36,11 @@ linkage and its section, so the module validates and emits. The complete KVM
 load then stops at unresolved `_raw_spin_lock_irqsave` before verification;
 this repair is not an admission. Raw:
 `results/u-percpu-logical-20261011/diagnostics-prerepair/6373-driver.log.gz`.
+
+The [WK partial preparation readback/CSV](../history/wk-runs/wk-20261011T081925Z-preparation-checkpoint.md)
+joins all 1,309 previous retained-global stops by original source name.
+Four hundred now produce load ELFs with successful codegen; two reach later
+nonnull/typed-storage failures and 907 remain pending. No completed artifact
+repeats the old diagnostic. This is compiler preparation feedback from the
+running descriptor batch, with zero new compiler/KVM calls; it supplies no
+admission or closure gain. Raw: `results/wk-20261011T081925Z/preparation-checkpoint/`.

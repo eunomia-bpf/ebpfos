@@ -36,6 +36,16 @@ failed terminal logs and independently checks 25 reverse-edge blocker ranks.
 The +1,188 compiler movement is cross-descriptor feedback; correcting the
 schema supplies no KVM admission, closure count or incremental timing.
 
+The [partial preparation readback/CSV](../history/wk-runs/wk-20261011T081925Z-preparation-checkpoint.md)
+retains two more host reader mistakes: optional `compiler_snapshot` is null
+for this batch, and normalized report causes come from `report.cause`, not
+an invented `evidence.normalize_cause` export. The compressed traceback,
+actual schema readback and failed control remain in
+`results/wk-20261011T081925Z/preparation-checkpoint/`. The corrected reader
+uses the producer's original inventory, driver mapping and cause function;
+all 1,309 old cases partition exactly. Correcting host readers changes no
+compiler/load rows and creates no new KVM evidence.
+
 ## Root cause
 
 The audit assumed a schema field absent from both produced and saved rows. A load return alone is also a different fact from the actual source subprogram's verdict; correcting the key had to preserve that distinction rather than compare only process status. The original traceback establishes a host audit error, not a compiler or stock-verifier rejection.
