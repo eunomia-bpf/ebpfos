@@ -1,0 +1,165 @@
+scope,function,metric_or_cause,value,raw_source
+selected KVM,,scope,"selected copy_from_kernel_nofault standalone emission, linked preparation refusal and two real callee KVM loads; full-image admission/closure pending",result.json.gz
+selected KVM,,parent,results/wk-20261011T210138Z,result.json.gz
+selected KVM,,selected_compiled,3,result.json.gz
+selected KVM,,selected_own_body_admitted,2,result.json.gz
+selected KVM,,selected_closure_complete,2,result.json.gz
+selected KVM,,fresh_kvm_loads,2,result.json.gz
+selected KVM,,reused_verdicts,0,result.json.gz
+selected KVM,,previous_admission_retained,"['copy_from_kernel_nofault_allowed', 'do_no_restart_syscall']",result.json.gz
+selected KVM,,new_compilation_gains_admitted,[],result.json.gz
+selected KVM,,closed_names,"['copy_from_kernel_nofault_allowed', 'do_no_restart_syscall']",result.json.gz
+selected KVM,,protocol,"{'verifier_log_level': 2, 'section_layout': 'ordinary BPF sections', 'guest_sysfs': 'mounted before loading', 'guest_cpus': 4, 'guest_memory_mb': 4096, 'field_authority_sha256': '864b45370428c4ed2d6be3992de8c1b6e8728d9d2eca2c9f5019666cf394c794'}",result.json.gz
+selected KVM,,image,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1,result.json.gz
+selected KVM,,btf,f1a04c50800327f51d1561e35b6e0b0c2bf3bda99b15324f5c9020d8d17e3491,result.json.gz
+selected KVM,,loader,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea,result.json.gz
+selected KVM,,compiler_calls,0,result.json.gz
+selected KVM,,preparation_calls,0,result.json.gz
+selected KVM,,entries_executed,False,result.json.gz
+selected KVM,,parent_rows_changed,False,result.json.gz
+selected KVM,,own_body_not_checked,['copy_from_kernel_nofault'],result.json.gz
+selected KVM,,caller_preparation_stage,assembly-requirements,result.json.gz
+selected KVM,,caller_preparation_rc,1,result.json.gz
+selected KVM,,caller_preparation_cause,assembly: typed CPU/context storage binding required,result.json.gz
+selected KVM,,caller_preparation_diagnostic,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault at line 2149175997,result.json.gz
+selected KVM,,caller_loaded_object_present,False,result.json.gz
+selected KVM,,load_phase_seconds,8.96400632057339,result.json.gz
+selected KVM,,control_seconds,15.16667550522834,result.json.gz
+named root,copy_from_kernel_nofault,id,11038,per-function.jsonl.gz
+named root,copy_from_kernel_nofault,compiled,True,per-function.jsonl.gz
+named root,copy_from_kernel_nofault,instructions,91,per-function.jsonl.gz
+named root,copy_from_kernel_nofault,admitted,False,per-function.jsonl.gz
+named root,copy_from_kernel_nofault,own_body_verdict,not_checked,per-function.jsonl.gz
+named root,copy_from_kernel_nofault,verification,link_failure,per-function.jsonl.gz
+named root,copy_from_kernel_nofault,load_verification,,per-function.jsonl.gz
+named root,copy_from_kernel_nofault,rc,,per-function.jsonl.gz
+named root,copy_from_kernel_nofault,errno,,per-function.jsonl.gz
+named root,copy_from_kernel_nofault,stage,,per-function.jsonl.gz
+named root,copy_from_kernel_nofault,global_functions,,per-function.jsonl.gz
+named root,copy_from_kernel_nofault,load_instructions,,per-function.jsonl.gz
+named root,copy_from_kernel_nofault,verifier_class,linked_assembly-requirements,per-function.jsonl.gz
+named root,copy_from_kernel_nofault,verifier_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault at line 2149175997,per-function.jsonl.gz
+named root,copy_from_kernel_nofault,failed_subprogram,,per-function.jsonl.gz
+named root,copy_from_kernel_nofault,verdict_cache_key,,per-function.jsonl.gz
+named root,copy_from_kernel_nofault,object_sha256,,per-function.jsonl.gz
+named root,copy_from_kernel_nofault,preparation_stage,assembly-requirements,per-function.jsonl.gz
+named root,copy_from_kernel_nofault,preparation_rc,1,per-function.jsonl.gz
+named root,copy_from_kernel_nofault,preparation_cause,assembly: typed CPU/context storage binding required,per-function.jsonl.gz
+named root,copy_from_kernel_nofault,normalized cause,assembly: typed CPU/context storage binding required,per-function.jsonl.gz
+previous root,copy_from_kernel_nofault,compiled,False,previous-selected.json.gz
+previous root,copy_from_kernel_nofault,compiler_stage,assembly-requirements,previous-selected.json.gz
+previous root,copy_from_kernel_nofault,compiler_message,error: unlowered x86 assembly: function reads incoming state not bound by its caller ABI: unbound.register.8 in copy_from_kernel_nofault,previous-selected.json.gz
+previous root,copy_from_kernel_nofault,admitted,False,previous-selected.json.gz
+previous root,copy_from_kernel_nofault,own_body_verdict,not_compiled,previous-selected.json.gz
+previous root,copy_from_kernel_nofault,verification,not_compiled,previous-selected.json.gz
+previous root,copy_from_kernel_nofault,verifier_message,,previous-selected.json.gz
+named root,copy_from_kernel_nofault_allowed,id,2547,per-function.jsonl.gz
+named root,copy_from_kernel_nofault_allowed,compiled,True,per-function.jsonl.gz
+named root,copy_from_kernel_nofault_allowed,instructions,25,per-function.jsonl.gz
+named root,copy_from_kernel_nofault_allowed,admitted,True,per-function.jsonl.gz
+named root,copy_from_kernel_nofault_allowed,own_body_verdict,admitted,per-function.jsonl.gz
+named root,copy_from_kernel_nofault_allowed,verification,admitted,per-function.jsonl.gz
+named root,copy_from_kernel_nofault_allowed,load_verification,admitted,per-function.jsonl.gz
+named root,copy_from_kernel_nofault_allowed,rc,0,per-function.jsonl.gz
+named root,copy_from_kernel_nofault_allowed,errno,22,per-function.jsonl.gz
+named root,copy_from_kernel_nofault_allowed,stage,load,per-function.jsonl.gz
+named root,copy_from_kernel_nofault_allowed,global_functions,2,per-function.jsonl.gz
+named root,copy_from_kernel_nofault_allowed,load_instructions,32,per-function.jsonl.gz
+named root,copy_from_kernel_nofault_allowed,verifier_class,,per-function.jsonl.gz
+named root,copy_from_kernel_nofault_allowed,verifier_message,,per-function.jsonl.gz
+named root,copy_from_kernel_nofault_allowed,failed_subprogram,,per-function.jsonl.gz
+named root,copy_from_kernel_nofault_allowed,verdict_cache_key,b0414772118fa7c3fe0b8cd3a49ed38d0625b15262962546ee90826cdc499ab4,per-function.jsonl.gz
+named root,copy_from_kernel_nofault_allowed,object_sha256,9796ca40e83658d86af4126fdfacc859b20eaf70bad61f1fc723fffd026d455b,per-function.jsonl.gz
+named root,copy_from_kernel_nofault_allowed,preparation_stage,,per-function.jsonl.gz
+named root,copy_from_kernel_nofault_allowed,preparation_rc,,per-function.jsonl.gz
+named root,copy_from_kernel_nofault_allowed,preparation_cause,,per-function.jsonl.gz
+named root,copy_from_kernel_nofault_allowed,normalized cause,,per-function.jsonl.gz
+previous root,copy_from_kernel_nofault_allowed,compiled,True,previous-selected.json.gz
+previous root,copy_from_kernel_nofault_allowed,compiler_stage,compiled,previous-selected.json.gz
+previous root,copy_from_kernel_nofault_allowed,compiler_message,,previous-selected.json.gz
+previous root,copy_from_kernel_nofault_allowed,admitted,True,previous-selected.json.gz
+previous root,copy_from_kernel_nofault_allowed,own_body_verdict,admitted,previous-selected.json.gz
+previous root,copy_from_kernel_nofault_allowed,verification,admitted,previous-selected.json.gz
+previous root,copy_from_kernel_nofault_allowed,verifier_message,,previous-selected.json.gz
+named root,do_no_restart_syscall,id,3241,per-function.jsonl.gz
+named root,do_no_restart_syscall,compiled,True,per-function.jsonl.gz
+named root,do_no_restart_syscall,instructions,2,per-function.jsonl.gz
+named root,do_no_restart_syscall,admitted,True,per-function.jsonl.gz
+named root,do_no_restart_syscall,own_body_verdict,admitted,per-function.jsonl.gz
+named root,do_no_restart_syscall,verification,admitted,per-function.jsonl.gz
+named root,do_no_restart_syscall,load_verification,admitted,per-function.jsonl.gz
+named root,do_no_restart_syscall,rc,0,per-function.jsonl.gz
+named root,do_no_restart_syscall,errno,22,per-function.jsonl.gz
+named root,do_no_restart_syscall,stage,load,per-function.jsonl.gz
+named root,do_no_restart_syscall,global_functions,2,per-function.jsonl.gz
+named root,do_no_restart_syscall,load_instructions,7,per-function.jsonl.gz
+named root,do_no_restart_syscall,verifier_class,,per-function.jsonl.gz
+named root,do_no_restart_syscall,verifier_message,,per-function.jsonl.gz
+named root,do_no_restart_syscall,failed_subprogram,,per-function.jsonl.gz
+named root,do_no_restart_syscall,verdict_cache_key,d0e5d6258e62a82b1a2bc6fd026c66be842bf1906e9eee34805691345ac0713e,per-function.jsonl.gz
+named root,do_no_restart_syscall,object_sha256,0cce71dec48975c7106d136d1ed0c1e4e953688df3ced8d36541bd3344479067,per-function.jsonl.gz
+named root,do_no_restart_syscall,preparation_stage,,per-function.jsonl.gz
+named root,do_no_restart_syscall,preparation_rc,,per-function.jsonl.gz
+named root,do_no_restart_syscall,preparation_cause,,per-function.jsonl.gz
+named root,do_no_restart_syscall,normalized cause,,per-function.jsonl.gz
+previous root,do_no_restart_syscall,compiled,True,previous-selected.json.gz
+previous root,do_no_restart_syscall,compiler_stage,compiled,previous-selected.json.gz
+previous root,do_no_restart_syscall,compiler_message,,previous-selected.json.gz
+previous root,do_no_restart_syscall,admitted,True,previous-selected.json.gz
+previous root,do_no_restart_syscall,own_body_verdict,admitted,previous-selected.json.gz
+previous root,do_no_restart_syscall,verification,admitted,previous-selected.json.gz
+previous root,do_no_restart_syscall,verifier_message,,previous-selected.json.gz
+named subprogram,copy_from_kernel_nofault_allowed,1,admitted,per-function.jsonl.gz
+named subprogram,do_no_restart_syscall,1,admitted,per-function.jsonl.gz
+actual load protocol,,verifier_log_level,2,result.json.gz
+actual load protocol,,section_layout,ordinary BPF sections,result.json.gz
+actual load protocol,,guest_sysfs,mounted before loading,result.json.gz
+actual load protocol,,guest_cpus,4,result.json.gz
+actual load protocol,,guest_memory_mb,4096,result.json.gz
+actual load protocol,,field_authority_sha256,864b45370428c4ed2d6be3992de8c1b6e8728d9d2eca2c9f5019666cf394c794,result.json.gz
+selected failure cause,,inline assembly,1,per-function.jsonl.gz
+selected failure cause,,codegen: unimplemented opcode,0,per-function.jsonl.gz
+selected failure cause,,dependency not compiled,0,per-function.jsonl.gz
+independent raw audit,,complete_raw_triplets,2,audit.json.gz
+independent raw audit,,named_global_successes,2,audit.json.gz
+independent raw audit,,exact_cache_receipts,2,audit.json.gz
+independent raw audit,,guest_cpus,4,audit.json.gz
+independent raw audit,,guest_memory_mb,4096,audit.json.gz
+independent raw audit,,uname,Linux (none) 7.1.8 #1 SMP PREEMPT Sun Oct 11 15:04:16 UTC 2026 x86_64 GNU/Linux,audit.json.gz
+independent raw audit,,field_authority_before,62687c96e5262fd187c901ed0ef41bd755445d08bd37d47622625bfd6baff63b,audit.json.gz
+independent raw audit,,field_authority_after,864b45370428c4ed2d6be3992de8c1b6e8728d9d2eca2c9f5019666cf394c794,audit.json.gz
+independent raw audit,,caller_own_body_not_checked,True,audit.json.gz
+independent raw audit,,caller_successful_preparation_stages,8,audit.json.gz
+independent raw audit,,caller_failed_preparation_stage,assembly-requirements,audit.json.gz
+independent raw audit,,caller_preparation_cause,assembly: typed CPU/context storage binding required,audit.json.gz
+independent raw audit,,preparation_log_rcs,"[{'stage': 'assembly-requirements.gz', 'rc': 1}, {'stage': 'assembly.gz', 'rc': 0}, {'stage': 'driver.gz', 'rc': 0}, {'stage': 'idioms.gz', 'rc': 0}, {'stage': 'memory-lowering.gz', 'rc': 0}, {'stage': 'optimize.gz', 'rc': 0}, {'stage': 'refine.gz', 'rc': 0}, {'stage': 'source.gz', 'rc': 0}, {'stage': 'types.gz', 'rc': 0}]",audit.json.gz
+real compiled root,copy_from_kernel_nofault_allowed,global_binding,1,audit.json.gz
+real compiled root,copy_from_kernel_nofault_allowed,body_bytes,200,audit.json.gz
+real compiled root,copy_from_kernel_nofault_allowed,real_compiled_body_bytes_identical,True,audit.json.gz
+real compiled root,copy_from_kernel_nofault_allowed,load_global_functions,2,audit.json.gz
+real compiled root,copy_from_kernel_nofault_allowed,loaded_ELF_changed,False,audit.json.gz
+real compiled root,copy_from_kernel_nofault_allowed,compiled_callees,[],audit.json.gz
+real compiled root,do_no_restart_syscall,global_binding,1,audit.json.gz
+real compiled root,do_no_restart_syscall,body_bytes,16,audit.json.gz
+real compiled root,do_no_restart_syscall,real_compiled_body_bytes_identical,True,audit.json.gz
+real compiled root,do_no_restart_syscall,load_global_functions,2,audit.json.gz
+real compiled root,do_no_restart_syscall,loaded_ELF_changed,False,audit.json.gz
+real compiled root,do_no_restart_syscall,compiled_callees,[],audit.json.gz
+four selected cohorts,,scope,four disjoint selected cohorts; full-image admission/closure pending,combined-selected.json.gz
+four selected cohorts,,raw_sources,"['ready-kvm-checkpoint', 'changed-ready-regressions', 'account-system-gain', 'nofault-preparation']",combined-selected.json.gz
+four selected cohorts,,selected_compiled,14,combined-selected.json.gz
+four selected cohorts,,selected_own_body_admitted,12,combined-selected.json.gz
+four selected cohorts,,selected_closure_complete,12,combined-selected.json.gz
+four selected cohorts,,selected_fresh_kvm_loads,13,combined-selected.json.gz
+four selected cohorts,,selected_reused_verdicts,0,combined-selected.json.gz
+four selected cohorts,,compiled_but_unchecked,['copy_from_kernel_nofault'],combined-selected.json.gz
+four selected cohorts,,own_body_rejections,['llc_count_cores'],combined-selected.json.gz
+four selected cohorts,,closed_names,"['__intel_pmu_pebs_enable', 'account_guest_time', 'account_system_time', 'alt_reloc_selftest', 'common_branch_type', 'copy_from_kernel_nofault_allowed', 'do_no_restart_syscall', 'hybrid_format_is_visible', 'init_scattered_cpuid_features', 'intel_pt_validate_cap', 'intel_pt_validate_hw_cap', 'next_signal']",combined-selected.json.gz
+four selected cohorts,,new_emission_admissions,"['account_system_time', 'alt_reloc_selftest']",combined-selected.json.gz
+four selected cohorts,,image,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1,combined-selected.json.gz
+four selected cohorts,,btf,f1a04c50800327f51d1561e35b6e0b0c2bf3bda99b15324f5c9020d8d17e3491,combined-selected.json.gz
+four selected cohorts,,loader,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea,combined-selected.json.gz
+four selected cohorts,,protocol,"{'field_authority_sha256': '864b45370428c4ed2d6be3992de8c1b6e8728d9d2eca2c9f5019666cf394c794', 'guest_cpus': 4, 'guest_memory_mb': 4096, 'guest_sysfs': 'mounted before loading', 'section_layout': 'ordinary BPF sections', 'verifier_log_level': 2}",combined-selected.json.gz
+four selected cohorts,,compiler_calls,0,combined-selected.json.gz
+four selected cohorts,,preparation_calls,0,combined-selected.json.gz
+four selected cohorts,,kvm_calls,0,combined-selected.json.gz

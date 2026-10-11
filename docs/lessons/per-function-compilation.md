@@ -29,6 +29,8 @@ attempts and final recipes remain together in the cited compressed raw.
 
 ## What happened
 
+The [nofault preparation checkpoint/CSV](../history/wk-runs/wk-20261011T210138Z-nofault-preparation.md) shows why independently compiled bodies and a closed source graph are insufficient for a caller verdict. `copy_from_kernel_nofault` newly emits 91 instructions and both recorded callees compile, but its image-route preparation stops after eight successful stages at segmented `MOV64rm` needing typed CPU/context storage. No caller load object exists: its body stays unchecked, not rejected. Two fresh KVM loads retain the real callees' named global admissions, giving the selected graph 3 compiled/2 admitted/2 closed. The independent audit matches original stage exits, complete load triplets, real body bytes and guest context. Raw is `results/wk-20261011T210138Z/nofault-preparation/`. Standalone emission, linked preparation and named-body verification remain separate measured outcomes; no missing callee or one-rule attribution is inferred from this refusal.
+
 The [opaque-record control/CSV](../../experiments/v-verifier/OPAQUE-RECORD-ARGUMENTS-20261011.md)
 loaded four BTF functions successfully but its first harness lookup requested
 `opaque_record_control`, while preparation had emitted the encoded
