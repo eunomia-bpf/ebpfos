@@ -15,6 +15,32 @@ int main(int argc,char **argv) {
   auto *unrelated=module->getNamedGlobal("unrelated");
   if(!add || !other || !unrelated)return 2;
   unsigned expected=source.objectType(add);
+  {
+    auto partial=getLazyIRFileModule(argv[1],diagnostic,context,true);
+    if(!partial)return 2;
+    if(auto error=partial->materializeMetadata()){consumeError(std::move(error));return 2;}
+    auto *caller=partial->getFunction("ops_caller");
+    auto *target=partial->getFunction("target_add");
+    if(!caller || !target || !target->isMaterializable() || target->isDeclaration() || !target->empty())return 1;
+    if(auto error=caller->materialize()){consumeError(std::move(error));return 2;}
+    Analysis lazySource(*partial,argv[2],false);IndirectAnalysis incomplete(lazySource);
+    incomplete.discover();
+    if(!incomplete.unmaterializedBodies || incomplete.sites.empty())return 1;
+    for(auto &site:incomplete.sites)
+      if(site.closed || !site.unknown.count("unmaterialized_source_effects"))return 1;
+    for(auto &[field,values]:incomplete.fields)
+      if(values.unknown.empty())return 1;
+    if(auto error=partial->materializeAll()){consumeError(std::move(error));return 2;}
+    Analysis completeSource(*partial,argv[2],false);IndirectAnalysis complete(completeSource);
+    complete.discover();
+    if(complete.unmaterializedBodies || verifyModule(*partial,&errs()))return 1;
+    bool completeCaller=false;
+    for(auto &site:complete.sites)
+      if(site.unknown.count("unmaterialized_source_effects"))return 1;
+      else if(site.call->getFunction()==caller && site.closed)completeCaller=true;
+    if(!completeCaller)return 1;
+    outs()<<"Lazy source definitions retain missing producer effects until their bodies are materialized: pass\n";
+  }
   // Duplicate native IDs can describe the same complete recursive source
   // record. Every field/annotation remains part of a callback's contract.
   {

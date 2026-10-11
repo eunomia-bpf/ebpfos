@@ -22,6 +22,21 @@ The added unavailable-body compiler control passes. This repairs a bounded
 host query; it supplies no new WK or KVM result. Raw failed and successful
 queries remain in `results/sc-inline-scope-20261011.tar.gz`.
 
+The [SC source-effect continuation and CSV](../../experiments/sc-static-calls/SOURCE-EFFECT-COMPLETENESS-20261011.md)
+found a second consequence in ten actual core/hub bodies. A lazy definition
+passed `isDeclaration()==false` with no materialized instructions, so discovery
+reported ten callback sets closed after scanning only those bodies; two calls
+then lowered. In particular, this incorrectly reported the clock set closed
+while the rest of the image's writers remained unread. Discovery now retains
+`unmaterialized_source_effects` for static and indirect bindings, reports the
+unread body count and distinguishes an encoded definition from an available
+body. The selected positive producers and prototype comparisons remain; the
+ten partial sets stay open. An existing compiler control materializes the
+remaining bodies and recovers the complete ops-table set. This is a source
+completeness repair, with no WK admission or KVM execution credit. Raw:
+`results/sc-core-call-contracts-20261011.tar.gz`. Fully materialized WK input
+needs no additional source reading, and the sole full watcher remains WK's.
+
 ## Root cause
 
 The eager IR reader performed work for unselected bodies before the member list took effect. LLVM's lazy reader permits body materialization to follow selection, but alias discovery and cloning still require every selected definition; declarations alone would lose actual calls or storage. Metadata must retain the source prototypes outside that selection. Those ordering requirements appear explicitly in the [C++ patch](https://github.com/eunomia-bpf/ebpfos/commit/6dbf45b2). The scoped timing establishes this reader comparison, not a general memory reduction or whole-image speedup.

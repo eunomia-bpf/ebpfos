@@ -3,6 +3,10 @@
 `pass.cpp` is an LLVM18 C++ plugin, built with `build.sh OUTPUT.so`.
 `EBPFOS_STATIC_CALL_BTF` selects the saved matching-image BTF.
 
+Discovery retains `unmaterialized_source_effects` when lazy definitions have
+unread bodies. The available initializers and selected bodies still supply
+candidate targets, but that partial scan cannot publish a closed binding.
+
 Callback write discovery also consumes the existing complete per-CPU
 store/arithmetic footprint. `EBPFOS_TYPE_BTF` identifies its execution-image
 descriptors; source fields and bounded data spans still use the source BTF.

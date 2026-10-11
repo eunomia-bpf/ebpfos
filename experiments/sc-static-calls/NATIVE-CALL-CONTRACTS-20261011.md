@@ -19,6 +19,11 @@ updates still keep APIC/clock open; scoped closure is not whole-image closure.
 WK `115921` has a compiler-only checkpoint of 17,248 originals, with admission
 and closure pending. No SC-owned loss appears in completed `111520`.
 
+The later [source-completeness repair](SOURCE-EFFECT-COMPLETENESS-20261011.md)
+refuses those partial-reader dispatches: unread definitions leave their writer
+effects unknown. The prototype comparison remains valid; those lowering
+counts establish neither a complete source target set nor admission.
+
 [Key data](native-call-contracts-20261011.csv). Raw
 `results/sc-native-call-contracts-20261011/`, compressed after publication to
 `results/sc-native-call-contracts-20261011.tar.gz`, retains frozen baseline and

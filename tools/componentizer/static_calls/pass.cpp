@@ -2164,6 +2164,8 @@ void discoverBindings(Analysis &a) {
     return effects.loadFlow(load,flow,frame,nullptr,true);
   };
   a.discover(&loads);
+  if(effects.unmaterializedBodies)
+    for(auto &[key,binding]:a.bindings)binding.unknown.insert("unmaterialized_source_effects");
 }
 struct Lower:PassInfoMixin<Lower> {
   PreservedAnalyses run(Module &m,ModuleAnalysisManager &) {

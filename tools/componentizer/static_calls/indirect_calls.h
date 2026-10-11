@@ -42,6 +42,7 @@ struct IndirectAnalysis {
   std::map<MemSetInst *,std::set<Field>> clears;
   json::Array unattributedWrites,scopedWrites,globalWrites,registrations;
   bool opaqueWrites=false,opaqueReads=false;
+  unsigned unmaterializedBodies=0;
   std::map<Value *,bool> privateData;
   unsigned privateDataWrites=0,privateDataReads=0;
   unsigned nonCodeWrites=0,nonCodeReads=0,dataIntrinsicWrites=0;
@@ -2474,6 +2475,12 @@ struct IndirectAnalysis {
     }
   }
   void discover() {
+    // A lazy definition is not a declaration, but its stores and calls have
+    // not been read. Positive producers in the materialized subset cannot
+    // close the image's source effect ledger. Keep diagnostics useful without
+    // publishing a complete binding from that partial source scan.
+    unmaterializedBodies=0;
+    for(auto &f:a.m)if(f.isMaterializable())++unmaterializedBodies;
     for(auto &g:a.m.globals())if(ebpfos::cpuSelectionSymbol(g)) {
       // The producer exposes this template as a symbol declaration. Its
       // original initializer remains a source effect, not runtime storage.
@@ -2618,9 +2625,10 @@ struct IndirectAnalysis {
         unattributedWrites.push_back(std::move(r));opaqueWrites=true;
       }
     }
-    if(opaqueWrites) {
-      for(auto &[field,r]:fields)r.unknown.insert("unattributed_memory_writes");
-      for(auto &[node,r]:effects)r.unknown.insert("unattributed_memory_writes");
+    if(opaqueWrites || unmaterializedBodies) {
+      auto reason=opaqueWrites ? "unattributed_memory_writes" : "unmaterialized_source_effects";
+      for(auto &[field,r]:fields)r.unknown.insert(reason);
+      for(auto &[node,r]:effects)r.unknown.insert(reason);
     }
     for(auto &s:sites) {
       std::set<Value *> active;locate(s.call->getCalledOperand(),s.fields,active);
@@ -2641,6 +2649,7 @@ struct IndirectAnalysis {
         }
       }
       if(!s.prototype)s.unknown.insert("missing_btf_prototype");
+      if(unmaterializedBodies)s.unknown.insert("unmaterialized_source_effects");
       if(s.values.targets.empty())s.unknown.insert("no_function_targets");
       for(auto *target:s.values.targets)if(!compatible(s.prototype,s.call->getFunctionType(),s.call->getCallingConv(),target))
         s.unknown.insert("call_prototype_mismatch");
@@ -2655,7 +2664,7 @@ struct IndirectAnalysis {
         {"btf_compatible",sameType(a.btf,proto,a.prototype(f),seen)},
         {"ir_compatible",call ? json::Value(f->getFunctionType()==call->getFunctionType() &&
           f->getCallingConv()==call->getCallingConv()) : json::Value(nullptr)},
-        {"body_available",!f->isDeclaration()}});
+        {"body_available",!f->isDeclaration() && !f->isMaterializable()}});
     }
     return rows;
   }
@@ -2705,7 +2714,8 @@ struct IndirectAnalysis {
       row["targets"]=targets(s.prototype,s.values.targets,s.call);row["closed"]=s.closed;
       row["nullable"]=s.values.null;row["unknown"]=strings(s.unknown);callRows.push_back(std::move(row));
     }
-    return json::Object{{"schema",1},{"llvm",LLVM_VERSION_STRING},{"fields",std::move(fieldRows)},
+    return json::Object{{"schema",1},{"llvm",LLVM_VERSION_STRING},
+      {"source_bodies_unmaterialized",unmaterializedBodies},{"fields",std::move(fieldRows)},
       {"object_effects",std::move(objectRows)},
       {"calls",std::move(callRows)},{"callback_arguments",std::move(registrations)},
       {"assembly_body_calls",assemblyBodyCallRows()},
