@@ -1,0 +1,462 @@
+scope,metric,value,raw_source
+completed compilation only,compiled_previous,17248,compiler-delta/readback.json.gz
+completed compilation only,compiled_current,17625,compiler-delta/readback.json.gz
+completed compilation only,compiled_net,377,compiler-delta/readback.json.gz
+completed compilation only,original_denominator,20965,compiler-delta/readback.json.gz
+completed compilation only,compiled_auxiliary,440,compiler-checkpoint.json.gz
+completed compilation only,auxiliary_denominator,516,compiler-checkpoint.json.gz
+before preparation and KVM,compile_cache_seconds,2188.59083157219,compiler-checkpoint.json.gz
+compiler delta,gained_count,377,compiler-delta/readback.json.gz
+compiled original gained,__bpf_prog_enter_sleepable,1,compiler-delta/readback.json.gz
+compiled original gained,__bpf_prog_exit_recur,1,compiler-delta/readback.json.gz
+compiled original gained,__bpf_prog_exit_recur_rcu,1,compiler-delta/readback.json.gz
+compiled original gained,__bpf_prog_exit_sleepable,1,compiler-delta/readback.json.gz
+compiled original gained,__bpf_prog_exit_sleepable_recur,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_alarmtimer_cancel,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_alarmtimer_fired,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_alarmtimer_start,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_alloc_vmap_area,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_amd_pstate_cppc_req2,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_balance_dirty_pages,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_bdi_dirty_ratelimit,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_bpf_trace_printk,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_call_function_entry,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_call_function_exit,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_call_function_single_entry,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_call_function_single_exit,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_cap_capable,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_cdev_update,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_console,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_contention_begin,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_contention_begin.10967,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_contention_begin.5427,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_contention_begin.5440,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_contention_begin.5457,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_contention_begin.5500,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_contention_begin.5507,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_contention_begin.5522,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_contention_end,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_contention_end.10968,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_contention_end.5428,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_contention_end.5441,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_contention_end.5458,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_contention_end.5501,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_contention_end.5508,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_contention_end.5523,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_cpu_frequency,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_cpu_frequency.24353,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_cpu_frequency_limits,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_cpu_idle,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_cpu_idle.24438,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_cpu_idle_miss,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_cpuhp_enter,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_cpuhp_exit,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_cpuhp_multi_enter,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_csd_function_entry,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_csd_function_exit,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_csd_queue_cpu,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_ctime_ns_xchg,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_ctime_xchg_skip,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_dma_alloc,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_dma_alloc_pages,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_dma_alloc_sgt,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_dma_alloc_sgt_err,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_dma_free,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_dma_free_pages,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_dma_free_sgt,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_dma_map_phys,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_dma_map_sg,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_dma_map_sg_err,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_dma_sync_sg_for_cpu,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_dma_sync_sg_for_device,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_dma_sync_single_for_cpu,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_dma_sync_single_for_device,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_dma_unmap_phys,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_dma_unmap_sg,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_emulate_vsyscall,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_error_apic_entry,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_error_apic_exit,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_error_report_end,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_exit_mmap,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_file_check_and_advance_wb_err,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_filemap_set_wb_err,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_fill_mg_cmtime,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_folio_wait_writeback,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_free_vmap_area_noflush,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_global_dirty_state,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_hrtimer_cancel,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_hrtimer_setup,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_hrtimer_start,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_initcall_finish,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_initcall_finish.5612,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_initcall_level,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_initcall_level.5610,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_initcall_start,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_initcall_start.5611,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_inode_set_ctime_to_ts,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_ipi_send_cpu,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_ipi_send_cpu.7212,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_ipi_send_cpumask,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_irq_handler_entry,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_irq_handler_entry.5838,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_irq_handler_exit,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_irq_handler_exit.5839,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_irq_matrix_alloc,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_irq_matrix_alloc_managed,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_irq_matrix_assign,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_irq_matrix_assign_system,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_irq_matrix_free,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_irq_matrix_offline,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_irq_matrix_online,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_irq_matrix_remove_managed,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_irq_matrix_remove_reserved,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_irq_matrix_reserve,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_irq_matrix_reserve_managed,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_irq_work_entry,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_irq_work_exit,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_kfree,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_kmalloc,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_kmem_cache_alloc,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_kmem_cache_free,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_local_timer_entry,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_local_timer_exit,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_ma_op,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_ma_read,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_ma_write,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mark_victim,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_calculate_totalreserve_pages,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_filemap_add_to_page_cache,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_filemap_delete_from_page_cache,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_filemap_fault,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_filemap_get_pages,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_filemap_map_pages,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_lru_activate,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_lru_insertion,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_page_alloc,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_page_alloc_extfrag,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_page_alloc_zone_locked,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_page_free,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_page_free_batched,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_setup_per_zone_wmarks,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_shrink_slab_end,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_shrink_slab_start,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_vmscan_direct_reclaim_begin,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_vmscan_direct_reclaim_end,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_vmscan_kswapd_clear_hopeless,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_vmscan_kswapd_reclaim_fail,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_vmscan_lru_isolate,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_vmscan_reclaim_pages,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_vmscan_throttled,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_vmscan_wakeup_kswapd,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mm_vmscan_write_folio,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mmap_lock_acquire_returned,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mmap_lock_released,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_mmap_lock_start_locking,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_nmi_handler,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_notifier_register,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_notifier_run,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_notifier_unregister,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_oom_score_adj_update,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_page_cache_async_ra,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_page_cache_ra_order,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_page_cache_ra_unbounded,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_page_cache_sync_ra,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_page_fault_kernel,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_page_fault_user,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_pelt_cfs_tp,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_pelt_cfs_tp.4967,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_pelt_dl_tp,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_pelt_rt_tp,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_pelt_se_tp,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_percpu_alloc_percpu,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_percpu_alloc_percpu_fail,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_percpu_create_chunk,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_percpu_destroy_chunk,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_percpu_free_percpu,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_pm_qos_add_request,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_pm_qos_remove_request,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_pm_qos_update_flags,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_pm_qos_update_request,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_pm_qos_update_target,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_pstate_sample,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_purge_vmap_area_lazy,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_rcu_stall_warning,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_rcu_utilization,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_rdpmc,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_read_msr,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_reclaim_retry_zone,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_reschedule_entry,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_reschedule_exit,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_rss_stat,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sb_clear_inode_writeback,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sb_mark_inode_writeback,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_cpu_capacity_tp,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_dl_replenish_tp,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_dl_server_start_tp,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_dl_server_stop_tp,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_dl_throttle_tp,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_dl_update_tp,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_entry_tp,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_exit_tp,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_kthread_stop,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_kthread_stop_ret,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_kthread_work_execute_end,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_kthread_work_execute_start,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_kthread_work_queue_work,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_migrate_task,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_pi_setprio,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_prepare_exec,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_process_exec,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_process_exit,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_process_fork,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_process_free,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_process_wait,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_set_need_resched_tp,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_set_state_tp,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_stat_runtime,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_switch,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_update_nr_running_tp,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_util_est_cfs_tp,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_util_est_se_tp,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_wait_task,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_wake_idle_without_ipi,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_wakeup,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_wakeup_new,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sched_waking,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_set_migration_pte,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_signal_deliver,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_signal_generate,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_softirq_raise,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_spurious_apic_entry,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_spurious_apic_exit,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_swiotlb_bounced,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sys_enter,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_sys_exit,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_task_newtask,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_task_prctl_unknown,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_task_rename,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_tasklet_entry,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_tasklet_exit,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_thermal_apic_entry,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_thermal_apic_exit,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_thermal_temperature,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_thermal_zone_trip,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_thermal_zone_trip.24068,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_timer_cancel,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_timer_expire_entry,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_timer_expire_exit,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_timer_init,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_timer_start,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_tlb_flush,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_vector_activate,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_vector_alloc,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_vector_alloc_managed,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_vector_clear,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_vector_config,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_vector_deactivate,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_vector_free_moved,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_vector_reserve,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_vector_reserve_managed,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_vector_setup,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_vector_teardown,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_vector_update,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_vm_unmapped_area,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_wake_reaper,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_wbc_writepage,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_workqueue_activate_work,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_workqueue_execute_end,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_workqueue_execute_start,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_workqueue_queue_work,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_write_msr,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_writeback_bdi_register,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_writeback_dirty_folio,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_writeback_dirty_inode,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_writeback_dirty_inode_enqueue,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_writeback_dirty_inode_start,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_writeback_lazytime,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_writeback_mark_inode_dirty,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_writeback_pages_written,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_writeback_queue,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_writeback_queue_io,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_writeback_sb_inodes_requeue,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_writeback_single_inode,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_writeback_single_inode_start,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_writeback_start,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_writeback_wait,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_writeback_wake_background,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_writeback_write_inode,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_writeback_write_inode_start,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_writeback_written,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_x86_fpu_after_save,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_x86_fpu_before_save,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_x86_fpu_copy_dst,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_x86_fpu_dropped,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_x86_fpu_regs_activated,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_x86_fpu_regs_activated.1377,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_x86_fpu_regs_activated.1438,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_x86_fpu_regs_deactivated,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_x86_fpu_regs_deactivated.1364,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_x86_fpu_xstate_check_failed,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_x86_platform_ipi_entry,1,compiler-delta/readback.json.gz
+compiled original gained,__do_trace_x86_platform_ipi_exit,1,compiler-delta/readback.json.gz
+compiled original gained,__irq_work_queue_local,1,compiler-delta/readback.json.gz
+compiled original gained,__legitimize_mnt,1,compiler-delta/readback.json.gz
+compiled original gained,__percpu_counter_limited_add,1,compiler-delta/readback.json.gz
+compiled original gained,__percpu_down_read_trylock,1,compiler-delta/readback.json.gz
+compiled original gained,__show_mem,1,compiler-delta/readback.json.gz
+compiled original gained,__srcu_read_lock,1,compiler-delta/readback.json.gz
+compiled original gained,__trace_array_vprintk,1,compiler-delta/readback.json.gz
+compiled original gained,__trace_trigger_soft_disabled,1,compiler-delta/readback.json.gz
+compiled original gained,__x64_sys_file_setattr,1,compiler-delta/readback.json.gz
+compiled original gained,__x64_sys_fsmount,1,compiler-delta/readback.json.gz
+compiled original gained,__x64_sys_move_mount,1,compiler-delta/readback.json.gz
+compiled original gained,__zap_vma_range,1,compiler-delta/readback.json.gz
+compiled original gained,alloc_file_pseudo,1,compiler-delta/readback.json.gz
+compiled original gained,alloc_file_pseudo_noaccount,1,compiler-delta/readback.json.gz
+compiled original gained,alloc_htab_elem,1,compiler-delta/readback.json.gz
+compiled original gained,alloc_vfsmnt,1,compiler-delta/readback.json.gz
+compiled original gained,bp_constraints_lock,1,compiler-delta/readback.json.gz
+compiled original gained,bp_constraints_unlock,1,compiler-delta/readback.json.gz
+compiled original gained,console_srcu_read_lock,1,compiler-delta/readback.json.gz
+compiled original gained,copy_page_range,1,compiler-delta/readback.json.gz
+compiled original gained,cpus_read_lock,1,compiler-delta/readback.json.gz
+compiled original gained,cpus_read_trylock,1,compiler-delta/readback.json.gz
+compiled original gained,cpus_read_unlock,1,compiler-delta/readback.json.gz
+compiled original gained,current_chrooted,1,compiler-delta/readback.json.gz
+compiled original gained,dec_elem_count,1,compiler-delta/readback.json.gz
+compiled original gained,device_links_read_lock,1,compiler-delta/readback.json.gz
+compiled original gained,devpts_acquire,1,compiler-delta/readback.json.gz
+compiled original gained,devpts_mntget,1,compiler-delta/readback.json.gz
+compiled original gained,do_ftruncate,1,compiler-delta/readback.json.gz
+compiled original gained,do_lock_mount,1,compiler-delta/readback.json.gz
+compiled original gained,eventfs_remount_lock,1,compiler-delta/readback.json.gz
+compiled original gained,fifo_pipe_write,1,compiler-delta/readback.json.gz
+compiled original gained,file_end_write,1,compiler-delta/readback.json.gz
+compiled original gained,file_start_write,1,compiler-delta/readback.json.gz
+compiled original gained,filemap_page_mkwrite,1,compiler-delta/readback.json.gz
+compiled original gained,follow_up,1,compiler-delta/readback.json.gz
+compiled original gained,free_pcppages_bulk,1,compiler-delta/readback.json.gz
+compiled original gained,futex_hash_allocate,1,compiler-delta/readback.json.gz
+compiled original gained,futex_private_hash_get,1,compiler-delta/readback.json.gz
+compiled original gained,futex_private_hash_put,1,compiler-delta/readback.json.gz
+compiled original gained,futex_ref_rcu,1,compiler-delta/readback.json.gz
+compiled original gained,grab_requested_root,1,compiler-delta/readback.json.gz
+compiled original gained,handle_bad_irq,1,compiler-delta/readback.json.gz
+compiled original gained,handle_simple_irq,1,compiler-delta/readback.json.gz
+compiled original gained,handle_syscall_uprobe,1,compiler-delta/readback.json.gz
+compiled original gained,kernel_read_file_from_path_initns,1,compiler-delta/readback.json.gz
+compiled original gained,kernel_write,1,compiler-delta/readback.json.gz
+compiled original gained,kstat_incr_irq_this_cpu,1,compiler-delta/readback.json.gz
+compiled original gained,kswapd,1,compiler-delta/readback.json.gz
+compiled original gained,mnt_drop_write,1,compiler-delta/readback.json.gz
+compiled original gained,mnt_drop_write_file,1,compiler-delta/readback.json.gz
+compiled original gained,mnt_get_write_access,1,compiler-delta/readback.json.gz
+compiled original gained,mnt_put_write_access,1,compiler-delta/readback.json.gz
+compiled original gained,mnt_want_write,1,compiler-delta/readback.json.gz
+compiled original gained,mnt_want_write_file,1,compiler-delta/readback.json.gz
+compiled original gained,mntget,1,compiler-delta/readback.json.gz
+compiled original gained,mntput_no_expire,1,compiler-delta/readback.json.gz
+compiled original gained,mntput_no_expire_slowpath,1,compiler-delta/readback.json.gz
+compiled original gained,mounts_open_common,1,compiler-delta/readback.json.gz
+compiled original gained,msr_set_epp,1,compiler-delta/readback.json.gz
+compiled original gained,oom_reaper,1,compiler-delta/readback.json.gz
+compiled original gained,path_get,1,compiler-delta/readback.json.gz
+compiled original gained,path_pivot_root,1,compiler-delta/readback.json.gz
+compiled original gained,percpu_counter_sync,1,compiler-delta/readback.json.gz
+compiled original gained,perf_event_fork,1,compiler-delta/readback.json.gz
+compiled original gained,run_timer_softirq,1,compiler-delta/readback.json.gz
+compiled original gained,setup_per_zone_lowmem_reserve,1,compiler-delta/readback.json.gz
+compiled original gained,shmem_set_epp,1,compiler-delta/readback.json.gz
+compiled original gained,shmem_update_perf,1,compiler-delta/readback.json.gz
+compiled original gained,shrink_node,1,compiler-delta/readback.json.gz
+compiled original gained,simple_pin_fs,1,compiler-delta/readback.json.gz
+compiled original gained,synchronize_srcu,1,compiler-delta/readback.json.gz
+compiled original gained,timers_dead_cpu,1,compiler-delta/readback.json.gz
+compiled original gained,trace_event_buffer_reserve,1,compiler-delta/readback.json.gz
+compiled original gained,trace_event_ignore_this_pid,1,compiler-delta/readback.json.gz
+compiled original gained,trace_vbprintk,1,compiler-delta/readback.json.gz
+compiled original gained,uprobe_apply,1,compiler-delta/readback.json.gz
+compiled original gained,uprobe_dispatcher,1,compiler-delta/readback.json.gz
+compiled original gained,uprobe_end_dup_mmap,1,compiler-delta/readback.json.gz
+compiled original gained,uprobe_notify_resume,1,compiler-delta/readback.json.gz
+compiled original gained,uprobe_start_dup_mmap,1,compiler-delta/readback.json.gz
+compiled original gained,vfs_iter_write,1,compiler-delta/readback.json.gz
+compiled original gained,vfs_open_tree,1,compiler-delta/readback.json.gz
+compiled original gained,vfs_writev,1,compiler-delta/readback.json.gz
+compiled original gained,wb_workfn,1,compiler-delta/readback.json.gz
+compiler delta,lost_count,0,compiler-delta/readback.json.gz
+previous normalized cause of compilation gains,assembly: typed CPU/context storage binding required,377,compiler-delta/readback.json.gz
+normalized compiler cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2189,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,306,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=STAC; effect instruction requires its lowering: STAC,150,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: typed CPU/context storage binding required,117,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",97,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=CLI; effect instruction requires its lowering: CLI,86,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,70,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",62,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=STI; effect instruction requires its lowering: STI,43,compiler-checkpoint.json.gz
+normalized compiler cause,codegen: unsupported argument ABI,41,compiler-checkpoint.json.gz
+normalized compiler cause,codegen: BPF stack limit exceeded,34,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,22,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,17,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,13,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,12,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,9,compiler-checkpoint.json.gz
+normalized compiler cause,codegen: unsupported LLVM opcode,7,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,6,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,6,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=LIDT64m; effect instruction requires its lowering: LIDT64m,5,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,4,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,4,compiler-checkpoint.json.gz
+normalized compiler cause,codegen: aggregate returns are not supported,4,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=LGDT64m; effect instruction requires its lowering: LGDT64m,3,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",3,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=SGDT64m; effect instruction requires its lowering: SGDT64m,2,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",2,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",2,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,2,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: function reads incoming state not bound by its caller ABI: unbound.register.8,1,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,1,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=HLT; effect instruction requires its lowering: HLT,1,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,1,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,1,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,1,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",1,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,compiler-checkpoint.json.gz
+normalized compiler cause explicit total,unimplemented opcode,0,compiler-checkpoint.json.gz
+source dependency only,dependency not compiled,12517,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,_copy_from_user (not compiled),12290,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,copy_from_kernel_nofault (not compiled),12265,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,__ebpfos_bound_apic_call_read (unavailable body or binding),12263,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,__ebpfos_bound_apic_call_write (unavailable body or binding),12262,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,__mod_zone_page_state (not compiled),12259,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,fwnode_property_read_int_array (not compiled),12258,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,ktime_get_with_offset (not compiled),12258,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,strncpy_from_user (not compiled),12257,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,mod_node_page_state (not compiled),12256,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,native_write_cr4 (not compiled),12256,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,ktime_get_real_ts64 (not compiled),12254,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,simple_read_from_buffer (not compiled),12254,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,emulate_push_stack (not compiled),12253,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,fwnode_get_next_child_node (not compiled),12253,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,ktime_get (not compiled),12253,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,strnlen_user (not compiled),12253,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,__next_mem_range (not compiled),12252,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,__ns_ref_active_get (not compiled),12252,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,__ns_ref_active_put (not compiled),12252,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,__wake_up_common (not compiled),12252,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,check_zeroed_user (not compiled),12252,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,return_to_handler (unavailable body or binding),12252,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,__apply_microcode (not compiled),12251,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,__irq_disable (not compiled),12251,compiler-checkpoint.json.gz
+overlapping compiled source roots blocked,__irq_domain_activate_irq (not compiled),12251,compiler-checkpoint.json.gz
