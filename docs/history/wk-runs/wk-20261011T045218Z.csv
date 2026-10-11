@@ -1,5 +1,73 @@
 scope,metric,value,unit,raw_source
-partial compilation,attempted,19400,functions,progress.json.gz
-partial compilation,compiled,14368,functions,progress.json.gz
-partial compilation,inventory,21360,functions,progress.json.gz
-incomplete run,stock_admission_complete,False,boolean,no summary.json.gz
+original functions,denominator,20965,functions,summary.json.gz
+original functions,measured,20965,functions,summary.json.gz
+original functions,compiled,15578,functions,summary.json.gz
+original functions,own_body_admitted,2548,functions,summary.json.gz
+original functions,closure_complete,2398,functions,summary.json.gz
+auxiliary functions,measured,395,functions,summary.json.gz
+auxiliary functions,compiled,262,functions,summary.json.gz
+auxiliary functions,admitted,12,functions,summary.json.gz
+delta versus results/wk-20261011T020934Z,compiled,0,functions,summary.json.gz
+delta versus results/wk-20261011T020934Z,admitted,3,functions,summary.json.gz
+delta versus results/wk-20261011T020934Z,closure_complete,0,functions,summary.json.gz
+normalized cause,dependency not compiled,10872,functions,summary.json.gz
+normalized cause,assembly: typed CPU/context storage binding required,2198,functions,summary.json.gz
+normalized cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2180,functions,summary.json.gz
+normalized cause,map_ownership: map is exclusively owned by another BPF program,699,functions,summary.json.gz
+normalized cause,assembly: opcode=TRAP; memory instruction requires its lowering: TRAP,269,functions,summary.json.gz
+normalized cause,pointer_provenance: # invalid mem access 'mem_or_null',257,functions,summary.json.gz
+normalized cause,verifier_limit: The sequence of # jumps is too complex.,195,functions,summary.json.gz
+normalized cause,loop_bound: infinite loop detected at insn #,156,functions,summary.json.gz
+normalized cause,assembly: opcode=STAC; effect instruction requires its lowering: STAC,141,functions,summary.json.gz
+normalized cause,linked_assembly-requirements: error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding,115,functions,summary.json.gz
+normalized cause,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,90,functions,summary.json.gz
+normalized cause,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",87,functions,summary.json.gz
+normalized cause,codegen: unsupported argument ABI,83,functions,summary.json.gz
+normalized cause,no_diagnostic_store,79,functions,summary.json.gz
+normalized cause,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,77,functions,summary.json.gz
+normalized cause,pointer_provenance: # invalid mem access 'scalar',76,functions,summary.json.gz
+normalized cause,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",69,functions,summary.json.gz
+normalized cause,linked_types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object,68,functions,summary.json.gz
+normalized cause,assembly: opcode=CLI; effect instruction requires its lowering: CLI,63,functions,summary.json.gz
+normalized cause,codegen: unimplemented opcode,0,functions,summary.json.gz
+blocking callee (overlapping sets),_copy_from_user,10629,functions,summary.json.gz
+blocking callee (overlapping sets),copy_from_kernel_nofault,10604,functions,summary.json.gz
+blocking callee (overlapping sets),__ebpfos_bound_apic_call_read,10601,functions,summary.json.gz
+blocking callee (overlapping sets),__ebpfos_bound_apic_call_write,10600,functions,summary.json.gz
+blocking callee (overlapping sets),_prb_read_valid,10599,functions,summary.json.gz
+blocking callee (overlapping sets),__mod_zone_page_state,10598,functions,summary.json.gz
+blocking callee (overlapping sets),fwnode_property_read_int_array,10597,functions,summary.json.gz
+blocking callee (overlapping sets),ktime_get_with_offset,10597,functions,summary.json.gz
+blocking callee (overlapping sets),mod_node_page_state,10595,functions,summary.json.gz
+blocking callee (overlapping sets),strncpy_from_user,10595,functions,summary.json.gz
+cache operation,image/source-names_reused,1,operations,summary.json.gz
+cache operation,blob_decode_executed,151178,operations,summary.json.gz
+cache operation,image/original-inventory_reused,1,operations,summary.json.gz
+cache operation,image/prepared_snapshot_reused,1,operations,summary.json.gz
+cache operation,image/prepared-inventory_reused,1,operations,summary.json.gz
+cache operation,extraction_reused,1,operations,summary.json.gz
+cache operation,function_result_executed,21360,operations,summary.json.gz
+cache operation,lower/idioms_reused,22621,operations,summary.json.gz
+cache operation,lower/assembly_reused,22621,operations,summary.json.gz
+cache operation,blob_decode_reused,17594,operations,summary.json.gz
+cache operation,lower/optimize_reused,22621,operations,summary.json.gz
+cache operation,lower/memory-lowering_reused,22621,operations,summary.json.gz
+cache operation,lower/refine_executed,22621,operations,summary.json.gz
+cache operation,lower/types_reused,16480,operations,summary.json.gz
+cache operation,lower/assembly-requirements_reused,15337,operations,summary.json.gz
+cache operation,lower/codegen_reused,13037,operations,summary.json.gz
+cache operation,lower/types_executed,6141,operations,summary.json.gz
+cache operation,lower/assembly-requirements_executed,4978,operations,summary.json.gz
+cache operation,lower/codegen_executed,4002,operations,summary.json.gz
+cache operation,image/field-authority_reused,1,operations,summary.json.gz
+cache operation,preparation_result_reused,11786,operations,summary.json.gz
+cache operation,preparation_result_executed,4054,operations,summary.json.gz
+cache operation,link/driver_executed,2793,operations,summary.json.gz
+cache operation,link/codegen_executed,2781,operations,summary.json.gz
+cache operation,link/source_reused,1261,operations,summary.json.gz
+cache operation,link/driver_reused,1261,operations,summary.json.gz
+cache operation,link/codegen_reused,12,operations,summary.json.gz
+cache operation,stock_load_reused,15112,operations,summary.json.gz
+cache operation,stock_load_executed,536,operations,summary.json.gz
+cache operation,stock_load_limited_reused,170,operations,summary.json.gz
+before report/audit,elapsed,1553.6094174291939,seconds,summary.json.gz
