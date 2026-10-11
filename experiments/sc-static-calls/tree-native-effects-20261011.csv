@@ -1,0 +1,250 @@
+kind,scope,function,instruction,value,metric,result,source
+saved reach,M2 CORE 132432,rb_erase,,,image_closures,14359,experiments/m2-busybox-set/CORE-132432.csv
+saved reach,M2 CORE 132432,rb_erase,,,original_direct_closures,8801,experiments/m2-busybox-set/CORE-132432.csv
+saved reach,M2 CORE 132432,rb_erase,,,unresolved_indirect_sites,0,experiments/m2-busybox-set/CORE-132432.csv
+saved reach,M2 CORE 132432,rb_erase,,,opaque_assembly_sites,0,experiments/m2-busybox-set/CORE-132432.csv
+saved writer count,WK 145603 full-image effects,rb_erase,,,unmapped_code_residence,12,saved-writers.json
+saved reach,M2 CORE 132432,rb_insert_color,,,image_closures,14357,experiments/m2-busybox-set/CORE-132432.csv
+saved reach,M2 CORE 132432,rb_insert_color,,,original_direct_closures,8774,experiments/m2-busybox-set/CORE-132432.csv
+saved reach,M2 CORE 132432,rb_insert_color,,,unresolved_indirect_sites,0,experiments/m2-busybox-set/CORE-132432.csv
+saved reach,M2 CORE 132432,rb_insert_color,,,opaque_assembly_sites,0,experiments/m2-busybox-set/CORE-132432.csv
+saved writer count,WK 145603 full-image effects,rb_insert_color,,,unmapped_code_residence,0,saved-writers.json
+count,canonical,rb_erase,,,stores,50,baseline.json
+count,canonical,rb_erase,,,data_spans,38,baseline.json
+count,canonical,rb_erase,,,unknown_spans,12,baseline.json
+count,canonical,rb_insert_color,,,stores,25,baseline.json
+count,canonical,rb_insert_color,,,data_spans,25,baseline.json
+count,canonical,rb_insert_color,,,unknown_spans,0,baseline.json
+store,canonical,rb_erase,38,rb_erase:instruction:37,data,1,baseline.json
+store,canonical,rb_erase,41,rb_erase:instruction:9,data,1,baseline.json
+store,canonical,rb_erase,52,rb_erase:instruction:13,data,1,baseline.json
+store,canonical,rb_erase,71,rb_erase:instruction:70,data,1,baseline.json
+store,canonical,rb_erase,106,rb_erase:instruction:101,data,1,baseline.json
+store,canonical,rb_erase,107,rb_erase:instruction:100,data,1,baseline.json
+store,canonical,rb_erase,114,rb_erase:instruction:9,data,1,baseline.json
+store,canonical,rb_erase,127,rb_erase:instruction:120,data,1,baseline.json
+store,canonical,rb_erase,133,rb_erase:instruction:118,data,1,baseline.json
+store,canonical,rb_erase,154,rb_erase:instruction:153,data,1,baseline.json
+store,canonical,rb_erase,162,rb_erase:instruction:121,data,1,baseline.json
+store,canonical,rb_erase,173,rb_erase:instruction:120,data,1,baseline.json
+store,canonical,rb_erase,198,rb_erase:instruction:182,unknown span,0,baseline.json
+unproved incoming,canonical,rb_erase,198,null,null,0,baseline.json
+unproved incoming,canonical,rb_erase,198,rb_erase:instruction:23,native_type,0,baseline.json
+unproved incoming,canonical,rb_erase,198,rb_erase:instruction:280,native_type,0,baseline.json
+store,canonical,rb_erase,199,rb_erase:instruction:187,data,1,baseline.json
+store,canonical,rb_erase,205,rb_erase:instruction:196,data,1,baseline.json
+store,canonical,rb_erase,214,rb_erase:instruction:187,data,1,baseline.json
+store,canonical,rb_erase,219,rb_erase:instruction:182,unknown span,0,baseline.json
+unproved incoming,canonical,rb_erase,219,null,null,0,baseline.json
+unproved incoming,canonical,rb_erase,219,rb_erase:instruction:23,native_type,0,baseline.json
+unproved incoming,canonical,rb_erase,219,rb_erase:instruction:280,native_type,0,baseline.json
+store,canonical,rb_erase,236,rb_erase:instruction:235,data,1,baseline.json
+store,canonical,rb_erase,263,rb_erase:instruction:239,data,1,baseline.json
+store,canonical,rb_erase,272,rb_erase:instruction:268,unknown span,0,baseline.json
+unproved incoming,canonical,rb_erase,272,null,null,0,baseline.json
+unproved incoming,canonical,rb_erase,272,rb_erase:instruction:23,native_type,0,baseline.json
+unproved incoming,canonical,rb_erase,272,rb_erase:instruction:280,native_type,0,baseline.json
+store,canonical,rb_erase,290,rb_erase:instruction:282,data,1,baseline.json
+store,canonical,rb_erase,291,rb_erase:instruction:285,data,1,baseline.json
+store,canonical,rb_erase,292,rb_erase:instruction:284,unknown span,0,baseline.json
+unproved incoming,canonical,rb_erase,292,rb_erase:instruction:186,native_type,0,baseline.json
+store,canonical,rb_erase,300,rb_erase:instruction:288,data,1,baseline.json
+store,canonical,rb_erase,311,rb_erase:instruction:303,unknown span,0,baseline.json
+unproved incoming,canonical,rb_erase,311,rb_erase:instruction:186,native_type,0,baseline.json
+store,canonical,rb_erase,312,rb_erase:instruction:304,data,1,baseline.json
+store,canonical,rb_erase,318,rb_erase:instruction:305,data,1,baseline.json
+store,canonical,rb_erase,327,rb_erase:instruction:309,data,1,baseline.json
+store,canonical,rb_erase,337,rb_erase:instruction:304,data,1,baseline.json
+store,canonical,rb_erase,341,rb_erase:instruction:302,unknown span,0,baseline.json
+unproved incoming,canonical,rb_erase,341,null,null,0,baseline.json
+unproved incoming,canonical,rb_erase,341,rb_erase:instruction:23,native_type,0,baseline.json
+unproved incoming,canonical,rb_erase,341,rb_erase:instruction:280,native_type,0,baseline.json
+store,canonical,rb_erase,358,rb_erase:instruction:357,data,1,baseline.json
+store,canonical,rb_erase,370,rb_erase:instruction:182,unknown span,0,baseline.json
+unproved incoming,canonical,rb_erase,370,null,null,0,baseline.json
+unproved incoming,canonical,rb_erase,370,rb_erase:instruction:23,native_type,0,baseline.json
+unproved incoming,canonical,rb_erase,370,rb_erase:instruction:280,native_type,0,baseline.json
+store,canonical,rb_erase,371,rb_erase:instruction:361,data,1,baseline.json
+store,canonical,rb_erase,377,rb_erase:instruction:368,data,1,baseline.json
+store,canonical,rb_erase,386,rb_erase:instruction:361,data,1,baseline.json
+store,canonical,rb_erase,391,rb_erase:instruction:182,unknown span,0,baseline.json
+unproved incoming,canonical,rb_erase,391,null,null,0,baseline.json
+unproved incoming,canonical,rb_erase,391,rb_erase:instruction:23,native_type,0,baseline.json
+unproved incoming,canonical,rb_erase,391,rb_erase:instruction:280,native_type,0,baseline.json
+store,canonical,rb_erase,408,rb_erase:instruction:407,data,1,baseline.json
+store,canonical,rb_erase,435,rb_erase:instruction:411,data,1,baseline.json
+store,canonical,rb_erase,444,rb_erase:instruction:440,unknown span,0,baseline.json
+unproved incoming,canonical,rb_erase,444,null,null,0,baseline.json
+unproved incoming,canonical,rb_erase,444,rb_erase:instruction:23,native_type,0,baseline.json
+unproved incoming,canonical,rb_erase,444,rb_erase:instruction:280,native_type,0,baseline.json
+store,canonical,rb_erase,459,rb_erase:instruction:451,data,1,baseline.json
+store,canonical,rb_erase,460,rb_erase:instruction:453,data,1,baseline.json
+store,canonical,rb_erase,461,rb_erase:instruction:454,unknown span,0,baseline.json
+unproved incoming,canonical,rb_erase,461,rb_erase:instruction:360,native_type,0,baseline.json
+store,canonical,rb_erase,469,rb_erase:instruction:457,data,1,baseline.json
+store,canonical,rb_erase,480,rb_erase:instruction:472,unknown span,0,baseline.json
+unproved incoming,canonical,rb_erase,480,rb_erase:instruction:360,native_type,0,baseline.json
+store,canonical,rb_erase,481,rb_erase:instruction:473,data,1,baseline.json
+store,canonical,rb_erase,487,rb_erase:instruction:474,data,1,baseline.json
+store,canonical,rb_erase,496,rb_erase:instruction:478,data,1,baseline.json
+store,canonical,rb_erase,506,rb_erase:instruction:473,data,1,baseline.json
+store,canonical,rb_erase,510,rb_erase:instruction:471,unknown span,0,baseline.json
+unproved incoming,canonical,rb_erase,510,null,null,0,baseline.json
+unproved incoming,canonical,rb_erase,510,rb_erase:instruction:23,native_type,0,baseline.json
+unproved incoming,canonical,rb_erase,510,rb_erase:instruction:280,native_type,0,baseline.json
+store,canonical,rb_erase,527,rb_erase:instruction:526,data,1,baseline.json
+store,canonical,rb_insert_color,20,rb_insert_color:instruction:16,data,1,baseline.json
+store,canonical,rb_insert_color,48,rb_insert_color:instruction:34,data,1,baseline.json
+store,canonical,rb_insert_color,59,rb_insert_color:instruction:24,data,1,baseline.json
+store,canonical,rb_insert_color,62,rb_insert_color:instruction:31,data,1,baseline.json
+store,canonical,rb_insert_color,80,rb_insert_color:instruction:70,data,1,baseline.json
+store,canonical,rb_insert_color,81,rb_insert_color:instruction:69,data,1,baseline.json
+store,canonical,rb_insert_color,88,rb_insert_color:instruction:78,data,1,baseline.json
+store,canonical,rb_insert_color,94,rb_insert_color:instruction:70,data,1,baseline.json
+store,canonical,rb_insert_color,105,rb_insert_color:instruction:67,data,1,baseline.json
+store,canonical,rb_insert_color,107,rb_insert_color:instruction:100,data,1,baseline.json
+store,canonical,rb_insert_color,114,rb_insert_color:instruction:101,data,1,baseline.json
+store,canonical,rb_insert_color,124,rb_insert_color:instruction:100,data,1,baseline.json
+store,canonical,rb_insert_color,129,rb_insert_color:instruction:67,data,1,baseline.json
+store,canonical,rb_insert_color,146,rb_insert_color:instruction:145,data,1,baseline.json
+store,canonical,rb_insert_color,161,rb_insert_color:instruction:149,data,1,baseline.json
+store,canonical,rb_insert_color,185,rb_insert_color:instruction:174,data,1,baseline.json
+store,canonical,rb_insert_color,186,rb_insert_color:instruction:173,data,1,baseline.json
+store,canonical,rb_insert_color,193,rb_insert_color:instruction:183,data,1,baseline.json
+store,canonical,rb_insert_color,199,rb_insert_color:instruction:174,data,1,baseline.json
+store,canonical,rb_insert_color,209,rb_insert_color:instruction:171,data,1,baseline.json
+store,canonical,rb_insert_color,211,rb_insert_color:instruction:205,data,1,baseline.json
+store,canonical,rb_insert_color,218,rb_insert_color:instruction:206,data,1,baseline.json
+store,canonical,rb_insert_color,228,rb_insert_color:instruction:205,data,1,baseline.json
+store,canonical,rb_insert_color,233,rb_insert_color:instruction:171,data,1,baseline.json
+store,canonical,rb_insert_color,250,rb_insert_color:instruction:249,data,1,baseline.json
+count,prepared,rb_erase,,,stores,50,prepared.json
+count,prepared,rb_erase,,,data_spans,38,prepared.json
+count,prepared,rb_erase,,,unknown_spans,12,prepared.json
+count,prepared,rb_insert_color,,,stores,25,prepared.json
+count,prepared,rb_insert_color,,,data_spans,25,prepared.json
+count,prepared,rb_insert_color,,,unknown_spans,0,prepared.json
+store,prepared,rb_erase,38,rb_erase:instruction:37,data,1,prepared.json
+store,prepared,rb_erase,41,rb_erase:instruction:9,data,1,prepared.json
+store,prepared,rb_erase,52,rb_erase:instruction:13,data,1,prepared.json
+store,prepared,rb_erase,71,rb_erase:instruction:70,data,1,prepared.json
+store,prepared,rb_erase,106,rb_erase:instruction:101,data,1,prepared.json
+store,prepared,rb_erase,107,rb_erase:instruction:100,data,1,prepared.json
+store,prepared,rb_erase,114,rb_erase:instruction:9,data,1,prepared.json
+store,prepared,rb_erase,127,rb_erase:instruction:120,data,1,prepared.json
+store,prepared,rb_erase,133,rb_erase:instruction:118,data,1,prepared.json
+store,prepared,rb_erase,154,rb_erase:instruction:153,data,1,prepared.json
+store,prepared,rb_erase,162,rb_erase:instruction:121,data,1,prepared.json
+store,prepared,rb_erase,173,rb_erase:instruction:120,data,1,prepared.json
+store,prepared,rb_erase,198,rb_erase:instruction:182,unknown span,0,prepared.json
+unproved incoming,prepared,rb_erase,198,null,null,0,prepared.json
+unproved incoming,prepared,rb_erase,198,rb_erase:instruction:23,native_type,0,prepared.json
+unproved incoming,prepared,rb_erase,198,rb_erase:instruction:280,native_type,0,prepared.json
+store,prepared,rb_erase,199,rb_erase:instruction:187,data,1,prepared.json
+store,prepared,rb_erase,205,rb_erase:instruction:196,data,1,prepared.json
+store,prepared,rb_erase,214,rb_erase:instruction:187,data,1,prepared.json
+store,prepared,rb_erase,219,rb_erase:instruction:182,unknown span,0,prepared.json
+unproved incoming,prepared,rb_erase,219,null,null,0,prepared.json
+unproved incoming,prepared,rb_erase,219,rb_erase:instruction:23,native_type,0,prepared.json
+unproved incoming,prepared,rb_erase,219,rb_erase:instruction:280,native_type,0,prepared.json
+store,prepared,rb_erase,236,rb_erase:instruction:235,data,1,prepared.json
+store,prepared,rb_erase,263,rb_erase:instruction:239,data,1,prepared.json
+store,prepared,rb_erase,272,rb_erase:instruction:268,unknown span,0,prepared.json
+unproved incoming,prepared,rb_erase,272,null,null,0,prepared.json
+unproved incoming,prepared,rb_erase,272,rb_erase:instruction:23,native_type,0,prepared.json
+unproved incoming,prepared,rb_erase,272,rb_erase:instruction:280,native_type,0,prepared.json
+store,prepared,rb_erase,290,rb_erase:instruction:282,data,1,prepared.json
+store,prepared,rb_erase,291,rb_erase:instruction:285,data,1,prepared.json
+store,prepared,rb_erase,292,rb_erase:instruction:284,unknown span,0,prepared.json
+unproved incoming,prepared,rb_erase,292,rb_erase:instruction:186,native_type,0,prepared.json
+store,prepared,rb_erase,300,rb_erase:instruction:288,data,1,prepared.json
+store,prepared,rb_erase,311,rb_erase:instruction:303,unknown span,0,prepared.json
+unproved incoming,prepared,rb_erase,311,rb_erase:instruction:186,native_type,0,prepared.json
+store,prepared,rb_erase,312,rb_erase:instruction:304,data,1,prepared.json
+store,prepared,rb_erase,318,rb_erase:instruction:305,data,1,prepared.json
+store,prepared,rb_erase,327,rb_erase:instruction:309,data,1,prepared.json
+store,prepared,rb_erase,337,rb_erase:instruction:304,data,1,prepared.json
+store,prepared,rb_erase,341,rb_erase:instruction:302,unknown span,0,prepared.json
+unproved incoming,prepared,rb_erase,341,null,null,0,prepared.json
+unproved incoming,prepared,rb_erase,341,rb_erase:instruction:23,native_type,0,prepared.json
+unproved incoming,prepared,rb_erase,341,rb_erase:instruction:280,native_type,0,prepared.json
+store,prepared,rb_erase,358,rb_erase:instruction:357,data,1,prepared.json
+store,prepared,rb_erase,370,rb_erase:instruction:182,unknown span,0,prepared.json
+unproved incoming,prepared,rb_erase,370,null,null,0,prepared.json
+unproved incoming,prepared,rb_erase,370,rb_erase:instruction:23,native_type,0,prepared.json
+unproved incoming,prepared,rb_erase,370,rb_erase:instruction:280,native_type,0,prepared.json
+store,prepared,rb_erase,371,rb_erase:instruction:361,data,1,prepared.json
+store,prepared,rb_erase,377,rb_erase:instruction:368,data,1,prepared.json
+store,prepared,rb_erase,386,rb_erase:instruction:361,data,1,prepared.json
+store,prepared,rb_erase,391,rb_erase:instruction:182,unknown span,0,prepared.json
+unproved incoming,prepared,rb_erase,391,null,null,0,prepared.json
+unproved incoming,prepared,rb_erase,391,rb_erase:instruction:23,native_type,0,prepared.json
+unproved incoming,prepared,rb_erase,391,rb_erase:instruction:280,native_type,0,prepared.json
+store,prepared,rb_erase,408,rb_erase:instruction:407,data,1,prepared.json
+store,prepared,rb_erase,435,rb_erase:instruction:411,data,1,prepared.json
+store,prepared,rb_erase,444,rb_erase:instruction:440,unknown span,0,prepared.json
+unproved incoming,prepared,rb_erase,444,null,null,0,prepared.json
+unproved incoming,prepared,rb_erase,444,rb_erase:instruction:23,native_type,0,prepared.json
+unproved incoming,prepared,rb_erase,444,rb_erase:instruction:280,native_type,0,prepared.json
+store,prepared,rb_erase,459,rb_erase:instruction:451,data,1,prepared.json
+store,prepared,rb_erase,460,rb_erase:instruction:453,data,1,prepared.json
+store,prepared,rb_erase,461,rb_erase:instruction:454,unknown span,0,prepared.json
+unproved incoming,prepared,rb_erase,461,rb_erase:instruction:360,native_type,0,prepared.json
+store,prepared,rb_erase,469,rb_erase:instruction:457,data,1,prepared.json
+store,prepared,rb_erase,480,rb_erase:instruction:472,unknown span,0,prepared.json
+unproved incoming,prepared,rb_erase,480,rb_erase:instruction:360,native_type,0,prepared.json
+store,prepared,rb_erase,481,rb_erase:instruction:473,data,1,prepared.json
+store,prepared,rb_erase,487,rb_erase:instruction:474,data,1,prepared.json
+store,prepared,rb_erase,496,rb_erase:instruction:478,data,1,prepared.json
+store,prepared,rb_erase,506,rb_erase:instruction:473,data,1,prepared.json
+store,prepared,rb_erase,510,rb_erase:instruction:471,unknown span,0,prepared.json
+unproved incoming,prepared,rb_erase,510,null,null,0,prepared.json
+unproved incoming,prepared,rb_erase,510,rb_erase:instruction:23,native_type,0,prepared.json
+unproved incoming,prepared,rb_erase,510,rb_erase:instruction:280,native_type,0,prepared.json
+store,prepared,rb_erase,527,rb_erase:instruction:526,data,1,prepared.json
+store,prepared,rb_insert_color,20,rb_insert_color:instruction:16,data,1,prepared.json
+store,prepared,rb_insert_color,48,rb_insert_color:instruction:34,data,1,prepared.json
+store,prepared,rb_insert_color,59,rb_insert_color:instruction:24,data,1,prepared.json
+store,prepared,rb_insert_color,62,rb_insert_color:instruction:31,data,1,prepared.json
+store,prepared,rb_insert_color,80,rb_insert_color:instruction:70,data,1,prepared.json
+store,prepared,rb_insert_color,81,rb_insert_color:instruction:69,data,1,prepared.json
+store,prepared,rb_insert_color,88,rb_insert_color:instruction:78,data,1,prepared.json
+store,prepared,rb_insert_color,94,rb_insert_color:instruction:70,data,1,prepared.json
+store,prepared,rb_insert_color,105,rb_insert_color:instruction:67,data,1,prepared.json
+store,prepared,rb_insert_color,107,rb_insert_color:instruction:100,data,1,prepared.json
+store,prepared,rb_insert_color,114,rb_insert_color:instruction:101,data,1,prepared.json
+store,prepared,rb_insert_color,124,rb_insert_color:instruction:100,data,1,prepared.json
+store,prepared,rb_insert_color,129,rb_insert_color:instruction:67,data,1,prepared.json
+store,prepared,rb_insert_color,146,rb_insert_color:instruction:145,data,1,prepared.json
+store,prepared,rb_insert_color,161,rb_insert_color:instruction:149,data,1,prepared.json
+store,prepared,rb_insert_color,185,rb_insert_color:instruction:174,data,1,prepared.json
+store,prepared,rb_insert_color,186,rb_insert_color:instruction:173,data,1,prepared.json
+store,prepared,rb_insert_color,193,rb_insert_color:instruction:183,data,1,prepared.json
+store,prepared,rb_insert_color,199,rb_insert_color:instruction:174,data,1,prepared.json
+store,prepared,rb_insert_color,209,rb_insert_color:instruction:171,data,1,prepared.json
+store,prepared,rb_insert_color,211,rb_insert_color:instruction:205,data,1,prepared.json
+store,prepared,rb_insert_color,218,rb_insert_color:instruction:206,data,1,prepared.json
+store,prepared,rb_insert_color,228,rb_insert_color:instruction:205,data,1,prepared.json
+store,prepared,rb_insert_color,233,rb_insert_color:instruction:171,data,1,prepared.json
+store,prepared,rb_insert_color,250,rb_insert_color:instruction:249,data,1,prepared.json
+input,frozen diagnostic,,,,baseline,906fb58efc74897e73cc56717430c516b6a74e79,scope.json
+input,frozen diagnostic,,,,kernel_headers,3fde97bea1f6caa057d169fe10f92594981e3775,scope.json
+input,frozen diagnostic,,,,whole_image,False,scope.json
+input,frozen diagnostic,,,,KVM,False,scope.json
+input,frozen diagnostic,,,,source_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,scope.json
+input,frozen diagnostic,,,,source_btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,scope.json
+input,frozen diagnostic,,,,prepared_ir,/workspaces/repository/.build/wk-whole-kernel/20261011T145603Z/prepared/linked.bc,scope.json
+input,frozen diagnostic,,,,prepared_type_btf,/workspaces/repository/.build/wk-typed-store-5c4c21634/image/vmlinux,scope.json
+input,frozen diagnostic,,,,compiler,Ubuntu clang version 18.1.3 (1ubuntu1),scope.json
+input,frozen diagnostic,,,,reader,lazy; metadata plus only the two selected bodies materialized,scope.json
+input,frozen diagnostic,,,,query,query.cpp; nonCodeSpan/writeSpanFields for every selected StoreInst; LLVM verification and printed-body equality,scope.json
+input,frozen diagnostic,,,,saved_writer_source,results/wk-20261011T145603Z/field-bindings.json.gz/write_effects/unattributed_write_sites,scope.json
+check,frozen diagnostic,,,,canonical_prepared_structured_store_rows_equal,True,checks.json
+check,frozen diagnostic,,,,comparison,all JSON fields; printed leaf IR excluded; unordered leaves/source views sorted by their full structured entries,checks.json
+check,frozen diagnostic,,,,canonical_prepared_including_printed_leaf_ir_equal,False,checks.json
+check,frozen diagnostic,,,,canonical_store_rows,75,checks.json
+check,frozen diagnostic,,,,prepared_store_rows,75,checks.json
+check,frozen diagnostic,,,,selected_bodies_llvm_verified_unchanged,True,checks.json
+check,frozen diagnostic,,,,newly_admitted,,checks.json
+check,frozen diagnostic,,,,KVM,False,checks.json
+check,frozen diagnostic,,,,product_change,False,checks.json

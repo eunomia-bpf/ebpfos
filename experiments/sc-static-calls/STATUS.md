@@ -17,6 +17,7 @@ Rule ledger (rule → functions newly admitted → differential test):
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Require complete incoming storage effects on cyclic tree-pointer merges | 0; [scoped core readback](TREE-NATIVE-EFFECTS-20261011.md): `rb_erase` retains twelve unresolved stores, `rb_insert_color` none; no relaxation | All 75 canonical/prepared store classifications agree; LLVM verified, query leaves both bodies unchanged; no KVM |
 | Follow frozen finite offsets only when LLVM proves their operands defined | 0 claimed; [compiler correctness repair](FROZEN-FIELD-OFFSETS-20261011.md), earlier allocator recovery retained | Failed baseline and repaired compiler boundaries; canonical/prepared checks; no KVM |
 | Retain common native pointees across finite selections of pointer fields | Pending WK; [one CORE allocator write recovered](FINITE-FIELD-POINTEES-20261011.md), APIC/clock remain open | Paired actual-body compiler checks and both suites; no KVM differential |
 | Retain exact source containers and incoming declarations on erased pointer merges for write effects | Pending WK; [27 unresolved stores recovered in two CORE scheduler bodies](SOURCE-MERGE-EFFECTS-20261011.md), APIC/clock remain open | Two actual bodies LLVM-verified with identical instructions; compiler boundary suites; no KVM |

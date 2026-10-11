@@ -239,6 +239,15 @@ LLVM-verification scope; current clock/APIC closure remains pending.
 
 ## Effect generation after binding discovery, 2026-10-11
 
+SC's [core tree readback/CSV](../../experiments/sc-static-calls/TREE-NATIVE-EFFECTS-20261011.md)
+checks the two actual CORE writers before adding a source-type relaxation.
+All 75 canonical/prepared store classifications agree: `rb_insert_color`
+already has no unknown writes, while `rb_erase` retains twelve through cyclic
+merges with NULL and decoded integer inputs. Its merged native declaration
+does not establish every input's complete storage effects. No compiler
+change or fixture follows; raw `results/sc-tree-native-effects-20261011.tar.gz`
+retains the scoped C++ diagnostic. This repeats the expected-gain trap.
+
 The [per-CPU read check/CSV](../../experiments/sc-static-calls/CPU-READ-STAGE-20261011.md)
 removes nine false writers after per-function MC lowering, but the five saved
 WK binding inputs contain no matching operations and retain identical counts.
