@@ -1,0 +1,909 @@
+member,line_in_preview,record,key,value
+u-cpu-finite-indices-20261011/core.json.gz,0,json,rc,0
+u-cpu-finite-indices-20261011/core.json.gz,0,json,errno,22
+u-cpu-finite-indices-20261011/core.json.gz,0,json,stage,load
+u-cpu-finite-indices-20261011/core.json.gz,0,json,load_instructions,92
+u-cpu-finite-indices-20261011/core.json.gz,0,json,global_functions,3
+u-cpu-finite-indices-20261011/first-dispatch-native-command.json.gz,0,json,argv.length,16
+u-cpu-finite-indices-20261011/first-dispatch-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cpu-finite-indices-20261011/first-dispatch-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-cpu-finite-indices-20261011/first-dispatch-native-command.json.gz,0,json,argv[2],-cpu
+u-cpu-finite-indices-20261011/first-dispatch-native-command.json.gz,0,json,argv[3],host
+u-cpu-finite-indices-20261011/first-dispatch-native-command.json.gz,0,json,argv[4],-smp
+u-cpu-finite-indices-20261011/first-dispatch-native-command.json.gz,0,json,argv[5],4
+u-cpu-finite-indices-20261011/first-dispatch-native-command.json.gz,0,json,argv[6],-m
+u-cpu-finite-indices-20261011/first-dispatch-native-command.json.gz,0,json,argv[7],1024
+u-cpu-finite-indices-20261011/first-dispatch-native-command.json.gz,0,json,argv[8],-kernel
+u-cpu-finite-indices-20261011/first-dispatch-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-cpu-finite-indices-20261011/first-dispatch-native-command.json.gz,0,json,argv[10],-initrd
+u-cpu-finite-indices-20261011/first-dispatch-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-finite-indices/dispatch-native-initramfs.gz
+u-cpu-finite-indices-20261011/first-dispatch-native-command.json.gz,0,json,argv[12],-append
+u-cpu-finite-indices-20261011/first-dispatch-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cpu-finite-indices-20261011/first-dispatch-native-command.json.gz,0,json,argv[14],-nographic
+u-cpu-finite-indices-20261011/first-dispatch-native-command.json.gz,0,json,argv[15],-no-reboot
+u-cpu-finite-indices-20261011/first-dispatch-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-cpu-finite-indices-20261011/key-data.csv.gz,0,json,rows,1162
+u-cpu-finite-indices-20261011/key-data.csv.gz,0,json,columns.length,14
+u-cpu-finite-indices-20261011/key-data.csv.gz,0,json,columns[0],column_1
+u-cpu-finite-indices-20261011/key-data.csv.gz,0,json,columns[1],column_2
+u-cpu-finite-indices-20261011/key-data.csv.gz,0,json,columns[2],column_3
+u-cpu-finite-indices-20261011/key-data.csv.gz,0,json,columns[3],column_4
+u-cpu-finite-indices-20261011/key-data.csv.gz,0,json,columns[4],column_5
+u-cpu-finite-indices-20261011/key-data.csv.gz,0,json,columns[5],column_6
+u-cpu-finite-indices-20261011/key-data.csv.gz,0,json,columns[6],column_7
+u-cpu-finite-indices-20261011/key-data.csv.gz,0,json,columns[7],column_8
+u-cpu-finite-indices-20261011/key-data.csv.gz,0,json,columns[8],column_9
+u-cpu-finite-indices-20261011/key-data.csv.gz,0,json,columns[9],column_10
+u-cpu-finite-indices-20261011/key-data.csv.gz,0,json,columns[10],column_11
+u-cpu-finite-indices-20261011/key-data.csv.gz,0,json,columns[11],column_12
+u-cpu-finite-indices-20261011/key-data.csv.gz,0,json,columns[12],column_13
+u-cpu-finite-indices-20261011/key-data.csv.gz,0,json,columns[13],column_14
+u-cpu-finite-indices-20261011/key-data.csv.gz,0,json,malformed_rows,0
+u-cpu-finite-indices-20261011/key-data.csv.gz,0,json,header_recognized,false
+u-cpu-finite-indices-20261011/key-data.csv.gz,0,json,preface.length,0
+u-cpu-finite-indices-20261011/key-data.csv.gz,0,json,schema_known,false
+u-cpu-finite-indices-20261011/key-data.csv.gz,0,json,schema_source,unknown
+u-cpu-finite-indices-20261011/key-data.csv.gz,0,json,outcomes.length,0
+u-cpu-finite-indices-20261011/key-data.csv.gz,0,json,small_rows.length,0
+u-cpu-finite-indices-20261011/failed-carrier-symbols.json.gz,0,json,argv.length,3
+u-cpu-finite-indices-20261011/failed-carrier-symbols.json.gz,0,json,argv[0],llvm-nm-18
+u-cpu-finite-indices-20261011/failed-carrier-symbols.json.gz,0,json,argv[1],--defined-only
+u-cpu-finite-indices-20261011/failed-carrier-symbols.json.gz,0,json,argv[2],.build/u-percpu-symbols/kernel/vmlinux
+u-cpu-finite-indices-20261011/failed-carrier-symbols.json.gz,0,json,rc,0
+u-cpu-finite-indices-20261011/failed-carrier-symbols.json.gz,0,json,matching_symbols.length,1
+u-cpu-finite-indices-20261011/failed-carrier-symbols.json.gz,0,json,matching_symbols[0],ffffffff81bd4020 D this_cpu_off
+u-cpu-finite-indices-20261011/differential.json.gz,0,json,records,1024
+u-cpu-finite-indices-20261011/differential.json.gz,0,json,differences,0
+u-cpu-finite-indices-20261011/differential.json.gz,0,json,annotations_added,0
+u-cpu-finite-indices-20261011/differential.json.gz,0,json,annotations_total,1
+u-cpu-finite-indices-20261011/differential.json.gz,0,json,kernel_source_body_executed,false
+u-cpu-finite-indices-20261011/differential.json.gz,0,json,family_source_ir_sha256,5dde7af4f90c4d73b2a1a958e6d06969c96b3eb8c0d783efc9ee6d61cf99a21f
+u-cpu-finite-indices-20261011/dispatch-native-command.json.gz,0,json,argv.length,16
+u-cpu-finite-indices-20261011/dispatch-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cpu-finite-indices-20261011/dispatch-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-cpu-finite-indices-20261011/dispatch-native-command.json.gz,0,json,argv[2],-cpu
+u-cpu-finite-indices-20261011/dispatch-native-command.json.gz,0,json,argv[3],host
+u-cpu-finite-indices-20261011/dispatch-native-command.json.gz,0,json,argv[4],-smp
+u-cpu-finite-indices-20261011/dispatch-native-command.json.gz,0,json,argv[5],4
+u-cpu-finite-indices-20261011/dispatch-native-command.json.gz,0,json,argv[6],-m
+u-cpu-finite-indices-20261011/dispatch-native-command.json.gz,0,json,argv[7],1024
+u-cpu-finite-indices-20261011/dispatch-native-command.json.gz,0,json,argv[8],-kernel
+u-cpu-finite-indices-20261011/dispatch-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-cpu-finite-indices-20261011/dispatch-native-command.json.gz,0,json,argv[10],-initrd
+u-cpu-finite-indices-20261011/dispatch-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-finite-indices/dispatch-native-initramfs.gz
+u-cpu-finite-indices-20261011/dispatch-native-command.json.gz,0,json,argv[12],-append
+u-cpu-finite-indices-20261011/dispatch-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cpu-finite-indices-20261011/dispatch-native-command.json.gz,0,json,argv[14],-nographic
+u-cpu-finite-indices-20261011/dispatch-native-command.json.gz,0,json,argv[15],-no-reboot
+u-cpu-finite-indices-20261011/dispatch-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-cpu-finite-indices-20261011/core-load-command.json.gz,0,json,argv.length,16
+u-cpu-finite-indices-20261011/core-load-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cpu-finite-indices-20261011/core-load-command.json.gz,0,json,argv[1],-enable-kvm
+u-cpu-finite-indices-20261011/core-load-command.json.gz,0,json,argv[2],-cpu
+u-cpu-finite-indices-20261011/core-load-command.json.gz,0,json,argv[3],host
+u-cpu-finite-indices-20261011/core-load-command.json.gz,0,json,argv[4],-smp
+u-cpu-finite-indices-20261011/core-load-command.json.gz,0,json,argv[5],4
+u-cpu-finite-indices-20261011/core-load-command.json.gz,0,json,argv[6],-m
+u-cpu-finite-indices-20261011/core-load-command.json.gz,0,json,argv[7],1024
+u-cpu-finite-indices-20261011/core-load-command.json.gz,0,json,argv[8],-kernel
+u-cpu-finite-indices-20261011/core-load-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+u-cpu-finite-indices-20261011/core-load-command.json.gz,0,json,argv[10],-initrd
+u-cpu-finite-indices-20261011/core-load-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-finite-indices/core-load-initramfs.gz
+u-cpu-finite-indices-20261011/core-load-command.json.gz,0,json,argv[12],-append
+u-cpu-finite-indices-20261011/core-load-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cpu-finite-indices-20261011/core-load-command.json.gz,0,json,argv[14],-nographic
+u-cpu-finite-indices-20261011/core-load-command.json.gz,0,json,argv[15],-no-reboot
+u-cpu-finite-indices-20261011/core-load-command.json.gz,0,json,image_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+u-cpu-finite-indices-20261011/dispatch-bpf-command.json.gz,0,json,argv.length,16
+u-cpu-finite-indices-20261011/dispatch-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cpu-finite-indices-20261011/dispatch-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-cpu-finite-indices-20261011/dispatch-bpf-command.json.gz,0,json,argv[2],-cpu
+u-cpu-finite-indices-20261011/dispatch-bpf-command.json.gz,0,json,argv[3],host
+u-cpu-finite-indices-20261011/dispatch-bpf-command.json.gz,0,json,argv[4],-smp
+u-cpu-finite-indices-20261011/dispatch-bpf-command.json.gz,0,json,argv[5],4
+u-cpu-finite-indices-20261011/dispatch-bpf-command.json.gz,0,json,argv[6],-m
+u-cpu-finite-indices-20261011/dispatch-bpf-command.json.gz,0,json,argv[7],1024
+u-cpu-finite-indices-20261011/dispatch-bpf-command.json.gz,0,json,argv[8],-kernel
+u-cpu-finite-indices-20261011/dispatch-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-gs-xadd/kernel/arch/x86/boot/bzImage
+u-cpu-finite-indices-20261011/dispatch-bpf-command.json.gz,0,json,argv[10],-initrd
+u-cpu-finite-indices-20261011/dispatch-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-finite-indices/dispatch-bpf-initramfs.gz
+u-cpu-finite-indices-20261011/dispatch-bpf-command.json.gz,0,json,argv[12],-append
+u-cpu-finite-indices-20261011/dispatch-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cpu-finite-indices-20261011/dispatch-bpf-command.json.gz,0,json,argv[14],-nographic
+u-cpu-finite-indices-20261011/dispatch-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-cpu-finite-indices-20261011/dispatch-bpf-command.json.gz,0,json,image_sha256,3e165cbc282be1ae6de2be72c4892773a1e7af1df0ad9e681ed1c6d04365bd49
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,.length,82
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[0].kind,matching_L1_image
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[0].path,/workspaces/repository/.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[0].sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[1].kind,matching_L1_btf
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[1].path,/workspaces/repository/.build/wk-typed-store-3fde97bea/image/vmlinux
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[1].sha256,f1a04c50800327f51d1561e35b6e0b0c2bf3bda99b15324f5c9020d8d17e3491
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[2].kind,matching_L1_config
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[2].path,/workspaces/repository/.build/wk-typed-store-3fde97bea/image/.config
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[2].sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[3].kind,family_carrier_image
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[3].path,/workspaces/repository/.build/u-gs-xadd/kernel/arch/x86/boot/bzImage
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[3].sha256,3e165cbc282be1ae6de2be72c4892773a1e7af1df0ad9e681ed1c6d04365bd49
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[4].kind,family_carrier_btf
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[4].path,/workspaces/repository/.build/u-gs-xadd/kernel/vmlinux
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[4].sha256,fab0baecb532c8fcc640b0160ee6c8f678e045a7b9214f4dcd56a707ce0c8e60
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[5].kind,family_carrier_config
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[5].path,/workspaces/repository/.build/u-gs-xadd/kernel/.config
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[5].sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[6].kind,native_image
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[6].path,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[6].sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[7].kind,family_libbpf
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[7].path,/workspaces/repository/.build/u-gs-field-updates/libbpf/libbpf.a
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[7].sha256,c2084c568bad95429db07ee15747ba2f1b7086208137b293eefb5662ea5fb9db
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[8].kind,matching_loader
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[8].path,/workspaces/repository/.build/wk-whole-kernel/20261011T175901Z/loader
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[8].sha256,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[9].kind,source
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[9].path,/workspaces/repository/.build/u-cpu-finite-indices/units/4685.bc
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[9].sha256,8590add8decaf1228d5318c5e2fbd31c62e42746952bd34f8ff189bd9a9d64f0
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[10].kind,callee
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[10].path,/workspaces/repository/.build/u-cpu-finite-indices/dependencies/4683.bc
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[10].sha256,8fa0b19c794fcd8a528794203d43d8b566dd53d10c8907a163afce3c6e32f49a
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[11].kind,loaded_core_object
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[11].path,/workspaces/repository/.build/u-cpu-finite-indices/rule-load/program.o
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[11].sha256,a14d74634da7ac0d6c21e36dfe7c5b5482c2eedc24836f1599eb44ba2e9e88e4
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[12].kind,family_source
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[12].path,/workspaces/repository/.build/u-cpu-finite-indices/control/source.bc
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[12].sha256,5dde7af4f90c4d73b2a1a958e6d06969c96b3eb8c0d783efc9ee6d61cf99a21f
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[13].kind,loaded_family_object
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[13].path,/workspaces/repository/.build/u-cpu-finite-indices/control/control.o
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[13].sha256,727ed268a0066a84f7d8f9caf0018cb55575adbe35d621d2044eea0de4b591cf
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[14].kind,native_executor
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[14].path,/workspaces/repository/.build/u-cpu-finite-indices/control/native
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[14].sha256,0714b20559bff3d0577805e342a2840d1f58ed3f2d57384e97e3dd0eb4b08eba
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[15].kind,bpf_executor
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[15].path,/workspaces/repository/.build/u-cpu-finite-indices/control/bpf
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[15].sha256,b97149edbe2eb3b8a5a19f2e453d41469fe0f0e45ad0b772923eaf1760c842d3
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[16].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[16].path,abi.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[16].sha256,ff435456492acd94fc4e2e1cb05fdbb7d78d717762b1b405ab7fe7528dca51c8
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[17].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[17].path,arg-packets.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[17].sha256,9c58a2a4f8f3eda01e95c2f535e2e429bff733f9bb9042ebed2f2e87cc485dff
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[18].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[18].path,asm-files.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[18].sha256,c47bb8c97d8ab66b28bd54b274de858ee8a95577fa90bf2a63b93f0d1b6cfc1b
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[19].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[19].path,assembly.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[19].sha256,b7672b29632df87f6ebd16cd75c49c1819788deb75a8f53d85d29e8acce74909
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[20].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[20].path,bindings.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[20].sha256,633cb739c901267fb05d1845a5b49ac9ce168150b062cfdc02583a9274a69a97
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[21].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[21].path,bounds.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[21].sha256,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[22].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[22].path,clamp.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[22].sha256,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[23].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[23].path,cttz.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[23].sha256,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[24].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[24].path,driver
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[24].sha256,86614b5b57c77396749ddfb734a1c4f75fd7761ae82980bc81930eca1e71ff3a
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[25].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[25].path,fences.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[25].sha256,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[26].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[26].path,field-tool
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[26].sha256,b2c64f115eba9270a7c2aa5336e8dfba69729cb9bc93da8ec773f2709528a91e
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[27].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[27].path,field_authority.o
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[27].sha256,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[28].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[28].path,field_authority_load.o
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[28].sha256,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[29].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[29].path,identities.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[29].sha256,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[30].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[30].path,induction.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[30].sha256,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[31].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[31].path,kop-bindings.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[31].sha256,d52fac39f75c465180e92346b320c3f22b5681bc546f986279db52262bd0025e
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[32].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[32].path,linker
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[32].sha256,b53a446b413f7338b12ee94c71ffc9f2df7b2259ce0fb11ee1af2d2c3e1e55a8
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[33].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[33].path,loader
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[33].sha256,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[34].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[34].path,loop-counts.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[34].sha256,a7d11cbb7dc1c803cfae4f564d0deacf3e95b4b2d150cb97fd2cc61039d0901a
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[35].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[35].path,memory.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[35].sha256,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[36].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[36].path,offsets.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[36].sha256,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[37].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[37].path,result-codec
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[37].sha256,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[38].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[38].path,returns.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[38].sha256,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[39].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[39].path,rounded.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[39].sha256,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[40].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[40].path,roundtrips.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[40].sha256,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[41].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[41].path,scalar-switches.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[41].sha256,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[42].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[42].path,scaled.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[42].sha256,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[43].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[43].path,sections.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[43].sha256,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[44].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[44].path,subprograms.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[44].sha256,569abdc6d16e65c85db36e6031f57348ec85c23ae0933aafdfe50f3566ddc905
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[45].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[45].path,tables.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[45].sha256,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[46].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[46].path,types.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[46].sha256,6962756de156a7b28439e096635b5ea5eb924e9e4bde5c9fb74e4b66b38c278e
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[47].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[47].path,units
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[47].sha256,8c56a968d214d377a9eb6cf4d9e8bde0544b0941d03fa6447ff9ecd2de368afc
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[48].kind,baseline_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[48].path,wide-integers.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[48].sha256,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[49].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[49].path,abi.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[49].sha256,ff435456492acd94fc4e2e1cb05fdbb7d78d717762b1b405ab7fe7528dca51c8
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[50].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[50].path,arg-packets.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[50].sha256,9c58a2a4f8f3eda01e95c2f535e2e429bff733f9bb9042ebed2f2e87cc485dff
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[51].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[51].path,asm-files.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[51].sha256,c47bb8c97d8ab66b28bd54b274de858ee8a95577fa90bf2a63b93f0d1b6cfc1b
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[52].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[52].path,assembly.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[52].sha256,b7672b29632df87f6ebd16cd75c49c1819788deb75a8f53d85d29e8acce74909
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[53].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[53].path,bindings.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[53].sha256,633cb739c901267fb05d1845a5b49ac9ce168150b062cfdc02583a9274a69a97
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[54].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[54].path,bounds.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[54].sha256,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[55].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[55].path,clamp.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[55].sha256,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[56].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[56].path,cttz.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[56].sha256,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[57].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[57].path,driver
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[57].sha256,86614b5b57c77396749ddfb734a1c4f75fd7761ae82980bc81930eca1e71ff3a
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[58].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[58].path,fences.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[58].sha256,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[59].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[59].path,field-tool
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[59].sha256,b2c64f115eba9270a7c2aa5336e8dfba69729cb9bc93da8ec773f2709528a91e
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[60].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[60].path,field_authority.o
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[60].sha256,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[61].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[61].path,field_authority_load.o
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[61].sha256,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[62].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[62].path,identities.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[62].sha256,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[63].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[63].path,induction.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[63].sha256,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[64].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[64].path,kop-bindings.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[64].sha256,6be013560ce2340012dbce6500fceba303c5b1aa628b0b4f35df3ddcaae80085
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[65].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[65].path,linker
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[65].sha256,b53a446b413f7338b12ee94c71ffc9f2df7b2259ce0fb11ee1af2d2c3e1e55a8
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[66].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[66].path,loader
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[66].sha256,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[67].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[67].path,loop-counts.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[67].sha256,a7d11cbb7dc1c803cfae4f564d0deacf3e95b4b2d150cb97fd2cc61039d0901a
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[68].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[68].path,memory.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[68].sha256,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[69].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[69].path,offsets.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[69].sha256,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[70].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[70].path,result-codec
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[70].sha256,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[71].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[71].path,returns.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[71].sha256,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[72].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[72].path,rounded.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[72].sha256,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[73].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[73].path,roundtrips.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[73].sha256,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[74].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[74].path,scalar-switches.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[74].sha256,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[75].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[75].path,scaled.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[75].sha256,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[76].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[76].path,sections.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[76].sha256,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[77].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[77].path,subprograms.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[77].sha256,569abdc6d16e65c85db36e6031f57348ec85c23ae0933aafdfe50f3566ddc905
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[78].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[78].path,tables.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[78].sha256,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[79].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[79].path,types.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[79].sha256,6962756de156a7b28439e096635b5ea5eb924e9e4bde5c9fb74e4b66b38c278e
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[80].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[80].path,units
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[80].sha256,8c56a968d214d377a9eb6cf4d9e8bde0544b0941d03fa6447ff9ecd2de368afc
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[81].kind,rule_product
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[81].path,wide-integers.so
+u-cpu-finite-indices-20261011/identities.json.gz,0,json,[81].sha256,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+u-cpu-finite-indices-20261011/first-dispatch-bpf-command.json.gz,0,json,argv.length,16
+u-cpu-finite-indices-20261011/first-dispatch-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cpu-finite-indices-20261011/first-dispatch-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-cpu-finite-indices-20261011/first-dispatch-bpf-command.json.gz,0,json,argv[2],-cpu
+u-cpu-finite-indices-20261011/first-dispatch-bpf-command.json.gz,0,json,argv[3],host
+u-cpu-finite-indices-20261011/first-dispatch-bpf-command.json.gz,0,json,argv[4],-smp
+u-cpu-finite-indices-20261011/first-dispatch-bpf-command.json.gz,0,json,argv[5],4
+u-cpu-finite-indices-20261011/first-dispatch-bpf-command.json.gz,0,json,argv[6],-m
+u-cpu-finite-indices-20261011/first-dispatch-bpf-command.json.gz,0,json,argv[7],1024
+u-cpu-finite-indices-20261011/first-dispatch-bpf-command.json.gz,0,json,argv[8],-kernel
+u-cpu-finite-indices-20261011/first-dispatch-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-gs-xadd/kernel/arch/x86/boot/bzImage
+u-cpu-finite-indices-20261011/first-dispatch-bpf-command.json.gz,0,json,argv[10],-initrd
+u-cpu-finite-indices-20261011/first-dispatch-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-finite-indices/dispatch-bpf-initramfs.gz
+u-cpu-finite-indices-20261011/first-dispatch-bpf-command.json.gz,0,json,argv[12],-append
+u-cpu-finite-indices-20261011/first-dispatch-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cpu-finite-indices-20261011/first-dispatch-bpf-command.json.gz,0,json,argv[14],-nographic
+u-cpu-finite-indices-20261011/first-dispatch-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-cpu-finite-indices-20261011/first-dispatch-bpf-command.json.gz,0,json,image_sha256,3e165cbc282be1ae6de2be72c4892773a1e7af1df0ad9e681ed1c6d04365bd49
+u-cpu-finite-indices-20261011/first-differential.json.gz,0,json,records,1024
+u-cpu-finite-indices-20261011/first-differential.json.gz,0,json,differences,0
+u-cpu-finite-indices-20261011/first-differential.json.gz,0,json,annotations_added,0
+u-cpu-finite-indices-20261011/first-differential.json.gz,0,json,annotations_total,1
+u-cpu-finite-indices-20261011/first-differential.json.gz,0,json,kernel_source_body_executed,false
+u-cpu-finite-indices-20261011/first-differential.json.gz,0,json,family_source_ir_sha256,5dde7af4f90c4d73b2a1a958e6d06969c96b3eb8c0d783efc9ee6d61cf99a21f
+u-cpu-finite-indices-20261011/diagnostics/host/source_select.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/source_select.c"", ""-o"", "".build/u-cpu-finite-indices/host/source_select.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/source_select.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/source_select.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/source_select.bc"", ""-o"", "".build/u-cpu-finite-indices/host/source_select-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/source_select.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/source_select.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/source_select.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/nested_unknown.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/nested_unknown.c"", ""-o"", "".build/u-cpu-finite-indices/host/nested_unknown.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/nested_unknown.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/nested_unknown.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/nested_unknown.bc"", ""-o"", "".build/u-cpu-finite-indices/host/nested_unknown-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/nested_unknown.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/nested_unknown.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/nested_unknown.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/logical_sign.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/logical_sign.c"", ""-o"", "".build/u-cpu-finite-indices/host/logical_sign.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/logical_sign.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/logical_sign.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/logical_sign.bc"", ""-o"", "".build/u-cpu-finite-indices/host/logical_sign-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/logical_sign.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/logical_sign.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/logical_sign.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/add32.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/add32.c"", ""-o"", "".build/u-cpu-finite-indices/host/add32.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/add32.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/add32.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/add32.bc"", ""-o"", "".build/u-cpu-finite-indices/host/add32-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/add32.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/add32.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/add32.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/lock.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/lock.c"", ""-o"", "".build/u-cpu-finite-indices/host/lock.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/lock.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/lock.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/lock.bc"", ""-o"", "".build/u-cpu-finite-indices/host/lock-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/lock.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/lock.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/lock.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/and32.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/and32.c"", ""-o"", "".build/u-cpu-finite-indices/host/and32.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/and32.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/and32.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/and32.bc"", ""-o"", "".build/u-cpu-finite-indices/host/and32-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/and32.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/and32.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/and32.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/and8.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/and8.c"", ""-o"", "".build/u-cpu-finite-indices/host/and8.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/and8.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/and8.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/and8.bc"", ""-o"", "".build/u-cpu-finite-indices/host/and8-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/and8.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/and8.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/and8.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/inc64.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/inc64.c"", ""-o"", "".build/u-cpu-finite-indices/host/inc64.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/inc64.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/inc64.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/inc64.bc"", ""-o"", "".build/u-cpu-finite-indices/host/inc64-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/inc64.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/inc64.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/inc64.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/or32.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/or32.c"", ""-o"", "".build/u-cpu-finite-indices/host/or32.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/or32.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/or32.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/or32.bc"", ""-o"", "".build/u-cpu-finite-indices/host/or32-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/or32.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/or32.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/or32.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/literal_and16.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/literal_and16.c"", ""-o"", "".build/u-cpu-finite-indices/host/literal_and16.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/literal_and16.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/literal_and16.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/literal_and16.bc"", ""-o"", "".build/u-cpu-finite-indices/host/literal_and16-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/literal_and16.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/literal_and16.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/literal_and16.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/xor8.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/xor8.c"", ""-o"", "".build/u-cpu-finite-indices/host/xor8.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/xor8.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/xor8.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/xor8.bc"", ""-o"", "".build/u-cpu-finite-indices/host/xor8-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/xor8.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/xor8.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/xor8.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/unchecked_index.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/unchecked_index.c"", ""-o"", "".build/u-cpu-finite-indices/host/unchecked_index.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/unchecked_index.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/unchecked_index.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/unchecked_index.bc"", ""-o"", "".build/u-cpu-finite-indices/host/unchecked_index-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/unchecked_index.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/unchecked_index.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/unchecked_index.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/xor32.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/xor32.c"", ""-o"", "".build/u-cpu-finite-indices/host/xor32.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/xor32.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/xor32.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/xor32.bc"", ""-o"", "".build/u-cpu-finite-indices/host/xor32-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/xor32.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/xor32.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/xor32.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/add64.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/add64.c"", ""-o"", "".build/u-cpu-finite-indices/host/add64.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/add64.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/add64.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/add64.bc"", ""-o"", "".build/u-cpu-finite-indices/host/add64-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/add64.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/add64.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/add64.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/boolean_index.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/boolean_index.c"", ""-o"", "".build/u-cpu-finite-indices/host/boolean_index.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/boolean_index.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/boolean_index.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/boolean_index.bc"", ""-o"", "".build/u-cpu-finite-indices/host/boolean_index-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/boolean_index.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/boolean_index.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/boolean_index.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/logical_immediate.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/logical_immediate.c"", ""-o"", "".build/u-cpu-finite-indices/host/logical_immediate.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/logical_immediate.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/logical_immediate.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/logical_immediate.bc"", ""-o"", "".build/u-cpu-finite-indices/host/logical_immediate-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/logical_immediate.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/logical_immediate.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/logical_immediate.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,.length,40
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[0].case,inc32
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[0].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[0].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[0].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[0].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[1].case,dec32
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[1].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[1].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[1].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[1].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[2].case,add32
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[2].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[2].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[2].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[2].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[3].case,sub32
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[3].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[3].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[3].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[3].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[4].case,and32
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[4].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[4].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[4].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[4].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[5].case,or32
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[5].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[5].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[5].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[5].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[6].case,xor32
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[6].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[6].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[6].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[6].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[7].case,inc64
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[7].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[7].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[7].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[7].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[8].case,dec64
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[8].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[8].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[8].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[8].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[9].case,add64
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[9].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[9].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[9].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[9].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[10].case,sub64
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[10].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[10].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[10].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[10].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[11].case,and64
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[11].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[11].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[11].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[11].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[12].case,or64
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[12].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[12].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[12].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[12].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[13].case,xor64
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[13].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[13].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[13].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[13].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[14].case,and8
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[14].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[14].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[14].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[14].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[15].case,or8
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[15].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[15].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[15].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[15].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[16].case,xor8
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[16].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[16].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[16].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[16].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[17].case,and16
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[17].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[17].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[17].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[17].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[18].case,or16
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[18].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[18].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[18].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[18].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[19].case,xor16
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[19].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[19].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[19].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[19].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[20].case,zero
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[20].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[20].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[20].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[20].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[21].case,sign
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[21].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[21].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[21].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[21].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[22].case,wide_re
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[22].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[22].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[22].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[22].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[23].case,wide_e
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[23].source_sites,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[23].operations,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[23].expected,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[23].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[24].case,lock
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[24].source_sites,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[24].operations,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[24].expected,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[24].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[25].case,fs
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[25].source_sites,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[25].operations,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[25].expected,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[25].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[26].case,two_instructions
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[26].source_sites,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[26].operations,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[26].expected,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[26].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[27].case,carry
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[27].source_sites,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[27].operations,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[27].expected,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[27].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[28].case,boolean_index
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[28].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[28].operations,2
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[28].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[28].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[29].case,source_select
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[29].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[29].operations,2
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[29].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[29].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[30].case,nested_select
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[30].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[30].operations,3
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[30].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[30].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[31].case,nested_unknown
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[31].source_sites,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[31].operations,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[31].expected,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[31].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[32].case,nested_outside
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[32].source_sites,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[32].operations,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[32].expected,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[32].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[33].case,unchecked_index
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[33].source_sites,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[33].operations,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[33].expected,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[33].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[34].case,logical_zero
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[34].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[34].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[34].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[34].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[35].case,logical_sign
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[35].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[35].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[35].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[35].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[36].case,logical_immediate
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[36].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[36].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[36].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[36].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[37].case,logical_carry
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[37].source_sites,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[37].operations,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[37].expected,0
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[37].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[38].case,literal_and8
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[38].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[38].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[38].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[38].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[39].case,literal_and16
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[39].source_sites,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[39].operations,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[39].expected,1
+u-cpu-finite-indices-20261011/diagnostics/host/summary.json.gz,0,json,[39].llvm_verified,true
+u-cpu-finite-indices-20261011/diagnostics/host/sign.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/sign.c"", ""-o"", "".build/u-cpu-finite-indices/host/sign.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/sign.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/sign.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/sign.bc"", ""-o"", "".build/u-cpu-finite-indices/host/sign-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/sign.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/sign.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/sign.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/sub32.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/sub32.c"", ""-o"", "".build/u-cpu-finite-indices/host/sub32.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/sub32.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/sub32.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/sub32.bc"", ""-o"", "".build/u-cpu-finite-indices/host/sub32-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/sub32.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/sub32.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/sub32.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/zero.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/zero.c"", ""-o"", "".build/u-cpu-finite-indices/host/zero.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/zero.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/zero.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/zero.bc"", ""-o"", "".build/u-cpu-finite-indices/host/zero-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/zero.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/zero.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/zero.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/inc32.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/inc32.c"", ""-o"", "".build/u-cpu-finite-indices/host/inc32.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/inc32.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/inc32.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/inc32.bc"", ""-o"", "".build/u-cpu-finite-indices/host/inc32-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/inc32.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/inc32.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/inc32.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/two_instructions.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/two_instructions.c"", ""-o"", "".build/u-cpu-finite-indices/host/two_instructions.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/two_instructions.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/two_instructions.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/two_instructions.bc"", ""-o"", "".build/u-cpu-finite-indices/host/two_instructions-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/two_instructions.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/two_instructions.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/two_instructions.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/and64.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/and64.c"", ""-o"", "".build/u-cpu-finite-indices/host/and64.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/and64.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/and64.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/and64.bc"", ""-o"", "".build/u-cpu-finite-indices/host/and64-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/and64.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/and64.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/and64.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/dec64.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/dec64.c"", ""-o"", "".build/u-cpu-finite-indices/host/dec64.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/dec64.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/dec64.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/dec64.bc"", ""-o"", "".build/u-cpu-finite-indices/host/dec64-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/dec64.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/dec64.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/dec64.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/xor64.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/xor64.c"", ""-o"", "".build/u-cpu-finite-indices/host/xor64.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/xor64.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/xor64.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/xor64.bc"", ""-o"", "".build/u-cpu-finite-indices/host/xor64-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/xor64.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/xor64.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/xor64.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/dec32.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/dec32.c"", ""-o"", "".build/u-cpu-finite-indices/host/dec32.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/dec32.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/dec32.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/dec32.bc"", ""-o"", "".build/u-cpu-finite-indices/host/dec32-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/dec32.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/dec32.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/dec32.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/literal_and8.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/literal_and8.c"", ""-o"", "".build/u-cpu-finite-indices/host/literal_and8.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/literal_and8.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/literal_and8.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/literal_and8.bc"", ""-o"", "".build/u-cpu-finite-indices/host/literal_and8-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/literal_and8.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/literal_and8.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/literal_and8.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/nested_outside.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/nested_outside.c"", ""-o"", "".build/u-cpu-finite-indices/host/nested_outside.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/nested_outside.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/nested_outside.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/nested_outside.bc"", ""-o"", "".build/u-cpu-finite-indices/host/nested_outside-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/nested_outside.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/nested_outside.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/nested_outside.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/logical_carry.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/logical_carry.c"", ""-o"", "".build/u-cpu-finite-indices/host/logical_carry.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/logical_carry.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/logical_carry.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/logical_carry.bc"", ""-o"", "".build/u-cpu-finite-indices/host/logical_carry-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/logical_carry.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/logical_carry.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/logical_carry.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/or8.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/or8.c"", ""-o"", "".build/u-cpu-finite-indices/host/or8.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/or8.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/or8.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/or8.bc"", ""-o"", "".build/u-cpu-finite-indices/host/or8-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/or8.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/or8.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/or8.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/wide_e.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/wide_e.c"", ""-o"", "".build/u-cpu-finite-indices/host/wide_e.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/wide_e.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/wide_e.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/wide_e.bc"", ""-o"", "".build/u-cpu-finite-indices/host/wide_e-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/wide_e.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/wide_e.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/wide_e.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/carry.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/carry.c"", ""-o"", "".build/u-cpu-finite-indices/host/carry.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/carry.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/carry.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/carry.bc"", ""-o"", "".build/u-cpu-finite-indices/host/carry-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/carry.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/carry.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/carry.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/fs.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/fs.c"", ""-o"", "".build/u-cpu-finite-indices/host/fs.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/fs.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/fs.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/fs.bc"", ""-o"", "".build/u-cpu-finite-indices/host/fs-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/fs.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/fs.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/fs.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/and16.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/and16.c"", ""-o"", "".build/u-cpu-finite-indices/host/and16.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/and16.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/and16.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/and16.bc"", ""-o"", "".build/u-cpu-finite-indices/host/and16-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/and16.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/and16.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/and16.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/logical_zero.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/logical_zero.c"", ""-o"", "".build/u-cpu-finite-indices/host/logical_zero.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/logical_zero.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/logical_zero.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/logical_zero.bc"", ""-o"", "".build/u-cpu-finite-indices/host/logical_zero-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/logical_zero.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/logical_zero.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/logical_zero.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/sub64.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/sub64.c"", ""-o"", "".build/u-cpu-finite-indices/host/sub64.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/sub64.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/sub64.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/sub64.bc"", ""-o"", "".build/u-cpu-finite-indices/host/sub64-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/sub64.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/sub64.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/sub64.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/or64.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/or64.c"", ""-o"", "".build/u-cpu-finite-indices/host/or64.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/or64.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/or64.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/or64.bc"", ""-o"", "".build/u-cpu-finite-indices/host/or64-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/or64.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/or64.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/or64.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/or16.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/or16.c"", ""-o"", "".build/u-cpu-finite-indices/host/or16.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/or16.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/or16.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/or16.bc"", ""-o"", "".build/u-cpu-finite-indices/host/or16-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/or16.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/or16.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/or16.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/nested_select.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/nested_select.c"", ""-o"", "".build/u-cpu-finite-indices/host/nested_select.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/nested_select.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/nested_select.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/nested_select.bc"", ""-o"", "".build/u-cpu-finite-indices/host/nested_select-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/nested_select.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/nested_select.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/nested_select.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/xor16.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/xor16.c"", ""-o"", "".build/u-cpu-finite-indices/host/xor16.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/xor16.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/xor16.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/xor16.bc"", ""-o"", "".build/u-cpu-finite-indices/host/xor16-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/xor16.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/xor16.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/xor16.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/diagnostics/host/wide_re.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-cpu-finite-indices/host/wide_re.c"", ""-o"", "".build/u-cpu-finite-indices/host/wide_re.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/wide_re.log.gz,1,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/wide_re.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", "".build/u-cpu-finite-indices/host/wide_re.bc"", ""-o"", "".build/u-cpu-finite-indices/host/wide_re-lower.bc""], ""rc"": 0}"
+u-cpu-finite-indices-20261011/diagnostics/host/wide_re.log.gz,2,json_log_field,rc,0
+u-cpu-finite-indices-20261011/diagnostics/host/wide_re.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-finite-indices/rule-products/kop-bindings.so"","
+u-cpu-finite-indices-20261011/diagnostics/host/wide_re.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-cpu-finite-indices-20261011/first-native/execution.csv.gz,0,json,rows,1024
+u-cpu-finite-indices-20261011/first-native/execution.csv.gz,0,json,columns.length,5
+u-cpu-finite-indices-20261011/first-native/execution.csv.gz,0,json,columns[0],cpu
+u-cpu-finite-indices-20261011/first-native/execution.csv.gz,0,json,columns[1],case
+u-cpu-finite-indices-20261011/first-native/execution.csv.gz,0,json,columns[2],return
+u-cpu-finite-indices-20261011/first-native/execution.csv.gz,0,json,columns[3],errors
+u-cpu-finite-indices-20261011/first-native/execution.csv.gz,0,json,columns[4],object_bytes
+u-cpu-finite-indices-20261011/first-native/execution.csv.gz,0,json,malformed_rows,0
+u-cpu-finite-indices-20261011/first-native/execution.csv.gz,0,json,header_recognized,true
+u-cpu-finite-indices-20261011/first-native/execution.csv.gz,0,json,preface.length,0
+u-cpu-finite-indices-20261011/first-native/execution.csv.gz,0,json,schema_known,true
+u-cpu-finite-indices-20261011/first-native/execution.csv.gz,0,json,schema_source,named header
+u-cpu-finite-indices-20261011/first-native/execution.csv.gz,0,json,outcomes.length,0
+u-cpu-finite-indices-20261011/first-native/execution.csv.gz,0,json,small_rows.length,0
+u-cpu-finite-indices-20261011/bpf/execution.csv.gz,0,json,rows,1024
+u-cpu-finite-indices-20261011/bpf/execution.csv.gz,0,json,columns.length,5
+u-cpu-finite-indices-20261011/bpf/execution.csv.gz,0,json,columns[0],cpu
+u-cpu-finite-indices-20261011/bpf/execution.csv.gz,0,json,columns[1],case
+u-cpu-finite-indices-20261011/bpf/execution.csv.gz,0,json,columns[2],return
+u-cpu-finite-indices-20261011/bpf/execution.csv.gz,0,json,columns[3],errors
+u-cpu-finite-indices-20261011/bpf/execution.csv.gz,0,json,columns[4],object_bytes
+u-cpu-finite-indices-20261011/bpf/execution.csv.gz,0,json,malformed_rows,0
+u-cpu-finite-indices-20261011/bpf/execution.csv.gz,0,json,header_recognized,true
+u-cpu-finite-indices-20261011/bpf/execution.csv.gz,0,json,preface.length,0
+u-cpu-finite-indices-20261011/bpf/execution.csv.gz,0,json,schema_known,true
+u-cpu-finite-indices-20261011/bpf/execution.csv.gz,0,json,schema_source,named header
+u-cpu-finite-indices-20261011/bpf/execution.csv.gz,0,json,outcomes.length,0
+u-cpu-finite-indices-20261011/bpf/execution.csv.gz,0,json,small_rows.length,0
+u-cpu-finite-indices-20261011/first-bpf/execution.csv.gz,0,json,rows,1024
+u-cpu-finite-indices-20261011/first-bpf/execution.csv.gz,0,json,columns.length,5
+u-cpu-finite-indices-20261011/first-bpf/execution.csv.gz,0,json,columns[0],cpu
+u-cpu-finite-indices-20261011/first-bpf/execution.csv.gz,0,json,columns[1],case
+u-cpu-finite-indices-20261011/first-bpf/execution.csv.gz,0,json,columns[2],return
+u-cpu-finite-indices-20261011/first-bpf/execution.csv.gz,0,json,columns[3],errors
+u-cpu-finite-indices-20261011/first-bpf/execution.csv.gz,0,json,columns[4],object_bytes
+u-cpu-finite-indices-20261011/first-bpf/execution.csv.gz,0,json,malformed_rows,0
+u-cpu-finite-indices-20261011/first-bpf/execution.csv.gz,0,json,header_recognized,true
+u-cpu-finite-indices-20261011/first-bpf/execution.csv.gz,0,json,preface.length,0
+u-cpu-finite-indices-20261011/first-bpf/execution.csv.gz,0,json,schema_known,true
+u-cpu-finite-indices-20261011/first-bpf/execution.csv.gz,0,json,schema_source,named header
+u-cpu-finite-indices-20261011/first-bpf/execution.csv.gz,0,json,outcomes.length,0
+u-cpu-finite-indices-20261011/first-bpf/execution.csv.gz,0,json,small_rows.length,0
+u-cpu-finite-indices-20261011/artifacts/baseline-load.json.gz,0,json,stage,assembly-requirements
+u-cpu-finite-indices-20261011/artifacts/baseline-load.json.gz,0,json,diagnostic,"error: unlowered x86 assembly: segmented opcode=ADD64mr; typed CPU/context storage binding required in account_system_time at line 2161435572
+"
+u-cpu-finite-indices-20261011/artifacts/rule-load.json.gz,0,json,stage,compiled
+u-cpu-finite-indices-20261011/artifacts/rule-load.json.gz,0,json,diagnostic,
+u-cpu-finite-indices-20261011/artifacts/lower.json.gz,0,json,.length,2
+u-cpu-finite-indices-20261011/artifacts/lower.json.gz,0,json,[0].arm,baseline
+u-cpu-finite-indices-20261011/artifacts/lower.json.gz,0,json,[0].stage,assembly-requirements
+u-cpu-finite-indices-20261011/artifacts/lower.json.gz,0,json,[0].diagnostic,"error: unlowered x86 assembly: segmented opcode=ADD64mr; typed CPU/context storage binding required in account_system_time at line 2161435572
+"
+u-cpu-finite-indices-20261011/artifacts/lower.json.gz,0,json,[1].arm,rule
+u-cpu-finite-indices-20261011/artifacts/lower.json.gz,0,json,[1].stage,compiled
+u-cpu-finite-indices-20261011/artifacts/lower.json.gz,0,json,[1].diagnostic,
+u-cpu-finite-indices-20261011/artifacts/paired-baseline.json.gz,0,json,stage,assembly-requirements
+u-cpu-finite-indices-20261011/artifacts/paired-baseline.json.gz,0,json,diagnostic,"error: unlowered x86 assembly: segmented opcode=ADD64mr; typed CPU/context storage binding required in account_system_time at line 2161435572
+"
+u-cpu-finite-indices-20261011/artifacts/control-first/prepare.log.gz,2,observation,text,IMPLICIT_INTEGER_RESULT_ABI functions=0
+u-cpu-finite-indices-20261011/artifacts/control-first/prepare.log.gz,2,field,functions,0
+u-cpu-finite-indices-20261011/artifacts/control-first/prepare.log.gz,7,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+u-cpu-finite-indices-20261011/artifacts/control-first/prepare.log.gz,7,field,functions,0
+u-cpu-finite-indices-20261011/artifacts/control/prepare.log.gz,2,observation,text,IMPLICIT_INTEGER_RESULT_ABI functions=0
+u-cpu-finite-indices-20261011/artifacts/control/prepare.log.gz,2,field,functions,0
+u-cpu-finite-indices-20261011/artifacts/control/prepare.log.gz,7,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+u-cpu-finite-indices-20261011/artifacts/control/prepare.log.gz,7,field,functions,0
+u-cpu-finite-indices-20261011/native/execution.csv.gz,0,json,rows,1024
+u-cpu-finite-indices-20261011/native/execution.csv.gz,0,json,columns.length,5
+u-cpu-finite-indices-20261011/native/execution.csv.gz,0,json,columns[0],cpu
+u-cpu-finite-indices-20261011/native/execution.csv.gz,0,json,columns[1],case
+u-cpu-finite-indices-20261011/native/execution.csv.gz,0,json,columns[2],return
+u-cpu-finite-indices-20261011/native/execution.csv.gz,0,json,columns[3],errors
+u-cpu-finite-indices-20261011/native/execution.csv.gz,0,json,columns[4],object_bytes
+u-cpu-finite-indices-20261011/native/execution.csv.gz,0,json,malformed_rows,0
+u-cpu-finite-indices-20261011/native/execution.csv.gz,0,json,header_recognized,true
+u-cpu-finite-indices-20261011/native/execution.csv.gz,0,json,preface.length,0
+u-cpu-finite-indices-20261011/native/execution.csv.gz,0,json,schema_known,true
+u-cpu-finite-indices-20261011/native/execution.csv.gz,0,json,schema_source,named header
+u-cpu-finite-indices-20261011/native/execution.csv.gz,0,json,outcomes.length,0
+u-cpu-finite-indices-20261011/native/execution.csv.gz,0,json,small_rows.length,0
+u-cpu-finite-indices-20261011:artifact-counts,0,json,regular_files,377
+u-cpu-finite-indices-20261011:artifact-counts,0,json,member_bytes,9551435
+u-cpu-finite-indices-20261011:artifact-counts,0,json,extensions..gz,377
