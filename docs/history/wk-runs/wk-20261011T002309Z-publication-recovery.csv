@@ -11,3 +11,8 @@ audited originals,closure_complete,2737,functions,whole-run-audit.json.gz
 audited original and auxiliary loads,cached_load_records,14354,functions,whole-run-audit.json.gz
 interrupted original process,elapsed_seconds,5689.595803749748,seconds,cache-metrics.json.gz
 interrupted original process,complete,False,boolean,cache-metrics.json.gz
+separate publication recovery,publication_retirement_seconds,88.57447201479226,seconds,publication-recovery/publication-retirement.json.gz
+separate publication recovery,recovery_compiler_calls,0,calls,publication-recovery/publication-retirement.json.gz
+separate publication recovery,recovery_KVM_calls,0,calls,publication-recovery/publication-retirement.json.gz
+separate publication recovery,latest_audited_full_raw_roots,2,directories,publication-recovery/publication-retirement.json.gz
+separate publication recovery,removed_generated_roots,3,directories,publication-recovery/publication-retirement.json.gz
