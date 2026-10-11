@@ -32,12 +32,63 @@ class CompileResults:
                              argv=['-mtriple=bpf', '-mcpu=v3', '-filetype=obj']))
         self.prefixes = [key(dict(pipeline=pipeline[:n], context=self.cache.context))
                          for n in range(1, len(pipeline)+1)]
+        self.checkpoint = next((n for n, (stage, _, _) in enumerate(self.stages)
+                                if stage == 'memory-lowering'), None)
+
+    def stable(self):
+        return all(self.cache.file(path) == identity
+                   for path, identity in self.dependencies.items())
+
+    def prefix_identity(self, input_hash):
+        return key(dict(kind='function-lowering-prefix', input=input_hash,
+                        pipeline=self.prefixes[self.checkpoint]))
+
+    def capture_prefix(self, input_hash, logdir):
+        """Save the actual successful prefix before deferred outputs are released."""
+        def completed(stage, output):
+            if self.checkpoint is None or stage != self.stages[self.checkpoint][0]:
+                return
+            if not self.stable():
+                return
+            logs = {name+'.gz': (logdir/(name+'.gz')).read_bytes()
+                    for name, _, _ in self.stages[:self.checkpoint+1]}
+            if any(json.loads(gzip.decompress(data).split(b'\n', 1)[0])['rc']
+                   for data in logs.values()):
+                return
+            self.cache.put(self.prefix_identity(input_hash),
+                           dict(kind='function-lowering-prefix',
+                                outputs=dict(unit=self.cache.file(output)),
+                                origin=str(self.cache.run)), logs)
+            self.cache.count('function_prefix_saved', False)
+        return completed
+
+    def resume(self, input_hash, work, logdir):
+        if self.checkpoint is None or not self.stable():
+            return None
+        saved = self.cache.read(self.prefix_identity(input_hash))
+        if saved is None:
+            self.cache.count('function_prefix', False)
+            return None
+        record, logs = saved
+        try:
+            data = self.cache.read_blob(record['outputs']['unit'])
+        except (InvalidBlob, FileNotFoundError):
+            self.cache.count('function_prefix_invalid', False)
+            return None
+        for name, body in logs.items():
+            target = logdir/name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(body)
+        source = work/(self.stages[self.checkpoint][0]+'.bc')
+        self.cache.defer(source, record['outputs']['unit'], data)
+        self.cache.count('function_prefix', True)
+        return source, self.stages[self.checkpoint+1:]
 
     def identity(self, input_hash, prefix):
         return key(dict(kind='function-compilation', input=input_hash, pipeline=prefix))
 
     def restore(self, input_hash, index, function, result):
-        if any(self.cache.file(path) != identity for path, identity in self.dependencies.items()):
+        if not self.stable():
             self.cache.count('function_result', False)
             return None
         # A failure uses only the passes reached before it. Changes to later
@@ -87,7 +138,7 @@ class CompileResults:
             return False
         # Do not publish a mixed result if a binary/settings file changed
         # during compilation. The ordinary stage caches enforce this too.
-        if any(self.cache.file(path) != identity for path, identity in self.dependencies.items()):
+        if not self.stable():
             return False
         outputs = {}
         if row['compiled']:

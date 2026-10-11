@@ -320,11 +320,11 @@ def stages(build, source, work):
     ]
 
 
-def lower(build, source, work, logdir):
-    planned = stages(build, source, work)
+def lower(build, source, work, logdir, planned=None, stage_complete=None):
+    if planned is None: planned = stages(build, source, work)
     intermediates = [work/(name+'.bc') for name, _, _ in planned]
     try:
-        result = lower_stages(build, source, work, logdir, planned)
+        result = lower_stages(build, source, work, logdir, planned, stage_complete)
         if CACHE is not None and result[2] is not None:
             # These are consumed by the existing compilation/preparation
             # callers. Earlier cache hits need only their validated hashes.
@@ -333,10 +333,10 @@ def lower(build, source, work, logdir):
         return result
     finally:
         if CACHE is not None:
-            CACHE.discard_deferred([*intermediates, work/'program.o'])
+            CACHE.discard_deferred([source, *intermediates, work/'program.o'])
 
 
-def lower_stages(build, source, work, logdir, planned):
+def lower_stages(build, source, work, logdir, planned, stage_complete=None):
     current = source
     for stage, plugins, passes in planned:
         output = work/(stage+'.bc')
@@ -345,6 +345,7 @@ def lower_stages(build, source, work, logdir, planned):
             '-passes='+passes, current, '-o', output], logdir/(stage+'.gz'),
             {'unit':current}, {'unit':output}, environment(), defer_outputs=True)
         if rc: return stage, text, None
+        if stage_complete is not None: stage_complete(stage, output)
         current = output
     output = work/'program.o'
     rc, text = cached_command('lower/codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', current,
@@ -398,9 +399,15 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
             row = outcomes.restore(input_hash,index,names[index],run) if outcomes is not None else None
             if row is None:
                 folder.mkdir(exist_ok=True); created_folder = True
-                if extracted_bytes is not None:
+                resumed = outcomes.resume(input_hash, folder, logdir) if outcomes is not None else None
+                if resumed is None and extracted_bytes is not None:
                     source.write_bytes(extracted_bytes); created_source = True
-                stage, text, obj = lower(build, source, folder, logdir)
+                if outcomes is not None and outcomes.checkpoint is not None:
+                    actual_source, planned = resumed if resumed is not None else (source, outcomes.stages)
+                    stage, text, obj = lower(build, actual_source, folder, logdir, planned,
+                                            outcomes.capture_prefix(input_hash, logdir))
+                else:
+                    stage, text, obj = lower(build, source, folder, logdir)
                 row = dict(id=index, function=names[index], compiled=bool(obj), compiler_stage=stage,
                            compiler_message=message(text), instructions=None, admitted=False, verification='pending',
                            shared_state_external=True)
