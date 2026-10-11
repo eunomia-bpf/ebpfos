@@ -1,0 +1,81 @@
+"""Stateless classification of retained verifier diagnostics; no load policy."""
+import re
+
+
+def message(text):
+    lines = text.splitlines()
+    for line in lines:
+        if re.search(r'(?:^|\s)(?:LLVM ERROR:|error:)|BATCH_TIMEOUT|Cannot select|unsupported|too many args', line, re.I):
+            return line.strip()[:1000]
+    return next((l.strip()[:1000] for l in reversed(lines) if l.strip()), '')
+
+
+def classify(text):
+    # Measurement names identify bodies, not the kind of verifier error.
+    # Their __wk_btf_ prefix previously turned unrelated call errors into
+    # BTF-metadata failures solely because a function name was printed.
+    text = re.sub(r'__wk_btf_[0-9a-f]+', '<function>', text)
+    if re.search(r'^pointer store: field authority\b', text, re.I):
+        return 'field_authority'
+    if text.startswith('no terminating verifier diagnostic'):
+        return 'no_diagnostic_store' if 'memory store' in text else 'no_diagnostic'
+    if re.search(r"^libbpf:.*bad (?:call|map) relo.*in section '",text,re.I):
+        return 'elf_section'
+    if re.search(r'^libbpf:.*unrecognized extern section\b',text,re.I): return 'elf_section'
+    if re.search(r'^libbpf:.*(?:find BTF for extern|bad .*relo|undefined symbol|failed to resolve)',text,re.I):
+        return 'unresolved_symbol'
+    if re.search(r'unknown opcode (?:0x)?8d\b',text,re.I): return 'unresolved_indirect_call'
+    if re.search(r'kfunc btf_id \d+ is not registered as a KOperation',text,re.I):
+        return 'koperation_registration'
+    for pattern, category in [
+        ('map is exclusively owned by another BPF program', 'map_ownership'),
+        (r'\bR\d+ !read_ok\b', 'register_initialization'),
+        ('invalid mem access|pointer arithmetic.*prohibited|bitwise operator.*pointer prohibited', 'pointer_provenance'), ('invalid access to|access beyond', 'memory_bounds'),
+        ('unbounded|min value is negative|max value is outside|out of bounds', 'offset_bounds'),
+        ('infinite loop|back-edge|loop is not bounded', 'loop_bound'),
+        ('too large|too many|too complex|complexity|processed.*limit', 'verifier_limit'),
+        ('return value not void or scalar|At subprogram exit.*not a scalar', 'return_abi'),
+        ('arg#|argument|Caller passes invalid args|prototype|return type|btf.*func', 'btf_prototype'),
+        ('unreleased|reference|ref_obj', 'ownership'), ('lock', 'lock_state'),
+        ('subprog|call stack|call depth|recursive', 'call_structure'),
+        ('extern|relo|resolve|undefined symbol', 'unresolved_symbol'), (r'\bBTF\b', 'btf_metadata'),
+        ('stack', 'stack'), ('invalid.*insn|unknown opcode', 'instruction'),
+    ]:
+        if re.search(pattern, text, re.I): return category
+    return 'other'
+
+
+def verifier_failure(text):
+    """Find the terminating diagnostic, before verifier statistics."""
+    lines = text.splitlines()
+    # BTF setup can print a failed optional argument description and still
+    # continue verification. Static-call argument tags do this too. A later
+    # instruction proves that such a diagnostic did not terminate the load.
+    last_instruction_line = -1
+    last_instruction = None
+    # Limits can leave millions of instruction/state lines. Only the final
+    # instruction and the diagnostic tail determine this result.
+    for n in range(len(lines) - 1, -1, -1):
+        if match := re.match(r'^\s*(\d+): \([0-9a-f]+\)', lines[n]):
+            last_instruction_line = n
+            last_instruction = int(match[1])
+            break
+    pattern = re.compile(r"invalid mem access|invalid access to|access beyond|type=.*expected=|invalid bpf_context|"
+        r"not allowed|prohibited|unsupported|unreleased reference|recursive call|infinite loop|back-edge|"
+        r"too (?:many|large|complex)|out of bounds|not a scalar|exceeds|unbounded|must be|expected.*(?:type|pointer)|"
+        r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid|"
+        r"pointer store:|map is exclusively owned by another BPF program|"
+        r"kfunc btf_id \d+ is not registered as a KOperation|"
+        r"bad relo|undefined symbol|failed to (?:resolve|find BTF)|not supported|do not support|"
+        r"return value not void or scalar|\bR\d+ !read_ok\b|invalid|cannot", re.I)
+    for line in lines[last_instruction_line + 1:]:
+        if line.lstrip().startswith((';', 'libbpf: elf: skipping')): continue
+        if pattern.search(line) and not re.match(r'^\s*\d+:', line):
+            return line.strip(), last_instruction
+    if last_instruction_line >= 0:
+        opcode = re.match(r'^\s*\d+: \(([0-9a-f]+)\)',lines[last_instruction_line])
+        kind = 'memory store' if opcode and int(opcode[1],16) & 7 in {2,3} else 'instruction'
+        return 'no terminating verifier diagnostic (last instruction: '+kind+')', last_instruction
+    return message(text), None
+
+

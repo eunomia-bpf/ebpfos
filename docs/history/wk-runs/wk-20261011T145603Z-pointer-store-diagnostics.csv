@@ -1,0 +1,25 @@
+scope,metric,value,raw_source
+U source global,before_message,no terminating verifier diagnostic (last instruction: memory store),actual-source.verifier.gz
+U source global,before_class,no_diagnostic_store,actual-source.verifier.gz
+U source global,after_message,pointer store: field authority missing for func#1 type=23361 off=142000 size=8,actual-source.verifier.gz
+U source global,after_class,field_authority,actual-source.verifier.gz
+U source global,instruction,48,actual-source.verifier.gz
+U source global,owner,U,actual-source.verifier.gz
+U missing authority control,before_message,no terminating verifier diagnostic (last instruction: memory store),actual-missing-authority.verifier.gz
+U missing authority control,before_class,no_diagnostic_store,actual-missing-authority.verifier.gz
+U missing authority control,after_message,pointer store: field authority missing for func#0 type=23361 off=142012 size=4,actual-missing-authority.verifier.gz
+U missing authority control,after_class,field_authority,actual-missing-authority.verifier.gz
+U missing authority control,instruction,9,actual-missing-authority.verifier.gz
+U missing authority control,owner,U,actual-missing-authority.verifier.gz
+host tests before,failures,3,host-tests-before.log.gz
+host tests before,passed,1,host-tests-before.log.gz
+host tests before,tests,4,host-tests-before.log.gz
+host tests before,seconds,0.006,host-tests-before.log.gz
+host tests focused,failures,0,host-tests-focused.log.gz
+host tests focused,passed,4,host-tests-focused.log.gz
+host tests focused,tests,4,host-tests-focused.log.gz
+host tests focused,seconds,0.005,host-tests-focused.log.gz
+host tests full,failures,0,host-tests-full.log.gz
+host tests full,passed,217,host-tests-full.log.gz
+host tests full,tests,217,host-tests-full.log.gz
+host tests full,seconds,3.254,host-tests-full.log.gz

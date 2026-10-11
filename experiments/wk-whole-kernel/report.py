@@ -45,7 +45,15 @@ def rerun_command(identity):
 
 def refresh_failure_diagnostics(run, rows):
     """Reparse saved load logs so a report never keeps an older parser's error."""
-    from run import apply_verdict, completed_load_records
+    # A reloaded reporter can still see an older imported runner while the
+    # CLI retains its frozen snapshot. Refresh just the pure diagnostic API;
+    # apply_verdict and named-body collection resolve these runner globals.
+    import importlib
+    import run as runner
+    diagnostics = importlib.reload(importlib.import_module('verifier_diagnostics'))
+    runner.classify = diagnostics.classify
+    runner.verifier_failure = diagnostics.verifier_failure
+    apply_verdict, completed_load_records = runner.apply_verdict, runner.completed_load_records
     from subprograms import configure_names
     path = run/'function-debug-names.tsv.gz'
     if path.exists():
@@ -172,7 +180,7 @@ def owner(cause, candidates):
     if category == 'assembly_decode': return 'P'
     if category == 'assembly_abi': return 'V'
     if category in {'batch_process','batch_timeout'}: return 'WK'
-    if category == 'no_diagnostic_store': return 'U'
+    if category in {'no_diagnostic_store', 'field_authority'}: return 'U'
     if category == 'koperation_registration': return 'U'
     if 'Named registers not implemented for this target' in cause: return 'P'
     if 'unimplemented opcode' in cause or 'unsupported LLVM opcode' in cause: return 'U'
