@@ -1,8 +1,8 @@
 # Retained result records
 
-Inventory updated 2026-10-11T02:53:25.602201+00:00. 3211 entries.
+Inventory updated 2026-10-11T02:53:31.866856+00:00. 3211 entries.
 
-Recorded retained storage: 24,935,890,944 allocated bytes (23.223 GiB). Raw storage freed and recorded in this inventory: 65,524,797,440 allocated bytes (61.025 GiB).
+Recorded retained storage: 24,939,806,720 allocated bytes (23.227 GiB). Raw storage freed and recorded in this inventory: 65,524,797,440 allocated bytes (61.025 GiB).
 
 Coverage and remaining evidence limits: [review](REVIEW.md), [totals](review.csv).
 
@@ -3215,9 +3215,9 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | wk-prep-folders-20261011T013000Z | 17,285,120 | 2026-10-11T01:30:00Z | WK: wk-prep-folders-20261011T013000Z | [wk-prep-folders-20261011T013000Z.md](../../../docs/history/data/wk-prep-folders-20261011T013000Z.md) | [wk-prep-folders-20261011T013000Z.001.csv](../../../docs/history/data/wk-prep-folders-20261011T013000Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-20261011T020435Z | 8,888,320 | 2026-10-11T02:04:35Z | WK: wk-20261011T020435Z | [wk-20261011T020435Z.md](../../../docs/history/data/wk-20261011T020435Z.md) | [wk-20261011T020435Z.001.csv](../../../docs/history/data/wk-20261011T020435Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-history | 2,708,893,696 | 2026-10-11T02:05:02.976654+00:00 | WK: wk-history | [wk-history.md](../../../docs/history/data/wk-history.md) | [wk-history.001.csv](../../../docs/history/data/wk-history.001.csv) | retained WK (excluded from cleanup) (further review retained) |
-| wk-20261011T020934Z | 5,259,972,608 | 2026-10-11T02:09:34Z | WK: wk-20261011T020934Z | [wk-20261011T020934Z.md](../../../docs/history/data/wk-20261011T020934Z.md) | [wk-20261011T020934Z.001.csv](../../../docs/history/data/wk-20261011T020934Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
+| wk-20261011T020934Z | 5,263,007,744 | 2026-10-11T02:09:34Z | WK: wk-20261011T020934Z | [wk-20261011T020934Z.md](../../../docs/history/data/wk-20261011T020934Z.md) | [wk-20261011T020934Z.001.csv](../../../docs/history/data/wk-20261011T020934Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-inventory-cache-20261011T021526Z | 1,269,760 | 2026-10-11T02:15:26Z | WK: wk-inventory-cache-20261011T021526Z | [wk-inventory-cache-20261011T021526Z.md](../../../docs/history/data/wk-inventory-cache-20261011T021526Z.md) | [wk-inventory-cache-20261011T021526Z.001.csv](../../../docs/history/data/wk-inventory-cache-20261011T021526Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-source-names-cache-20261011T022928Z | 1,056,768 | 2026-10-11T02:29:28Z | WK: wk-source-names-cache-20261011T022928Z | [wk-source-names-cache-20261011T022928Z.md](../../../docs/history/data/wk-source-names-cache-20261011T022928Z.md) | [wk-source-names-cache-20261011T022928Z.001.csv](../../../docs/history/data/wk-source-names-cache-20261011T022928Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-guest-refresh-20261011T023615Z | 45,056 | 2026-10-11T02:36:15Z | WK: wk-guest-refresh-20261011T023615Z | [wk-guest-refresh-20261011T023615Z.md](../../../docs/history/data/wk-guest-refresh-20261011T023615Z.md) | [wk-guest-refresh-20261011T023615Z.001.csv](../../../docs/history/data/wk-guest-refresh-20261011T023615Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
-| wk-cache | 3,285,934,080 | 2026-10-11T02:37:16.747850+00:00 | WK: wk-cache | [wk-cache.md](../../../docs/history/data/wk-cache.md) | [wk-cache.001.csv](../../../docs/history/data/wk-cache.001.csv) | retained WK (excluded from cleanup) (further review retained) |
+| wk-cache | 3,286,814,720 | 2026-10-11T02:37:16.747850+00:00 | WK: wk-cache | [wk-cache.md](../../../docs/history/data/wk-cache.md) | [wk-cache.001.csv](../../../docs/history/data/wk-cache.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-typed-store-image-675d31bd1 | 5,054,464 | 2026-10-11T02:49:44.708238+00:00 | WK: wk-typed-store-image-675d31bd1 | [wk-typed-store-image-675d31bd1.md](../../../docs/history/data/wk-typed-store-image-675d31bd1.md) | [wk-typed-store-image-675d31bd1.001.csv](../../../docs/history/data/wk-typed-store-image-675d31bd1.001.csv) | retained WK (excluded from cleanup) (further review retained) |
