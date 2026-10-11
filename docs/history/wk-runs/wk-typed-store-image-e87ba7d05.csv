@@ -86,3 +86,14 @@ kernel-ref/attempted_rc,128,kernel-ref-readback.json.gz
 kernel-ref/attempted_ref,"""origin/main""",kernel-ref-readback.json.gz
 kernel-ref/pin,"""e87ba7d05ee5abef69ca792f3fc2f0c737dc11ec""",kernel-ref-readback.json.gz
 kernel-ref/scope,"""host correction of wrong parent-name submodule ancestry lookup; no kernel or parent-gitlink changes""",kernel-ref-readback.json.gz
+retirement/scope,"""retired published committed source and Kbuild intermediates only; final queued image/configuration retained""",retirement.json.gz
+retirement/publication_commit,"""0fb9d8bdc""",retirement.json.gz
+retirement/source_regular_files,93679,retirement.json.gz
+retirement/source_bytes,1586530109,retirement.json.gz
+retirement/image_intermediate_regular_files,4250,retirement.json.gz
+retirement/image_intermediate_bytes,592294027,retirement.json.gz
+retirement/image_intermediate_symlinks,2,retirement.json.gz
+retirement/retained_hashes,"{""/workspaces/repository/.build/wk-typed-store-e87ba7d05/image/.config"": ""758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906"", ""/workspaces/repository/.build/wk-typed-store-e87ba7d05/image/arch/x86/boot/bzImage"": ""e41a58eeb4613604f9198afe844fa68851868b0ca74dcc48be47ae606e904486"", ""/workspaces/repository/.build/wk-typed-store-e87ba7d05/image/vmlinux"": ""f31092d9fcf8686597939bbd0bced1f86f543eda2913d2debf5df441a9549e84""}",retirement.json.gz
+retirement/canonical_assets_copied,false,retirement.json.gz
+retirement/active_baseline_build_untouched,true,retirement.json.gz
+retirement/observed_unix,1791700041.6246789,retirement.json.gz
