@@ -1,0 +1,477 @@
+scope,function,metric,previous,current,owner,detail
+whole image,wk-20261011T020934Z,compiled,14198,15578,WK,original IR bodies; no per-rule attribution
+whole image,wk-20261011T020934Z,admitted,2958,2545,WK,original IR bodies; no per-rule attribution
+whole image,wk-20261011T020934Z,closure_complete,2737,2398,WK,original IR bodies; no per-rule attribution
+lost admission,rdinit_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,init_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,rootwait_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,root_dev_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,root_delay_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,root_data_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,fs_names_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,retain_initrd_param,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,initramfs_async_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,error,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,do_start,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,do_skip,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,in_gate_area,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,in_gate_area_no_mm,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,is_x86_event,own_body_admitted,1,0,V,pointer_provenance: # invalid mem access '<symbol>'
+lost admission,amd_pmu_addr_offset,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,get_ibs_caps,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,get_ibs_op_count,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,ibs_op_rmtsocket_is_visible,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,ibs_op_strmst_is_visible,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,ibs_op_dtlb_pgsize_is_visible,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,ibs_op_ldlat_is_visible,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,zen4_ibs_extensions_is_visible,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cnt_ctl_is_visible,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,ibs_fetch_lat_is_visible,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,intel_pmu_is_acr_group,own_body_admitted,1,0,V,pointer_provenance: # invalid mem access '<symbol>'
+lost admission,intel_pmu_event_map,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,intel_pmu_aux_output_match,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,intel_pmu_pebs_data_source_nhm,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,intel_pmu_pebs_data_source_skl,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,intel_pmu_pebs_data_source_grt,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,intel_pmu_pebs_data_source_cmt,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,grt_latency_data,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cmt_latency_data,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,lnl_latency_data,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,arl_h_latency_data,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,nvl_latency_data,own_body_admitted,1,0,V,pointer_provenance: # invalid mem access 'mem_or_null'
+lost admission,lbr_from_signext_quirk_wr,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,intel_pmu_lbr_init_nhm,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,intel_pmu_lbr_init_snb,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,intel_pmu_lbr_init_knl,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,intel_pmu_lbr_init,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,p4_pmu_event_map,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,pt_event_addr_filters_validate,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,intel_pt_validate_hw_cap,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,is_intel_pt_event,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,zhaoxin_pmu_event_map,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,copy_bootdata,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,strict_sas_size,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,get_sigframe_size,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,stop_nmi,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,restart_nmi,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,legacy_pic_pcat_compat,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,setup_noreplace_smp,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,debug_alt,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,tsc_early_khz_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,check_tsc_unstable,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,tsc_read_refs,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,unsynchronized_tsc,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,fpu__exception_code,own_body_admitted,1,0,V,pointer_provenance: # invalid mem access '<symbol>'
+lost admission,cpu_has_xfeatures,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,compare_xstate_offsets,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cache_ap_offline,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,set_cache_aps_delayed_init,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,get_cache_aps_delayed_init,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,tsx_async_abort_parse_cmdline,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,srbds_parse_cmdline,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,rfds_parse_cmdline,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,nossb_parse_cmdline,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,nospectre_v2_parse_cmdline,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,mmio_stale_data_parse_cmdline,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,mds_cmdline,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,gds_parse_cmdline,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,gds_ucode_mitigated,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,arch_prctl_spec_ctrl_get,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,spectre_v2_user_select_mitigation,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,taa_select_mitigation,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,mmio_select_mitigation,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,rfds_select_mitigation,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,rfds_apply_mitigation,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,tsa_apply_mitigation,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,arch_set_max_freq_ratio,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,arch_scale_cpu_capacity,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,setup_possible_cpus,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,topology_reset_possible_cpus_up,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,ring3mwait_disable,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,amd_get_dr_addr_mask,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,verify_equivalence_table,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,reserve_perfctr_nmi,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,reserve_evntsel_nmi,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,release_perfctr_nmi,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,release_evntsel_nmi,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,parse_acpi,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,nonmi_ipi_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cpu_init_udelay,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,smp_set_init_udelay,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,arch_thaw_secondary_cpus_begin,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,parse_alloc_mptable_opt,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,get_MP_intsrc_index,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,parse_nolapic_timer,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,parse_disable_apic_timer,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,apic_needs_pit,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,apic_is_clustered_box,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,apic_ipi_shorthand,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,apic_smt_update,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,setup_show_lapic,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,disable_timer_pin_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,find_irq_entry,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,mpc_ioapic_id,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,mpc_ioapic_addr,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,mp_find_ioapic_pin,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,ioapic_zap_locks,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,arch_dynirq_lower_bound,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,ftrace_call_replace,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,is_hpet_enabled,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,hpet_readl,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cachemode2protval,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,x86_has_pat_wp,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,pgprot2cachemode,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,set_memory_block_size_order,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,vmemmap_populate_print_last,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,is_early_ioremap_ptep,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,mm_free_global_asid,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,pgprot_writethrough,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,pgprot_writecombine,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,pat_get_cache_mode,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,coredump_filter_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,test_taint,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,get_taint,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,oops_may_print,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,parallel_bringup_parse_param,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cpu_smt_set_num_threads,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,open_softirq,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,iomem_get_mapping,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,get_work_pool,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,llc_count_cores,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,__ns_tree_gen_id,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,hw_protection_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,hw_protection_action_parse,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,kernel_can_power_off,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cpus_equal_capacity,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,sched_init_granularity,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,sched_update_scaling,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,rq_online_fair,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,rq_offline_fair,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,update_max_interval,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,__checkparam_dl,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cpu_idle_poll_ctrl,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,housekeeping_enabled,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,sched_clock_stable,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,wait_bit_init,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,set_sched_topology,own_body_admitted,1,0,V,btf_metadata: libbpf: Error loading vmlinux BTF: -ESRCH
+lost admission,cpu_latency_qos_request_active,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cpu_latency_qos_limit,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,console_msg_format_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,is_console_locked,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,console_verbose,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,__printk_cpu_sync_put,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,printk_percpu_data_ready,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,log_buf_addr_get,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,log_buf_len_get,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,add_preferred_console,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,printk_force_console_enter,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,printk_force_console_exit,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,is_printk_force_console,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+core hub,_prb_read_valid,compiled,,0,U,assembly: typed CPU/context storage binding required
+lost admission,irq_set_nr_irqs,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,irq_get_nr_irqs,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,irq_set_default_domain,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,irq_get_default_domain,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,rcu_unexpedite_gp,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,rcu_inkernel_boot_has_ended,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,rcu_gp_is_expedited,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,rcu_expedite_gp,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,rcu_end_inkernel_boot,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,rcu_gpnum_ovf,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,rcu_set_gpwrap_lag,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,rcu_gp_slow_unregister,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,rcu_gp_slow_register,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,rcu_get_gp_kthreads_prio,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,__initstub__kmod_tree__840_1121_rcu_sysrq_initearly,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,dma_vmap_noncontiguous,own_body_admitted,1,0,V,pointer_provenance: # invalid mem access '<symbol>'
+lost admission,round_up_default_nslabs,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,swiotlb_size_or_default,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,is_swiotlb_allocated,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,default_swiotlb_base,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,default_swiotlb_limit,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,timekeeping_clocksource_has_base,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,ktime_mono_to_any,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,ktime_get_seconds,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,ktime_get_real_seconds,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,getboottime64,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,tk_set_wall_to_mono,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,tk_xtime_add,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,__ktime_get_real_seconds,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,ktime_get_ntp_seconds,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,ntp_tick_adj_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,ntp_clear,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,ntp_tick_length,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,ntp_get_next_leap,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,ntp_adjtimex,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,clocksource_touch_watchdog,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,tick_init,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,tick_is_broadcast_device,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,__tick_broadcast_oneshot_control,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,tick_broadcast_init,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,request_dma,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,trace_clock_counter,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,set_graph_notrace_function,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,set_graph_function,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,set_ftrace_notrace,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,set_ftrace_filter,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,ftrace_ops_test,own_body_admitted,1,0,V,pointer_provenance: # invalid mem access '<symbol>'
+lost admission,ftrace_is_dead,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,stop_trace_on_warning,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,set_tracepoint_printk_stop,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,set_tracepoint_printk,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,set_traceoff_after_boot,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,set_trace_boot_options,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,set_trace_boot_clock,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,set_cmdline_ftrace,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,set_buf_size,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,tracing_is_on,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,ftrace_dump_on_oops_enabled,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,trace_set_ring_buffer_expanded,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,tracing_is_enabled,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,is_tracing_stopped,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,trace_total_entries_cpu,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,trace_total_entries,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,tracing_init_dentry,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,trace_printk_control,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,trace_find_tgid,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,saved_tgids_start,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,saved_tgids_next,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,pause_named_trigger,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,unpause_named_trigger,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,trace_probe_log_clear,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,trace_probe_log_set_index,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,bpf_prog_ksym_find,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,bpf_jit_uncharge_modmem,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,bpf_insn_is_indirect_target,own_body_admitted,1,0,V,pointer_provenance: # invalid mem access '<symbol>'
+lost admission,bpf_prog_load_check_attach,own_body_admitted,1,0,V,other: # pointer |= pointer prohibited
+lost admission,syscall_prog_is_valid_access,own_body_admitted,1,0,V,pointer_provenance: # invalid mem access '<symbol>'
+lost admission,bpf_dynptr_from_skb_rdonly,own_body_admitted,1,0,V,btf_prototype: arg## has invalid combination of tags
+lost admission,check_css_task_iter_allowlist,own_body_admitted,1,0,V,pointer_provenance: # invalid mem access '<symbol>'
+lost admission,bpf_ktime_get_coarse_ns,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,array_map_check_btf,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,bloom_map_check_btf,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,__initstub__kmod_states__536_667_unbound_reg_init7,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,__initstub__kmod_trampoline__545_1424_init_trampolines7,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,bpf_attach_type_to_tramp,own_body_admitted,1,0,V,pointer_provenance: # invalid mem access '<symbol>'
+lost admission,btf_type_is_void,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,btf_member_is_reg_int,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,btf_type_nosize_or_null,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,bp_constraints_is_locked,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+core hub,copy_from_kernel_nofault,compiled,,0,V,assembly: function reads incoming state not bound by its caller ABI: unbound.register.8
+lost admission,vm_commit_limit,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,__initstub__kmod_vmstat__471_2231_vmstat_late_init7,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,memmap_boot_pages_add,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,memmap_pages_add,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,early_init_on_free,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,early_init_on_alloc,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,early_check_pages,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cmdline_parse_movablecore,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cmdline_parse_kernelcore,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,calculate_node_totalpages,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,free_area_init_core,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,zone_spanned_pages_in_node,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,adjust_zone_range_for_zone_movable,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,mem_debugging_and_hardening_init,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,__initstub__kmod_percpu__565_3388_percpu_enable_async4,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,pcpu_nr_pages,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,setup_slab_nomerge,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,setup_slab_merge,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,slab_unmergeable,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,slab_args_unmergeable,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,workingset_eviction,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,set_nohugevmalloc,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,set_nohugeiomap,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,should_skip_region,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,memblock_has_mirror,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,memblock_set_current_limit,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,memblock_allow_resize,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,reset_all_zones_managed_pages,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,setup_slub_min_order,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,setup_slub_max_order,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,early_ioremap_debug_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,__initstub__kmod_early_ioremap__438_105_check_early_ioremap_leak7,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,early_ioremap_reset,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,early_ioremap_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,execmem_is_rox,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,get_max_files,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,files_maxfiles_init,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,path_noexec,own_body_admitted,1,0,V,pointer_provenance: # invalid mem access '<symbol>'
+lost admission,too_many_pipe_buffers_soft,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,too_many_pipe_buffers_hard,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,may_open_dev,own_body_admitted,1,0,V,pointer_provenance: # invalid mem access '<symbol>'
+lost admission,set_dhash_entries,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,vfs_pressure_ratio,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,set_ihash_entries,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,inode_set_ctime_deleg,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,inode_needs_sync,own_body_admitted,1,0,V,pointer_provenance: # invalid mem access '<symbol>'
+lost admission,bad_inode_rename2,own_body_admitted,1,0,V,codegen: unsupported argument ABI
+lost admission,set_mphash_entries,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,set_mhash_entries,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,initramfs_options_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,__mnt_is_readonly,own_body_admitted,1,0,V,pointer_provenance: # invalid mem access '<symbol>'
+lost admission,ns_match,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,early_proc_mem_force_override,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,set_proc_pid_nlink,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,int_seq_start,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,uni2char,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,char2uni,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,tracefs_initialized,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,debug_locks_off,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+core hub,_copy_from_user,compiled,,0,P,assembly: opcode=STAC; effect instruction requires its lowering: STAC
+lost admission,__initstub__kmod_blake2s__173_155_blake2s_mod_init4,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,blake2s_mod_init,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,sha256_finup_2x_is_optimized,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,no_scroll,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,vgacon_build_attr,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,acpi_force_table_verification_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,acpi_rev_override_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,acpi_enforce_resources_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,acpi_resources_are_enforced,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,acpi_os_set_prepare_sleep,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,acpi_graph_ignore_port,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,acpi_processor_claim_cst_control,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,param_get_event_clearing,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,acpi_is_pnp_device,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,lpit_read_residency_count_address,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,acpi_mrrm_max_mem_region,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,acpi_hw_get_gpe_register_bit,own_body_admitted,1,0,V,pointer_provenance: # invalid mem access '<symbol>'
+lost admission,acpi_processor_notify_smm,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,acpi_processor_ignore_ppc_init,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cppc_perf_to_khz,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cppc_perf_ctrs_in_pcc,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cppc_khz_to_perf,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,pnp_setup_reserve_mem,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,pnp_setup_reserve_irq,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,pnp_setup_reserve_io,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,pnp_setup_reserve_dma,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,tty_devnum,own_body_admitted,1,0,V,pointer_provenance: # invalid mem access '<symbol>'
+lost admission,tty_termios_input_baud_rate,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,tty_termios_baud_rate,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,sel_pos,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,vc_is_sel,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,k_ascii,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,fn_null,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,fn_compose,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,vt_do_kdgkbmode,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,vt_do_kdgkbmeta,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,vt_get_shift_state,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,vt_get_kbd_mode_bit,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,screen_glyph,own_body_admitted,1,0,V,pointer_provenance: # invalid mem access 'scalar'
+lost admission,con_is_bound,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,vt_kmsg_redirect,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,vcs_scr_readw,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,inverse_translate,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,conv_8bit_to_uni,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,conv_uni_to_8bit,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,ucs_recompose,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,ucs_get_fallback,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,serial8250_type,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,serial8250_verify_port,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,parse_trust_cpu,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,parse_trust_bootloader,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,crng_set_ready,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,rng_is_initialized,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,misc_seq_next,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,fw_devlink_sync_state_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,fw_devlink_strict_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,fw_devlink_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,fw_devlink_is_strict,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,deferred_probe_timeout_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,driver_allows_async_probing,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,driver_probe_done,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,mount_param,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,input_set_timestamp,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,input_devices_seq_next,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,int_pln_enable_setup,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,x86_thermal_enabled,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,have_governor_per_policy,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,get_governor_parent_kobj,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,disable_cpufreq,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cpufreq_get_driver_data,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cpufreq_get_current_driver,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cpufreq_boost_enabled,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cpufreq_supports_freq_invariance,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,has_target_index,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cpufreq_driver_test_flags,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cpufreq_driver_has_adjust_perf,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,amd_pstate_init_boost_support,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,amd_prefcore_param,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,amd_dynamic_epp_param,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,prefcore_visibility,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,epp_visibility,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,amd_pstate_get_status,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,amd_pstate_get_current_attrs,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,hybrid_set_capacity_of_cpus,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,intel_pstate_disable_hwp_interrupt,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,intel_pstate_update_perf_limits,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,core_get_val,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,atom_get_val,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,copy_cpu_funcs,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cpuidle_disabled,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,disable_cpuidle,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cpuidle_not_available,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cpuidle_install_idle_handler,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cpuidle_get_cpu_driver,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,cpuidle_governor_latency_req,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,acpi_pmtmr_unregister_suspend_resume_callback,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+core hub,sized_strscpy,compiled,,1,V,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first"
+lost admission,ptr_to_hashval,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,use_tsc_delay,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,use_tpause_delay,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,use_mwaitx_delay,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+lost admission,read_current_timer,own_body_admitted,1,0,U,map_ownership: map is exclusively owned by another BPF program
+loss audit,P,formerly admitted losses,,0,P,WK cause/owner classifier
+loss audit,U,formerly admitted losses,,393,U,WK cause/owner classifier
+loss audit,V,formerly admitted losses,,21,V,WK cause/owner classifier
+loss audit,SC,formerly admitted losses,,0,SC,WK cause/owner classifier
+loss audit,WK,formerly admitted losses,,0,WK,WK cause/owner classifier
+MC inventory,all real extents,selected,120,120,P,no new MC run
+MC inventory,all real extents,lifted,35,35,P,no new MC run
+MC inventory,all real extents,assembly_aliases,47,47,P,no new MC run
+MC inventory,all real extents,unavailable,38,38,P,no new MC run
+MC inventory,all real extents,caller_variants,5,5,P,no new MC run
+assembly body,__clear_pages_unrolled,compiled / admitted,1 / 0,1 / 0,,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+caller variant,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2,compiled / admitted,1 / 0,1 / 0,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+caller variant,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_0_1001,compiled / admitted,1 / 0,1 / 0,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+caller variant,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1000_1001,compiled / admitted,1 / 0,1 / 0,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+caller variant,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1_1001,compiled / admitted,1 / 0,1 / 0,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+caller variant,__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001,compiled / admitted,0 / 0,0 / 0,,"error: /workspaces/repository/kernel/lib/crypto/x86/sha256-ni-asm.S:280:0: in function __ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001 void (ptr, ptr, ptr, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+assembly body,__fentry__,compiled / admitted,1 / 1,1 / 1,,admitted
+assembly body,__memcpy,compiled / admitted,1 / 0,1 / 0,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+assembly body,__memmove,compiled / admitted,1 / 0,1 / 0,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+assembly body,__memset,compiled / admitted,1 / 0,1 / 0,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+assembly body,__pi_memcpy,compiled / admitted,1 / 0,1 / 0,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+assembly body,__pi_memset,compiled / admitted,1 / 0,1 / 0,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+assembly body,__static_call_return,compiled / admitted,1 / 1,1 / 1,,admitted
+assembly body,__sw_hweight32,compiled / admitted,1 / 1,1 / 1,,admitted
+assembly body,__sw_hweight64,compiled / admitted,1 / 1,1 / 1,,admitted
+assembly body,blake2s_compress_avx512,compiled / admitted,1 / 0,1 / 0,,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+assembly body,blake2s_compress_ssse3,compiled / admitted,1 / 0,1 / 0,,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+assembly body,copy_page,compiled / admitted,1 / 0,1 / 0,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+assembly body,copy_page_regs,compiled / admitted,1 / 0,1 / 0,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+assembly body,copy_to_nontemporal,compiled / admitted,1 / 0,1 / 0,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+assembly body,csum_partial_copy_generic,compiled / admitted,1 / 0,1 / 0,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+assembly body,ftrace_stub,compiled / admitted,1 / 1,1 / 1,,admitted
+assembly body,ftrace_stub_graph,compiled / admitted,1 / 1,1 / 1,,admitted
+assembly body,int3_selftest_callee,compiled / admitted,1 / 1,1 / 1,,admitted
+assembly body,memcpy,compiled / admitted,1 / 0,1 / 0,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+assembly body,memcpy_orig,compiled / admitted,1 / 0,1 / 0,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+assembly body,memmove,compiled / admitted,1 / 0,1 / 0,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+assembly body,memset,compiled / admitted,1 / 0,1 / 0,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+assembly body,memset_orig,compiled / admitted,1 / 0,1 / 0,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+assembly body,nop_func,compiled / admitted,1 / 1,1 / 1,,admitted
+assembly body,preempt_schedule_notrace_thunk,compiled / admitted,1 / 0,1 / 0,,libbpf: failed to find BTF for extern 'preempt_schedule_notrace' [4] section: -2
+assembly body,preempt_schedule_thunk,compiled / admitted,1 / 0,1 / 0,,libbpf: failed to find BTF for extern 'preempt_schedule' [4] section: -2
+assembly body,rdmsr_safe_regs,compiled / admitted,1 / 1,1 / 1,,admitted
+assembly body,rep_movs_alternative,compiled / admitted,0 / 0,0 / 0,,"error: /workspaces/repository/kernel/arch/x86/lib/copy_user_64.S:36:0: in function rep_movs_alternative { i64, ptr, ptr } (i64, ptr, ptr): aggregate returns are not supported"
+assembly body,rep_stos_alternative,compiled / admitted,0 / 0,0 / 0,,"error: /workspaces/repository/kernel/arch/x86/lib/clear_page_64.S:46:0: in function rep_stos_alternative { i64, ptr } (i32, i64, ptr): aggregate returns are not supported"
+assembly body,sha256_ni_transform,compiled / admitted,1 / 0,1 / 0,,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+assembly body,sha256_transform_avx,compiled / admitted,1 / 0,1 / 0,,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+assembly body,sha256_transform_rorx,compiled / admitted,0 / 0,0 / 0,,"error: /workspaces/repository/kernel/lib/crypto/x86/sha256-avx2-asm.S:525:0: in function sha256_transform_rorx void (ptr, ptr, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+assembly body,sha256_transform_ssse3,compiled / admitted,1 / 0,1 / 0,,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+assembly body,wrmsr_safe_regs,compiled / admitted,1 / 1,1 / 1,,admitted
+host report,initial complete-table query,observed RSS KiB,,8386020,P,ps observation; not measured peak
+host report,final streaming query,peak RSS KiB,,50132,P,resource.getrusage; host diagnostic only
+scope,readback,new KVM runs,,0,P,existing WK verdicts only
+scope,readback,new compilations,,0,P,existing WK compiler results only
+core reach,_copy_from_user,overlapping compiled closures blocked,,10629,P,assembly: opcode=STAC; effect instruction requires its lowering: STAC

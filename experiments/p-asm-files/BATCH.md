@@ -1,10 +1,34 @@
 # Assembly batch
 
-Completed WK `002309`: **14,198/20,965 compiled; 2,958 own-body admitted;
-2,737 closure-complete**. Assembly auxiliaries below are outside that original
+Completed WK `020934`: **15,578/20,965 compiled; 2,545 own-body admitted;
+2,398 closure-complete**. Assembly auxiliaries below are outside that original
 IR-body denominator; full-run changes have no per-rule attribution.
 Execution rows compare native/BPF separately in KVM. Retired CPU arrays violate design;
 U owns routing.
+
+[WK readback CSV](wk-020934-readback-20261011.csv) cites
+[`results/p-wk-readback-20261011.tar.gz`](../../results/p-wk-readback-20261011.tar.gz)
+(expanded `results/p-wk-readback-20261011/`), reading completed WK `002309`
+and `020934` tables and their assembly reports. No new compilation or KVM run.
+
+| Rule | Functions newly admitted | Differential test |
+|---|---:|---|
+| Existing all-120 MC lifting, read back in WK's completed run | 0 assembly-body changes: 32/35 compile, 10 admitted; 47 aliases, 38 unavailable and five caller variants remain separate | Existing family evidence below; no new execution or per-rule attribution |
+
+WK loses 414 original admissions: its cause/owner classifier assigns 393 to
+U (map ownership), 21 to V, **none to P**. The sole gain is `has_managed_zone`;
+concurrent changes prevent attribution. Among the 35 lifted assembly bodies,
+five reject on nullable pointers, fifteen are unchecked at prototypes,
+two are unchecked at extern bindings and three fail code generation (stack
+or aggregate return). Their previous/current verdicts agree. Core:
+`sized_strscpy` compiles but rejects nullable pointer arithmetic (V);
+nofault copy retains an unbound incoming register (V); `_prb_read_valid`
+retains CPU storage (U). `_copy_from_user` blocks 10,629 overlapping compiled
+closures at STAC: its user-memory kind, access-state transitions and fault
+results need the [user-copy contract](../../docs/idioms/user-copies.md).
+Deleting STAC or substituting a whole-copy helper would change that contract.
+The raw retains the streaming reader, WK classifier source and initial
+diagnostic failures; no canonical assets were copied.
 
 [Vector-access screen CSV](vector-access-screen-20261011.csv) cites
 [`results/p-vector-access-20261011.tar.gz`](../../results/p-vector-access-20261011.tar.gz)

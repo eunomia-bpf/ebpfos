@@ -10,6 +10,16 @@ The October 11 [early WK checkpoint and CSV](../history/wk-runs/wk-early-ready-2
 
 The [streamed first-table publication control and CSV](../history/wk-runs/wk-streamed-rows-20261011T0344.md) found another complete-table allocation in `finish_run`: joining serialized rows before encoding and compression. The revised writer emits one row at a time. A host readback of all 20,965 already published originals preserves every decoded byte of the 1,471,593,930-byte table, including complete dependency arrays and named verdict evidence. Its process peaks at 23,932 KiB RSS; serialization/compression takes 59.013 seconds, plus 5.447 seconds of decoded-byte audit. There is no timed before arm, new KVM run or full incremental latency measurement. All 154 host tests pass, including a check that compression receives the current row before the iterator advances. The active controller's loaded orchestration adopts the fix only at its completed boundary.
 
+P's [completed WK readback/CSV](../../experiments/p-asm-files/BATCH.md) recurred
+on retaining both complete per-function tables: `ps` observed 8,386,020 KiB
+RSS before that diagnostic finished. A subsequent query also assumed an
+absent `stage` field. The corrected reader streams rows, retains admitted
+names and compact selected records, and uses WK's cause/owner classifier;
+its recorded peak is 50,132 KiB. It finds 414 losses (393 U, 21 V, none P).
+Raw `results/p-wk-readback-20261011.tar.gz` retains the reader, classifier,
+output and recovered initial diagnostic observations. No OOM or new KVM run
+occurred; this is host report memory, not kernel runtime cost.
+
 ## Root cause
 
 The reported group policy, rather than just a single process’s allocation, explains the broad kill scope. Inference: duplicate full batches increased the chance of triggering it.
