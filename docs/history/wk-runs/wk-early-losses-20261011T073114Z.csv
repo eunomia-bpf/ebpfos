@@ -166,3 +166,12 @@ normalized cause only,pointer_provenance: # invalid mem access 'scalar',,1,funct
 mandatory cause display,inline assembly (explicit total),,0,functions,result.json.gz
 mandatory cause display,codegen: unimplemented opcode,,0,functions,result.json.gz
 mandatory cause display,dependency not compiled,,0,functions,result.json.gz
+post-publication retirement,scope,,"""post-publication selected-load symlink and private loader/codec retirement only; parent objects/cache/raw KVM tables retained""",count,retirement.json.gz
+post-publication retirement,publication_commit,,"""814d1a2db""",count,retirement.json.gz
+post-publication retirement,load_object_symlinks_removed,,42,count,retirement.json.gz
+post-publication retirement,parent_selected_objects_retained,,42,count,retirement.json.gz
+post-publication retirement,parent_load_objects_present,,14047,count,retirement.json.gz
+post-publication retirement,scratch_files_removed,,2,count,retirement.json.gz
+post-publication retirement,scratch_bytes_removed,,5650696,bytes,retirement.json.gz
+post-publication retirement,new_compiler_calls,,0,count,retirement.json.gz
+post-publication retirement,new_KVM_calls,,0,count,retirement.json.gz
