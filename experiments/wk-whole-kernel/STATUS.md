@@ -6,7 +6,7 @@ Delta from previous full run on the same IR/BTF/guest image: compiled +1380 (138
 
 Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `2c01257669ea` KVM, limits unchanged. Own-body admission is this verifier’s named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
-Content-addressed rerun: 9282.3s before reporting/audit; 32 reused stock loads, 15616 new KVM loads. Cached raw logs undergo the same named-body/closure audit.
+Content-addressed rerun: **162.39min complete** (154.71min before report/audit; changed loader/authority), 32 reused stock loads and 15,616 fresh loads. [Analysis/CSV](../../docs/history/wk-runs/wk-20261011T020934Z.md). Prior completed single-plugin replay: **25.34min; minutes target unmet**. The frozen single-plugin replay is running; its full clock remains pending. Cached logs receive the same named-body/closure audit.
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|
@@ -35,4 +35,4 @@ Blocking callees and extern bindings ranked by compiled functions blocked (overl
 
 U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261011T020934Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained.
 
-Rerun: `python3 experiments/wk-whole-kernel/run.py --watch --kernel-build /workspaces/repository/.build/wk-typed-store-094d11884/image` (all cores). Single-pass loop-rule timing queued after initial cache population.
+Rerun: `python3 experiments/wk-whole-kernel/run.py --watch --kernel-build /workspaces/repository/.build/wk-typed-store-094d11884/image` (all cores). After single-plugin timing publication, the sole controller switches to [verified register-store image `9aa2fda47`](../../docs/history/wk-runs/wk-typed-store-image-9aa2fda47.md), with unchanged configuration/limits; no new-image verdict yet. The [paired stock/L1 result](../../docs/history/wk-runs/wk-l1-delta-20261011T003008Z.md) remains separate.
