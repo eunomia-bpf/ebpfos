@@ -1,0 +1,13 @@
+attempt,kind,quantum,load_rc,executor_rc,map_bytes,expected_map_bytes,completion_rows,raw
+attempt-1,zone,1,0,4,2768,2480,0,results/proto-pointer-loop-jit-20261011/attempt-1/zone-guest-output.tar.gz
+attempt-1,zone,4,0,4,2768,2480,0,results/proto-pointer-loop-jit-20261011/attempt-1/zone-guest-output.tar.gz
+attempt-1,zone,16,0,4,2768,2480,0,results/proto-pointer-loop-jit-20261011/attempt-1/zone-guest-output.tar.gz
+attempt-1,xarray,1,0,4,3736,3288,0,results/proto-pointer-loop-jit-20261011/attempt-1/xarray-guest-output.tar.gz
+attempt-1,xarray,4,0,4,3736,3288,0,results/proto-pointer-loop-jit-20261011/attempt-1/xarray-guest-output.tar.gz
+attempt-1,xarray,16,0,4,3736,3288,0,results/proto-pointer-loop-jit-20261011/attempt-1/xarray-guest-output.tar.gz
+final,zone,1,0,0,2480,2480,15288,results/proto-pointer-loop-jit-20261011/final/zone-guest-output.tar.gz
+final,zone,4,0,0,2480,2480,15288,results/proto-pointer-loop-jit-20261011/final/zone-guest-output.tar.gz
+final,zone,16,0,0,2480,2480,15288,results/proto-pointer-loop-jit-20261011/final/zone-guest-output.tar.gz
+final,xarray,1,0,0,3288,3288,1440,results/proto-pointer-loop-jit-20261011/final/xarray-guest-output.tar.gz
+final,xarray,4,0,0,3288,3288,1440,results/proto-pointer-loop-jit-20261011/final/xarray-guest-output.tar.gz
+final,xarray,16,0,0,3288,3288,1440,results/proto-pointer-loop-jit-20261011/final/xarray-guest-output.tar.gz

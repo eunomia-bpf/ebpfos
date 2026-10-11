@@ -1,0 +1,4 @@
+guest,uname,kvm,image,raw
+stock,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,1,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,results/proto-pointer-loop-jit-20261011/final/stock-serial.log.gz
+zone,Linux (none) 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026 x86_64 GNU/Linux,1,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage,results/proto-pointer-loop-jit-20261011/final/zone-serial.log.gz
+xarray,Linux (none) 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026 x86_64 GNU/Linux,1,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage,results/proto-pointer-loop-jit-20261011/final/xarray-serial.log.gz

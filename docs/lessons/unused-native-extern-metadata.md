@@ -8,6 +8,20 @@ On 2026-10-05, 8ad2560d inspected 24 missing-variable-BTF first failures in the 
 
 ## Root cause
 
+The October 11 [pointer-loop JIT prototype](../../experiments/proto/pointer-loop-jit/README.md)
+reencounters dead constant users with internal fixture allocations. Removing
+the old load-only entry did not make its globals' `use_empty()` true: dead
+constant expressions retained the old continuation and argument storage.
+Raw `results/proto-pointer-loop-jit-20261011/attempt-1/` contains six successful
+stock loads followed by executor rc 4 before any test-run. Watermark's map was
+2,768 rather than 2,480 bytes; XArray's was 3,736 rather than 3,288. Calling
+LLVM `removeDeadConstantUsers()` before selecting unused globals removes only
+that obsolete fixture storage. In `final/`, all six source `.text` sections
+remain byte-identical, six stock loads pass, and 50,184 separate-native JIT
+completion comparisons have zero measured errors. The adjacent attempt/body
+CSVs distinguish this setup cleanup from source-loop admission and execution;
+no product or verifier rule changes.
+
 The complete unused-extern report locates dead declarations, unreachable uses and a tautological assumption keeping metadata dependencies alive. Inference: declaration retention was confused with reachable source work. [Whole dead-extern report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/u-imports/UNUSED-EXTERNS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/8ad2560d).
 
 ## Options and trade-offs

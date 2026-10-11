@@ -1,0 +1,13 @@
+kind,quantum,guest,rc,loaded_slots,jit_bytes,processed,states,raw
+zone,1,stock,0,3068,0,7634,826,results/proto-pointer-loop-jit-20261011/final/stock/0.verifier.gz
+zone,1,zone,0,3068,15997,7634,826,results/proto-pointer-loop-jit-20261011/final/zone/1.verifier.gz
+zone,4,stock,0,3083,0,7649,828,results/proto-pointer-loop-jit-20261011/final/stock/1.verifier.gz
+zone,4,zone,0,3083,16078,7649,828,results/proto-pointer-loop-jit-20261011/final/zone/4.verifier.gz
+zone,16,stock,0,3131,0,7697,834,results/proto-pointer-loop-jit-20261011/final/stock/2.verifier.gz
+zone,16,zone,0,3131,16282,7697,834,results/proto-pointer-loop-jit-20261011/final/zone/16.verifier.gz
+xarray,1,stock,0,4838,0,11938,1285,results/proto-pointer-loop-jit-20261011/final/stock/3.verifier.gz
+xarray,1,xarray,0,4838,25363,11938,1285,results/proto-pointer-loop-jit-20261011/final/xarray/1.verifier.gz
+xarray,4,stock,0,4857,0,11957,1287,results/proto-pointer-loop-jit-20261011/final/stock/4.verifier.gz
+xarray,4,xarray,0,4857,25460,11957,1287,results/proto-pointer-loop-jit-20261011/final/xarray/4.verifier.gz
+xarray,16,stock,0,4917,0,12017,1294,results/proto-pointer-loop-jit-20261011/final/stock/5.verifier.gz
+xarray,16,xarray,0,4917,25703,12017,1294,results/proto-pointer-loop-jit-20261011/final/xarray/16.verifier.gz
