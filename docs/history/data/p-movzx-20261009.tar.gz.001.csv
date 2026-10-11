@@ -3002,7 +3002,7 @@ p-movzx-20261009/assembly-report.json,0,json,failure_clusters.local frame call r
 p-movzx-20261009/assembly-report.json,0,json,failure_clusters.no observed caller ABI,12
 p-movzx-20261009/assembly-report.json,0,json,failure_clusters.non-general-purpose memory base requires typed data binding,1
 p-movzx-20261009/assembly-report.json,0,json,failure_clusters.symbolic data relocation requires typed data binding,4
-p-movzx-20261009/assembly-report.json,0,json,failure_clusters.unresolved external/indirect branch: ,1
+"p-movzx-20261009/assembly-report.json","0","json","failure_clusters.unresolved external/indirect branch: ","1"
 p-movzx-20261009/assembly-report.json,0,json,failure_clusters.unsupported declared ABI,1
 p-movzx-20261009/assembly-report.json,0,json,failure_clusters.unsupported opcode (semantics or KOperation required): INT3,1
 p-movzx-20261009/assembly-report.json,0,json,failure_clusters.unsupported opcode (semantics or KOperation required): STAC,11
@@ -3226,7 +3226,7 @@ p-movzx-20261009/assembly-report.json,0,json,functions[9].closures_blocked,2
 p-movzx-20261009/assembly-report.json,0,json,functions[9].decode_failure,
 p-movzx-20261009/assembly-report.json,0,json,functions[9].decoded_instructions,5
 p-movzx-20261009/assembly-report.json,0,json,functions[9].direction_flag_clear_on_entry,true
-p-movzx-20261009/assembly-report.json,0,json,functions[9].failure,unresolved external/indirect branch: 
+"p-movzx-20261009/assembly-report.json","0","json","functions[9].failure","unresolved external/indirect branch: "
 p-movzx-20261009/assembly-report.json,0,json,functions[9].function,asm_acpi_mp_play_dead
 p-movzx-20261009/assembly-report.json,0,json,functions[9].lifted,false
 p-movzx-20261009/assembly-report.json,0,json,functions[9].object,/workspaces/repository/.build/u-endstate-kernel/arch/x86/kernel/acpi/madt_playdead.o
@@ -5516,3 +5516,5 @@ p-movzx-20261009.tar.gz:artifact-counts,0,json,extensions..h,4
 p-movzx-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,1
 p-movzx-20261009.tar.gz:artifact-counts,0,json,extensions..S,1
 p-movzx-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,1
+p-movzx-20261009.tar.gz,0,retention,freed_allocated_bytes,4882432
+p-movzx-20261009.tar.gz,0,retention,deleted_after_pushed_commit,e15a57ce9edadaad7337864353f4c96d1f98e176

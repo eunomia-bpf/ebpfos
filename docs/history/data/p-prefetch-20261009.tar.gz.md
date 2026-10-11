@@ -18,4 +18,4 @@ This maintenance changes documentation/storage only. It ran no compiler, verifie
 
 ## Retention
 
-No documented extraction hold or current executable consumer was found. Raw remains until this analysis and every linked CSV are pushed/indexed; retirement checks actual age and open readers.
+Raw removed after this analysis and every linked CSV were pushed (commit `e15a57ce`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
