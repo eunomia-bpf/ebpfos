@@ -1,0 +1,232 @@
+scope,function,metric_or_cause,value,raw_source
+checkpoint,,originals,20965,observation.json.gz
+checkpoint,,compiled_originals,17643,observation.json.gz
+checkpoint,,compiled_originals_before,17638,observation.json.gz
+checkpoint,,gained,"['__const_udelay', 'account_system_time', 'alt_reloc_selftest', 'arch_prctl_spec_ctrl_set', 'copy_from_kernel_nofault']",observation.json.gz
+checkpoint,,lost,[],observation.json.gz
+checkpoint,,compiled_auxiliary,442,observation.json.gz
+checkpoint,,auxiliary_total,518,observation.json.gz
+checkpoint,,uncompiled_originals,3322,observation.json.gz
+checkpoint,,late_call_rows,92,observation.json.gz
+checkpoint,,late_call_edges,182,observation.json.gz
+checkpoint,,late_original_rows,89,observation.json.gz
+checkpoint,,source_complete_gains,"['account_system_time', 'alt_reloc_selftest', 'copy_from_kernel_nofault']",observation.json.gz
+checkpoint,,source_roots_with_uncompiled_callees,12522,observation.json.gz
+checkpoint,,cache_elapsed_seconds,2101.9054557504132,observation.json.gz
+checkpoint,,function_result_executed,21483,observation.json.gz
+checkpoint,,codegen_reused,16332,observation.json.gz
+checkpoint,,codegen_executed,1843,observation.json.gz
+checkpoint,,compiler_calls,0,observation.json.gz
+checkpoint,,kvm_calls,0,observation.json.gz
+checkpoint,,scope,completed host compilation and graph readback; admission and closure pending,observation.json.gz
+new emission,__const_udelay,compiled,True,selected-current.json.gz
+new emission,__const_udelay,instructions,20,selected-current.json.gz
+previous failure,__const_udelay,compiler_stage,assembly-requirements,selected-before.json.gz
+previous failure,__const_udelay,compiler_message,error: unlowered x86 assembly: opcode=MUL32r; unsupported opcode (semantics or KOperation required): MUL32r in __const_udelay at line 4760,selected-before.json.gz
+UUID emission,__ebpfos_constant_args___uuid_parse_2_0,compiled,True,selected-current.json.gz
+UUID emission,__ebpfos_constant_args___uuid_parse_2_0,instructions,247,selected-current.json.gz
+UUID emission,__ebpfos_constant_args___uuid_parse_2_1,compiled,True,selected-current.json.gz
+UUID emission,__ebpfos_constant_args___uuid_parse_2_1,instructions,247,selected-current.json.gz
+new emission,account_system_time,compiled,True,selected-current.json.gz
+new emission,account_system_time,instructions,46,selected-current.json.gz
+previous failure,account_system_time,compiler_stage,assembly-requirements,selected-before.json.gz
+previous failure,account_system_time,compiler_message,error: unlowered x86 assembly: segmented opcode=ADD64mr; typed CPU/context storage binding required in account_system_time at line 2161435572,selected-before.json.gz
+UUID emission,acpi_osc_handshake,compiled,True,selected-current.json.gz
+UUID emission,acpi_osc_handshake,instructions,191,selected-current.json.gz
+UUID emission,acpi_run_osc,compiled,True,selected-current.json.gz
+UUID emission,acpi_run_osc,instructions,93,selected-current.json.gz
+new emission,alt_reloc_selftest,compiled,True,selected-current.json.gz
+new emission,alt_reloc_selftest,instructions,1,selected-current.json.gz
+previous failure,alt_reloc_selftest,compiler_stage,assembly-requirements,selected-before.json.gz
+previous failure,alt_reloc_selftest,compiler_message,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in alt_reloc_selftest at line 2157909542,selected-before.json.gz
+new emission,arch_prctl_spec_ctrl_set,compiled,True,selected-current.json.gz
+new emission,arch_prctl_spec_ctrl_set,instructions,209,selected-current.json.gz
+previous failure,arch_prctl_spec_ctrl_set,compiler_stage,assembly-requirements,selected-before.json.gz
+previous failure,arch_prctl_spec_ctrl_set,compiler_message,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in arch_prctl_spec_ctrl_set at line 2149267177,selected-before.json.gz
+new emission,copy_from_kernel_nofault,compiled,True,selected-current.json.gz
+new emission,copy_from_kernel_nofault,instructions,91,selected-current.json.gz
+previous failure,copy_from_kernel_nofault,compiler_stage,assembly-requirements,selected-before.json.gz
+previous failure,copy_from_kernel_nofault,compiler_message,error: unlowered x86 assembly: function reads incoming state not bound by its caller ABI: unbound.register.8 in copy_from_kernel_nofault,selected-before.json.gz
+UUID emission,guid_parse,compiled,True,selected-current.json.gz
+UUID emission,guid_parse,instructions,7,selected-current.json.gz
+UUID emission,uuid_parse,compiled,True,selected-current.json.gz
+UUID emission,uuid_parse,instructions,7,selected-current.json.gz
+gained source reach,__const_udelay,members,5792,gain-reach.json.gz
+gained source reach,__const_udelay,uncompiled_callees,1017,gain-reach.json.gz
+gained source reach,__const_udelay,external,201,gain-reach.json.gz
+gained source reach,__const_udelay,indirect_call_sites,1306,gain-reach.json.gz
+gained source reach,__const_udelay,source_emissions_complete,False,gain-reach.json.gz
+gained source reach,account_system_time,members,2,gain-reach.json.gz
+gained source reach,account_system_time,uncompiled_callees,0,gain-reach.json.gz
+gained source reach,account_system_time,external,0,gain-reach.json.gz
+gained source reach,account_system_time,indirect_call_sites,0,gain-reach.json.gz
+gained source reach,account_system_time,source_emissions_complete,True,gain-reach.json.gz
+gained source reach,alt_reloc_selftest,members,1,gain-reach.json.gz
+gained source reach,alt_reloc_selftest,uncompiled_callees,0,gain-reach.json.gz
+gained source reach,alt_reloc_selftest,external,0,gain-reach.json.gz
+gained source reach,alt_reloc_selftest,indirect_call_sites,0,gain-reach.json.gz
+gained source reach,alt_reloc_selftest,source_emissions_complete,True,gain-reach.json.gz
+gained source reach,arch_prctl_spec_ctrl_set,members,5798,gain-reach.json.gz
+gained source reach,arch_prctl_spec_ctrl_set,uncompiled_callees,1019,gain-reach.json.gz
+gained source reach,arch_prctl_spec_ctrl_set,external,202,gain-reach.json.gz
+gained source reach,arch_prctl_spec_ctrl_set,indirect_call_sites,1306,gain-reach.json.gz
+gained source reach,arch_prctl_spec_ctrl_set,source_emissions_complete,False,gain-reach.json.gz
+gained source reach,copy_from_kernel_nofault,members,3,gain-reach.json.gz
+gained source reach,copy_from_kernel_nofault,uncompiled_callees,0,gain-reach.json.gz
+gained source reach,copy_from_kernel_nofault,external,0,gain-reach.json.gz
+gained source reach,copy_from_kernel_nofault,indirect_call_sites,0,gain-reach.json.gz
+gained source reach,copy_from_kernel_nofault,source_emissions_complete,True,gain-reach.json.gz
+normalized compiler cause,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2189,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,306,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,150,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: typed CPU/context storage binding required,101,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",97,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,86,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,68,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",62,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=STI; effect instruction requires its lowering: STI,43,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,codegen: unsupported argument ABI,41,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,codegen: BPF stack limit exceeded,34,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,22,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,17,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,13,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,12,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,9,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,7,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,codegen: unsupported LLVM opcode,7,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,6,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=LIDT64m; effect instruction requires its lowering: LIDT64m,5,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,4,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,4,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,codegen: aggregate returns are not supported,4,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=LGDT64m; effect instruction requires its lowering: LGDT64m,3,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",3,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=SGDT64m; effect instruction requires its lowering: SGDT64m,2,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",2,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",2,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,2,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,1,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=HLT; effect instruction requires its lowering: HLT,1,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,1,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,1,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,1,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",1,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,compiler-checkpoint.json.gz (parent)
+normalized compiler cause,,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,compiler-checkpoint.json.gz (parent)
+explicit compiler cause,,unimplemented opcode,0,compiler-checkpoint.json.gz (parent)
+source blocker (overlapping sets),_copy_from_user,not compiled,12304,compiler-checkpoint.json.gz (parent)
+source blocker (overlapping sets),__ebpfos_bound_apic_call_read,unavailable body or binding,12277,compiler-checkpoint.json.gz (parent)
+source blocker (overlapping sets),__ebpfos_bound_apic_call_write,unavailable body or binding,12276,compiler-checkpoint.json.gz (parent)
+source blocker (overlapping sets),bpf_local_irq_restore,not compiled,12274,compiler-checkpoint.json.gz (parent)
+source blocker (overlapping sets),bpf_local_irq_save,not compiled,12274,compiler-checkpoint.json.gz (parent)
+source blocker (overlapping sets),__mod_zone_page_state,not compiled,12273,compiler-checkpoint.json.gz (parent)
+source blocker (overlapping sets),fwnode_property_read_int_array,not compiled,12272,compiler-checkpoint.json.gz (parent)
+source blocker (overlapping sets),ktime_get_with_offset,not compiled,12272,compiler-checkpoint.json.gz (parent)
+source blocker (overlapping sets),strncpy_from_user,not compiled,12271,compiler-checkpoint.json.gz (parent)
+source blocker (overlapping sets),mod_node_page_state,not compiled,12270,compiler-checkpoint.json.gz (parent)
+source blocker (overlapping sets),native_write_cr4,not compiled,12270,compiler-checkpoint.json.gz (parent)
+source blocker (overlapping sets),ktime_get_real_ts64,not compiled,12268,compiler-checkpoint.json.gz (parent)
+source blocker (overlapping sets),simple_read_from_buffer,not compiled,12268,compiler-checkpoint.json.gz (parent)
+source blocker (overlapping sets),emulate_push_stack,not compiled,12267,compiler-checkpoint.json.gz (parent)
+source blocker (overlapping sets),fwnode_get_next_child_node,not compiled,12267,compiler-checkpoint.json.gz (parent)
+late original calls,current_save_fsgs,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,load_gs_index,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,set_cyc2ns_scale,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,native_calibrate_cpu_early,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,tsc_restore_sched_clock_state,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,pit_hpet_ptimer_calibrate_cpu,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,disable_TSC,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,set_tsc_mode,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,speculation_ctrl_update,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,fpu__init_disable_system_xstate,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,cache_cpu_init,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,enable_lass,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,arch_prctl_spec_ctrl_set,added callees,write_ibpb,late-calls.json.gz
+late original calls,native_apic_icr_write,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,default_send_IPI_single_phys,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,default_send_IPI_mask_sequence_phys,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,default_send_IPI_mask_allbutself_phys,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,read_hpet,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,probe_page_size_mask,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,leave_mm,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,switch_mm,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,unuse_temporary_mm,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,__flush_tlb_all,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,__tasklet_schedule_common,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,raise_softirq,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,queue_work_on,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,queue_work_node,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,queue_delayed_work_on,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,resched_cpu,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,cpu_curr_snapshot,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,balance_push_set,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,sched_cpu_dying,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,sched_clock_idle_wakeup_event,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,print_cfs_rq,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,sysrq_sched_debug_show,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,rq_attach_root,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,vprintk_emit,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,__console_unlock,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,__down_trylock_console_sem,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,setup_log_buf,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,__nbcon_atomic_flush_pending_con,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,nbcon_legacy_emit_next_record,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,synchronize_rcu_expedited,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,call_rcu,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,invoke_rcu_core,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,synchronize_rcu,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,rcu_all_qs,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,rcu_scheduler_starting,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,unwind_deferred_request,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,clockevents_update_freq,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,flush_smp_call_function_queue,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,trace_clock_global,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,ftrace_run_stop_machine,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,ftrace_init,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,ring_buffer_peek,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,ring_buffer_free_read_page,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,ring_buffer_empty_cpu,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,ring_buffer_empty,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,ring_buffer_consume,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,ring_buffer_alloc_read_page,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,ftrace_dump_one,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,alloc_extra_elems,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,pcpu_freelist_push,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,pcpu_freelist_pop,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,unit_alloc,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,unit_free,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,unit_free_rcu,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,__bpf_get_stackid,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,perf_swevent_event,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,perf_get_page_size,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,perf_event_exec,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,ct_idle_exit,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,ct_irq_enter_irqson,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,ct_irq_exit_irqson,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,wb_writeout_inc,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,lru_add_drain_cpu,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,simple_xattr_set,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,simple_xattrs_free,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,pidfs_remove_pid,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,__percpu_counter_limited_add,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,acpi_ut_get_expected_return_types,added callees,strlen,late-calls.json.gz
+late original calls,get_random_u8,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,crng_make_state,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,get_random_u64,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,get_random_u32,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,get_random_u16,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,fprop_new_period,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,nmi_cpu_backtrace,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late original calls,objpool_fini,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late auxiliary calls,__ebpfos_callback_14,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late auxiliary calls,__ebpfos_callback_43,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz
+late auxiliary calls,__ebpfos_callback_68,added callees,"bpf_local_irq_restore,bpf_local_irq_save",late-calls.json.gz

@@ -29,6 +29,17 @@ attempts and final recipes remain together in the cited compressed raw.
 
 ## What happened
 
+The [next joined compiler checkpoint/CSV](../history/wk-runs/wk-20261011T210138Z-compiler-checkpoint.md)
+retains 182 compiler-introduced direct-call edges on 89 originals and three
+callback auxiliaries. Ninety rows add IRQ save/restore calls; one adds
+`write_ibpb`, and one `strlen`. The final graph is the prepared source graph
+union actual unresolved direct-call relocations from emitted BPF objects;
+all original edges and indirect obligations remain. Source-only reach would
+miss these lowered call obligations. Five new original emissions include
+three complete source-emission reaches, but named admission and closure are
+still pending. Compressed selected rows and late edges retain the evidence;
+neither a compiler hit nor a closed source-emission set supplies admission.
+
 The [next prepared inventory/CSV](../history/wk-runs/wk-20261011T210138Z-prepared-inventory.md)
 keeps all 20,965 original names while adding two real `__uuid_parse`
 specializations, increasing auxiliaries 516→518. Four callers target the new
