@@ -1,0 +1,23 @@
+scope,metric,value,raw_source
+host queued-image readback,scope,"""host queued-image/controller readback; no new KVM verdict""",queued-image-5c4c21634-readback/readback.json.gz
+host queued-image readback,observed_at,"""2026-10-11T13:42:38Z""",queued-image-5c4c21634-readback/readback.json.gz
+host queued-image readback,controller_pid,4042110,queued-image-5c4c21634-readback/readback.json.gz
+host queued-image readback,controller_count,1,queued-image-5c4c21634-readback/readback.json.gz
+host queued-image readback,current_run,"""wk-20261011T115921Z""",queued-image-5c4c21634-readback/readback.json.gz
+host queued-image readback,current_source_key,"""bf792c4e6150553ee4d99e6a09a833f62101b438d052c05fe4ccc541c8d9a5b0""",queued-image-5c4c21634-readback/readback.json.gz
+host queued-image readback,current_image,"""5249affa16bb2b5be23864d6b51ab0e0a46ea502af1b1058550bf12f4bc42570""",queued-image-5c4c21634-readback/readback.json.gz
+host queued-image readback,progress,"""load preparation 11900/21439""",queued-image-5c4c21634-readback/readback.json.gz
+host queued-image readback,compiled_originals,17248,queued-image-5c4c21634-readback/readback.json.gz
+host queued-image readback,original_denominator,20965,queued-image-5c4c21634-readback/readback.json.gz
+host queued-image readback,compiled_auxiliary,399,queued-image-5c4c21634-readback/readback.json.gz
+host queued-image readback,auxiliary_total,474,queued-image-5c4c21634-readback/readback.json.gz
+host queued-image readback,queued_pin,"""5c4c21634d1ffa08f7a95049ca292a6b5ef2c42d""",queued-image-5c4c21634-readback/readback.json.gz
+host queued-image readback,queued_kernel_build,"""/workspaces/repository/.build/wk-typed-store-5c4c21634/image""",queued-image-5c4c21634-readback/readback.json.gz
+host queued-image readback,queued_image,"""750abad6919b553f298197f0fa4ce35362e7ad268b8957472342c1198fd3e89c""",queued-image-5c4c21634-readback/readback.json.gz
+host queued-image readback,queued_btf_full_elf,"""a44cfd41888bada2c96fc496422f415b7be0a21deb191ff8b4f816f6e70f75cb""",queued-image-5c4c21634-readback/readback.json.gz
+host queued-image readback,configuration_delta,{},queued-image-5c4c21634-readback/readback.json.gz
+host queued-image readback,build_elapsed_seconds,395.7906903959811,queued-image-5c4c21634-readback/readback.json.gz
+host queued-image readback,build_analysis_commit,"""9416597bc343524800999c9593b040d759e50597""",queued-image-5c4c21634-readback/readback.json.gz
+host queued-image readback,current_whole_image_complete,false,queued-image-5c4c21634-readback/readback.json.gz
+host queued-image readback,queued_image_kvm_verdict,false,queued-image-5c4c21634-readback/readback.json.gz
+host queued-image readback,supersedes_queued_pin,"""abcf8e9b6474ac9997fc68ea261256926bba0a27""",queued-image-5c4c21634-readback/readback.json.gz

@@ -1,0 +1,11 @@
+# WK: queued qualified per-CPU contract image readback
+
+Raw: `results/wk-20261011T115921Z/queued-image-5c4c21634-readback/`; [small state extract](wk-20261011T115921Z-queued-image-5c4c21634-readback.csv). At 2026-10-11T13:42:38Z, the sole watcher PID 4042110 retains frozen C6 source `bf792c4e6150553ee4d99e6a09a833f62101b438d052c05fe4ccc541c8d9a5b0` and image `5249affa16bb2b5be23864d6b51ab0e0a46ea502af1b1058550bf12f4bc42570`. Its progress is `load preparation 11900/21439`. The compiler-only checkpoint remains 17248/20965 originals and 399/474 auxiliaries. KVM admission and closure remain pending.
+
+U's [pushed image build and CSV](wk-typed-store-image-5c4c21634.md) queues kernel `5c4c21634d1ffa08f7a95049ca292a6b5ef2c42d`, replacing the unconsumed `abcf8e9b6474ac9997fc68ea261256926bba0a27` request. Independent streamed reads reproduce bzImage SHA256 `750abad6919b553f298197f0fa4ce35362e7ad268b8957472342c1198fd3e89c` and full descriptor ELF SHA256 `a44cfd41888bada2c96fc496422f415b7be0a21deb191ff8b4f816f6e70f75cb`. The actual canonical configuration difference is empty; limits remain unchanged. The build analysis is on parent origin/main and the kernel pin is on origin/ebpfos/v7.1.8. This host readback launches no compiler or guest and yields no new-image verdict.
+
+The existing sole watcher adopts the newest request after the current full saved-verdict audit. Fresh source compilation uses matching descriptor BTF, numeric KOperation bindings, field authority and verifier context. No old verdict is reused across images. Compiler changes from U and SC are picked up by that next source snapshot; no isolated-rule gain is inferred.
+
+U's [focused per-CPU contracts](../../../experiments/u-imports/percpu-global-contracts-20261011.md) use a separate GCC guest; their required/diagnostic rows and native read differential remain distinct from canonical WK originals. The previously published stock/L1 paired comparison and the current C6 qualified-global limitation remain visible. No original function entry or BusyBox execution is claimed.
+
+Only the one-page queue annotation changes. Canonical assets, active intermediates, cache payloads and raw outputs are not removed or copied. The executed host recipe, controller output, queue request, build state and readback are retained compressed.
