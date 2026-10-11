@@ -27,6 +27,16 @@ A termination bound and repeated verifier work are separate causes.
 
 ## What happened
 
+SC's [padding-input check/CSV](../../experiments/sc-static-calls/PADDING-INPUTS-20261011.md)
+retains all three leading `widen_string` writes and the `string_nocheck` byte
+write as unknown. A cursor/end comparison bounds an address but does not
+identify every enclosing native storage view; a character-pointer prototype
+cannot exclude callback overlap. No primitive-pointer exemption or admission
+gain follows. The four-body query completes; the operator interrupts a later
+`number` diagnostic, whose partial log is retained without a result claim in
+`results/sc-padding-source-20261011.tar.gz`. APIC driver registration takes
+priority over further writer probes.
+
 SC's [completed WK writer ranking and CSV](../../experiments/sc-static-calls/PRIORITY.md)
 on October 11 distinguishes store frequency from source reach: four retained
 `put_dec_trunc8` writes reach 1,615 CORE members / 14,931 image roots and lead

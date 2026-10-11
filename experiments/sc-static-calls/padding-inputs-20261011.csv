@@ -1,0 +1,14 @@
+scope,function,kind,instruction,bytes,data,fields_complete,field_count,status
+four-body compiler query,widen_string,memory_intrinsic,46,4294967295,0,0,0,complete
+four-body compiler query,widen_string,memory_intrinsic,49,4294967295,0,0,0,complete
+four-body compiler query,widen_string,store,60,1,0,0,0,complete
+four-body compiler query,string_nocheck,store,35,1,0,0,0,complete
+four-body compiler query,dentry_name,store,7,8,1,0,0,complete
+four-body compiler query,dentry_name,memory_intrinsic,13,32,1,1,0,complete
+four-body compiler query,dentry_name,store,65,8,0,0,0,complete
+four-body compiler query,dentry_name,store,73,8,0,0,0,complete
+four-body compiler query,dentry_name,store,129,1,0,0,0,complete
+four-body compiler query,dentry_name,store,138,8,1,0,0,complete
+four-body compiler query,fwnode_string,store,4,8,1,0,0,complete
+interrupted diagnostic,number,source query,,,,,,operator interrupted; no completed result claimed
+summary,,admission gain,,,,,,0 claimed; no compiler rule or KVM
