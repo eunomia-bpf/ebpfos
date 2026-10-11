@@ -1,0 +1,2 @@
+run,native_pages,compiled_pages,compiled_stores,cpus,rounds_per_cpu,errors,slots,jited_bytes,processed,limit,states,typed_store_slot,jit_store_offset
+proto-pte-preserve-jit-20261011-09,1024,1024,1024,4,4,0,40,255,63,1000000,4,14,126

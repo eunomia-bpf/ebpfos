@@ -33,6 +33,18 @@ On October 6 the [component PUSHF regression](https://github.com/eunomia-bpf/ebp
 
 The October 11 [early WK checkpoint and CSV](../history/wk-runs/wk-early-ready-20261011T0326.md) finds the same L1 ownership boundary on ordinary generated maps: `in_gate_area` and `topology_get_logical_id` return `EBUSY`, print `map is exclusively owned by another BPF program`, and process zero verifier instructions. Separate fresh individual guests repeat both exact object/loader/image/BTF/authority observations, so concurrent cohort loading alone does not explain them. Neither body is checked. The reporting parser previously selected the following statistics line; it now preserves the actual ownership diagnostic and its own normalized cause. This is a reporting repair, not a lease-policy change or evidence that retrying after a delay succeeds in these cases. Complete raw triplets, serials and 152 host tests are cited in that analysis.
 
+The October 11 [PTE execution fixture](../../experiments/proto/pte-preserve-jit/analysis.md)
+repeats the optional internal-map alias stop in attempt 04: `EBUSY`, zero
+processed instructions. Removing only `BPF_F_MMAPABLE` reaches body checking.
+After successful admission, attempt 07 stops at the initial userspace map
+update before attaching; the controller records return 7, without errno.
+The component's external-write exclusion explains that refusal. Initializing
+PID/range inputs before loading and reading cumulative counters afterward
+retains the ownership gate and permits the final 1,024 compiled PTE stores.
+Raw `results/proto-pte-preserve-jit-20261011-{04..09}/` keeps the failures and
+the successful execution distinct. A private diagnostic counter map is not
+the lifetime representation of a Linux page table or a multi-method component.
+
 ## Root cause
 
 The October 11 [full WK loss partition and named CSV](../history/wk-runs/wk-20261011T020934Z-admission-losses.md), raw `results/wk-20261011T020934Z/admission-losses/`, expands the two early repeats to 393 ownership stops among 414 original admission losses. Only 18 losses have named body rejections; 395 are unchecked and one is uncompiled. The same image/BTF now uses the field-authority loader, whose preparation sets the component flag. That is a changed checking context, not evidence that the 393 bodies newly fail stock instructions. The readback does not isolate a map lifetime cause or demonstrate any loading-recipe repair; exact names, complete-object comparisons and raw messages remain available before choosing a fix. Keeping the unmeasured ownership cluster visible preserves the real safety boundary instead of removing the component flag or relaxing verification to recover a count.

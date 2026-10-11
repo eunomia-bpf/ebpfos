@@ -31,6 +31,21 @@ fentry, admits with a scalar address in syscall context; no typed invalidation
 operation or compiled MM execution follows. Image matches U's published
 `094d11884` cohort and its private fixture; verifier budgets remain unchanged.
 
+## Executed preservation follow-up
+
+The October 11 [compiled PTE-store follow-up](../../experiments/proto/pte-preserve-jit/analysis.md)
+executes 1,024 preserving full-width field stores at the real
+`ptep_clear_flush` entry on the unchanged landed-rule image. All fields retain
+their bits; all parent/child bytes match the separate native KVM workload.
+The program admits at 40 slots / 255 JIT bytes, with 63 processed instructions
+and unchanged budgets. Raw `results/proto-pte-preserve-jit-20261011-{01..09}/`
+and the adjacent CSVs retain every preparation failure and both final guests.
+Only attempt 09 executes the attached body. Native Linux holds the PTE lock,
+keeps both pages live and performs the actual copy-on-write replacement and
+flush. This closes the previous field-store execution gap for preservation;
+it establishes no compiled remapping, PFN lifetime proof or invalidation
+protocol. The unproved-PFN-zero control remains unexecuted.
+
 ## Root cause
 
 The PTE's field is an integer, not a BTF pointer field to a physical page.

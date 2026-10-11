@@ -1,0 +1,10 @@
+run,stage,note,build_rc,native_exit,compiled_exit,processed,limit,states,load_rc,slots,jited_bytes
+proto-pte-preserve-jit-20261011-01,component-build,ELF section and symbol both named license,1,,,,,,,,
+proto-pte-preserve-jit-20261011-02,control-build,C++ type alias and partial libbpf options initializer,1,,,,,,,,
+proto-pte-preserve-jit-20261011-03,control-build,cached libbpf lacks the field-access setter,1,,,,,,,,
+proto-pte-preserve-jit-20261011-04,compiled-load,internal userspace map alias; body unchecked,,0,5,0,1000000,0,-16,,
+proto-pte-preserve-jit-20261011-05,compiled-load,field authority not transported by cached library route,,,5,14,1000000,1,-13,,
+proto-pte-preserve-jit-20261011-06,controller,admitted; internal map name lookup failed before attach,,,7,63,1000000,4,0,40,255
+proto-pte-preserve-jit-20261011-07,controller,admitted; initial userspace map update failed before attach,,,7,63,1000000,4,0,40,255
+proto-pte-preserve-jit-20261011-08,native-controller,MADV_DONTNEED unavailable in this kernel configuration,,18,,,,,,,
+proto-pte-preserve-jit-20261011-09,complete,separate native oracle and compiled field stores passed,,0,0,63,1000000,4,0,40,255

@@ -17,6 +17,16 @@ The [complete dispatcher](https://github.com/eunomia-bpf/ebpfos-linux/blob/b9f21
 
 The [whole v2 serial](https://github.com/eunomia-bpf/ebpfos/blob/a6af0532ae8d679fc8f35fdf107ce03988b5443c/results/arena-pointer-storage-20260908-v2/stdout.txt) retains two scalar-dereference load rejections with errno 13 and a casted positive with 71 JIT bytes, return 42 and memory 42. Its [identity](https://github.com/eunomia-bpf/ebpfos/blob/a6af0532ae8d679fc8f35fdf107ce03988b5443c/results/arena-pointer-storage-20260908-v2/identity.txt) binds the reported probe, initramfs, image and configuration hashes; the retained config enables NET, BPF_SYSCALL, BPF_JIT_ALWAYS_ON and four CPUs. The [a6af0532 patch](https://github.com/eunomia-bpf/ebpfos/commit/a6af0532ae8d679fc8f35fdf107ce03988b5443c) adds `CONFIG_NET=y` to the parent compiler configuration. The [subsequent v3 report](https://github.com/eunomia-bpf/ebpfos/blob/60a1ff6ada6152a7c031a349c93652443745434d/results/arena-pointer-storage-20260908-v3/review.md) describes a fourth, LLVM-generated positive on the same v2 image; it is not a return to the NET-disabled configuration. The two positive cases and two negatives establish a bounded storage diagnostic, with no canonical Linux closure, lifetime or BusyBox credit. This follow-up read retained records and ran none of these controls.
 
+The October 11 [PTE-store controller](../../experiments/proto/pte-preserve-jit/analysis.md)
+stops its native guest before fork when its first `MADV_DONTNEED` reset is
+unavailable. The selected image has `CONFIG_ADVISE_SYSCALLS` disabled; no
+compiled body runs in attempt 08. Replacing only the controller's already-owned
+mapping uses an available interface, with the same final reset sequence in
+the separate native and compiled guests. Attempt 09 then measures 1,024
+compiled field stores. Raw `results/proto-pte-preserve-jit-20261011-{08,09}/`
+retains the configuration-dependent setup failure and successful execution;
+this is not a verifier repair or reason to alter the kernel configuration.
+
 ## Root cause
 
 The October 11 [complete GCD steps](../../experiments/proto/gcd-compiled-steps/README.md)
