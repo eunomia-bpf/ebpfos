@@ -1,4 +1,4 @@
-# Dead-code elimination deleted the program license
+# Compiler-owned references need LLVM liveness
 
 Load metadata can be required by the kernel even when no executable instruction references it. Treating the compiler-emitted GPL license as an ordinary coalescible constant allowed GlobalDCE to remove it from a linked program. [LK C++ scalar-entry report](../history/toolchain-before-end-state/lk-native-routes/STATUS.md)
 
@@ -11,6 +11,16 @@ The final four-vCPU KVM scalar fixture required accepted kernel BTF, loaded two 
 The separate 2026-10-05 [f0c2ba5e unified slot trial](https://github.com/eunomia-bpf/ebpfos/commit/f0c2ba5e), [whole V record](https://github.com/eunomia-bpf/ebpfos/blob/f0c2ba5e/experiments/v-verifier/BTF-UNIFIED.md), exposed six non-GPL restrictions after entry-only `internalize,globaldce` deleted the already emitted license. The old test's manual license whitelist concealed the production pipeline's loss. `appendToCompilerUsed` retained the generated license, and the test inspected the real public-API pipeline's `GPL` section. Thirteen objects retained identical executable sections; stock admissions moved five→six, adding `rcu_is_cpu_rrupt_from_idle`. The other five license failures reached later readonly or denied-operation failures. Three complete four-vCPU KVM batches covered 39 loads; no composed execution or type-recovery gain was claimed. Raw: `results/v-btf-unified-20261005.tar.gz`.
 
 ## Root cause
+
+The SC [per-CPU initializer check](../../experiments/sc-static-calls/PERCPU-INITIALIZERS-20261011.md),
+2026-10-11, reproduces the same retention problem for callback source effects.
+A function referenced only by initializer metadata loses `hasAddressTaken`
+and is deleted by `GlobalDCE`; retaining its original symbol reference with
+`llvm.compiler.used` preserves both. The paired C++ controls also round-trip
+the initializer through bitcode and keep erased code bits protected.
+Raw `results/sc-core-addresses-20261011.tar.gz`; adjacent CSV records both
+negative and positive liveness controls. These compiler checks establish no
+new kernel admission or execution.
 
 Optimizer reachability is defined by IR uses, whereas loader-required metadata has external consumers. The report identifies linkonce merging followed by GlobalDCE as the mechanism; inference: the merge failed to preserve that external retention obligation. [dfd06b02](https://github.com/eunomia-bpf/ebpfos/commit/dfd06b02), [archived linker design](../history/toolchain-before-end-state/component_link/README.md)
 

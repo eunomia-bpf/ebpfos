@@ -585,20 +585,23 @@ struct Analysis {
     return pointer && btf_is_ptr(pointer) ? btf.strip(pointer->type) : 0;
   }
   struct CpuSource { GlobalVariable *object; int64_t offset; };
+  unsigned cpuTemplateType(GlobalVariable *object) {
+    unsigned var=variable(object);bool perCpu=false;
+    for(auto section:btf.find(BTF_KIND_DATASEC,".data..percpu"))
+      for(unsigned index=0;index<btf_vlen(btf.type(section));++index)
+        perCpu |= btf_var_secinfos(btf.type(section))[index].type==var;
+    unsigned native=var ? btf.strip(btf.type(var)->type) : 0;
+    if(!sourceTypes)sourceTypes=std::make_unique<ImageTypes>(btfPath.c_str(),m.getDataLayout());
+    return perCpu && native && btf__resolve_size(btf.data,native)>0 &&
+      matchesStorage(*sourceTypes,object->getValueType(),native) ? native : 0;
+  }
   std::optional<CpuSource> currentCpuSource(Value *value,unsigned depth=0) {
     if(depth>24 || m.getDataLayout().getPointerSizeInBits(0)!=64)return std::nullopt;
     if(auto *call=dyn_cast<CallBase>(value))if(auto *object=ebpfos::cpuSelectionSource(*call)) {
       // Producer IDs refer to the descriptor image, not this source BTF.
       // Recover the original VAR from the actual symbol and verify its
       // complete physical layout and source per-CPU storage membership.
-      unsigned var=variable(object);bool perCpu=false;
-      for(auto section:btf.find(BTF_KIND_DATASEC,".data..percpu"))
-        for(unsigned index=0;index<btf_vlen(btf.type(section));++index)
-          perCpu |= btf_var_secinfos(btf.type(section))[index].type==var;
-      unsigned native=var ? btf.strip(btf.type(var)->type) : 0;
-      if(!sourceTypes)sourceTypes=std::make_unique<ImageTypes>(btfPath.c_str(),m.getDataLayout());
-      if(perCpu && native && btf__resolve_size(btf.data,native)>0 &&
-         matchesStorage(*sourceTypes,object->getValueType(),native))return CpuSource{object,0};
+      if(cpuTemplateType(object))return CpuSource{object,0};
       return std::nullopt;
     }
     auto *cast=dyn_cast<IntToPtrInst>(value);

@@ -340,7 +340,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         // Keep the memset intact; other slots need not share a representation.
         else if(auto *clear=dyn_cast_or_null<MemSetInst>(source.instruction))okay &= analysis.clears.count(clear);
         else if(source.instruction)okay &= isa<StoreInst>(source.instruction) && scalarFlow(source.value);
-        else okay &= isa<Constant>(source.value) &&
+        else okay &= source.global && source.global->hasInitializer() && isa<Constant>(source.value) &&
           (function(source.value) || isa<ConstantPointerNull>(source.value));
       }
       for(auto &f:m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i)) {

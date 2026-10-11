@@ -3,7 +3,10 @@
 #include "../static_calls/pass.cpp"
 #include "../plan/koperation_emitter.h"
 #include "../idioms/frame_addresses.h"
+#include "../idioms/percpu_effects.h"
 #include "llvm/IR/Constants.h"
+#include "llvm/Bitcode/BitcodeReader.h"
+#include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Module.h"
@@ -11,6 +14,7 @@
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/SourceMgr.h"
+#include "llvm/Transforms/IPO/GlobalDCE.h"
 #include <cassert>
 using namespace llvm;
 static void checkLiteralSwitchControls() {
@@ -471,6 +475,104 @@ static void checkCpuSelectionControls(const char *path,const char *btf) {
       {"unknown_writer",writer},{"pass",true}})<<'\n';
   }
 }
+static void checkCpuInitializerControls(const char *path,const char *btf) {
+  for(StringRef mode:{"retained","stored","mixed","erased","missing","wrong-type","extra-operand","external"}) {
+    LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(path,diagnostic,context);
+    assert(module);auto *symbol=module->getNamedGlobal("cpu_methods");assert(symbol);
+    if(mode!="mixed") {
+      auto *other=module->getNamedGlobal("cpu_methods_known");assert(other && other->use_empty());other->eraseFromParent();
+    }
+    if(mode=="erased") {
+      auto *record=cast<ConstantStruct>(symbol->getInitializer());SmallVector<Constant *,8> values;
+      for(auto &operand:record->operands())values.push_back(cast<Constant>(operand));
+      values[0]=ConstantExpr::getPtrToInt(module->getFunction("target_add"),Type::getInt64Ty(context));
+      symbol->setInitializer(ConstantStruct::get(cast<StructType>(record->getType()),values));
+    }
+    auto *original=symbol->getInitializer();
+    symbol->setMetadata("ebpfos.percpu.symbol",MDNode::get(context,{
+      ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),123)),
+      ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),456))}));
+    if(mode=="missing")symbol->setInitializer(nullptr);
+    if(mode=="external")symbol->setExternallyInitialized(true);
+    x86_effects::exposeCpuSymbol(*symbol);
+    if(mode=="wrong-type")symbol->setMetadata("ebpfos.percpu.initializer",MDNode::get(context,
+      ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),0))));
+    if(mode=="extra-operand")symbol->setMetadata("ebpfos.percpu.initializer",MDNode::get(context,{
+      ConstantAsMetadata::get(original),ConstantAsMetadata::get(original)}));
+    auto *retained=ebpfos::cpuSelectionInitializer(*symbol);
+    bool known=mode=="retained" || mode=="stored" || mode=="mixed" || mode=="erased";
+    assert(bool(retained)==known && (!known || retained==original));
+    x86_effects::exposeCpuSymbol(*symbol);
+    assert(ebpfos::cpuSelectionInitializer(*symbol)==retained && !symbol->hasInitializer());
+    auto *owner=Function::Create(FunctionType::get(Type::getInt64Ty(context),{},false),
+      GlobalValue::ExternalLinkage,"cpu_initializer_control",*module);
+    IRBuilder<> builder(BasicBlock::Create(context,"entry",owner));
+    auto *helper=ConstantExpr::getIntToPtr(builder.getInt64(154),builder.getPtrTy());
+    auto *selected=builder.CreateCall(FunctionType::get(builder.getPtrTy(),{builder.getPtrTy()},false),helper,{symbol});
+    auto *slot=builder.CreateGEP(builder.getInt8Ty(),selected,builder.getInt64(8));
+    if(mode=="stored")builder.CreateStore(module->getFunction("target_add"),slot);
+    auto *callback=builder.CreateCall(module->getFunction("target_xor")->getFunctionType(),
+      builder.CreateLoad(builder.getPtrTy(),slot),{builder.getInt64(3)});
+    builder.CreateRet(callback);assert(!verifyModule(*module,&errs()));
+    Analysis source(*module,btf,false);IndirectAnalysis effects(source);effects.discover();
+    if(mode=="erased")assert(!effects.nonCodeAccess(selected,builder.getInt64Ty(),callback));
+    bool found=false;
+    for(auto &site:effects.sites)if(site.call==callback) {
+      found=true;assert(site.closed==known);
+      assert(bool(site.unknown.count("unmapped_object_initializer"))==!known);
+      assert(site.values.targets.count(module->getFunction("target_xor"))==known);
+      assert(site.values.targets.count(module->getFunction("target_add"))==(mode=="stored" || mode=="mixed"));
+      assert(!site.values.targets.count(module->getFunction("target")));
+    }
+    assert(found);SmallVector<StringRef,64> before,after;context.getMDKindNames(before);
+    assert(ebpfos::cpuSelectionInitializer(*symbol)==retained);context.getMDKindNames(after);assert(before==after);
+    SmallVector<char,0> bytes;raw_svector_ostream encoded(bytes);WriteBitcodeToFile(*module,encoded);
+    LLVMContext decodedContext;auto decoded=parseBitcodeFile(MemoryBufferRef(StringRef(bytes.data(),bytes.size()),
+      "cpu-initializer"),decodedContext);assert(decoded);
+    auto *decodedSymbol=(*decoded)->getNamedGlobal("cpu_methods");assert(decodedSymbol);
+    auto *decodedValue=ebpfos::cpuSelectionInitializer(*decodedSymbol);assert(bool(decodedValue)==known);
+    if(known)assert(decodedValue->getAggregateElement(1U)==(*decoded)->getFunction("target_xor"));
+    assert(!verifyModule(**decoded,&errs()));
+    const char *previous=std::getenv("EBPFOS_STATIC_CALL_BTF");std::string saved=previous ? previous : "";
+    setenv("EBPFOS_STATIC_CALL_BTF",btf,1);ModuleAnalysisManager manager;
+    IndirectLower lowering;lowering.run(*module,manager);
+    if(previous)setenv("EBPFOS_STATIC_CALL_BTF",saved.c_str(),1);else unsetenv("EBPFOS_STATIC_CALL_BTF");
+    unsigned indirect=0,direct=0;
+    for(auto &instruction:instructions(owner))if(auto *call=dyn_cast<CallBase>(&instruction)) {
+      if(ebpfos::cpuSelectionSource(*call))continue;
+      indirect += !call->isInlineAsm() && !function(call->getCalledOperand());
+      direct += function(call->getCalledOperand())==module->getFunction("target_xor");
+    }
+    bool bound=mode=="retained" || mode=="erased";
+    assert(direct==bound && indirect==!bound);
+    // Source records cannot create or encode storage for an exposed symbol.
+    assert(!symbol->hasInitializer() && ebpfos::cpuSelectionInitializer(*symbol)==retained);
+    assert(!verifyModule(*module,&errs()));
+    outs()<<json::Value(json::Object{{"kind","cpu_initializer_control"},{"mode",mode},
+      {"closed",known},{"targets",known ? (mode=="stored" || mode=="mixed" ? 2 : 1) : 0},{"pass",true}})<<'\n';
+  }
+  // A compiler-only constant must preserve both its address-taking fact and
+  // function liveness; metadata alone supplies neither LLVM use.
+  for(bool retained:{false,true}) {
+  LLVMContext context;Module module("retained-liveness",context);module.setDataLayout("e-p:64:64");
+  IRBuilder<> builder(context);auto *target=Function::Create(FunctionType::get(builder.getInt64Ty(),{},false),
+    GlobalValue::InternalLinkage,"retained_target",module);
+  builder.SetInsertPoint(BasicBlock::Create(context,"entry",target));builder.CreateRet(builder.getInt64(0));
+  auto *symbol=new GlobalVariable(module,builder.getPtrTy(),false,GlobalValue::InternalLinkage,target,"cpu_slot");
+  symbol->setSection(".data..percpu");assert(target->hasAddressTaken());
+  if(retained)x86_effects::exposeCpuSymbol(*symbol);
+  else {
+    symbol->setMetadata("ebpfos.percpu.initializer",MDNode::get(context,ConstantAsMetadata::get(target)));
+    symbol->setInitializer(nullptr);symbol->setLinkage(GlobalValue::ExternalLinkage);symbol->setSection(".ksyms");
+  }
+  assert(target->hasAddressTaken()==retained);assert(!verifyModule(module,&errs()));
+  ModuleAnalysisManager analyses;PassBuilder passes;passes.registerModuleAnalyses(analyses);
+  GlobalDCEPass().run(module,analyses);assert(bool(module.getFunction("retained_target"))==retained);
+  assert(!verifyModule(module,&errs()));
+  outs()<<json::Value(json::Object{{"kind","cpu_initializer_control"},{"mode",retained ? "liveness" : "metadata-only"},
+    {"address_taken",retained},{"survives_dce",retained},{"pass",true}})<<'\n';
+  }
+}
 int main(int argc,char **argv) {
   if(argc!=8)return 2;
   LLVMContext context;SMDiagnostic diagnostic;
@@ -486,6 +588,7 @@ int main(int argc,char **argv) {
   checkReadOnlyKoperationControls(argv[6],argv[7]);
   checkKoperationLookupControls();
   checkCpuSelectionControls(argv[6],argv[7]);
+  checkCpuInitializerControls(argv[6],argv[7]);
   auto *flow=source->getFunction("singleton_flow");if(!flow)return 2;
   unsigned sourceLoads=0;
   for(auto &instruction:instructions(flow))if(auto *call=dyn_cast<CallBase>(&instruction))

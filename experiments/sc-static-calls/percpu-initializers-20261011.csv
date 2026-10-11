@@ -1,0 +1,72 @@
+category,arm,entity,metric,value,detail
+scope,before,three CORE bodies,unattributed_writes,10,
+scope,before,three CORE bodies,scoped_writes,0,
+scope,before,three CORE bodies,opaque_writes,True,
+body,before,__schedule,instructions,682,
+body,before,__schedule,indirect,8,
+body,before,__schedule,assembly_sites,22,
+body,before,finish_task_switch,instructions,199,
+body,before,finish_task_switch,indirect,4,
+body,before,finish_task_switch,assembly_sites,9,
+body,before,switch_hrtimer_base,instructions,156,
+body,before,switch_hrtimer_base,indirect,1,
+body,before,switch_hrtimer_base,assembly_sites,1,
+field,before,struct __call_single_data.func,targets,1,watchdog_check_skew_remote
+field,before,struct __call_single_data.func,unknown,2,unattributed_memory_writes|unmapped_object_initializer
+initializer,before,hrtimer_bases,struct __call_single_data.func,unavailable,available=False;offset=0
+field,before,struct cpu_stop_work.fn,targets,0,
+field,before,struct cpu_stop_work.fn,unknown,3,no_function_targets|unattributed_memory_writes|unmapped_object_initializer
+initializer,before,runqueues,struct cpu_stop_work.fn,unavailable,available=False;offset=0
+field,before,struct hrtimer.function,targets,0,
+field,before,struct hrtimer.function,unknown,3,no_function_targets|unattributed_memory_writes|unmapped_object_initializer
+initializer,before,runqueues,struct hrtimer.function,unavailable,available=False;offset=0
+field,before,struct sched_dl_entity.server_pick_task,targets,0,
+field,before,struct sched_dl_entity.server_pick_task,unknown,3,no_function_targets|unattributed_memory_writes|unmapped_object_initializer
+initializer,before,runqueues,struct sched_dl_entity.server_pick_task,unavailable,available=False;offset=0
+scope,after,three CORE bodies,unattributed_writes,10,
+scope,after,three CORE bodies,scoped_writes,0,
+scope,after,three CORE bodies,opaque_writes,True,
+body,after,__schedule,instructions,682,
+body,after,__schedule,indirect,8,
+body,after,__schedule,assembly_sites,22,
+body,after,finish_task_switch,instructions,199,
+body,after,finish_task_switch,indirect,4,
+body,after,finish_task_switch,assembly_sites,9,
+body,after,switch_hrtimer_base,instructions,156,
+body,after,switch_hrtimer_base,indirect,1,
+body,after,switch_hrtimer_base,assembly_sites,1,
+field,after,struct __call_single_data.func,targets,2,retrigger_next_event|watchdog_check_skew_remote
+field,after,struct __call_single_data.func,unknown,1,unattributed_memory_writes
+initializer,after,hrtimer_bases,struct __call_single_data.func,@retrigger_next_event,available=True;offset=592
+field,after,struct cpu_stop_work.fn,targets,0,
+field,after,struct cpu_stop_work.fn,unknown,2,no_function_targets|unattributed_memory_writes
+initializer,after,runqueues,struct cpu_stop_work.fn,null,available=True;offset=2632
+initializer,after,runqueues,struct cpu_stop_work.fn,null,available=True;offset=2896
+field,after,struct hrtimer.function,targets,0,
+field,after,struct hrtimer.function,unknown,2,no_function_targets|unattributed_memory_writes
+initializer,after,runqueues,struct hrtimer.function,null,available=True;offset=2312
+initializer,after,runqueues,struct hrtimer.function,null,available=True;offset=2392
+field,after,struct sched_dl_entity.server_pick_task,targets,0,
+field,after,struct sched_dl_entity.server_pick_task,unknown,2,no_function_targets|unattributed_memory_writes
+initializer,after,runqueues,struct sched_dl_entity.server_pick_task,null,available=True;offset=2408
+control,after,retained,pass,True,"{""closed"":true,""kind"":""cpu_initializer_control"",""mode"":""retained"",""pass"":true,""targets"":1}"
+control,after,stored,pass,True,"{""closed"":true,""kind"":""cpu_initializer_control"",""mode"":""stored"",""pass"":true,""targets"":2}"
+control,after,mixed,pass,True,"{""closed"":true,""kind"":""cpu_initializer_control"",""mode"":""mixed"",""pass"":true,""targets"":2}"
+control,after,erased,pass,True,"{""closed"":true,""kind"":""cpu_initializer_control"",""mode"":""erased"",""pass"":true,""targets"":1}"
+control,after,missing,pass,True,"{""closed"":false,""kind"":""cpu_initializer_control"",""mode"":""missing"",""pass"":true,""targets"":0}"
+control,after,wrong-type,pass,True,"{""closed"":false,""kind"":""cpu_initializer_control"",""mode"":""wrong-type"",""pass"":true,""targets"":0}"
+control,after,extra-operand,pass,True,"{""closed"":false,""kind"":""cpu_initializer_control"",""mode"":""extra-operand"",""pass"":true,""targets"":0}"
+control,after,external,pass,True,"{""closed"":false,""kind"":""cpu_initializer_control"",""mode"":""external"",""pass"":true,""targets"":0}"
+control,after,metadata-only,pass,True,"{""address_taken"":false,""kind"":""cpu_initializer_control"",""mode"":""metadata-only"",""pass"":true,""survives_dce"":false}"
+control,after,liveness,pass,True,"{""address_taken"":true,""kind"":""cpu_initializer_control"",""mode"":""liveness"",""pass"":true,""survives_dce"":true}"
+control,after,all callback controls,pass,84,separate stdout/stderr; both existing suites passed
+WK,002309,completed image,denominator,20965,"saved full run, not this compiler pair"
+WK,002309,completed image,compiled,14198,"saved full run, not this compiler pair"
+WK,002309,completed image,own_body_admitted,2958,"saved full run, not this compiler pair"
+WK,002309,completed image,closure_complete,2737,"saved full run, not this compiler pair"
+rank,002309,__ebpfos_bound_apic_call_read,overlapping compiled roots,9314,unavailable body or binding
+rank,002309,__ebpfos_bound_apic_call_write,overlapping compiled roots,9313,unavailable body or binding
+rank,002309,ktime_get_with_offset,overlapping compiled roots,9310,not compiled
+CORE,132432,__schedule,historical image roots,14345,frozen membership; different graph from WK compiled roots
+CORE,132432,finish_task_switch,historical image roots,14345,frozen membership; different graph from WK compiled roots
+CORE,132432,switch_hrtimer_base,historical image roots,14345,frozen membership; different graph from WK compiled roots

@@ -249,8 +249,11 @@ struct IndirectAnalysis {
     Analysis::LoadEffect loads=[&](LoadInst *load,Flow &,const Analysis::CallContext *) {
       markErasedCode(load->getPointerOperand(),load);return false;
     };
-    for(auto &g:a.m.globals())if(g.hasInitializer())
-      erasedInitializer(&g,g.getInitializer(),g.getValueType(),0);
+    for(auto &g:a.m.globals()) {
+      if(g.hasInitializer())erasedInitializer(&g,g.getInitializer(),g.getValueType(),0);
+      else if(auto *value=ebpfos::cpuSelectionInitializer(g);value && a.cpuTemplateType(&g))
+        erasedInitializer(&g,value,g.getValueType(),0);
+    }
     for(auto &f:a.m)for(auto &i:instructions(f)) {
       if(auto *call=dyn_cast<CallBase>(&i))
         if(!call->isInlineAsm() && !function(call->getCalledOperand())) {
@@ -2107,6 +2110,8 @@ struct IndirectAnalysis {
       row["kind"]=source.copied.first ? "memory_transfer" :
         isa_and_nonnull<MemSetInst>(source.instruction) ? "memory_clear" :
         source.instruction ? "store" : "initializer";
+      if(!source.instruction && source.value && !source.global->hasInitializer())
+        row["kind"]="retained_initializer";
       if(!source.instruction && !source.value && !source.copied.first) {
         row["kind"]="unavailable_initializer";row.erase("byte_offset");
       }
@@ -2248,8 +2253,12 @@ struct IndirectAnalysis {
   void discover() {
     for(auto &g:a.m.globals())if(ebpfos::cpuSelectionSymbol(g)) {
       // The producer exposes this template as a symbol declaration. Its
-      // missing source initializer cannot disappear from a closed field set.
+      // original initializer remains a source effect, not runtime storage.
+      // Without it, retain the conservative missing-initializer record.
       unsigned root=a.objectType(&g);auto bytes=root ? btf__resolve_size(a.btf.data,root) : -1;
+      if(auto *value=ebpfos::cpuSelectionInitializer(g);value && a.cpuTemplateType(&g)) {
+        initializer(g,value,g.getValueType(),0,root);continue;
+      }
       std::set<Field> affected;
       if(bytes>0 && codeSpanFields(root,0,bytes,affected))
         for(auto field:affected)info(field).sources.push_back({nullptr,nullptr,&g,0});

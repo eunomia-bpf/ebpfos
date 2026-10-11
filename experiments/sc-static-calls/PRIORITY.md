@@ -169,3 +169,8 @@ four decoded atomic writes in three scheduling/locking functions as data effects
 lowering. Other writers keep APIC/clock open. Image binding preparation
 precedes inline lowering; the scoped correction predicts no immediate
 admission gain. WK acceptance and differential execution remain pending.
+
+[Original per-CPU initializers](PERCPU-INITIALIZERS-20261011.md) retain the
+core timer's literal callback and five scheduler NULL entries after template
+exposure. Ten unknown writes remain identical; APIC/clock stay open. Compiler
+controls pass; acceptance and differential execution remain with WK/KVM.

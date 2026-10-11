@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "percpu_address.h"
+#include "percpu_selection.h"
 #include "../plan/koperation_emitter.h"
 #include "../plan/koperation_binding.h"
 #include "llvm/ADT/SmallPtrSet.h"
@@ -19,6 +20,7 @@ enum class CpuAccess { Read, Write, LockedRmw, LocalRmw };
 
 inline void exposeCpuSymbol(GlobalVariable &global) {
   if (global.getSection()==".ksyms")return;
+  ebpfos::retainCpuInitializer(global);
   global.setInitializer(nullptr);
   global.setLinkage(GlobalValue::ExternalLinkage);
   global.setVisibility(GlobalValue::DefaultVisibility);

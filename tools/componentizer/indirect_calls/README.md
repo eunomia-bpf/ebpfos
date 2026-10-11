@@ -329,6 +329,9 @@ layout; descriptor-image metadata IDs are not source-image type IDs. Field
 accesses through the selected pointer retain their normal span and callback
 producer checks. This changes neither the helper invocation nor its verifier
 contract, LLVM memory attributes or pointer permissions.
-Exposed templates with unavailable callback initializers retain unknown
-initializer source records. The whole field set remains open; object summaries
-continue to filter records by the actual source object.
+Before exposing a template, the producer retains its actual initializer as a
+compiler source effect. Referenced symbols keep their LLVM address-taking and
+liveness through `llvm.compiler.used`; erased code bits remain code storage.
+Discovery checks the source layout and consumes those original values.
+Unavailable initializers retain unknown records. A storage declaration cannot
+be encoded as an initialized object; singleton calls can still bind directly.

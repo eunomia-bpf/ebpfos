@@ -409,7 +409,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A BPF diagnostic depended on configured probe and test-run interfaces](lessons/feature-probe-configuration-mismatch.md) — Socket-filter probing and syscall execution have distinct configuration dependencies; a later-stage stub does not explain an earlier load failure.
 - [Requesting four vCPUs did not configure Linux to discover them](lessons/requested-vcpus-versus-online-cpus.md) — The minimal guest requested four CPUs but needed ACPI discovery; launcher flags are not an online-CPU observation.
 - [A newer component flag invalidated every load on the older image](lessons/unsupported-component-load-flag.md) — Load modes must match the actual image and the stated experiment.
-- [Dead-code elimination deleted the program license](lessons/license-load-metadata.md) — Compiler-owned load metadata needed retention through unit merging and GlobalDCE.
+- [Compiler-owned references need LLVM liveness](lessons/license-load-metadata.md) — Load data and retained callback initializers need ordinary uses through GlobalDCE; metadata alone loses address-taking facts.
 - [Kernel IR wrappers need matching LLVM module flags](lessons/px2-wrapper-module-flags.md) — The diagnostic wrapper module declared a different wchar ABI from the canonical kernel IR.
 - [Fault recovery does not supply a result value by itself](lessons/unmapped-load-register-retention.md) — The native fixup skipped an instruction and preserved the destination’s earlier value; explicit initialization produced zero.
 - [Immutable table bounds lost through quotient arithmetic](lessons/immutable-table-bounds.md) — Packing logical cells removed a table-folding limit without inventing memory authority.

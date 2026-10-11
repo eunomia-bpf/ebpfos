@@ -4,6 +4,8 @@
 #include "llvm/IR/GlobalVariable.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Metadata.h"
+#include "llvm/ADT/SmallPtrSet.h"
+#include "llvm/Transforms/Utils/ModuleUtils.h"
 
 namespace ebpfos {
 // The per-CPU producer selects the instance of this original BTF symbol with
@@ -28,6 +30,42 @@ inline bool cpuSelectionSymbol(llvm::GlobalVariable &symbol) {
     return true;
   }
   return false;
+}
+// Exposing a template changes its storage representation, not the functions
+// originally stored in it. Keep the actual constant as a compiler source
+// effect; it is neither runtime storage nor a read-only assertion.
+inline void retainCpuInitializer(llvm::GlobalVariable &symbol) {
+  using namespace llvm;
+  if (symbol.getAddressSpace() || !symbol.getSection().starts_with(".data..percpu") ||
+      !symbol.hasDefinitiveInitializer() || symbol.isExternallyInitialized() ||
+      symbol.isConstant() || symbol.isThreadLocal())return;
+  symbol.setMetadata("ebpfos.percpu.initializer",MDNode::get(symbol.getContext(),
+      ConstantAsMetadata::get(symbol.getInitializer())));
+  // Metadata references are not ordinary LLVM uses. Retain the original
+  // address-taking/liveness of its referenced symbols when storage vanishes.
+  SmallVector<Constant *,16> pending{symbol.getInitializer()};
+  SmallPtrSet<Constant *,32> seen;SmallVector<GlobalValue *,8> referenced;
+  while (!pending.empty()) {
+    auto *value=pending.pop_back_val();if (!seen.insert(value).second)continue;
+    if (auto *global=dyn_cast<GlobalValue>(value))referenced.push_back(global);
+    else for (auto &operand:value->operands())
+      if (auto *constant=dyn_cast<Constant>(operand.get()))pending.push_back(constant);
+  }
+  if (!referenced.empty())appendToCompilerUsed(*symbol.getParent(),referenced);
+}
+inline llvm::Constant *cpuSelectionInitializer(llvm::GlobalVariable &symbol) {
+  using namespace llvm;
+  if (!cpuSelectionSymbol(symbol))return nullptr;
+  SmallVector<std::pair<unsigned,MDNode *>,4> metadata;
+  SmallVector<StringRef,32> names;
+  symbol.getAllMetadata(metadata);symbol.getContext().getMDKindNames(names);
+  for (auto [kind,node]:metadata)if (names[kind]=="ebpfos.percpu.initializer") {
+    auto *constant=node->getNumOperands()==1 ?
+        dyn_cast<ConstantAsMetadata>(node->getOperand(0)) : nullptr;
+    auto *value=constant ? constant->getValue() : nullptr;
+    return value && value->getType()==symbol.getValueType() ? value : nullptr;
+  }
+  return nullptr;
 }
 inline llvm::GlobalVariable *cpuSelectionSource(llvm::CallBase &call) {
   using namespace llvm;
