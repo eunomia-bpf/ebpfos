@@ -1,0 +1,633 @@
+member,line_in_preview,record,key,value
+v-global-record-atomics-20261011/differential/bpf-kvm.log,11,observation,text,ADMITTED btf=13 functions=3 globals=3 instructions=59
+v-global-record-atomics-20261011/differential/bpf-kvm.log,11,field,btf,13
+v-global-record-atomics-20261011/differential/bpf-kvm.log,11,field,functions,3
+v-global-record-atomics-20261011/differential/bpf-kvm.log,11,field,globals,3
+v-global-record-atomics-20261011/differential/bpf-kvm.log,11,field,instructions,59
+v-global-record-atomics-20261011/differential/commands.json,0,json,.length,8
+v-global-record-atomics-20261011/differential/commands.json,0,json,[0].label,native-source
+v-global-record-atomics-20261011/differential/commands.json,0,json,[0].argv.length,4
+v-global-record-atomics-20261011/differential/commands.json,0,json,[0].argv[0],opt-18
+v-global-record-atomics-20261011/differential/commands.json,0,json,[0].argv[1],-passes=verify
+v-global-record-atomics-20261011/differential/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-next-abi-20261011/differential/native.bc
+v-global-record-atomics-20261011/differential/commands.json,0,json,[0].argv[3],-disable-output
+v-global-record-atomics-20261011/differential/commands.json,0,json,[0].returncode,0
+v-global-record-atomics-20261011/differential/commands.json,0,json,[1].label,bpf-source
+v-global-record-atomics-20261011/differential/commands.json,0,json,[1].argv.length,4
+v-global-record-atomics-20261011/differential/commands.json,0,json,[1].argv[0],opt-18
+v-global-record-atomics-20261011/differential/commands.json,0,json,[1].argv[1],-passes=verify
+v-global-record-atomics-20261011/differential/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-next-abi-20261011/differential/bpf.bc
+v-global-record-atomics-20261011/differential/commands.json,0,json,[1].argv[3],-disable-output
+v-global-record-atomics-20261011/differential/commands.json,0,json,[1].returncode,0
+v-global-record-atomics-20261011/differential/commands.json,0,json,[2].label,bpf-export-linkage
+v-global-record-atomics-20261011/differential/commands.json,0,json,[2].argv.length,8
+v-global-record-atomics-20261011/differential/commands.json,0,json,[2].argv[0],opt-18
+v-global-record-atomics-20261011/differential/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-global-record-atomics-20261011/differential/commands.json,0,json,[2].argv[2],-load-pass-plugin
+v-global-record-atomics-20261011/differential/commands.json,0,json,[2].argv[3],/workspaces/repository/results/v-global-record-atomics-20261011/compiler/subprograms.so
+v-global-record-atomics-20261011/differential/commands.json,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-global-record-atomics-20261011/differential/commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-next-abi-20261011/differential/bpf.bc
+v-global-record-atomics-20261011/differential/commands.json,0,json,[2].argv[6],-o
+v-global-record-atomics-20261011/differential/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-next-abi-20261011/differential/fixed.bc
+v-global-record-atomics-20261011/differential/commands.json,0,json,[2].returncode,0
+v-global-record-atomics-20261011/differential/commands.json,0,json,[3].label,bpf-object
+v-global-record-atomics-20261011/differential/commands.json,0,json,[3].argv.length,7
+v-global-record-atomics-20261011/differential/commands.json,0,json,[3].argv[0],llc-18
+v-global-record-atomics-20261011/differential/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-global-record-atomics-20261011/differential/commands.json,0,json,[3].argv[2],-mcpu=v3
+v-global-record-atomics-20261011/differential/commands.json,0,json,[3].argv[3],-filetype=obj
+v-global-record-atomics-20261011/differential/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-next-abi-20261011/differential/fixed.bc
+v-global-record-atomics-20261011/differential/commands.json,0,json,[3].argv[5],-o
+v-global-record-atomics-20261011/differential/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-next-abi-20261011/differential/program.o
+v-global-record-atomics-20261011/differential/commands.json,0,json,[3].returncode,0
+v-global-record-atomics-20261011/differential/commands.json,0,json,[4].label,native-runner
+v-global-record-atomics-20261011/differential/commands.json,0,json,[4].argv.length,8
+v-global-record-atomics-20261011/differential/commands.json,0,json,[4].argv[0],clang-18
+v-global-record-atomics-20261011/differential/commands.json,0,json,[4].argv[1],-O2
+v-global-record-atomics-20261011/differential/commands.json,0,json,[4].argv[2],-static
+v-global-record-atomics-20261011/differential/commands.json,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-global-record-atomics-20261011/differential/commands.json,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-global-record-atomics-20261011/differential/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-next-abi-20261011/differential/native.bc
+v-global-record-atomics-20261011/differential/commands.json,0,json,[4].argv[6],-o
+v-global-record-atomics-20261011/differential/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-next-abi-20261011/differential/native
+v-global-record-atomics-20261011/differential/commands.json,0,json,[4].returncode,0
+v-global-record-atomics-20261011/differential/commands.json,0,json,[5].label,bpf-runner
+v-global-record-atomics-20261011/differential/commands.json,0,json,[5].argv.length,14
+v-global-record-atomics-20261011/differential/commands.json,0,json,[5].argv[0],clang-18
+v-global-record-atomics-20261011/differential/commands.json,0,json,[5].argv[1],-O2
+v-global-record-atomics-20261011/differential/commands.json,0,json,[5].argv[2],-static
+v-global-record-atomics-20261011/differential/commands.json,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-global-record-atomics-20261011/differential/commands.json,0,json,[5].argv[4],-I
+v-global-record-atomics-20261011/differential/commands.json,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-global-record-atomics-20261011/differential/commands.json,0,json,[5].argv[6],-I
+v-global-record-atomics-20261011/differential/commands.json,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-global-record-atomics-20261011/differential/commands.json,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-global-record-atomics-20261011/differential/commands.json,0,json,[5].argv[9],-lelf
+v-global-record-atomics-20261011/differential/commands.json,0,json,[5].argv[10],-lz
+v-global-record-atomics-20261011/differential/commands.json,0,json,[5].argv[11],-lzstd
+v-global-record-atomics-20261011/differential/commands.json,0,json,[5].argv[12],-o
+v-global-record-atomics-20261011/differential/commands.json,0,json,[5].argv[13],/workspaces/repository/.build/v-next-abi-20261011/differential/bpf
+v-global-record-atomics-20261011/differential/commands.json,0,json,[5].returncode,0
+v-global-record-atomics-20261011/differential/commands.json,0,json,[6].label,native-kvm
+v-global-record-atomics-20261011/differential/commands.json,0,json,[6].argv.length,16
+v-global-record-atomics-20261011/differential/commands.json,0,json,[6].argv[0],qemu-system-x86_64
+v-global-record-atomics-20261011/differential/commands.json,0,json,[6].argv[1],-enable-kvm
+v-global-record-atomics-20261011/differential/commands.json,0,json,[6].argv[2],-cpu
+v-global-record-atomics-20261011/differential/commands.json,0,json,[6].argv[3],host
+v-global-record-atomics-20261011/differential/commands.json,0,json,[6].argv[4],-smp
+v-global-record-atomics-20261011/differential/commands.json,0,json,[6].argv[5],4
+v-global-record-atomics-20261011/differential/commands.json,0,json,[6].argv[6],-m
+v-global-record-atomics-20261011/differential/commands.json,0,json,[6].argv[7],1024
+v-global-record-atomics-20261011/differential/commands.json,0,json,[6].argv[8],-kernel
+v-global-record-atomics-20261011/differential/commands.json,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-global-record-atomics-20261011/differential/commands.json,0,json,[6].argv[10],-initrd
+v-global-record-atomics-20261011/differential/commands.json,0,json,[6].argv[11],/workspaces/repository/.build/v-next-abi-20261011/differential/native-initramfs.gz
+v-global-record-atomics-20261011/differential/commands.json,0,json,[6].argv[12],-append
+v-global-record-atomics-20261011/differential/commands.json,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-global-record-atomics-20261011/differential/commands.json,0,json,[6].argv[14],-nographic
+v-global-record-atomics-20261011/differential/commands.json,0,json,[6].argv[15],-no-reboot
+v-global-record-atomics-20261011/differential/commands.json,0,json,[6].returncode,0
+v-global-record-atomics-20261011/differential/commands.json,0,json,[6].stopped_after_marker,true
+v-global-record-atomics-20261011/differential/commands.json,0,json,[7].label,bpf-kvm
+v-global-record-atomics-20261011/differential/commands.json,0,json,[7].argv.length,16
+v-global-record-atomics-20261011/differential/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-global-record-atomics-20261011/differential/commands.json,0,json,[7].argv[1],-enable-kvm
+v-global-record-atomics-20261011/differential/commands.json,0,json,[7].argv[2],-cpu
+v-global-record-atomics-20261011/differential/commands.json,0,json,[7].argv[3],host
+v-global-record-atomics-20261011/differential/commands.json,0,json,[7].argv[4],-smp
+v-global-record-atomics-20261011/differential/commands.json,0,json,[7].argv[5],4
+v-global-record-atomics-20261011/differential/commands.json,0,json,[7].argv[6],-m
+v-global-record-atomics-20261011/differential/commands.json,0,json,[7].argv[7],1024
+v-global-record-atomics-20261011/differential/commands.json,0,json,[7].argv[8],-kernel
+v-global-record-atomics-20261011/differential/commands.json,0,json,[7].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-global-record-atomics-20261011/differential/commands.json,0,json,[7].argv[10],-initrd
+v-global-record-atomics-20261011/differential/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-next-abi-20261011/differential/bpf-initramfs.gz
+v-global-record-atomics-20261011/differential/commands.json,0,json,[7].argv[12],-append
+v-global-record-atomics-20261011/differential/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-global-record-atomics-20261011/differential/commands.json,0,json,[7].argv[14],-nographic
+v-global-record-atomics-20261011/differential/commands.json,0,json,[7].argv[15],-no-reboot
+v-global-record-atomics-20261011/differential/commands.json,0,json,[7].returncode,0
+v-global-record-atomics-20261011/differential/commands.json,0,json,[7].stopped_after_marker,true
+v-global-record-atomics-20261011/differential/comparison.json,0,json,entry,atomic_update
+v-global-record-atomics-20261011/differential/comparison.json,0,json,paired_cases,8192
+v-global-record-atomics-20261011/differential/comparison.json,0,json,differences,0
+v-global-record-atomics-20261011/differential/comparison.json,0,json,writer_address_input_mask,null
+v-global-record-atomics-20261011/differential/comparison.json,0,json,scalar_input_limit,null
+v-global-record-atomics-20261011/differential/comparison.json,0,json,scalar_argument_masks.length,0
+v-global-record-atomics-20261011/differential/comparison.json,0,json,percpu_scalar_storage,false
+v-global-record-atomics-20261011/differential/comparison.json,0,json,observation_start,null
+v-global-record-atomics-20261011/differential/comparison.json,0,json,observation_selector,false
+v-global-record-atomics-20261011/differential/comparison.json,0,json,writer_view,null
+v-global-record-atomics-20261011/differential/comparison.json,0,json,pinned_guest_cpu,null
+v-global-record-atomics-20261011/differential/comparison.json,0,json,verifier_entry,__wk_btf_61746f6d69635f757064617465
+v-global-record-atomics-20261011/differential/comparison.json,0,json,distinct_results.length,384
+v-global-record-atomics-20261011/differential/comparison.json,0,json,first_argument_range.length,2
+v-global-record-atomics-20261011/differential/comparison.json,0,json,first_argument_range[0],0
+v-global-record-atomics-20261011/differential/comparison.json,0,json,first_argument_range[1],2
+v-global-record-atomics-20261011/differential/comparison.json,0,json,vcpus,4
+v-global-record-atomics-20261011/differential/comparison.json,0,json,input_seed_stride,1
+v-global-record-atomics-20261011/differential/comparison.json,0,json,scalar_global_words.length,0
+v-global-record-atomics-20261011/differential/comparison.json,0,json,linker_map,null
+v-global-record-atomics-20261011/differential/comparison.json,0,json,linker_map_sha256,null
+v-global-record-atomics-20261011/differential/comparison.json,0,json,native_source,/workspaces/repository/tools/componentizer/idioms/fixtures/constant_data_tables.c
+v-global-record-atomics-20261011/differential/comparison.json,0,json,native_control_bitcode,/workspaces/repository/.build/v-next-abi-20261011/native-fixture.bc
+v-global-record-atomics-20261011/differential/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-global-record-atomics-20261011/differential/comparison.json,0,json,bpf_unit,null
+v-global-record-atomics-20261011/differential/comparison.json,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-next-abi-20261011/bounded-fixture.bc
+v-global-record-atomics-20261011/differential/comparison.json,0,json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-global-record-atomics-20261011/differential/comparison.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-global-record-atomics-20261011/differential/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-global-record-atomics-20261011/differential/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-global-record-atomics-20261011/differential/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-global-record-atomics-20261011/differential/comparison.json,0,json,plugin_sha256,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf
+v-global-record-atomics-20261011/differential/stock-verifier.log,289,observation,text,processed 57 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,.length,5
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[0].argv.length,7
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[0].argv[0],opt-18
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/results/v-global-record-atomics-20261011/compiler/candidate-offsets.so
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[0].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[0].argv[3],-S
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[0].argv[4],results/v-global-record-atomics-20261011/host-existing-arrays/controls.ll
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[0].argv[5],-o
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[0].argv[6],results/v-global-record-atomics-20261011/host-existing-arrays/lowered.ll
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[0].rc,0
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[1].argv.length,7
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[1].argv[0],opt-18
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/results/v-global-record-atomics-20261011/compiler/candidate-offsets.so
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[1].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[1].argv[3],-S
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[1].argv[4],results/v-global-record-atomics-20261011/host-existing-arrays/lowered.ll
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[1].argv[5],-o
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[1].argv[6],results/v-global-record-atomics-20261011/host-existing-arrays/repeated.ll
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[1].rc,0
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[2].argv.length,7
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[2].argv[0],opt-18
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/results/v-global-record-atomics-20261011/compiler/candidate-offsets.so
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[2].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[2].argv[3],-S
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[2].argv[4],results/v-global-record-atomics-20261011/host-existing-arrays/native.ll
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[2].argv[5],-o
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[2].argv[6],results/v-global-record-atomics-20261011/host-existing-arrays/native-after.ll
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[2].rc,0
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[3].argv.length,7
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[3].argv[0],clang-18
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[3].argv[1],-shared
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[3].argv[2],-fPIC
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[3].argv[3],-O2
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[3].argv[4],results/v-global-record-atomics-20261011/host-existing-arrays/before.ll
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[3].argv[5],-o
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[3].argv[6],results/v-global-record-atomics-20261011/host-existing-arrays/before.so
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[3].rc,0
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[4].argv.length,7
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[4].argv[0],clang-18
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[4].argv[1],-shared
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[4].argv[2],-fPIC
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[4].argv[3],-O2
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[4].argv[4],results/v-global-record-atomics-20261011/host-existing-arrays/after.ll
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[4].argv[5],-o
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[4].argv[6],results/v-global-record-atomics-20261011/host-existing-arrays/after.so
+v-global-record-atomics-20261011/host-existing-arrays/commands.json,0,json,[4].rc,0
+v-global-record-atomics-20261011/host-existing-arrays/summary.json,0,json,positive_functions,26
+v-global-record-atomics-20261011/host-existing-arrays/summary.json,0,json,bounded_geps,28
+v-global-record-atomics-20261011/host-existing-arrays/summary.json,0,json,bounded_loop_counts,6
+v-global-record-atomics-20261011/host-existing-arrays/summary.json,0,json,implicit_and_early_exit_counts_unchanged,true
+v-global-record-atomics-20261011/host-existing-arrays/summary.json,0,json,excluded_functions,39
+v-global-record-atomics-20261011/host-existing-arrays/summary.json,0,json,idempotent,true
+v-global-record-atomics-20261011/host-existing-arrays/summary.json,0,json,native_no_change,true
+v-global-record-atomics-20261011/host-existing-arrays/summary.json,0,json,wrapping_pointer_identity_controls,2
+v-global-record-atomics-20261011/host-existing-arrays/summary.json,0,json,host_pairs,909
+v-global-record-atomics-20261011/host-existing-arrays/summary.json,0,json,host_differences,0
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,.length,6
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[0].argv.length,7
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[0].argv[0],opt-18
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/results/v-global-record-atomics-20261011/compiler/candidate-offsets.so
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[0].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[0].argv[3],-S
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[0].argv[4],results/v-global-record-atomics-20261011/host-record-tail/controls.ll
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[0].argv[5],-o
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[0].argv[6],results/v-global-record-atomics-20261011/host-record-tail/lowered.ll
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[0].rc,0
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[1].argv.length,7
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[1].argv[0],opt-18
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/results/v-global-record-atomics-20261011/compiler/candidate-offsets.so
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[1].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[1].argv[3],-S
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[1].argv[4],results/v-global-record-atomics-20261011/host-record-tail/lowered.ll
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[1].argv[5],-o
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[1].argv[6],results/v-global-record-atomics-20261011/host-record-tail/repeated.ll
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[1].rc,0
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[2].argv.length,6
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[2].argv[0],opt-18
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[2].argv[1],-passes=verify
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[2].argv[2],-S
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[2].argv[3],results/v-global-record-atomics-20261011/host-record-tail/native.ll
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[2].argv[4],-o
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[2].argv[5],results/v-global-record-atomics-20261011/host-record-tail/native-before.ll
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[2].rc,0
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[3].argv.length,7
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[3].argv[0],opt-18
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/results/v-global-record-atomics-20261011/compiler/candidate-offsets.so
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[3].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[3].argv[3],-S
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[3].argv[4],results/v-global-record-atomics-20261011/host-record-tail/native.ll
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[3].argv[5],-o
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[3].argv[6],results/v-global-record-atomics-20261011/host-record-tail/native-after.ll
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[3].rc,0
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[4].argv.length,7
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[4].argv[0],clang-18
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[4].argv[1],-O2
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[4].argv[2],-shared
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[4].argv[3],-fPIC
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[4].argv[4],results/v-global-record-atomics-20261011/host-record-tail/before.ll
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[4].argv[5],-o
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[4].argv[6],results/v-global-record-atomics-20261011/host-record-tail/before.so
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[4].rc,0
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[5].argv.length,7
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[5].argv[0],clang-18
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[5].argv[1],-O2
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[5].argv[2],-shared
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[5].argv[3],-fPIC
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[5].argv[4],results/v-global-record-atomics-20261011/host-record-tail/after.ll
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[5].argv[5],-o
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[5].argv[6],results/v-global-record-atomics-20261011/host-record-tail/after.so
+v-global-record-atomics-20261011/host-record-tail/commands.json,0,json,[5].rc,0
+v-global-record-atomics-20261011/host-record-tail/summary.json,0,json,pairs,98
+v-global-record-atomics-20261011/host-record-tail/summary.json,0,json,supported,11
+v-global-record-atomics-20261011/host-record-tail/summary.json,0,json,excluded,18
+v-global-record-atomics-20261011/host-record-tail/summary.json,0,json,tail_value,79
+v-global-record-atomics-20261011/host-record-tail/summary.json,0,json,repeat_stable,true
+v-global-record-atomics-20261011/host-record-tail/summary.json,0,json,native_unchanged,true
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,.length,6
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[0].label,lower
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[0].argv.length,7
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[0].argv[0],opt-18
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[0].argv[1],-load-pass-plugin=results/v-global-record-atomics-20261011/compiler/candidate-offsets.so
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[0].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[0].argv[3],-S
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[0].argv[4],results/v-global-record-atomics-20261011/host-scalar-storage/source.ll
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[0].argv[5],-o
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[0].argv[6],results/v-global-record-atomics-20261011/host-scalar-storage/lowered.ll
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[0].rc,0
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[1].label,repeat
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[1].argv.length,7
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[1].argv[0],opt-18
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[1].argv[1],-load-pass-plugin=results/v-global-record-atomics-20261011/compiler/candidate-offsets.so
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[1].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[1].argv[3],-S
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[1].argv[4],results/v-global-record-atomics-20261011/host-scalar-storage/lowered.ll
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[1].argv[5],-o
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[1].argv[6],results/v-global-record-atomics-20261011/host-scalar-storage/repeated.ll
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[1].rc,0
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[2].label,native-before
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[2].argv.length,6
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[2].argv[0],opt-18
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[2].argv[1],-passes=verify
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[2].argv[2],-S
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[2].argv[3],results/v-global-record-atomics-20261011/host-scalar-storage/native.ll
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[2].argv[4],-o
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[2].argv[5],results/v-global-record-atomics-20261011/host-scalar-storage/native-before.ll
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[2].rc,0
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[3].label,native-pass
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[3].argv.length,7
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[3].argv[0],opt-18
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[3].argv[1],-load-pass-plugin=results/v-global-record-atomics-20261011/compiler/candidate-offsets.so
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[3].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[3].argv[3],-S
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[3].argv[4],results/v-global-record-atomics-20261011/host-scalar-storage/native.ll
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[3].argv[5],-o
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[3].argv[6],results/v-global-record-atomics-20261011/host-scalar-storage/native-after.ll
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[3].rc,0
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[4].label,before
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[4].argv.length,7
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[4].argv[0],clang-18
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[4].argv[1],-O2
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[4].argv[2],-shared
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[4].argv[3],-fPIC
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[4].argv[4],results/v-global-record-atomics-20261011/host-scalar-storage/before.ll
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[4].argv[5],-o
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[4].argv[6],results/v-global-record-atomics-20261011/host-scalar-storage/before.so
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[4].rc,0
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[5].label,after
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[5].argv.length,7
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[5].argv[0],clang-18
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[5].argv[1],-O2
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[5].argv[2],-shared
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[5].argv[3],-fPIC
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[5].argv[4],results/v-global-record-atomics-20261011/host-scalar-storage/after.ll
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[5].argv[5],-o
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[5].argv[6],results/v-global-record-atomics-20261011/host-scalar-storage/after.so
+v-global-record-atomics-20261011/host-scalar-storage/commands.json,0,json,[5].rc,0
+v-global-record-atomics-20261011/host-scalar-storage/summary.json,0,json,pairs,11
+v-global-record-atomics-20261011/host-scalar-storage/summary.json,0,json,supported,4
+v-global-record-atomics-20261011/host-scalar-storage/summary.json,0,json,exclusions,12
+v-global-record-atomics-20261011/host-scalar-storage/summary.json,0,json,repeat_stable,true
+v-global-record-atomics-20261011/host-scalar-storage/summary.json,0,json,native_unchanged,true
+v-global-record-atomics-20261011/identity.json,0,json,source_preparation,/workspaces/repository/.build/wk-whole-kernel/20261011T002309Z/prepared/linked.bc
+v-global-record-atomics-20261011/identity.json,0,json,source_selection.length,1
+v-global-record-atomics-20261011/identity.json,0,json,source_selection[0],201
+v-global-record-atomics-20261011/identity.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+v-global-record-atomics-20261011/identity.json,0,json,git_before,27267c24453432cfbc069f6ecd97ff2bdc4c335f
+v-global-record-atomics-20261011/identity.json,0,json,rule,full integer-field RMW index bounds in actual global allocations
+v-global-record-atomics-20261011/identity.json,0,json,whole_image_credit,pending WK containing run
+v-global-record-atomics-20261011/logs/after/201/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/v-next-abi-20261011/after/201/types.bc"", ""-o"", ""/workspaces/repository/.build/v-next-abi-20261011/after/201/assembly-requirements.bc""], ""rc"": 0}"
+v-global-record-atomics-20261011/logs/after/201/assembly-requirements.gz,1,json_log_field,rc,0
+v-global-record-atomics-20261011/logs/after/201/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/assembly.so"","
+v-global-record-atomics-20261011/logs/after/201/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+v-global-record-atomics-20261011/logs/after/201/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/v-next-abi-20261011/after/201/idioms.bc"", ""-o"", ""/workspaces/repository/.build/v-next-abi-20261011/after/201/assembly.bc""], ""rc"": 0}"
+v-global-record-atomics-20261011/logs/after/201/assembly.gz,1,json_log_field,rc,0
+v-global-record-atomics-20261011/logs/after/201/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/kop-bindings.so"","
+v-global-record-atomics-20261011/logs/after/201/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/assembly.so"","
+v-global-record-atomics-20261011/logs/after/201/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+v-global-record-atomics-20261011/logs/after/201/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/v-next-abi-20261011/after/201/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/v-next-abi-20261011/after/201/program.o""], ""rc"": 0}"
+v-global-record-atomics-20261011/logs/after/201/codegen.gz,1,json_log_field,rc,0
+v-global-record-atomics-20261011/logs/after/201/codegen.gz,1,field,mtriple,"bpf"","
+v-global-record-atomics-20261011/logs/after/201/codegen.gz,1,field,mcpu,"v3"","
+v-global-record-atomics-20261011/logs/after/201/codegen.gz,1,field,filetype,"obj"","
+v-global-record-atomics-20261011/logs/after/201/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/v-global-record-atomics-20261011/compiler/driver"", ""--input"", ""/workspaces/repository/.build/v-next-abi-20261011/offset-source/201.bc"", ""--entry"", ""x86_del_exclusive"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/v-next-abi-20261011/after/201/driver.bc""], ""rc"": 0}"
+v-global-record-atomics-20261011/logs/after/201/driver.gz,1,json_log_field,rc,0
+v-global-record-atomics-20261011/logs/after/201/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/v-next-abi-20261011/after/201/driver.bc"", ""-o"", ""/workspaces/repository/.build/v-next-abi-20261011/after/201/idioms.bc""], ""rc"": 0}"
+v-global-record-atomics-20261011/logs/after/201/idioms.gz,1,json_log_field,rc,0
+v-global-record-atomics-20261011/logs/after/201/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/sections.so"","
+v-global-record-atomics-20261011/logs/after/201/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/clamp.so"","
+v-global-record-atomics-20261011/logs/after/201/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/fences.so"","
+v-global-record-atomics-20261011/logs/after/201/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+v-global-record-atomics-20261011/logs/after/201/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/assembly.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/.build/v-next-abi-20261011/after/201/assembly.bc"", ""-o"", ""/workspaces/repository/.build/v-next-abi-20261011/after/201/optimize.bc""], ""rc"": 0}"
+v-global-record-atomics-20261011/logs/after/201/optimize.gz,1,json_log_field,rc,0
+v-global-record-atomics-20261011/logs/after/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/assembly.so"","
+v-global-record-atomics-20261011/logs/after/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/memory.so"","
+v-global-record-atomics-20261011/logs/after/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/bounds.so"","
+v-global-record-atomics-20261011/logs/after/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/cttz.so"","
+v-global-record-atomics-20261011/logs/after/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/returns.so"","
+v-global-record-atomics-20261011/logs/after/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/induction.so"","
+v-global-record-atomics-20261011/logs/after/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/loop-counts.so"","
+v-global-record-atomics-20261011/logs/after/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/offsets.so"","
+v-global-record-atomics-20261011/logs/after/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/scaled.so"","
+v-global-record-atomics-20261011/logs/after/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/rounded.so"","
+v-global-record-atomics-20261011/logs/after/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/identities.so"","
+v-global-record-atomics-20261011/logs/after/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/roundtrips.so"","
+v-global-record-atomics-20261011/logs/after/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/tables.so"","
+v-global-record-atomics-20261011/logs/after/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/scalar-switches.so"","
+v-global-record-atomics-20261011/logs/after/201/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"","
+v-global-record-atomics-20261011/logs/after/201/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/after/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/v-next-abi-20261011/after/201/optimize.bc"", ""-o"", ""/workspaces/repository/.build/v-next-abi-20261011/after/201/types.bc""], ""rc"": 0}"
+v-global-record-atomics-20261011/logs/after/201/types.gz,1,json_log_field,rc,0
+v-global-record-atomics-20261011/logs/after/201/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/types.so"","
+v-global-record-atomics-20261011/logs/after/201/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/abi.so"","
+v-global-record-atomics-20261011/logs/after/201/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/arg-packets.so"","
+v-global-record-atomics-20261011/logs/after/201/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/subprograms.so"","
+v-global-record-atomics-20261011/logs/after/201/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/fences.so"","
+v-global-record-atomics-20261011/logs/after/201/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/after/wide-integers.so"","
+v-global-record-atomics-20261011/logs/after/201/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+v-global-record-atomics-20261011/logs/after/201/types.gz,6,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":1,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-global-record-atomics-20261011/logs/after/201/types.gz,6,json_log_field,call_parameters,1
+v-global-record-atomics-20261011/logs/after/201/types.gz,6,json_log_field,container_relations,0
+v-global-record-atomics-20261011/logs/after/201/types.gz,6,json_log_field,field_accesses,0
+v-global-record-atomics-20261011/logs/after/201/types.gz,6,json_log_field,fixed_memory_equalities,0
+v-global-record-atomics-20261011/logs/after/201/types.gz,6,json_log_field,forward_enums,1
+v-global-record-atomics-20261011/logs/after/201/types.gz,6,json_log_field,global_storage_roots,1
+v-global-record-atomics-20261011/logs/after/201/types.gz,6,json_log_field,import_prototypes,0
+v-global-record-atomics-20261011/logs/after/201/types.gz,6,json_log_field,integer_pointer_values,0
+v-global-record-atomics-20261011/logs/after/201/types.gz,6,json_log_field,koperation_pointer_results,0
+v-global-record-atomics-20261011/logs/after/201/types.gz,6,json_log_field,loop_pointer_values,0
+v-global-record-atomics-20261011/logs/after/201/types.gz,6,json_log_field,pointer_exchanges,0
+v-global-record-atomics-20261011/logs/after/201/types.gz,6,json_log_field,pointer_values,0
+v-global-record-atomics-20261011/logs/after/201/types.gz,6,json_log_field,prototypes,0
+v-global-record-atomics-20261011/logs/after/201/types.gz,6,json_log_field,read_chain_loads,0
+v-global-record-atomics-20261011/logs/after/201/types.gz,6,json_log_field,same_object_pointer_differences,0
+v-global-record-atomics-20261011/logs/after/201/types.gz,6,json_log_field,unused_pointer_operands,0
+v-global-record-atomics-20261011/logs/after/201/types.gz,6,json_log_field,user_address_copies,0
+v-global-record-atomics-20261011/logs/before/201/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/v-next-abi-20261011/before/201/types.bc"", ""-o"", ""/workspaces/repository/.build/v-next-abi-20261011/before/201/assembly-requirements.bc""], ""rc"": 0}"
+v-global-record-atomics-20261011/logs/before/201/assembly-requirements.gz,1,json_log_field,rc,0
+v-global-record-atomics-20261011/logs/before/201/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/assembly.so"","
+v-global-record-atomics-20261011/logs/before/201/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+v-global-record-atomics-20261011/logs/before/201/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/v-next-abi-20261011/before/201/idioms.bc"", ""-o"", ""/workspaces/repository/.build/v-next-abi-20261011/before/201/assembly.bc""], ""rc"": 0}"
+v-global-record-atomics-20261011/logs/before/201/assembly.gz,1,json_log_field,rc,0
+v-global-record-atomics-20261011/logs/before/201/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/kop-bindings.so"","
+v-global-record-atomics-20261011/logs/before/201/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/assembly.so"","
+v-global-record-atomics-20261011/logs/before/201/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+v-global-record-atomics-20261011/logs/before/201/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/v-next-abi-20261011/before/201/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/v-next-abi-20261011/before/201/program.o""], ""rc"": 0}"
+v-global-record-atomics-20261011/logs/before/201/codegen.gz,1,json_log_field,rc,0
+v-global-record-atomics-20261011/logs/before/201/codegen.gz,1,field,mtriple,"bpf"","
+v-global-record-atomics-20261011/logs/before/201/codegen.gz,1,field,mcpu,"v3"","
+v-global-record-atomics-20261011/logs/before/201/codegen.gz,1,field,filetype,"obj"","
+v-global-record-atomics-20261011/logs/before/201/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/v-global-record-atomics-20261011/compiler/driver"", ""--input"", ""/workspaces/repository/.build/v-next-abi-20261011/offset-source/201.bc"", ""--entry"", ""x86_del_exclusive"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/v-next-abi-20261011/before/201/driver.bc""], ""rc"": 0}"
+v-global-record-atomics-20261011/logs/before/201/driver.gz,1,json_log_field,rc,0
+v-global-record-atomics-20261011/logs/before/201/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/v-next-abi-20261011/before/201/driver.bc"", ""-o"", ""/workspaces/repository/.build/v-next-abi-20261011/before/201/idioms.bc""], ""rc"": 0}"
+v-global-record-atomics-20261011/logs/before/201/idioms.gz,1,json_log_field,rc,0
+v-global-record-atomics-20261011/logs/before/201/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/sections.so"","
+v-global-record-atomics-20261011/logs/before/201/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/clamp.so"","
+v-global-record-atomics-20261011/logs/before/201/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/fences.so"","
+v-global-record-atomics-20261011/logs/before/201/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+v-global-record-atomics-20261011/logs/before/201/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/assembly.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/.build/v-next-abi-20261011/before/201/assembly.bc"", ""-o"", ""/workspaces/repository/.build/v-next-abi-20261011/before/201/optimize.bc""], ""rc"": 0}"
+v-global-record-atomics-20261011/logs/before/201/optimize.gz,1,json_log_field,rc,0
+v-global-record-atomics-20261011/logs/before/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/assembly.so"","
+v-global-record-atomics-20261011/logs/before/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/memory.so"","
+v-global-record-atomics-20261011/logs/before/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/bounds.so"","
+v-global-record-atomics-20261011/logs/before/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/cttz.so"","
+v-global-record-atomics-20261011/logs/before/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/returns.so"","
+v-global-record-atomics-20261011/logs/before/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/induction.so"","
+v-global-record-atomics-20261011/logs/before/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/loop-counts.so"","
+v-global-record-atomics-20261011/logs/before/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/offsets.so"","
+v-global-record-atomics-20261011/logs/before/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/scaled.so"","
+v-global-record-atomics-20261011/logs/before/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/rounded.so"","
+v-global-record-atomics-20261011/logs/before/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/identities.so"","
+v-global-record-atomics-20261011/logs/before/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/roundtrips.so"","
+v-global-record-atomics-20261011/logs/before/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/tables.so"","
+v-global-record-atomics-20261011/logs/before/201/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/scalar-switches.so"","
+v-global-record-atomics-20261011/logs/before/201/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"","
+v-global-record-atomics-20261011/logs/before/201/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-abi-20261011/before/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/v-next-abi-20261011/before/201/optimize.bc"", ""-o"", ""/workspaces/repository/.build/v-next-abi-20261011/before/201/types.bc""], ""rc"": 0}"
+v-global-record-atomics-20261011/logs/before/201/types.gz,1,json_log_field,rc,0
+v-global-record-atomics-20261011/logs/before/201/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/types.so"","
+v-global-record-atomics-20261011/logs/before/201/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/abi.so"","
+v-global-record-atomics-20261011/logs/before/201/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/arg-packets.so"","
+v-global-record-atomics-20261011/logs/before/201/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/subprograms.so"","
+v-global-record-atomics-20261011/logs/before/201/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/fences.so"","
+v-global-record-atomics-20261011/logs/before/201/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-abi-20261011/before/wide-integers.so"","
+v-global-record-atomics-20261011/logs/before/201/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+v-global-record-atomics-20261011/logs/before/201/types.gz,6,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":1,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-global-record-atomics-20261011/logs/before/201/types.gz,6,json_log_field,call_parameters,1
+v-global-record-atomics-20261011/logs/before/201/types.gz,6,json_log_field,container_relations,0
+v-global-record-atomics-20261011/logs/before/201/types.gz,6,json_log_field,field_accesses,0
+v-global-record-atomics-20261011/logs/before/201/types.gz,6,json_log_field,fixed_memory_equalities,0
+v-global-record-atomics-20261011/logs/before/201/types.gz,6,json_log_field,forward_enums,1
+v-global-record-atomics-20261011/logs/before/201/types.gz,6,json_log_field,global_storage_roots,1
+v-global-record-atomics-20261011/logs/before/201/types.gz,6,json_log_field,import_prototypes,0
+v-global-record-atomics-20261011/logs/before/201/types.gz,6,json_log_field,integer_pointer_values,0
+v-global-record-atomics-20261011/logs/before/201/types.gz,6,json_log_field,koperation_pointer_results,0
+v-global-record-atomics-20261011/logs/before/201/types.gz,6,json_log_field,loop_pointer_values,0
+v-global-record-atomics-20261011/logs/before/201/types.gz,6,json_log_field,pointer_exchanges,0
+v-global-record-atomics-20261011/logs/before/201/types.gz,6,json_log_field,pointer_values,0
+v-global-record-atomics-20261011/logs/before/201/types.gz,6,json_log_field,prototypes,0
+v-global-record-atomics-20261011/logs/before/201/types.gz,6,json_log_field,read_chain_loads,0
+v-global-record-atomics-20261011/logs/before/201/types.gz,6,json_log_field,same_object_pointer_differences,0
+v-global-record-atomics-20261011/logs/before/201/types.gz,6,json_log_field,unused_pointer_operands,0
+v-global-record-atomics-20261011/logs/before/201/types.gz,6,json_log_field,user_address_copies,0
+v-global-record-atomics-20261011/summary.json,0,json,.length,2
+v-global-record-atomics-20261011/summary.json,0,json,[0].id,2010
+v-global-record-atomics-20261011/summary.json,0,json,[0].function,x86_del_exclusive
+v-global-record-atomics-20261011/summary.json,0,json,[0].variant,before
+v-global-record-atomics-20261011/summary.json,0,json,[0].slots,16
+v-global-record-atomics-20261011/summary.json,0,json,[0].rc,-13
+v-global-record-atomics-20261011/summary.json,0,json,[0].error,null
+v-global-record-atomics-20261011/summary.json,0,json,[0].named_safe,false
+v-global-record-atomics-20261011/summary.json,0,json,[0].terminal," R1=scalar(smin=0,smax=umax=0x3fffffffc,smax32=0x7ffffffc,umax32=0xfffffffc,var_off=(0x0; 0x3fffffffc)) R3=map_value(ks=4,vs=772,smin=umin=8,smax=umax=0x400000004,smax32=0x7ffffffc,umax32=0xfffffffc,var_off=(0x0; 0x7fffffffc))
+;  @ atomic.h:60
+20: (c3) lock *(u32 *)(r3 +656) += r2
+R3 unbounded memory access, make sure to bounds check any such access
+processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+"
+v-global-record-atomics-20261011/summary.json,0,json,[1].id,2011
+v-global-record-atomics-20261011/summary.json,0,json,[1].function,x86_del_exclusive
+v-global-record-atomics-20261011/summary.json,0,json,[1].variant,after
+v-global-record-atomics-20261011/summary.json,0,json,[1].slots,16
+v-global-record-atomics-20261011/summary.json,0,json,[1].rc,0
+v-global-record-atomics-20261011/summary.json,0,json,[1].error,null
+v-global-record-atomics-20261011/summary.json,0,json,[1].named_safe,true
+v-global-record-atomics-20261011/summary.json,0,json,[1].terminal,") R10=fp0
+20: R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=100,var_off=(0x0; 0x7c)) R3=map_value(ks=4,vs=772,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=108,var_off=(0x0; 0x7c))
+;  @ atomic.h:60
+20: (c3) lock *(u32 *)(r3 +656) += r2
+21: safe
+Func#1 ('__wk_btf_7838365f64656c5f6578636c7573697665') is safe for any args that match its prototype
+processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+"
+v-global-record-atomics-20261011/verdicts/2010.json.gz,0,json,rc,-13
+v-global-record-atomics-20261011/verdicts/2010.json.gz,0,json,errno,13
+v-global-record-atomics-20261011/verdicts/2010.json.gz,0,json,stage,load
+v-global-record-atomics-20261011/verdicts/2010.json.gz,0,json,load_instructions,22
+v-global-record-atomics-20261011/verdicts/2010.json.gz,0,json,global_functions,0
+v-global-record-atomics-20261011/verdicts/2010.json.gz,0,json,verifier_log,"R3 unbounded memory access, make sure to bounds check any such access
+processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+v-global-record-atomics-20261011/verdicts/2010.json.gz,0,json,libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/2010.o'
+"
+v-global-record-atomics-20261011/verdicts/2011.json.gz,0,json,rc,0
+v-global-record-atomics-20261011/verdicts/2011.json.gz,0,json,errno,22
+v-global-record-atomics-20261011/verdicts/2011.json.gz,0,json,stage,load
+v-global-record-atomics-20261011/verdicts/2011.json.gz,0,json,load_instructions,22
+v-global-record-atomics-20261011/verdicts/2011.json.gz,0,json,global_functions,2
+v-global-record-atomics-20261011/verdicts/2011.json.gz,0,json,verifier_log,processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+v-global-record-atomics-20261011/verdicts/2011.json.gz,0,json,libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+"
+v-global-record-atomics-20261011/wk-source-row.json,0,json,admitted,false
+v-global-record-atomics-20261011/wk-source-row.json,0,json,blocking_callees.length,0
+v-global-record-atomics-20261011/wk-source-row.json,0,json,blocking_dependencies.length,0
+v-global-record-atomics-20261011/wk-source-row.json,0,json,closure_complete,false
+v-global-record-atomics-20261011/wk-source-row.json,0,json,compiled,true
+v-global-record-atomics-20261011/wk-source-row.json,0,json,compiler_message,
+v-global-record-atomics-20261011/wk-source-row.json,0,json,compiler_stage,compiled
+v-global-record-atomics-20261011/wk-source-row.json,0,json,errno,13
+v-global-record-atomics-20261011/wk-source-row.json,0,json,failed_subprogram,x86_del_exclusive
+v-global-record-atomics-20261011/wk-source-row.json,0,json,function,x86_del_exclusive
+v-global-record-atomics-20261011/wk-source-row.json,0,json,global_functions,0
+v-global-record-atomics-20261011/wk-source-row.json,0,json,global_root_verified,false
+v-global-record-atomics-20261011/wk-source-row.json,0,json,id,201
+v-global-record-atomics-20261011/wk-source-row.json,0,json,idiom_candidates.length,2
+v-global-record-atomics-20261011/wk-source-row.json,0,json,idiom_candidates[0],kernel_field_write
+v-global-record-atomics-20261011/wk-source-row.json,0,json,idiom_candidates[1],kernel_global_write
+v-global-record-atomics-20261011/wk-source-row.json,0,json,input_ir_hash,8d363d044e1dfb6db43a09513da37e10a1114aba24db9026909ead458361d455
+v-global-record-atomics-20261011/wk-source-row.json,0,json,instructions,16
+v-global-record-atomics-20261011/wk-source-row.json,0,json,load_instructions,22
+v-global-record-atomics-20261011/wk-source-row.json,0,json,load_verification,verifier_failure
+v-global-record-atomics-20261011/wk-source-row.json,0,json,load_verifier_class,offset_bounds
+v-global-record-atomics-20261011/wk-source-row.json,0,json,load_verifier_instruction,20
+v-global-record-atomics-20261011/wk-source-row.json,0,json,load_verifier_message,"R3 unbounded memory access, make sure to bounds check any such access"
+v-global-record-atomics-20261011/wk-source-row.json,0,json,own_body_admitted,false
+v-global-record-atomics-20261011/wk-source-row.json,0,json,own_body_evidence.function,x86_del_exclusive
+v-global-record-atomics-20261011/wk-source-row.json,0,json,own_body_evidence.instruction,20
+v-global-record-atomics-20261011/wk-source-row.json,0,json,own_body_evidence.load_id,201
+v-global-record-atomics-20261011/wk-source-row.json,0,json,own_body_evidence.message,"R3 unbounded memory access, make sure to bounds check any such access"
+v-global-record-atomics-20261011/wk-source-row.json,0,json,own_body_evidence.raw_function,__wk_btf_7838365f64656c5f6578636c7573697665
+v-global-record-atomics-20261011/wk-source-row.json,0,json,own_body_evidence.subprogram,1
+v-global-record-atomics-20261011/wk-source-row.json,0,json,own_body_evidence.verdict,rejected
+v-global-record-atomics-20261011/wk-source-row.json,0,json,own_body_verdict,rejected
+v-global-record-atomics-20261011/wk-source-row.json,0,json,preparation_cache_key,7f6963f4a5c73c5ada0001c9b2862d2254691af701bc07ba895875682eb127aa
+v-global-record-atomics-20261011/wk-source-row.json,0,json,preparation_cached,true
+v-global-record-atomics-20261011/wk-source-row.json,0,json,rc,-13
+v-global-record-atomics-20261011/wk-source-row.json,0,json,shared_state_external,true
+v-global-record-atomics-20261011/wk-source-row.json,0,json,stage,load
+v-global-record-atomics-20261011/wk-source-row.json,0,json,stock_verifier_attempted,true
+v-global-record-atomics-20261011/wk-source-row.json,0,json,subprogram_verdicts.length,1
+v-global-record-atomics-20261011/wk-source-row.json,0,json,subprogram_verdicts[0].function,x86_del_exclusive
+v-global-record-atomics-20261011/wk-source-row.json,0,json,subprogram_verdicts[0].instruction,20
+v-global-record-atomics-20261011/wk-source-row.json,0,json,subprogram_verdicts[0].message,"R3 unbounded memory access, make sure to bounds check any such access"
+v-global-record-atomics-20261011/wk-source-row.json,0,json,subprogram_verdicts[0].raw_function,__wk_btf_7838365f64656c5f6578636c7573697665
+v-global-record-atomics-20261011/wk-source-row.json,0,json,subprogram_verdicts[0].subprogram,1
+v-global-record-atomics-20261011/wk-source-row.json,0,json,subprogram_verdicts[0].verdict,rejected
+v-global-record-atomics-20261011/wk-source-row.json,0,json,unresolved_compiled_callees.length,0
+v-global-record-atomics-20261011/wk-source-row.json,0,json,unresolved_load_symbols.length,0
+v-global-record-atomics-20261011/wk-source-row.json,0,json,verdict_cache_key,b42957bb69422865527a1389459250384fbc70f77b860c6d6a117e6f97fabbff
+v-global-record-atomics-20261011/wk-source-row.json,0,json,verdict_cache_origin.archive,1.tar.gz
+v-global-record-atomics-20261011/wk-source-row.json,0,json,verdict_cache_origin.load_id,201
+v-global-record-atomics-20261011/wk-source-row.json,0,json,verdict_cache_origin.run,/workspaces/repository/results/wk-20261010T201109Z
+v-global-record-atomics-20261011/wk-source-row.json,0,json,verdict_cached,true
+v-global-record-atomics-20261011/wk-source-row.json,0,json,verification,verifier_failure
+v-global-record-atomics-20261011/wk-source-row.json,0,json,verifier_class,offset_bounds
+v-global-record-atomics-20261011/wk-source-row.json,0,json,verifier_instruction,20
+v-global-record-atomics-20261011/wk-source-row.json,0,json,verifier_message,"R3 unbounded memory access, make sure to bounds check any such access"
+v-global-record-atomics-20261011.tar.gz:artifact-counts,0,json,regular_files,295
+v-global-record-atomics-20261011.tar.gz:artifact-counts,0,json,member_bytes,23539516
+v-global-record-atomics-20261011.tar.gz:artifact-counts,0,json,extensions..gz,40
+v-global-record-atomics-20261011.tar.gz:artifact-counts,0,json,extensions..so,33
+v-global-record-atomics-20261011.tar.gz:artifact-counts,0,json,extensions.[no suffix],5
+v-global-record-atomics-20261011.tar.gz:artifact-counts,0,json,extensions..h,149
+v-global-record-atomics-20261011.tar.gz:artifact-counts,0,json,extensions..cpp,1
+v-global-record-atomics-20261011.tar.gz:artifact-counts,0,json,extensions..py,6
+v-global-record-atomics-20261011.tar.gz:artifact-counts,0,json,extensions..c,1
+v-global-record-atomics-20261011.tar.gz:artifact-counts,0,json,extensions..log,26
+v-global-record-atomics-20261011.tar.gz:artifact-counts,0,json,extensions..json,11
+v-global-record-atomics-20261011.tar.gz:artifact-counts,0,json,extensions..ll,23
+v-global-record-atomics-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,33

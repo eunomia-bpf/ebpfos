@@ -1,0 +1,882 @@
+member,line_in_preview,record,key,value
+v-record-field-bounds-20261011/identity.json,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-record-field-bounds-20261011/identity.json,0,json,baseline_revision,246eda77fc4579ac5c3d24f79ec6418d05e40d8c
+v-record-field-bounds-20261011/identity.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+v-record-field-bounds-20261011/identity.json,0,json,prepared_source,/workspaces/repository/.build/wk-whole-kernel/20261011T002309Z/prepared/linked.bc
+v-record-field-bounds-20261011/identity.json,0,json,selected_id,982
+v-record-field-bounds-20261011/identity.json,0,json,function,set_emergency_nmi_handler
+v-record-field-bounds-20261011/identity.json,0,json,source_sha256,67e92026f5919bf61e24f327ac1cfa0bde87ff9283c27ead99bccfd2c63c793e
+v-record-field-bounds-20261011/identity.json,0,json,candidate_product_header_sha256,77e97bbe63a0a5d0c6f6f12f784dd5601ed4de86f1b7bf7e4ea2c5f85a0bfed7
+v-record-field-bounds-20261011/identity.json,0,json,focused_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-record-field-bounds-20261011/identity.json,0,json,focused_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-record-field-bounds-20261011/identity.json,0,json,execution_image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-record-field-bounds-20261011/identity.json,0,json,execution_image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-record-field-bounds-20261011/identity.json,0,json,final_equals_loaded_candidate,true
+v-record-field-bounds-20261011/identity.json,0,json,full_image_run,false
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.baseline-offsets.so,e4df02b382161f51b088c82da00bbd8295bec8ddeed62d4ccc89bd69c23a7c54
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.types.so,eb91076ed1281152ca4cd5887bcbb5c0455baa97f6992785f23bba8c21809230
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.fences.so,b97e8f36e7e295de1fbac8809c424ff81b1f8a9e11d1413e85e7fa5cc1ae6a23
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.kop-bindings.so,43728616bcf14224736aae3f2416b2c0958fc911eff3115c5914f633a5ec0f7c
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.loader,228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.linker,97b40d4b8178f203a430f3add92389aa0a9599747553bb81d9f9a1965949a9e0
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.asm-files.so,557ad2341b26f66576a938f9e58e4ebcb0dae72de8e2dfc3d9a88697c24ffdb0
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.loop-counts.so,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.bindings.so,6e4c73d3a01f75bdb13d86422958923f21c3b60ce622f96f3e95a5d37d5048ed
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.arg-packets.so,8e331149e5835d5cde7c1c5a95e2fced2f97cb3991dfc4f15165a8ea83d91d43
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.subprograms.so,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.candidate-offsets.so,0c81affb4609e8cd0f224be0d63871fb11cc3d0ec0f22ab88bb373a3f3991b2a
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.offsets.so,a5591f2380f9f28e0a479fbd799fb882cbd37a0b9fffc1615d33565538e28cb9
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.abi.so,ef68b99dc052a90dbbb3c1976e3b7b10153d896426e992d591ebe97fd3ffe1ca
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.units,dd382efda51c834a6aad4697aab49d4c3f6ae148e7080ded9057abb36a41eaef
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.driver,1ac65737b6f3402cf8274c258d81b92595089e2279e996985240a5741f042307
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.final-offsets.so,becd64eded2a1da0ae118248eddd5e343cf9a68ff031c8edf1b61ee1f8638d29
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.assembly.so,e04c6d00e0920266a71bf7377d1e11fa5889eb475ca7bb0262ec18bc7028b333
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+v-record-field-bounds-20261011/identity.json,0,json,compiler_sha256.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+v-record-field-bounds-20261011/final-check.json,0,json,final_equals_loaded_candidate,true
+v-record-field-bounds-20261011/final-check.json,0,json,object_sha256,d01ae8c114935bf23b63b8e4c83ddaa071bcbc1791569296ae355a0ddb8a3a79
+v-record-field-bounds-20261011/final-check.json,0,json,body_slots,13
+v-record-field-bounds-20261011/final-check.json,0,json,stages.length,7
+v-record-field-bounds-20261011/final-check.json,0,json,stages[0].length,3
+v-record-field-bounds-20261011/final-check.json,0,json,stages[0][0],idioms
+v-record-field-bounds-20261011/final-check.json,0,json,stages[0][1].length,3
+v-record-field-bounds-20261011/final-check.json,0,json,stages[0][1][0],sections
+v-record-field-bounds-20261011/final-check.json,0,json,stages[0][1][1],clamp
+v-record-field-bounds-20261011/final-check.json,0,json,stages[0][1][2],fences
+v-record-field-bounds-20261011/final-check.json,0,json,stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-record-field-bounds-20261011/final-check.json,0,json,stages[1].length,3
+v-record-field-bounds-20261011/final-check.json,0,json,stages[1][0],assembly
+v-record-field-bounds-20261011/final-check.json,0,json,stages[1][1].length,2
+v-record-field-bounds-20261011/final-check.json,0,json,stages[1][1][0],kop-bindings
+v-record-field-bounds-20261011/final-check.json,0,json,stages[1][1][1],assembly
+v-record-field-bounds-20261011/final-check.json,0,json,stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+v-record-field-bounds-20261011/final-check.json,0,json,stages[2].length,3
+v-record-field-bounds-20261011/final-check.json,0,json,stages[2][0],optimize
+v-record-field-bounds-20261011/final-check.json,0,json,stages[2][1].length,5
+v-record-field-bounds-20261011/final-check.json,0,json,stages[2][1][0],memory
+v-record-field-bounds-20261011/final-check.json,0,json,stages[2][1][1],bounds
+v-record-field-bounds-20261011/final-check.json,0,json,stages[2][1][2],cttz
+v-record-field-bounds-20261011/final-check.json,0,json,stages[2][1][3],returns
+v-record-field-bounds-20261011/final-check.json,0,json,stages[2][1][4],offsets
+v-record-field-bounds-20261011/final-check.json,0,json,stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+v-record-field-bounds-20261011/final-check.json,0,json,stages[3].length,3
+v-record-field-bounds-20261011/final-check.json,0,json,stages[3][0],memory-lowering
+v-record-field-bounds-20261011/final-check.json,0,json,stages[3][1].length,1
+v-record-field-bounds-20261011/final-check.json,0,json,stages[3][1][0],assembly
+v-record-field-bounds-20261011/final-check.json,0,json,stages[3][2],p-x86-memory-lower
+v-record-field-bounds-20261011/final-check.json,0,json,stages[4].length,3
+v-record-field-bounds-20261011/final-check.json,0,json,stages[4][0],refine
+v-record-field-bounds-20261011/final-check.json,0,json,stages[4][1].length,8
+v-record-field-bounds-20261011/final-check.json,0,json,stages[4][1][0],induction
+v-record-field-bounds-20261011/final-check.json,0,json,stages[4][1][1],loop-counts
+v-record-field-bounds-20261011/final-check.json,0,json,stages[4][1][2],scaled
+v-record-field-bounds-20261011/final-check.json,0,json,stages[4][1][3],rounded
+v-record-field-bounds-20261011/final-check.json,0,json,stages[4][1][4],identities
+v-record-field-bounds-20261011/final-check.json,0,json,stages[4][1][5],roundtrips
+v-record-field-bounds-20261011/final-check.json,0,json,stages[4][1][6],tables
+v-record-field-bounds-20261011/final-check.json,0,json,stages[4][1][7],scalar-switches
+v-record-field-bounds-20261011/final-check.json,0,json,stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+v-record-field-bounds-20261011/final-check.json,0,json,stages[5].length,3
+v-record-field-bounds-20261011/final-check.json,0,json,stages[5][0],types
+v-record-field-bounds-20261011/final-check.json,0,json,stages[5][1].length,6
+v-record-field-bounds-20261011/final-check.json,0,json,stages[5][1][0],types
+v-record-field-bounds-20261011/final-check.json,0,json,stages[5][1][1],abi
+v-record-field-bounds-20261011/final-check.json,0,json,stages[5][1][2],arg-packets
+v-record-field-bounds-20261011/final-check.json,0,json,stages[5][1][3],subprograms
+v-record-field-bounds-20261011/final-check.json,0,json,stages[5][1][4],fences
+v-record-field-bounds-20261011/final-check.json,0,json,stages[5][1][5],wide-integers
+v-record-field-bounds-20261011/final-check.json,0,json,stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-record-field-bounds-20261011/final-check.json,0,json,stages[6].length,3
+v-record-field-bounds-20261011/final-check.json,0,json,stages[6][0],assembly-requirements
+v-record-field-bounds-20261011/final-check.json,0,json,stages[6][1].length,1
+v-record-field-bounds-20261011/final-check.json,0,json,stages[6][1][0],assembly
+v-record-field-bounds-20261011/final-check.json,0,json,stages[6][2],"p-x86-require-lowered,verify"
+v-record-field-bounds-20261011/fixture-commands.json,0,json,native.length,9
+v-record-field-bounds-20261011/fixture-commands.json,0,json,native[0],clang-18
+v-record-field-bounds-20261011/fixture-commands.json,0,json,native[1],-O2
+v-record-field-bounds-20261011/fixture-commands.json,0,json,native[2],-g
+v-record-field-bounds-20261011/fixture-commands.json,0,json,native[3],-DRECORD_FIELD_ACCESS
+v-record-field-bounds-20261011/fixture-commands.json,0,json,native[4],-emit-llvm
+v-record-field-bounds-20261011/fixture-commands.json,0,json,native[5],-c
+v-record-field-bounds-20261011/fixture-commands.json,0,json,native[6],tools/componentizer/idioms/fixtures/constant_data_tables.c
+v-record-field-bounds-20261011/fixture-commands.json,0,json,native[7],-o
+v-record-field-bounds-20261011/fixture-commands.json,0,json,native[8],/workspaces/repository/.build/v-code-inputs-20261011/native-fixture.bc
+v-record-field-bounds-20261011/fixture-commands.json,0,json,bpf.length,11
+v-record-field-bounds-20261011/fixture-commands.json,0,json,bpf[0],clang-18
+v-record-field-bounds-20261011/fixture-commands.json,0,json,bpf[1],-target
+v-record-field-bounds-20261011/fixture-commands.json,0,json,bpf[2],bpf
+v-record-field-bounds-20261011/fixture-commands.json,0,json,bpf[3],-O2
+v-record-field-bounds-20261011/fixture-commands.json,0,json,bpf[4],-g
+v-record-field-bounds-20261011/fixture-commands.json,0,json,bpf[5],-DRECORD_FIELD_ACCESS
+v-record-field-bounds-20261011/fixture-commands.json,0,json,bpf[6],-emit-llvm
+v-record-field-bounds-20261011/fixture-commands.json,0,json,bpf[7],-c
+v-record-field-bounds-20261011/fixture-commands.json,0,json,bpf[8],tools/componentizer/idioms/fixtures/constant_data_tables.c
+v-record-field-bounds-20261011/fixture-commands.json,0,json,bpf[9],-o
+v-record-field-bounds-20261011/fixture-commands.json,0,json,bpf[10],/workspaces/repository/.build/v-code-inputs-20261011/bpf-fixture.bc
+v-record-field-bounds-20261011/fixture-commands.json,0,json,lower.length,6
+v-record-field-bounds-20261011/fixture-commands.json,0,json,lower[0],opt-18
+v-record-field-bounds-20261011/fixture-commands.json,0,json,lower[1],-load-pass-plugin=/workspaces/repository/results/v-record-field-bounds-20261011/compiler/final-offsets.so
+v-record-field-bounds-20261011/fixture-commands.json,0,json,lower[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-record-field-bounds-20261011/fixture-commands.json,0,json,lower[3],/workspaces/repository/.build/v-code-inputs-20261011/bpf-fixture.bc
+v-record-field-bounds-20261011/fixture-commands.json,0,json,lower[4],-o
+v-record-field-bounds-20261011/fixture-commands.json,0,json,lower[5],/workspaces/repository/.build/v-code-inputs-20261011/bounded-fixture.bc
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,native.length,9
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,native[0],clang-18
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,native[1],-O2
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,native[2],-g
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,native[3],-DRECORD_FIELD_ACCESS
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,native[4],-emit-llvm
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,native[5],-c
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,native[6],tools/componentizer/idioms/fixtures/constant_data_tables.c
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,native[7],-o
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,native[8],/workspaces/repository/.build/v-code-inputs-20261011/native-fixture.bc
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,bpf.length,11
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,bpf[0],clang-18
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,bpf[1],-target
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,bpf[2],bpf
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,bpf[3],-O2
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,bpf[4],-g
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,bpf[5],-DRECORD_FIELD_ACCESS
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,bpf[6],-emit-llvm
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,bpf[7],-c
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,bpf[8],tools/componentizer/idioms/fixtures/constant_data_tables.c
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,bpf[9],-o
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,bpf[10],/workspaces/repository/.build/v-code-inputs-20261011/bpf-fixture.bc
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,lower.length,6
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,lower[0],opt-18
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,lower[1],-load-pass-plugin=/workspaces/repository/results/v-record-field-bounds-20261011/compiler/final-offsets.so
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,lower[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,lower[3],/workspaces/repository/.build/v-code-inputs-20261011/bpf-fixture.bc
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,lower[4],-o
+v-record-field-bounds-20261011/first-fixture-commands.json,0,json,lower[5],/workspaces/repository/.build/v-code-inputs-20261011/bounded-fixture.bc
+v-record-field-bounds-20261011/summary.json,0,json,.length,2
+v-record-field-bounds-20261011/summary.json,0,json,[0].id,9820
+v-record-field-bounds-20261011/summary.json,0,json,[0].function,set_emergency_nmi_handler
+v-record-field-bounds-20261011/summary.json,0,json,[0].variant,before
+v-record-field-bounds-20261011/summary.json,0,json,[0].slots,13
+v-record-field-bounds-20261011/summary.json,0,json,[0].rc,-13
+v-record-field-bounds-20261011/summary.json,0,json,[0].error,null
+v-record-field-bounds-20261011/summary.json,0,json,[0].named_safe,false
+v-record-field-bounds-20261011/summary.json,0,json,[0].terminal,"_idx 11 subseq_idx 11 
+18: R1=map_value(ks=4,vs=128,smin=0,smax=umax=0x1fffffffe0,smax32=0x7fffffe0,umax32=0xffffffe0,var_off=(0x0; 0x1fffffffe0)) R3=scalar(smin=0,smax=umax=0x1fffffffe0,smax32=0x7fffffe0,umax32=0xffffffe0,var_off=(0x0; 0x1fffffffe0))
+18: (79) r3 = *(u64 *)(r1 +8)
+R1 unbounded memory access, make sure to bounds check any such access
+processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+"
+v-record-field-bounds-20261011/summary.json,0,json,[1].id,9821
+v-record-field-bounds-20261011/summary.json,0,json,[1].function,set_emergency_nmi_handler
+v-record-field-bounds-20261011/summary.json,0,json,[1].variant,after
+v-record-field-bounds-20261011/summary.json,0,json,[1].slots,13
+v-record-field-bounds-20261011/summary.json,0,json,[1].rc,0
+v-record-field-bounds-20261011/summary.json,0,json,[1].error,null
+v-record-field-bounds-20261011/summary.json,0,json,[1].named_safe,true
+v-record-field-bounds-20261011/summary.json,0,json,[1].terminal," R3=map_value(ks=4,vs=128,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=104,var_off=(0x8; 0x60))
+;  @ nmi.c:255
+22: (7b) *(u64 *)(r3 +0) = r1         ;
+;  @ nmi.c:262
+23: (95) exit
+
+from 20 to 23: R10=fp0
+23: R10=fp0
+23: (95) exit
+Func#1 ('__wk_btf_7365745f656d657267656e63795f6e6d695f68616e646c6572') is safe for any args that match its prototype
+processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+"
+v-record-field-bounds-20261011/verdicts/9820.json.gz,0,json,rc,-13
+v-record-field-bounds-20261011/verdicts/9820.json.gz,0,json,errno,13
+v-record-field-bounds-20261011/verdicts/9820.json.gz,0,json,stage,load
+v-record-field-bounds-20261011/verdicts/9820.json.gz,0,json,load_instructions,24
+v-record-field-bounds-20261011/verdicts/9820.json.gz,0,json,global_functions,0
+v-record-field-bounds-20261011/verdicts/9820.json.gz,0,json,verifier_log,"R1 unbounded memory access, make sure to bounds check any such access
+processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-record-field-bounds-20261011/verdicts/9820.json.gz,0,json,libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data for section(6) .data
+libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/9820.o'
+"
+v-record-field-bounds-20261011/verdicts/9821.json.gz,0,json,rc,0
+v-record-field-bounds-20261011/verdicts/9821.json.gz,0,json,errno,22
+v-record-field-bounds-20261011/verdicts/9821.json.gz,0,json,stage,load
+v-record-field-bounds-20261011/verdicts/9821.json.gz,0,json,load_instructions,24
+v-record-field-bounds-20261011/verdicts/9821.json.gz,0,json,global_functions,2
+v-record-field-bounds-20261011/verdicts/9821.json.gz,0,json,verifier_log,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+v-record-field-bounds-20261011/verdicts/9821.json.gz,0,json,libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data for section(6) .data
+libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+"
+v-record-field-bounds-20261011/differential/bpf-kvm.log,10,observation,text,ADMITTED btf=13 functions=4 globals=4 instructions=97
+v-record-field-bounds-20261011/differential/bpf-kvm.log,10,field,btf,13
+v-record-field-bounds-20261011/differential/bpf-kvm.log,10,field,functions,4
+v-record-field-bounds-20261011/differential/bpf-kvm.log,10,field,globals,4
+v-record-field-bounds-20261011/differential/bpf-kvm.log,10,field,instructions,97
+v-record-field-bounds-20261011/differential/commands.json,0,json,.length,9
+v-record-field-bounds-20261011/differential/commands.json,0,json,[0].label,native-source
+v-record-field-bounds-20261011/differential/commands.json,0,json,[0].argv.length,4
+v-record-field-bounds-20261011/differential/commands.json,0,json,[0].argv[0],opt-18
+v-record-field-bounds-20261011/differential/commands.json,0,json,[0].argv[1],-passes=verify
+v-record-field-bounds-20261011/differential/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-code-inputs-20261011/differential/native.bc
+v-record-field-bounds-20261011/differential/commands.json,0,json,[0].argv[3],-disable-output
+v-record-field-bounds-20261011/differential/commands.json,0,json,[0].returncode,0
+v-record-field-bounds-20261011/differential/commands.json,0,json,[1].label,bpf-source
+v-record-field-bounds-20261011/differential/commands.json,0,json,[1].argv.length,4
+v-record-field-bounds-20261011/differential/commands.json,0,json,[1].argv[0],opt-18
+v-record-field-bounds-20261011/differential/commands.json,0,json,[1].argv[1],-passes=verify
+v-record-field-bounds-20261011/differential/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-code-inputs-20261011/differential/bpf.bc
+v-record-field-bounds-20261011/differential/commands.json,0,json,[1].argv[3],-disable-output
+v-record-field-bounds-20261011/differential/commands.json,0,json,[1].returncode,0
+v-record-field-bounds-20261011/differential/commands.json,0,json,[2].label,bpf-scalar-packets
+v-record-field-bounds-20261011/differential/commands.json,0,json,[2].argv.length,7
+v-record-field-bounds-20261011/differential/commands.json,0,json,[2].argv[0],opt-18
+v-record-field-bounds-20261011/differential/commands.json,0,json,[2].argv[1],-load-pass-plugin
+v-record-field-bounds-20261011/differential/commands.json,0,json,[2].argv[2],/workspaces/repository/results/v-record-field-bounds-20261011/compiler/arg-packets.so
+v-record-field-bounds-20261011/differential/commands.json,0,json,[2].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+v-record-field-bounds-20261011/differential/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-code-inputs-20261011/differential/bpf.bc
+v-record-field-bounds-20261011/differential/commands.json,0,json,[2].argv[5],-o
+v-record-field-bounds-20261011/differential/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-code-inputs-20261011/differential/packets.bc
+v-record-field-bounds-20261011/differential/commands.json,0,json,[2].returncode,0
+v-record-field-bounds-20261011/differential/commands.json,0,json,[3].label,bpf-export-linkage
+v-record-field-bounds-20261011/differential/commands.json,0,json,[3].argv.length,8
+v-record-field-bounds-20261011/differential/commands.json,0,json,[3].argv[0],opt-18
+v-record-field-bounds-20261011/differential/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-record-field-bounds-20261011/differential/commands.json,0,json,[3].argv[2],-load-pass-plugin
+v-record-field-bounds-20261011/differential/commands.json,0,json,[3].argv[3],/workspaces/repository/results/v-record-field-bounds-20261011/compiler/subprograms.so
+v-record-field-bounds-20261011/differential/commands.json,0,json,[3].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-record-field-bounds-20261011/differential/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/v-code-inputs-20261011/differential/packets.bc
+v-record-field-bounds-20261011/differential/commands.json,0,json,[3].argv[6],-o
+v-record-field-bounds-20261011/differential/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-code-inputs-20261011/differential/fixed.bc
+v-record-field-bounds-20261011/differential/commands.json,0,json,[3].returncode,0
+v-record-field-bounds-20261011/differential/commands.json,0,json,[4].label,bpf-object
+v-record-field-bounds-20261011/differential/commands.json,0,json,[4].argv.length,7
+v-record-field-bounds-20261011/differential/commands.json,0,json,[4].argv[0],llc-18
+v-record-field-bounds-20261011/differential/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-record-field-bounds-20261011/differential/commands.json,0,json,[4].argv[2],-mcpu=v3
+v-record-field-bounds-20261011/differential/commands.json,0,json,[4].argv[3],-filetype=obj
+v-record-field-bounds-20261011/differential/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/v-code-inputs-20261011/differential/fixed.bc
+v-record-field-bounds-20261011/differential/commands.json,0,json,[4].argv[5],-o
+v-record-field-bounds-20261011/differential/commands.json,0,json,[4].argv[6],/workspaces/repository/.build/v-code-inputs-20261011/differential/program.o
+v-record-field-bounds-20261011/differential/commands.json,0,json,[4].returncode,0
+v-record-field-bounds-20261011/differential/commands.json,0,json,[5].label,native-runner
+v-record-field-bounds-20261011/differential/commands.json,0,json,[5].argv.length,8
+v-record-field-bounds-20261011/differential/commands.json,0,json,[5].argv[0],clang-18
+v-record-field-bounds-20261011/differential/commands.json,0,json,[5].argv[1],-O2
+v-record-field-bounds-20261011/differential/commands.json,0,json,[5].argv[2],-static
+v-record-field-bounds-20261011/differential/commands.json,0,json,[5].argv[3],-DNATIVE_ORACLE
+v-record-field-bounds-20261011/differential/commands.json,0,json,[5].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-record-field-bounds-20261011/differential/commands.json,0,json,[5].argv[5],/workspaces/repository/.build/v-code-inputs-20261011/differential/native.bc
+v-record-field-bounds-20261011/differential/commands.json,0,json,[5].argv[6],-o
+v-record-field-bounds-20261011/differential/commands.json,0,json,[5].argv[7],/workspaces/repository/.build/v-code-inputs-20261011/differential/native
+v-record-field-bounds-20261011/differential/commands.json,0,json,[5].returncode,0
+v-record-field-bounds-20261011/differential/commands.json,0,json,[6].label,bpf-runner
+v-record-field-bounds-20261011/differential/commands.json,0,json,[6].argv.length,14
+v-record-field-bounds-20261011/differential/commands.json,0,json,[6].argv[0],clang-18
+v-record-field-bounds-20261011/differential/commands.json,0,json,[6].argv[1],-O2
+v-record-field-bounds-20261011/differential/commands.json,0,json,[6].argv[2],-static
+v-record-field-bounds-20261011/differential/commands.json,0,json,[6].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-record-field-bounds-20261011/differential/commands.json,0,json,[6].argv[4],-I
+v-record-field-bounds-20261011/differential/commands.json,0,json,[6].argv[5],/workspaces/repository/kernel/tools/lib
+v-record-field-bounds-20261011/differential/commands.json,0,json,[6].argv[6],-I
+v-record-field-bounds-20261011/differential/commands.json,0,json,[6].argv[7],/workspaces/repository/kernel/tools/include
+v-record-field-bounds-20261011/differential/commands.json,0,json,[6].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-record-field-bounds-20261011/differential/commands.json,0,json,[6].argv[9],-lelf
+v-record-field-bounds-20261011/differential/commands.json,0,json,[6].argv[10],-lz
+v-record-field-bounds-20261011/differential/commands.json,0,json,[6].argv[11],-lzstd
+v-record-field-bounds-20261011/differential/commands.json,0,json,[6].argv[12],-o
+v-record-field-bounds-20261011/differential/commands.json,0,json,[6].argv[13],/workspaces/repository/.build/v-code-inputs-20261011/differential/bpf
+v-record-field-bounds-20261011/differential/commands.json,0,json,[6].returncode,0
+v-record-field-bounds-20261011/differential/commands.json,0,json,[7].label,native-kvm
+v-record-field-bounds-20261011/differential/commands.json,0,json,[7].argv.length,16
+v-record-field-bounds-20261011/differential/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-record-field-bounds-20261011/differential/commands.json,0,json,[7].argv[1],-enable-kvm
+v-record-field-bounds-20261011/differential/commands.json,0,json,[7].argv[2],-cpu
+v-record-field-bounds-20261011/differential/commands.json,0,json,[7].argv[3],host
+v-record-field-bounds-20261011/differential/commands.json,0,json,[7].argv[4],-smp
+v-record-field-bounds-20261011/differential/commands.json,0,json,[7].argv[5],4
+v-record-field-bounds-20261011/differential/commands.json,0,json,[7].argv[6],-m
+v-record-field-bounds-20261011/differential/commands.json,0,json,[7].argv[7],1024
+v-record-field-bounds-20261011/differential/commands.json,0,json,[7].argv[8],-kernel
+v-record-field-bounds-20261011/differential/commands.json,0,json,[7].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-record-field-bounds-20261011/differential/commands.json,0,json,[7].argv[10],-initrd
+v-record-field-bounds-20261011/differential/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-code-inputs-20261011/differential/native-initramfs.gz
+v-record-field-bounds-20261011/differential/commands.json,0,json,[7].argv[12],-append
+v-record-field-bounds-20261011/differential/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-record-field-bounds-20261011/differential/commands.json,0,json,[7].argv[14],-nographic
+v-record-field-bounds-20261011/differential/commands.json,0,json,[7].argv[15],-no-reboot
+v-record-field-bounds-20261011/differential/commands.json,0,json,[7].returncode,0
+v-record-field-bounds-20261011/differential/commands.json,0,json,[7].stopped_after_marker,true
+v-record-field-bounds-20261011/differential/commands.json,0,json,[8].label,bpf-kvm
+v-record-field-bounds-20261011/differential/commands.json,0,json,[8].argv.length,16
+v-record-field-bounds-20261011/differential/commands.json,0,json,[8].argv[0],qemu-system-x86_64
+v-record-field-bounds-20261011/differential/commands.json,0,json,[8].argv[1],-enable-kvm
+v-record-field-bounds-20261011/differential/commands.json,0,json,[8].argv[2],-cpu
+v-record-field-bounds-20261011/differential/commands.json,0,json,[8].argv[3],host
+v-record-field-bounds-20261011/differential/commands.json,0,json,[8].argv[4],-smp
+v-record-field-bounds-20261011/differential/commands.json,0,json,[8].argv[5],4
+v-record-field-bounds-20261011/differential/commands.json,0,json,[8].argv[6],-m
+v-record-field-bounds-20261011/differential/commands.json,0,json,[8].argv[7],1024
+v-record-field-bounds-20261011/differential/commands.json,0,json,[8].argv[8],-kernel
+v-record-field-bounds-20261011/differential/commands.json,0,json,[8].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-record-field-bounds-20261011/differential/commands.json,0,json,[8].argv[10],-initrd
+v-record-field-bounds-20261011/differential/commands.json,0,json,[8].argv[11],/workspaces/repository/.build/v-code-inputs-20261011/differential/bpf-initramfs.gz
+v-record-field-bounds-20261011/differential/commands.json,0,json,[8].argv[12],-append
+v-record-field-bounds-20261011/differential/commands.json,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-record-field-bounds-20261011/differential/commands.json,0,json,[8].argv[14],-nographic
+v-record-field-bounds-20261011/differential/commands.json,0,json,[8].argv[15],-no-reboot
+v-record-field-bounds-20261011/differential/commands.json,0,json,[8].returncode,0
+v-record-field-bounds-20261011/differential/commands.json,0,json,[8].stopped_after_marker,true
+v-record-field-bounds-20261011/differential/comparison.json,0,json,entry,field_update
+v-record-field-bounds-20261011/differential/comparison.json,0,json,paired_cases,8192
+v-record-field-bounds-20261011/differential/comparison.json,0,json,differences,0
+v-record-field-bounds-20261011/differential/comparison.json,0,json,writer_address_input_mask,null
+v-record-field-bounds-20261011/differential/comparison.json,0,json,scalar_input_limit,null
+v-record-field-bounds-20261011/differential/comparison.json,0,json,scalar_argument_masks.length,0
+v-record-field-bounds-20261011/differential/comparison.json,0,json,percpu_scalar_storage,false
+v-record-field-bounds-20261011/differential/comparison.json,0,json,observation_start,null
+v-record-field-bounds-20261011/differential/comparison.json,0,json,observation_selector,false
+v-record-field-bounds-20261011/differential/comparison.json,0,json,writer_view,null
+v-record-field-bounds-20261011/differential/comparison.json,0,json,pinned_guest_cpu,null
+v-record-field-bounds-20261011/differential/comparison.json,0,json,verifier_entry,__wk_btf_6669656c645f757064617465
+v-record-field-bounds-20261011/differential/comparison.json,0,json,distinct_results.length,512
+v-record-field-bounds-20261011/differential/comparison.json,0,json,first_argument_range.length,2
+v-record-field-bounds-20261011/differential/comparison.json,0,json,first_argument_range[0],0
+v-record-field-bounds-20261011/differential/comparison.json,0,json,first_argument_range[1],3
+v-record-field-bounds-20261011/differential/comparison.json,0,json,vcpus,4
+v-record-field-bounds-20261011/differential/comparison.json,0,json,input_seed_stride,1
+v-record-field-bounds-20261011/differential/comparison.json,0,json,scalar_global_words.length,0
+v-record-field-bounds-20261011/differential/comparison.json,0,json,linker_map,null
+v-record-field-bounds-20261011/differential/comparison.json,0,json,linker_map_sha256,null
+v-record-field-bounds-20261011/differential/comparison.json,0,json,native_source,/workspaces/repository/tools/componentizer/idioms/fixtures/constant_data_tables.c
+v-record-field-bounds-20261011/differential/comparison.json,0,json,native_control_bitcode,/workspaces/repository/.build/v-code-inputs-20261011/native-fixture.bc
+v-record-field-bounds-20261011/differential/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-record-field-bounds-20261011/differential/comparison.json,0,json,bpf_unit,null
+v-record-field-bounds-20261011/differential/comparison.json,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-code-inputs-20261011/bounded-fixture.bc
+v-record-field-bounds-20261011/differential/comparison.json,0,json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-record-field-bounds-20261011/differential/comparison.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-record-field-bounds-20261011/differential/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-record-field-bounds-20261011/differential/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-record-field-bounds-20261011/differential/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-record-field-bounds-20261011/differential/comparison.json,0,json,plugin_sha256,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf
+v-record-field-bounds-20261011/differential/stock-verifier.log,624,observation,text,processed 95 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+v-record-field-bounds-20261011/logs/before/982/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/before/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/v-code-inputs-20261011/before/982/types.bc"", ""-o"", ""/workspaces/repository/.build/v-code-inputs-20261011/before/982/assembly-requirements.bc""], ""rc"": 0}"
+v-record-field-bounds-20261011/logs/before/982/assembly-requirements.gz,1,json_log_field,rc,0
+v-record-field-bounds-20261011/logs/before/982/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/before/assembly.so"","
+v-record-field-bounds-20261011/logs/before/982/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+v-record-field-bounds-20261011/logs/before/982/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/before/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/before/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/v-code-inputs-20261011/before/982/idioms.bc"", ""-o"", ""/workspaces/repository/.build/v-code-inputs-20261011/before/982/assembly.bc""], ""rc"": 0}"
+v-record-field-bounds-20261011/logs/before/982/assembly.gz,1,json_log_field,rc,0
+v-record-field-bounds-20261011/logs/before/982/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/before/kop-bindings.so"","
+v-record-field-bounds-20261011/logs/before/982/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/before/assembly.so"","
+v-record-field-bounds-20261011/logs/before/982/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+v-record-field-bounds-20261011/logs/before/982/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/before/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/before/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/before/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/before/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/before/offsets.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/v-code-inputs-20261011/before/982/assembly.bc"", ""-o"", ""/workspaces/repository/.build/v-code-inputs-20261011/before/982/optimize.bc""], ""rc"": 0}"
+v-record-field-bounds-20261011/logs/before/982/optimize.gz,1,json_log_field,rc,0
+v-record-field-bounds-20261011/logs/before/982/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/before/memory.so"","
+v-record-field-bounds-20261011/logs/before/982/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/before/bounds.so"","
+v-record-field-bounds-20261011/logs/before/982/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/before/cttz.so"","
+v-record-field-bounds-20261011/logs/before/982/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/before/returns.so"","
+v-record-field-bounds-20261011/logs/before/982/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/before/offsets.so"","
+v-record-field-bounds-20261011/logs/before/982/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+v-record-field-bounds-20261011/logs/before/982/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/v-record-field-bounds-20261011/compiler/driver"", ""--input"", ""/workspaces/repository/.build/v-code-inputs-20261011/bounds/982.bc"", ""--entry"", ""set_emergency_nmi_handler"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/v-code-inputs-20261011/before/982/driver.bc""], ""rc"": 0}"
+v-record-field-bounds-20261011/logs/before/982/driver.gz,1,json_log_field,rc,0
+v-record-field-bounds-20261011/logs/before/982/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/before/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/before/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/before/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/before/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/before/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/before/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/v-code-inputs-20261011/before/982/refine.bc"", ""-o"", ""/workspaces/repository/.build/v-code-inputs-20261011/before/982/types.bc""], ""rc"": 0}"
+v-record-field-bounds-20261011/logs/before/982/types.gz,1,json_log_field,rc,0
+v-record-field-bounds-20261011/logs/before/982/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/before/types.so"","
+v-record-field-bounds-20261011/logs/before/982/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/before/abi.so"","
+v-record-field-bounds-20261011/logs/before/982/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/before/arg-packets.so"","
+v-record-field-bounds-20261011/logs/before/982/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/before/subprograms.so"","
+v-record-field-bounds-20261011/logs/before/982/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/before/fences.so"","
+v-record-field-bounds-20261011/logs/before/982/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/before/wide-integers.so"","
+v-record-field-bounds-20261011/logs/before/982/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+v-record-field-bounds-20261011/logs/before/982/types.gz,7,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-record-field-bounds-20261011/logs/before/982/types.gz,7,json_log_field,call_parameters,1
+v-record-field-bounds-20261011/logs/before/982/types.gz,7,json_log_field,container_relations,0
+v-record-field-bounds-20261011/logs/before/982/types.gz,7,json_log_field,field_accesses,0
+v-record-field-bounds-20261011/logs/before/982/types.gz,7,json_log_field,fixed_memory_equalities,0
+v-record-field-bounds-20261011/logs/before/982/types.gz,7,json_log_field,forward_enums,0
+v-record-field-bounds-20261011/logs/before/982/types.gz,7,json_log_field,global_storage_roots,1
+v-record-field-bounds-20261011/logs/before/982/types.gz,7,json_log_field,import_prototypes,0
+v-record-field-bounds-20261011/logs/before/982/types.gz,7,json_log_field,integer_pointer_values,0
+v-record-field-bounds-20261011/logs/before/982/types.gz,7,json_log_field,koperation_pointer_results,0
+v-record-field-bounds-20261011/logs/before/982/types.gz,7,json_log_field,loop_pointer_values,0
+v-record-field-bounds-20261011/logs/before/982/types.gz,7,json_log_field,pointer_exchanges,0
+v-record-field-bounds-20261011/logs/before/982/types.gz,7,json_log_field,pointer_values,0
+v-record-field-bounds-20261011/logs/before/982/types.gz,7,json_log_field,prototypes,0
+v-record-field-bounds-20261011/logs/before/982/types.gz,7,json_log_field,read_chain_loads,0
+v-record-field-bounds-20261011/logs/before/982/types.gz,7,json_log_field,same_object_pointer_differences,0
+v-record-field-bounds-20261011/logs/before/982/types.gz,7,json_log_field,unused_pointer_operands,0
+v-record-field-bounds-20261011/logs/before/982/types.gz,7,json_log_field,user_address_copies,0
+v-record-field-bounds-20261011/logs/before/982/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/v-code-inputs-20261011/before/982/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/v-code-inputs-20261011/before/982/program.o""], ""rc"": 0}"
+v-record-field-bounds-20261011/logs/before/982/codegen.gz,1,json_log_field,rc,0
+v-record-field-bounds-20261011/logs/before/982/codegen.gz,1,field,mtriple,"bpf"","
+v-record-field-bounds-20261011/logs/before/982/codegen.gz,1,field,mcpu,"v3"","
+v-record-field-bounds-20261011/logs/before/982/codegen.gz,1,field,filetype,"obj"","
+v-record-field-bounds-20261011/logs/before/982/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/before/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/before/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/before/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/v-code-inputs-20261011/before/982/driver.bc"", ""-o"", ""/workspaces/repository/.build/v-code-inputs-20261011/before/982/idioms.bc""], ""rc"": 0}"
+v-record-field-bounds-20261011/logs/before/982/idioms.gz,1,json_log_field,rc,0
+v-record-field-bounds-20261011/logs/before/982/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/before/sections.so"","
+v-record-field-bounds-20261011/logs/before/982/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/before/clamp.so"","
+v-record-field-bounds-20261011/logs/before/982/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/before/fences.so"","
+v-record-field-bounds-20261011/logs/before/982/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+v-record-field-bounds-20261011/logs/after/982/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/after/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/v-code-inputs-20261011/after/982/types.bc"", ""-o"", ""/workspaces/repository/.build/v-code-inputs-20261011/after/982/assembly-requirements.bc""], ""rc"": 0}"
+v-record-field-bounds-20261011/logs/after/982/assembly-requirements.gz,1,json_log_field,rc,0
+v-record-field-bounds-20261011/logs/after/982/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/after/assembly.so"","
+v-record-field-bounds-20261011/logs/after/982/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+v-record-field-bounds-20261011/logs/after/982/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/after/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/after/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/v-code-inputs-20261011/after/982/idioms.bc"", ""-o"", ""/workspaces/repository/.build/v-code-inputs-20261011/after/982/assembly.bc""], ""rc"": 0}"
+v-record-field-bounds-20261011/logs/after/982/assembly.gz,1,json_log_field,rc,0
+v-record-field-bounds-20261011/logs/after/982/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/after/kop-bindings.so"","
+v-record-field-bounds-20261011/logs/after/982/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/after/assembly.so"","
+v-record-field-bounds-20261011/logs/after/982/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+v-record-field-bounds-20261011/logs/after/982/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/after/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/after/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/after/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/after/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/after/offsets.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/v-code-inputs-20261011/after/982/assembly.bc"", ""-o"", ""/workspaces/repository/.build/v-code-inputs-20261011/after/982/optimize.bc""], ""rc"": 0}"
+v-record-field-bounds-20261011/logs/after/982/optimize.gz,1,json_log_field,rc,0
+v-record-field-bounds-20261011/logs/after/982/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/after/memory.so"","
+v-record-field-bounds-20261011/logs/after/982/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/after/bounds.so"","
+v-record-field-bounds-20261011/logs/after/982/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/after/cttz.so"","
+v-record-field-bounds-20261011/logs/after/982/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/after/returns.so"","
+v-record-field-bounds-20261011/logs/after/982/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/after/offsets.so"","
+v-record-field-bounds-20261011/logs/after/982/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+v-record-field-bounds-20261011/logs/after/982/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/v-record-field-bounds-20261011/compiler/driver"", ""--input"", ""/workspaces/repository/.build/v-code-inputs-20261011/bounds/982.bc"", ""--entry"", ""set_emergency_nmi_handler"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/v-code-inputs-20261011/after/982/driver.bc""], ""rc"": 0}"
+v-record-field-bounds-20261011/logs/after/982/driver.gz,1,json_log_field,rc,0
+v-record-field-bounds-20261011/logs/after/982/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/after/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/after/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/after/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/after/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/after/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/after/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/v-code-inputs-20261011/after/982/refine.bc"", ""-o"", ""/workspaces/repository/.build/v-code-inputs-20261011/after/982/types.bc""], ""rc"": 0}"
+v-record-field-bounds-20261011/logs/after/982/types.gz,1,json_log_field,rc,0
+v-record-field-bounds-20261011/logs/after/982/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/after/types.so"","
+v-record-field-bounds-20261011/logs/after/982/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/after/abi.so"","
+v-record-field-bounds-20261011/logs/after/982/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/after/arg-packets.so"","
+v-record-field-bounds-20261011/logs/after/982/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/after/subprograms.so"","
+v-record-field-bounds-20261011/logs/after/982/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/after/fences.so"","
+v-record-field-bounds-20261011/logs/after/982/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/after/wide-integers.so"","
+v-record-field-bounds-20261011/logs/after/982/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+v-record-field-bounds-20261011/logs/after/982/types.gz,7,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-record-field-bounds-20261011/logs/after/982/types.gz,7,json_log_field,call_parameters,1
+v-record-field-bounds-20261011/logs/after/982/types.gz,7,json_log_field,container_relations,0
+v-record-field-bounds-20261011/logs/after/982/types.gz,7,json_log_field,field_accesses,0
+v-record-field-bounds-20261011/logs/after/982/types.gz,7,json_log_field,fixed_memory_equalities,0
+v-record-field-bounds-20261011/logs/after/982/types.gz,7,json_log_field,forward_enums,0
+v-record-field-bounds-20261011/logs/after/982/types.gz,7,json_log_field,global_storage_roots,1
+v-record-field-bounds-20261011/logs/after/982/types.gz,7,json_log_field,import_prototypes,0
+v-record-field-bounds-20261011/logs/after/982/types.gz,7,json_log_field,integer_pointer_values,0
+v-record-field-bounds-20261011/logs/after/982/types.gz,7,json_log_field,koperation_pointer_results,0
+v-record-field-bounds-20261011/logs/after/982/types.gz,7,json_log_field,loop_pointer_values,0
+v-record-field-bounds-20261011/logs/after/982/types.gz,7,json_log_field,pointer_exchanges,0
+v-record-field-bounds-20261011/logs/after/982/types.gz,7,json_log_field,pointer_values,0
+v-record-field-bounds-20261011/logs/after/982/types.gz,7,json_log_field,prototypes,0
+v-record-field-bounds-20261011/logs/after/982/types.gz,7,json_log_field,read_chain_loads,0
+v-record-field-bounds-20261011/logs/after/982/types.gz,7,json_log_field,same_object_pointer_differences,0
+v-record-field-bounds-20261011/logs/after/982/types.gz,7,json_log_field,unused_pointer_operands,0
+v-record-field-bounds-20261011/logs/after/982/types.gz,7,json_log_field,user_address_copies,0
+v-record-field-bounds-20261011/logs/after/982/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/v-code-inputs-20261011/after/982/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/v-code-inputs-20261011/after/982/program.o""], ""rc"": 0}"
+v-record-field-bounds-20261011/logs/after/982/codegen.gz,1,json_log_field,rc,0
+v-record-field-bounds-20261011/logs/after/982/codegen.gz,1,field,mtriple,"bpf"","
+v-record-field-bounds-20261011/logs/after/982/codegen.gz,1,field,mcpu,"v3"","
+v-record-field-bounds-20261011/logs/after/982/codegen.gz,1,field,filetype,"obj"","
+v-record-field-bounds-20261011/logs/after/982/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/after/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/after/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/after/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/v-code-inputs-20261011/after/982/driver.bc"", ""-o"", ""/workspaces/repository/.build/v-code-inputs-20261011/after/982/idioms.bc""], ""rc"": 0}"
+v-record-field-bounds-20261011/logs/after/982/idioms.gz,1,json_log_field,rc,0
+v-record-field-bounds-20261011/logs/after/982/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/after/sections.so"","
+v-record-field-bounds-20261011/logs/after/982/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/after/clamp.so"","
+v-record-field-bounds-20261011/logs/after/982/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/after/fences.so"","
+v-record-field-bounds-20261011/logs/after/982/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+v-record-field-bounds-20261011/logs/final/982/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/final/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/v-code-inputs-20261011/final/982/types.bc"", ""-o"", ""/workspaces/repository/.build/v-code-inputs-20261011/final/982/assembly-requirements.bc""], ""rc"": 0}"
+v-record-field-bounds-20261011/logs/final/982/assembly-requirements.gz,1,json_log_field,rc,0
+v-record-field-bounds-20261011/logs/final/982/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/final/assembly.so"","
+v-record-field-bounds-20261011/logs/final/982/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+v-record-field-bounds-20261011/logs/final/982/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/final/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/final/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/v-code-inputs-20261011/final/982/idioms.bc"", ""-o"", ""/workspaces/repository/.build/v-code-inputs-20261011/final/982/assembly.bc""], ""rc"": 0}"
+v-record-field-bounds-20261011/logs/final/982/assembly.gz,1,json_log_field,rc,0
+v-record-field-bounds-20261011/logs/final/982/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/final/kop-bindings.so"","
+v-record-field-bounds-20261011/logs/final/982/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/final/assembly.so"","
+v-record-field-bounds-20261011/logs/final/982/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+v-record-field-bounds-20261011/logs/final/982/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/final/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/final/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/final/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/final/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/final/offsets.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/v-code-inputs-20261011/final/982/assembly.bc"", ""-o"", ""/workspaces/repository/.build/v-code-inputs-20261011/final/982/optimize.bc""], ""rc"": 0}"
+v-record-field-bounds-20261011/logs/final/982/optimize.gz,1,json_log_field,rc,0
+v-record-field-bounds-20261011/logs/final/982/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/final/memory.so"","
+v-record-field-bounds-20261011/logs/final/982/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/final/bounds.so"","
+v-record-field-bounds-20261011/logs/final/982/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/final/cttz.so"","
+v-record-field-bounds-20261011/logs/final/982/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/final/returns.so"","
+v-record-field-bounds-20261011/logs/final/982/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/final/offsets.so"","
+v-record-field-bounds-20261011/logs/final/982/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+v-record-field-bounds-20261011/logs/final/982/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/v-record-field-bounds-20261011/compiler/driver"", ""--input"", ""/workspaces/repository/.build/v-code-inputs-20261011/bounds/982.bc"", ""--entry"", ""set_emergency_nmi_handler"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/v-code-inputs-20261011/final/982/driver.bc""], ""rc"": 0}"
+v-record-field-bounds-20261011/logs/final/982/driver.gz,1,json_log_field,rc,0
+v-record-field-bounds-20261011/logs/final/982/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/final/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/final/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/final/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/final/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/final/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/final/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/v-code-inputs-20261011/final/982/refine.bc"", ""-o"", ""/workspaces/repository/.build/v-code-inputs-20261011/final/982/types.bc""], ""rc"": 0}"
+v-record-field-bounds-20261011/logs/final/982/types.gz,1,json_log_field,rc,0
+v-record-field-bounds-20261011/logs/final/982/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/final/types.so"","
+v-record-field-bounds-20261011/logs/final/982/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/final/abi.so"","
+v-record-field-bounds-20261011/logs/final/982/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/final/arg-packets.so"","
+v-record-field-bounds-20261011/logs/final/982/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/final/subprograms.so"","
+v-record-field-bounds-20261011/logs/final/982/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/final/fences.so"","
+v-record-field-bounds-20261011/logs/final/982/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/final/wide-integers.so"","
+v-record-field-bounds-20261011/logs/final/982/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+v-record-field-bounds-20261011/logs/final/982/types.gz,7,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-record-field-bounds-20261011/logs/final/982/types.gz,7,json_log_field,call_parameters,1
+v-record-field-bounds-20261011/logs/final/982/types.gz,7,json_log_field,container_relations,0
+v-record-field-bounds-20261011/logs/final/982/types.gz,7,json_log_field,field_accesses,0
+v-record-field-bounds-20261011/logs/final/982/types.gz,7,json_log_field,fixed_memory_equalities,0
+v-record-field-bounds-20261011/logs/final/982/types.gz,7,json_log_field,forward_enums,0
+v-record-field-bounds-20261011/logs/final/982/types.gz,7,json_log_field,global_storage_roots,1
+v-record-field-bounds-20261011/logs/final/982/types.gz,7,json_log_field,import_prototypes,0
+v-record-field-bounds-20261011/logs/final/982/types.gz,7,json_log_field,integer_pointer_values,0
+v-record-field-bounds-20261011/logs/final/982/types.gz,7,json_log_field,koperation_pointer_results,0
+v-record-field-bounds-20261011/logs/final/982/types.gz,7,json_log_field,loop_pointer_values,0
+v-record-field-bounds-20261011/logs/final/982/types.gz,7,json_log_field,pointer_exchanges,0
+v-record-field-bounds-20261011/logs/final/982/types.gz,7,json_log_field,pointer_values,0
+v-record-field-bounds-20261011/logs/final/982/types.gz,7,json_log_field,prototypes,0
+v-record-field-bounds-20261011/logs/final/982/types.gz,7,json_log_field,read_chain_loads,0
+v-record-field-bounds-20261011/logs/final/982/types.gz,7,json_log_field,same_object_pointer_differences,0
+v-record-field-bounds-20261011/logs/final/982/types.gz,7,json_log_field,unused_pointer_operands,0
+v-record-field-bounds-20261011/logs/final/982/types.gz,7,json_log_field,user_address_copies,0
+v-record-field-bounds-20261011/logs/final/982/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/v-code-inputs-20261011/final/982/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/v-code-inputs-20261011/final/982/program.o""], ""rc"": 0}"
+v-record-field-bounds-20261011/logs/final/982/codegen.gz,1,json_log_field,rc,0
+v-record-field-bounds-20261011/logs/final/982/codegen.gz,1,field,mtriple,"bpf"","
+v-record-field-bounds-20261011/logs/final/982/codegen.gz,1,field,mcpu,"v3"","
+v-record-field-bounds-20261011/logs/final/982/codegen.gz,1,field,filetype,"obj"","
+v-record-field-bounds-20261011/logs/final/982/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/final/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/final/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-code-inputs-20261011/final/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/v-code-inputs-20261011/final/982/driver.bc"", ""-o"", ""/workspaces/repository/.build/v-code-inputs-20261011/final/982/idioms.bc""], ""rc"": 0}"
+v-record-field-bounds-20261011/logs/final/982/idioms.gz,1,json_log_field,rc,0
+v-record-field-bounds-20261011/logs/final/982/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/final/sections.so"","
+v-record-field-bounds-20261011/logs/final/982/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/final/clamp.so"","
+v-record-field-bounds-20261011/logs/final/982/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-code-inputs-20261011/final/fences.so"","
+v-record-field-bounds-20261011/logs/final/982/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+v-record-field-bounds-20261011/host-records/commands.json,0,json,.length,6
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[0].argv.length,7
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[0].argv[0],opt-18
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/results/v-record-field-bounds-20261011/compiler/final-offsets.so
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[0].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[0].argv[3],-S
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[0].argv[4],results/v-record-field-bounds-20261011/host-records/controls.ll
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[0].argv[5],-o
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[0].argv[6],results/v-record-field-bounds-20261011/host-records/lowered.ll
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[0].rc,0
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[1].argv.length,7
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[1].argv[0],opt-18
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/results/v-record-field-bounds-20261011/compiler/final-offsets.so
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[1].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[1].argv[3],-S
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[1].argv[4],results/v-record-field-bounds-20261011/host-records/lowered.ll
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[1].argv[5],-o
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[1].argv[6],results/v-record-field-bounds-20261011/host-records/repeated.ll
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[1].rc,0
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[2].argv.length,6
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[2].argv[0],opt-18
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[2].argv[1],-passes=verify
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[2].argv[2],-S
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[2].argv[3],results/v-record-field-bounds-20261011/host-records/native.ll
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[2].argv[4],-o
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[2].argv[5],results/v-record-field-bounds-20261011/host-records/native-before.ll
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[2].rc,0
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[3].argv.length,7
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[3].argv[0],opt-18
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/results/v-record-field-bounds-20261011/compiler/final-offsets.so
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[3].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[3].argv[3],-S
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[3].argv[4],results/v-record-field-bounds-20261011/host-records/native.ll
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[3].argv[5],-o
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[3].argv[6],results/v-record-field-bounds-20261011/host-records/native-after.ll
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[3].rc,0
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[4].argv.length,7
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[4].argv[0],clang-18
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[4].argv[1],-O2
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[4].argv[2],-shared
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[4].argv[3],-fPIC
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[4].argv[4],results/v-record-field-bounds-20261011/host-records/before.ll
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[4].argv[5],-o
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[4].argv[6],results/v-record-field-bounds-20261011/host-records/before.so
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[4].rc,0
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[5].argv.length,7
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[5].argv[0],clang-18
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[5].argv[1],-O2
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[5].argv[2],-shared
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[5].argv[3],-fPIC
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[5].argv[4],results/v-record-field-bounds-20261011/host-records/after.ll
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[5].argv[5],-o
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[5].argv[6],results/v-record-field-bounds-20261011/host-records/after.so
+v-record-field-bounds-20261011/host-records/commands.json,0,json,[5].rc,0
+v-record-field-bounds-20261011/host-records/summary.json,0,json,pairs,98
+v-record-field-bounds-20261011/host-records/summary.json,0,json,supported,11
+v-record-field-bounds-20261011/host-records/summary.json,0,json,excluded,18
+v-record-field-bounds-20261011/host-records/summary.json,0,json,tail_value,79
+v-record-field-bounds-20261011/host-records/summary.json,0,json,repeat_stable,true
+v-record-field-bounds-20261011/host-records/summary.json,0,json,native_unchanged,true
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,.length,5
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[0].argv.length,7
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[0].argv[0],opt-18
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/results/v-record-field-bounds-20261011/compiler/final-offsets.so
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[0].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[0].argv[3],-S
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[0].argv[4],results/v-record-field-bounds-20261011/host-arrays/controls.ll
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[0].argv[5],-o
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[0].argv[6],results/v-record-field-bounds-20261011/host-arrays/lowered.ll
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[0].rc,0
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[1].argv.length,7
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[1].argv[0],opt-18
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/results/v-record-field-bounds-20261011/compiler/final-offsets.so
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[1].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[1].argv[3],-S
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[1].argv[4],results/v-record-field-bounds-20261011/host-arrays/lowered.ll
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[1].argv[5],-o
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[1].argv[6],results/v-record-field-bounds-20261011/host-arrays/repeated.ll
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[1].rc,0
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[2].argv.length,7
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[2].argv[0],opt-18
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/results/v-record-field-bounds-20261011/compiler/final-offsets.so
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[2].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[2].argv[3],-S
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[2].argv[4],results/v-record-field-bounds-20261011/host-arrays/native.ll
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[2].argv[5],-o
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[2].argv[6],results/v-record-field-bounds-20261011/host-arrays/native-after.ll
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[2].rc,0
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[3].argv.length,7
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[3].argv[0],clang-18
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[3].argv[1],-shared
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[3].argv[2],-fPIC
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[3].argv[3],-O2
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[3].argv[4],results/v-record-field-bounds-20261011/host-arrays/before.ll
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[3].argv[5],-o
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[3].argv[6],results/v-record-field-bounds-20261011/host-arrays/before.so
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[3].rc,0
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[4].argv.length,7
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[4].argv[0],clang-18
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[4].argv[1],-shared
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[4].argv[2],-fPIC
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[4].argv[3],-O2
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[4].argv[4],results/v-record-field-bounds-20261011/host-arrays/after.ll
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[4].argv[5],-o
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[4].argv[6],results/v-record-field-bounds-20261011/host-arrays/after.so
+v-record-field-bounds-20261011/host-arrays/commands.json,0,json,[4].rc,0
+v-record-field-bounds-20261011/host-arrays/summary.json,0,json,positive_functions,36
+v-record-field-bounds-20261011/host-arrays/summary.json,0,json,bounded_geps,38
+v-record-field-bounds-20261011/host-arrays/summary.json,0,json,bounded_loop_counts,6
+v-record-field-bounds-20261011/host-arrays/summary.json,0,json,implicit_and_early_exit_counts_unchanged,true
+v-record-field-bounds-20261011/host-arrays/summary.json,0,json,excluded_functions,52
+v-record-field-bounds-20261011/host-arrays/summary.json,0,json,idempotent,true
+v-record-field-bounds-20261011/host-arrays/summary.json,0,json,native_no_change,true
+v-record-field-bounds-20261011/host-arrays/summary.json,0,json,wrapping_pointer_identity_controls,2
+v-record-field-bounds-20261011/host-arrays/summary.json,0,json,host_pairs,1245
+v-record-field-bounds-20261011/host-arrays/summary.json,0,json,host_differences,0
+v-record-field-bounds-20261011/differential-prototype-mismatch/bpf-kvm.log,10,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EINVAL
+v-record-field-bounds-20261011/differential-prototype-mismatch/bpf-kvm.log,11,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EINVAL
+v-record-field-bounds-20261011/differential-prototype-mismatch/bpf-kvm.log,12,observation,text,libbpf: failed to load object '/program.o'
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,.length,8
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[0].label,native-source
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[0].argv.length,4
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[0].argv[0],opt-18
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[0].argv[1],-passes=verify
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-code-inputs-20261011/differential/native.bc
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[0].argv[3],-disable-output
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[0].returncode,0
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[1].label,bpf-source
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[1].argv.length,4
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[1].argv[0],opt-18
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[1].argv[1],-passes=verify
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-code-inputs-20261011/differential/bpf.bc
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[1].argv[3],-disable-output
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[1].returncode,0
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[2].label,bpf-export-linkage
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[2].argv.length,8
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[2].argv[0],opt-18
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[2].argv[2],-load-pass-plugin
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[2].argv[3],/workspaces/repository/results/v-record-field-bounds-20261011/compiler/subprograms.so
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-code-inputs-20261011/differential/bpf.bc
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[2].argv[6],-o
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-code-inputs-20261011/differential/fixed.bc
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[2].returncode,0
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[3].label,bpf-object
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[3].argv.length,7
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[3].argv[0],llc-18
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[3].argv[2],-mcpu=v3
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[3].argv[3],-filetype=obj
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-code-inputs-20261011/differential/fixed.bc
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[3].argv[5],-o
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-code-inputs-20261011/differential/program.o
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[3].returncode,0
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[4].label,native-runner
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[4].argv.length,8
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[4].argv[0],clang-18
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[4].argv[1],-O2
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[4].argv[2],-static
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-code-inputs-20261011/differential/native.bc
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[4].argv[6],-o
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-code-inputs-20261011/differential/native
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[4].returncode,0
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[5].label,bpf-runner
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[5].argv.length,14
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[5].argv[0],clang-18
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[5].argv[1],-O2
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[5].argv[2],-static
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[5].argv[4],-I
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[5].argv[6],-I
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[5].argv[9],-lelf
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[5].argv[10],-lz
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[5].argv[11],-lzstd
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[5].argv[12],-o
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[5].argv[13],/workspaces/repository/.build/v-code-inputs-20261011/differential/bpf
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[5].returncode,0
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[6].label,native-kvm
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[6].argv.length,16
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[6].argv[0],qemu-system-x86_64
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[6].argv[1],-enable-kvm
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[6].argv[2],-cpu
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[6].argv[3],host
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[6].argv[4],-smp
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[6].argv[5],4
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[6].argv[6],-m
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[6].argv[7],1024
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[6].argv[8],-kernel
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[6].argv[10],-initrd
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[6].argv[11],/workspaces/repository/.build/v-code-inputs-20261011/differential/native-initramfs.gz
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[6].argv[12],-append
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[6].argv[14],-nographic
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[6].argv[15],-no-reboot
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[6].returncode,0
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[6].stopped_after_marker,true
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[7].label,bpf-kvm
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[7].argv.length,16
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[7].argv[1],-enable-kvm
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[7].argv[2],-cpu
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[7].argv[3],host
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[7].argv[4],-smp
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[7].argv[5],4
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[7].argv[6],-m
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[7].argv[7],1024
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[7].argv[8],-kernel
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[7].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[7].argv[10],-initrd
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-code-inputs-20261011/differential/bpf-initramfs.gz
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[7].argv[12],-append
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[7].argv[14],-nographic
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[7].argv[15],-no-reboot
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[7].returncode,0
+v-record-field-bounds-20261011/differential-prototype-mismatch/commands.json,0,json,[7].stopped_after_marker,true
+v-record-field-bounds-20261011/differential-prototype-mismatch/stock-verifier.log,281,observation,text,Caller passes invalid args into func#1 ('__wk_btf_6669656c645f636f6e666967757265')
+v-record-field-bounds-20261011/differential-prototype-mismatch/stock-verifier.log,282,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+v-record-field-bounds-20261011:artifact-counts,0,json,regular_files,362
+v-record-field-bounds-20261011:artifact-counts,0,json,member_bytes,24110176
+v-record-field-bounds-20261011:artifact-counts,0,json,extensions..log,37
+v-record-field-bounds-20261011:artifact-counts,0,json,extensions..json,12
+v-record-field-bounds-20261011:artifact-counts,0,json,extensions..h,150
+v-record-field-bounds-20261011:artifact-counts,0,json,extensions..gz,71
+v-record-field-bounds-20261011:artifact-counts,0,json,extensions..ll,15
+v-record-field-bounds-20261011:artifact-counts,0,json,extensions..so,32
+v-record-field-bounds-20261011:artifact-counts,0,json,extensions.[no suffix],5
+v-record-field-bounds-20261011:artifact-counts,0,json,extensions..cpp,1
+v-record-field-bounds-20261011:artifact-counts,0,json,extensions..py,36
+v-record-field-bounds-20261011:artifact-counts,0,json,extensions..c,3
+v-record-field-bounds-20261011:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,32
