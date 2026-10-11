@@ -1,0 +1,229 @@
+member,line_in_preview,record,key,value
+p-vector-access-20261011/commands.json,0,json,host_baseline.length,3
+p-vector-access-20261011/commands.json,0,json,host_baseline[0],ASM_INLINE_PLUGIN=.build/p-vector-access-20261011/baseline.so
+p-vector-access-20261011/commands.json,0,json,host_baseline[1],python3
+p-vector-access-20261011/commands.json,0,json,host_baseline[2],tools/componentizer/plan/test_asm_vector_access.py
+p-vector-access-20261011/commands.json,0,json,host_candidate.length,3
+p-vector-access-20261011/commands.json,0,json,host_candidate[0],ASM_INLINE_PLUGIN=.build/p-vector-access-20261011/candidate.so
+p-vector-access-20261011/commands.json,0,json,host_candidate[1],python3
+p-vector-access-20261011/commands.json,0,json,host_candidate[2],results/p-vector-access-20261011/test_asm_vector_access.py
+p-vector-access-20261011/commands.json,0,json,withdrawal.length,4
+p-vector-access-20261011/commands.json,0,json,withdrawal[0],git
+p-vector-access-20261011/commands.json,0,json,withdrawal[1],apply
+p-vector-access-20261011/commands.json,0,json,withdrawal[2],--reverse
+p-vector-access-20261011/commands.json,0,json,withdrawal[3],results/p-vector-access-20261011/withdrawn.patch
+p-vector-access-20261011/build-candidate-command.txt,1,observation,text,clang++-18 -O0 -fPIC -shared candidate/tools/componentizer/plan/x86_ir_pass.cpp -o candidate.so $(llvm-config-18 --cxxflags --ldflags --libs all --system-libs) -std=c++17
+p-vector-access-20261011/build-candidate-command.txt,1,field,std,c++17
+p-vector-access-20261011/host-candidate.log,3,observation,text,"FAIL: test_discarded_source_reads_still_access_the_complete_operand (__main__.VectorAccess.test_discarded_source_reads_still_access_the_complete_operand) (body='movdqu (%rdi),%xmm0')"
+p-vector-access-20261011/host-candidate.log,3,field,body,'movdqu
+p-vector-access-20261011/host-candidate.log,11,observation,text,"AssertionError: ' asm ' unexpectedly found in '; ModuleID = \'/tmp/tmpfj6pfw63/input.ll\'\nsource_filename = ""/tmp/tmpfj6pfw63/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @probe(ptr %p) local_unnamed_addr {\n  tail call void asm sideeffect ""movdqu (%rdi),%xmm0"", ""{di},~{xmm0},~{memory},~{flags}""(ptr %p) #0, !ebpfos.asm.mc-refusal !0\n  ret void\n}\n\nattributes #0 = { nounwind }\n\n!0 = !{!"""", !""unsupported clobber {xmm0}"", i32 0}\n'"
+p-vector-access-20261011/host-candidate.log,14,observation,text,"FAIL: test_discarded_source_reads_still_access_the_complete_operand (__main__.VectorAccess.test_discarded_source_reads_still_access_the_complete_operand) (body='vmovdqu (%rdi),%ymm0')"
+p-vector-access-20261011/host-candidate.log,14,field,body,'vmovdqu
+p-vector-access-20261011/host-candidate.log,22,observation,text,"AssertionError: ' asm ' unexpectedly found in '; ModuleID = \'/tmp/tmpqsdahxs2/input.ll\'\nsource_filename = ""/tmp/tmpqsdahxs2/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @probe(ptr %p) local_unnamed_addr {\n  tail call void asm sideeffect ""vmovdqu (%rdi),%ymm0"", ""{di},~{xmm0},~{memory},~{flags}""(ptr %p) #0, !ebpfos.asm.mc-refusal !0\n  ret void\n}\n\nattributes #0 = { nounwind }\n\n!0 = !{!"""", !""unsupported clobber {xmm0}"", i32 0}\n'"
+p-vector-access-20261011/host-candidate.log,25,observation,text,"FAIL: test_discarded_source_reads_still_access_the_complete_operand (__main__.VectorAccess.test_discarded_source_reads_still_access_the_complete_operand) (body='movd (%rdi),%xmm0')"
+p-vector-access-20261011/host-candidate.log,25,field,body,'movd
+p-vector-access-20261011/host-candidate.log,33,observation,text,"AssertionError: ' asm ' unexpectedly found in '; ModuleID = \'/tmp/tmp8ufsvaai/input.ll\'\nsource_filename = ""/tmp/tmp8ufsvaai/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @probe(ptr %p) local_unnamed_addr {\n  tail call void asm sideeffect ""movd (%rdi),%xmm0"", ""{di},~{xmm0},~{memory},~{flags}""(ptr %p) #0, !ebpfos.asm.mc-refusal !0\n  ret void\n}\n\nattributes #0 = { nounwind }\n\n!0 = !{!"""", !""unsupported clobber {xmm0}"", i32 0}\n'"
+p-vector-access-20261011/host-candidate.log,36,observation,text,"FAIL: test_discarded_source_reads_still_access_the_complete_operand (__main__.VectorAccess.test_discarded_source_reads_still_access_the_complete_operand) (body='vpmovzxbd (%rdi),%ymm0')"
+p-vector-access-20261011/host-candidate.log,36,field,body,'vpmovzxbd
+p-vector-access-20261011/host-candidate.log,44,observation,text,"AssertionError: ' asm ' unexpectedly found in '; ModuleID = \'/tmp/tmpyj1z5cs_/input.ll\'\nsource_filename = ""/tmp/tmpyj1z5cs_/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @probe(ptr %p) local_unnamed_addr {\n  tail call void asm sideeffect ""vpmovzxbd (%rdi),%ymm0"", ""{di},~{xmm0},~{memory},~{flags}""(ptr %p) #0, !ebpfos.asm.mc-refusal !0\n  ret void\n}\n\nattributes #0 = { nounwind }\n\n!0 = !{!"""", !""unsupported clobber {xmm0}"", i32 0}\n'"
+p-vector-access-20261011/host-candidate.log,47,observation,text,FAIL: test_non_sideeffect_unused_reads_remain_optimizable (__main__.VectorAccess.test_non_sideeffect_unused_reads_remain_optimizable)
+p-vector-access-20261011/host-candidate.log,55,observation,text,"AssertionError: ' asm ' unexpectedly found in '; ModuleID = \'/tmp/tmpgpxtdc40/input.ll\'\nsource_filename = ""/tmp/tmpgpxtdc40/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @probe(ptr %p) local_unnamed_addr {\n  tail call void asm ""movdqu (%rdi),%xmm0"", ""{di},~{xmm0},~{memory},~{flags}""(ptr %p) #0, !ebpfos.asm.mc-refusal !0\n  ret void\n}\n\nattributes #0 = { nounwind }\n\n!0 = !{!"""", !""unsupported clobber {xmm0}"", i32 0}\n'"
+p-vector-access-20261011/host-candidate.log,58,observation,text,FAIL: test_overwritten_stores_keep_both_source_writes (__main__.VectorAccess.test_overwritten_stores_keep_both_source_writes) (move='movdqu')
+p-vector-access-20261011/host-candidate.log,58,field,move,'movdqu')
+p-vector-access-20261011/host-candidate.log,66,observation,text,"AssertionError: ' asm ' unexpectedly found in '; ModuleID = \'/tmp/tmpu8bntj32/input.ll\'\nsource_filename = ""/tmp/tmpu8bntj32/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @probe(ptr %p) local_unnamed_addr {\n  tail call void asm sideeffect ""pxor %xmm0,%xmm0;movdqu %xmm0,(%rdi);movdqu %xmm0,(%rdi)"", ""{di},~{xmm0},~{memory},~{flags}""(ptr %p) #0, !ebpfos.asm.mc-refusal !0\n  ret void\n}\n\nattributes #0 = { nounwind }\n\n!0 = !{!"""", !""unsupported clobber {xmm0}"", i32 0}\n'"
+p-vector-access-20261011/host-candidate.log,69,observation,text,FAIL: test_overwritten_stores_keep_both_source_writes (__main__.VectorAccess.test_overwritten_stores_keep_both_source_writes) (move='vmovdqu')
+p-vector-access-20261011/host-candidate.log,69,field,move,'vmovdqu')
+p-vector-access-20261011/host-candidate.log,77,observation,text,"AssertionError: ' asm ' unexpectedly found in '; ModuleID = \'/tmp/tmpb3iqmbqk/input.ll\'\nsource_filename = ""/tmp/tmpb3iqmbqk/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @probe(ptr %p) local_unnamed_addr {\n  tail call void asm sideeffect ""vpxor %xmm0,%xmm0,%xmm0;vmovdqu %xmm0,(%rdi);vmovdqu %xmm0,(%rdi)"", ""{di},~{xmm0},~{memory},~{flags}""(ptr %p) #0, !ebpfos.asm.mc-refusal !0\n  ret void\n}\n\nattributes #0 = { nounwind }\n\n!0 = !{!"""", !""unsupported clobber {xmm0}"", i32 0}\n'"
+p-vector-access-20261011/host-candidate.log,80,observation,text,FAIL: test_overwritten_stores_keep_both_source_writes (__main__.VectorAccess.test_overwritten_stores_keep_both_source_writes) (move='movq')
+p-vector-access-20261011/host-candidate.log,80,field,move,'movq')
+p-vector-access-20261011/host-candidate.log,88,observation,text,"AssertionError: ' asm ' unexpectedly found in '; ModuleID = \'/tmp/tmpttzgolqk/input.ll\'\nsource_filename = ""/tmp/tmpttzgolqk/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @probe(ptr %p) local_unnamed_addr {\n  tail call void asm sideeffect ""pxor %xmm0,%xmm0;movq %xmm0,(%rdi);movq %xmm0,(%rdi)"", ""{di},~{xmm0},~{memory},~{flags}""(ptr %p) #0, !ebpfos.asm.mc-refusal !0\n  ret void\n}\n\nattributes #0 = { nounwind }\n\n!0 = !{!"""", !""unsupported clobber {xmm0}"", i32 0}\n'"
+p-vector-access-20261011/host-candidate.log,91,observation,text,FAIL: test_overwritten_stores_keep_both_source_writes (__main__.VectorAccess.test_overwritten_stores_keep_both_source_writes) (move='vmovq')
+p-vector-access-20261011/host-candidate.log,91,field,move,'vmovq')
+p-vector-access-20261011/host-candidate.log,99,observation,text,"AssertionError: ' asm ' unexpectedly found in '; ModuleID = \'/tmp/tmplwpyn_ip/input.ll\'\nsource_filename = ""/tmp/tmplwpyn_ip/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @probe(ptr %p) local_unnamed_addr {\n  tail call void asm sideeffect ""vpxor %xmm0,%xmm0,%xmm0;vmovq %xmm0,(%rdi);vmovq %xmm0,(%rdi)"", ""{di},~{xmm0},~{memory},~{flags}""(ptr %p) #0, !ebpfos.asm.mc-refusal !0\n  ret void\n}\n\nattributes #0 = { nounwind }\n\n!0 = !{!"""", !""unsupported clobber {xmm0}"", i32 0}\n'"
+p-vector-access-20261011/host-candidate.log,102,observation,text,Ran 3 tests in 0.413s
+p-vector-access-20261011/host-candidate.log,104,observation,text,FAILED (failures=9)
+p-vector-access-20261011/host-candidate.log,104,field,failures,9)
+p-vector-access-20261011/host-before.log,10,repeated_observation,occurrences,9
+p-vector-access-20261011/host-before.log,10,repeated_observation,last_source_line,114
+p-vector-access-20261011/host-before.log,11,repeated_observation,occurrences,9
+p-vector-access-20261011/host-before.log,11,repeated_observation,last_source_line,115
+p-vector-access-20261011/host-before.log,3,observation,text,"FAIL: test_discarded_source_reads_still_access_the_complete_operand (__main__.VectorAccess.test_discarded_source_reads_still_access_the_complete_operand) (body='movdqu (%rdi),%xmm0')"
+p-vector-access-20261011/host-before.log,3,field,body,'movdqu
+p-vector-access-20261011/host-before.log,10,observation,text,"self.assertEqual(result.returncode, 0, result.stderr)"
+p-vector-access-20261011/host-before.log,11,observation,text,AssertionError: 1 != 0 : LLVM ERROR: Could not load library '/workspaces/repository/.build/p-vector-access-20261011/baseline.so': /workspaces/repository/.build/p-vector-access-20261011/baseline.so: cannot open shared object file: No such file or directory
+p-vector-access-20261011/host-before.log,16,observation,text,"FAIL: test_discarded_source_reads_still_access_the_complete_operand (__main__.VectorAccess.test_discarded_source_reads_still_access_the_complete_operand) (body='vmovdqu (%rdi),%ymm0')"
+p-vector-access-20261011/host-before.log,16,field,body,'vmovdqu
+p-vector-access-20261011/host-before.log,29,observation,text,"FAIL: test_discarded_source_reads_still_access_the_complete_operand (__main__.VectorAccess.test_discarded_source_reads_still_access_the_complete_operand) (body='movd (%rdi),%xmm0')"
+p-vector-access-20261011/host-before.log,29,field,body,'movd
+p-vector-access-20261011/host-before.log,42,observation,text,"FAIL: test_discarded_source_reads_still_access_the_complete_operand (__main__.VectorAccess.test_discarded_source_reads_still_access_the_complete_operand) (body='vpmovzxbd (%rdi),%ymm0')"
+p-vector-access-20261011/host-before.log,42,field,body,'vpmovzxbd
+p-vector-access-20261011/host-before.log,55,observation,text,FAIL: test_non_sideeffect_unused_reads_remain_optimizable (__main__.VectorAccess.test_non_sideeffect_unused_reads_remain_optimizable)
+p-vector-access-20261011/host-before.log,68,observation,text,FAIL: test_overwritten_stores_keep_both_source_writes (__main__.VectorAccess.test_overwritten_stores_keep_both_source_writes) (move='movdqu')
+p-vector-access-20261011/host-before.log,68,field,move,'movdqu')
+p-vector-access-20261011/host-before.log,81,observation,text,FAIL: test_overwritten_stores_keep_both_source_writes (__main__.VectorAccess.test_overwritten_stores_keep_both_source_writes) (move='vmovdqu')
+p-vector-access-20261011/host-before.log,81,field,move,'vmovdqu')
+p-vector-access-20261011/host-before.log,94,observation,text,FAIL: test_overwritten_stores_keep_both_source_writes (__main__.VectorAccess.test_overwritten_stores_keep_both_source_writes) (move='movq')
+p-vector-access-20261011/host-before.log,94,field,move,'movq')
+p-vector-access-20261011/host-before.log,107,observation,text,FAIL: test_overwritten_stores_keep_both_source_writes (__main__.VectorAccess.test_overwritten_stores_keep_both_source_writes) (move='vmovq')
+p-vector-access-20261011/host-before.log,107,field,move,'vmovq')
+p-vector-access-20261011/host-before.log,120,observation,text,Ran 3 tests in 0.627s
+p-vector-access-20261011/host-before.log,122,observation,text,FAILED (failures=9)
+p-vector-access-20261011/host-before.log,122,field,failures,9)
+p-vector-access-20261011/build-baseline-command.txt,1,observation,text,clang++-18 -O0 -fPIC -shared tools/componentizer/plan/x86_ir_pass.cpp -o baseline.so $(llvm-config-18 --cxxflags --ldflags --libs all --system-libs) -std=c++17
+p-vector-access-20261011/build-baseline-command.txt,1,field,std,c++17
+p-vector-access-20261011/key-data.csv,0,json,rows,19
+p-vector-access-20261011/key-data.csv,0,json,columns.length,4
+p-vector-access-20261011/key-data.csv,0,json,columns[0],kind
+p-vector-access-20261011/key-data.csv,0,json,columns[1],name
+p-vector-access-20261011/key-data.csv,0,json,columns[2],value
+p-vector-access-20261011/key-data.csv,0,json,columns[3],detail
+p-vector-access-20261011/key-data.csv,0,json,malformed_rows,0
+p-vector-access-20261011/key-data.csv,0,json,header_recognized,true
+p-vector-access-20261011/key-data.csv,0,json,preface.length,0
+p-vector-access-20261011/key-data.csv,0,json,schema_known,true
+p-vector-access-20261011/key-data.csv,0,json,schema_source,named header
+p-vector-access-20261011/key-data.csv,0,json,counts.kind.source,1
+p-vector-access-20261011/key-data.csv,0,json,counts.kind.host,5
+p-vector-access-20261011/key-data.csv,0,json,counts.kind.pipeline,4
+p-vector-access-20261011/key-data.csv,0,json,counts.kind.hub,4
+p-vector-access-20261011/key-data.csv,0,json,counts.kind.scope,5
+p-vector-access-20261011/key-data.csv,0,json,outcomes.length,0
+p-vector-access-20261011/key-data.csv,0,json,small_rows.length,19
+p-vector-access-20261011/key-data.csv,0,json,small_rows[0].length,4
+p-vector-access-20261011/key-data.csv,0,json,small_rows[0][0],source
+p-vector-access-20261011/key-data.csv,0,json,small_rows[0][1],compiler_pin
+p-vector-access-20261011/key-data.csv,0,json,small_rows[0][2],1
+p-vector-access-20261011/key-data.csv,0,json,small_rows[0][3],fc18c99971aa6d6048ecc85f9146db9e7c187d61
+p-vector-access-20261011/key-data.csv,0,json,small_rows[1].length,4
+p-vector-access-20261011/key-data.csv,0,json,small_rows[1][0],host
+p-vector-access-20261011/key-data.csv,0,json,small_rows[1][1],initial_methods
+p-vector-access-20261011/key-data.csv,0,json,small_rows[1][2],3
+p-vector-access-20261011/key-data.csv,0,json,small_rows[1][3],Started before baseline shared object existed; 9 plugin-load/assertion failures; diagnostic only
+p-vector-access-20261011/key-data.csv,0,json,small_rows[2].length,4
+p-vector-access-20261011/key-data.csv,0,json,small_rows[2][0],host
+p-vector-access-20261011/key-data.csv,0,json,small_rows[2][1],baseline_methods
+p-vector-access-20261011/key-data.csv,0,json,small_rows[2][2],3
+p-vector-access-20261011/key-data.csv,0,json,small_rows[2][3],All 9 cases fail before MC emission: unsupported clobber {xmm0}
+p-vector-access-20261011/key-data.csv,0,json,small_rows[3].length,4
+p-vector-access-20261011/key-data.csv,0,json,small_rows[3][0],host
+p-vector-access-20261011/key-data.csv,0,json,small_rows[3][1],baseline_cases_refused
+p-vector-access-20261011/key-data.csv,0,json,small_rows[3][2],9
+p-vector-access-20261011/key-data.csv,0,json,small_rows[3][3],4 discarded reads; 4 overwritten stores; 1 non-sideeffect read
+p-vector-access-20261011/key-data.csv,0,json,small_rows[4].length,4
+p-vector-access-20261011/key-data.csv,0,json,small_rows[4][0],host
+p-vector-access-20261011/key-data.csv,0,json,small_rows[4][1],candidate_methods
+p-vector-access-20261011/key-data.csv,0,json,small_rows[4][2],3
+p-vector-access-20261011/key-data.csv,0,json,small_rows[4][3],All 9 cases fail before MC emission: unsupported clobber {xmm0}
+p-vector-access-20261011/key-data.csv,0,json,small_rows[5].length,4
+p-vector-access-20261011/key-data.csv,0,json,small_rows[5][0],host
+p-vector-access-20261011/key-data.csv,0,json,small_rows[5][1],candidate_cases_refused
+p-vector-access-20261011/key-data.csv,0,json,small_rows[5][2],9
+p-vector-access-20261011/key-data.csv,0,json,small_rows[5][3],4 discarded reads; 4 overwritten stores; 1 non-sideeffect read
+p-vector-access-20261011/key-data.csv,0,json,small_rows[6].length,4
+p-vector-access-20261011/key-data.csv,0,json,small_rows[6][0],pipeline
+p-vector-access-20261011/key-data.csv,0,json,small_rows[6][1],vector_clobber_first_failures
+p-vector-access-20261011/key-data.csv,0,json,small_rows[6][2],0
+p-vector-access-20261011/key-data.csv,0,json,small_rows[6][3],WK 020934 compiler checkpoint originals; not all sites
+p-vector-access-20261011/key-data.csv,0,json,small_rows[7].length,4
+p-vector-access-20261011/key-data.csv,0,json,small_rows[7][0],pipeline
+p-vector-access-20261011/key-data.csv,0,json,small_rows[7][1],vector_opcode_first_failures
+p-vector-access-20261011/key-data.csv,0,json,small_rows[7][2],0
+p-vector-access-20261011/key-data.csv,0,json,small_rows[7][3],Selected eight opcode forms; WK 020934 originals
+p-vector-access-20261011/key-data.csv,0,json,small_rows[8].length,4
+p-vector-access-20261011/key-data.csv,0,json,small_rows[8][0],pipeline
+p-vector-access-20261011/key-data.csv,0,json,small_rows[8][1],stac_first_failures
+p-vector-access-20261011/key-data.csv,0,json,small_rows[8][2],140
+p-vector-access-20261011/key-data.csv,0,json,small_rows[8][3],WK 020934; all original functions
+p-vector-access-20261011/key-data.csv,0,json,small_rows[9].length,4
+p-vector-access-20261011/key-data.csv,0,json,small_rows[9][0],pipeline
+p-vector-access-20261011/key-data.csv,0,json,small_rows[9][1],stac_core_first_failures
+p-vector-access-20261011/key-data.csv,0,json,small_rows[9][2],1
+p-vector-access-20261011/key-data.csv,0,json,small_rows[9][3],Frozen CORE-222602 membership; _copy_from_user
+p-vector-access-20261011/key-data.csv,0,json,small_rows[10].length,4
+p-vector-access-20261011/key-data.csv,0,json,small_rows[10][0],hub
+p-vector-access-20261011/key-data.csv,0,json,small_rows[10][1],sized_strscpy
+p-vector-access-20261011/key-data.csv,0,json,small_rows[10][2],1
+p-vector-access-20261011/key-data.csv,0,json,small_rows[10][3],WK 020934; compiled; instructions=99; input_ir_hash=d3d1b6ac17b190196b12c1bf85070fe8d462d61d75ee4e13535e1b4e3e5bc18e
+p-vector-access-20261011/key-data.csv,0,json,small_rows[11].length,4
+p-vector-access-20261011/key-data.csv,0,json,small_rows[11][0],hub
+p-vector-access-20261011/key-data.csv,0,json,small_rows[11][1],copy_from_kernel_nofault
+p-vector-access-20261011/key-data.csv,0,json,small_rows[11][2],0
+p-vector-access-20261011/key-data.csv,0,json,small_rows[11][3],WK 020934; function reads incoming state not bound by its caller ABI: unbound.register.8; input_ir_hash=78ca96efcc503d31617a6f18fae9086520f0cecc31f999bd1130f40732b2da94
+p-vector-access-20261011/key-data.csv,0,json,small_rows[12].length,4
+p-vector-access-20261011/key-data.csv,0,json,small_rows[12][0],hub
+p-vector-access-20261011/key-data.csv,0,json,small_rows[12][1],_prb_read_valid
+p-vector-access-20261011/key-data.csv,0,json,small_rows[12][2],0
+p-vector-access-20261011/key-data.csv,0,json,small_rows[12][3],WK 020934; assembly: typed CPU/context storage binding required; input_ir_hash=16e039eef400550c12b55a34380a1da73e0ae06813ffd84c04d660e5688802b6
+p-vector-access-20261011/key-data.csv,0,json,small_rows[13].length,4
+p-vector-access-20261011/key-data.csv,0,json,small_rows[13][0],hub
+p-vector-access-20261011/key-data.csv,0,json,small_rows[13][1],_copy_from_user
+p-vector-access-20261011/key-data.csv,0,json,small_rows[13][2],0
+p-vector-access-20261011/key-data.csv,0,json,small_rows[13][3],WK 020934; opcode=STAC; effect instruction requires its lowering: STAC; input_ir_hash=66ae2aae317c90bbf1d3fce6d751f601bb1df43176d527a8fc6192a1a93a0579
+p-vector-access-20261011/key-data.csv,0,json,small_rows[14].length,4
+p-vector-access-20261011/key-data.csv,0,json,small_rows[14][0],scope
+p-vector-access-20261011/key-data.csv,0,json,small_rows[14][1],new_kvm_runs
+p-vector-access-20261011/key-data.csv,0,json,small_rows[14][2],0
+p-vector-access-20261011/key-data.csv,0,json,small_rows[14][3],Candidate withdrawn; no execution or admission claim
+p-vector-access-20261011/key-data.csv,0,json,small_rows[15].length,4
+p-vector-access-20261011/key-data.csv,0,json,small_rows[15][0],scope
+p-vector-access-20261011/key-data.csv,0,json,small_rows[15][1],original_compile_gain
+p-vector-access-20261011/key-data.csv,0,json,small_rows[15][2],0
+p-vector-access-20261011/key-data.csv,0,json,small_rows[15][3],Candidate withdrawn; no execution or admission claim
+p-vector-access-20261011/key-data.csv,0,json,small_rows[16].length,4
+p-vector-access-20261011/key-data.csv,0,json,small_rows[16][0],scope
+p-vector-access-20261011/key-data.csv,0,json,small_rows[16][1],new_admissions
+p-vector-access-20261011/key-data.csv,0,json,small_rows[16][2],0
+p-vector-access-20261011/key-data.csv,0,json,small_rows[16][3],Candidate withdrawn; no execution or admission claim
+p-vector-access-20261011/key-data.csv,0,json,small_rows[17].length,4
+p-vector-access-20261011/key-data.csv,0,json,small_rows[17][0],scope
+p-vector-access-20261011/key-data.csv,0,json,small_rows[17][1],whole_image_batches
+p-vector-access-20261011/key-data.csv,0,json,small_rows[17][2],0
+p-vector-access-20261011/key-data.csv,0,json,small_rows[17][3],Candidate withdrawn; no execution or admission claim
+p-vector-access-20261011/key-data.csv,0,json,small_rows[18].length,4
+p-vector-access-20261011/key-data.csv,0,json,small_rows[18][0],scope
+p-vector-access-20261011/key-data.csv,0,json,small_rows[18][1],shipped_product_rules
+p-vector-access-20261011/key-data.csv,0,json,small_rows[18][2],0
+p-vector-access-20261011/key-data.csv,0,json,small_rows[18][3],Candidate withdrawn; no execution or admission claim
+p-vector-access-20261011/host-baseline.log,3,observation,text,"FAIL: test_discarded_source_reads_still_access_the_complete_operand (__main__.VectorAccess.test_discarded_source_reads_still_access_the_complete_operand) (body='movdqu (%rdi),%xmm0')"
+p-vector-access-20261011/host-baseline.log,3,field,body,'movdqu
+p-vector-access-20261011/host-baseline.log,11,observation,text,"AssertionError: ' asm ' unexpectedly found in '; ModuleID = \'/tmp/tmp5w53jyxg/input.ll\'\nsource_filename = ""/tmp/tmp5w53jyxg/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @probe(ptr %p) local_unnamed_addr {\n  tail call void asm sideeffect ""movdqu (%rdi),%xmm0"", ""{di},~{xmm0},~{memory},~{flags}""(ptr %p) #0, !ebpfos.asm.mc-refusal !0\n  ret void\n}\n\nattributes #0 = { nounwind }\n\n!0 = !{!"""", !""unsupported clobber {xmm0}"", i32 0}\n'"
+p-vector-access-20261011/host-baseline.log,14,observation,text,"FAIL: test_discarded_source_reads_still_access_the_complete_operand (__main__.VectorAccess.test_discarded_source_reads_still_access_the_complete_operand) (body='vmovdqu (%rdi),%ymm0')"
+p-vector-access-20261011/host-baseline.log,14,field,body,'vmovdqu
+p-vector-access-20261011/host-baseline.log,22,observation,text,"AssertionError: ' asm ' unexpectedly found in '; ModuleID = \'/tmp/tmpz1xkrwkg/input.ll\'\nsource_filename = ""/tmp/tmpz1xkrwkg/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @probe(ptr %p) local_unnamed_addr {\n  tail call void asm sideeffect ""vmovdqu (%rdi),%ymm0"", ""{di},~{xmm0},~{memory},~{flags}""(ptr %p) #0, !ebpfos.asm.mc-refusal !0\n  ret void\n}\n\nattributes #0 = { nounwind }\n\n!0 = !{!"""", !""unsupported clobber {xmm0}"", i32 0}\n'"
+p-vector-access-20261011/host-baseline.log,25,observation,text,"FAIL: test_discarded_source_reads_still_access_the_complete_operand (__main__.VectorAccess.test_discarded_source_reads_still_access_the_complete_operand) (body='movd (%rdi),%xmm0')"
+p-vector-access-20261011/host-baseline.log,25,field,body,'movd
+p-vector-access-20261011/host-baseline.log,33,observation,text,"AssertionError: ' asm ' unexpectedly found in '; ModuleID = \'/tmp/tmp6mj5e7jq/input.ll\'\nsource_filename = ""/tmp/tmp6mj5e7jq/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @probe(ptr %p) local_unnamed_addr {\n  tail call void asm sideeffect ""movd (%rdi),%xmm0"", ""{di},~{xmm0},~{memory},~{flags}""(ptr %p) #0, !ebpfos.asm.mc-refusal !0\n  ret void\n}\n\nattributes #0 = { nounwind }\n\n!0 = !{!"""", !""unsupported clobber {xmm0}"", i32 0}\n'"
+p-vector-access-20261011/host-baseline.log,36,observation,text,"FAIL: test_discarded_source_reads_still_access_the_complete_operand (__main__.VectorAccess.test_discarded_source_reads_still_access_the_complete_operand) (body='vpmovzxbd (%rdi),%ymm0')"
+p-vector-access-20261011/host-baseline.log,36,field,body,'vpmovzxbd
+p-vector-access-20261011/host-baseline.log,44,observation,text,"AssertionError: ' asm ' unexpectedly found in '; ModuleID = \'/tmp/tmpuwzia8iy/input.ll\'\nsource_filename = ""/tmp/tmpuwzia8iy/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @probe(ptr %p) local_unnamed_addr {\n  tail call void asm sideeffect ""vpmovzxbd (%rdi),%ymm0"", ""{di},~{xmm0},~{memory},~{flags}""(ptr %p) #0, !ebpfos.asm.mc-refusal !0\n  ret void\n}\n\nattributes #0 = { nounwind }\n\n!0 = !{!"""", !""unsupported clobber {xmm0}"", i32 0}\n'"
+p-vector-access-20261011/host-baseline.log,47,observation,text,FAIL: test_non_sideeffect_unused_reads_remain_optimizable (__main__.VectorAccess.test_non_sideeffect_unused_reads_remain_optimizable)
+p-vector-access-20261011/host-baseline.log,55,observation,text,"AssertionError: ' asm ' unexpectedly found in '; ModuleID = \'/tmp/tmpq6o1lmnw/input.ll\'\nsource_filename = ""/tmp/tmpq6o1lmnw/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @probe(ptr %p) local_unnamed_addr {\n  tail call void asm ""movdqu (%rdi),%xmm0"", ""{di},~{xmm0},~{memory},~{flags}""(ptr %p) #0, !ebpfos.asm.mc-refusal !0\n  ret void\n}\n\nattributes #0 = { nounwind }\n\n!0 = !{!"""", !""unsupported clobber {xmm0}"", i32 0}\n'"
+p-vector-access-20261011/host-baseline.log,58,observation,text,FAIL: test_overwritten_stores_keep_both_source_writes (__main__.VectorAccess.test_overwritten_stores_keep_both_source_writes) (move='movdqu')
+p-vector-access-20261011/host-baseline.log,58,field,move,'movdqu')
+p-vector-access-20261011/host-baseline.log,66,observation,text,"AssertionError: ' asm ' unexpectedly found in '; ModuleID = \'/tmp/tmpi738imy6/input.ll\'\nsource_filename = ""/tmp/tmpi738imy6/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @probe(ptr %p) local_unnamed_addr {\n  tail call void asm sideeffect ""pxor %xmm0,%xmm0;movdqu %xmm0,(%rdi);movdqu %xmm0,(%rdi)"", ""{di},~{xmm0},~{memory},~{flags}""(ptr %p) #0, !ebpfos.asm.mc-refusal !0\n  ret void\n}\n\nattributes #0 = { nounwind }\n\n!0 = !{!"""", !""unsupported clobber {xmm0}"", i32 0}\n'"
+p-vector-access-20261011/host-baseline.log,69,observation,text,FAIL: test_overwritten_stores_keep_both_source_writes (__main__.VectorAccess.test_overwritten_stores_keep_both_source_writes) (move='vmovdqu')
+p-vector-access-20261011/host-baseline.log,69,field,move,'vmovdqu')
+p-vector-access-20261011/host-baseline.log,77,observation,text,"AssertionError: ' asm ' unexpectedly found in '; ModuleID = \'/tmp/tmp2xoaeva0/input.ll\'\nsource_filename = ""/tmp/tmp2xoaeva0/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @probe(ptr %p) local_unnamed_addr {\n  tail call void asm sideeffect ""vpxor %xmm0,%xmm0,%xmm0;vmovdqu %xmm0,(%rdi);vmovdqu %xmm0,(%rdi)"", ""{di},~{xmm0},~{memory},~{flags}""(ptr %p) #0, !ebpfos.asm.mc-refusal !0\n  ret void\n}\n\nattributes #0 = { nounwind }\n\n!0 = !{!"""", !""unsupported clobber {xmm0}"", i32 0}\n'"
+p-vector-access-20261011/host-baseline.log,80,observation,text,FAIL: test_overwritten_stores_keep_both_source_writes (__main__.VectorAccess.test_overwritten_stores_keep_both_source_writes) (move='movq')
+p-vector-access-20261011/host-baseline.log,80,field,move,'movq')
+p-vector-access-20261011/host-baseline.log,88,observation,text,"AssertionError: ' asm ' unexpectedly found in '; ModuleID = \'/tmp/tmpdhdu0qcw/input.ll\'\nsource_filename = ""/tmp/tmpdhdu0qcw/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @probe(ptr %p) local_unnamed_addr {\n  tail call void asm sideeffect ""pxor %xmm0,%xmm0;movq %xmm0,(%rdi);movq %xmm0,(%rdi)"", ""{di},~{xmm0},~{memory},~{flags}""(ptr %p) #0, !ebpfos.asm.mc-refusal !0\n  ret void\n}\n\nattributes #0 = { nounwind }\n\n!0 = !{!"""", !""unsupported clobber {xmm0}"", i32 0}\n'"
+p-vector-access-20261011/host-baseline.log,91,observation,text,FAIL: test_overwritten_stores_keep_both_source_writes (__main__.VectorAccess.test_overwritten_stores_keep_both_source_writes) (move='vmovq')
+p-vector-access-20261011/host-baseline.log,91,field,move,'vmovq')
+p-vector-access-20261011/host-baseline.log,99,observation,text,"AssertionError: ' asm ' unexpectedly found in '; ModuleID = \'/tmp/tmpk9htibg8/input.ll\'\nsource_filename = ""/tmp/tmpk9htibg8/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @probe(ptr %p) local_unnamed_addr {\n  tail call void asm sideeffect ""vpxor %xmm0,%xmm0,%xmm0;vmovq %xmm0,(%rdi);vmovq %xmm0,(%rdi)"", ""{di},~{xmm0},~{memory},~{flags}""(ptr %p) #0, !ebpfos.asm.mc-refusal !0\n  ret void\n}\n\nattributes #0 = { nounwind }\n\n!0 = !{!"""", !""unsupported clobber {xmm0}"", i32 0}\n'"
+p-vector-access-20261011/host-baseline.log,102,observation,text,Ran 3 tests in 0.720s
+p-vector-access-20261011/host-baseline.log,104,observation,text,FAILED (failures=9)
+p-vector-access-20261011/host-baseline.log,104,field,failures,9)
+p-vector-access-20261011/toolchain.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+p-vector-access-20261011.tar.gz:artifact-counts,0,json,regular_files,20
+p-vector-access-20261011.tar.gz:artifact-counts,0,json,member_bytes,18762095
+p-vector-access-20261011.tar.gz:artifact-counts,0,json,extensions..h,2
+p-vector-access-20261011.tar.gz:artifact-counts,0,json,extensions..py,2
+p-vector-access-20261011.tar.gz:artifact-counts,0,json,extensions..patch,1
+p-vector-access-20261011.tar.gz:artifact-counts,0,json,extensions..json,1
+p-vector-access-20261011.tar.gz:artifact-counts,0,json,extensions..txt,4
+p-vector-access-20261011.tar.gz:artifact-counts,0,json,extensions..log,5
+p-vector-access-20261011.tar.gz:artifact-counts,0,json,extensions..c,1
+p-vector-access-20261011.tar.gz:artifact-counts,0,json,extensions..csv,1
+p-vector-access-20261011.tar.gz:artifact-counts,0,json,extensions..tar,1
+p-vector-access-20261011.tar.gz:artifact-counts,0,json,extensions..so,2
+p-vector-access-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,2

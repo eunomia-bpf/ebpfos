@@ -1,0 +1,80 @@
+member,line_in_preview,record,key,value
+v-memory-call-abi-20261011/subprograms-build.json,0,json,argv.length,18
+v-memory-call-abi-20261011/subprograms-build.json,0,json,argv[0],clang++-18
+v-memory-call-abi-20261011/subprograms-build.json,0,json,argv[1],-O2
+v-memory-call-abi-20261011/subprograms-build.json,0,json,argv[2],-fPIC
+v-memory-call-abi-20261011/subprograms-build.json,0,json,argv[3],-shared
+v-memory-call-abi-20261011/subprograms-build.json,0,json,argv[4],-I/usr/lib/llvm-18/include
+v-memory-call-abi-20261011/subprograms-build.json,0,json,argv[5],-std=c++17
+v-memory-call-abi-20261011/subprograms-build.json,0,json,argv[6],-fno-exceptions
+v-memory-call-abi-20261011/subprograms-build.json,0,json,argv[7],-funwind-tables
+v-memory-call-abi-20261011/subprograms-build.json,0,json,argv[8],-D_GNU_SOURCE
+v-memory-call-abi-20261011/subprograms-build.json,0,json,argv[9],-D__STDC_CONSTANT_MACROS
+v-memory-call-abi-20261011/subprograms-build.json,0,json,argv[10],-D__STDC_FORMAT_MACROS
+v-memory-call-abi-20261011/subprograms-build.json,0,json,argv[11],-D__STDC_LIMIT_MACROS
+v-memory-call-abi-20261011/subprograms-build.json,0,json,argv[12],-L/usr/lib/llvm-18/lib
+v-memory-call-abi-20261011/subprograms-build.json,0,json,argv[13],-lLLVM-18
+v-memory-call-abi-20261011/subprograms-build.json,0,json,argv[14],-std=c++17
+v-memory-call-abi-20261011/subprograms-build.json,0,json,argv[15],.build/v-memory-call-abi-20261011/compiler/tools/componentizer/component_link/subprograms.cpp
+v-memory-call-abi-20261011/subprograms-build.json,0,json,argv[16],-o
+v-memory-call-abi-20261011/subprograms-build.json,0,json,argv[17],.build/v-memory-call-abi-20261011/subprograms.so
+v-memory-call-abi-20261011/subprograms-build.json,0,json,rc,0
+v-memory-call-abi-20261011/units-build.json,0,json,argv.length,24
+v-memory-call-abi-20261011/units-build.json,0,json,argv[0],clang++-18
+v-memory-call-abi-20261011/units-build.json,0,json,argv[1],-O2
+v-memory-call-abi-20261011/units-build.json,0,json,argv[2],-I/usr/lib/llvm-18/include
+v-memory-call-abi-20261011/units-build.json,0,json,argv[3],-std=c++17
+v-memory-call-abi-20261011/units-build.json,0,json,argv[4],-fno-exceptions
+v-memory-call-abi-20261011/units-build.json,0,json,argv[5],-funwind-tables
+v-memory-call-abi-20261011/units-build.json,0,json,argv[6],-D_GNU_SOURCE
+v-memory-call-abi-20261011/units-build.json,0,json,argv[7],-D__STDC_CONSTANT_MACROS
+v-memory-call-abi-20261011/units-build.json,0,json,argv[8],-D__STDC_FORMAT_MACROS
+v-memory-call-abi-20261011/units-build.json,0,json,argv[9],-D__STDC_LIMIT_MACROS
+v-memory-call-abi-20261011/units-build.json,0,json,argv[10],-L/usr/lib/llvm-18/lib
+v-memory-call-abi-20261011/units-build.json,0,json,argv[11],-lLLVM-18
+v-memory-call-abi-20261011/units-build.json,0,json,argv[12],-std=c++17
+v-memory-call-abi-20261011/units-build.json,0,json,argv[13],-I
+v-memory-call-abi-20261011/units-build.json,0,json,argv[14],kernel/tools/lib
+v-memory-call-abi-20261011/units-build.json,0,json,argv[15],-I
+v-memory-call-abi-20261011/units-build.json,0,json,argv[16],kernel/tools/include
+v-memory-call-abi-20261011/units-build.json,0,json,argv[17],.build/v-memory-call-abi-20261011/compiler/tools/componentizer/whole_kernel/batch_units.cpp
+v-memory-call-abi-20261011/units-build.json,0,json,argv[18],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-memory-call-abi-20261011/units-build.json,0,json,argv[19],-lelf
+v-memory-call-abi-20261011/units-build.json,0,json,argv[20],-lz
+v-memory-call-abi-20261011/units-build.json,0,json,argv[21],-lzstd
+v-memory-call-abi-20261011/units-build.json,0,json,argv[22],-o
+v-memory-call-abi-20261011/units-build.json,0,json,argv[23],.build/v-memory-call-abi-20261011/units
+v-memory-call-abi-20261011/units-build.json,0,json,rc,0
+v-memory-call-abi-20261011/units-build.json,0,json,base,3f715b07e28874f04d78468dc6e7085d51f83336
+v-memory-call-abi-20261011/aggregate-regression-check.json,0,json,argv.length,4
+v-memory-call-abi-20261011/aggregate-regression-check.json,0,json,argv[0],python3
+v-memory-call-abi-20261011/aggregate-regression-check.json,0,json,argv[1],tools/componentizer/component_link/test_register_results.py
+v-memory-call-abi-20261011/aggregate-regression-check.json,0,json,argv[2],--plugin
+v-memory-call-abi-20261011/aggregate-regression-check.json,0,json,argv[3],.build/v-memory-call-abi-20261011/subprograms.so
+v-memory-call-abi-20261011/aggregate-regression-check.json,0,json,rc,0
+v-memory-call-abi-20261011/aggregate-regression-check.log,20,repeated_observation,occurrences,9
+v-memory-call-abi-20261011/aggregate-regression-check.log,20,repeated_observation,last_source_line,28
+v-memory-call-abi-20261011/aggregate-regression-check.log,1,observation,text,local PASS
+v-memory-call-abi-20261011/aggregate-regression-check.log,2,observation,text,public PASS
+v-memory-call-abi-20261011/aggregate-regression-check.log,3,observation,text,bound_public PASS
+v-memory-call-abi-20261011/aggregate-regression-check.log,4,observation,text,bound_public_noinline PASS
+v-memory-call-abi-20261011/aggregate-regression-check.log,5,observation,text,weak_public PASS
+v-memory-call-abi-20261011/aggregate-regression-check.log,6,observation,text,bound_public_escaped PASS
+v-memory-call-abi-20261011/aggregate-regression-check.log,7,observation,text,noinline PASS
+v-memory-call-abi-20261011/aggregate-regression-check.log,8,observation,text,optnone PASS
+v-memory-call-abi-20261011/aggregate-regression-check.log,9,observation,text,public_noinline PASS
+v-memory-call-abi-20261011/aggregate-regression-check.log,10,observation,text,escaped PASS
+v-memory-call-abi-20261011/aggregate-regression-check.log,11,observation,text,self_recursive PASS
+v-memory-call-abi-20261011/aggregate-regression-check.log,12,observation,text,mutual_recursive PASS
+v-memory-call-abi-20261011/aggregate-regression-check.log,13,observation,text,unresolved PASS
+v-memory-call-abi-20261011/aggregate-regression-check.log,14,observation,text,indirect PASS
+v-memory-call-abi-20261011/aggregate-regression-check.log,15,observation,text,compiled_callee PASS
+v-memory-call-abi-20261011/aggregate-regression-check.log,16,observation,text,source_effect PASS
+v-memory-call-abi-20261011/aggregate-regression-check.log,17,observation,text,bound_public_effect PASS
+v-memory-call-abi-20261011/aggregate-regression-check.log,18,observation,text,musttail PASS
+v-memory-call-abi-20261011/aggregate-regression-check.log,19,observation,text,native_semantics_1024 PASS
+v-memory-call-abi-20261011/aggregate-regression-check.log,20,observation,text,REGISTER_RESULT_INLINE pair
+v-memory-call-abi-20261011:artifact-counts,0,json,regular_files,6
+v-memory-call-abi-20261011:artifact-counts,0,json,member_bytes,2150
+v-memory-call-abi-20261011:artifact-counts,0,json,extensions..log,3
+v-memory-call-abi-20261011:artifact-counts,0,json,extensions..json,3
