@@ -1,10 +1,16 @@
 # Assembly batch
 
-[Unsigned MUL rule/CSV](unsigned-multiply-20261011.md): core `__const_udelay`
-newly compiles to 20 instructions; its focused load stops at missing callee
-BTF, with zero original admissions claimed. All 1,024 separate native/eBPF
-KVM pairs match across eight width/form combinations. Matching all-120
-coverage remains 35 lifted / 47 aliases / 38 unavailable; WK credit pending.
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| [P: MC unsigned MUL8/16/32/64, register and memory](unsigned-multiply-20261011.md) | 0 original admissions; `__const_udelay` newly compiles to 20 instructions. Focused load stops at missing dispatcher BTF; containing WK run pending | 1,024/1,024 separate-native/eBPF KVM pairs; five host flag controls pass |
+| [V: share late register outputs with memory-input addresses](../v-verifier/LATE-OUTPUT-ABI-20261011.md) | No original admission claimed; `copy_from_kernel_nofault` newly compiles to 89 BPF slots. Containing WK run pending | 8,192/8,192 separate-native/eBPF KVM pairs across four bounded load widths; arbitrary-address faults untested |
+
+Matching all-120 coverage remains **35 lifted / 47 aliases / 38 unavailable**.
+`sized_strscpy` compiles to 99 slots; its WK verdict remains pending.
+`_prb_read_valid` compiles to 205 slots, but linked preparation stops at a
+GS-relative `MOV32rm` (U owns per-CPU semantics). `_copy_from_user` still needs
+the STAC/user-fault execution context. Frozen WK `175901` predates both table
+repairs; its old failures cannot measure their effect.
 
 [Completed repaired-image WK results/CSV](wk-readback-145603-20261011.md):
 **17,625 compiled / 2,978 admitted / 2,753 closure-complete**. The existing
