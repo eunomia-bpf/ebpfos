@@ -14,6 +14,10 @@ entry/caller invariants justify it. BTF walks preserve user/per-CPU address spac
 and global calls reject mismatched spaces, including untrusted contracts.
 Global entry states retain user/per-CPU formal restrictions; an RCU-qualified
 formal is refused until its independent global lifetime is modeled.
+An independently checked writable global also refuses caller reference,
+RCU, allocation or non-owning lifetime facts that its ordinary entry contract
+would erase. Untrusted read-only arguments can borrow without granting stores;
+modeled transfer across writable globals remains unresolved.
 Non-null memory arguments reject both
 literal NULL and nullable pointer states at each call. L1 checks the active
 function's exact IR write set, including inlined writes (`func_info_idx`), not a union of globals'
@@ -80,6 +84,7 @@ independent global contracts are checked. Negative programs are never executed.
 | Qualified pointer passed to ordinary untrusted global | Reject, 7: `arg#0 has incompatible address space`; walk-only repair still admitted, never executed |
 | Primitive/void pointee read or call across user/per-CPU spaces | Six unsafe admissions before repair, never executed; all nine qualified cases now reject (`access user/percpu memory` / `arg#0 has incompatible address space`), four ordinary reads/calls still admit ([control/CSVs](../../experiments/u-imports/qualified-primitives-20261011.md)); canonical-config native tags reproduce/pass the same 15 cases without a fixture ([messages](../../experiments/u-imports/canonical-qualification-20261011.md)) |
 | Correctly qualified global formal receiving an ordinary pointer | 24 unsafe admissions, never executed; L1 9613b4be0 rejects wrong spaces / unmodeled RCU formals. Matching per-CPU pass admits, direct template read rejects; eight ordinary contracts remain ([34 cases/messages and differential](../../experiments/u-imports/qualified-arguments-20261011.md)) |
+| Live RCU / acquired reference passed through a trusted global writer | L1 9613b4be0 incorrectly admits publication into ordinary `task_struct.last_wakee`, while direct stores reject; never executed. L1 abcf8e9b6 rejects both calls: `arg#1 modeled lifetime cannot be erased at global call`. Two untrusted read-only borrows still admit ([cases/messages and separate-native differential](../../experiments/u-imports/qualified-arguments-20261011.md)) |
 | Original per-CPU template alias / same object after CPU selection | Reject, 2 / admit, 7; actual linker section preserves alias address space ([20-case matrix and production replay](../../experiments/u-imports/qualified-loads-20261011.md)) |
 | Loaded pointer into global `task_prio` | Untrusted contract admits, 9; trusted rejects, 3 after conservative nullable reload |
 | Canonical LRU, includes list add/del | Reject, 29: `R1 invalid mem access 'ptr_or_null_'` |

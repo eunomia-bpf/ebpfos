@@ -63,6 +63,22 @@ modeled. The same-config GCC pair has nine admits/25 rejects, including a
 matching actual per-CPU pass and rejected direct read. The ordinary canonical
 atomic differential matches separately; qualified/invalid execution and
 whole-image gain remain unclaimed. No annotation or read promotion is added.
+The canonical Clang production replay also passes all 34 argument and 15
+primitive-field cases, with a separate-native atomic differential.
+
+The same control then finds lifetime loss at that boundary: direct live RCU
+and acquired-reference publication into ordinary `task_struct.last_wakee`
+rejects, but a trusted global writer admits both because independent entry
+verification erases `MEM_RCU`/reference identity. Neither unsafe program executes.
+L1 `abcf8e9b6` refuses that erasure for writable contracts; two read-only
+untrusted borrows retain admission. GCC #29 checks six cases and the 34-case
+argument matrix, then matches the separate-native atomic differential.
+Initial `group_leader`/`parent` destinations were RCU-protected and therefore
+valid calibration admissions, not counterexamples. Two early read-only controls
+stopped before verification with EINVAL: zero authority count requires a zero
+authority pointer too. Their raw attempts remain distinct from the corrected
+six-case control. Source field qualifiers and a real verifier log must determine
+what a verdict establishes; load failure alone cannot establish the rule.
 
 The [October 11 `is_x86_event` regression diagnosis/CSV](../../experiments/v-verifier/X86-EVENT-REGRESSION-20261011.md)
 reads WK's saved `0326` KVM checkpoint. An unchanged source unit moves from
