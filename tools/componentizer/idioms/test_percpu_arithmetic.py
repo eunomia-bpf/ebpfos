@@ -7,8 +7,11 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--plugin',type=Path,required=True);p.add_argument('--btf',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  cases=[]
  for width in (32,64):
-  for op in ('inc','dec','add','sub'):
+  for op in ('inc','dec','add','sub','and','or','xor'):
    cases.append((f'{op}{width}',width,op,'',None,'r',1))
+ for width in (8,16):
+  for op in ('and','or','xor'):
+   cases.append((f'{op}{width}',width,op,'',None,'q' if width==8 else 'r',1))
  cases += [('zero',32,'dec','z',None,'r',1),('sign',64,'dec','s',None,'r',1),
            ('wide_re',64,'add','',None,'re',1),('wide_e',64,'add','',None,'e',0),
            ('lock',64,'add','',None,'r',0),('fs',64,'inc','',None,'r',0),
@@ -16,17 +19,25 @@ def main():
            ('boolean_index',64,'add','','!!amount','re',1),
            ('source_select',64,'add','','amount ? 7 : 1','re',1),
            ('unchecked_index',64,'add','','amount','re',0)]
+ cases += [('logical_zero',32,'xor','z',None,'r',1),
+           ('logical_sign',64,'or','s',None,'r',1),
+           ('logical_immediate',64,'and','',None,'e',1),
+           ('logical_carry',64,'and','c',None,'r',0),
+           ('literal_and8',8,'and','',None,'q',1),
+           ('literal_and16',16,'and','',None,'r',1)]
  rows=[]
  for name,width,op,flag,index,constraint,expected in cases:
-  integer='unsigned' if width==32 else 'unsigned long';expr='kernel_cpustat.cpustat['+(index or '0')+']'
-  if width==32:expr='*(unsigned *)&'+expr
-  memory=expr;opcode=op+('l' if width==32 else 'q');operand='%1,' if op in ('add','sub') else ''
+  integer={8:'unsigned char',16:'unsigned short',32:'unsigned',64:'unsigned long'}[width];expr='kernel_cpustat.cpustat['+(index or '0')+']'
+  if width<64:expr='*('+integer+' *)&'+expr
+  memory=expr;opcode=op+{8:'b',16:'w',32:'l',64:'q'}[width];operand='%1,' if op in ('add','sub','and','or','xor') else ''
   asm=opcode+' '+operand+'%%'+('fs' if name=='fs' else 'gs')+':%0'
   if name=='lock':asm='lock '+asm
   if name=='two_instructions':asm+='; '+opcode+' %%gs:%0'
-  inputs=f':"{constraint}"(({integer})'+('0x80000000UL' if name.startswith('wide_') else 'amount')+')' if operand else ':'
+  inputs=f':"{constraint}"(({integer})'+('0x80000000UL' if name.startswith('wide_') else '-2147483648' if name=='logical_immediate' else 'amount')+')' if operand else ':'
+  if name.startswith('literal_'):
+   asm=asm.replace('%1,','$'+str(-128 if width==8 else -32768)+',');inputs=':'
   if flag:
-   # A condition output shifts the binary input; these flag cases are unary.
+   if operand:asm=asm.replace('%1,','%2,')
    outputs=f'"=m"({memory}),"=@cc{flag}"(answer)'
   else:outputs=f'"=m"({memory})'
   source=('typedef unsigned long long __u64; typedef __u64 u64;\n'

@@ -1,0 +1,4 @@
+function,stage,diagnostic,raw,admitted
+store_test,compiled,independent global checked; executed in source differential,results/u-percpu-logical-20261011/final,1
+raise_ktimers_thread,compiled,"{""errno"": 2, ""global_functions"": 0, ""load_instructions"": 0, ""rc"": -2, ""stage"": ""open""}; libbpf: failed to find BTF for extern '__do_trace_softirq_raise' [5] section: -2",results/u-percpu-logical-20261011/final,unmeasured
+hrtimer_run_queues,compiled,"{""errno"": 2, ""global_functions"": 0, ""load_instructions"": 0, ""rc"": -2, ""stage"": ""open""}; libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave': -2",results/u-percpu-logical-20261011/final,unmeasured

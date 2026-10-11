@@ -40,41 +40,48 @@ inline bool lowerGsLocalArithmetic(CallBase &call) {
       if (constraint.isIndirect && constraint.Codes.size() == 1 && constraint.Codes[0] == "m") {
         auto *type = call.getParamElementType(argument);
         if (!value->getType()->isPointerTy() || !type ||
-            (!type->isIntegerTy(32) && !type->isIntegerTy(64)) ||
+            (!type->isIntegerTy(8) && !type->isIntegerTy(16) &&
+             !type->isIntegerTy(32) && !type->isIntegerTy(64)) ||
             (memory && memory->stripPointerCasts() != value->stripPointerCasts()) ||
             (bits && bits != type->getIntegerBitWidth())) return false;
         memory = value; bits = type->getIntegerBitWidth(); operand.text = "(%r11)";
       } else {
         bool immediate = constraint.Codes.size() == 1 &&
             (constraint.Codes[0] == "i" || constraint.Codes[0] == "e");
-        bool reg = constraint.Codes.size() == 1 && constraint.Codes[0] == "r";
+        auto registerCode = [&](StringRef code) { return code == "r" || (bits == 8 && code == "q"); };
+        bool reg = constraint.Codes.size() == 1 && registerCode(constraint.Codes[0]);
         bool either = constraint.Codes.size() == 2 &&
-            ((constraint.Codes[0] == "r" && (constraint.Codes[1] == "i" || constraint.Codes[1] == "e")) ||
-             ((constraint.Codes[0] == "i" || constraint.Codes[0] == "e") && constraint.Codes[1] == "r"));
+            ((registerCode(constraint.Codes[0]) && (constraint.Codes[1] == "i" || constraint.Codes[1] == "e")) ||
+             ((constraint.Codes[0] == "i" || constraint.Codes[0] == "e") && registerCode(constraint.Codes[1])));
         if (constraint.Type != InlineAsm::isInput || constraint.isIndirect || amount ||
             (!immediate && !reg && !either) || !value->getType()->isIntegerTy() ||
-            (value->getType()->getIntegerBitWidth() != 32 && value->getType()->getIntegerBitWidth() != 64)) return false;
+            (value->getType()->getIntegerBitWidth() < bits ||
+             value->getType()->getIntegerBitWidth() > 64)) return false;
         amount = value;
         if (immediate || (either && isa<ConstantInt>(value))) {
           auto *integer = dyn_cast<ConstantInt>(value); if (!integer) return false;
           bool signed32=llvm::is_contained(constraint.Codes,std::string("e"));
           if (signed32 && !integer->getValue().isSignedIntN(32)) {
             if (!either)return false;
-            operand.text=value->getType()->isIntegerTy(32) ? "%r12d" : "%r12";
+            operand.reg="R12";
+            operand.text=asm_lifter::registerText(12,value->getType()->getIntegerBitWidth());
           } else
           operand.text = "$" + std::to_string(integer->getSExtValue());
-        } else operand.text = value->getType()->isIntegerTy(32) ? "%r12d" : "%r12";
+        } else {
+          operand.reg="R12";
+          operand.text=asm_lifter::registerText(12,value->getType()->getIntegerBitWidth());
+        }
       }
       ++argument;
     }
     operands.push_back(std::move(operand));
   }
   if (!memory || argument != call.arg_size() ||
-      (amount && !amount->getType()->isIntegerTy(bits)) ||
+      (amount && amount->getType()->getIntegerBitWidth() < bits) ||
       (call.getType()->isVoidTy() != (!sign && !zero))) return false;
   std::vector<asm_lifter::BoundOperand> bound(operands.begin(), operands.end());
   std::string expanded;
-  if (!asm_lifter::expand(assembly->getAsmString(), bound, expanded)) return false;
+  if (!asm_lifter::expand(assembly->getAsmString(), bound, expanded, true)) return false;
   SmallVector<MCInst, 2> instructions;
   std::unique_ptr<MCRegisterInfo> registers;
   std::unique_ptr<MCInstrInfo> info;
@@ -87,9 +94,16 @@ inline bool lowerGsLocalArithmetic(CallBase &call) {
       name == (bits == 32 ? "ADD32mi" : "ADD64mi32");
   bool sub = name == "SUB" + width + "mr" || name == "SUB" + width + "mi8" ||
       name == (bits == 32 ? "SUB32mi" : "SUB64mi32");
-  if (instruction.getFlags() || !(inc || dec || add || sub) ||
-      (amount && !(add || sub)) ||
-      instruction.getNumOperands() != (add || sub ? 6u : 5u)) return false;
+  auto logical = [&](StringRef opcode) {
+    return name == opcode.str() + width + "mr" || name == opcode.str() + width + "mi8" ||
+        name == opcode.str() + width + (bits == 64 ? "mi32" : "mi");
+  };
+  bool bitAnd = logical("AND"), bitOr = logical("OR"), bitXor = logical("XOR");
+  bool binary = add || sub || bitAnd || bitOr || bitXor;
+  if (instruction.getFlags() || !(inc || dec || binary) ||
+      (bits < 32 && !(bitAnd || bitOr || bitXor)) ||
+      (amount && !binary) ||
+      instruction.getNumOperands() != (binary ? 6u : 5u)) return false;
   auto reg = [&](unsigned index, StringRef expected) {
     const auto &part = instruction.getOperand(index);
     return part.isReg() && part.getReg() && StringRef(registers->getName(part.getReg())) == expected;
@@ -97,21 +111,22 @@ inline bool lowerGsLocalArithmetic(CallBase &call) {
   if (!reg(0,"R11") || !instruction.getOperand(1).isImm() || instruction.getOperand(1).getImm()!=1 ||
       !instruction.getOperand(2).isReg() || instruction.getOperand(2).getReg() ||
       !instruction.getOperand(3).isImm() || instruction.getOperand(3).getImm() || !reg(4,"GS")) return false;
-  if (!amount && (add || sub)) {
+  if (!amount && binary) {
     const auto &encoded=instruction.getOperand(5);
     if (!encoded.isImm() || (bits==64 && !isInt<32>(encoded.getImm())))return false;
     amount=ConstantInt::get(Type::getIntNTy(call.getContext(),bits),encoded.getImm());
   }
   if (amount) {
     const auto &encoded = instruction.getOperand(5);
-    if (encoded.isReg()) { if (!reg(5,bits==32 ? "R12D" : "R12")) return false; }
+    if (encoded.isReg()) { if (!reg(5,bits==8 ? "R12B" : bits==16 ? "R12W" : bits==32 ? "R12D" : "R12")) return false; }
     else if (!encoded.isImm() || !isa<ConstantInt>(amount) ||
-        APInt(bits,encoded.getImm()) != cast<ConstantInt>(amount)->getValue()) return false;
+        APInt(bits,encoded.getImm()) != cast<ConstantInt>(amount)->getValue().sextOrTrunc(bits)) return false;
   }
   if (getKnownAlignment(memory,call.getModule()->getDataLayout(),&call).value() < bits/8) return false;
   IRBuilder<> builder(&call); builder.SetCurrentDebugLocation(call.getDebugLoc());
   auto *result=cpuNativeArithmetic(cast<CallInst>(call),memory,bits,
-      amount ? amount : builder.getIntN(bits,1),inc ? "inc" : dec ? "dec" : add ? "add" : "sub",
+      amount ? amount : builder.getIntN(bits,1),inc ? "inc" : dec ? "dec" : add ? "add" :
+      sub ? "sub" : bitAnd ? "and" : bitOr ? "or" : "xor",
       zero ? 1 : sign ? 2 : 0);
   if (!result)return false;
   if (sign || zero) {

@@ -15,7 +15,7 @@ unsigned long this_cpu_off __attribute__((section(".data..percpu")));
 #endif
 
 __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
-#if defined(REGISTER_STORE_CONTROL) || defined(LOCKED_BITS_CONTROL) || defined(ARITHMETIC_CONTROL)
+#if defined(REGISTER_STORE_CONTROL) || defined(LOCKED_BITS_CONTROL) || defined(ARITHMETIC_CONTROL) || defined(LOGICAL_CONTROL)
   // The diagnostic interface accepts NULL; the source performs its check.
   if (!io) return 0;
 #endif
@@ -42,7 +42,22 @@ __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
   selected->word=io->input.word;
   selected->full=io->input.full;
   selected->after=io->input.after;
-#ifdef ARITHMETIC_CONTROL
+#ifdef LOGICAL_CONTROL
+  unsigned char zero,sign,byteZero,halfSign;
+  unsigned long amount=io->input.before ^ io->input.full;
+  asm volatile("orb %b1,%%gs:%0":"=m"(ebpfos_percpu_store_sample.byte):"q"((unsigned)amount),"m"(ebpfos_percpu_store_sample.byte));
+  asm volatile("andb $-128,%%gs:%0":"=m"(ebpfos_percpu_store_sample.byte):"m"(ebpfos_percpu_store_sample.byte));
+  asm volatile("xorb %b2,%%gs:%0":"=m"(ebpfos_percpu_store_sample.byte),"=@ccz"(byteZero):"q"((unsigned)amount),"m"(ebpfos_percpu_store_sample.byte));
+  asm volatile("orw %w1,%%gs:%0":"=m"(ebpfos_percpu_store_sample.half):"r"((unsigned)amount),"m"(ebpfos_percpu_store_sample.half));
+  asm volatile("andw $-32768,%%gs:%0":"=m"(ebpfos_percpu_store_sample.half):"m"(ebpfos_percpu_store_sample.half));
+  asm volatile("xorw %w2,%%gs:%0":"=m"(ebpfos_percpu_store_sample.half),"=@ccs"(halfSign):"r"((unsigned)amount),"m"(ebpfos_percpu_store_sample.half));
+  asm volatile("orl %1,%%gs:%0":"=m"(ebpfos_percpu_store_sample.word):"re"((unsigned)amount),"m"(ebpfos_percpu_store_sample.word));
+  asm volatile("andl $-2147483648,%%gs:%0":"=m"(ebpfos_percpu_store_sample.word):"m"(ebpfos_percpu_store_sample.word));
+  asm volatile("xorl %2,%%gs:%0":"=m"(ebpfos_percpu_store_sample.word),"=@ccz"(zero):"r"((unsigned)amount),"m"(ebpfos_percpu_store_sample.word));
+  asm volatile("orq %1,%%gs:%0":"=m"(ebpfos_percpu_store_sample.full):"re"(amount),"m"(ebpfos_percpu_store_sample.full));
+  asm volatile("andq $-2147483648,%%gs:%0":"=m"(ebpfos_percpu_store_sample.full):"m"(ebpfos_percpu_store_sample.full));
+  asm volatile("xorq %2,%%gs:%0":"=m"(ebpfos_percpu_store_sample.full),"=@ccs"(sign):"r"(amount),"m"(ebpfos_percpu_store_sample.full));
+#elif defined(ARITHMETIC_CONTROL)
   unsigned char zero,sign;
   unsigned long amount=io->input.before ^ io->input.full;
   asm volatile("addl %1,%%gs:%0":"=m"(ebpfos_percpu_store_sample.word):"re"((unsigned)amount),"m"(ebpfos_percpu_store_sample.word));
@@ -73,7 +88,9 @@ __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
   io->output.word=observe->word;
   io->output.full=observe->full;
   io->output.after=observe->after;
-#ifdef ARITHMETIC_CONTROL
+#ifdef LOGICAL_CONTROL
+  return io->output.word ^ (zero | (unsigned)sign<<1 | (unsigned)byteZero<<2 | (unsigned)halfSign<<3);
+#elif defined(ARITHMETIC_CONTROL)
   return io->output.word ^ (zero | (unsigned)sign<<1);
 #else
   return io->output.byte + io->output.half + io->output.word;

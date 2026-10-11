@@ -49,3 +49,13 @@ and check a dependent command's return code rather than assuming the parent's
 ref exists. Raw `results/wk-typed-store-image-e87ba7d05/kernel-ref-readback.json.gz`
 retains both outcomes; no compiler/KVM admission or image completion is claimed
 by this startup correction.
+
+## Explicit-destination recurrence, 2026-10-11
+
+U's `HEAD:main` push of kernel `a79e8e343` created an unintended remote ref
+instead of failing locally. The configured pinned ref `ebpfos/v7.1.8` was then
+published; the newly created ref was removed with an exact commit lease before
+the parent gitlink. [Analysis/CSV](../../experiments/u-imports/percpu-logical-20261011.md)
+cite `results/u-percpu-logical-20261011/final/additional/kernel-ref-correction.json.gz`.
+An explicit destination can create a ref, so inspect the configured submodule
+upstream before forming it; the parent's branch name still does not apply.

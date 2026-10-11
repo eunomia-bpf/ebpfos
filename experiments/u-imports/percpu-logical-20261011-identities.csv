@@ -1,0 +1,11 @@
+label,path,sha256
+candidate_image,/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage,7dabaf9b7d455518dd5ec4ff0296f9c32e25f24ed36a0ca6b53c7623c9af3415
+config,/workspaces/repository/.build/u-percpu-symbols/kernel/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+canonical_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+canonical_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+libbpf,/workspaces/repository/.build/u-gs-field-updates/libbpf/libbpf.a,c2084c568bad95429db07ee15747ba2f1b7086208137b293eefb5662ea5fb9db
+pahole,/workspaces/repository/.build/pahole-globals/build/pahole,fd3e5d6cc48cd5fc998cf4a24964731a2be0f3c99876a044be7518b34c513d15
+candidate_vmlinux_elf,/workspaces/repository/.build/u-percpu-symbols/kernel/vmlinux,58cc231501768797af163c202cb9f839818823993c6b1775c3ad5f258356c402
+current_bindings,/workspaces/repository/.build/u-gs-logical/tools/kop-bindings.so,9dce662c8e75c4d4747e78428abaa8a62ab8c73c6467518932d0366a3abefb6f
+baseline_bindings,/workspaces/repository/.build/u-gs-arithmetic/tools/kop-bindings.so,2a04414da8f0f3aa4ffd8a225413c3663a1a6baf400e03b6d0996e0a905fc209
+driver,/workspaces/repository/.build/u-gs-logical/driver,ae4a38d7646f1dded51a6c2525204fc3823128170e20c16705369515fa7c22aa

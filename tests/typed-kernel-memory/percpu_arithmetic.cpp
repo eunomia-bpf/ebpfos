@@ -83,11 +83,12 @@ int main() {
     failures+=load(name,code,types,fn,fields)!=expect;
   };
   unsigned add32=0,add64=0;
-  for(unsigned width:{32u,64u})for(const char *operation:{"add","sub","inc","dec"}) {
+  for(unsigned width:{8u,16u,32u,64u})for(const char *operation:{"add","sub","inc","dec","and","or","xor"}) {
+    if(width<32 && (!strcmp(operation,"add")||!strcmp(operation,"sub")||!strcmp(operation,"inc")||!strcmp(operation,"dec")))continue;
     std::string name=std::string(operation)+std::to_string(width);
     int descriptor=btf__find_by_name_kind(b,("bpf_ebpfos_kop_percpu_"+name).c_str(),BTF_KIND_FUNC);
     if(descriptor<1)return 5;
-    unsigned offset=member(b,type,width==32?"word":"full");
+    unsigned offset=member(b,type,width==8?"byte":width==16?"half":width==32?"word":"full");
     for(unsigned flag=0;flag<3;++flag)
       test(name+"_flag"+std::to_string(flag),symbol(sample),descriptor,
            (static_cast<unsigned long long>(flag)<<16)|offset,{{type,offset,width/8,0}},true);
@@ -101,8 +102,21 @@ int main() {
   auto shifted=symbol(sample);shifted.push_back(I(BPF_ALU64|BPF_ADD|BPF_K,1,0,0,4));
   test("shifted_template",shifted,add32,off,{{type,off,4,0}},false);
   test("readonly_scalar",symbol(scalar),add32,0,{},false);
+  for(unsigned width:{8u,16u,32u,64u}) {
+    std::string name="or"+std::to_string(width);
+    int descriptor=btf__find_by_name_kind(b,("bpf_ebpfos_kop_percpu_"+name).c_str(),BTF_KIND_FUNC);
+    int slot=width==64?btf__find_by_name_kind(b,"this_cpu_off",BTF_KIND_VAR):scalar;
+    if(descriptor<1||slot<1)return 5;
+    test("readonly_scalar_"+name,symbol(slot),descriptor,0,{},false);
+  }
   test("outside_object",symbol(sample),add32,32,{{type,32,4,0}},false);
   test("pointer_arithmetic_store",symbol(rcu),add64,pointer,{{rtype,pointer,8,0}},false);
+  for(const char *operation:{"and","or","xor"}) {
+    std::string name=std::string(operation)+"64";
+    int descriptor=btf__find_by_name_kind(b,("bpf_ebpfos_kop_percpu_"+name).c_str(),BTF_KIND_FUNC);
+    if(descriptor<1)return 5;
+    test("pointer_"+name+"_store",symbol(rcu),descriptor,pointer,{{rtype,pointer,8,0}},false);
+  }
   test("partial_pointer_store",symbol(rcu),add32,pointer,{{rtype,pointer,4,0}},false);
   test("negative_offset",symbol(sample),add32,65535,{{type,0,4,0}},false);
   test("unsupported_flag",symbol(sample),add32,(3ULL<<16)|off,{{type,off,4,0}},false);

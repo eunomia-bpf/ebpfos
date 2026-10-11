@@ -25,3 +25,14 @@ The [C++ extraction/linking code](../../tools/componentizer/component_link/link.
 ## Notice it early
 
 Include a real Clang `used` entry when validating extracted units, then inspect both retention-global linkage and the actual surviving body, section and entry records. Validate before and after ordinary linking; keep an LLVM module error distinct from source loss and stock rejection. The [historical fixture](https://github.com/eunomia-bpf/ebpfos/blob/252916c6d7574b212c184452a7da96241614d1a3/tools/componentizer/component_link/test-units.py) and [failed baseline](../history/data/lk-cpp-units-20261005.tar.gz.host-observations.csv) expose this boundary without a new guest run.
+
+## Load-driver recurrence, 2026-10-11
+
+The [GS logical control/CSVs](../../experiments/u-imports/percpu-logical-20261011.md)
+retain the same `llvm.compiler.used` failure for canonical `hrtimer_run_queues`.
+The driver made nonconstant source globals external and cleared their native
+sections, including LLVM's appending retention list. It now preserves appending
+linkage and its section, so the module validates and emits. The complete KVM
+load then stops at unresolved `_raw_spin_lock_irqsave` before verification;
+this repair is not an admission. Raw:
+`results/u-percpu-logical-20261011/diagnostics-prerepair/6373-driver.log.gz`.

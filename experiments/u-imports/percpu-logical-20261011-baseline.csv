@@ -1,0 +1,6 @@
+function,stage,diagnostic,raw
+raise_ktimers_thread,assembly-requirements,"error: unlowered x86 assembly: segmented opcode=OR64mr; typed CPU/context storage binding required in raise_ktimers_thread at line 2159074573
+",results/u-percpu-logical-20261011/final/baseline-logs
+hrtimer_run_queues,assembly-requirements,"error: unlowered x86 assembly: segmented opcode=OR64mi32; typed CPU/context storage binding required in hrtimer_run_queues
+unlowered x86 assembly: segmented opcode=OR16mi; typed CPU/context storage binding required in hrtimer_run_queues at line 2159074573
+",results/u-percpu-logical-20261011/final/baseline-logs

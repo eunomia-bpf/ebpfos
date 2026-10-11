@@ -191,3 +191,12 @@ The representative source's 1,024 records include 128 set ZF results and
 bytes. Two canonical accounting globals admit without execution. This finite,
 CPU-pinned instruction-family comparison is not concurrent-writer evidence
 or a proof of whole-image admission, migration exclusions or runtime speed.
+
+The [logical extension and CSVs](../../experiments/u-imports/percpu-logical-20261011.md)
+retain 60 valid forms/17 refusals and 1,024 separate-native matches. MC names
+full narrow immediates `AND8mi`/`AND16mi`, whereas 64-bit forms use `mi32`;
+assuming the latter suffix left two literal controls and a core OR16 unresolved.
+Decoded `%b`/`%w` register slices may come from wider scalar inputs. Narrow
+proofs must truncate before ZF/SF, and byte native emission needs REX to select
+SIL rather than DH. The final 37 host diagnostics cover the observed omissions;
+the finite native comparison retains the scope above.

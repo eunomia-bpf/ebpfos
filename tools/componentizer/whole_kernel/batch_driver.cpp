@@ -35,7 +35,7 @@ int main(int argc, char **argv) {
   // Those users must remain possible while optimizing a measurement program.
   // Driver storage is created later and retains its genuinely private scope.
   for (GlobalVariable &global : m->globals())
-    if (!global.isConstant() && !global.isDeclaration()) {
+    if (!global.isConstant() && !global.isDeclaration() && !global.hasAppendingLinkage()) {
       global.setLinkage(GlobalValue::ExternalLinkage);
       global.setComdat(nullptr);
     }
@@ -65,7 +65,7 @@ int main(int argc, char **argv) {
     // unrecognized .text.unlikely section. Their cold attribute remains.
     if (!function.isDeclaration()) function.setSection(".text");
   for (GlobalVariable &global : m->globals())
-    if (!global.isDeclaration() && global.hasSection() &&
+    if (!global.isDeclaration() && !global.hasAppendingLinkage() && global.hasSection() &&
         global.getSection() != "license" && global.getSection() != ".maps" &&
         global.getSection() != "maps") global.setSection("");
   // Stock checks globals in instruction order and stops at the first failure.
