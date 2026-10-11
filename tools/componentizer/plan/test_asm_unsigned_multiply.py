@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""MUL defines CF/OF; observing PF/ZF/SF must keep the MC refusal."""
+import argparse
+import gzip
+import json
+from pathlib import Path
+import subprocess
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--plugin', type=Path, required=True)
+parser.add_argument('--out', type=Path, required=True)
+args = parser.parse_args()
+args.out.mkdir(parents=True, exist_ok=True)
+rows = []
+for flag in ('c', 'o', 'p', 'z', 's'):
+    source = args.out / (flag + '.ll')
+    source.write_text('target triple = "x86_64-pc-linux-gnu"\n'
+        'define {i64,i64,i8} @multiply(i64 %a,i64 %d) {\n'
+        ' %v = call {i64,i64,i8} asm "mull %edx; set' + flag + ' ${2:b}", '
+        '"={ax},={dx},=r,0,1,~{flags}"(i64 %a,i64 %d)\n'
+        ' ret {i64,i64,i8} %v\n}\n')
+    argv = ['opt-18', '-load-pass-plugin=' + str(args.plugin.resolve()),
+        '-passes=p-x86-lower,p-x86-require-lowered,verify', str(source),
+        '-o', str(args.out / (flag + '.bc'))]
+    result = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    with gzip.open(args.out / (flag + '.log.gz'), 'wb') as stream:
+        stream.write(result.stdout)
+    rows.append(dict(flag=flag, rc=result.returncode, argv=argv,
+                     detail=result.stdout.decode()))
+    assert (result.returncode == 0) == (flag in ('c', 'o')), rows[-1]
+    if flag not in ('c', 'o'):
+        assert 'architecturally undefined flags' in rows[-1]['detail'], rows[-1]
+(args.out / 'summary.json').write_text(json.dumps(rows, indent=2) + '\n')
+print('five defined/undefined flag controls pass')

@@ -196,6 +196,14 @@ ended before source lowering; neither is a compiler or verifier rejection.
 The unit-reader build also needed the libbpf include paths already used by WK;
 the omitted-header failure and corrected command remain in the same archive.
 
+The [unsigned-MUL check/CSV](../../experiments/p-asm-files/unsigned-multiply-20261011.md)
+repeats the build-log mistake on WK `175901`: `build/sections.so.gz` is a
+command receipt, not ELF. The reproduced host failure is retained in
+`results/p-unsigned-multiply-20261011/scoped/mistaken-build-receipt.log.gz`;
+the corrected replay restores the actual compiler hashes from WK's blob
+store. It reproduces the original MUL refusal and then compiles the repaired
+body. This materialization failure supplies no compiler or KVM verdict.
+
 ## Deleted run-tool links, 2026-10-11
 
 U's focused CPU check linked tools from WK's completed `002309Z` build; WK

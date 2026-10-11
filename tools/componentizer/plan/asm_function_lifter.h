@@ -1590,6 +1590,45 @@ public:
             done=true;break;
           }
           if (done) break;
+          if (opcode=="MUL"+width+"r" || opcode=="MUL"+width+"m") {
+            bool memory=opcode.ends_with("m");
+            if (inst.getNumOperands()!=(memory?5U:1U)) return fail("invalid unsigned multiply operands");
+            unsigned accumulator=registerNumber(bits==64?"RAX":bits==32?"EAX":bits==16?"AX":"AL");
+            Value *left=read(accumulator),*right=nullptr;
+            if (memory) {
+              Value *address=memoryAddress(inst,0,bits/8,true);if (!address) return fail(error);
+              right=loadWord(bits,builder.CreateIntToPtr(address,builder.getPtrTy()));
+            } else right=operand(inst.getOperand(0),bits);
+            if (!left || !right) return fail(error);
+            Value *low=nullptr,*high=nullptr;
+            if (bits<64) {
+              Type *wide=builder.getIntNTy(bits*2);
+              Value *product=builder.CreateMul(builder.CreateZExt(left,wide),builder.CreateZExt(right,wide));
+              low=builder.CreateTrunc(product,builder.getIntNTy(bits));
+              high=builder.CreateTrunc(builder.CreateLShr(product,builder.getIntN(bits*2,bits)),builder.getIntNTy(bits));
+              // MUL8 writes AX; the other widths write the accumulator and
+              // data register separately, preserving their x86 alias rules.
+              if (bits==8 && !write(registerNumber("AX"),product)) return fail(error);
+            } else {
+              // Form the high word from four 32-bit limbs. No i128 libcall
+              // or BPF-wide multiply is needed; both middle sums fit i64.
+              Value *mask=builder.getInt64(0xffffffff),*shift=builder.getInt64(32);
+              Value *a0=builder.CreateAnd(left,mask),*a1=builder.CreateLShr(left,shift);
+              Value *b0=builder.CreateAnd(right,mask),*b1=builder.CreateLShr(right,shift);
+              Value *p00=builder.CreateMul(a0,b0);
+              Value *middle=builder.CreateAdd(builder.CreateMul(a1,b0),builder.CreateLShr(p00,shift));
+              Value *other=builder.CreateAdd(builder.CreateMul(a0,b1),builder.CreateAnd(middle,mask));
+              high=builder.CreateAdd(builder.CreateMul(a1,b1),
+                  builder.CreateAdd(builder.CreateLShr(middle,shift),builder.CreateLShr(other,shift)));
+              low=builder.CreateMul(left,right);
+            }
+            if (bits!=8 && (!write(accumulator,low) ||
+                !write(registerNumber(bits==64?"RDX":bits==32?"EDX":"DX"),high))) return fail(error);
+            Value *overflow=builder.CreateICmpNE(high,builder.getIntN(bits,0));
+            flag(0,overflow);flag(3,overflow);
+            for (unsigned n:{1U,2U,4U}) flag(n,undefinedFlag());
+            done=true;break;
+          }
           if (bits!=8 && opcode=="POPCNT"+width+"rr") {
             Value *value=read(inst.getOperand(1).getReg());if (!value) return fail(error);
             auto *count=Intrinsic::getDeclaration(function.getParent(),Intrinsic::ctpop,{value->getType()});

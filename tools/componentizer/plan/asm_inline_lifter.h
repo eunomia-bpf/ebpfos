@@ -186,6 +186,7 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
         scalar|=opcode=="CMOV"+std::to_string(bits)+"rm";
       for (unsigned bits:{8U,16U,32U,64U}) {
         std::string width=std::to_string(bits);
+        scalar|=opcode=="MUL"+width+"m";
         for (StringRef operation:{"MOV","ADD","SUB","ADC","SBB","AND","OR","XOR","IMUL","CMP","TEST"})
           scalar|=opcode==operation.str()+width+"rm";
         for (StringRef operation:{"CMP","TEST"})

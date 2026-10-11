@@ -1,5 +1,11 @@
 # Assembly batch
 
+[Unsigned MUL rule/CSV](unsigned-multiply-20261011.md): core `__const_udelay`
+newly compiles to 20 instructions; its focused load stops at missing callee
+BTF, with zero original admissions claimed. All 1,024 separate native/eBPF
+KVM pairs match across eight width/form combinations. Matching all-120
+coverage remains 35 lifted / 47 aliases / 38 unavailable; WK credit pending.
+
 [Completed repaired-image WK results/CSV](wk-readback-145603-20261011.md):
 **17,625 compiled / 2,978 admitted / 2,753 closure-complete**. The existing
 67-function cohort retains all 11 MC admissions, with zero gains/losses.

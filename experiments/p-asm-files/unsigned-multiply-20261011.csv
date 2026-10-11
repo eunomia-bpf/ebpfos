@@ -1,0 +1,26 @@
+scope,metric,function_or_family,value,raw_source
+core,newly_compiled,__const_udelay,1,scoped/commands.json
+core,instructions,__const_udelay,20,verification.json
+core,newly_admitted,__const_udelay,0,scoped/load-result.json
+core,load_stage,__const_udelay,open,scoped/load-result.json
+core,remaining_barrier,__const_udelay,missing BTF for extern '__ebpfos_dispatch_30',scoped/load-result.json
+family,paired_cases,unsigned MUL,1024,family/summary.json
+family,differences,unsigned MUL,0,family/summary.json
+family,ISA_product_checks,unsigned MUL,1024,oracle-product-check.json
+family,canonical_processed_instructions,write_closure_driver,536,family/admission-verifier.log
+host,flag_controls,CF/OF accepted; PF/ZF/SF refused,5,controls/summary.json
+host,frozen_family_object_equal,unsigned MUL,True,verification.json
+host,frozen_load_object_equal,__const_udelay,True,verification.json
+all-assembly,selected,all 120,120,all-assembly/report-current.json
+all-assembly,lifted,all 120,35,all-assembly/report-current.json
+all-assembly,assembly_aliases,all 120,47,all-assembly/report-current.json
+all-assembly,unavailable,all 120,38,all-assembly/report-current.json
+all-assembly,caller_variants,all 120,5,all-assembly/report-current.json
+family,paired_cases,MUL8r,128,family/native-execution.log
+family,paired_cases,MUL8m,128,family/native-execution.log
+family,paired_cases,MUL16r,128,family/native-execution.log
+family,paired_cases,MUL16m,128,family/native-execution.log
+family,paired_cases,MUL32r,128,family/native-execution.log
+family,paired_cases,MUL32m,128,family/native-execution.log
+family,paired_cases,MUL64r,128,family/native-execution.log
+family,paired_cases,MUL64m,128,family/native-execution.log
