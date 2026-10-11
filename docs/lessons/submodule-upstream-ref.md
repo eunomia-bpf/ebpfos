@@ -25,3 +25,13 @@ Inspect the submodule's actual branch and upstream before pushing. Confirm the k
 ## Related lessons
 
 [Shared checkout commits](shared-checkout-commits.md), [changed vmlinux](changed-vmlinux.md), [unlocked carry contract](unlocked-bit-carry-contract.md).
+
+## Cache-control publication recurrence, 2026-10-11
+
+The same parent-ref assumption recurred for kernel `675d31bd1`. The missing
+`main` push failed locally; the existing tracked `ebpfos/v7.1.8` ref then
+published successfully before the parent gitlink. No ref was created or
+switched. [Analysis/CSV](../../experiments/p-asm-files/BATCH.md) cite
+`results/p-cache-control-20261011.tar.gz`: `kernel-push-missing-parent-ref.log`
+and `kernel-push.log`. This repeats the established workflow trap and adds
+no new compiler or execution result.

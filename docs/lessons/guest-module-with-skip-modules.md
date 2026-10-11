@@ -21,3 +21,16 @@ The historical diagnostic kernel enabled built-in FUSE and represented config ch
 ## Notice it early
 
 Inspect the guest’s actual config, device and module-loading mode before interpreting a userspace mount failure. A host pass and installed libfuse do not establish guest kernel support.
+
+## Privileged native instruction oracle, 2026-10-11
+
+The selected cache-control guest has `CONFIG_MODULES=n`. A userspace oracle
+cannot execute privileged WBINVD/WBNOINVD, and a module is unavailable under
+that configuration. The representative source family was therefore built into
+a separate native Linux image and enabled only by its diagnostic boot argument.
+A subsequent product rebuild excludes that entry. The two guests match 1,024
+scalar/memory/flag observations; cache residency/writeback was not independently
+measured. [Analysis/CSV](../../experiments/p-asm-files/BATCH.md), raw
+`results/p-cache-control-20261011.tar.gz`, retain `kernel.config`, both build
+logs, image identities and native/eBPF serial output. This separate oracle is
+not a native implementation of a product function.

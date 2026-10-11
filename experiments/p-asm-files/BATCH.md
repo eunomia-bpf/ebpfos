@@ -6,6 +6,20 @@ IR-body denominator; full-run changes have no per-rule attribution.
 Execution rows compare native/BPF separately in KVM. Retired CPU arrays violate design;
 U owns routing.
 
+[Cache-control CSV](cache-control-20261011.csv) cites
+[`results/p-cache-control-20261011.tar.gz`](../../results/p-cache-control-20261011.tar.gz)
+(expanded `results/p-cache-control-20261011/`). LLVM 18.1.3; WK `002309` stages,
+only three named canonical originals, no whole-image batch. The old lifter
+refuses all three opcodes. Two original global roots pass stock checking;
+the third stops in libbpf before checking its body. No original body executes.
+Matching product BTF/image for WK: `.build/p-cache-control-20261011/image/`,
+kernel `094d11884` plus the two cache descriptors; image SHA-256
+`1c95974881b69fe2389fea86999cff4221d8141ef55d0f936f85e828c21e1554`.
+The privileged family oracle is built only into its separate native image;
+the product image excludes that test entry. Verifier budgets are unchanged.
+Failed host assertions and snapshot restoration attempts remain raw. Completed
+WK has no P-owned regression; the core user-access context remains open.
+
 Build cleanup, 2026-10-10: [path/size CSV](build-retirement-20261010.csv)
 records fifteen completed intermediate builds removed, releasing 1,106,710,528
 allocated bytes. Older retention statements below are historical; only the
@@ -14,6 +28,7 @@ input, raw result, compiler rule or admission count changed.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| MC WBINVD/WBNOINVD: distinct single-instruction operations, source registers/flags retained; WBNOINVD requires its CPU feature | **Two focused original admissions:** `__wbinvd`, `__wbnoinvd` (three instructions each). **3/3 newly compiled**; `__cpa_flush_all` (12 instructions) next stops at unresolved `__flush_tlb_all`. Full-image gain pending WK | **1,024/1,024 separate native/eBPF KVM pairs**, 512 per opcode, full scalar/memory results and CF/ZF/SF/OF/PF. Stock admits family (209 processed instructions) and both original global functions; three host methods pass. Cache writeback/residency is not independently measured |
 | Completed WK `002309`: configured MC bindings over all 120 selected extents | **0 gains, 0 losses** versus `222602`. All 120 retain **35 lifted/47 aliases/38 unavailable; 32 compiled, 10 admitted, 5 rejected, 17 not checked, 3 not compiled**, plus five caller variants | Reused WK admission logs; no new KVM execution. Existing safe-MSR differential evidence remains unchanged; recent CMOV/access and register-width repairs await a containing snapshot |
 | Preserve the unconditional memory source of CMOV16/32/64 through LLVM optimization | **No image gain claimed; WK pending.** The old compiler deleted a false-predicate source read, allowing the resulting control to admit; the corrected control rejects its scalar address | **1,024/1,024 separate native/BPF KVM pairs**, all sixteen conditions, register/memory sources and full destination results; three CMOV host methods pass. Invalid source is load-only, never executed |
 | Respect incoming constraint widths in the register fast path; only decoded 32-bit definitions clear high halves | **No image gain claimed; WK pending.** Six controls previously invented zero high bits. Unknown inputs now retain their MC refusal; native-proved inputs still lift | **1,024/1,024 separate native/BPF KVM pairs**, MOV32/64, ADD32, masked-zero SHR32 and full NOT64 results. Four host methods pass; valid family objects identical in both compiler arms |

@@ -172,3 +172,16 @@ is unchanged, while the repaired recipe changes. C compilation also records
 its transitive headers before caching. This prevents stale loading behavior
 from surviving a source edit; it adds no verifier gate or execution claim.
 [Control/CSV and compiler-to-loader replay](../../experiments/u-imports/load-authority-20261011.md).
+
+## Retained WK binaries versus build logs, 2026-10-11
+
+The focused cache-control check initially followed symlinks into a retired WK
+build. Restoring `build/*.gz` then produced an invalid ELF header: those files
+contain command logs, while `compiler/*.gz` contains the recorded binaries.
+Restoring the latter admitted both selected original global functions.
+[Analysis/CSV](../../experiments/p-asm-files/BATCH.md) cite
+`results/p-cache-control-20261011.tar.gz`: `missing-frozen-plugins-*`,
+`invalid-restored-plugins-*`, final `compile/` and `kvm/`. Both failed attempts
+ended before source lowering; neither is a compiler or verifier rejection.
+The unit-reader build also needed the libbpf include paths already used by WK;
+the omitted-header failure and corrected command remain in the same archive.

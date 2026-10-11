@@ -1230,10 +1230,10 @@ public:
           // registers, arithmetic flags and memory bytes are preserved.
           continue;
         }
-        if (opcode=="LFENCE" || opcode=="SFENCE") {
-          if (inst.getNumOperands() || inst.getFlags()) return fail("invalid fence instruction");
+        if (opcode=="LFENCE" || opcode=="SFENCE" || opcode=="WBINVD" || opcode=="WBNOINVD") {
+          if (inst.getNumOperands() || inst.getFlags()) return fail("invalid cache/fence instruction");
           unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
-              opcode=="LFENCE"?"lfence":"sfence");
+              opcode.lower());
           if (!descriptor) return fail(Twine("missing KOperation descriptor: ")+opcode);
           koperation_data::emitKoperation(builder,descriptor,descriptor,{},64,true);
           // Native return-register bookkeeping is internal to the KOperation

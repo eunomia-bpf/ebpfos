@@ -1,0 +1,19 @@
+kind,name,before,after,detail
+original,__cpa_flush_all,error: unlowered x86 assembly: opcode=WBINVD; memory instruction requires its lowering: WBINVD in __cpa_flush_all at line 1744340,not_checked,compiled=True; instructions=12; libbpf: failed to find BTF for extern '__flush_tlb_all' [7] section: -2
+original,__wbinvd,error: unlowered x86 assembly: opcode=WBINVD; memory instruction requires its lowering: WBINVD in __wbinvd at line 2045009,admitted,compiled=True; instructions=3; 
+original,__wbnoinvd,error: unlowered x86 assembly: opcode=WBNOINVD; memory instruction requires its lowering: WBNOINVD in __wbnoinvd at line 2149644380,admitted,compiled=True; instructions=3; 
+differential,cache-control,1024,0,separate native/eBPF KVM pairs; 512 per opcode; flags and full scalar/memory values; no independent cache-residency/writeback observation
+family-load,stock,not loaded with old unsupported opcode,1,209 processed instructions; unchanged budgets; admitted on clean kernel094d plus cache descriptors
+host-controls,cache-control,two positive old-compiler subcases fail; two refusal methods pass,3,positive flags fold but descriptor effect remains; missing bindings and non-sideeffect retain asm; old compiler positive controls fail
+completed-WK,002309,P regressions,0,full-image delta pending; only three originals compiled and loaded here
+identity,kernel_base,,094d11884c9d6c038aa5d55c0b821d88e0166aa5,
+identity,product_image,,/workspaces/repository/.build/p-cache-control-20261011/image/arch/x86/boot/bzImage,
+identity,image_sha256,,1c95974881b69fe2389fea86999cff4221d8141ef55d0f936f85e828c21e1554,
+identity,btf,,/workspaces/repository/.build/p-cache-control-20261011/image/vmlinux,
+identity,btf_sha256,,6e7521f1d09d38cc5632e3c1222a158094f475b49cc982830c4a1951c885378e,
+identity,llvm,,Ubuntu LLVM version 18.1.3,
+identity,configuration,,CONFIG_MODULES=n; CONFIG_BUG=n; unchanged verifier budgets; kernel094d typed-pointer-store checks,
+identity,native-image-sha256,,d512ea093946a2b9aac8753e6e10f5d6870b02ae639cabb458c77f5a615eb99c,privileged family built into separate oracle only; enabled by p_cache_native
+opcode,WBINVD,unsupported,0f09,writeback and invalidate; one opcode operation; source registers and arithmetic flags retained
+opcode,WBNOINVD,unsupported,f30f09,writeback without invalidate; X86_FEATURE_WBNOINVD required
+publication,kernel,,675d31bd1,"pushed existing submodule upstream; image is frozen094d plus this descriptor patch, excluding U subsequent changes"

@@ -22,6 +22,7 @@ parser.add_argument('--out',type=Path,required=True)
 parser.add_argument('--build',type=Path,required=True)
 parser.add_argument('--canonical',type=Path,default=Path('/workspaces/canonical/20261006-2d3e88d9f'))
 parser.add_argument('--test-image',type=Path,required=True)
+parser.add_argument('--native-image',type=Path,help='cache-control: kernel with the built-in privileged native family control')
 parser.add_argument('--test-btf',type=Path,help='BTF of the execution guest when instruction descriptors differ')
 parser.add_argument('--libbpf',type=Path,help='loader archive with feature probes supported by the execution guest')
 parser.add_argument('--admission-kernel-build',type=Path,help='alternate L1 build: use its vmlinux BTF and bzImage together for stock admission')
@@ -45,8 +46,10 @@ parser.add_argument('--late-memory',action='store_true',help='retry MC memory ru
 parser.add_argument('--offset-fixture-plugin',type=Path,help='narrow-bits or following-paths: test the same source addresses with GEP inbounds promises removed')
 parser.add_argument('--atomic-witness',action='store_true',help='narrow-bits: original full-word atomic accesses establish the storage proof')
 parser.add_argument('--following-alignment',action='store_true',help='exchange or narrow-bits family: use following source accesses for alignment/span facts')
-parser.add_argument('--family',choices=('combined-cr3','rep-words','ntstores','c-caller-registers','port-io','random','memory-logical','fault-prefetch','fault-movzx','constant-calls','caller-registers','configured-cfg','shared-fixups','local-bits','locked-addsub','locked-incdec','locked-compare','xadd','following-paths','pointer-compare','conditional-moves','merged-exchanges','memory-exchange','late-arithmetic','private-bit-updates','indexed-gs','module-writes','locked-logical','narrow-bits','narrow-arrays','memory-choices','sha256','avx2','indexed-frames','local-exchanges','local-arithmetic','arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','cache','population','calls','branches','memory-writes','memory-compare','strings'),default='arithmetic')
+parser.add_argument('--family',choices=('cache-control','combined-cr3','rep-words','ntstores','c-caller-registers','port-io','random','memory-logical','fault-prefetch','fault-movzx','constant-calls','caller-registers','configured-cfg','shared-fixups','local-bits','locked-addsub','locked-incdec','locked-compare','xadd','following-paths','pointer-compare','conditional-moves','merged-exchanges','memory-exchange','late-arithmetic','private-bit-updates','indexed-gs','module-writes','locked-logical','narrow-bits','narrow-arrays','memory-choices','sha256','avx2','indexed-frames','local-exchanges','local-arithmetic','arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','cache','population','calls','branches','memory-writes','memory-compare','strings'),default='arithmetic')
 args=parser.parse_args()
+if args.family=='cache-control' and not args.native_image:
+    parser.error('--family cache-control requires --native-image')
 if args.phase_frames and args.family!='indexed-frames':
     parser.error('--phase-frames requires indexed-frames')
 if args.linked_entry_tails and args.family!='configured-cfg':
@@ -65,10 +68,11 @@ def command(label,argv,**kwargs):
         subprocess.run(argv,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,check=True,**kwargs)
 
 def guest(mode,image,object_path=None,expect_rejected=False,rejection_fragment="misaligned"):
-    native=mode=='native';kernel_oracle=native and args.family=='combined-cr3';fs=build/('rootfs-'+mode)
+    native=mode=='native';kernel_oracle=native and args.family=='combined-cr3'
+    native_builtin=native and args.family=='cache-control';fs=build/('rootfs-'+mode)
     for directory in ('bin','dev','proc','sys'): (fs/directory).mkdir(parents=True,exist_ok=True)
     shutil.copy2('/bin/busybox',fs/'bin/busybox')
-    shutil.copy2(build/('oracle' if native and not kernel_oracle else 'runner'),fs/'run')
+    shutil.copy2(build/('oracle' if native and not kernel_oracle and not native_builtin else 'runner'),fs/'run')
     if kernel_oracle:shutil.copy2(build/'native.o',fs/'closure.o')
     elif not native:shutil.copy2(object_path or build/('execution.o' if mode=='bpf' and args.test_btf else 'closure.o'),fs/'closure.o')
     (fs/'init').write_text('''#!/bin/busybox sh
@@ -88,13 +92,17 @@ if [ -f /verifier.log ]; then
 fi
 echo ASM_RC=$status
 while true; do /bin/busybox sleep 60; done
-'''.replace('ARG','--load-only' if mode.startswith('admission') else ''))
+'''.replace('ARG','--load-only' if mode.startswith('admission') else '').replace(
+        '/run  > /execution.log 2>&1',
+        "/bin/busybox dmesg | /bin/busybox sed -n 's/^.*CASE /CASE /p' > /execution.log\n/bin/busybox dmesg | /bin/busybox grep -q CACHE_NATIVE_DONE"
+        if native_builtin else '/run  > /execution.log 2>&1'))
     (fs/'init').chmod(0o755)
     listing=subprocess.check_output(['find','.','-print0'],cwd=fs)
     archive=subprocess.run(['cpio','--null','-o','-H','newc','--quiet'],input=listing,cwd=fs,capture_output=True,check=True).stdout
     initramfs=build/(mode+'-initramfs.gz');initramfs.write_bytes(gzip.compress(archive,compresslevel=1))
     argv=list(map(str,['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp','4','-m','2048',
         '-kernel',image,'-initrd',initramfs,'-append','console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init','-nographic','-no-reboot']))
+    if native_builtin:argv[argv.index('-append')+1]+=' p_cache_native'
     if args.family=='port-io':argv+=['-device','pc-testdev']
     commands.append(dict(label=mode+'-kvm',argv=argv));(out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
     path=out/(mode+'-kvm.log')
@@ -149,7 +157,7 @@ def inline_control(name,define,rejection_fragment,plugin=None,expect_rejected=Tr
     guest('admission-'+name,admission_image,build/(name+'.o'),expect_rejected=expect_rejected,rejection_fragment=rejection_fragment)
 
 try:
-    source=HERE/('combined_cr3_driver.c' if args.family=='combined-cr3' else 'rep_word_driver.c' if args.family=='rep-words' else 'ntstore_driver.c' if args.family=='ntstores' else 'c_caller_register_driver.c' if args.family=='c-caller-registers' else 'port_io_driver.c' if args.family=='port-io' else 'random_driver.c' if args.family=='random' else 'memory_logical_driver.c' if args.family=='memory-logical' else 'fault_prefetch_driver.c' if args.family=='fault-prefetch' else 'fault_movzx_driver.c' if args.family=='fault-movzx' else 'constant_call_driver.c' if args.family=='constant-calls' else 'caller_register_driver.c' if args.family=='caller-registers' else 'cfg_driver.c' if args.family=='configured-cfg' else 'shared_fixup_driver.c' if args.family=='shared-fixups' else 'local_bit_driver.c' if args.family=='local-bits' else 'addsub_driver.c' if args.family=='locked-addsub' else 'incdec_driver.c' if args.family=='locked-incdec' else 'locked_compare_driver.c' if args.family=='locked-compare' else 'xadd_driver.c' if args.family=='xadd' else 'following_paths_driver.c' if args.family=='following-paths' else 'pointer_cmp_driver.c' if args.family=='pointer-compare' else 'cmov_driver.c' if args.family=='conditional-moves' else 'merged_exchange_driver.c' if args.family=='merged-exchanges' else 'exchange_driver.c' if args.family=='memory-exchange' else 'late_arithmetic_driver.c' if args.family=='late-arithmetic' else 'private_bits_driver.c' if args.family=='private-bit-updates' else 'indexed_gs_driver.c' if args.family=='indexed-gs' else 'module_writes_driver.c' if args.family=='module-writes' else 'logical_driver.c' if args.family=='locked-logical' else 'narrow_array_driver.c' if args.family=='narrow-arrays' else 'narrow_bits_driver.c' if args.family=='narrow-bits' else 'move_choices_driver.c' if args.family=='memory-choices' else 'sha256_driver.c' if args.family=='sha256' else 'memory_compare_driver.c' if args.family=='memory-compare' else 'vector_driver.c' if args.family=='avx2' else 'frame_driver.c' if args.family=='indexed-frames' else 'cache_driver.c' if args.family=='cache' else 'fence_driver.c' if args.family=='fences' else 'string_driver.c' if args.family=='strings' else 'memory_driver.c' if args.family=='memory-writes' else 'branch_driver.c' if args.family=='branches' else 'query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family in ('atomics','local-arithmetic','local-exchanges') else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
+    source=HERE/('cache_control_driver.c' if args.family=='cache-control' else 'combined_cr3_driver.c' if args.family=='combined-cr3' else 'rep_word_driver.c' if args.family=='rep-words' else 'ntstore_driver.c' if args.family=='ntstores' else 'c_caller_register_driver.c' if args.family=='c-caller-registers' else 'port_io_driver.c' if args.family=='port-io' else 'random_driver.c' if args.family=='random' else 'memory_logical_driver.c' if args.family=='memory-logical' else 'fault_prefetch_driver.c' if args.family=='fault-prefetch' else 'fault_movzx_driver.c' if args.family=='fault-movzx' else 'constant_call_driver.c' if args.family=='constant-calls' else 'caller_register_driver.c' if args.family=='caller-registers' else 'cfg_driver.c' if args.family=='configured-cfg' else 'shared_fixup_driver.c' if args.family=='shared-fixups' else 'local_bit_driver.c' if args.family=='local-bits' else 'addsub_driver.c' if args.family=='locked-addsub' else 'incdec_driver.c' if args.family=='locked-incdec' else 'locked_compare_driver.c' if args.family=='locked-compare' else 'xadd_driver.c' if args.family=='xadd' else 'following_paths_driver.c' if args.family=='following-paths' else 'pointer_cmp_driver.c' if args.family=='pointer-compare' else 'cmov_driver.c' if args.family=='conditional-moves' else 'merged_exchange_driver.c' if args.family=='merged-exchanges' else 'exchange_driver.c' if args.family=='memory-exchange' else 'late_arithmetic_driver.c' if args.family=='late-arithmetic' else 'private_bits_driver.c' if args.family=='private-bit-updates' else 'indexed_gs_driver.c' if args.family=='indexed-gs' else 'module_writes_driver.c' if args.family=='module-writes' else 'logical_driver.c' if args.family=='locked-logical' else 'narrow_array_driver.c' if args.family=='narrow-arrays' else 'narrow_bits_driver.c' if args.family=='narrow-bits' else 'move_choices_driver.c' if args.family=='memory-choices' else 'sha256_driver.c' if args.family=='sha256' else 'memory_compare_driver.c' if args.family=='memory-compare' else 'vector_driver.c' if args.family=='avx2' else 'frame_driver.c' if args.family=='indexed-frames' else 'cache_driver.c' if args.family=='cache' else 'fence_driver.c' if args.family=='fences' else 'string_driver.c' if args.family=='strings' else 'memory_driver.c' if args.family=='memory-writes' else 'branch_driver.c' if args.family=='branches' else 'query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family in ('atomics','local-arithmetic','local-exchanges') else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
     defines=['-DPOPULATION_DRIVER'] if args.family=='population' else ['-DLOCAL_ARITHMETIC_DRIVER'] if args.family=='local-arithmetic' else ['-DLOCAL_EXCHANGE_DRIVER'] if args.family=='local-exchanges' else []
     if args.nonvolatile_cmov:
         if args.family!='conditional-moves':raise ValueError('--nonvolatile-cmov requires conditional-moves')
@@ -202,7 +210,7 @@ try:
         command('plain-offsets',['opt-18','-load-pass-plugin='+str(args.offset_fixture_plugin.resolve()),'-passes=p-narrow-offset-fixture,verify',build/'driver.bc','-o',build/'plain-offsets.bc'])
         (build/'plain-offsets.bc').replace(build/'driver.bc')
     native_objects=[]
-    native_built=False
+    native_built=args.family=='cache-control'
     caller_image='none'
     if args.family in ('fault-prefetch','fault-movzx','constant-calls','caller-registers','c-caller-registers','configured-cfg','shared-fixups','sha256','avx2','indexed-frames','calls','machine-queries','fences','cache'):
         if not args.asm_file_plugin:raise ValueError('--asm-file-plugin is required for '+args.family)
@@ -323,7 +331,7 @@ try:
     runner_defines=['-DWRITE_VALUE_WORDS=64'] if args.family=='avx2' else ['-DWRITE_VALUE_WORDS=16'] if args.family=='indexed-frames' else []
     command('runner',['clang-18','-O2','-static',*runner_defines,'-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',
         ROOT/'experiments/u-imports/write_closure_runner.c',args.libbpf or args.canonical/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',build/'runner'])
-    native=guest('native',admission_image if args.family in ('port-io','combined-cr3') else args.canonical/'image.bzImage')
+    native=guest('native',args.native_image if args.family=='cache-control' else admission_image if args.family in ('port-io','combined-cr3') else args.canonical/'image.bzImage')
     bpf=guest('bpf',args.test_image)
     guest('admission',admission_image)
     if args.nonvolatile_cmov:
@@ -375,7 +383,7 @@ try:
         native=random_invariants('native',native);bpf=random_invariants('bpf',bpf)
         (out/'random-observations.json').write_text(json.dumps(observations,indent=2)+'\n')
     if len(native)!=1024 or native!=bpf:raise RuntimeError('instruction-family mismatch; raw cases retained')
-    if args.string_ports or args.family in ('rep-words','ntstores','local-bits','locked-addsub','locked-incdec','locked-compare','memory-exchange','merged-exchanges','conditional-moves','pointer-compare','following-paths'):
+    if args.string_ports or args.family in ('cache-control','rep-words','ntstores','local-bits','locked-addsub','locked-incdec','locked-compare','memory-exchange','merged-exchanges','conditional-moves','pointer-compare','following-paths'):
         if any(line.split()[4]!='0' for line in native+bpf):
             raise RuntimeError('instruction-family invariant failed; raw cases retained')
     if args.family=='memory-compare':
@@ -404,6 +412,7 @@ try:
             'fences':['LFENCE','RDTSC'],
             'cache':['CLFLUSH','CLFLUSHOPT','CLWB','PREFETCHT0','PREFETCHW','MOV64rm','MOV64mr'],
             'combined-cr3':['MOV64rc','MOV64cr'],
+            'cache-control':['WBINVD','WBNOINVD','CMP64rr'],
             'population':['POPCNT32rr','POPCNT64rr'],
             'branches':['TEST32rr','TEST64rr','BT32rr','BT64rr','ADD32rr','ADD64rr','SETCCr','JCC_1','JCC_4','MOVSB'],
             'memory-writes':['MOV'+str(width)+form for width in (8,16,32,64) for form in (('mr',) if width==64 else ('mr','mi'))]+['MOV64mi32'],
@@ -419,6 +428,12 @@ try:
         summary['register_widths']=True
         summary['instructions']=['MOV64rr','MOV32rr','ADD32rr','SHR32ri','NOT64r']
         summary['observables']='full 64-bit outputs after MOV32/ADD32/masked-zero SHR32, with nonzero incoming high halves; narrow input widened only after its decoded MOV32; native/BPF run separately'
+        (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    if args.family=='cache-control':
+        summary=json.loads((out/'summary.json').read_text())
+        summary['native_oracle']='source family compiled into native Linux, enabled only by p_cache_native in its separate KVM guest'
+        summary['native_image']=str(args.native_image.resolve())
+        summary['observables']='1,024 complete scalar/memory results and CF/ZF/SF/OF/PF outcomes; architectural cache effects are the emitted opcode, not independently measured writeback or residency'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='combined-cr3':
         summary=json.loads((out/'summary.json').read_text())

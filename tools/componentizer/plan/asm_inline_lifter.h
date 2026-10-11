@@ -151,7 +151,7 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
     }
     if (opcode=="RDMSR" || opcode=="WRMSR" || opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="CPUID" || opcode=="RDSEED64r" || opcode=="RDRAND64r" || opcode=="LFENCE" || opcode=="SFENCE" ||
         opcode=="CLFLUSH" || opcode=="CLFLUSHOPT" || opcode=="CLWB" ||
-        opcode=="PREFETCHT0" || opcode=="PREFETCHW") {
+        opcode=="PREFETCHT0" || opcode=="PREFETCHW" || opcode=="WBINVD" || opcode=="WBNOINVD") {
       if (opcode!="CPUID" && opcode!="RDSEED64r" && opcode!="RDRAND64r" && !assembly->hasSideEffects())
         return refuseInstruction("machine instruction requires a side-effecting source");
       continue; // FunctionEmitter binds each opcode to its own descriptor.
