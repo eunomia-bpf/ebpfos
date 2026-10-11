@@ -1,0 +1,229 @@
+member,line_in_preview,record,key,value
+u-percpu-stores-20261011/identity.json.gz,0,json,candidate_image.path,/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-percpu-stores-20261011/identity.json.gz,0,json,candidate_image.sha256,15e4eafabc879256fbbbb313db3103d16675bb95d43fa854512abea29004eaaa
+u-percpu-stores-20261011/identity.json.gz,0,json,candidate_btf.path,/workspaces/repository/.build/u-percpu-symbols/kernel/vmlinux
+u-percpu-stores-20261011/identity.json.gz,0,json,candidate_btf.sha256,65dfca4b715ab460b090eabe74aa7a929490fd1daf1765603da1e859ffa802fd
+u-percpu-stores-20261011/identity.json.gz,0,json,config.path,/workspaces/repository/.build/u-percpu-symbols/kernel/.config
+u-percpu-stores-20261011/identity.json.gz,0,json,config.sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+u-percpu-stores-20261011/identity.json.gz,0,json,canonical_image.path,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-percpu-stores-20261011/identity.json.gz,0,json,canonical_image.sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-percpu-stores-20261011/identity.json.gz,0,json,canonical_ir.path,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-percpu-stores-20261011/identity.json.gz,0,json,canonical_ir.sha256,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+u-percpu-stores-20261011/identity.json.gz,0,json,kernel_head,600dcfda3920f15e21c054bc16efd3250a697cef
+u-percpu-stores-20261011/native-command.json.gz,0,json,argv.length,16
+u-percpu-stores-20261011/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-stores-20261011/native-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-stores-20261011/native-command.json.gz,0,json,argv[2],-cpu
+u-percpu-stores-20261011/native-command.json.gz,0,json,argv[3],host
+u-percpu-stores-20261011/native-command.json.gz,0,json,argv[4],-smp
+u-percpu-stores-20261011/native-command.json.gz,0,json,argv[5],4
+u-percpu-stores-20261011/native-command.json.gz,0,json,argv[6],-m
+u-percpu-stores-20261011/native-command.json.gz,0,json,argv[7],1024
+u-percpu-stores-20261011/native-command.json.gz,0,json,argv[8],-kernel
+u-percpu-stores-20261011/native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-percpu-stores-20261011/native-command.json.gz,0,json,argv[10],-initrd
+u-percpu-stores-20261011/native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-gs-field-updates/native-initramfs.gz
+u-percpu-stores-20261011/native-command.json.gz,0,json,argv[12],-append
+u-percpu-stores-20261011/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-stores-20261011/native-command.json.gz,0,json,argv[14],-nographic
+u-percpu-stores-20261011/native-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-stores-20261011/native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-percpu-stores-20261011/candidate-command.json.gz,0,json,argv.length,16
+u-percpu-stores-20261011/candidate-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-stores-20261011/candidate-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-stores-20261011/candidate-command.json.gz,0,json,argv[2],-cpu
+u-percpu-stores-20261011/candidate-command.json.gz,0,json,argv[3],host
+u-percpu-stores-20261011/candidate-command.json.gz,0,json,argv[4],-smp
+u-percpu-stores-20261011/candidate-command.json.gz,0,json,argv[5],4
+u-percpu-stores-20261011/candidate-command.json.gz,0,json,argv[6],-m
+u-percpu-stores-20261011/candidate-command.json.gz,0,json,argv[7],1024
+u-percpu-stores-20261011/candidate-command.json.gz,0,json,argv[8],-kernel
+u-percpu-stores-20261011/candidate-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-percpu-stores-20261011/candidate-command.json.gz,0,json,argv[10],-initrd
+u-percpu-stores-20261011/candidate-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-gs-field-updates/candidate-initramfs.gz
+u-percpu-stores-20261011/candidate-command.json.gz,0,json,argv[12],-append
+u-percpu-stores-20261011/candidate-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-stores-20261011/candidate-command.json.gz,0,json,argv[14],-nographic
+u-percpu-stores-20261011/candidate-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-stores-20261011/candidate-command.json.gz,0,json,image_sha256,15e4eafabc879256fbbbb313db3103d16675bb95d43fa854512abea29004eaaa
+u-percpu-stores-20261011/diagnostics/compile-selected-binding-fixed.log.gz,1,observation,text,"{'function': 'store_test', 'compiled': False, 'stage': 'assembly-requirements', 'message': 'error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in store_test'}"
+u-percpu-stores-20261011/diagnostics/compile-selected-binding-fixed.log.gz,1,field,opcode,MOV64rm;
+u-percpu-stores-20261011/diagnostics/kernel-build.log.gz,6292,repeated_observation,occurrences,4
+u-percpu-stores-20261011/diagnostics/kernel-build.log.gz,6292,repeated_observation,last_source_line,6298
+u-percpu-stores-20261011/diagnostics/kernel-build.log.gz,6292,observation,text,/workspaces/repository/kernel/kernel/ebpfos/percpu_stores.c:116:20: error: use of undeclared identifier 'BPF_PROG_TYPE_EBPFOS_COMPONENT'
+u-percpu-stores-20261011/diagnostics/kernel-build.log.gz,6705,observation,text,make[5]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: kernel/ebpfos/percpu_stores.o] Error 1
+u-percpu-stores-20261011/diagnostics/kernel-build.log.gz,6719,observation,text,| make[4]: *** [/workspaces/repository/kernel/scripts/Makefile.build:548: kernel/ebpfos] Error 2
+u-percpu-stores-20261011/diagnostics/kernel-build.log.gz,21658,observation,text,"| stat  561 | i_c_ D_E_FaIlNwEa_yUsN_LiOnCKl_iGnUeA RcDl(a_snsa_m#e#,_ n_atmyepe, #_#u_ntl occlka,s s___##VA__nAaRmGeS#_#__)c       o        \"
+u-percpu-stores-20261011/diagnostics/kernel-build.log.gz,52510,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:548: kernel] Error 2
+u-percpu-stores-20261011/diagnostics/kernel-build.log.gz,129544,observation,text,"500 | st  a561t | i_c_ D_E_FaIlNwEa_yUsN_LiOnClKi_nGeU AcRlDa(s_sn_a#m#e_,n a_mtey#p#e_,t  _culnalsosc_k#,# __n_aVmAe_#A#R_GcSo_n_s)t       r        u\c"
+u-percpu-stores-20261011/diagnostics/kernel-build.log.gz,187696,observation,text,"| stati   14 | c#  _de_failnew __ayctx_sbtf_a_cquires(i.nl..)i _n_aett rcibutel_a_s(s(_bt#f#_decl_ta_g(""connatmexte_a#c#q_uti re:c"" l#a_s_sV_A_#A#RGS___n)a)m)e"
+u-percpu-stores-20261011/diagnostics/kernel-build.log.gz,311742,observation,text,500 | st  a168t | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#o#c_kn(a.m.e.#)# __t_ cctlxa_sbst_f#_#a_cnqaumiree#s#(__c_oVnAs_tArRuGcSt_o_r)(
+u-percpu-stores-20261011/diagnostics/kernel-build.log.gz,401632,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
+u-percpu-stores-20261011/diagnostics/kernel-build.log.gz,401633,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+u-percpu-stores-20261011/diagnostics/kernel-build.log.gz,401635,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+u-percpu-stores-20261011/diagnostics/kernel-build-default-pahole-aborted.log.gz,17871,repeated_observation,occurrences,32
+u-percpu-stores-20261011/diagnostics/kernel-build-default-pahole-aborted.log.gz,17871,repeated_observation,last_source_line,18926
+u-percpu-stores-20261011/diagnostics/kernel-build-default-pahole-aborted.log.gz,18955,repeated_observation,occurrences,11
+u-percpu-stores-20261011/diagnostics/kernel-build-default-pahole-aborted.log.gz,18955,repeated_observation,last_source_line,19293
+u-percpu-stores-20261011/diagnostics/kernel-build-default-pahole-aborted.log.gz,811952,repeated_observation,occurrences,4
+u-percpu-stores-20261011/diagnostics/kernel-build-default-pahole-aborted.log.gz,811952,repeated_observation,last_source_line,811989
+u-percpu-stores-20261011/diagnostics/kernel-build-default-pahole-aborted.log.gz,14696,observation,text,CC      kernel/panic.o
+u-percpu-stores-20261011/diagnostics/kernel-build-default-pahole-aborted.log.gz,17871,observation,text,In file included from /workspaces/repository/kernel/kernel/panic.c:14:
+u-percpu-stores-20261011/diagnostics/kernel-build-default-pahole-aborted.log.gz,18955,observation,text,In file included from /workspaces/repository/kernel/kernel/panic.c:15:
+u-percpu-stores-20261011/diagnostics/kernel-build-default-pahole-aborted.log.gz,422255,observation,text,"ta   t25i | c# d_e_failnwea y_s__CiOnNlCiAnTe( ac,l abs)s _a# ##_#n abm"
+u-percpu-stores-20261011/diagnostics/kernel-build-default-pahole-aborted.log.gz,593616,observation,text,500 | sta  t301i | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_ #        #___naacmqeu#i#r_ets _ccltaxs_sl_o#c#k_(n_a_mVeA#_#A_RcGoSn_s_t)rIn file included from
+u-percpu-stores-20261011/diagnostics/kernel-build-default-pahole-aborted.log.gz,594098,observation,text,500 | sta  t585i | c# d_e_failnwea yDsE_FiInNlEi_nLeO CcKl_aGsUsA_R#D#__1n_aCmOeN#D#(_Xt. .c.l)a sCsO_N#C#A_TnEaNmAeT#E#(_DcEoFnIsNtEr_uLcOtCoKr_(G_UtAyRpDe_ 1*_lC)O N\D
+u-percpu-stores-20261011/diagnostics/kernel-build-default-pahole-aborted.log.gz,649147,observation,text,"500 | st  a561t | i_c_ D_E_FaIlNwEa_yUsN_LiOnClKi_nGeU AcRlDa(s_sn_a#m#e_,n a_mtey#p#e_,t  _culnalsosc_k#,# __n_aVmAe_#A#R_GcSo_n_s)t       r        u\c"
+u-percpu-stores-20261011/diagnostics/kernel-build-default-pahole-aborted.log.gz,723589,observation,text,"at  i571c |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a(srsa_w#_#s_pnianmleo#c#k__ti rcqlsaasvse_,# #r_anwa_msep#i#n_lcoocnks_ttr,u"
+u-percpu-stores-20261011/diagnostics/kernel-build-default-pahole-aborted.log.gz,747585,observation,text,"55 | cl  a561s | s___lDoEcFaIlN_El_oUcNkL_OiCrKq_sGaUvAeR_Dc(o_nnsatmreu,c t_otry"
+u-percpu-stores-20261011/diagnostics/kernel-build-default-pahole-aborted.log.gz,811952,observation,text,/workspaces/repository/kernel/kernel/ebpfos/percpu_stores.c:116:20: error: use of undeclared identifier 'BPF_PROG_TYPE_EBPFOS_COMPONENT'
+u-percpu-stores-20261011/diagnostics/kernel-build-default-pahole-aborted.log.gz,811992,observation,text,make[5]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: kernel/ebpfos/percpu_stores.o] Error 1
+u-percpu-stores-20261011/diagnostics/kernel-build-default-pahole-aborted.log.gz,811993,observation,text,make[4]: *** [/workspaces/repository/kernel/scripts/Makefile.build:548: kernel/ebpfos] Error 2
+u-percpu-stores-20261011/diagnostics/kernel-build-default-pahole-aborted.log.gz,913529,observation,text,"_irqsa  v561e | ,_ _lDoEcFaIlN_El_oUcNkL_OtC K___GpUeArRcDp(u_,n"
+u-percpu-stores-20261011/diagnostics/kernel-build-labels-fixed.log.gz,5283,repeated_observation,occurrences,39
+u-percpu-stores-20261011/diagnostics/kernel-build-labels-fixed.log.gz,5283,repeated_observation,last_source_line,7756
+u-percpu-stores-20261011/diagnostics/kernel-build-labels-fixed.log.gz,4805,observation,text,CC      arch/x86/boot/compressed/error.o
+u-percpu-stores-20261011/diagnostics/kernel-build-labels-fixed.log.gz,5283,observation,text,In file included from /workspaces/repository/kernel/arch/x86/boot/compressed/error.c:7:
+u-percpu-stores-20261011/diagnostics/kernel-build-labels-fixed.log.gz,6015,observation,text,"663 | DECLARE_LOCK_GUARD_1_ATTRS(write_lock_irq, __acquires(_T), __releases(*(rIn file included from w/workspaces/repository/kernel/arch/x86/boot/compressed/error.c:lock_t **)_T))"
+u-percpu-stores-20261011/diagnostics/kernel-build-labels-fixed.log.gz,6084,observation,text,301 | #define __acquirIn file included from e/workspaces/repository/kernel/arch/x86/boot/compressed/error.cs:(7:
+u-percpu-stores-20261011/diagnostics/kernel-build-labels-fixed.log.gz,7153,observation,text,In file included from /workspaces/repository/kernel/include/linux/uprobes.h:In file included from 19/workspaces/repository/kernel/arch/x86/boot/compressed/error.c:
+u-percpu-stores-20261011/diagnostics/kernel-build-labels-fixed.log.gz,15253,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#4)
+u-percpu-stores-20261011/diagnostics/host.log.gz,8,observation,text,AssertionError: []
+u-percpu-stores-20261011/diagnostics/host-final.log.gz,1,observation,text,"{""checks"": 12, ""passed"": 12}"
+u-percpu-stores-20261011/diagnostics/host-final.log.gz,1,json_log_field,checks,12
+u-percpu-stores-20261011/diagnostics/host-final.log.gz,1,json_log_field,passed,12
+u-percpu-stores-20261011/diagnostics/compile-selected-final.log.gz,1,observation,text,"{'function': 'store_test', 'compiled': False, 'stage': 'assembly-requirements', 'message': 'error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in store_test'}"
+u-percpu-stores-20261011/diagnostics/compile-selected-final.log.gz,1,field,opcode,MOV64rm;
+u-percpu-stores-20261011/diagnostics/compile-selected-final.log.gz,2,observation,text,"{'function': 'rcu_momentary_eqs', 'compiled': False, 'stage': 'assembly-requirements', 'message': 'error: unlowered x86 assembly: segmented opcode=MOV8mi; typed CPU/context storage binding required in rcu_momentary_eqs at line 2158754481'}"
+u-percpu-stores-20261011/diagnostics/compile-selected-final.log.gz,2,field,opcode,MOV8mi;
+u-percpu-stores-20261011/diagnostics/old-host.log.gz,1,observation,text,"{""checks"": 14, ""passed"": 14}"
+u-percpu-stores-20261011/diagnostics/old-host.log.gz,1,json_log_field,checks,14
+u-percpu-stores-20261011/diagnostics/old-host.log.gz,1,json_log_field,passed,14
+u-percpu-stores-20261011/diagnostics/kernel-build-symbol-fixed.log.gz,4722,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#5)
+u-percpu-stores-20261011/diagnostics/kernel-build-fixed.log.gz,5295,observation,text,ld.lld: error: ld-temp.o <inline asm>:12272:1: symbol 'store8_ids' is already defined
+u-percpu-stores-20261011/diagnostics/kernel-build-fixed.log.gz,5300,observation,text,ld.lld: error: ld-temp.o <inline asm>:12276:1: symbol '__BTF_ID__set8__store8_ids' is already defined
+u-percpu-stores-20261011/diagnostics/kernel-build-fixed.log.gz,5305,observation,text,ld.lld: error: ld-temp.o <inline asm>:12293:1: symbol 'store16_ids' is already defined
+u-percpu-stores-20261011/diagnostics/kernel-build-fixed.log.gz,5310,observation,text,ld.lld: error: ld-temp.o <inline asm>:12297:1: symbol '__BTF_ID__set8__store16_ids' is already defined
+u-percpu-stores-20261011/diagnostics/kernel-build-fixed.log.gz,5315,observation,text,ld.lld: error: ld-temp.o <inline asm>:12314:1: symbol 'store32_ids' is already defined
+u-percpu-stores-20261011/diagnostics/kernel-build-fixed.log.gz,5320,observation,text,ld.lld: error: ld-temp.o <inline asm>:12318:1: symbol '__BTF_ID__set8__store32_ids' is already defined
+u-percpu-stores-20261011/diagnostics/kernel-build-fixed.log.gz,5325,observation,text,ld.lld: error: ld-temp.o <inline asm>:12335:1: symbol 'store64_ids' is already defined
+u-percpu-stores-20261011/diagnostics/kernel-build-fixed.log.gz,5330,observation,text,ld.lld: error: ld-temp.o <inline asm>:12339:1: symbol '__BTF_ID__set8__store64_ids' is already defined
+u-percpu-stores-20261011/diagnostics/kernel-build-fixed.log.gz,5334,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.vmlinux_o:76: vmlinux.o] Error 1
+u-percpu-stores-20261011/diagnostics/kernel-build-fixed.log.gz,5335,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:1340: vmlinux_o] Error 2
+u-percpu-stores-20261011/diagnostics/kernel-build-fixed.log.gz,5336,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+u-percpu-stores-20261011/diagnostics/kernel-build-fixed.log.gz,5338,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+u-percpu-stores-20261011/candidate/matrix.txt.gz,2,observation,text,libbpf: failed to find valid kernel BTF
+u-percpu-stores-20261011/candidate/execution.csv.gz,0,json,rows,0
+u-percpu-stores-20261011/candidate/execution.csv.gz,0,json,columns.length,0
+u-percpu-stores-20261011/candidate/execution.csv.gz,0,json,malformed_rows,0
+u-percpu-stores-20261011/candidate/execution.csv.gz,0,json,header_recognized,false
+u-percpu-stores-20261011/candidate/execution.csv.gz,0,json,preface.length,0
+u-percpu-stores-20261011/candidate/execution.csv.gz,0,json,schema_known,true
+u-percpu-stores-20261011/candidate/execution.csv.gz,0,json,schema_source,empty table
+u-percpu-stores-20261011/candidate/execution.csv.gz,0,json,outcomes.length,0
+u-percpu-stores-20261011/candidate/execution.csv.gz,0,json,small_rows.length,0
+u-percpu-stores-20261011/artifacts/selected-compile.json.gz,0,json,.length,2
+u-percpu-stores-20261011/artifacts/selected-compile.json.gz,0,json,[0].function,store_test
+u-percpu-stores-20261011/artifacts/selected-compile.json.gz,0,json,[0].compiled,true
+u-percpu-stores-20261011/artifacts/selected-compile.json.gz,0,json,[0].stage,compiled
+u-percpu-stores-20261011/artifacts/selected-compile.json.gz,0,json,[0].message,
+u-percpu-stores-20261011/artifacts/selected-compile.json.gz,0,json,[1].function,rcu_momentary_eqs
+u-percpu-stores-20261011/artifacts/selected-compile.json.gz,0,json,[1].compiled,true
+u-percpu-stores-20261011/artifacts/selected-compile.json.gz,0,json,[1].stage,compiled
+u-percpu-stores-20261011/artifacts/selected-compile.json.gz,0,json,[1].message,
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,.length,3
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].name,bindings
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv.length,24
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[0],clang++-18
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[1],-O2
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[2],-I/usr/lib/llvm-18/include
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[3],-std=c++17
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[4],-fno-exceptions
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[5],-funwind-tables
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[6],-D_GNU_SOURCE
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[7],-D__STDC_CONSTANT_MACROS
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[8],-D__STDC_FORMAT_MACROS
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[9],-D__STDC_LIMIT_MACROS
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[10],-L/usr/lib/llvm-18/lib
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[11],-lLLVM-18
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[12],-std=c++17
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[13],-I/workspaces/repository/kernel/tools/lib
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[14],-I/workspaces/repository/kernel/tools/include
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[15],-fPIC
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[16],-shared
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[17],"-Wl,-z,defs"
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[18],tools/componentizer/idioms/koperation_bindings.cpp
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[19],-l:libbpf.so.1
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[20],-lelf
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[21],-lz
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[22],-o
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].argv[23],/workspaces/repository/.build/u-gs-field-updates/tools/bindings.so
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[0].rc,0
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].name,assembly
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv.length,24
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[0],clang++-18
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[1],-O2
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[2],-I/usr/lib/llvm-18/include
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[3],-std=c++17
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[4],-fno-exceptions
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[5],-funwind-tables
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[6],-D_GNU_SOURCE
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[7],-D__STDC_CONSTANT_MACROS
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[8],-D__STDC_FORMAT_MACROS
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[9],-D__STDC_LIMIT_MACROS
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[10],-L/usr/lib/llvm-18/lib
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[11],-lLLVM-18
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[12],-std=c++17
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[13],-I/workspaces/repository/kernel/tools/lib
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[14],-I/workspaces/repository/kernel/tools/include
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[15],-fPIC
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[16],-shared
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[17],"-Wl,-z,defs"
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[18],tools/componentizer/plan/x86_ir_pass.cpp
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[19],-l:libbpf.so.1
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[20],-lelf
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[21],-lz
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[22],-o
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].argv[23],/workspaces/repository/.build/u-gs-field-updates/tools/assembly.so
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[1].rc,0
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].name,field-tool
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].argv.length,21
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].argv[0],clang++-18
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].argv[1],-O2
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].argv[2],-I/usr/lib/llvm-18/include
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].argv[3],-std=c++17
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].argv[4],-fno-exceptions
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].argv[5],-funwind-tables
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].argv[6],-D_GNU_SOURCE
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].argv[7],-D__STDC_CONSTANT_MACROS
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].argv[8],-D__STDC_FORMAT_MACROS
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].argv[9],-D__STDC_LIMIT_MACROS
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].argv[10],-L/usr/lib/llvm-18/lib
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].argv[11],-lLLVM-18
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].argv[12],-std=c++17
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].argv[13],-I/workspaces/repository/kernel/tools/lib
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].argv[14],-I/workspaces/repository/kernel/tools/include
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].argv[15],tools/componentizer/idioms/field_write_table.cpp
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].argv[16],-l:libbpf.so.1
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].argv[17],-lelf
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].argv[18],-lz
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].argv[19],-o
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].argv[20],/workspaces/repository/.build/u-gs-field-updates/tools/field-tool
+u-percpu-stores-20261011/artifacts/build-commands.json.gz,0,json,[2].rc,0
+u-percpu-stores-20261011/native/execution.csv.gz,0,json,rows,1024
+u-percpu-stores-20261011/native/execution.csv.gz,0,json,columns.length,5
+u-percpu-stores-20261011/native/execution.csv.gz,0,json,columns[0],cpu
+u-percpu-stores-20261011/native/execution.csv.gz,0,json,columns[1],case
+u-percpu-stores-20261011/native/execution.csv.gz,0,json,columns[2],return
+u-percpu-stores-20261011/native/execution.csv.gz,0,json,columns[3],errors
+u-percpu-stores-20261011/native/execution.csv.gz,0,json,columns[4],object_bytes
+u-percpu-stores-20261011/native/execution.csv.gz,0,json,malformed_rows,0
+u-percpu-stores-20261011/native/execution.csv.gz,0,json,header_recognized,true
+u-percpu-stores-20261011/native/execution.csv.gz,0,json,preface.length,0
+u-percpu-stores-20261011/native/execution.csv.gz,0,json,schema_known,true
+u-percpu-stores-20261011/native/execution.csv.gz,0,json,schema_source,named header
+u-percpu-stores-20261011/native/execution.csv.gz,0,json,outcomes.length,0
+u-percpu-stores-20261011/native/execution.csv.gz,0,json,small_rows.length,0
+u-percpu-stores-20261011:artifact-counts,0,json,regular_files,77
+u-percpu-stores-20261011:artifact-counts,0,json,member_bytes,9183060
+u-percpu-stores-20261011:artifact-counts,0,json,extensions..gz,77

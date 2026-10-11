@@ -1,0 +1,1000 @@
+member,line_in_preview,record,key,value
+v-byte-index-screen-20261011/baseline-build.log,2,observation,text,/workspaces/repository/results/v-byte-index-screen-20261011/compiler/fixed_global_array_indices.h:240:7: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+v-byte-index-screen-20261011/baseline-build.log,5,observation,text,/workspaces/repository/results/v-byte-index-screen-20261011/compiler/fixed_global_array_indices.h:244:7: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+v-byte-index-screen-20261011/baseline-build.log,8,observation,text,/workspaces/repository/results/v-byte-index-screen-20261011/compiler/fixed_global_array_indices.h:393:7: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+v-byte-index-screen-20261011/commands.json,0,json,.length,12
+v-byte-index-screen-20261011/commands.json,0,json,[0].argv.length,17
+v-byte-index-screen-20261011/commands.json,0,json,[0].argv[0],clang++-18
+v-byte-index-screen-20261011/commands.json,0,json,[0].argv[1],-fPIC
+v-byte-index-screen-20261011/commands.json,0,json,[0].argv[2],-shared
+v-byte-index-screen-20261011/commands.json,0,json,[0].argv[3],-O2
+v-byte-index-screen-20261011/commands.json,0,json,[0].argv[4],/workspaces/repository/results/v-byte-index-screen-20261011/compiler/baseline.cpp
+v-byte-index-screen-20261011/commands.json,0,json,[0].argv[5],-I/usr/lib/llvm-18/include
+v-byte-index-screen-20261011/commands.json,0,json,[0].argv[6],-std=c++17
+v-byte-index-screen-20261011/commands.json,0,json,[0].argv[7],-fno-exceptions
+v-byte-index-screen-20261011/commands.json,0,json,[0].argv[8],-funwind-tables
+v-byte-index-screen-20261011/commands.json,0,json,[0].argv[9],-D_GNU_SOURCE
+v-byte-index-screen-20261011/commands.json,0,json,[0].argv[10],-D__STDC_CONSTANT_MACROS
+v-byte-index-screen-20261011/commands.json,0,json,[0].argv[11],-D__STDC_FORMAT_MACROS
+v-byte-index-screen-20261011/commands.json,0,json,[0].argv[12],-D__STDC_LIMIT_MACROS
+v-byte-index-screen-20261011/commands.json,0,json,[0].argv[13],-L/usr/lib/llvm-18/lib
+v-byte-index-screen-20261011/commands.json,0,json,[0].argv[14],-lLLVM-18
+v-byte-index-screen-20261011/commands.json,0,json,[0].argv[15],-o
+v-byte-index-screen-20261011/commands.json,0,json,[0].argv[16],/workspaces/repository/results/v-byte-index-screen-20261011/baseline-offsets.so
+v-byte-index-screen-20261011/commands.json,0,json,[0].rc,0
+v-byte-index-screen-20261011/commands.json,0,json,[1].argv.length,6
+v-byte-index-screen-20261011/commands.json,0,json,[1].argv[0],opt-18
+v-byte-index-screen-20261011/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/results/v-byte-index-screen-20261011/baseline-offsets.so
+v-byte-index-screen-20261011/commands.json,0,json,[1].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),default<O2>,verify"
+v-byte-index-screen-20261011/commands.json,0,json,[1].argv[3],/workspaces/repository/results/v-byte-index-screen-20261011/current.bc
+v-byte-index-screen-20261011/commands.json,0,json,[1].argv[4],-o
+v-byte-index-screen-20261011/commands.json,0,json,[1].argv[5],/workspaces/repository/results/v-byte-index-screen-20261011/baseline-final.bc
+v-byte-index-screen-20261011/commands.json,0,json,[1].rc,0
+v-byte-index-screen-20261011/commands.json,0,json,[2].argv.length,7
+v-byte-index-screen-20261011/commands.json,0,json,[2].argv[0],llc-18
+v-byte-index-screen-20261011/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-byte-index-screen-20261011/commands.json,0,json,[2].argv[2],-mcpu=v3
+v-byte-index-screen-20261011/commands.json,0,json,[2].argv[3],-filetype=obj
+v-byte-index-screen-20261011/commands.json,0,json,[2].argv[4],/workspaces/repository/results/v-byte-index-screen-20261011/baseline-final.bc
+v-byte-index-screen-20261011/commands.json,0,json,[2].argv[5],-o
+v-byte-index-screen-20261011/commands.json,0,json,[2].argv[6],/workspaces/repository/results/v-byte-index-screen-20261011/baseline-final.o
+v-byte-index-screen-20261011/commands.json,0,json,[2].rc,0
+v-byte-index-screen-20261011/commands.json,0,json,[3].argv.length,5
+v-byte-index-screen-20261011/commands.json,0,json,[3].argv[0],llvm-readelf-18
+v-byte-index-screen-20261011/commands.json,0,json,[3].argv[1],--sections
+v-byte-index-screen-20261011/commands.json,0,json,[3].argv[2],--symbols
+v-byte-index-screen-20261011/commands.json,0,json,[3].argv[3],--wide
+v-byte-index-screen-20261011/commands.json,0,json,[3].argv[4],/workspaces/repository/results/v-byte-index-screen-20261011/baseline-final.o
+v-byte-index-screen-20261011/commands.json,0,json,[3].rc,0
+v-byte-index-screen-20261011/commands.json,0,json,[4].argv.length,3
+v-byte-index-screen-20261011/commands.json,0,json,[4].argv[0],llvm-objcopy-18
+v-byte-index-screen-20261011/commands.json,0,json,[4].argv[1],--dump-section=.init.text=/workspaces/repository/results/v-byte-index-screen-20261011/baseline.init.text
+v-byte-index-screen-20261011/commands.json,0,json,[4].argv[2],/workspaces/repository/results/v-byte-index-screen-20261011/baseline-final.o
+v-byte-index-screen-20261011/commands.json,0,json,[4].rc,0
+v-byte-index-screen-20261011/commands.json,0,json,[5].argv.length,3
+v-byte-index-screen-20261011/commands.json,0,json,[5].argv[0],llvm-objcopy-18
+v-byte-index-screen-20261011/commands.json,0,json,[5].argv[1],--dump-section=.rel.init.text=/workspaces/repository/results/v-byte-index-screen-20261011/baseline.rel.init.text
+v-byte-index-screen-20261011/commands.json,0,json,[5].argv[2],/workspaces/repository/results/v-byte-index-screen-20261011/baseline-final.o
+v-byte-index-screen-20261011/commands.json,0,json,[5].rc,0
+v-byte-index-screen-20261011/commands.json,0,json,[6].argv.length,17
+v-byte-index-screen-20261011/commands.json,0,json,[6].argv[0],clang++-18
+v-byte-index-screen-20261011/commands.json,0,json,[6].argv[1],-fPIC
+v-byte-index-screen-20261011/commands.json,0,json,[6].argv[2],-shared
+v-byte-index-screen-20261011/commands.json,0,json,[6].argv[3],-O2
+v-byte-index-screen-20261011/commands.json,0,json,[6].argv[4],/workspaces/repository/results/v-byte-index-screen-20261011/compiler/constant_pointer_offsets.cpp
+v-byte-index-screen-20261011/commands.json,0,json,[6].argv[5],-I/usr/lib/llvm-18/include
+v-byte-index-screen-20261011/commands.json,0,json,[6].argv[6],-std=c++17
+v-byte-index-screen-20261011/commands.json,0,json,[6].argv[7],-fno-exceptions
+v-byte-index-screen-20261011/commands.json,0,json,[6].argv[8],-funwind-tables
+v-byte-index-screen-20261011/commands.json,0,json,[6].argv[9],-D_GNU_SOURCE
+v-byte-index-screen-20261011/commands.json,0,json,[6].argv[10],-D__STDC_CONSTANT_MACROS
+v-byte-index-screen-20261011/commands.json,0,json,[6].argv[11],-D__STDC_FORMAT_MACROS
+v-byte-index-screen-20261011/commands.json,0,json,[6].argv[12],-D__STDC_LIMIT_MACROS
+v-byte-index-screen-20261011/commands.json,0,json,[6].argv[13],-L/usr/lib/llvm-18/lib
+v-byte-index-screen-20261011/commands.json,0,json,[6].argv[14],-lLLVM-18
+v-byte-index-screen-20261011/commands.json,0,json,[6].argv[15],-o
+v-byte-index-screen-20261011/commands.json,0,json,[6].argv[16],/workspaces/repository/results/v-byte-index-screen-20261011/candidate-offsets.so
+v-byte-index-screen-20261011/commands.json,0,json,[6].rc,0
+v-byte-index-screen-20261011/commands.json,0,json,[7].argv.length,6
+v-byte-index-screen-20261011/commands.json,0,json,[7].argv[0],opt-18
+v-byte-index-screen-20261011/commands.json,0,json,[7].argv[1],-load-pass-plugin=/workspaces/repository/results/v-byte-index-screen-20261011/candidate-offsets.so
+v-byte-index-screen-20261011/commands.json,0,json,[7].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),default<O2>,verify"
+v-byte-index-screen-20261011/commands.json,0,json,[7].argv[3],/workspaces/repository/results/v-byte-index-screen-20261011/current.bc
+v-byte-index-screen-20261011/commands.json,0,json,[7].argv[4],-o
+v-byte-index-screen-20261011/commands.json,0,json,[7].argv[5],/workspaces/repository/results/v-byte-index-screen-20261011/candidate-final.bc
+v-byte-index-screen-20261011/commands.json,0,json,[7].rc,0
+v-byte-index-screen-20261011/commands.json,0,json,[8].argv.length,7
+v-byte-index-screen-20261011/commands.json,0,json,[8].argv[0],llc-18
+v-byte-index-screen-20261011/commands.json,0,json,[8].argv[1],-mtriple=bpf
+v-byte-index-screen-20261011/commands.json,0,json,[8].argv[2],-mcpu=v3
+v-byte-index-screen-20261011/commands.json,0,json,[8].argv[3],-filetype=obj
+v-byte-index-screen-20261011/commands.json,0,json,[8].argv[4],/workspaces/repository/results/v-byte-index-screen-20261011/candidate-final.bc
+v-byte-index-screen-20261011/commands.json,0,json,[8].argv[5],-o
+v-byte-index-screen-20261011/commands.json,0,json,[8].argv[6],/workspaces/repository/results/v-byte-index-screen-20261011/candidate-final.o
+v-byte-index-screen-20261011/commands.json,0,json,[8].rc,0
+v-byte-index-screen-20261011/commands.json,0,json,[9].argv.length,5
+v-byte-index-screen-20261011/commands.json,0,json,[9].argv[0],llvm-readelf-18
+v-byte-index-screen-20261011/commands.json,0,json,[9].argv[1],--sections
+v-byte-index-screen-20261011/commands.json,0,json,[9].argv[2],--symbols
+v-byte-index-screen-20261011/commands.json,0,json,[9].argv[3],--wide
+v-byte-index-screen-20261011/commands.json,0,json,[9].argv[4],/workspaces/repository/results/v-byte-index-screen-20261011/candidate-final.o
+v-byte-index-screen-20261011/commands.json,0,json,[9].rc,0
+v-byte-index-screen-20261011/commands.json,0,json,[10].argv.length,3
+v-byte-index-screen-20261011/commands.json,0,json,[10].argv[0],llvm-objcopy-18
+v-byte-index-screen-20261011/commands.json,0,json,[10].argv[1],--dump-section=.init.text=/workspaces/repository/results/v-byte-index-screen-20261011/candidate.init.text
+v-byte-index-screen-20261011/commands.json,0,json,[10].argv[2],/workspaces/repository/results/v-byte-index-screen-20261011/candidate-final.o
+v-byte-index-screen-20261011/commands.json,0,json,[10].rc,0
+v-byte-index-screen-20261011/commands.json,0,json,[11].argv.length,3
+v-byte-index-screen-20261011/commands.json,0,json,[11].argv[0],llvm-objcopy-18
+v-byte-index-screen-20261011/commands.json,0,json,[11].argv[1],--dump-section=.rel.init.text=/workspaces/repository/results/v-byte-index-screen-20261011/candidate.rel.init.text
+v-byte-index-screen-20261011/commands.json,0,json,[11].argv[2],/workspaces/repository/results/v-byte-index-screen-20261011/candidate-final.o
+v-byte-index-screen-20261011/commands.json,0,json,[11].rc,0
+v-byte-index-screen-20261011/btf-cluster.json,0,json,.length,121
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[0].id,1192
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[0].function,text_poke_memcpy
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[0].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[0].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[0].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[0].instructions,16
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[0].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[1].id,1194
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[1].function,text_poke_memset
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[1].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[1].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[1].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[1].instructions,14
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[1].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[2].id,1409
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[2].function,__copy_xstate_to_uabi_buf
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[2].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[2].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[2].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[2].instructions,925
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[2].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[3].id,1410
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[3].function,copy_xstate_to_uabi_buf
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[3].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[3].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[3].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[3].instructions,40
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[3].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[4].id,2585
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[4].function,clflush_cache_range
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[4].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[4].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[4].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[4].instructions,21
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[4].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[5].id,2587
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[5].function,arch_invalidate_pmem
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[5].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[5].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[5].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[5].instructions,22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[5].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[6].id,2778
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[6].function,sighand_ctor
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[6].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[6].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[6].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[6].instructions,8
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[6].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[7].id,6199
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[7].function,stack_trace_consume_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[7].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[7].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[7].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[7].instructions,24
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[7].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[8].id,7021
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[8].function,__g_next
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[8].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[8].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[8].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[8].instructions,37
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[8].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[9].id,8528
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[9].function,copy_map_value
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[9].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[9].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[9].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[9].instructions,123
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[9].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[10].id,8529
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[10].function,check_and_init_map_value
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[10].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[10].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[10].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[10].instructions,79
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[10].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[11].id,8912
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[11].function,bpf_refcount_acquire
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[11].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[11].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[11].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[11].instructions,48
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[11].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[12].id,8913
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[12].function,bpf_refcount_acquire_impl
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[12].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[12].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[12].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[12].instructions,5
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[12].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[13].id,9023
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[13].function,bpf_dynptr_init
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[13].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[13].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[13].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[13].instructions,6
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[13].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[14].id,9350
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[14].function,pcpu_freelist_populate
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[14].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[14].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[14].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[14].instructions,172
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[14].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[15].id,9359
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[15].function,bpf_lru_populate
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[15].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[15].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[15].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[15].instructions,209
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[15].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[16].id,9436
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[16].function,bpf_prog_update_insn_ptrs
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[16].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[16].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[16].verifier_message,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[16].instructions,70
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[16].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[17].id,9477
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[17].function,task_storage_ptr
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[17].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[17].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[17].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[17].instructions,3
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[17].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[18].id,9824
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[18].function,bpf_mem_alloc_set_dtor
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[18].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[18].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[18].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[18].instructions,184
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[18].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[19].id,9852
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[19].function,apply_range_clear_cb
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[19].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[19].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[19].verifier_message,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[19].instructions,36
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[19].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[20].id,9921
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[20].function,bpf_struct_ops_get
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[20].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[20].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[20].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[20].instructions,28
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[20].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[21].id,10405
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[21].function,static_call_site_swap
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[21].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[21].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[21].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[21].instructions,15
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[21].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[22].id,10780
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[22].function,uprobe_copy_from_page
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[22].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[22].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[22].verifier_message,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[22].instructions,31
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[22].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[23].id,11470
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[23].function,shmem_init_inode
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[23].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[23].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[23].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[23].instructions,539
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[23].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[24].id,11581
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[24].function,vmstat_show
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[24].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[24].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[24].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[24].instructions,107
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[24].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[25].id,12242
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[25].function,anon_vma_ctor
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[25].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[25].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[25].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[25].instructions,11
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[25].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[26].id,12710
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[26].function,__kmem_obj_info
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[26].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[26].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[26].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[26].instructions,43
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[26].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[27].id,13000
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[27].function,exact_lock
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[27].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[27].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[27].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[27].instructions,7
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[27].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[28].id,13359
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[28].function,path_check_mount
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[28].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[28].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[28].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[28].instructions,25
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[28].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[29].id,13397
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[29].function,find_submount
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[29].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[29].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[29].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[29].instructions,10
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[29].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[30].id,13545
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[30].function,init_once
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[30].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[30].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[30].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[30].instructions,539
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[30].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[31].id,13948
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[31].function,memory_read_from_buffer
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[31].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[31].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[31].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[31].instructions,43
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[31].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[32].id,14515
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[32].function,init_once.15498
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[32].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[32].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[32].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[32].instructions,539
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[32].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[33].id,15048
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[33].function,init_once.16116
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[33].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[33].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[33].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[33].instructions,571
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[33].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[34].id,15133
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[34].function,prandom_bytes_state
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[34].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[34].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[34].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[34].instructions,27
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[34].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[35].id,15242
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[35].function,import_ubuf
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[35].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[35].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[35].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[35].instructions,22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[35].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[36].id,15293
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[36].function,__kfifo_out_r
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[36].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[36].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[36].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[36].instructions,23
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[36].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[37].id,15294
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[37].function,kfifo_out_copy_r
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[37].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[37].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[37].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[37].instructions,162
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[37].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[38].id,15295
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[38].function,__kfifo_out_peek_r
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[38].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[38].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[38].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[38].instructions,35
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[38].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[39].id,15296
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[39].function,__kfifo_out_peek
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[39].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[39].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[39].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[39].instructions,113
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[39].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[40].id,15299
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[40].function,__kfifo_out
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[40].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[40].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[40].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[40].instructions,86
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[40].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[41].id,15302
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[41].function,__kfifo_init
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[41].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[41].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[41].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[41].instructions,61
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[41].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[42].id,15404
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[42].function,memcpy_and_pad
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[42].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[42].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[42].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[42].instructions,60
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[42].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[43].id,15509
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[43].function,iowrite8_rep
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[43].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[43].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[43].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[43].instructions,31
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[43].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[44].id,15510
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[44].function,iowrite8
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[44].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[44].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[44].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[44].instructions,19
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[44].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[45].id,15511
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[45].function,iowrite32be
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[45].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[45].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[45].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[45].instructions,30
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[45].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[46].id,15512
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[46].function,iowrite32_rep
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[46].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[46].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[46].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[46].instructions,39
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[46].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[47].id,15513
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[47].function,iowrite32
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[47].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[47].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[47].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[47].instructions,26
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[47].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[48].id,15514
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[48].function,iowrite16be
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[48].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[48].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[48].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[48].instructions,24
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[48].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[49].id,15515
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[49].function,iowrite16_rep
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[49].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[49].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[49].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[49].instructions,33
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[49].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[50].id,15516
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[50].function,iowrite16
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[50].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[50].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[50].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[50].instructions,21
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[50].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[51].id,15517
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[51].function,ioread8_rep
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[51].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[51].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[51].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[51].instructions,31
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[51].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[52].id,15518
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[52].function,ioread8
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[52].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[52].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[52].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[52].instructions,17
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[52].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[53].id,15519
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[53].function,ioread32be
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[53].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[53].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[53].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[53].instructions,27
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[53].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[54].id,15520
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[54].function,ioread32_rep
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[54].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[54].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[54].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[54].instructions,40
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[54].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[55].id,15521
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[55].function,ioread32
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[55].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[55].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[55].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[55].instructions,25
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[55].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[56].id,15522
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[56].function,ioread16be
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[56].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[56].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[56].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[56].instructions,21
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[56].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[57].id,15523
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[57].function,ioread16_rep
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[57].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[57].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[57].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[57].instructions,34
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[57].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[58].id,15524
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[58].function,ioread16
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[58].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[58].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[58].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[58].instructions,20
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[58].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[59].id,15527
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[59].function,__iowrite64be_lo_hi
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[59].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[59].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[59].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[59].instructions,50
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[59].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[60].id,15528
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[60].function,__iowrite64be_hi_lo
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[60].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[60].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[60].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[60].instructions,50
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[60].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[61].id,15529
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[61].function,__iowrite64_lo_hi
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[61].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[61].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[61].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[61].instructions,48
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[61].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[62].id,15530
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[62].function,__iowrite64_hi_lo
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[62].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[62].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[62].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[62].instructions,48
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[62].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[63].id,15531
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[63].function,__ioread64be_lo_hi
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[63].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[63].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[63].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[63].instructions,51
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[63].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[64].id,15532
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[64].function,__ioread64be_hi_lo
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[64].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[64].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[64].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[64].instructions,51
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[64].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[65].id,15533
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[65].function,__ioread64_lo_hi
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[65].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[65].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[65].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[65].instructions,49
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[65].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[66].id,15534
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[66].function,__ioread64_hi_lo
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[66].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[66].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[66].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[66].instructions,49
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[66].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[67].id,15535
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[67].function,__iowrite64_copy
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[67].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[67].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[67].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[67].instructions,39
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[67].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[68].id,15536
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[68].function,__ioread32_copy
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[68].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[68].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[68].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[68].instructions,17
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[68].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[69].id,15556
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[69].function,xxh64_update
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[69].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[69].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[69].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[69].instructions,362
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[69].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[70].id,15587
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[70].function,zstd_init_dstream
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[70].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[70].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[70].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[70].instructions,16
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[70].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[71].id,15588
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[71].function,zstd_init_dctx
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[71].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[71].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[71].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[71].instructions,16
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[71].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[72].id,15594
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[72].function,zstd_find_frame_compressed_size
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[72].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[72].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[72].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[72].instructions,12
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[72].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[73].id,15606
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[73].function,HUF_decompress1X2_usingDTable_internal
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[73].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[73].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[73].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[73].instructions,932
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[73].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[74].id,15607
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[74].function,HUF_decompress1X2_usingDTable_internal_bmi2
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[74].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[74].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[74].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[74].instructions,921
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[74].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[75].id,15611
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[75].function,HUF_decompress1X1_usingDTable_internal
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[75].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[75].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[75].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[75].instructions,442
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[75].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[76].id,15612
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[76].function,HUF_decompress1X1_usingDTable_internal_bmi2
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[76].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[76].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[76].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[76].instructions,430
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[76].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[77].id,15613
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[77].function,HUF_decompress1X_usingDTable
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[77].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[77].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[77].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[77].instructions,40
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[77].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[78].id,15616
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[78].function,HUF_decompress4X1_usingDTable_internal
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[78].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[78].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[78].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[78].instructions,1838
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[78].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[79].id,15617
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[79].function,HUF_decompress4X1_usingDTable_internal_bmi2
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[79].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[79].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[79].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[79].instructions,2325
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[79].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[80].id,15618
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[80].function,BIT_initDStream
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[80].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[80].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[80].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[80].instructions,136
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[80].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[81].id,15619
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[81].function,HUF_decompress4X1_usingDTable_internal_fast
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[81].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[81].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[81].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[81].instructions,1092
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[81].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[82].id,15620
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[82].function,HUF_DecompressFastArgs_init
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[82].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[82].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[82].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[82].instructions,291
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[82].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[83].id,15621
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[83].function,HUF_decompress4X2_usingDTable_internal_bmi2
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[83].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[83].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[83].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[83].instructions,4373
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[83].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[84].id,15651
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[84].function,ZSTD_readSkippableFrame
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[84].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[84].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[84].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[84].instructions,69
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[84].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[85].id,15652
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[85].function,ZSTD_findDecompressedSize
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[85].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[85].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[85].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[85].instructions,82
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[85].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[86].id,15653
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[86].function,ZSTD_findFrameSizeInfo
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[86].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[86].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[86].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[86].instructions,117
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[86].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[87].id,15654
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[87].function,ZSTD_findFrameCompressedSize
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[87].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[87].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[87].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[87].instructions,12
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[87].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[88].id,15656
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[88].function,ZSTD_decompressBound
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[88].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[88].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[88].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[88].instructions,26
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[88].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[89].id,15657
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[89].function,ZSTD_decompressionMargin
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[89].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[89].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[89].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[89].instructions,71
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[89].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[90].id,15658
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[90].function,ZSTD_insertBlock
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[90].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[90].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[90].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[90].instructions,14
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[90].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[91].id,15709
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[91].function,ZSTD_buildFSETable
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[91].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[91].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[91].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[91].instructions,332
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[91].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[92].id,15710
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[92].function,ZSTD_buildFSETable_body_bmi2
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[92].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[92].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[92].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[92].instructions,325
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[92].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[93].id,15724
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[93].function,ZSTD_checkContinuity
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[93].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[93].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[93].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[93].instructions,11
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[93].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[94].id,15739
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[94].function,FSE_buildDTable_wksp
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[94].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[94].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[94].verifier_message,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[94].instructions,15
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[94].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[95].id,15740
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[95].function,FSE_buildDTable_internal
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[95].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[95].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[95].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[95].instructions,319
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[95].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[96].id,15744
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[96].function,BIT_initDStream.16695
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[96].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[96].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[96].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[96].instructions,136
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[96].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[97].id,15843
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[97].function,memset_io
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[97].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[97].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[97].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[97].instructions,9
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[97].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[98].id,15844
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[98].function,memcpy_toio
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[98].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[98].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[98].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[98].instructions,79
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[98].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[99].id,15845
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[99].function,memcpy_fromio
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[99].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[99].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[99].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[99].instructions,81
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[99].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[100].id,16147
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[100].function,get_acpi_device
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[100].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[100].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[100].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[100].instructions,16
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[100].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[101].id,16420
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[101].function,stop_on_next
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[101].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[101].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[101].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[101].instructions,9
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[101].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[102].id,16563
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[102].function,acpi_ev_get_gpe_device
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[102].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[102].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[102].verifier_message,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[102].instructions,15
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[102].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[103].id,16963
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[103].function,acpi_rs_move_data
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[103].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[103].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[103].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[103].instructions,101
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[103].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[104].id,17597
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[104].function,pnpacpi_type_resources
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[104].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[104].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[104].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[104].instructions,55
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[104].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[105].id,18056
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[105].function,vc_uniscr_copy_line
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[105].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[105].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[105].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[105].instructions,175
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[105].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[106].id,19661
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[106].function,mc146818_get_time_callback
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[106].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[106].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[106].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[106].instructions,77
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[106].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[107].id,20284
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[107].function,acpi_pmtmr_register_suspend_resume_callback
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[107].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[107].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[107].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[107].instructions,10
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[107].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[108].id,20437
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[108].function,freader_init_from_file
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[108].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[108].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[108].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[108].instructions,12
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[108].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[109].id,20497
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[109].function,swap_ex
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[109].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[109].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[109].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[109].instructions,19
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[109].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[110].id,20720
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[110].function,radix_tree_node_ctor
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[110].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[110].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[110].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[110].instructions,582
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[110].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[111].id,20756
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[111].function,__siphash_unaligned
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[111].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[111].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[111].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[111].instructions,391
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[111].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[112].id,20757
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[112].function,__hsiphash_unaligned
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[112].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[112].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[112].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[112].instructions,285
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[112].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[113].id,20829
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[113].function,default_pointer
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[113].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[113].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[113].verifier_message,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[113].instructions,132
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[113].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[114].id,20916
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[114].function,ip_compute_csum
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[114].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[114].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[114].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[114].instructions,16
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[114].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[115].id,20917
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[115].function,csum_partial
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[115].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[115].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[115].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[115].instructions,892
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[115].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[116].id,20918
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[116].function,csum_partial_copy_nocheck
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[116].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[116].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[116].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[116].instructions,2
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[116].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[117].id,20962
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[117].function,insn_init
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[117].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[117].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[117].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[117].instructions,29
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[117].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[118].id,20974
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[118].function,insn_decode
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[118].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[118].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[118].verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[118].instructions,70
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[118].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[119].id,20977
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[119].function,arch_wb_cache_pmem
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[119].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[119].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[119].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[119].instructions,15
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[119].own_body_verdict,not_checked
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[120].id,20978
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[120].function,__memcpy_flushcache
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[120].compiler_message,
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[120].verifier_class,load_entry
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[120].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[120].instructions,172
+v-byte-index-screen-20261011/btf-cluster.json,0,json,[120].own_body_verdict,not_checked
+v-byte-index-screen-20261011/candidate-build.log,2,observation,text,/workspaces/repository/results/v-byte-index-screen-20261011/compiler/fixed_global_array_indices.h:240:7: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+v-byte-index-screen-20261011/candidate-build.log,5,observation,text,/workspaces/repository/results/v-byte-index-screen-20261011/compiler/fixed_global_array_indices.h:244:7: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+v-byte-index-screen-20261011/candidate-build.log,8,observation,text,/workspaces/repository/results/v-byte-index-screen-20261011/compiler/fixed_global_array_indices.h:393:7: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+v-byte-index-screen-20261011/summary.json,0,json,function,setup_xstate_cache
+v-byte-index-screen-20261011/summary.json,0,json,wk_id,1390
+v-byte-index-screen-20261011/summary.json,0,json,byte_addresses,8
+v-byte-index-screen-20261011/summary.json,0,json,normalized_addresses,1
+v-byte-index-screen-20261011/summary.json,0,json,instruction_bytes,2216
+v-byte-index-screen-20261011/summary.json,0,json,instruction_slots,277
+v-byte-index-screen-20261011/summary.json,0,json,instruction_sha256,bf0f61318043bad70e3cfe26d7180da632b3adc8efd3c20d69918eae9f9f5b8a
+v-byte-index-screen-20261011/summary.json,0,json,instruction_bytes_equal,true
+v-byte-index-screen-20261011/summary.json,0,json,relocation_bytes_equal,true
+v-byte-index-screen-20261011/summary.json,0,json,relocation_bytes,400
+v-byte-index-screen-20261011/summary.json,0,json,kvm_runs,0
+v-byte-index-screen-20261011/summary.json,0,json,new_admissions,0
+v-byte-index-screen-20261011/summary.json,0,json,product_rule,withheld
+v-byte-index-screen-20261011/summary.json,0,json,comparison,"post-lowering diagnostic, not WK pipeline acceptance"
+v-byte-index-screen-20261011/context.json,0,json,scope,host diagnostics only; no KVM execution
+v-byte-index-screen-20261011/context.json,0,json,wk_source_unit,results/wk-20261011T020934Z/units/1390.bc.gz
+v-byte-index-screen-20261011/context.json,0,json,wk_completed,results/wk-20261011T002309Z/per-function.jsonl.gz
+v-byte-index-screen-20261011/context.json,0,json,canonical_root,/workspaces/canonical/20261006-2d3e88d9f
+v-byte-index-screen-20261011/context.json,0,json,function,setup_xstate_cache
+v-byte-index-screen-20261011/context.json,0,json,wk_id,1390
+v-byte-index-screen-20261011/context.json,0,json,source_original_instruction_slots,282
+v-byte-index-screen-20261011/context.json,0,json,own_body_verdict,not_checked
+v-byte-index-screen-20261011/context.json,0,json,wk_verifier_class,load_entry
+v-byte-index-screen-20261011/context.json,0,json,wk_verifier_message,"invalid access to map value, value_size=240 off=240 size=4"
+v-byte-index-screen-20261011.tar.gz:artifact-counts,0,json,regular_files,37
+v-byte-index-screen-20261011.tar.gz:artifact-counts,0,json,member_bytes,539974
+v-byte-index-screen-20261011.tar.gz:artifact-counts,0,json,extensions..bc,3
+v-byte-index-screen-20261011.tar.gz:artifact-counts,0,json,extensions..log,15
+v-byte-index-screen-20261011.tar.gz:artifact-counts,0,json,extensions..so,2
+v-byte-index-screen-20261011.tar.gz:artifact-counts,0,json,extensions..json,4
+v-byte-index-screen-20261011.tar.gz:artifact-counts,0,json,extensions..text,6
+v-byte-index-screen-20261011.tar.gz:artifact-counts,0,json,extensions..o,2
+v-byte-index-screen-20261011.tar.gz:artifact-counts,0,json,extensions..ll,1
+v-byte-index-screen-20261011.tar.gz:artifact-counts,0,json,extensions..h,1
+v-byte-index-screen-20261011.tar.gz:artifact-counts,0,json,extensions..cpp,2
+v-byte-index-screen-20261011.tar.gz:artifact-counts,0,json,extensions..py,1
+v-byte-index-screen-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,2
+v-byte-index-screen-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,2
