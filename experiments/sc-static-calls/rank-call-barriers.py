@@ -21,6 +21,8 @@ def main():
     parser.add_argument('--m2-ranking', required=True, type=Path)
     parser.add_argument('--core-csv', required=True, type=Path)
     parser.add_argument('--csv', required=True, type=Path)
+    parser.add_argument('--effects-csv', type=Path,
+                        help='Rank retained unknown source writers by reach, not store frequency')
     parser.add_argument('--raw', required=True, type=Path)
     args = parser.parse_args()
     with tarfile.open(args.m2_ranking) as archive:
@@ -78,6 +80,28 @@ def main():
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
+    effect_rows = []
+    if args.effects_csv:
+        # These are source writers whose footprints still need attribution.
+        # Their own reach is a work priority, not a count of roots newly
+        # blocked: an unattributed write can affect bindings elsewhere too.
+        writes = defaultdict(int)
+        for site in fields['write_effects']['unattributed_write_sites']:
+            writes[site['function'], site['reason']] += 1
+        for (owner, reason), count in writes.items():
+            bits = masks.get(owner, 0)
+            effect_rows.append(dict(function=owner, reason=reason, writes=count,
+                                    core_member=int(owner in core),
+                                    core_reach=(bits & core_mask).bit_count(),
+                                    image_reach=bits.bit_count()))
+        effect_rows.sort(key=lambda r: (-r['core_reach'], -r['image_reach'],
+                                       r['function'], r['reason']))
+        args.effects_csv.parent.mkdir(parents=True, exist_ok=True)
+        with args.effects_csv.open('w') as stream:
+            writer = csv.DictWriter(stream, fieldnames=('function', 'reason', 'writes',
+                                    'core_member', 'core_reach', 'image_reach'), lineterminator='\n')
+            writer.writeheader()
+            writer.writerows(effect_rows)
     # Independent source-graph traversal checks the existing M2 bitset join.
     samples = [r for r in ('_raw_spin_lock', 'schedule', '_printk', '__kmalloc_noprof') if r in roots]
     counts = brute(graph, samples)
@@ -89,6 +113,7 @@ def main():
                    image_roots=len(roots), core_roots=len(core), open_groups=len(rows),
                    unresolved_sites=len(fields['unresolved_calls']),
                    incomplete_static_bindings=sum(not r['complete'] for r in bindings['bindings']),
+                   unknown_writer_groups=len(effect_rows), top_unknown_writers=effect_rows[:15],
                    traversal_check_roots=samples, top_groups=rows[:15],
                    scope='Overlapping source dependencies, not new admissions or exclusive failure attribution.')
     (args.raw / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')

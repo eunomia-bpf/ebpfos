@@ -1,0 +1,10 @@
+check,function,core_reach,image_reach,verdict
+independent_reverse_writer_reach,put_dec_trunc8,1615,14931,pass
+independent_reverse_writer_reach,widen_string,1615,14923,pass
+independent_reverse_writer_reach,string_nocheck,1614,14922,pass
+independent_reverse_writer_reach,put_dec_full8,1611,14927,pass
+independent_reverse_writer_reach,number,1609,14917,pass
+independent_reverse_writer_reach,desc_read,1597,14915,pass
+independent_reverse_writer_reach,__mod_zone_page_state,1595,14905,pass
+independent_reverse_writer_reach,mod_node_page_state,1593,14903,pass
+call_ranks_equal_previous_run,,,,pass

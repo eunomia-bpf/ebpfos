@@ -1,26 +1,25 @@
 # SC: whole-image call target sets
 
-Latest completed WK `145603`: **17,625 compiled / 2,978 own-body / 2,753
+Latest completed WK `175901`: **17,638 compiled / 3,012 own-body / 2,784
 closure-complete** out of 20,965. Its mixed compiler/image-context delta is
-+377 / +3 / +0 with no losses; no isolated SC credit. APIC read/write remain
-open, blocking **12,617 / 12,616** overlapping compiled closures; unresolved
-indirect target sets stop **2,189** bodies. The frozen loader lacks L1 field
-authority transport; the matching-library run is pending. These are WK's
-named admission counts, with its [library readback limitations](../../docs/history/wk-runs/wk-20261011T145603Z-loader-library-readback.md).
-[WK analysis and CSV](../../docs/history/wk-runs/wk-20261011T145603Z.md).
++13 / +34 / +31 with zero losses; no isolated SC credit. APIC read/write
+remain open, blocking **12,629 / 12,628** overlapping compiled closures;
+unresolved indirect target sets still stop **2,189** bodies.
+[WK analysis and CSV](../../docs/history/wk-runs/wk-20261011T175901Z.md).
 
 The selected-area, selected-container, source-merge, finite-field pointee and
 frozen offset/callable-value rules have no isolated admission or closure delta
 established by this mixed run. Separate KVM differentials remain pending.
 The latest completed table has no SC-owned admission regression.
 
-The [refreshed priority table and CSV](PRIORITY.md) rank WK `145603` with M2's
+The [refreshed priority table and CSV](PRIORITY.md) rank WK `175901` with M2's
 tool: clock read reaches 1,592 frozen CORE members / 14,927 historical image
 roots; APIC read/write reach 1,586 / 14,909 and 1,586 / 14,908. These overlap
 and are source counts, distinct from WK's compiled-closure ranking above.
-The reporter now recomputes counts after graph changes instead of requiring
-the older graph's counts. Target sets remain open; the scoped trace-buffer
-check retains its flexible-tail and public-output obligations.
+The writer ranking now orders retained unknown effects by CORE/image reach:
+printk formatting/output storage leads, ahead of the earlier tree-store
+frequency screen. All 19,538 unproved writes remain obligations; no source
+effect or target-set uncertainty is discarded.
 
 The NULL-span screen reads only eight leading CORE writers from canonical IR:
 `rb_erase`, `dequeue_entities`, `shrink_folio_list`, `handle_mm_fault`,
@@ -37,7 +36,7 @@ Rule ledger (rule → functions newly admitted → differential test):
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| Refresh call-barrier ranks on the current graph, retaining frozen CORE/image membership | 0; reporting repair, target sets still open | M2's four-root traversal and eight independent group traversals agree; one actual CORE body LLVM-verified, no KVM; [CSV](priority-145603-checks-20261011.csv) |
+| Rank retained source writers by CORE/image reach after WK's complete run | 0; reporting change, target sets still open | M2's four-root traversal and eight independent writer traversals agree; no new guest; [CSV](priority-175901-checks-20261011.csv) |
 | Require a proved non-null selection before excluding a NULL incoming storage span | 0; candidate withheld: eight NULL-bearing CORE spans, zero non-null proofs | Eight actual CORE bodies pass LLVM verification; no lowering, fixture or KVM; [CSV](core-null-span-screen-20261011.csv) |
 | Retain actual emitted direct-call targets alongside source dependencies before linking and closure measurement | 0 claimed; [saved ACPI caller gains its missing real `strlen` dependency](COMPILED-CALL-EDGES-20261011.md), WK pending | Same saved object bytes; eight artifact and 67 WK host controls pass; no KVM differential |
 | Require defined pointer-freeze operands before retaining callable/key/object sets, field identities or data spans | 0 claimed; [safety repair](POINTER-FREEZES-20261011.md), WK pending; six leading source bodies contain no freezes | Old compiler fails new control; repaired boundaries and both compiler suites pass; no KVM |

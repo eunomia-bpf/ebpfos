@@ -27,6 +27,15 @@ A termination bound and repeated verifier work are separate causes.
 
 ## What happened
 
+SC's [completed WK writer ranking and CSV](../../experiments/sc-static-calls/PRIORITY.md)
+on October 11 distinguishes store frequency from source reach: four retained
+`put_dec_trunc8` writes reach 1,615 CORE members / 14,931 image roots and lead
+the work order. All 19,538 unattributed writes remain obligations; repairing
+one writer does not close a field while others can still modify it. Eight
+independent reverse traversals agree. The unchanged call-ranking bytes and
+WK's mixed +34 own-body / +31 closure counts supply no isolated SC gain.
+Raw: `results/sc-wk-175901-call-effects-20261011.tar.gz`; no new guest.
+
 SC's [CORE NULL-span screen and CSV](../../experiments/sc-static-calls/STATUS.md)
 checks eight leading writer bodies on October 11: all eight NULL-bearing
 merge spans are in `rb_erase`, and LLVM proves none non-null at the store.
