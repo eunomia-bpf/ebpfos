@@ -37,6 +37,20 @@ The [parameter-debug control](../history/data/lk-parameter-debug-20261005.tar.gz
 
 The [refresh collection](../history/data/lk-refresh-20261005.tar.gz.md) retains this fallback for both `mm_free_global_asid` and `special_mapping_close`: Linux #15 rejects the unnamed fault-result parameter as `Invalid arg#2`, libbpf discards optional BTF, and the ordinary program load succeeds before the component loader refuses the missing member description. The named failure extract preserves complete-object refusal separately from the successful individual-provider loads. A zero load return alone does not establish global-member admission.
 
+## Generated main entry recurrence (2026-10-11)
+
+The [halving control/CSV](../../experiments/u-imports/halving-loops-20261011.md)
+also generated a main wrapper without its own debug subprogram. Libbpf
+reported missing `.BTF.ext` function information for the main program and
+skipped the function information before the load failed. Attaching an
+accurate wrapper subprogram and naming its context parameter restored the
+description. Subsequent context-address and scalar-argument refusals were
+real verifier results and remained refusals until the execution adapter
+supplied the source numeric-address ABI. The final unchanged canonical body
+passes independent global verification and 1,632 separate-native lookups.
+The missing-BTF attempt establishes neither result. Raw first attempts and
+the final wrapper source are retained in `results/u-halving-search-20261011/`.
+
 ## Generated scalar popcount helper recurrence (2026-10-11)
 
 The [bitmap prototype](../../experiments/proto/bitmap-popcount-boundary/analysis.md)

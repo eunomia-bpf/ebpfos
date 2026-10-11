@@ -17,6 +17,7 @@
 #include "llvm/Transforms/InstCombine/InstCombine.h"
 #include "finite_effect_loops.h"
 #include "subtraction_loops.h"
+#include "halving_loop_bounds.h"
 using namespace llvm;
 namespace {
 struct FiniteEffectCleanup : PassInfoMixin<FiniteEffectCleanup> {
@@ -144,7 +145,8 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
         return true;
       }
       if (name!="ebpfos-constant-loop-counts" && name!="ebpfos-exact-loop-counts") return false;
-      passes.addPass(ConstantLoopCounts(name=="ebpfos-exact-loop-counts"));return true;
+      passes.addPass(ConstantLoopCounts(name=="ebpfos-exact-loop-counts"));
+      passes.addPass(ebpfos::HalvingLoopBounds());return true;
     });
   }};
 }

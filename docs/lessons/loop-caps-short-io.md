@@ -56,6 +56,27 @@ For retries, hold the source condition true and let acquisition succeed for more
 
 Inspect outer and inner budgets together. A proposed chain control should retain a non-NULL next pointer beyond the emitted inner cap, compare every source visit/effect and show who resumes pending work. Separately vary branch count without changing the source chain length to expose a compiler-derived limit. These are proposed controls for the inspected August rules, not passing KVM experiments. [Actual one-iteration fixture](https://github.com/eunomia-bpf/ebpfos/blob/d33194b8d5651af568da2afea66873b43ce92f5a/tests/target-upstream-jit-request/test_pointer_provenance.py).
 
+## A geometric source bound preserves completion, 2026-10-11
+
+[The halving rule and CSV](../../experiments/u-imports/halving-loops-20261011.md)
+use a source recurrence and exit, rather than a compiler work allowance.
+After the first logical shift, a w-bit count is at most 2^(w-1)-1, including
+an initial zero that decrements and wraps. A continuing source edge requires
+the shifted count to be positive; later optional decrements cannot wrap.
+After w iterations it must be zero. The added scalar predicate is therefore
+redundant, with every original exit and memory effect retained. No memory
+bound, pointer fact or verifier budget follows from that termination proof.
+
+An initial host expectation of 65 iterations for unguarded zero was wrong:
+the original IR takes 64. The 80 retained native boundary comparisons include
+that wrap and UINT64_MAX; the unnecessary initial-positivity restriction was
+removed. Eight matcher controls withhold signed shifts, decrement-by-two,
+the wrong continuation and unsupported width. These are host diagnostics.
+Actual KVM admits three previously rejected own bodies, and 1,632 core
+lookups match original canonical IR in a separate stock guest. The installed
+Linux exception table and faults are not exercised. Raw:
+`results/u-halving-search-20261011/`; whole-image WK admission remains pending.
+
 ## Related lessons
 
 [loop scalar range](loop-scalar-range.md), [native fallback](native-fallback.md), [copy in staging](copy-in-staging.md).

@@ -4,6 +4,18 @@ The recorded failure or scope limit shows why verbose verifier logs can fail a v
 
 ## What happened
 
+The [2026-10-11 halving control and CSV](../../experiments/u-imports/halving-loops-20261011.md)
+reproduced saturation on canonical `cp_in_range16`: its integrated body and
+read helper both printed independent successes, but the rotating log retained
+exactly 8,388,607 bytes and the syscall returned ENOSPC. Replaying the identical
+baseline/candidate objects with a measurement-only 32 MiB buffer retained a
+complete log: baseline still rejects the infinite loop; candidate loads with
+97 translated instructions and three global functions. The verifier checks,
+budgets, field tables and image are unchanged, and WK's loader is unchanged.
+The initial saturated return is retained as a failed load rather than an
+executable admission. Raw: `results/u-halving-search-20261011/focused/` and
+`log-retry/`; frozen diagnostic-loader source is alongside them.
+
 On 2026-10-10 the prototype/archive lane recorded the following evidence. These are its reported observations; this lessons lane did not rerun the experiment.
 
 The 4,096-call `hex_to_bin` timing entry printed its global-function success and
