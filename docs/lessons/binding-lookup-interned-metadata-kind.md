@@ -102,3 +102,16 @@ persists. LLVM-printed modules with a common module identifier are identical
 after removing only that attachment. Discovery uses the existing-kind reader
 so missing source metadata registers nothing. [Analysis/CSV](../../experiments/sc-static-calls/CPU-AREA-SOURCE-20261011.md)
 cites both comparisons in `results/sc-cpu-area-source-20261011.tar.gz`.
+
+## Selected-area reader recurrence, 2026-10-11
+
+The [selected-area source check and CSV](../../experiments/sc-static-calls/SELECTED-AREA-EFFECTS-20261011.md)
+again exposed absent-kind registration, this time on a `GlobalVariable`.
+The existing CPU-selection control fails `before==after` at line 533 after
+the new reader asks for an absent `ebpfos.percpu.area.root` marker. Its
+source instructions remain identical, so a printed-IR-only comparison missed
+the mutation. The reader now enumerates attached tags and existing kind names
+before reading the area marker or its mapping. Evidence: the failed
+`passing-indirect-controls.log`, `pre-metadata-repair-indirect_calls.h` and
+corrected suites in `results/sc-core-atomic-effects-20261011.tar.gz`. No new
+metadata, runtime check or pointer type is introduced.

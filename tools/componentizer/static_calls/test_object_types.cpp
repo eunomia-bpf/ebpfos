@@ -778,6 +778,66 @@ int main(int argc,char **argv) {
     areaData->setMetadata("ebpfos.koperation.percpu-source",original);
     bindSource(plain,plainVar,record,0);if(!rejected()) {errs()<<"wrong area mapping accepted\n";return 1;}
     bindSource(plain,plainVar,record,8);
+    // The same area mapping survives this_cpu_ptr selection and ordinary
+    // atomics. It narrows storage effects, without retyping the helper result.
+    emit.SetInsertPoint(owner->getEntryBlock().getTerminator());
+    auto *selector=ConstantExpr::getIntToPtr(emit.getInt64(154),emit.getPtrTy());
+    auto *selected=emit.CreateCall(FunctionType::get(emit.getPtrTy(),{emit.getPtrTy()},false),selector,{areaRoot});
+    auto *selectedData=emit.CreateGEP(emit.getInt8Ty(),selected,emit.getInt64(8));
+    auto *selectedCode=emit.CreateGEP(emit.getInt8Ty(),selected,emit.getInt64(16));
+    auto *selectedEnd=emit.CreateGEP(emit.getInt8Ty(),selected,emit.getInt64(20));
+    auto *selectedWrite=emit.CreateAtomicRMW(AtomicRMWInst::Add,selectedData,emit.getInt64(1),
+      MaybeAlign(8),AtomicOrdering::SequentiallyConsistent);
+    IndirectAnalysis selection(areaSource,&areaImage);std::set<IndirectAnalysis::Field> selectedFields;
+    if(!selection.nonCodeSpan(selectedData,8,0,selectedWrite) ||
+       selection.nonCodeSpan(selectedCode,8,0,selectedWrite) ||
+       selection.nonCodeSpan(selectedEnd,8,0,selectedWrite) ||
+       selection.nonCodeSpan(selectedData,8,-1,selectedWrite) ||
+       !selection.writeSpanFields(selectedCode,8,0,selectedWrite,selectedFields) ||
+       selectedFields!=std::set<IndirectAnalysis::Field>{{unsigned(record),1}} ||
+       areaSource.objectType(selected) || areaSource.objectType(selectedData)){errs()<<"Selected area control failed at line "<<__LINE__<<"\n";return 1;}
+    auto selectionRefused=[&] {
+      IndirectAnalysis probe(areaSource,&areaImage);
+      return !probe.nonCodeSpan(selectedData,8,0,selectedWrite);
+    };
+    auto *rootIdentity=areaRoot->getMetadata("ebpfos.percpu.symbol");
+    areaRoot->setMetadata("ebpfos.percpu.symbol",MDNode::get(context,{number(areaVar),number(record)}));
+    if(!selectionRefused()){errs()<<"Selected area control failed at line "<<__LINE__<<"\n";return 1;}
+    areaRoot->setMetadata("ebpfos.percpu.symbol",rootIdentity);
+    auto *rootExtent=areaRoot->getMetadata("ebpfos.percpu.area.root");
+    areaRoot->setMetadata("ebpfos.percpu.area.root",MDNode::get(context,number(24)));
+    if(!selectionRefused()){errs()<<"Selected area control failed at line "<<__LINE__<<"\n";return 1;}
+    areaRoot->setMetadata("ebpfos.percpu.area.root",rootExtent);
+    bindSource(plain,plainVar,record,0);if(!selectionRefused()){errs()<<"Selected area control failed at line "<<__LINE__<<"\n";return 1;}
+    bindSource(plain,plainVar,record,8);
+    auto *binding=plain->getMetadata("ebpfos.percpu.symbol");
+    plain->setMetadata("ebpfos.percpu.symbol",nullptr);if(!selectionRefused()){errs()<<"Selected area control failed at line "<<__LINE__<<"\n";return 1;}
+    plain->setMetadata("ebpfos.percpu.symbol",binding);
+    IndirectAnalysis wrongSelection(areaSource,&areaSource.btf);
+    if(wrongSelection.nonCodeSpan(selectedData,8,0,selectedWrite)){errs()<<"Selected area control failed at line "<<__LINE__<<"\n";return 1;}
+    selection.erasedCodeObjects.insert(plain);
+    if(selection.nonCodeSpan(selectedData,8,0,selectedWrite)){errs()<<"Selected area control failed at line "<<__LINE__<<"\n";return 1;}
+    selection.erasedCodeObjects.erase(plain);
+    areaSource.effectSourceViews[selected]={{selected,0,unsigned(record),{selected}}};
+    if(!selectionRefused()){errs()<<"Selected area control failed at line "<<__LINE__<<"\n";return 1;}
+    areaSource.effectSourceViews.erase(selected);
+    selected->setCalledOperand(ConstantExpr::getIntToPtr(emit.getInt64(153),emit.getPtrTy()));
+    if(!selectionRefused()){errs()<<"Selected area control failed at line "<<__LINE__<<"\n";return 1;}selected->setCalledOperand(selector);
+    auto *overlapping=const_cast<btf_member *>(btf_members(areaImage.type(areaRecord)));
+    unsigned originalOffset=overlapping[2].offset;overlapping[2].offset=64;
+    if(!selectionRefused()){errs()<<"Selected area control failed at line "<<__LINE__<<"\n";return 1;}overlapping[2].offset=originalOffset;
+    auto *encoded=emit.CreateStore(ConstantExpr::getPtrToInt(target,emit.getInt64Ty()),selectedData);
+    IndirectAnalysis encodedSelection(areaSource,&areaImage);
+    if(encodedSelection.nonCodeSpan(selectedData,8,0,encoded) ||
+       !encodedSelection.erasedCodeFields.count({unsigned(record),0})){errs()<<"Selected area control failed at line "<<__LINE__<<"\n";return 1;}
+    encoded->eraseFromParent();
+    auto *codeAssembly=emit.CreateCall(InlineAsm::get(FunctionType::get(emit.getVoidTy(),
+      {emit.getPtrTy(),emit.getPtrTy()},false),"movq $1, $0","=*m,r,~{memory}",true),{selectedData,target});
+    codeAssembly->addParamAttr(0,Attribute::get(context,Attribute::ElementType,emit.getInt64Ty()));
+    IndirectAnalysis assemblySelection(areaSource,&areaImage);
+    if(!assemblySelection.callEffects(codeAssembly).writes){errs()<<"Selected area control failed at line "<<__LINE__<<"\n";return 1;}
+    codeAssembly->eraseFromParent();
+    outs()<<"Selected per-CPU area spans recover original source effects; callbacks, crossing spans, wrong images/mappings, erased code and native overlays refuse; result pointers stay untyped: pass\n";
     plain->setMetadata("ebpfos.percpu.symbol",nullptr);
     if(!rejected()) {errs()<<"missing source binding accepted\n";return 1;}
     if(verifyModule(cpu,&errs()))return 1;

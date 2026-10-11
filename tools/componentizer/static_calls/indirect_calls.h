@@ -390,6 +390,17 @@ struct IndirectAnalysis {
       if(value && value->isSized()) {
         auto bytes=a.m.getDataLayout().getTypeStoreSize(value);
         std::set<Field> slots;
+        GlobalVariable *areaSource=nullptr;
+        auto area=bytes.isScalable() ? std::optional<bool>{} :
+          cpuAreaSpan(address,bytes.getFixedValue(),0,use,[&](unsigned type,int64_t at,uint64_t width) {
+            return at>=0 && transportSlots(type,at,width,slots);
+          },&areaSource);
+        if(area) {
+          if(!*area || slots.empty())erasedCodeObjects.insert(areaSource ? static_cast<Value *>(areaSource) : base);
+          else for(auto slot:slots)
+            if(!codePrototype(btf_members(a.btf.type(slot.first))[slot.second].type))erasedCodeFields.insert(slot);
+          return;
+        }
         auto instance=bytes.isScalable() ? std::optional<bool>{} :
           recordInstanceSpan(base,bytes.getFixedValue(),offset,use,[&](unsigned type,int64_t at,uint64_t width) {
             return at>=0 && transportSlots(type,at,width,slots);
@@ -1246,12 +1257,98 @@ struct IndirectAnalysis {
     if(valid)affected.insert(incoming.begin(),incoming.end());
     return valid;
   }
+  std::optional<bool> cpuAreaSpan(Value *address,uint64_t bytes,int64_t displacement,
+                                  Instruction *use,const SpanVisitor &visit,GlobalVariable **sourceObject=nullptr) {
+    // The immediate helper selects the complete execution-image area. Its
+    // byte projection can still identify one original source variable. This
+    // is an effect domain, never a pointer type or an allocation capability.
+    auto metadata=[](GlobalVariable &symbol,StringRef wanted)->MDNode * {
+      SmallVector<std::pair<unsigned,MDNode *>,4> attached;
+      SmallVector<StringRef,32> names;
+      symbol.getAllMetadata(attached);symbol.getContext().getMDKindNames(names);
+      for(auto [kind,node]:attached)if(names[kind]==wanted)return node;
+      return nullptr;
+    };
+    int64_t offset=0;
+    auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
+    auto *call=dyn_cast<CallBase>(base);
+    auto *root=call ? ebpfos::cpuSelectionSource(*call) : nullptr;
+    if(!root || !metadata(*root,"ebpfos.percpu.area.root"))return {};
+    if(!operationImage || __builtin_add_overflow(offset,displacement,&offset) ||
+       offset<0 || !bytes)return false;
+    auto area=ebpfos::cpuAreaView(*operationImage);if(!area)return false;
+    auto numbers=[&](GlobalVariable *symbol,StringRef name,unsigned count) {
+      SmallVector<uint64_t,4> values;auto *node=metadata(*symbol,name);
+      if(!node || node->getNumOperands()!=count)return values;
+      for(auto &operand:node->operands()) {
+        auto *value=mdconst::dyn_extract<ConstantInt>(operand);
+        if(!value || !value->getType()->isIntegerTy(32))return SmallVector<uint64_t,4>{};
+        values.push_back(value->getZExtValue());
+      }
+      return values;
+    };
+    auto identity=numbers(root,"ebpfos.percpu.symbol",2);
+    auto extent=numbers(root,"ebpfos.percpu.area.root",1);
+    if(identity.size()!=2 || extent.size()!=1 || identity[0]!=area->variable ||
+       identity[1]!=area->type || extent[0]!=area->size || uint64_t(offset)>area->size ||
+       bytes>area->size-uint64_t(offset))return false;
+    GlobalVariable *source=nullptr;unsigned native=0;int64_t local=0;
+    auto *record=operationImage->type(area->type);
+    for(unsigned index=0;index<btf_vlen(record);++index) {
+      auto &member=btf_members(record)[index];
+      uint64_t bit=btf_member_bit_offset(record,index);
+      auto size=btf__resolve_size(operationImage->data,member.type);
+      if(btf_member_bitfield_size(record,index) || bit%8 || size<=0 ||
+         bit/8>area->size || uint64_t(size)>area->size-bit/8)return false;
+      if(uint64_t(offset)>=bit/8+uint64_t(size) || uint64_t(offset)+bytes<=bit/8)continue;
+      auto name=btf__name_by_offset(operationImage->data,member.name_off);
+      auto *object=a.m.getNamedGlobal(name);if(!object)return false;
+      auto vars=operationImage->find(BTF_KIND_VAR,name);if(vars.size()!=1)return false;
+      unsigned type=operationImage->type(vars[0])->type;
+      auto start=ebpfos::cpuAreaOffset(*operationImage,*area,name,type);
+      if(!start || *start!=bit/8 || uint64_t(offset)<*start)return false;
+      // Retain every actual mapping. A missing or inconsistent source
+      // binding cannot be skipped in favor of another overlapping view.
+      auto symbol=numbers(object,"ebpfos.percpu.symbol",2);
+      auto mapping=numbers(object,"ebpfos.percpu.area",4);
+      unsigned sourceType=a.cpuTemplateType(object);
+      if(source || !ebpfos::cpuSelectionSymbol(*object) || !sourceType ||
+         symbol.size()!=2 || symbol[0]!=vars[0] || symbol[1]!=type ||
+         mapping.size()!=4 || mapping[0]!=area->variable || mapping[1]!=area->type ||
+         mapping[2]!=*start || mapping[3]!=area->size ||
+         btf__resolve_size(a.btf.data,sourceType)!=size ||
+         bytes>uint64_t(size)-(uint64_t(offset)-*start) ||
+         erasedCodeObjects.count(object) || mayHaveErasedStorageOrigin(object))return false;
+      source=object;native=sourceType;local=offset-*start;
+    }
+    if(!source)return false;
+    if(sourceObject)*sourceObject=source;
+    // An assembly input containing code can be stored through any decoded
+    // output address. Its word type cannot turn that transport into data.
+    if(auto *assembly=dyn_cast_or_null<CallBase>(use);assembly && assembly->isInlineAsm() &&
+       llvm::any_of(assembly->args(),[&](auto &argument){return sourceCodeValue(argument);}))return false;
+    // Both the selected address and its original source retain all native
+    // declarations. An enclosing callback overlay or smaller span refuses.
+    for(auto [value,at]:{std::pair<Value *,int64_t>{base,offset},
+                         std::pair<Value *,int64_t>{source,local}}) {
+      bool present;
+      if(!effectSpanDomains(value,bytes,at,use,visit,present))return false;
+      for(auto &view:a.sourceViews[value])if(spanViewApplies(view,use)) {
+        if(present && effectContainsRecord(value,view.record,view.offset,use))continue;
+        int64_t delta;
+        if(__builtin_sub_overflow(at,view.offset,&delta) || delta<0 ||
+           !visit(view.record,delta,bytes))return false;
+      }
+    }
+    return visit(native,local,bytes);
+  }
   bool visitSpanDomains(Value *address,uint64_t bytes,int64_t displacement,Instruction *use,const SpanVisitor &visit) {
     if(!address->getType()->isPointerTy() || address->getType()->getPointerAddressSpace() ||
        a.conflictingLocal(address) || mayHaveErasedStorageOrigin(address))return false;
     if(!a.recordAddressSafe(address,[&](Value *index){return integerRange(index,true,use);},bytes,displacement))return false;
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
     if(__builtin_add_overflow(offset,displacement,&offset))return false;
+    if(auto area=cpuAreaSpan(address,bytes,displacement,use,visit))return *area;
     if(auto allocated=allocatedFlexibleSpan(base,offset,bytes,use,visit))return *allocated;
     if(a.mergeValue(base)) {
       if(spanMerges.size()>=24 || !spanMerges.insert(base).second)return false;
@@ -1609,6 +1706,9 @@ struct IndirectAnalysis {
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
     if(__builtin_add_overflow(offset,displacement,&offset))return false;
     if(erasedCodeObjects.count(base))return false;
+    if(auto area=cpuAreaSpan(address,bytes,displacement,use,[&](unsigned type,int64_t at,uint64_t width) {
+      return at>=0 && dataSpan(type,at,width);
+    }))return *area;
     if(auto allocated=allocatedFlexibleSpan(base,offset,bytes,use,[&](unsigned type,int64_t at,uint64_t width) {
       return at>=0 && dataSpan(type,at,width);
     }))return *allocated;

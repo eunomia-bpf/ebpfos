@@ -117,3 +117,36 @@ the reader correctly refused two per-CPU sections. Another control wrongly
 required an initializer for a complete native record's data field; it now
 checks the required source binding. Failed and corrected controls remain in
 `results/sc-cpu-area-source-20261011.tar.gz`.
+
+## Selected-area continuation, 2026-10-11
+
+The [selected-area comparison and CSV](../../experiments/sc-static-calls/SELECTED-AREA-EFFECTS-20261011.md)
+finds a second representation of those same source fields. Canonical IR
+already classifies the inspected atomics as data writes; WK's prepared IR
+replaces the original symbol with a `this_cpu_ptr` selection of the complete
+area and a byte GEP. The whole-area result has no original native type, so
+three locking/clock atomics become unknown callback writers. Recovering each
+bounded variable projection from the existing execution layout, checking its
+source VAR and every overlapping view, removes those three false effects.
+The actual helper pointer remains untyped by this analysis; source callbacks,
+wrong mappings and crossing spans retain their writes. Six actual CORE bodies
+stay unchanged and LLVM-verified. Other image effects keep APIC/clock open;
+WK admission and separate KVM differential remain pending. Raw:
+`results/sc-core-atomic-effects-20261011.tar.gz`.
+
+Inspect the reached representation before repairing an instruction summary:
+the canonical six-body check had zero unknown writers, while the same six
+saved WK bodies had three. Reusing only canonical operands would have missed
+this producer/consumer boundary. The rule adds no source metadata, runtime
+gate, pointer permission or verifier change.
+
+The added overlay control initially put its declaration at the tested write
+itself. LLVM 18's `DominatorTree::dominates(Value *, Instruction *)` checks
+availability at the instruction's input uses: an instruction's result does
+not dominate itself. The retained diagnostic reports `overlay applies 0`,
+while direct inspection correctly rejects the callback span. Moving the
+control declaration to the preceding selection makes the overlay applicable;
+no product dominance rule changed. Evidence: `debug-object-types.log`,
+`failed-overlay-control.cpp` and the corrected compiler controls in the same
+raw archive. A stored function address in a scalar field is also retained as
+code storage; a native integer type alone cannot classify it as data.

@@ -377,6 +377,15 @@ projecting the write back to source fields. The loading table still uses the
 area root and original operands. Missing or inconsistent mappings retain
 unknown effects; callback overlaps and erased code values remain code storage.
 
+Ordinary accesses through a selected per-CPU area retain source effects too.
+A constant byte projection must fit one original variable in the execution
+image's area layout; its VAR, symbol metadata, canonical per-CPU membership,
+physical layout and complete access span must agree. Every overlapping area
+member and applicable native view is checked. Data spans exclude callback
+writes; code spans retain unresolved field writes. Missing variables, shifted
+mappings, crossing spans and erased code remain unknown. This recovers an
+effect domain without retyping the selected pointer or changing instructions.
+
 A non-power-of-two native record stride can wrap onto another member, so
 unknown wide indices still supply no field identity. Discovery can exclude
 callback writes only when the complete physical/native record and every

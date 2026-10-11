@@ -1,25 +1,23 @@
 # SC: whole-image call target sets
 
-Latest completed WK `081925`: **17,217 compiled / 2,957 own-body / 2,735
-closure-complete** out of 20,965. The completed mixed-input delta is +9
-own-body / +6 closure, with four losses assigned to U's unregistered `locked_or8`; no isolated SC credit. APIC
-read/write remain open, blocking **12,131 / 12,130** overlapping compiled
-closures; clock and firmware-property calls each block **12,126**. Unresolved
-indirect target sets stop **2,186** bodies. [WK analysis and CSV](../../docs/history/wk-runs/wk-20261011T081925Z.md);
-[named mixed-input delta](../../docs/history/wk-runs/wk-20261011T081925Z-full-delta.md).
+Latest completed WK `115921`: **17,248 compiled / 2,975 own-body / 2,753
+closure-complete** out of 20,965. Its mixed compiler/image-context delta is
++31 / +18 / +18 with no losses; no isolated SC credit. APIC read/write remain
+open, blocking **12,208 / 12,207** overlapping compiled closures; unresolved
+indirect target sets stop **2,189** bodies. The image has known unsafe
+qualified-global admissions; these are WK's named admission counts, with its
+[contract boundary limitations](../../docs/history/wk-runs/wk-20261011T115921Z-contract-boundary-readback.md).
+[WK analysis and CSV](../../docs/history/wk-runs/wk-20261011T115921Z.md).
 
-WK's later frozen loop-plugin replay `111520` gives **17,217 / 2,962 / 2,734**.
-The call-binding artifact is unchanged; all 2,186 unresolved-call bodies and
-leading APIC/clock ranks remain. Its sole lost admission, `tk_xtime_add`, is
-a loop rejection (U). `a805c24de` postdates that replay and remains pending.
-The next attempt `114649` stopped at a missing source-object archive;
-WK repaired its durable input and is running `115921`. This record-domain
-effect rule also awaits that lane's next full run. [SC readback and CSV](WK-READBACK-111520-20261011.md).
+The selected-area source-effect change postdates that compiler snapshot.
+Its own-body and closure delta, and separate KVM differential, remain pending.
+The latest completed table has no SC-owned admission regression.
 
 Rule ledger (rule → functions newly admitted → differential test):
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Recover bounded source-variable spans through selected per-CPU areas while retaining callback overlays and encoded code storage | Pending WK; [three false writers removed in three CORE bodies](SELECTED-AREA-EFFECTS-20261011.md), APIC/clock remain open | Six actual bodies LLVM-verified with unchanged IR; compiler controls; no KVM |
 | Distinguish translation-state changes from callback-storage writes; retain complete INVPCID descriptor reads and opaque CPU observers | Pending WK; [five false writers removed in three bodies, two in CORE](TRANSLATION-EFFECTS-20261011.md); APIC/clock remain open | Six actual bodies LLVM-verified with unchanged IR and 18 unchanged assembly summaries; existing compiler controls; no KVM |
 | Retain missing source effects while lazy definitions remain unread; distinguish definitions from available bodies | 0 claimed; WK pending; [ten false scoped closed sets removed, all 374 static bindings retain missing effects](SOURCE-EFFECT-COMPLETENESS-20261011.md) | Ten actual bodies LLVM-verified with unchanged source IR; eager/lazy compiler controls; no KVM |
 | Compare complete duplicate native record graphs in callable prototypes, retaining qualifiers and annotations | Pending WK; [three false prototype refusals removed](NATIVE-CALL-CONTRACTS-20261011.md); historical partial-reader dispatches now refuse missing source effects | Four actual bodies LLVM-verified; existing compiler suites and graph boundary controls pass; no KVM |

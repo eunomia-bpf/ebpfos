@@ -63,3 +63,16 @@ Check that the exact shared pin survives through every dependent splitter, compi
 ## Related lessons
 
 [changed vmlinux](changed-vmlinux.md), [disk pressure](disk-pressure.md), [measurement identity drift](measurement-identity-drift.md).
+
+## Prepared-input retirement during a scoped check, 2026-10-11
+
+The [SC selected-area check and CSV](../../experiments/sc-static-calls/SELECTED-AREA-EFFECTS-20261011.md)
+read WK `115921`'s six prepared bodies in place and retained paired JSON and
+their printed bodies. WK completed and pruned the full prepared IR while the
+compiler suites were running. The final query, after a metadata-only reader
+repair, returned exit 2 before reading any function. Its earlier pair remains
+evidence for the source-span rule; it cannot stand in for an executed final
+prepared-input query. The final controls and canonical six-body check are
+separate scopes. No whole-image rebuild or input copy was launched to fill
+the gap. Raw `final3-candidate-status.json`, input hashes and query results
+remain in `results/sc-core-atomic-effects-20261011.tar.gz`.

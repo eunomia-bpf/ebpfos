@@ -1,0 +1,43 @@
+kind,function_or_metric,instruction,baseline,candidate,core_member,saved_image_roots,note
+callback_writer,ct_kernel_enter_state,17,1,0,1,14354,changed
+callback_writer,ct_kernel_exit_state,16,1,0,1,14350,changed
+callback_writer,_prb_commit,45,0,0,1,14350,unchanged
+callback_writer,_prb_commit,58,0,0,1,14350,unchanged
+callback_writer,data_push_tail,112,0,0,1,14349,unchanged
+callback_writer,data_push_tail,132,0,0,1,14349,unchanged
+callback_writer,data_push_tail,162,0,0,1,14349,unchanged
+callback_writer,desc_make_final,40,0,0,1,14349,unchanged
+callback_writer,local_clock_noinstr,92,1,0,1,14347,changed
+metric,scoped_unattributed_writes,,3,0,,,
+metric,functions,,6,6,,,
+metric,assembly_calls,,9,9,,,
+metric,unmaterialized_source_bodies,,21433,21433,,,
+metric,source_bodies_unchanged,,1,1,,,
+metric,LLVM_verified,,1,1,,,
+metric,new_admissions_claimed,,0,0,,,
+metric,KVM_run,,0,0,,,
+input,canonical_ir,,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,,,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+input,canonical_btf,,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,,,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+input,wk_prepared,,f5292203d213344fdb431badfbb9c6e2d3572723c8835c0fb291bad7bd42a4e7,f5292203d213344fdb431badfbb9c6e2d3572723c8835c0fb291bad7bd42a4e7,,,/workspaces/repository/.build/wk-whole-kernel/20261011T115921Z/prepared/linked.bc
+input,execution_btf,,d1d15503aa4ee98300389b80f28fc823a24c50298fcf5208516e4b3ba198f77e,d1d15503aa4ee98300389b80f28fc823a24c50298fcf5208516e4b3ba198f77e,,,/workspaces/repository/.build/wk-typed-store-c6e040983/image/vmlinux
+input,execution_raw_btf,,9c7fcc6e665ea3013b98a633166c99fe1f9599de58949fbed166d377978e2867,,,,ELF .BTF section; read without copying
+compiler_control,static_suite,,,pass,,,final3-static-controls.log
+compiler_control,indirect_suite,,,pass,,,final3-indirect-controls.log
+compiler_control,overlay_declaration,,fail,pass,,,SSA value does not dominate its own input use; declaration moved before write
+compiler_control,encoded_code_storage,,,pass,,,final-object-types.log
+WK_completed,081925,,17217,2957,,2735,compiled / own-body / closure; denominator 20965
+WK_replay,111520,,17217,2962,,2734,no SC-owned loss; sole closure loss tk_xtime_add (U)
+WK_hub,apic_call_read,,,12131,,,overlapping compiled roots
+WK_hub,apic_call_write,,,12130,,,overlapping compiled roots
+WK_hub,ktime_get_with_offset,,,12126,,,overlapping compiled roots
+saved_binding_rank,struct clocksource.read,,1491,14389,,,CORE roots / image roots; saved132432 population
+saved_binding_rank,__SCK__apic_call_read,,1485,14368,,,CORE roots / image roots; saved132432 population
+compiler_control,metadata_kind_lookup,,fail,pass,,,Existing CPU selection control before==after; absent area.root lookup interned a new kind
+WK_completed,115921,,17248,2975,,2753,compiled / own-body / closure; denominator 20965; predates change; known qualified-global verifier limitation
+WK_current_hub,apic_call_read,,,12208,,,overlapping compiled roots
+WK_current_hub,apic_call_write,,,12207,,,overlapping compiled roots
+WK_current_hub,ktime_get_with_offset,,,12203,,,overlapping compiled roots
+WK_current_hub,fwnode_property_read_int_array,,,12203,,,overlapping compiled roots
+metric,current_unresolved_target_sets,,,2189,,,WK115921
+final_canonical,six_actual_bodies,,baseline,identical,,,all twelve canonical assembly summaries and six bodies match; zero unknown writers
+final_prepared_query,input_retired,,,2,,,exit before function read; earlier prepared pair retained
