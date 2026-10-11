@@ -45,9 +45,11 @@ class InputTransitions(unittest.TestCase):
             for row in self.before: stream.write(json.dumps(row)+'\n')
         return folder
 
-    def publish(self, identity, limit=0):
+    def publish(self, identity, limit=0, verifier_note=None):
         folder=self.results/'wk-20261009T000010Z'; folder.mkdir()
         self.write(folder, 'identity.json.gz', identity)
+        if verifier_note:
+            self.write(folder, 'verifier-limitation.json.gz', verifier_note)
         inventory=[dict(id=str(row['id']), function=row['function'], callees='', indirect='0')
                    for row in self.after]
         with patch.object(report, 'ROOT', self.root), patch.object(report, 'HERE', self.root), \
@@ -117,6 +119,41 @@ class InputTransitions(unittest.TestCase):
         summary, page=self.publish(identity, limit=3)
         self.assertNotIn('input_transition', summary)
         self.assertIn('Diagnostic prefix only', page)
+
+    def test_known_image_limitation_survives_publication_and_compact_history(self):
+        import evidence
+        identity = dict(self.identity, kernel_build='l1-before-repair')
+        note = dict(image=identity['input']['image.bzImage'],
+                    text='Known unsafe qualified-global admissions; focused controls only.')
+        # A running batch imported evidence for its early compiler checkpoint.
+        # Its final publication must adopt the repaired stateless renderer.
+        with patch.object(evidence, 'render', return_value=('stale renderer', '')):
+            summary, page = self.publish(identity, verifier_note=note)
+            analysis, table = evidence.render('host-fixture', {'summary.json.gz':summary, 'identity.json.gz':identity})
+        self.assertIn(note['text'], page)
+        self.assertEqual(summary['verifier_limitation'], note)
+        self.assertLessEqual(len(page.splitlines()), 40)
+        self.assertLessEqual(len(page.split()), 800)
+        self.assertIn(note['text'], analysis)
+        records = list(csv.DictReader(io.StringIO(table)))
+        self.assertTrue(any(row['scope']=='known verifier limitation' and row['value']==note['image']
+                            for row in records))
+        folder = self.results/'wk-20261009T000010Z'
+        history = self.results/'wk-history'; history.mkdir()
+        preserve_metadata(folder, history)
+        import tarfile
+        with tarfile.open(history/(folder.name+'.tar.gz'), 'r:gz') as archive:
+            with gzip.open(archive.extractfile('summary.json.gz'), 'rt') as stream:
+                self.assertEqual(json.load(stream)['verifier_limitation'], note)
+
+    def test_old_image_limitation_does_not_describe_repaired_image(self):
+        identity = dict(self.identity, kernel_build='l1-repaired',
+                        input=dict(self.identity['input'], **{'image.bzImage':'repaired-image'}))
+        note = dict(image=self.identity['input']['image.bzImage'],
+                    text='Known unsafe qualified-global admissions; focused controls only.')
+        summary, page = self.publish(identity, verifier_note=note)
+        self.assertNotIn(note['text'], page)
+        self.assertNotIn('verifier_limitation', summary)
 
 
 if __name__ == '__main__': unittest.main()

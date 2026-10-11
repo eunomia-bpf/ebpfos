@@ -1,0 +1,16 @@
+scope,metric,value,raw_source
+host reporting control,scope,"""host reporting controls and actual-image label readback; no new compiler or KVM call""",verifier-note-publication/readback.json.gz
+host reporting control,observed_at,"""2026-10-11T13:08:21Z""",verifier-note-publication/readback.json.gz
+host reporting control,prior_missing_note_reproduced,true,verifier-note-publication/readback.json.gz
+host reporting control,actual_current_note_present,true,verifier-note-publication/readback.json.gz
+host reporting control,repaired_image_exclusion,true,verifier-note-publication/readback.json.gz
+host reporting control,compact_history_note_retained,true,verifier-note-publication/readback.json.gz
+host reporting control,stateless_publisher_refresh,true,verifier-note-publication/readback.json.gz
+host reporting control,current_image,"""5249affa16bb2b5be23864d6b51ab0e0a46ea502af1b1058550bf12f4bc42570""",verifier-note-publication/readback.json.gz
+host reporting control,note,"""Known unsafe qualified-global admissions on this image; [controls/CSV](../../docs/history/wk-runs/wk-20261011T115921Z-contract-boundary-readback.md).""",verifier-note-publication/readback.json.gz
+host reporting control,full_host_tests,203,verifier-note-publication/readback.json.gz
+host reporting control,focused_tests,6,verifier-note-publication/readback.json.gz
+host reporting control,test_runs,"{""focused"": {""elapsed_seconds"": 0.13848139438778162, ""returncode"": 0}, ""full-host"": {""elapsed_seconds"": 3.2825384065508842, ""returncode"": 0}}",verifier-note-publication/readback.json.gz
+host reporting control,status_lines,39,verifier-note-publication/readback.json.gz
+host reporting control,status_words,788,verifier-note-publication/readback.json.gz
+host reporting control,current_whole_image_complete,false,verifier-note-publication/readback.json.gz

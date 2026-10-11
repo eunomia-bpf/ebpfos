@@ -13,14 +13,27 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 
 
+def verifier_limitation(run, identity):
+    path = run/'verifier-limitation.json.gz'
+    if path.exists():
+        with gzip.open(path, 'rt') as stream: note = json.load(stream)
+        # The observed C6 contract defects do not describe the repaired image.
+        if note['image'] == identity.get('input', {}).get('image.bzImage'):
+            return note
+    return None
+
+
 def verifier_image_label(run):
     path = run/'identity.json.gz'
+    identity = {}
+    label = 'Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. '
     if path.exists():
         with gzip.open(path, 'rt') as stream: identity = json.load(stream)
         if identity.get('kernel_build'):
             image = identity['input']['image.bzImage']
-            return f'Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `{image[:12]}` KVM, limits unchanged. '
-    return 'Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. '
+            label = f'Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `{image[:12]}` KVM, limits unchanged. '
+    note = verifier_limitation(run, identity)
+    return label + (note['text']+' ' if note else '')
 
 
 def rerun_command(identity):
@@ -537,6 +550,10 @@ def incremental_measurement(metrics, prior_report=None):
 
 
 def publish(run, rows, inventory, limit, auxiliary=()):
+    # The early compiler checkpoint may already have imported this publisher.
+    # Refresh only its stateless reporting code at the joined-worker boundary.
+    import importlib
+    importlib.reload(importlib.import_module('evidence'))
     run = run.resolve()
     prior_report = None
     if (run/'summary.json.gz').exists():
@@ -577,6 +594,8 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     summary['name_attribution'] = 'encoded LLVM names; ambiguous legacy source names withheld'
     summary['own_body_statuses'] = dict(Counter(r['own_body_verdict'] for r in rows))
     with gzip.open(run/'identity.json.gz','rt') as stream: identity = json.load(stream)
+    note = verifier_limitation(run, identity)
+    if note: summary['verifier_limitation'] = note
     summary['comparison_inputs'] = comparison_inputs(identity)
     summary['canonical_source_inputs'] = canonical_source_inputs(identity)
     summary['measurement_protocol'] = identity.get('measurement_protocol',dict(verifier_log_level=1,section_layout='native labels retained'))

@@ -105,6 +105,10 @@ def render(name, data):
     for metric,value in summary.get('auxiliary',{}).items():row('auxiliary functions',metric,value)
     for metric,value in summary.get('delta',{}).items():row('delta versus '+summary.get('previous','recorded prior'),metric,value)
     transition = summary.get('input_transition')
+    limitation = summary.get('verifier_limitation')
+    if limitation:
+        for metric in ('image', 'text'):
+            row('known verifier limitation', metric, limitation[metric], 'reported observation')
     if transition:
         section = 'compiler/image-context delta versus '+transition['previous']
         for metric, change in transition['gradient_delta'].items():
@@ -171,6 +175,8 @@ def render(name, data):
         text += f'Compiler: {llvm}. Recorded stock image SHA256: `{image}`; '
         text += f'kernel build override: `{identity.get("kernel_build")}`. '
         text += 'The raw identity and stock logs record the actual measurement inputs.\n\n'
+    if limitation:
+        text += 'Known verifier limitation from saved focused controls: '+limitation['text']+' These controls are separate from the original-function counts above.\n\n'
     if comparison:
         text += (f'Paired stock arm: `{comparison["stock"]}`; L1 arm: `{comparison["l1"]}`. '
                  'Both completed the saved-row/raw-log audit. The compiler artifacts and pass list are frozen, '
