@@ -13,6 +13,7 @@ input, raw result, compiler rule or admission count changed.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| Withheld private-frame columns: forward local loads, separate the constant tail, partition strided word storage | **0 gains.** SHA RORX private storage falls 536→256 bytes; spills 66→68. Both compiler arms still exceed the 512-byte BPF stack limit | Host compiler diagnostics only; no retained rule, stock load or differential execution |
 | Rebind existing MC rules against WK's clean typed-store image `094d11884` | **0 new, 0 lost scoped admissions.** All 120 retain **35 definitions/47 aliases/38 unavailable**, five caller variants; ten affected definitions retain eight compiled and two independently admitted safe-MSR bodies | Fresh two-vCPU KVM load only. Existing RDMSR/WRMSR families each retain 1,024 separate native/BPF matches; no new differential execution |
 | Completed WK `162136` checks of all selected assembly bodies | **0 new admissions, 0 losses** versus the eight named admissions in the retained WK `132432` extract. 120 selected: 29 lifted/47 aliases/44 unavailable; **28/29 compile, 8 admitted, 5 rejected, 15 not checked, 1 not compiled**. SHA-RORX retains the 512-byte stack failure | Existing family evidence below; no new execution or compiler rule |
 | Preserve the source C direction-flag ABI on extracted fastcc declarations | **0 scoped gains.** Four of eight queried bodies recover a clear-DF fact at one assembly site; their four prepared units still need linked register-ABI targets and CPU storage. Next containing WK run pending | CALL/LEA/RET family: **1,024/1,024** separate native/BPF KVM matches; eight extraction and 43 existing DF host controls pass |
@@ -25,6 +26,20 @@ input, raw result, compiler rule or admission count changed.
 | Withheld VPSHUFB trials: shared IR helper; constant-mask byte selection/BSWAP | **0 gains.** SHA RORX still exceeds 512 bytes; spills 66 → 106/97/95. All-120 MC counts unchanged: 29 definitions/47 aliases/44 unavailable | No execution or retained rule; scoped scheduling checks also fail (65–67 spills) |
 | Withheld SIMD representation trials: packed XOR/OR; paired memory words | **0 compiled or admitted gains.** SHA RORX still exceeds the 512-byte stack limit; spill slots 66 → 78 and 66 → 72. Both all-120 MC runs retain 29 definitions/47 aliases/44 unavailable, no lost definitions | No execution: neither trial is published as a product rule |
 | Residual diagnostics retain the object decoder's refusal when assembler byte directives produce no recording-parser instructions | **0.** Two original failures now name `TPAUSE` and `XSHA256`; their instruction effects still need lowerings. The TPAUSE hub blocks 8,565 compiled closures in WK `110731` (overlapping count) | Diagnostic-only: seven host methods pass, including encoded opcodes, truncated bytes and unknown entry state. Both originals' intermediate IR is byte-identical; no new instruction semantics or KVM execution |
+
+[Private-frame CSV](private-frame-columns-20261010.csv), raw
+`results/p-private-frame-columns-20261010/` (compressed as
+`results/p-private-frame-columns-20261010.tar.gz`): LLVM 18.1.3 and frozen
+WK `162136` stages compile only the retained partial SHA-RORX MC unit in two
+arms. A temporary C++ transformation partitions bounded strided word accesses
+and separates the constant tail; LLVM forwarding removes unused columns.
+Private storage falls 536→256 bytes, but spill storage remains 516 bytes
+(66→68 slots). Total **pre-layout** storage falls 1,148→868 bytes; this is
+not a final allocated frame. Both arms retain the 512-byte backend rejection.
+Sources, intermediate IR, pre-frame MIR, frozen plugins and the failed pass
+syntax attempt are retained. Candidate withheld: no new product rule,
+all-120 rerun, stock load, KVM differential or whole-image batch. Canonical
+inputs were not copied; WK alone measures full-run changes.
 
 [Typed-store image CSV](typed-store-asm-20261010.csv), raw
 `results/p-typed-store-asm-20261010/` (compressed as

@@ -65,6 +65,19 @@ supply their missing source contracts or a memory-model permission.
 
 [AGENTS.md](../../AGENTS.md) keeps verifier budgets unchanged; [design Compilation/Execution](../design.md) allows generic transformations and faithful bounded re-entry.
 
+The [private-frame column trial/CSV](../../experiments/p-asm-files/private-frame-columns-20261010.csv),
+raw `results/p-private-frame-columns-20261010.tar.gz`, partitions the same
+SHA-RORX partial MC unit with temporary C++ IR transformations and LLVM
+forwarding under frozen WK `162136` stages. Native private storage falls
+536→256 bytes; pre-layout storage falls 1,148→868 bytes, while spill slots
+rise 66→68 and spill storage stays 516 bytes. Both arms still fail the
+unchanged 512-byte backend limit. These are pre-layout objects, not final
+allocated frames. Structural compaction therefore removes real allocation
+bytes without establishing compilation or admission; the candidate is
+withheld. [Analysis](../../experiments/p-asm-files/BATCH.md) retains the failed
+setup command and reports no stock load or differential execution. Further
+representation trials need a reason to expect that remaining storage will fit.
+
 ## Notice it early
 
 Measure actual emitted stack size after optimization, not source local size or a word-count estimate. Test nested and interrupted contexts before moving storage.

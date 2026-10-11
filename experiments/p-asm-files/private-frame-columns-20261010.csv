@@ -1,0 +1,3 @@
+arm,function,private_frame_bytes,shuffle_array_bytes,spill_slots,spill_storage_bytes,pre_layout_stack_bytes,compiled,compiler_stage,newly_admitted,differential_executed
+baseline,sha256_transform_rorx,536,96,66,516,1148,False,codegen,0,False
+columns32,sha256_transform_rorx,256,96,68,516,868,False,codegen,0,False
