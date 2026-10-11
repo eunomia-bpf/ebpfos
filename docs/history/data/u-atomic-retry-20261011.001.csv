@@ -1,0 +1,292 @@
+member,line_in_preview,record,key,value
+u-atomic-retry-20261011/3-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-atomic-retry/replay/new-ring_buffer_record_off/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-atomic-retry/replay/3.o""], ""rc"": 0}"
+u-atomic-retry-20261011/3-codegen.log.gz,1,json_log_field,rc,0
+u-atomic-retry-20261011/3-codegen.log.gz,1,field,mtriple,"bpf"","
+u-atomic-retry-20261011/3-codegen.log.gz,1,field,mcpu,"v3"","
+u-atomic-retry-20261011/3-codegen.log.gz,1,field,filetype,"obj"","
+u-atomic-retry-20261011/ring_buffer_record_off-native-wrapper.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-atomic-retry/replay/wrapper"", ""/workspaces/repository/.build/u-atomic-retry/replay/ring_buffer_record_off.bc"", ""ring_buffer_record_off"", ""native"", ""/workspaces/repository/.build/u-atomic-retry/replay/ring_buffer_record_off-native.bc""], ""rc"": 0}"
+u-atomic-retry-20261011/ring_buffer_record_off-native-wrapper.log.gz,1,json_log_field,rc,0
+u-atomic-retry-20261011/old-irq_work_claim-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-percpu-symbols/driver"", ""--input"", ""/workspaces/repository/.build/u-atomic-retry/replay/old-irq_work_claim/types.bc"", ""--entry"", ""irq_work_claim"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/u-atomic-retry/replay/old-irq_work_claim/driver.bc""], ""rc"": 0}"
+u-atomic-retry-20261011/old-irq_work_claim-driver.log.gz,1,json_log_field,rc,0
+u-atomic-retry-20261011/stock-load-fixed-command.json.gz,0,json,argv.length,16
+u-atomic-retry-20261011/stock-load-fixed-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-atomic-retry-20261011/stock-load-fixed-command.json.gz,0,json,argv[1],-enable-kvm
+u-atomic-retry-20261011/stock-load-fixed-command.json.gz,0,json,argv[2],-cpu
+u-atomic-retry-20261011/stock-load-fixed-command.json.gz,0,json,argv[3],host
+u-atomic-retry-20261011/stock-load-fixed-command.json.gz,0,json,argv[4],-smp
+u-atomic-retry-20261011/stock-load-fixed-command.json.gz,0,json,argv[5],4
+u-atomic-retry-20261011/stock-load-fixed-command.json.gz,0,json,argv[6],-m
+u-atomic-retry-20261011/stock-load-fixed-command.json.gz,0,json,argv[7],1024
+u-atomic-retry-20261011/stock-load-fixed-command.json.gz,0,json,argv[8],-kernel
+u-atomic-retry-20261011/stock-load-fixed-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-atomic-retry-20261011/stock-load-fixed-command.json.gz,0,json,argv[10],-initrd
+u-atomic-retry-20261011/stock-load-fixed-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-atomic-retry/replay/stock-load-fixed-initramfs.gz
+u-atomic-retry-20261011/stock-load-fixed-command.json.gz,0,json,argv[12],-append
+u-atomic-retry-20261011/stock-load-fixed-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-atomic-retry-20261011/stock-load-fixed-command.json.gz,0,json,argv[14],-nographic
+u-atomic-retry-20261011/stock-load-fixed-command.json.gz,0,json,argv[15],-no-reboot
+u-atomic-retry-20261011/stock-load-fixed-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-atomic-retry-20261011/3-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/.build/u-atomic-retry/replay/new-ring_buffer_record_off/driver.bc"", ""-o"", ""-""], ""rc"": 0}"
+u-atomic-retry-20261011/3-ir.log.gz,1,json_log_field,rc,0
+u-atomic-retry-20261011/3-ir.log.gz,99,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+u-atomic-retry-20261011/3-ir.log.gz,566,observation,text,"!478 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !475, file: !395, line: 625, baseType: !118, size: 64, offset: 128)"
+u-atomic-retry-20261011/3-ir.log.gz,1648,observation,text,"!1560 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !1331, file: !1284, line: 100, baseType: !1561, size: 64, offset: 128)"
+u-atomic-retry-20261011/3-ir.log.gz,3360,observation,text,"!3272 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !3269, file: !2908, line: 1797, baseType: !332, size: 64, offset: 64)"
+u-atomic-retry-20261011/3-ir.log.gz,3505,observation,text,"!3417 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !3408, file: !2938, line: 1720, baseType: !232, size: 32, offset: 288)"
+u-atomic-retry-20261011/3-ir.log.gz,4812,observation,text,"!4724 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !4711, file: !2908, line: 1318, baseType: !538, size: 8, offset: 392)"
+u-atomic-retry-20261011/3-ir.log.gz,4829,observation,text,"!4741 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !4736, file: !2908, line: 1787, baseType: !538, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+u-atomic-retry-20261011/stock-load-command.json.gz,0,json,argv.length,16
+u-atomic-retry-20261011/stock-load-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-atomic-retry-20261011/stock-load-command.json.gz,0,json,argv[1],-enable-kvm
+u-atomic-retry-20261011/stock-load-command.json.gz,0,json,argv[2],-cpu
+u-atomic-retry-20261011/stock-load-command.json.gz,0,json,argv[3],host
+u-atomic-retry-20261011/stock-load-command.json.gz,0,json,argv[4],-smp
+u-atomic-retry-20261011/stock-load-command.json.gz,0,json,argv[5],4
+u-atomic-retry-20261011/stock-load-command.json.gz,0,json,argv[6],-m
+u-atomic-retry-20261011/stock-load-command.json.gz,0,json,argv[7],1024
+u-atomic-retry-20261011/stock-load-command.json.gz,0,json,argv[8],-kernel
+u-atomic-retry-20261011/stock-load-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-atomic-retry-20261011/stock-load-command.json.gz,0,json,argv[10],-initrd
+u-atomic-retry-20261011/stock-load-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-atomic-retry/replay/stock-load-initramfs.gz
+u-atomic-retry-20261011/stock-load-command.json.gz,0,json,argv[12],-append
+u-atomic-retry-20261011/stock-load-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-atomic-retry-20261011/stock-load-command.json.gz,0,json,argv[14],-nographic
+u-atomic-retry-20261011/stock-load-command.json.gz,0,json,argv[15],-no-reboot
+u-atomic-retry-20261011/stock-load-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-atomic-retry-20261011/verdicts.json.gz,0,json,.length,4
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[0].function,irq_work_claim
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[0].arm,old
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[0].object,0
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[0].body_instructions,26
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[0].rc,-7
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[0].errno,7
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[0].stage,load
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[0].load_instructions,30
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[0].global_functions,0
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[0].verifier_summary,processed 81930 insns (limit 1000000) max_states_per_insn 4 total_states 823 peak_states 823 mark_read 0
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[0].global_safe,false
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[1].function,irq_work_claim
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[1].arm,new
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[1].object,1
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[1].body_instructions,8
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[1].rc,0
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[1].errno,22
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[1].stage,load
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[1].load_instructions,12
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[1].global_functions,2
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[1].verifier_summary,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[1].global_safe,true
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[2].function,ring_buffer_record_off
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[2].arm,old
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[2].object,2
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[2].body_instructions,21
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[2].rc,-22
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[2].errno,22
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[2].stage,load
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[2].load_instructions,26
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[2].global_functions,0
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[2].verifier_summary,processed 41 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[2].global_safe,false
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[3].function,ring_buffer_record_off
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[3].arm,new
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[3].object,3
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[3].body_instructions,4
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[3].rc,0
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[3].errno,22
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[3].stage,load
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[3].load_instructions,9
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[3].global_functions,2
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[3].verifier_summary,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+u-atomic-retry-20261011/verdicts.json.gz,0,json,[3].global_safe,true
+u-atomic-retry-20261011/old-ring_buffer_record_off-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-percpu-symbols/driver"", ""--input"", ""/workspaces/repository/.build/u-atomic-retry/replay/old-ring_buffer_record_off/types.bc"", ""--entry"", ""ring_buffer_record_off"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/u-atomic-retry/replay/old-ring_buffer_record_off/driver.bc""], ""rc"": 0}"
+u-atomic-retry-20261011/old-ring_buffer_record_off-driver.log.gz,1,json_log_field,rc,0
+u-atomic-retry-20261011/bpf-executor-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/u-imports/atomic-retry-execute.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-pthread"", ""-o"", ""/workspaces/repository/.build/u-atomic-retry/replay/bpf""], ""rc"": 0}"
+u-atomic-retry-20261011/bpf-executor-build.log.gz,1,json_log_field,rc,0
+u-atomic-retry-20261011/host.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_atomic_retry_updates.py"", ""--plugin"", ""/workspaces/repository/.build/u-atomic-retry/replay/new/memory.so"", ""--data"", ""/workspaces/repository/.build/u-atomic-retry/replay/host.json""], ""rc"": 0}"
+u-atomic-retry-20261011/host.log.gz,1,json_log_field,rc,0
+u-atomic-retry-20261011/host.log.gz,2,observation,text,old_word PASS
+u-atomic-retry-20261011/host.log.gz,3,observation,text,renamed PASS
+u-atomic-retry-20261011/host.log.gz,4,observation,text,region PASS
+u-atomic-retry-20261011/host.log.gz,5,observation,text,retry_load PASS
+u-atomic-retry-20261011/host.log.gz,6,observation,text,retry_store PASS
+u-atomic-retry-20261011/host.log.gz,7,observation,text,retry_call PASS
+u-atomic-retry-20261011/host.log.gz,8,observation,text,retry_fence PASS
+u-atomic-retry-20261011/host.log.gz,9,observation,text,retry_asm PASS
+u-atomic-retry-20261011/host.log.gz,10,observation,text,different_mask PASS
+u-atomic-retry-20261011/host.log.gz,11,observation,text,different_update PASS
+u-atomic-retry-20261011/host.log.gz,12,observation,text,different_pointer PASS
+u-atomic-retry-20261011/host.log.gz,13,observation,text,weak PASS
+u-atomic-retry-20261011/host.log.gz,14,observation,text,ordering PASS
+u-atomic-retry-20261011/host.log.gz,15,observation,text,scope PASS
+u-atomic-retry-20261011/host.log.gz,16,observation,text,alignment PASS
+u-atomic-retry-20261011/host.log.gz,17,observation,text,nonvolatile PASS
+u-atomic-retry-20261011/host.log.gz,18,observation,text,atomic_load PASS
+u-atomic-retry-20261011/host.log.gz,19,observation,text,raw_scalar PASS
+u-atomic-retry-20261011/host.log.gz,20,observation,text,unknown_source PASS
+u-atomic-retry-20261011/host.log.gz,21,observation,text,unknown_layout PASS
+u-atomic-retry-20261011/host.log.gz,22,observation,text,unsigned_counter PASS
+u-atomic-retry-20261011/host.log.gz,23,observation,text,after_attempt_effect PASS
+u-atomic-retry-20261011/host.log.gz,24,observation,text,success_escapes PASS
+u-atomic-retry-20261011/host.log.gz,25,observation,text,wrong_exit_word PASS
+u-atomic-retry-20261011/host.log.gz,26,observation,text,no_source_origin PASS
+u-atomic-retry-20261011/host.log.gz,27,observation,text,25 atomic retry controls PASS
+u-atomic-retry-20261011/old-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-fPIC"", ""-shared"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-atomic-retry/replay/memory-old.cpp"", ""-o"", ""/workspaces/repository/.build/u-atomic-retry/replay/old/memory.so""], ""rc"": 0}"
+u-atomic-retry-20261011/old-build.log.gz,1,json_log_field,rc,0
+u-atomic-retry-20261011/old-build.log.gz,1,field,std,"c++17"","
+u-atomic-retry-20261011/old-build.log.gz,1,field,std,"c++17"","
+u-atomic-retry-20261011/2-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-atomic-retry/replay/old-ring_buffer_record_off/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-atomic-retry/replay/2.o""], ""rc"": 0}"
+u-atomic-retry-20261011/2-codegen.log.gz,1,json_log_field,rc,0
+u-atomic-retry-20261011/2-codegen.log.gz,1,field,mtriple,"bpf"","
+u-atomic-retry-20261011/2-codegen.log.gz,1,field,mcpu,"v3"","
+u-atomic-retry-20261011/2-codegen.log.gz,1,field,filetype,"obj"","
+u-atomic-retry-20261011/native-executor-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-DNATIVE_ORACLE"", ""/workspaces/repository/experiments/u-imports/atomic-retry-execute.cpp"", ""/workspaces/repository/.build/u-atomic-retry/replay/irq_work_claim-native.o"", ""/workspaces/repository/.build/u-atomic-retry/replay/ring_buffer_record_off-native.o"", ""-pthread"", ""-o"", ""/workspaces/repository/.build/u-atomic-retry/replay/native""], ""rc"": 0}"
+u-atomic-retry-20261011/native-executor-build.log.gz,1,json_log_field,rc,0
+u-atomic-retry-20261011/native-command.json.gz,0,json,argv.length,16
+u-atomic-retry-20261011/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-atomic-retry-20261011/native-command.json.gz,0,json,argv[1],-enable-kvm
+u-atomic-retry-20261011/native-command.json.gz,0,json,argv[2],-cpu
+u-atomic-retry-20261011/native-command.json.gz,0,json,argv[3],host
+u-atomic-retry-20261011/native-command.json.gz,0,json,argv[4],-smp
+u-atomic-retry-20261011/native-command.json.gz,0,json,argv[5],4
+u-atomic-retry-20261011/native-command.json.gz,0,json,argv[6],-m
+u-atomic-retry-20261011/native-command.json.gz,0,json,argv[7],1024
+u-atomic-retry-20261011/native-command.json.gz,0,json,argv[8],-kernel
+u-atomic-retry-20261011/native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-atomic-retry-20261011/native-command.json.gz,0,json,argv[10],-initrd
+u-atomic-retry-20261011/native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-atomic-retry/replay/native-initramfs.gz
+u-atomic-retry-20261011/native-command.json.gz,0,json,argv[12],-append
+u-atomic-retry-20261011/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-atomic-retry-20261011/native-command.json.gz,0,json,argv[14],-nographic
+u-atomic-retry-20261011/native-command.json.gz,0,json,argv[15],-no-reboot
+u-atomic-retry-20261011/native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-atomic-retry-20261011/irq_work_claim-native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-atomic-retry/replay/irq_work_claim-native.bc"", ""-o"", ""/workspaces/repository/.build/u-atomic-retry/replay/irq_work_claim-native.o""], ""rc"": 0}"
+u-atomic-retry-20261011/irq_work_claim-native-codegen.log.gz,1,json_log_field,rc,0
+u-atomic-retry-20261011/irq_work_claim-native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-atomic-retry-20261011/irq_work_claim-native-codegen.log.gz,1,field,filetype,"obj"","
+u-atomic-retry-20261011/new-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-fPIC"", ""-shared"", ""-Wl,-z,defs"", ""/workspaces/repository/tools/componentizer/idioms/memory_loops.cpp"", ""-o"", ""/workspaces/repository/.build/u-atomic-retry/replay/new/memory.so""], ""rc"": 0}"
+u-atomic-retry-20261011/new-build.log.gz,1,json_log_field,rc,0
+u-atomic-retry-20261011/new-build.log.gz,1,field,std,"c++17"","
+u-atomic-retry-20261011/new-build.log.gz,1,field,std,"c++17"","
+u-atomic-retry-20261011/1-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/.build/u-atomic-retry/replay/new-irq_work_claim/driver.bc"", ""-o"", ""-""], ""rc"": 0}"
+u-atomic-retry-20261011/1-ir.log.gz,1,json_log_field,rc,0
+u-atomic-retry-20261011/1-ir.log.gz,87,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+u-atomic-retry-20261011/1-ir.log.gz,316,observation,text,"!240 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !237, file: !141, line: 625, baseType: !148, size: 64, offset: 128)"
+u-atomic-retry-20261011/ring_buffer_record_off-native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-atomic-retry/replay/ring_buffer_record_off-native.bc"", ""-o"", ""/workspaces/repository/.build/u-atomic-retry/replay/ring_buffer_record_off-native.o""], ""rc"": 0}"
+u-atomic-retry-20261011/ring_buffer_record_off-native-codegen.log.gz,1,json_log_field,rc,0
+u-atomic-retry-20261011/ring_buffer_record_off-native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-atomic-retry-20261011/ring_buffer_record_off-native-codegen.log.gz,1,field,filetype,"obj"","
+u-atomic-retry-20261011/wrapper-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/atomic-or-retry-collapse/wrapper.cpp"", ""-o"", ""/workspaces/repository/.build/u-atomic-retry/replay/wrapper""], ""rc"": 0}"
+u-atomic-retry-20261011/wrapper-build.log.gz,1,json_log_field,rc,0
+u-atomic-retry-20261011/wrapper-build.log.gz,1,field,std,"c++17"","
+u-atomic-retry-20261011/wrapper-build.log.gz,1,field,std,"c++17"","
+u-atomic-retry-20261011/irq_work_claim-native-wrapper.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-atomic-retry/replay/wrapper"", ""/workspaces/repository/.build/u-atomic-retry/replay/irq_work_claim.bc"", ""irq_work_claim"", ""native"", ""/workspaces/repository/.build/u-atomic-retry/replay/irq_work_claim-native.bc""], ""rc"": 0}"
+u-atomic-retry-20261011/irq_work_claim-native-wrapper.log.gz,1,json_log_field,rc,0
+u-atomic-retry-20261011/stock-load-serial.log.gz,9,observation,text,Kernel panic - not syncing: Requested init /init failed (error -13).
+u-atomic-retry-20261011/new-irq_work_claim-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-percpu-symbols/driver"", ""--input"", ""/workspaces/repository/.build/u-atomic-retry/replay/new-irq_work_claim/types.bc"", ""--entry"", ""irq_work_claim"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/u-atomic-retry/replay/new-irq_work_claim/driver.bc""], ""rc"": 0}"
+u-atomic-retry-20261011/new-irq_work_claim-driver.log.gz,1,json_log_field,rc,0
+u-atomic-retry-20261011/host.json.gz,0,json,.length,25
+u-atomic-retry-20261011/host.json.gz,0,json,[0].case,old_word
+u-atomic-retry-20261011/host.json.gz,0,json,[0].transformed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[0].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[1].case,renamed
+u-atomic-retry-20261011/host.json.gz,0,json,[1].transformed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[1].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[2].case,region
+u-atomic-retry-20261011/host.json.gz,0,json,[2].transformed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[2].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[3].case,retry_load
+u-atomic-retry-20261011/host.json.gz,0,json,[3].transformed,false
+u-atomic-retry-20261011/host.json.gz,0,json,[3].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[4].case,retry_store
+u-atomic-retry-20261011/host.json.gz,0,json,[4].transformed,false
+u-atomic-retry-20261011/host.json.gz,0,json,[4].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[5].case,retry_call
+u-atomic-retry-20261011/host.json.gz,0,json,[5].transformed,false
+u-atomic-retry-20261011/host.json.gz,0,json,[5].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[6].case,retry_fence
+u-atomic-retry-20261011/host.json.gz,0,json,[6].transformed,false
+u-atomic-retry-20261011/host.json.gz,0,json,[6].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[7].case,retry_asm
+u-atomic-retry-20261011/host.json.gz,0,json,[7].transformed,false
+u-atomic-retry-20261011/host.json.gz,0,json,[7].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[8].case,different_mask
+u-atomic-retry-20261011/host.json.gz,0,json,[8].transformed,false
+u-atomic-retry-20261011/host.json.gz,0,json,[8].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[9].case,different_update
+u-atomic-retry-20261011/host.json.gz,0,json,[9].transformed,false
+u-atomic-retry-20261011/host.json.gz,0,json,[9].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[10].case,different_pointer
+u-atomic-retry-20261011/host.json.gz,0,json,[10].transformed,false
+u-atomic-retry-20261011/host.json.gz,0,json,[10].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[11].case,weak
+u-atomic-retry-20261011/host.json.gz,0,json,[11].transformed,false
+u-atomic-retry-20261011/host.json.gz,0,json,[11].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[12].case,ordering
+u-atomic-retry-20261011/host.json.gz,0,json,[12].transformed,false
+u-atomic-retry-20261011/host.json.gz,0,json,[12].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[13].case,scope
+u-atomic-retry-20261011/host.json.gz,0,json,[13].transformed,false
+u-atomic-retry-20261011/host.json.gz,0,json,[13].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[14].case,alignment
+u-atomic-retry-20261011/host.json.gz,0,json,[14].transformed,false
+u-atomic-retry-20261011/host.json.gz,0,json,[14].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[15].case,nonvolatile
+u-atomic-retry-20261011/host.json.gz,0,json,[15].transformed,false
+u-atomic-retry-20261011/host.json.gz,0,json,[15].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[16].case,atomic_load
+u-atomic-retry-20261011/host.json.gz,0,json,[16].transformed,false
+u-atomic-retry-20261011/host.json.gz,0,json,[16].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[17].case,raw_scalar
+u-atomic-retry-20261011/host.json.gz,0,json,[17].transformed,false
+u-atomic-retry-20261011/host.json.gz,0,json,[17].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[18].case,unknown_source
+u-atomic-retry-20261011/host.json.gz,0,json,[18].transformed,false
+u-atomic-retry-20261011/host.json.gz,0,json,[18].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[19].case,unknown_layout
+u-atomic-retry-20261011/host.json.gz,0,json,[19].transformed,false
+u-atomic-retry-20261011/host.json.gz,0,json,[19].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[20].case,unsigned_counter
+u-atomic-retry-20261011/host.json.gz,0,json,[20].transformed,false
+u-atomic-retry-20261011/host.json.gz,0,json,[20].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[21].case,after_attempt_effect
+u-atomic-retry-20261011/host.json.gz,0,json,[21].transformed,false
+u-atomic-retry-20261011/host.json.gz,0,json,[21].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[22].case,success_escapes
+u-atomic-retry-20261011/host.json.gz,0,json,[22].transformed,false
+u-atomic-retry-20261011/host.json.gz,0,json,[22].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[23].case,wrong_exit_word
+u-atomic-retry-20261011/host.json.gz,0,json,[23].transformed,false
+u-atomic-retry-20261011/host.json.gz,0,json,[23].passed,true
+u-atomic-retry-20261011/host.json.gz,0,json,[24].case,no_source_origin
+u-atomic-retry-20261011/host.json.gz,0,json,[24].transformed,false
+u-atomic-retry-20261011/host.json.gz,0,json,[24].passed,true
+u-atomic-retry-20261011/2-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/.build/u-atomic-retry/replay/old-ring_buffer_record_off/driver.bc"", ""-o"", ""-""], ""rc"": 0}"
+u-atomic-retry-20261011/2-ir.log.gz,1,json_log_field,rc,0
+u-atomic-retry-20261011/2-ir.log.gz,131,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+u-atomic-retry-20261011/2-ir.log.gz,598,observation,text,"!478 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !475, file: !395, line: 625, baseType: !118, size: 64, offset: 128)"
+u-atomic-retry-20261011/2-ir.log.gz,1680,observation,text,"!1560 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !1331, file: !1284, line: 100, baseType: !1561, size: 64, offset: 128)"
+u-atomic-retry-20261011/2-ir.log.gz,3392,observation,text,"!3272 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !3269, file: !2908, line: 1797, baseType: !332, size: 64, offset: 64)"
+u-atomic-retry-20261011/2-ir.log.gz,3537,observation,text,"!3417 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !3408, file: !2938, line: 1720, baseType: !232, size: 32, offset: 288)"
+u-atomic-retry-20261011/2-ir.log.gz,4844,observation,text,"!4724 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !4711, file: !2908, line: 1318, baseType: !538, size: 8, offset: 392)"
+u-atomic-retry-20261011/2-ir.log.gz,4861,observation,text,"!4741 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !4736, file: !2908, line: 1787, baseType: !538, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+u-atomic-retry-20261011/0-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/.build/u-atomic-retry/replay/old-irq_work_claim/driver.bc"", ""-o"", ""-""], ""rc"": 0}"
+u-atomic-retry-20261011/0-ir.log.gz,1,json_log_field,rc,0
+u-atomic-retry-20261011/0-ir.log.gz,113,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+u-atomic-retry-20261011/0-ir.log.gz,342,observation,text,"!240 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !237, file: !141, line: 625, baseType: !148, size: 64, offset: 128)"
+u-atomic-retry-20261011/0-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-atomic-retry/replay/old-irq_work_claim/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-atomic-retry/replay/0.o""], ""rc"": 0}"
+u-atomic-retry-20261011/0-codegen.log.gz,1,json_log_field,rc,0
+u-atomic-retry-20261011/0-codegen.log.gz,1,field,mtriple,"bpf"","
+u-atomic-retry-20261011/0-codegen.log.gz,1,field,mcpu,"v3"","
+u-atomic-retry-20261011/0-codegen.log.gz,1,field,filetype,"obj"","
+u-atomic-retry-20261011/loader-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/atomic-or-retry-collapse/load.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-atomic-retry/replay/loader""], ""rc"": 0}"
+u-atomic-retry-20261011/loader-build.log.gz,1,json_log_field,rc,0
+u-atomic-retry-20261011/new-ring_buffer_record_off-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-percpu-symbols/driver"", ""--input"", ""/workspaces/repository/.build/u-atomic-retry/replay/new-ring_buffer_record_off/types.bc"", ""--entry"", ""ring_buffer_record_off"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/u-atomic-retry/replay/new-ring_buffer_record_off/driver.bc""], ""rc"": 0}"
+u-atomic-retry-20261011/new-ring_buffer_record_off-driver.log.gz,1,json_log_field,rc,0
+u-atomic-retry-20261011/1-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-atomic-retry/replay/new-irq_work_claim/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-atomic-retry/replay/1.o""], ""rc"": 0}"
+u-atomic-retry-20261011/1-codegen.log.gz,1,json_log_field,rc,0
+u-atomic-retry-20261011/1-codegen.log.gz,1,field,mtriple,"bpf"","
+u-atomic-retry-20261011/1-codegen.log.gz,1,field,mcpu,"v3"","
+u-atomic-retry-20261011/1-codegen.log.gz,1,field,filetype,"obj"","
+u-atomic-retry-20261011:artifact-counts,0,json,regular_files,80
+u-atomic-retry-20261011:artifact-counts,0,json,member_bytes,1615825
+u-atomic-retry-20261011:artifact-counts,0,json,extensions..gz,80

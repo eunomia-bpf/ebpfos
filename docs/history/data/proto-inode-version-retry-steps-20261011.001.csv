@@ -1,0 +1,760 @@
+member,line_in_preview,record,key,value
+proto-inode-version-retry-steps-20261011/publication-push.json.gz,0,json,commit,13ca80c8588f6d1fec4e84b7b922b3b5f69e859e
+proto-inode-version-retry-steps-20261011/publication-push.json.gz,0,json,observed_remote_main,f40aabba934a6577e14f1a1d67b07bef15263727
+proto-inode-version-retry-steps-20261011/publication-push.json.gz,0,json,contains_own_commit,true
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,rows,3
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,columns.length,3
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,columns[0],item
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,columns[1],bytes
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,columns[2],scope
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,malformed_rows,0
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,header_recognized,true
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,preface.length,0
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,schema_known,true
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,schema_source,named header
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,outcomes.length,0
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,numeric.bytes.count,3
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,numeric.bytes.min,16.0
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,numeric.bytes.max,33384.0
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,numeric.bytes.sum,33432.0
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,small_rows.length,3
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,small_rows[0].length,3
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,small_rows[0][0],native cursor
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,small_rows[0][1],16
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,small_rows[0][2],"expected value, phase, answer; original inode and force retained separately"
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,small_rows[1].length,3
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,small_rows[1][0],native reader harness
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,small_rows[1][1],33384
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,small_rows[1][2],private inode and 1024-event array; not runtime transport cost
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,small_rows[2].length,3
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,small_rows[2][0],BPF scalar map record
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,small_rows[2][1],32
+proto-inode-version-retry-steps-20261011/publication-shapes.csv.gz,0,json,small_rows[2][2],"word, expected value, force, phase, answer and padding; fixed private fixture"
+proto-inode-version-retry-steps-20261011/publication-analysis.md.gz,1,observation,text,# Conditional updates retain the failed-CAS observation
+proto-inode-version-retry-steps-20261011/publication-analysis.md.gz,5,observation,text,state separates a pending retry from a completed false result?
+proto-inode-version-retry-steps-20261011/publication-analysis.md.gz,8,observation,text,"38 own-body BPF slots and 45 loaded slots, with `infinite loop detected at"
+proto-inode-version-retry-steps-20261011/publication-analysis.md.gz,9,observation,text,insn 32`. It has no blocking callee. This historical verdict comes from the
+proto-inode-version-retry-steps-20261011/publication-analysis.md.gz,20,observation,text,`(expected & ~1ULL) + 2`. A failed `atomic64_try_cmpxchg` writes the observed
+proto-inode-version-retry-steps-20261011/publication-analysis.md.gz,22,observation,text,"completion depends on another writer, and a failed attempt can remove the"
+proto-inode-version-retry-steps-20261011/publication-analysis.md.gz,24,observation,text,the number of failed attempts.
+proto-inode-version-retry-steps-20261011/publication-analysis.md.gz,53,observation,text,failed CAS even when 65 writes were requested.
+proto-inode-version-retry-steps-20261011/publication-analysis.md.gz,73,observation,text,rather than deriving a counterfactual from the correct result alone.
+proto-inode-version-retry-steps-20261011/publication-analysis.md.gz,77,observation,text,[cases.csv](cases.csv) records every comparison; [summary.csv](summary.csv)
+proto-inode-version-retry-steps-20261011/publication-analysis.md.gz,82,observation,text,"| Source/step answer, word or event mismatch | 0 / 1,152 |"
+proto-inode-version-retry-steps-20261011/publication-analysis.md.gz,84,observation,text,| Failed CAS followed by final false | 72 |
+proto-inode-version-retry-steps-20261011/publication-analysis.md.gz,87,observation,text,| Maximum phase calls / CAS attempts / failed attempts | 68 / 66 / 65 |
+proto-inode-version-retry-steps-20261011/publication-analysis.md.gz,92,observation,text,| Exported Linux stable-control mismatch / context mismatch | 0 / 0 |
+proto-inode-version-retry-steps-20261011/publication-analysis.md.gz,105,observation,text,One build has the source-style unbounded CAS loop. The other performs only
+proto-inode-version-retry-steps-20261011/publication-analysis.md.gz,109,observation,text,| Fixture | Loaded BPF slots | Processed | Total / peak states | Result |
+proto-inode-version-retry-steps-20261011/publication-analysis.md.gz,111,observation,text,| Source-style unbounded | 40 | 196 | 9 / 9 | infinite loop at instruction 30 |
+proto-inode-version-retry-steps-20261011/publication-analysis.md.gz,112,observation,text,| One phase | 67 | 76 | 7 / 7 | admitted |
+proto-inode-version-retry-steps-20261011/publication-analysis.md.gz,114,observation,text,[admission.csv](admission.csv) preserves the libbpf result and full verifier
+proto-inode-version-retry-steps-20261011/publication-analysis.md.gz,116,observation,text,"Its one global function is the entry itself, not a separately verified"
+proto-inode-version-retry-steps-20261011/publication-analysis.md.gz,140,observation,text,"completed module load/unload, source/event mismatch counters and state sizes."
+proto-inode-version-retry-steps-20261011/publication-analysis.md.gz,146,observation,text,"- `attempt-0.json.gz`, failed native/BPF build logs and initial/failed source"
+proto-inode-version-retry-steps-20261011/bpf-compiler.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""--version""], ""rc"": 0}"
+proto-inode-version-retry-steps-20261011/bpf-compiler.log.gz,1,json_log_field,rc,0
+proto-inode-version-retry-steps-20261011/bpf-compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-inode-version-retry-steps-20261011/scratch-retirement.json.gz,0,json,published_commit,13ca80c8588f6d1fec4e84b7b922b3b5f69e859e
+proto-inode-version-retry-steps-20261011/scratch-retirement.json.gz,0,json,observed_remote_main,f40aabba934a6577e14f1a1d67b07bef15263727
+proto-inode-version-retry-steps-20261011/scratch-retirement.json.gz,0,json,regular_files,10464
+proto-inode-version-retry-steps-20261011/scratch-retirement.json.gz,0,json,symlinks,69
+proto-inode-version-retry-steps-20261011/scratch-retirement.json.gz,0,json,directories,520
+proto-inode-version-retry-steps-20261011/scratch-retirement.json.gz,0,json,bytes,81608246
+proto-inode-version-retry-steps-20261011/scratch-retirement.json.gz,0,json,sequential_archive_byte_comparison,true
+proto-inode-version-retry-steps-20261011/scratch-retirement.json.gz,0,json,raw_archives_retained,true
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,rows,14
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,columns.length,17
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,columns[0],column_1
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,columns[1],column_2
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,columns[2],column_3
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,columns[3],column_4
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,columns[4],column_5
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,columns[5],column_6
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,columns[6],column_7
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,columns[7],column_8
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,columns[8],column_9
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,columns[9],column_10
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,columns[10],column_11
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,columns[11],column_12
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,columns[12],column_13
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,columns[13],column_14
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,columns[14],column_15
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,columns[15],column_16
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,columns[16],column_17
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,malformed_rows,0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,header_recognized,false
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,preface.length,0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,schema_known,false
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,schema_source,unknown
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,outcomes.length,0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows.length,14
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[0].length,17
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[0][0],group
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[0][1],cases
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[0][2],bad
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[0][3],true
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[0][4],false
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[0][5],pending
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[0][6],max_calls
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[0][7],max_attempts
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[0][8],max_failures
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[0][9],retry_then_false
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[0][10],pending_then_true
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[0][11],stale_bad
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[0][12],stale_watchdog
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[0][13],add_bad
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[0][14],add_answer_bad
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[0][15],context_bad
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[0][16],stable_bad
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[1].length,17
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[1][0],all
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[1][1],1152
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[1][2],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[1][3],840
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[1][4],312
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[1][5],6760
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[1][6],68
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[1][7],66
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[1][8],65
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[1][9],72
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[1][10],484
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[1][11],684
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[1][12],612
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[1][13],744
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[1][14],72
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[1][15],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[1][16],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[2].length,17
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[2][0],force-0-writer-0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[2][1],96
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[2][2],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[2][3],48
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[2][4],48
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[2][5],416
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[2][6],67
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[2][7],66
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[2][8],65
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[2][9],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[2][10],28
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[2][11],36
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[2][12],36
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[2][13],48
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[2][14],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[2][15],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[2][16],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[3].length,17
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[3][0],force-0-writer-1
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[3][1],96
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[3][2],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[3][3],12
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[3][4],84
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[3][5],60
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[3][6],3
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[3][7],1
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[3][8],1
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[3][9],36
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[3][10],4
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[3][11],36
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[3][12],36
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[3][13],48
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[3][14],36
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[3][15],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[3][16],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[4].length,17
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[4][0],force-0-writer-2
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[4][1],96
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[4][2],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[4][3],48
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[4][4],48
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[4][5],416
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[4][6],67
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[4][7],66
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[4][8],65
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[4][9],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[4][10],28
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[4][11],36
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[4][12],36
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[4][13],48
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[4][14],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[4][15],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[4][16],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[5].length,17
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[5][0],force-0-writer-3
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[5][1],96
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[5][2],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[5][3],12
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[5][4],84
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[5][5],60
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[5][6],3
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[5][7],1
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[5][8],1
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[5][9],36
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[5][10],4
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[5][11],36
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[5][12],36
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[5][13],48
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[5][14],36
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[5][15],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[5][16],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[6].length,17
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[6][0],force-0-writer-4
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[6][1],96
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[6][2],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[6][3],48
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[6][4],48
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[6][5],416
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[6][6],67
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[6][7],66
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[6][8],65
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[6][9],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[6][10],28
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[6][11],36
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[6][12],12
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[6][13],48
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[6][14],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[6][15],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[6][16],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[7].length,17
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[7][0],force-0-writer-5
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[7][1],96
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[7][2],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[7][3],96
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[7][4],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[7][5],784
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[7][6],68
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[7][7],66
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[7][8],65
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[7][9],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[7][10],56
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[7][11],72
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[7][12],72
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[7][13],96
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[7][14],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[7][15],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[7][16],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[8].length,17
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[8][0],force-1-writer-0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[8][1],96
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[8][2],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[8][3],96
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[8][4],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[8][5],768
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[8][6],67
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[8][7],66
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[8][8],65
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[8][9],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[8][10],56
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[8][11],72
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[8][12],72
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[8][13],72
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[8][14],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[8][15],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[8][16],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[9].length,17
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[9][0],force-1-writer-1
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[9][1],96
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[9][2],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[9][3],96
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[9][4],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[9][5],768
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[9][6],67
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[9][7],66
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[9][8],65
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[9][9],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[9][10],56
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[9][11],72
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[9][12],72
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[9][13],60
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[9][14],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[9][15],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[9][16],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[10].length,17
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[10][0],force-1-writer-2
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[10][1],96
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[10][2],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[10][3],96
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[10][4],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[10][5],768
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[10][6],67
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[10][7],66
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[10][8],65
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[10][9],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[10][10],56
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[10][11],72
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[10][12],72
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[10][13],84
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[10][14],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[10][15],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[10][16],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[11].length,17
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[11][0],force-1-writer-3
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[11][1],96
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[11][2],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[11][3],96
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[11][4],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[11][5],768
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[11][6],67
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[11][7],66
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[11][8],65
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[11][9],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[11][10],56
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[11][11],72
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[11][12],72
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[11][13],72
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[11][14],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[11][15],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[11][16],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[12].length,17
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[12][0],force-1-writer-4
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[12][1],96
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[12][2],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[12][3],96
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[12][4],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[12][5],768
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[12][6],67
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[12][7],66
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[12][8],65
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[12][9],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[12][10],56
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[12][11],72
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[12][12],24
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[12][13],48
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[12][14],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[12][15],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[12][16],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[13].length,17
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[13][0],force-1-writer-5
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[13][1],96
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[13][2],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[13][3],96
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[13][4],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[13][5],768
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[13][6],67
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[13][7],66
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[13][8],65
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[13][9],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[13][10],56
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[13][11],72
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[13][12],72
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[13][13],72
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[13][14],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[13][15],0
+proto-inode-version-retry-steps-20261011/publication-summary.csv.gz,0,json,small_rows[13][16],0
+proto-inode-version-retry-steps-20261011/1-bpf-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-mcpu=v3"", ""-O2"", ""-g"", ""/workspaces/repository/experiments/proto/inode-version-retry-steps/progress.bpf.c"", ""-c"", ""-o"", ""/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/1.o""], ""rc"": 0}"
+proto-inode-version-retry-steps-20261011/1-bpf-build.log.gz,1,json_log_field,rc,0
+proto-inode-version-retry-steps-20261011/1-bpf-build.log.gz,1,field,mcpu,"v3"","
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,rows,2
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,columns.length,12
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,columns[0],object
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,columns[1],shape
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,columns[2],rc
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,columns[3],errno
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,columns[4],stage
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,columns[5],load_instructions
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,columns[6],global_functions
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,columns[7],processed
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,columns[8],max_states_per_insn
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,columns[9],total_states
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,columns[10],peak_states
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,columns[11],message
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,malformed_rows,0
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,header_recognized,true
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,preface.length,0
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,schema_known,true
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,schema_source,named header
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,counts.stage.load,2
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,outcomes.length,2
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,outcomes[0].errno,22
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,outcomes[0].stage,load
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,outcomes[1].errno,22
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,outcomes[1].stage,load
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows.length,2
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[0].length,12
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[0][0],0
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[0][1],source-style-unbounded
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[0][2],-22
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[0][3],22
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[0][4],load
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[0][5],40
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[0][6],0
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[0][7],196
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[0][8],1
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[0][9],9
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[0][10],9
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[0][11],infinite loop detected at insn 30
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[1].length,12
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[1][0],1
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[1][1],one-phase
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[1][2],0
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[1][3],22
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[1][4],load
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[1][5],67
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[1][6],1
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[1][7],76
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[1][8],0
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[1][9],7
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[1][10],7
+proto-inode-version-retry-steps-20261011/publication-admission.csv.gz,0,json,small_rows[1][11],admitted
+proto-inode-version-retry-steps-20261011/header-input.json.gz,0,json,path,/workspaces/repository/results/px3-percpu-context-exclusion-20261010-01/headers-and-build-source.tar.gz
+proto-inode-version-retry-steps-20261011/header-input.json.gz,0,json,source_revision,b809cfaaf37b
+proto-inode-version-retry-steps-20261011/0-bpf-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-mcpu=v3"", ""-O2"", ""-g"", ""-DORIGINAL"", ""/workspaces/repository/experiments/proto/inode-version-retry-steps/progress.bpf.c"", ""-c"", ""-o"", ""/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/0.o""], ""rc"": 0}"
+proto-inode-version-retry-steps-20261011/0-bpf-build.log.gz,1,json_log_field,rc,0
+proto-inode-version-retry-steps-20261011/0-bpf-build.log.gz,1,field,mcpu,"v3"","
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,rows,5
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,columns.length,4
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,columns[0],column_1
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,columns[1],column_2
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,columns[2],column_3
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,columns[3],column_4
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,malformed_rows,0
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,header_recognized,false
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,preface.length,0
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,schema_known,false
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,schema_source,unknown
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,outcomes.length,0
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows.length,5
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[0].length,4
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[0][0],attempt
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[0][1],stage
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[0][2],result
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[0][3],kvm_runs
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[1].length,4
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[1][0],0
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[1][1],host headers
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[1][2],archive lacks fs/libfs.c; selected function recovered by git show b809cfaaf37b
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[1][3],0
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[2].length,4
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[2][0],1
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[2][1],host native build
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[2][2],CSV printk format lacks one conversion; corrected before execution
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[2][3],0
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[3].length,4
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[3][0],2
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[3][1],native guest then host BPF build
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[3][2],native 1152 cases pass; BPF symbol license collides with section name
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[3][3],1
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[4].length,4
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[4][0],3
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[4][1],stock load correction
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[4][2],renamed symbol _license; original rejects and one-phase admits
+proto-inode-version-retry-steps-20261011/publication-attempts.csv.gz,0,json,small_rows[4][3],1
+proto-inode-version-retry-steps-20261011/0-bpf-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/0.o""], ""rc"": 0}"
+proto-inode-version-retry-steps-20261011/0-bpf-disassembly.log.gz,1,json_log_field,rc,0
+proto-inode-version-retry-steps-20261011/1-bpf-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/1.o""], ""rc"": 0}"
+proto-inode-version-retry-steps-20261011/1-bpf-disassembly.log.gz,1,json_log_field,rc,0
+proto-inode-version-retry-steps-20261011/publication-commit.json.gz,0,json,commit,13ca80c8588f6d1fec4e84b7b922b3b5f69e859e
+proto-inode-version-retry-steps-20261011/publication-commit.json.gz,0,json,paths.length,17
+proto-inode-version-retry-steps-20261011/publication-commit.json.gz,0,json,paths[0],experiments/proto/inode-version-retry-steps/Makefile
+proto-inode-version-retry-steps-20261011/publication-commit.json.gz,0,json,paths[1],experiments/proto/inode-version-retry-steps/README.md
+proto-inode-version-retry-steps-20261011/publication-commit.json.gz,0,json,paths[2],experiments/proto/inode-version-retry-steps/analysis.md
+proto-inode-version-retry-steps-20261011/publication-commit.json.gz,0,json,paths[3],experiments/proto/inode-version-retry-steps/admission.csv
+proto-inode-version-retry-steps-20261011/publication-commit.json.gz,0,json,paths[4],experiments/proto/inode-version-retry-steps/attempts.csv
+proto-inode-version-retry-steps-20261011/publication-commit.json.gz,0,json,paths[5],experiments/proto/inode-version-retry-steps/cases.csv
+proto-inode-version-retry-steps-20261011/publication-commit.json.gz,0,json,paths[6],experiments/proto/inode-version-retry-steps/extract.py
+proto-inode-version-retry-steps-20261011/publication-commit.json.gz,0,json,paths[7],experiments/proto/inode-version-retry-steps/guests.csv
+proto-inode-version-retry-steps-20261011/publication-commit.json.gz,0,json,paths[8],experiments/proto/inode-version-retry-steps/load.cpp
+proto-inode-version-retry-steps-20261011/publication-commit.json.gz,0,json,paths[9],experiments/proto/inode-version-retry-steps/probe.c
+proto-inode-version-retry-steps-20261011/publication-commit.json.gz,0,json,paths[10],experiments/proto/inode-version-retry-steps/progress.bpf.c
+proto-inode-version-retry-steps-20261011/publication-commit.json.gz,0,json,paths[11],experiments/proto/inode-version-retry-steps/run.py
+proto-inode-version-retry-steps-20261011/publication-commit.json.gz,0,json,paths[12],experiments/proto/inode-version-retry-steps/shapes.csv
+proto-inode-version-retry-steps-20261011/publication-commit.json.gz,0,json,paths[13],experiments/proto/inode-version-retry-steps/summary.csv
+proto-inode-version-retry-steps-20261011/publication-commit.json.gz,0,json,paths[14],experiments/proto/inode-version-retry-steps/wk.csv
+proto-inode-version-retry-steps-20261011/publication-commit.json.gz,0,json,paths[15],docs/lessons/machine-flags-and-atomicity.md
+proto-inode-version-retry-steps-20261011/publication-commit.json.gz,0,json,paths[16],docs/lessons/px2-bpf-license-symbol.md
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,admitted,false
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,blocking_callees.length,0
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,blocking_dependencies.length,0
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,closure_complete,false
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,compilation_cache_key,eda68da7add86f24945341ac9bde89ea779a1fdf366adbaab0501815f10c75df
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,compilation_cache_origin,/workspaces/repository/results/wk-20261010T222602Z
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,compilation_cached,true
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,compiled,true
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,compiler_message,
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,compiler_stage,compiled
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,errno,22
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,failed_subprogram,inode_maybe_inc_iversion
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,function,inode_maybe_inc_iversion
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,global_functions,0
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,global_root_verified,false
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,id,13952
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,idiom_candidates.length,2
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,idiom_candidates[0],kernel_field_write
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,idiom_candidates[1],loop_no_static_bound
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,input_ir_hash,cd1f77fcbbd182d0547811b2c7ef8721f09705b0108e5b413dd5289c28b80d21
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,instructions,38
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,load_instructions,45
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,load_verification,verifier_failure
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,load_verifier_class,loop_bound
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,load_verifier_instruction,31
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,load_verifier_message,infinite loop detected at insn 32
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,own_body_admitted,false
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,own_body_evidence.function,inode_maybe_inc_iversion
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,own_body_evidence.instruction,31
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,own_body_evidence.load_id,13952
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,own_body_evidence.message,infinite loop detected at insn 32
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,own_body_evidence.raw_function,__wk_btf_696e6f64655f6d617962655f696e635f6976657273696f6e
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,own_body_evidence.subprogram,1
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,own_body_evidence.verdict,rejected
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,own_body_verdict,rejected
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,preparation_cache_key,b71b525d40b2b76a4572c54cb67703b2ad1524e68fe70b41166c799076f2a234
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,preparation_cached,true
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,rc,-22
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,shared_state_external,true
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,stage,load
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,stock_verifier_attempted,true
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,subprogram_verdicts.length,1
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].function,inode_maybe_inc_iversion
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].instruction,31
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].message,infinite loop detected at insn 32
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].raw_function,__wk_btf_696e6f64655f6d617962655f696e635f6976657273696f6e
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].subprogram,1
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].verdict,rejected
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,unresolved_compiled_callees.length,0
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,unresolved_load_symbols.length,0
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,verdict_cache_key,c8637779ba3f1da5046cb723321f5f1f85fd91b758e70ebfe185333304ee33b0
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,verdict_cache_origin.archive,69.tar.gz
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,verdict_cache_origin.load_id,13952
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,verdict_cache_origin.run,/workspaces/repository/results/wk-20261010T201109Z
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,verdict_cached,true
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,verification,verifier_failure
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,verifier_class,loop_bound
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,verifier_instruction,31
+proto-inode-version-retry-steps-20261011/wk-row.json.gz,0,json,verifier_message,infinite loop detected at insn 32
+proto-inode-version-retry-steps-20261011/lesson-base.md.gz,19,observation,text,"The [September 8 source-atomic record](https://github.com/eunomia-bpf/ebpfos/blob/b15b57c6/results/llvm-source-atomic-execution-20260908-v78/README.md) used wrapping i32 add/sub without no-wrap flags, tested zero on the wrapped result and sign on bit 31, and retained identical operands and alignment. Four-vCPU KVM exercised fourteen operations, including 0x7fffffff+1: 125 verifier instructions processed, 383 JIT bytes, return 1 and map words 9/7. Actual lowering covered 41 operations in 23 functions while 49 of 90 candidate calls remained opaque because alignment was unproved. The [per-CPU record](https://github.com/eunomia-bpf/ebpfos/blob/1f9912e0/results/canonical-percpu-rmw-boundaries-20260908/review.md) replaced time-helper projections with 264 real inc/dec effects and executed eight 32/64-bit boundary cases, checking neighboring words and all untouched bytes. These sequential diagnostic operations establish neither concurrent ownership nor faithful general unlocked-RMW behavior; their full compiler still rejected current_task’s loaded scalar. Preserving return/flag/width/effects is separate from granting pointer authority or proving SMP ordering."
+proto-inode-version-retry-steps-20261011/lesson-base.md.gz,21,observation,text,"The complete [September 8 C++ atomic lowering](https://github.com/eunomia-bpf/ebpfos/blob/b15b57c6c66c6010f04bbc8aac7b06665c52b823/tools/component-gen/atomic_pointer_lowering.inc) specifies how the narrow condition is preserved: a volatile sequentially consistent i32 `atomicrmw` returns the **old** word, then ordinary wrapping i32 add/sub reconstructs the new word used by the condition. Zero uses equality with zero; sign uses `icmp slt i32` against zero and is extended to the source i8 result. No signed no-wrap promise is added. `add32`/`sub32` have no source return; the zero/sign forms retain their separate returned observation. Reading the stored word again would permit an intervening writer to change the condition's subject, whereas computing from this RMW's old value ties the flag to the same update. That last comparison is an inferred concurrency reason for the implementation, not a recorded contended execution."
+proto-inode-version-retry-steps-20261011/lesson-base.md.gz,29,observation,text,Its failed expectation and corrected positive control are retained. No original
+proto-inode-version-retry-steps-20261011/lesson-base.md.gz,38,observation,text,"For these supported locked 32-bit forms, reconstructing only the observed zero/sign result from the atomic's old word preserves the narrow value and observation with ordinary IR plus the real atomic operation. Widening before testing or assuming signed no-overflow can change the source condition; replacing an unsupported overflow-output form with a sign-output rule would lose another observation. Keeping unsupported calls in the closure costs further lifting/admission work. The source matcher and minimum four-byte alignment are compiler preconditions, not proofs of ownership or successful allocation. No performance cost of this reconstruction was measured. Today [Compilation/P1–P4](../design.md) places exact instruction recognition in the C++ LLVM/MC lifter; the retired Python descriptor generator is not a product requirement. [Source rule and retained boundary tests](https://github.com/eunomia-bpf/ebpfos/commit/b15b57c6c66c6010f04bbc8aac7b06665c52b823)."
+proto-inode-version-retry-steps-20261011/lesson-base.md.gz,58,observation,text,"List all read/written registers, flags and bytes, plus atomic/context requirements. Test failure paths, overflow and packed or unaligned operands. Include cases where the sign flag and overflow flag differ, and verify that a refused descriptor leaves its source call present. Count actual concurrent callers separately from VM vCPUs. The [retained tests and guest](https://github.com/eunomia-bpf/ebpfos/blob/b15b57c6c66c6010f04bbc8aac7b06665c52b823/tests/atomic-source-lowering/test_atomic_source.py) supply expected-value and refusal evidence; concurrent flag/result validation remains an unexecuted extension of this historical fixture."
+proto-inode-version-retry-steps-20261011/lesson-base.md.gz,73,observation,text,old-word result. Canonical stock KVM admits both independent globals:
+proto-inode-version-retry-steps-20261011/lesson-base.md.gz,75,observation,text,"The originals reject for 8,193 pending jumps and an infinite loop respectively."
+proto-inode-version-retry-steps-20261011/native-command.json.gz,0,json,argv.length,16
+proto-inode-version-retry-steps-20261011/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-inode-version-retry-steps-20261011/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-inode-version-retry-steps-20261011/native-command.json.gz,0,json,argv[2],-cpu
+proto-inode-version-retry-steps-20261011/native-command.json.gz,0,json,argv[3],host
+proto-inode-version-retry-steps-20261011/native-command.json.gz,0,json,argv[4],-smp
+proto-inode-version-retry-steps-20261011/native-command.json.gz,0,json,argv[5],1
+proto-inode-version-retry-steps-20261011/native-command.json.gz,0,json,argv[6],-m
+proto-inode-version-retry-steps-20261011/native-command.json.gz,0,json,argv[7],1024
+proto-inode-version-retry-steps-20261011/native-command.json.gz,0,json,argv[8],-kernel
+proto-inode-version-retry-steps-20261011/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-inode-version-retry-steps-20261011/native-command.json.gz,0,json,argv[10],-initrd
+proto-inode-version-retry-steps-20261011/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/native-guest/initramfs.gz
+proto-inode-version-retry-steps-20261011/native-command.json.gz,0,json,argv[12],-append
+proto-inode-version-retry-steps-20261011/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 log_buf_len=4M init=/init
+proto-inode-version-retry-steps-20261011/native-command.json.gz,0,json,argv[14],-nographic
+proto-inode-version-retry-steps-20261011/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-inode-version-retry-steps-20261011/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,rows,1
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,columns.length,8
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,columns[0],function
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,columns[1],id
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,columns[2],instructions
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,columns[3],load_instructions
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,columns[4],own_body_verdict
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,columns[5],verifier_message
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,columns[6],compilation_cache_key
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,columns[7],verdict_cache_key
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,malformed_rows,0
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,header_recognized,true
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,preface.length,0
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,schema_known,true
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,schema_source,named header
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,counts.own_body_verdict.rejected,1
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,counts.verdict_cache_key.c8637779ba3f1da5046cb723321f5f1f85fd91b758e70ebfe185333304ee33b0,1
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,outcomes.length,0
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,small_rows.length,1
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,small_rows[0].length,8
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,small_rows[0][0],inode_maybe_inc_iversion
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,small_rows[0][1],13952
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,small_rows[0][2],38
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,small_rows[0][3],45
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,small_rows[0][4],rejected
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,small_rows[0][5],infinite loop detected at insn 32
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,small_rows[0][6],eda68da7add86f24945341ac9bde89ea779a1fdf366adbaab0501815f10c75df
+proto-inode-version-retry-steps-20261011/publication-wk.csv.gz,0,json,small_rows[0][7],c8637779ba3f1da5046cb723321f5f1f85fd91b758e70ebfe185333304ee33b0
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,rows,3
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,columns.length,5
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,columns[0],column_1
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,columns[1],column_2
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,columns[2],column_3
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,columns[3],column_4
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,columns[4],column_5
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,malformed_rows,0
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,header_recognized,false
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,preface.length,0
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,schema_known,false
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,schema_source,unknown
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,outcomes.length,0
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,small_rows.length,3
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,small_rows[0].length,5
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,small_rows[0][0],guest
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,small_rows[0][1],uname
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,small_rows[0][2],vcpus
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,small_rows[0][3],memory_mib
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,small_rows[0][4],execution
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,small_rows[1].length,5
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,small_rows[1][0],native
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,small_rows[1][1],Linux (none) 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026 x86_64 GNU/Linux
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,small_rows[1][2],1
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,small_rows[1][3],1024
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,small_rows[1][4],native source/step/negative/exported control
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,small_rows[2].length,5
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,small_rows[2][0],stock-load
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,small_rows[2][1],Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,small_rows[2][2],4
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,small_rows[2][3],4096
+proto-inode-version-retry-steps-20261011/publication-guests.csv.gz,0,json,small_rows[2][4],two BPF_PROG_LOAD controls; no BPF entry execution
+proto-inode-version-retry-steps-20261011/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-inode-version-retry-steps-20261011/native-serial.log.gz,393,observation,text,PROTO_RESULTS_END
+proto-inode-version-retry-steps-20261011/module-build.log.gz,1,observation,text,"{""argv"": [""make"", ""-s"", ""-C"", ""/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/source"", ""O=/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/prepared"", ""M=/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/module"", ""-j2"", ""modules""], ""rc"": 0}"
+proto-inode-version-retry-steps-20261011/module-build.log.gz,1,json_log_field,rc,0
+proto-inode-version-retry-steps-20261011/module-build.log.gz,1,field,O,"/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/prepared"","
+proto-inode-version-retry-steps-20261011/module-build.log.gz,1,field,M,"/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/module"","
+proto-inode-version-retry-steps-20261011/stock-load-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-inode-version-retry-steps-20261011/stock-load-serial.log.gz,85,observation,text,PROTO_RESULTS_END
+proto-inode-version-retry-steps-20261011/publication-lesson-px2-bpf-license-symbol.md.gz,9,observation,text,LLVM 18 rejected a variable named `license` placed in section `license` as an
+proto-inode-version-retry-steps-20261011/publication-lesson-px2-bpf-license-symbol.md.gz,11,observation,text,unchanged and compiled. Raw: `results/proto-code-quality-20261010/failed-license-codegen.gz`.
+proto-inode-version-retry-steps-20261011/publication-lesson-px2-bpf-license-symbol.md.gz,31,observation,text,Compile a minimal fixture and inspect the first assembler error before blaming the verifier.
+proto-inode-version-retry-steps-20261011/publication-lesson-px2-bpf-license-symbol.md.gz,38,observation,text,"The earlier [October 5 preemption-binding setup](../history/data/lk-preempt-binding-20261005.tar.gz.md) retained the same section/global-name collision: host assembly reports `license changed binding to STB_GLOBAL` and `symbol 'license' is already defined`. The saved corrected fixture names its variable `lk_license` while retaining the `license` section and GPL contents. Its failed-attempt extract keeps this initial preparation failure separate from expected assembly-refusal controls and later stock fixture execution. This is the same assembler namespace problem, not a verifier rejection or a new product transformation."
+proto-inode-version-retry-steps-20261011/publication-lesson-px2-bpf-license-symbol.md.gz,41,observation,text,repeated this fixture error with Clang 18.1.3 before either BPF object loaded.
+proto-inode-version-retry-steps-20261011/publication-lesson-px2-bpf-license-symbol.md.gz,42,observation,text,`results/proto-inode-version-retry-steps-20261011/0-bpf-build.failed.log.gz`
+proto-inode-version-retry-steps-20261011/publication-lesson-px2-bpf-license-symbol.md.gz,45,observation,text,stock guest rejected the unbounded retry and admitted one phase. The native
+proto-inode-version-retry-steps-20261011/publication-README.md.gz,5,observation,text,a failed compare-exchange changes the queried bit?
+proto-inode-version-retry-steps-20261011/publication-README.md.gz,13,observation,text,"**Result:** All 1,152 source/step cases match answers, final words and complete"
+proto-inode-version-retry-steps-20261011/publication-README.md.gz,14,observation,text,recorded event arrays. There are 72 cases where a failed CAS leads to false;
+proto-inode-version-retry-steps-20261011/publication-README.md.gz,18,observation,text,The unbounded scalar fixture rejects after 196 processed instructions;
+proto-inode-version-retry-steps-20261011/publication-README.md.gz,19,observation,text,one phase admits at 67 BPF slots and 76 processed instructions.
+proto-inode-version-retry-steps-20261011/publication-README.md.gz,28,observation,text,"[Analysis](analysis.md), [cases](cases.csv), [summary](summary.csv),"
+proto-inode-version-retry-steps-20261011/license-lesson-base.md.gz,9,observation,text,LLVM 18 rejected a variable named `license` placed in section `license` as an
+proto-inode-version-retry-steps-20261011/license-lesson-base.md.gz,11,observation,text,unchanged and compiled. Raw: `results/proto-code-quality-20261010/failed-license-codegen.gz`.
+proto-inode-version-retry-steps-20261011/license-lesson-base.md.gz,31,observation,text,Compile a minimal fixture and inspect the first assembler error before blaming the verifier.
+proto-inode-version-retry-steps-20261011/license-lesson-base.md.gz,38,observation,text,"The earlier [October 5 preemption-binding setup](../history/data/lk-preempt-binding-20261005.tar.gz.md) retained the same section/global-name collision: host assembly reports `license changed binding to STB_GLOBAL` and `symbol 'license' is already defined`. The saved corrected fixture names its variable `lk_license` while retaining the `license` section and GPL contents. Its failed-attempt extract keeps this initial preparation failure separate from expected assembly-refusal controls and later stock fixture execution. This is the same assembler namespace problem, not a verifier rejection or a new product transformation."
+proto-inode-version-retry-steps-20261011/module-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/module/probe.o""], ""rc"": 0}"
+proto-inode-version-retry-steps-20261011/module-disassembly.log.gz,1,json_log_field,rc,0
+proto-inode-version-retry-steps-20261011/module-build.failed.log.gz,1,observation,text,"{""argv"": [""make"", ""-s"", ""-C"", ""/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/source"", ""O=/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/prepared"", ""M=/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/module"", ""-j2"", ""modules""], ""rc"": 2}"
+proto-inode-version-retry-steps-20261011/module-build.failed.log.gz,1,json_log_field,rc,2
+proto-inode-version-retry-steps-20261011/module-build.failed.log.gz,1,field,O,"/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/prepared"","
+proto-inode-version-retry-steps-20261011/module-build.failed.log.gz,1,field,M,"/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/module"","
+proto-inode-version-retry-steps-20261011/module-build.failed.log.gz,10,observation,text,"/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/source/include/linux/kern_levels.h:5:25: error: format ‘%llu’ expects argument of type ‘long long unsigned int’, but argument 20 has type ‘int’ [-Werror=format=]"
+proto-inode-version-retry-steps-20261011/module-build.failed.log.gz,10,field,Werror,format=]
+proto-inode-version-retry-steps-20261011/module-build.failed.log.gz,28,observation,text,"/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/source/include/linux/kern_levels.h:5:25: error: format ‘%u’ expects argument of type ‘unsigned int’, but argument 21 has type ‘u64’ {aka ‘long long unsigned int’} [-Werror=format=]"
+proto-inode-version-retry-steps-20261011/module-build.failed.log.gz,28,field,Werror,format=]
+proto-inode-version-retry-steps-20261011/module-build.failed.log.gz,46,observation,text,"/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/source/include/linux/kern_levels.h:5:25: error: format ‘%llu’ expects argument of type ‘long long unsigned int’, but argument 23 has type ‘int’ [-Werror=format=]"
+proto-inode-version-retry-steps-20261011/module-build.failed.log.gz,46,field,Werror,format=]
+proto-inode-version-retry-steps-20261011/module-build.failed.log.gz,64,observation,text,"/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/source/include/linux/kern_levels.h:5:25: error: format ‘%u’ expects argument of type ‘unsigned int’, but argument 24 has type ‘u64’ {aka ‘long long unsigned int’} [-Werror=format=]"
+proto-inode-version-retry-steps-20261011/module-build.failed.log.gz,64,field,Werror,format=]
+proto-inode-version-retry-steps-20261011/module-build.failed.log.gz,82,observation,text,/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/source/include/linux/kern_levels.h:5:25: error: too many arguments for format [-Werror=format-extra-args]
+proto-inode-version-retry-steps-20261011/module-build.failed.log.gz,82,field,Werror,format-extra-args]
+proto-inode-version-retry-steps-20261011/module-build.failed.log.gz,101,observation,text,make[3]: *** [/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/source/scripts/Makefile.build:289: probe.o] Error 1
+proto-inode-version-retry-steps-20261011/module-build.failed.log.gz,102,observation,text,make[2]: *** [/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/source/Makefile:2165: .] Error 2
+proto-inode-version-retry-steps-20261011/module-build.failed.log.gz,103,observation,text,make[1]: *** [/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/source/Makefile:248: __sub-make] Error 2
+proto-inode-version-retry-steps-20261011/module-build.failed.log.gz,104,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+proto-inode-version-retry-steps-20261011/publication-lesson-machine-flags-and-atomicity.md.gz,19,observation,text,"The [September 8 source-atomic record](https://github.com/eunomia-bpf/ebpfos/blob/b15b57c6/results/llvm-source-atomic-execution-20260908-v78/README.md) used wrapping i32 add/sub without no-wrap flags, tested zero on the wrapped result and sign on bit 31, and retained identical operands and alignment. Four-vCPU KVM exercised fourteen operations, including 0x7fffffff+1: 125 verifier instructions processed, 383 JIT bytes, return 1 and map words 9/7. Actual lowering covered 41 operations in 23 functions while 49 of 90 candidate calls remained opaque because alignment was unproved. The [per-CPU record](https://github.com/eunomia-bpf/ebpfos/blob/1f9912e0/results/canonical-percpu-rmw-boundaries-20260908/review.md) replaced time-helper projections with 264 real inc/dec effects and executed eight 32/64-bit boundary cases, checking neighboring words and all untouched bytes. These sequential diagnostic operations establish neither concurrent ownership nor faithful general unlocked-RMW behavior; their full compiler still rejected current_task’s loaded scalar. Preserving return/flag/width/effects is separate from granting pointer authority or proving SMP ordering."
+proto-inode-version-retry-steps-20261011/publication-lesson-machine-flags-and-atomicity.md.gz,21,observation,text,"The complete [September 8 C++ atomic lowering](https://github.com/eunomia-bpf/ebpfos/blob/b15b57c6c66c6010f04bbc8aac7b06665c52b823/tools/component-gen/atomic_pointer_lowering.inc) specifies how the narrow condition is preserved: a volatile sequentially consistent i32 `atomicrmw` returns the **old** word, then ordinary wrapping i32 add/sub reconstructs the new word used by the condition. Zero uses equality with zero; sign uses `icmp slt i32` against zero and is extended to the source i8 result. No signed no-wrap promise is added. `add32`/`sub32` have no source return; the zero/sign forms retain their separate returned observation. Reading the stored word again would permit an intervening writer to change the condition's subject, whereas computing from this RMW's old value ties the flag to the same update. That last comparison is an inferred concurrency reason for the implementation, not a recorded contended execution."
+proto-inode-version-retry-steps-20261011/publication-lesson-machine-flags-and-atomicity.md.gz,47,observation,text,"List all read/written registers, flags and bytes, plus atomic/context requirements. Test failure paths, overflow and packed or unaligned operands. Include cases where the sign flag and overflow flag differ, and verify that a refused descriptor leaves its source call present. Count actual concurrent callers separately from VM vCPUs. The [retained tests and guest](https://github.com/eunomia-bpf/ebpfos/blob/b15b57c6c66c6010f04bbc8aac7b06665c52b823/tests/atomic-source-lowering/test_atomic_source.py) supply expected-value and refusal evidence; concurrent flag/result validation remains an unexecuted extension of this historical fixture."
+proto-inode-version-retry-steps-20261011/publication-lesson-machine-flags-and-atomicity.md.gz,62,observation,text,old-word result. Canonical stock KVM admits both independent globals:
+proto-inode-version-retry-steps-20261011/publication-lesson-machine-flags-and-atomicity.md.gz,64,observation,text,"The originals reject for 8,193 pending jumps and an infinite loop respectively."
+proto-inode-version-retry-steps-20261011/publication-lesson-machine-flags-and-atomicity.md.gz,91,observation,text,tests the contrasting `inode_maybe_inc_iversion` shape. A failed CAS updates
+proto-inode-version-retry-steps-20261011/publication-lesson-machine-flags-and-atomicity.md.gz,98,observation,text,event arrays match. In 72 cases a failed CAS leads to false. A prechecked
+proto-inode-version-retry-steps-20261011/publication-lesson-machine-flags-and-atomicity.md.gz,106,observation,text,The unchanged canonical stock verifier rejects a small unbounded scalar CAS
+proto-inode-version-retry-steps-20261011/publication-lesson-machine-flags-and-atomicity.md.gz,107,observation,text,fixture after 196 processed instructions; a one-phase fixture admits at 67
+proto-inode-version-retry-steps-20261011/publication-lesson-machine-flags-and-atomicity.md.gz,108,observation,text,"BPF slots and 76 processed instructions. This is fixed private-map admission,"
+proto-inode-version-retry-steps-20261011/stock-load-qemu-command.json.gz,0,json,.length,16
+proto-inode-version-retry-steps-20261011/stock-load-qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-inode-version-retry-steps-20261011/stock-load-qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-inode-version-retry-steps-20261011/stock-load-qemu-command.json.gz,0,json,[2],-cpu
+proto-inode-version-retry-steps-20261011/stock-load-qemu-command.json.gz,0,json,[3],host
+proto-inode-version-retry-steps-20261011/stock-load-qemu-command.json.gz,0,json,[4],-smp
+proto-inode-version-retry-steps-20261011/stock-load-qemu-command.json.gz,0,json,[5],4
+proto-inode-version-retry-steps-20261011/stock-load-qemu-command.json.gz,0,json,[6],-m
+proto-inode-version-retry-steps-20261011/stock-load-qemu-command.json.gz,0,json,[7],4096
+proto-inode-version-retry-steps-20261011/stock-load-qemu-command.json.gz,0,json,[8],-kernel
+proto-inode-version-retry-steps-20261011/stock-load-qemu-command.json.gz,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-inode-version-retry-steps-20261011/stock-load-qemu-command.json.gz,0,json,[10],-initrd
+proto-inode-version-retry-steps-20261011/stock-load-qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/stock-loadguest/initramfs.gz
+proto-inode-version-retry-steps-20261011/stock-load-qemu-command.json.gz,0,json,[12],-append
+proto-inode-version-retry-steps-20261011/stock-load-qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-inode-version-retry-steps-20261011/stock-load-qemu-command.json.gz,0,json,[14],-nographic
+proto-inode-version-retry-steps-20261011/stock-load-qemu-command.json.gz,0,json,[15],-no-reboot
+proto-inode-version-retry-steps-20261011/0-bpf-build.failed.log.gz,2,repeated_observation,occurrences,2
+proto-inode-version-retry-steps-20261011/0-bpf-build.failed.log.gz,2,repeated_observation,last_source_line,4
+proto-inode-version-retry-steps-20261011/0-bpf-build.failed.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-mcpu=v3"", ""-O2"", ""-g"", ""-DORIGINAL"", ""/workspaces/repository/experiments/proto/inode-version-retry-steps/progress.bpf.c"", ""-c"", ""-o"", ""/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/0.o""], ""rc"": 1}"
+proto-inode-version-retry-steps-20261011/0-bpf-build.failed.log.gz,1,json_log_field,rc,1
+proto-inode-version-retry-steps-20261011/0-bpf-build.failed.log.gz,1,field,mcpu,"v3"","
+proto-inode-version-retry-steps-20261011/0-bpf-build.failed.log.gz,2,observation,text,error: symbol 'license' is already defined
+proto-inode-version-retry-steps-20261011/0-bpf-build.failed.log.gz,3,observation,text,error: license changed binding to STB_GLOBAL
+proto-inode-version-retry-steps-20261011/attempt-0.json.gz,0,json,stage,header extraction
+proto-inode-version-retry-steps-20261011/attempt-0.json.gz,0,json,error,headers archive lacks fs/libfs.c
+proto-inode-version-retry-steps-20261011/attempt-0.json.gz,0,json,kvm_runs,0
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,rows,1152
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns.length,25
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[0],case
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[1],seed_index
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[2],force
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[3],writer_kind
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[4],scheduled_writes
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[5],budget
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[6],seed
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[7],answer
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[8],final_word
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[9],attempts
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[10],failures
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[11],barriers
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[12],events
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[13],actions
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[14],calls
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[15],pending
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[16],context_bad
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[17],bad
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[18],stale_answer
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[19],stale_word
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[20],stale_bad
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[21],add_answer
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[22],add_word
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[23],add_bad
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,columns[24],stable_bad
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,malformed_rows,0
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,header_recognized,true
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,preface.length,0
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,schema_known,true
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,schema_source,named header
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,counts.writer_kind.0,192
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,counts.writer_kind.1,192
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,counts.writer_kind.2,192
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,counts.writer_kind.3,192
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,counts.writer_kind.4,192
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,counts.writer_kind.5,192
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,counts.failures.0,468
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,counts.failures.1,276
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,counts.failures.5,204
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,counts.failures.65,204
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,outcomes.length,0
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,numeric.calls.count,1152
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,numeric.calls.min,1.0
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,numeric.calls.max,68.0
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,numeric.calls.sum,7912.0
+proto-inode-version-retry-steps-20261011/publication-cases.csv.gz,0,json,small_rows.length,0
+proto-inode-version-retry-steps-20261011/native-compiler.log.gz,1,observation,text,"{""argv"": [""gcc"", ""--version""], ""rc"": 0}"
+proto-inode-version-retry-steps-20261011/native-compiler.log.gz,1,json_log_field,rc,0
+proto-inode-version-retry-steps-20261011/loader-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/inode-version-retry-steps/load.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-inode-version-retry-steps-20261011/work/loader""], ""rc"": 0}"
+proto-inode-version-retry-steps-20261011/loader-build.log.gz,1,json_log_field,rc,0
+proto-inode-version-retry-steps-20261011/loads/0.json.gz,0,json,rc,-22
+proto-inode-version-retry-steps-20261011/loads/0.json.gz,0,json,errno,22
+proto-inode-version-retry-steps-20261011/loads/0.json.gz,0,json,stage,load
+proto-inode-version-retry-steps-20261011/loads/0.json.gz,0,json,load_instructions,40
+proto-inode-version-retry-steps-20261011/loads/0.json.gz,0,json,global_functions,0
+proto-inode-version-retry-steps-20261011/loads/1.json.gz,0,json,rc,0
+proto-inode-version-retry-steps-20261011/loads/1.json.gz,0,json,errno,22
+proto-inode-version-retry-steps-20261011/loads/1.json.gz,0,json,stage,load
+proto-inode-version-retry-steps-20261011/loads/1.json.gz,0,json,load_instructions,67
+proto-inode-version-retry-steps-20261011/loads/1.json.gz,0,json,global_functions,1
+proto-inode-version-retry-steps-20261011/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-inode-version-retry-steps-20261011/native/kernel.log.gz,343,observation,text,"[    2.594205] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-inode-version-retry-steps-20261011/native/kernel.log.gz,350,observation,text,[    2.606583] busybox (50) used greatest stack depth: 13848 bytes left
+proto-inode-version-retry-steps-20261011/native/kernel.log.gz,351,observation,text,[    2.610893] busybox (52) used greatest stack depth: 13624 bytes left
+proto-inode-version-retry-steps-20261011/native/kernel.log.gz,1508,observation,text,[    2.738543] busybox (55) used greatest stack depth: 13488 bytes left
+proto-inode-version-retry-steps-20261011:artifact-counts,0,json,regular_files,73
+proto-inode-version-retry-steps-20261011:artifact-counts,0,json,member_bytes,25919754
+proto-inode-version-retry-steps-20261011:artifact-counts,0,json,extensions..gz,73
