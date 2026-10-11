@@ -18,6 +18,19 @@ and the CSV separates them from the corrected checks. All are host diagnostics.
 
 ## Root cause
 
+On 2026-10-11 the same mistake recurred while inspecting CLI/STI failures:
+WK IDs 1216/1234/20722 selected `arch_install_hw_breakpoint`,
+`recalibrate_cpu_khz` and `seq_buf_print_seq` in the original canonical IR.
+The intended `pit_timer_init`, `tsc_cs_tick_stable` and `___ratelimit` have
+original IDs 1213/1231/20705. The C++ reader now accepts `--select-function`
+to select names in the consumed module without assuming ordinal stability.
+Existing range, shard and numeric filters still intersect that selection.
+Two host controls pass; the three actual named units match corrected numeric
+units byte for byte. [Analysis and twelve-row CSV](../../experiments/p-asm-files/BATCH.md),
+raw `results/p-named-units-20261011.tar.gz`, retain all six derived bodies,
+the build failure and repaired build, and actual selection manifest. No BPF
+compilation, KVM or admission gain occurred.
+
 The selected ordinal belonged to prepared WK IR, while the extractor consumed
 the original module. The actual manifest demonstrates the mismatch; a requested
 name in a report cannot change the body extracted. Inference: preparation can

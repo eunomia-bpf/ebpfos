@@ -43,6 +43,8 @@ static cl::opt<unsigned> Limit("limit", cl::init(0));
 static cl::opt<unsigned> Start("start", cl::init(0)), Count("count", cl::init(0));
 static cl::list<unsigned> Select("select", cl::CommaSeparated,
     cl::desc("Extract only these stable inventory IDs"));
+static cl::list<std::string> SelectFunctions("select-function", cl::CommaSeparated,
+    cl::desc("Extract only these function names from this input module"));
 static cl::opt<bool> Inventory("inventory", cl::init(false));
 static cl::opt<bool> Prepare("prepare", cl::init(false));
 static cl::opt<bool> LazyInput("lazy-input", cl::init(true),
@@ -255,12 +257,14 @@ int main(int argc, char **argv) {
   if (ec) { errs() << ec.message(); return 1; }
   manifest << "id\tfunction\tcallees\tindirect\tassembly\n";
   component_link::CodeDependencies dependencies;
+  std::set<std::string> selectedFunctions(SelectFunctions.begin(), SelectFunctions.end());
   unsigned id = 0;
   for (Function &root : *source) {
     if (root.isDeclaration() || root.isIntrinsic()) continue;
     unsigned index = id++;
     if ((Limit && index >= Limit) || index < Start || (Count && index - Start >= Count) || index % Shards != Shard) continue;
     if (!Select.empty() && !llvm::is_contained(Select,index)) continue;
+    if (!selectedFunctions.empty() && !selectedFunctions.count(root.getName().str())) continue;
     materializeBody(root);
     std::set<std::string> calls; unsigned indirect = 0, assembly = 0;
     for (auto *target : dependencies.forFunction(root)) calls.insert(target->getName().str());

@@ -28,4 +28,33 @@ class Selection(unittest.TestCase):
             inventory,out=extract('inventory','--select','1,3','--inventory')
             self.assertEqual(inventory,selected);self.assertFalse(list(out.glob('*.bc')))
 
+    def test_named_selection_survives_changed_module_order(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work=Path(directory)
+            for variant,names in enumerate((['first','wanted','last'],['extra','last','first','wanted'])):
+                source=work/f'{variant}.ll'
+                source.write_text('target triple="x86_64-pc-linux-gnu"\n'+''.join(
+                    f'define i32 @{name}(i32 %x) {{ret i32 %x}}\n' for name in names))
+                bitcode=source.with_suffix('.bc')
+                subprocess.run(['llvm-as-18',source,'-o',bitcode],check=True,capture_output=True)
+                for suffix,input_path in [('text',source),('bitcode',bitcode)]:
+                    out=work/f'{variant}-{suffix}'
+                    subprocess.run([UNITS,'--input',input_path,'--out',out,
+                                    '--select-function','wanted,last'],check=True,capture_output=True)
+                    with (out/'functions-0.tsv').open() as stream:
+                        rows={int(r['id']):r['function'] for r in csv.DictReader(stream,delimiter='\t')}
+                    self.assertEqual(rows,{i:name for i,name in enumerate(names) if name in ('wanted','last')})
+                    self.assertEqual({p.stem for p in out.glob('*.bc')},{str(i) for i in rows})
+                    for index,name in rows.items():
+                        ir=subprocess.check_output(['llvm-dis-18',out/f'{index}.bc','-o','-'],text=True)
+                        self.assertIn(f'define i32 @{name}(',ir)
+                out=work/f'{variant}-filtered'
+                subprocess.run([UNITS,'--input',bitcode,'--out',out,
+                                '--select-function','wanted,last','--select',str(names.index('last')),
+                                '--inventory'],check=True,capture_output=True)
+                with (out/'functions-0.tsv').open() as stream:
+                    rows=list(csv.DictReader(stream,delimiter='\t'))
+                self.assertEqual([(int(r['id']),r['function']) for r in rows],[(names.index('last'),'last')])
+                self.assertFalse(list(out.glob('*.bc')))
+
 if __name__=='__main__':unittest.main()

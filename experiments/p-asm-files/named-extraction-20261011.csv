@@ -1,0 +1,13 @@
+check,requested_function,selected_id,observed_function,observed_id,result,raw
+prepared ID used on original IR,pit_timer_init,1216,arch_install_hw_breakpoint,1216,wrong body; no requested-body compiler or execution claim,1216.bc.gz
+prepared ID used on original IR,tsc_cs_tick_stable,1234,recalibrate_cpu_khz,1234,wrong body; no requested-body compiler or execution claim,1234.bc.gz
+prepared ID used on original IR,___ratelimit,20722,seq_buf_print_seq,20722,wrong body; no requested-body compiler or execution claim,20722.bc.gz
+name selection,pit_timer_init,,pit_timer_init,1213,exactly matches corrected numeric bitcode,named/1213.bc
+name selection,tsc_cs_tick_stable,,tsc_cs_tick_stable,1231,exactly matches corrected numeric bitcode,named/1231.bc
+name selection,___ratelimit,,___ratelimit,20705,exactly matches corrected numeric bitcode,named/20705.bc
+host selection controls,,,,,2 methods pass: reordered text/bitcode and numeric/inventory filters,selection-tests.log
+first reader build,,,,,missing bpf/btf.h include; no executable produced,build-missing-includes.log
+reader rebuild,,,,,passes with WK libbpf include/library options,build.log
+IRQ requirements,pit_timer_init,1213,pit_timer_init,1213,CLI/STI without saved incoming IF; typed entry requirement,1213.bc.gz
+IRQ requirements,tsc_cs_tick_stable,1231,tsc_cs_tick_stable,1231,CLI/STI without saved incoming IF; typed entry requirement,1231.bc.gz
+IRQ requirements,___ratelimit,20705,___ratelimit,20705,merged saved flags passed to scalar _raw_spin_unlock_irqrestore; interprocedural token requirement,20705.bc.gz
