@@ -808,3 +808,48 @@ owner death, source lock/RCU discipline, generated continuations, Linux workqueu
 drain, whole-call quiescence and retirement remain open. Counts are diagnostic,
 not a product per-call charge. This extends the existing cleanup/access trap;
 no compiler, kernel or verifier rule changes. Safety remains in design.md.
+
+## Refused count reservation cleanup removed another producer's contribution
+
+[Migration access reservation-refusal cleanup](../../experiments/proto/migration-access-reservation-refusal-cleanup/README.md)
+measures a count comparison losing to a competing producer while pending stays
+positive. A parent takes one reservation, publishes key 0 in a capacity-three
+kernel HASH map, increments the counter and returns. Admission closes. CPU 2
+samples pending one and holds before comparing 1→2. CPU 1 reserves 1→2 and
+really publishes key 2. CPU 2 resumes: its comparison expects one, receives two
+and adds no contribution. All 32 held comparisons per separate native/stock-JIT
+KVM guest refuse with source 11; neither calls the publication helper for key 1.
+Both guests use actual kernel maps, and the actual competing increment causes
+the failed comparison rather than an injected result.
+
+All 16 refusal cleanups that subtract current pending 2→1 remove accounting
+the refused attempt never owned. Key 0 then completes 1→0 and releases access
+while key 2 is active. Copying succeeds; key 2 uses its saved old offset and
+changes the marker instead of the counter, then underflows pending to UINT64_MAX.
+Copying and the wrong-field update precede the underflow. All 16 untouched
+refusals retain pending two, key 0 completes 2→1, intervening copying refuses
+16, and key 2 completes 1→0 before copying. All 16 reserve-before-competitor
+controls reserve 1→2 before holding; the competitor reserves 2→3, both really
+publish, and all three continuations finish 3→2→1→0 before copying. This
+control executes a successful comparison, not a retry after refusal.
+
+Native/JIT match 96 trials / 1,440 snapshots / 192 reports / 1,344 entries.
+Each guest observes 64 successful count reservations, 32 refusals, 112 completed
+continuations, 32 missing-record refusals and 112 actual successful publications;
+there are no publication failures. Every trial takes/releases one group
+reservation, including corrupted cases; balanced totals miss premature release.
+All 48 stock loads admit at unchanged budgets; first builds, guests and
+extraction pass with zero timeouts, recursion misses or unexpected errors.
+Both boots report unstable tracing clocks and switch to the global clock;
+no timing claim. Compressed raw evidence remains retained.
+
+This differs from cleanup after actual publication failure, where the attempt
+already added a contribution. A rejected count reservation has no contribution
+to subtract; cleanup must follow the operation that actually succeeded.
+Only these finite contention schedules are measured. Retries, general claim
+contention, cancellation of multiple submissions, ownership-word/group reuse,
+other allocation failures, owner death, source lock/RCU discipline, generated
+continuations, Linux workqueue drain, whole-call quiescence and retirement
+remain open. Counts are diagnostic, not a product per-call charge. This extends
+the existing cleanup/access trap; no compiler, kernel or verifier rule changes.
+Safety remains in design.md.

@@ -1,0 +1,7 @@
+run,mode,policy,trials,source_entries,held_producers,successful_parent_publications,successful_competing_publications,successful_held_publications,count_reservations,count_reservations_refused,unowned_subtractions,continuations_completed,continuations_refused,reservations,releases,migrations,copies_refused,count_underflows,changed_markers,missing_published_updates,timeouts,unexpected_errors
+proto-migration-access-reservation-refusal-cleanup-20261011-01,native,subtract_after_refusal,16,224,16,16,16,0,16,16,16,32,16,16,16,16,64,16,16,16,0,0
+proto-migration-access-reservation-refusal-cleanup-20261011-01,native,leave_after_refusal,16,224,16,16,16,0,16,16,0,32,16,16,16,16,64,0,0,0,0,0
+proto-migration-access-reservation-refusal-cleanup-20261011-01,native,reserve_before_competitor,16,224,16,16,16,16,32,0,0,48,0,16,16,16,64,0,0,0,0,0
+proto-migration-access-reservation-refusal-cleanup-20261011-01,compiled,subtract_after_refusal,16,224,16,16,16,0,16,16,16,32,16,16,16,16,64,16,16,16,0,0
+proto-migration-access-reservation-refusal-cleanup-20261011-01,compiled,leave_after_refusal,16,224,16,16,16,0,16,16,0,32,16,16,16,16,64,0,0,0,0,0
+proto-migration-access-reservation-refusal-cleanup-20261011-01,compiled,reserve_before_competitor,16,224,16,16,16,16,32,0,0,48,0,16,16,16,64,0,0,0,0,0
