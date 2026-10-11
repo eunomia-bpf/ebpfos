@@ -418,6 +418,8 @@ call-field identity.
 A pointer load through a finite SSA selection of native field offsets retains
 the common BTF pointee type only when every complete pointer field agrees.
 Scalar, unaligned, unknown, out-of-record and differently typed alternatives
-refuse. This supports seeded tree backedges without selecting one source
+refuse. A frozen offset is followed only when its operand is proved defined:
+freezing a possibly poison selection can produce an arbitrary integer instead
+of one of its arms. This supports seeded tree backedges without selecting one source
 field or its callback producers; call target sets still follow all stores
 and registrations, and erased code and containing overlays remain checked.

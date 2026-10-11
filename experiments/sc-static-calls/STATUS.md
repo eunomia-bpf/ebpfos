@@ -9,7 +9,7 @@ qualified-global admissions; these are WK's named admission counts, with its
 [contract boundary limitations](../../docs/history/wk-runs/wk-20261011T115921Z-contract-boundary-readback.md).
 [WK analysis and CSV](../../docs/history/wk-runs/wk-20261011T115921Z.md).
 
-The selected-area, selected-container, source-merge and finite-field pointee changes postdate that compiler snapshot.
+The selected-area, selected-container, source-merge, finite-field pointee and freeze-operand changes postdate that compiler snapshot.
 Its own-body and closure delta, and separate KVM differential, remain pending.
 The latest completed table has no SC-owned admission regression.
 
@@ -17,6 +17,7 @@ Rule ledger (rule → functions newly admitted → differential test):
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Follow frozen finite offsets only when LLVM proves their operands defined | 0 claimed; [compiler correctness repair](FROZEN-FIELD-OFFSETS-20261011.md), earlier allocator recovery retained | Failed baseline and repaired compiler boundaries; canonical/prepared checks; no KVM |
 | Retain common native pointees across finite selections of pointer fields | Pending WK; [one CORE allocator write recovered](FINITE-FIELD-POINTEES-20261011.md), APIC/clock remain open | Paired actual-body compiler checks and both suites; no KVM differential |
 | Retain exact source containers and incoming declarations on erased pointer merges for write effects | Pending WK; [27 unresolved stores recovered in two CORE scheduler bodies](SOURCE-MERGE-EFFECTS-20261011.md), APIC/clock remain open | Two actual bodies LLVM-verified with identical instructions; compiler boundary suites; no KVM |
 | Retain validated source containers for the selected write while checking every incoming native span | Pending WK; [one scoped store span recovered in a CORE scheduler body](SELECTED-CONTAINERS-20261011.md), APIC/clock remain open | Two actual bodies LLVM-verified with unchanged instructions; both compiler suites and boundary controls pass; no KVM |

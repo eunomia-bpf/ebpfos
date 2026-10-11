@@ -3961,6 +3961,7 @@ int main(int argc,char **argv) {
     native.sourceStorage[object]={unsigned(table),0};
     auto *f=Function::Create(FunctionType::get(build.getVoidTy(),{build.getInt1Ty(),build.getInt64Ty()},false),
       GlobalValue::InternalLinkage,"finite_field_choices",choices);
+    f->getArg(0)->addAttr(Attribute::NoUndef);
     build.SetInsertPoint(BasicBlock::Create(context,"entry",f));
     auto load=[&](Value *index) {
       auto *address=build.CreateGEP(build.getInt8Ty(),object,index);
@@ -3976,6 +3977,20 @@ int main(int argc,char **argv) {
     }
     if(native.objectType(load(f->getArg(1))) ||
        native.objectType(load(build.CreateAdd(selected,f->getArg(1)))))return 1;
+    build.CreateRetVoid();
+    // Freezing a possibly poison select result can choose any integer, not
+    // merely one of its finite arms. Freeze the condition instead to retain
+    // those arms, or require a defined operand before traversing a freeze.
+    auto *undefined=Function::Create(FunctionType::get(build.getVoidTy(),{build.getInt1Ty()},false),
+      GlobalValue::InternalLinkage,"finite_field_poison_condition",choices);
+    build.SetInsertPoint(BasicBlock::Create(context,"entry",undefined));
+    auto *unsafe=build.CreateSelect(undefined->getArg(0),build.getInt64(0),build.getInt64(8));
+    auto *unsafeLoad=load(build.CreateFreeze(unsafe));
+    auto *safe=build.CreateSelect(build.CreateFreeze(undefined->getArg(0)),build.getInt64(0),build.getInt64(8));
+    auto *safeLoad=load(build.CreateFreeze(safe));
+    if(native.objectType(unsafeLoad) || native.objectType(safeLoad)!=node) {
+      errs()<<"frozen poison selector supplied a finite native field set\n";return 1;
+    }
     build.CreateRetVoid();
     auto *cycle=Function::Create(FunctionType::get(build.getVoidTy(),{build.getInt1Ty()},false),
       GlobalValue::InternalLinkage,"finite_field_cycle",choices);
@@ -3993,7 +4008,7 @@ int main(int argc,char **argv) {
     // Remove the independent seed: a pointer cycle alone supplies no type.
     phi->setIncomingValue(0,UndefValue::get(build.getPtrTy()));
     if(native.objectType(phi) || native.objectType(next))return 1;
-    outs()<<"Finite native pointer fields retain only common pointees; mixed/unaligned/scalar/unknown/overrun fields and seedless cycles refuse: pass\n";
+    outs()<<"Finite native pointer fields retain only common pointees; possibly poison frozen selectors, mixed/unaligned/scalar/unknown/overrun fields and seedless cycles refuse: pass\n";
   }
 
 }

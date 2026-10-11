@@ -27,3 +27,22 @@ When moving computations into control flow, compare the source IR's poison/undef
 ## Related lessons
 
 [Scalar mux frame pressure](constant-scalar-mux-live-values.md), [dominance and self-use](dominance-self-use-control.md), [table bounds](immutable-table-bounds.md), [semantic negative controls](optimization-shape-versus-semantic-negative-control.md).
+
+## October 11: freezing a selection does not preserve its finite arms
+
+The [SC finite-offset repair/CSV](../../experiments/sc-static-calls/FROZEN-FIELD-OFFSETS-20261011.md)
+reproduces another consequence of the same LLVM semantics. Given
+`freeze (select condition, 0, 8)`, a possibly poison condition can make the
+freeze choose any integer. Enumerating only 0 and 8 incorrectly recovers a
+native pointer-field type. The baseline C++ boundary control exits 1 with
+`frozen poison selector supplied a finite native field set`; this is an
+observed compiler-analysis failure, not a guest execution of poison inputs.
+The repaired finite-field walk traverses a freeze only when LLVM proves its
+operand neither undef nor poison. A noundef condition, or a condition frozen
+before the selection, retains the finite offsets. Otherwise the type stays
+unknown; no executable check or verifier permission is added.
+Raw `results/sc-native-members-20261011.tar.gz` retains the failed baseline,
+corrected controls and scoped canonical/prepared checks. The previously
+recovered allocator store remains recovered, without admission credit.
+Check where the freeze occurs before transferring a finite value set; a
+defined freeze result does not prove that its operand's alternatives bound it.

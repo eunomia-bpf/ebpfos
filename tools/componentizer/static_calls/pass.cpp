@@ -684,7 +684,12 @@ struct Analysis {
       else if(auto *phi=dyn_cast<PHINode>(value))for(auto &input:phi->incoming_values())pending.insert(input);
       else if(auto *select=dyn_cast<SelectInst>(value)) {
         pending.insert(select->getTrueValue());pending.insert(select->getFalseValue());
-      } else if(auto *freeze=dyn_cast<FreezeInst>(value))pending.insert(freeze->getOperand(0));
+      } else if(auto *freeze=dyn_cast<FreezeInst>(value)) {
+        // A frozen poison/undef integer may be any bit pattern. Its input's
+        // finite arms constrain it only when that input is already defined.
+        if(!isGuaranteedNotToBeUndefOrPoison(freeze->getOperand(0)))return 0;
+        pending.insert(freeze->getOperand(0));
+      }
       else return 0;
     }
     unsigned root=objectType(gep->getPointerOperand(),depth+1),result=0;
