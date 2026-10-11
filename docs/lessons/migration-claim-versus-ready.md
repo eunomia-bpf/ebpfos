@@ -596,3 +596,43 @@ ordering, cancellation, failures, owner death, source lock/RCU discipline,
 Linux workqueue drain, generated continuations, whole-call quiescence or
 retirement. Counts remain a diagnostic, not a product per-call charge. No
 compiler, kernel or verifier rule changes; safety remains in design.md.
+
+## Failed-publication cleanup restored a count across completion
+
+[Migration access failure rollback](../../experiments/proto/migration-access-failure-rollback/README.md)
+measures one stored continuation finishing while another publication is held.
+CPU 2 successfully reserves the second pending contribution (1→2) and holds
+before publishing key 1. CPU 1 completes key 0 and decrements pending 2→1,
+retaining access for the outstanding submission. Key 0 stays in the real
+capacity-one HASH map. All 48 second publications per separate native/stock-JIT
+KVM guest fail -E2BIG=-7, leaving key 1 absent and key 0 present but inactive.
+Both guests use actual kernel maps.
+
+All 16 cleanups that restore saved pending=1 after key 0 completes exchange
+one for one and retain phantom work: pending=1, group ownership=1, version=5.
+Copying and reading reject 16 even though every stored continuation is done.
+The saved one originally counted key 0; the current one counts the failed
+submission. Restoring that scalar value erases the other completion's
+accounting. All 16 cleanups that subtract their own failed contribution instead
+reach zero, release access and preserve the successful updates. All 16 controls
+that fail and restore before completion also finish correctly. Returning error
+7 and leaving key 1 absent do not establish correct shared-count rollback.
+
+Native/JIT match 96 trials / 1,248 snapshots / 192 reports / 1,056 entries.
+Each guest completes 48 stored continuations, rejects 48 absent-record attempts,
+takes 48 reservations, releases 32 and retains sixteen in the intentional stale
+cleanup cases. All 48 stock loads admit at unchanged budgets; first builds,
+guests and extraction pass with zero timeouts, recursion misses or unexpected
+errors. No policy loses a successful counter update or changes the marker.
+Two post-cleanup copy rejections and a read rejection are finite observations,
+not an infinite-hang claim. Compressed raw evidence remains retained.
+
+Unlike the earlier partial-group test's missing cleanup, cleanup here executes
+but restores a stale shared count across concurrent completion. A failed
+submission must remove its own contribution from the current count, preserving
+other completed work's accounting. This extends the existing cleanup/access
+trap. General allocation failures, successful concurrent publication, retries,
+cancellation, owner death, source lock/RCU discipline, generated continuations,
+Linux workqueue drain, whole-call quiescence and retirement remain open. Counts
+remain a diagnostic, not a product per-call charge. No compiler, kernel or
+verifier rule changes; safety remains in design.md.

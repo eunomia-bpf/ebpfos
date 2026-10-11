@@ -1,0 +1,7 @@
+run,mode,policy,trials,source_entries,held_publications,successful_parent_publications,failed_second_publications,count_rollbacks,completion_before_failure,stale_count_restores,current_contribution_subtractions,continuations_completed,absent_continuations_rejected,reservations,releases,retained_reservations,migrations,copies_rejected,reads_rejected,pending_after_stored_work_finishes,changed_markers,missing_successful_updates,timeouts,unexpected_errors
+proto-migration-access-failure-rollback-20261011-01,native,restore_saved_count,16,176,16,16,16,16,16,16,0,16,16,16,0,16,0,64,16,16,0,0,0,0
+proto-migration-access-failure-rollback-20261011-01,native,subtract_failed_count,16,176,16,16,16,16,16,0,16,16,16,16,16,0,16,48,0,0,0,0,0,0
+proto-migration-access-failure-rollback-20261011-01,native,fail_before_completion,16,176,16,16,16,16,0,0,0,16,16,16,16,0,16,48,0,0,0,0,0,0
+proto-migration-access-failure-rollback-20261011-01,compiled,restore_saved_count,16,176,16,16,16,16,16,16,0,16,16,16,0,16,0,64,16,16,0,0,0,0
+proto-migration-access-failure-rollback-20261011-01,compiled,subtract_failed_count,16,176,16,16,16,16,16,0,16,16,16,16,16,0,16,48,0,0,0,0,0,0
+proto-migration-access-failure-rollback-20261011-01,compiled,fail_before_completion,16,176,16,16,16,16,0,0,0,16,16,16,16,0,16,48,0,0,0,0,0,0
