@@ -1,0 +1,21 @@
+scope,metric,value,unit,evidence
+host preparation/cache lookup,compiled_originals,15578,functions,preparation-checkpoint/result.json.gz
+host preparation/cache lookup,compiled_auxiliary,262,functions,preparation-checkpoint/result.json.gz
+host preparation/cache lookup,compiled_total,15840,functions,preparation-checkpoint/result.json.gz
+host preparation/cache lookup,load_candidates,15648,loads,preparation-checkpoint/result.json.gz
+host preparation/cache lookup,original_load_candidates,15396,loads,preparation-checkpoint/result.json.gz
+host preparation/cache lookup,common_original_candidates,14111,functions,preparation-checkpoint/result.json.gz
+host preparation/cache lookup,unchanged_original_objects,12711,functions,preparation-checkpoint/result.json.gz
+host preparation/cache lookup,changed_original_objects,1400,functions,preparation-checkpoint/result.json.gz
+host preparation/cache lookup,cached_verdicts,32,loads,preparation-checkpoint/result.json.gz
+host preparation/cache lookup,scheduled_KVM_loads,15616,loads,preparation-checkpoint/result.json.gz
+host preparation/cache lookup,new_observer_compiler_calls,0,calls,preparation-checkpoint/result.json.gz
+host preparation/cache lookup,new_observer_KVM_calls,0,calls,preparation-checkpoint/result.json.gz
+incomplete cache clock,complete,False,boolean,preparation-checkpoint/cache-metrics.json.gz
+incomplete cache clock,compile_checkpoint_seconds,1952.8211221629754,seconds,preparation-checkpoint/cache-metrics.json.gz
+incomplete cache clock,before_KVM_seconds,7675.969813763164,seconds,preparation-checkpoint/cache-metrics.json.gz
+incomplete cache clock,post_compile_through_verdict_lookup_seconds,5723.148691600189,seconds,preparation-checkpoint/cache-metrics.json.gz
+load context,loader_before,228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805,sha256,preparation-checkpoint/before-verdict-cache-inputs.json.gz
+load context,loader_after,9458bae607de450fc70208e9bef8a1545916a91344da22e7a3fc1e876f1330e4,sha256,preparation-checkpoint/after-verdict-cache-inputs.json.gz
+load context,protocol_before,"{""section_layout"": ""ordinary BPF sections"", ""verifier_log_level"": 2}",protocol,preparation-checkpoint/before-verdict-cache-inputs.json.gz
+load context,protocol_after,"{""field_authority_sha256"": ""5c139dac02eacc39720daa2f22844003457469d9b7dc81e00e784f667ad66ad6"", ""section_layout"": ""ordinary BPF sections"", ""verifier_log_level"": 2}",protocol,preparation-checkpoint/after-verdict-cache-inputs.json.gz

@@ -188,6 +188,8 @@ verifier result. [Image/report control and CSV](../history/wk-runs/wk-typed-stor
 
 ## Related lessons
 
+WK's October 11 [preparation checkpoint and CSV](../history/wk-runs/wk-20261011T020934Z-preparation-checkpoint.md), raw `results/wk-20261011T020934Z/preparation-checkpoint/`, found 12,711 identical complete original load objects against `002309`, while the same image/BTF used a changed loader and a newly recorded field-authority protocol. Those earlier verdicts cannot skip the new store checks merely because their ELF bytes match. The cache correctly requires the checking context as well as the complete callee payload. Its 15,616 `stock_load_executed` misses are scheduled fresh loads at lookup, not completed KVM calls or admitted bodies. The 127.93-minute pre-KVM clock spans several changed compiler artifacts and host preparation; it is not the frozen-context single-plugin latency. Retaining both actual input maps and the incomplete-clock label avoids weakening checks to manufacture cache speed or assigning preparation cost to one rule.
+
 [The paired image's lost-name accounting](regressions-before-new-rules.md)
 retains nine admission losses despite its net gain; the later same-L1
 compiler round must be compared with L1, rather than silently returning to
