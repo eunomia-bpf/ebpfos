@@ -1,0 +1,5 @@
+run,mode,policy,trials,source_entries,payload_claims,payload_claims_released,pending_reservations,pending_reservations_refused,successful_publications,refused_producer_publications,refused_producer_count_subtractions,held_consumers_refused,continuations_completed,continuations_refused,reservations,releases,migrations,copies_refused,unfinished_accepted_continuations,wrong_counter_sums,changed_markers,count_underflows,timeouts,unexpected_errors
+proto-migration-access-claim-reservation-failure-20261011-01,native,release_payload_claim,16,224,16,16,16,16,32,0,0,16,32,48,16,16,16,32,0,0,0,0,0,0
+proto-migration-access-claim-reservation-failure-20261011-01,native,retain_payload_claim,16,224,16,0,16,16,32,0,0,16,16,64,16,0,0,48,16,16,0,0,0,0
+proto-migration-access-claim-reservation-failure-20261011-01,compiled,release_payload_claim,16,224,16,16,16,16,32,0,0,16,32,48,16,16,16,32,0,0,0,0,0,0
+proto-migration-access-claim-reservation-failure-20261011-01,compiled,retain_payload_claim,16,224,16,0,16,16,32,0,0,16,16,64,16,0,0,48,16,16,0,0,0,0

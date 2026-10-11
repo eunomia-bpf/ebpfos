@@ -171,3 +171,30 @@ before this mutation in the finite fixture; it is a source synchronization phase
 not a verifier change or general compiler rule. Successful-publication handoff,
 reservation/restoration failures, other producers and general source lifetime
 protocols remain open. Existing architecture and safety rules are unchanged.
+
+## Payload ownership after count refusal (2026-10-11)
+
+[Claim reservation failure](../../experiments/proto/migration-access-claim-reservation-failure/README.md)
+holds a producer after payload active 1→2 ownership and before pending-count
+comparison. A competitor reserves and publishes a distinct accepted continuation,
+raising pending one to two. The held producer really loses its comparison,
+expected one/observed two; it publishes nothing and subtracts no contribution.
+
+Releasing its payload claim 2→1 preserves both accepted increments in all sixteen
+trials per guest. Pending drains to zero, access releases once and copying
+succeeds. Leaving the claim held strands the original accepted continuation in
+all sixteen trials per guest: only the competitor completes, pending stays one,
+access remains held, and copying/reading refuse. The missing original increment
+is 3, 5, 7 or 9. The retained count corresponds to real accepted work.
+
+All 64 separate native/stock-JIT cases / 960 snapshots / 128 reports / 896 entries
+match, including the blocked policy. All 32 stock loads admit at unchanged
+budgets. First builds and guests pass; a stale expected BTF member total in the
+first extraction is retained and corrected on the same raw execution. Timeouts,
+count underflows, marker changes and unexpected execution errors are zero.
+
+Payload ownership and pending-count ownership have separate acquisition points.
+Failed count acquisition can still require releasing an earlier payload claim;
+subtracting a never-acquired contribution would instead damage accepted work.
+This finite schedule extends the existing ownership lesson; publication handoff,
+restoration failure and arbitrary producer/cancellation protocols remain open.
