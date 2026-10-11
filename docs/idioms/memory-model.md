@@ -10,7 +10,9 @@ verifier extension adds checks and changes no budget. [Design](../design.md#veri
 Kernel code loads pointers from objects and writes through them. Stock
 `PTR_TO_MEM` loads return scalars; supported BTF walks retain pointee types.
 Component arguments use actual BTF global contracts, trusted only where source
-entry/caller invariants justify it. Non-null memory arguments reject both
+entry/caller invariants justify it. BTF walks preserve user/per-CPU address spaces
+and global calls reject mismatched spaces, including untrusted contracts.
+Non-null memory arguments reject both
 literal NULL and nullable pointer states at each call. L1 checks the active
 function's exact IR write set, including inlined writes (`func_info_idx`), not a union of globals'
 permissions. Every pointer store checks width/bounds, BTF pointee/interior
@@ -72,6 +74,9 @@ independent global contracts are checked. Negative programs are never executed.
 | NULL into stock-never-NULL task fields | Reject: `NULL violates read-side nonnull field`; cgroups field absent, unmeasured |
 | Literal NULL into non-null global memory argument, correct BTF | Stock incorrectly admits, 8; L1 ef7172974 rejects, 2: `arg#0 is expected to be non-NULL`; never executed ([control/CSVs](../../experiments/u-imports/atomic-bitwise-20261011.md)) |
 | Invalid global argument, correct BTF | Reject, 2: `Caller passes invalid args into func#1` |
+| Qualified field read/write, trusted or untrusted parent | Reject, 7: `access user memory` / `access percpu memory`; qualifiers previously erased, negatives never executed |
+| Qualified pointer passed to ordinary untrusted global | Reject, 7: `arg#0 has incompatible address space`; walk-only repair still admitted, never executed |
+| Original per-CPU template alias / same object after CPU selection | Reject, 2 / admit, 7; actual linker section preserves alias address space ([20-case matrix and production replay](../../experiments/u-imports/qualified-loads-20261011.md)) |
 | Loaded pointer into global `task_prio` | Untrusted contract admits, 9; trusted rejects, 3 after conservative nullable reload |
 | Canonical LRU, includes list add/del | Reject, 29: `R1 invalid mem access 'ptr_or_null_'` |
 | Canonical hlist add / delete | Add rejects, 21: `R4 pointer arithmetic on ptr_or_null_ prohibited`; delete unresolved `kfree`, no verifier verdict |
@@ -137,7 +142,10 @@ record effects against separate original Linux. Canonical `bpf_preempt_disable`
 independently admits (9 instructions, two globals); WK whole-image gain is
 pending. `_prb_read_valid` emits but has unresolved callees;
 `copy_from_kernel_nofault` still stops at an incoming-register barrier.
-Cmpxchg, dynamic/remote/allocation producers and phase proofs remain open.
+Cmpxchg, dynamic/remote/allocation producers and phase proofs remain open. The
+qualified-field matrix uses a removed metadata-only fixture because the GCC
+image lacks two canonical source tags; missing native qualifiers and qualified
+global argument emission remain open. No annotation or read promotion is added.
 
 Typed JIT reads can yield zero where native Linux faults or exception recovery
 retains a sentinel. Valid-object differentials do not resolve that semantic

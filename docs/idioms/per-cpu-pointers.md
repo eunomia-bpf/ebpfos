@@ -10,7 +10,8 @@ listing overlapping alias and member allocations violates stock BTF rules.
 No instance array, wrapper allocation or pointer-to-DATASEC is used.
 
 Stock `BPF_PSEUDO_BTF_ID` types the area template as `MEM_PERCPU`;
-`this_cpu_ptr` returns its bounded `PTR_TO_BTF_ID`. Variable access is base
+original aliases retain that address space from the actual linker section,
+even when the DATASEC lists only the containing area. `this_cpu_ptr` returns its bounded `PTR_TO_BTF_ID`. Variable access is base
 plus the original section offset. Scalar variables remain scalar fields.
 Pointer reloads remain nullable under the [memory rule](memory-model.md);
 a source NULL condition is required before a nullable destination is used.

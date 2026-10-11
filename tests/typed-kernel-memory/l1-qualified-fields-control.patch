@@ -1,0 +1,49 @@
+diff --git a/tools/bpf/resolve_btfids/percpu_layout.c b/tools/bpf/resolve_btfids/percpu_layout.c
+index 58840b4bf..16ac184a5 100644
+--- a/tools/bpf/resolve_btfids/percpu_layout.c
++++ b/tools/bpf/resolve_btfids/percpu_layout.c
+@@ -15,6 +15,36 @@ static int by_offset(const void *left, const void *right)
+ 	return (a->offset > b->offset) - (a->offset < b->offset);
+ }
+ 
++/* Test-only: recover two actual canonical source qualifiers in this GCC BTF.
++ * No memory layout, field obligation, write authority or trust is added.
++ */
++static int qualified_load_fixture(struct btf *btf)
++{
++ unsigned int count = btf__type_cnt(btf), id, i;
++ for (id = 1; id < count; ++id) {
++  const struct btf_type *type = btf__type_by_id(btf, id);
++  if (!btf_is_struct(type) || strcmp(btf__name_by_offset(btf, type->name_off), "task_struct")) continue;
++  for (i = 0; i < btf_vlen(type); ++i) {
++   const struct btf_member *m = btf_members(type) + i;
++   const char *name = btf__name_by_offset(btf, m->name_off), *tag;
++   const struct btf_type *pointer;
++   int qualified, p;
++   if (!strcmp(name, "robust_list")) tag = "user";
++   else if (!strcmp(name, "trc_reader_scp")) tag = "percpu";
++   else continue;
++   pointer = btf__type_by_id(btf, m->type);
++   if (!btf_is_ptr(pointer)) return -EINVAL;
++   qualified = btf__add_type_tag(btf, tag, pointer->type);
++   if (qualified < 0) return qualified;
++   p = btf__add_ptr(btf, qualified);
++   if (p < 0) return p;
++   type = btf__type_by_id(btf, id);
++   ((struct btf_member *)btf_members(type))[i].type = p;
++  }
++ }
++ return 0;
++}
++
+ struct btf *btf_percpu_layout(const struct btf *source, const char *alias)
+ {
+ 	const struct btf_type *section, *variable;
+@@ -96,6 +126,7 @@ struct btf *btf_percpu_layout(const struct btf *source, const char *alias)
+ 	err = btf__add_var(result, alias, BTF_VAR_GLOBAL_ALLOCATED, root_id);
+ 	if (err != alias_id)
+ 		goto out;
++	if (qualified_load_fixture(result)) goto out;
+ 	free(fields);
+ 	return result;
+ out:

@@ -235,3 +235,19 @@ retroactively reclassified as checks by the repaired verifier. The replacement
 is consumed after the complete baseline audit and queued timing replay, with
 fresh matching descriptor compilation and source write tables. This is a host
 handoff action following U's observed counterexample, not another KVM verdict.
+
+### Address-space loss through walks, globals and aliases, 2026-10-11
+
+[The qualifier control and CSVs](../../experiments/u-imports/qualified-loads-20261011.md)
+retain three never-executed counterexamples: eight qualified read/global
+admissions after the walk cleared address space; four global admissions after
+only the walk was repaired; and an original per-CPU VAR classified as ordinary
+because the containing-area DATASEC omitted its alias. The final generic checks
+retain qualifiers, reject incompatible untrusted calls, and classify vmlinux
+templates from their actual section. Twenty fixture-qualified controls pass;
+production raw/selected symbol cases reject/admit at two/seven instructions.
+The GCC BTF lacks two canonical qualifiers, so their paired controls use a
+removed metadata-only fixture. Initial stock globals stopped on ambiguous BTF;
+that setup failure is not a qualifier verdict. Canonical ordinary-memory
+replay matches 4,096 sequential pairs and 32 separate-native four-CPU rounds;
+it proves neither qualified writes nor fault fidelity. No annotation is added.

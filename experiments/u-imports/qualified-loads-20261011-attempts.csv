@@ -1,0 +1,7 @@
+phase,outcome,evidence
+stock,incomplete,BTF task_struct lookup ambiguous; six controls returned; srcu scalar member name initially wrong
+fixed,counterexample,"walk qualifier retained, four untrusted-global qualifiers erased; ordinary writes remain forbidden"
+final,counterexample,global qualifier checks pass; original runqueues VAR lost per-CPU classification in containing-area DATASEC
+complete,pass,five admits and fifteen rejects with qualifier fixture
+product,pass,"fixture removed: direct template rejects, selected global admits"
+differential,pass,4096 sequential pairs and 32 four-CPU rounds match separate native Linux
