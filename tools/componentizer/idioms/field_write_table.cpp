@@ -350,6 +350,56 @@ struct PointerFact {
   std::string name;
   unsigned writes=0, nulls=0, maybe=0, candidates=0, initializers=0, integerAddresses=0;
 };
+// A field has one nullability fact regardless of the enclosing view used by
+// a writer. In particular, T.member and outer.embedded.member must not become
+// independent facts. Array instances likewise share their element field;
+// an array of pointers shares the containing member's obligation.
+struct PointerField {
+  unsigned root;
+  uint64_t offset;
+  std::string name;
+};
+static std::optional<PointerField> pointerField(const ebpfos::BTF &image,
+    unsigned id,uint64_t offset,unsigned bytes,std::set<unsigned> &active) {
+  id=image.strip(id);
+  const auto *type=image.type(id);
+  int64_t size=type?btf__resolve_size(image.data,id):-1;
+  if (!type || size<=0 || offset>=uint64_t(size) || bytes>uint64_t(size)-offset ||
+      !active.insert(id).second)return {};
+  std::optional<PointerField> result;
+  if (btf_is_ptr(type)) {
+    if (!offset && bytes==unsigned(size))result=PointerField{id,0,""};
+  } else if (btf_is_array(type)) {
+    const auto *array=btf_array(type);
+    int64_t width=btf__resolve_size(image.data,array->type);
+    if (width>0 && offset/width<array->nelems && bytes<=uint64_t(width)-offset%width) {
+      result=pointerField(image,array->type,offset%width,bytes,active);
+      // A pointer array at the root has no struct member. Preserve the
+      // array's type identity rather than one fact per numbered element.
+      if (result && btf_is_ptr(image.type(result->root)))
+        result=PointerField{id,0,"[]"};
+    }
+  } else if (btf_is_struct(type)) {
+    for (unsigned i=0;i<btf_vlen(type);++i) {
+      const auto &member=btf_members(type)[i];
+      uint64_t bits=btf_member_bit_offset(type,i),start=bits/8;
+      int64_t width=btf__resolve_size(image.data,member.type);
+      if (width<=0 || offset<start || offset-start>=uint64_t(width))continue;
+      if (btf_member_bitfield_size(type,i) || bits%8 || bytes>uint64_t(width)-(offset-start))break;
+      result=pointerField(image,member.type,offset-start,bytes,active);
+      if (result) {
+        const auto *child=image.type(result->root);
+        if (btf_is_ptr(child) || btf_is_array(child)) {
+          std::string name=btf__name_by_offset(image.data,member.name_off);
+          result=PointerField{id,start,name+result->name};
+        }
+      }
+      break;
+    }
+  }
+  active.erase(id);
+  return result;
+}
 static int pointerFacts(Module &module,const ebpfos::BTF &image) {
   if (PointerTable.empty() && Nullability.empty()) return 0;
   if (PointerTable.empty() || Nullability.empty()) {
@@ -360,15 +410,15 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
   if (ec) { errs()<<ec.message()<<'\n';return 1; }
   raw_fd_ostream facts(Nullability,ec);
   if (ec) { errs()<<ec.message()<<'\n';return 1; }
-  table<<"function\tbtf_id\toffset\tsize\tfield\tvalue_obligation\n";
+  table<<"function\tbtf_id\toffset\tsize\tfield\tvalue_obligation\tfield_btf_id\tfield_offset\tcanonical_field\n";
   std::map<std::pair<unsigned,uint64_t>,PointerFact> fields;
   unsigned unknown=0;
   const auto &layout=module.getDataLayout();
   auto registerSlot=[&](unsigned root,uint64_t offset,unsigned bytes) -> PointerFact * {
     std::set<unsigned> active;
-    auto slot=scalarLeaf(image,root,offset,bytes,active,true);
-    if (!slot.reason.empty() || bytes!=layout.getPointerSize(0)) return nullptr;
-    auto &fact=fields[{root,offset}];fact.name=slot.name;return &fact;
+    auto slot=pointerField(image,root,offset,bytes,active);
+    if (!slot || bytes!=layout.getPointerSize(0)) return nullptr;
+    auto &fact=fields[{slot->root,slot->offset}];fact.name=slot->name;return &fact;
   };
   for (Function &function:module) {
     if (function.isDeclaration() || function.isIntrinsic()) continue;
@@ -436,9 +486,16 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
       }
       authority.emplace(binding.root,binding.offset,bytes,obligation);
     }
-    for (auto [root,offset,bytes,obligation]:authority)
+    for (auto [root,offset,bytes,obligation]:authority) {
+      std::set<unsigned> active;
+      auto source=scalarLeaf(image,root,offset,bytes,active,true);
+      active.clear();
+      auto field=pointerField(image,root,offset,bytes,active);
+      assert(field && "registered pointer field lost its identity");
       table<<function.getName()<<'\t'<<root<<'\t'<<offset<<'\t'<<bytes<<'\t'
-           <<fields[{root,offset}].name<<'\t'<<obligation<<'\n';
+           <<source.name<<'\t'<<obligation<<'\t'<<field->root<<'\t'<<field->offset
+           <<'\t'<<field->name<<'\n';
+    }
   }
   // Account for original global initializers, including implicit aggregate
   // zeros. Fresh allocations need separate construction/publication proof;

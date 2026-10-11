@@ -63,6 +63,13 @@ Both normal and atomic writers are included. Initializers (including implicit
 aggregate zero), partial writes, unknown aliases, bulk operations and unresolved
 assembly/external writers affect the nullability candidates. A poison integer
 address is not a non-null pointee proof.
+Nullability is keyed by the BTF struct that declares the pointer member, not
+by a writer's enclosing object view. Embedded structs and arrays of those
+structs contribute to that same member; all elements of a pointer array
+contribute to its containing member's single fact. The pointer-authority table
+keeps the original destination type/offset and adds `field_btf_id`,
+`field_offset` and `canonical_field` to identify the shared fact. Scalar and
+load-authority output retains the original object view.
 `integer_addresses` counts resolved integer-origin writes/initializers,
 including mixed pointer joins and GEP/freeze propagation. Nonzero metadata on
 an unproved load or call supplies no source-pointee candidate. The emitted

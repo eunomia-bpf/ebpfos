@@ -106,4 +106,14 @@ attempts are preserved separately, with adjacent nine CSV extracts totalling
 
 [BTF member numbers and offsets](llvm-btf-member-index-mismatch.md).
 
+The [U writer-table correction](../../experiments/u-imports/pointer-field-identity-20261011.md)
+also distinguishes a field declaration from its enclosing object view.
+`outer.embedded.pointer` and `embedded.pointer` name one BTF pointer member;
+separate nullability records can omit another view's NULL writer. The compiler
+now combines embedded/array instances by the declaring member while retaining
+the original destination view for authority. Five new host counterexamples
+and five scoped ring/zone source checks pass. These are accounting checks,
+with no read promotion, admission credit or new KVM execution; publication
+phases and complete writer coverage remain required.
+
 The [debug-type follow-up](../history/data/proto-debug-list-tree-field-identity-20261010.md) retains interrupted host attempts separately. Partial dominating source-debug claims recover some hlist identities where equal-layout LLVM names differ, and identify an out-of-target hlist_bl_node. One analyzer is explicitly stopped; another session disappears without an exit record. Those candidate rows neither complete selected coverage nor grant pointer validity or write authority. Source-debug recovery must preserve inline-frame scope, ambiguous/unavailable identities and incomplete execution separately from byte layout.

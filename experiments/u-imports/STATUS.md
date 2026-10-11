@@ -68,3 +68,10 @@ yet; matching fixture-free image / containing WK run pending. The zone still
 stops at its dynamic byte index. Actual compiled `_prb_read_valid` preparation
 with real callees now emits and reaches a nullable descriptor rejection
 before its GS read, with no body execution. Annotations +0, total 1.
+
+[Shared BTF field identity/CSV](pointer-field-identity-20261011.md): embedded
+and array views now contribute to one pointer-member nullability record.
+Five new, twenty pointer-origin and thirty scalar-authority host controls
+pass; five actual ring/zone writer functions retain byte-identical authority
+tables. Zero admission credit or new execution; construction/publication and
+image-wide writer checks remain open. Annotations +0, total 1.
