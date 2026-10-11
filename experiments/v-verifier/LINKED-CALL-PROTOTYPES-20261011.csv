@@ -2,7 +2,7 @@ kind,name,baseline,candidate,evidence
 rule,MC-named existing source declarations,missing after extraction,retained after GlobalDCE,No guessed prototype; source instructions and actual attributes preserved; admission pending next containing WK run
 WK,linked scalar C register ABI original cluster,70,70,WK145603 completed; WK175901 compilation-only table: 70 originals plus 1 auxiliary
 MC,scoped original bodies inspected,70,70,Lazy canonical read; no full extraction or load; 163 call sites in 69 originals; one has no raw canonical call after preparation
-MC,source prototype matches,0,2,__alt_reloc_selftest and write_ibpb; only declarations retained; discovery includes alternatives and is not first-refusal attribution
+MC,source prototype matches,2,2,__alt_reloc_selftest and write_ibpb exist in both source snapshots; both extracted declarations are absent before the rule and retained after it; discovery includes alternatives and is not first-refusal attribution
 source,alt_reloc_selftest,assembly-requirements rc1,BPFv3 object emitted,Matched source snapshots; 1 function slots; no original load
 source,arch_prctl_spec_ctrl_set,assembly-requirements rc1,BPFv3 object emitted,Matched source snapshots; 209 function slots; no original load
 source,__alt_reloc_selftest,canonical void(ptr) body returns void,exact attributes retained,Canonical source already memory(none)/willreturn; normal lifting and optimization yield an exit-only alt_reloc_selftest; no Linux warning removed by this rule
