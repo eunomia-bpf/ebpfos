@@ -12,6 +12,21 @@ from retention import preserve_metadata, prune
 
 
 class Evidence(unittest.TestCase):
+    def test_publication_refreshes_retention_imported_before_clock_helper(self):
+        import retention
+        helper = retention.preserve_completed_clock
+        del retention.preserve_completed_clock
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                results = Path(tmp); live = results/'wk-host-control'; live.mkdir()
+                (live/'cache-metrics.json.gz').write_bytes(gzip.compress(json.dumps(dict(
+                    complete=True, elapsed_seconds=190.5)).encode()))
+                data = metadata(results, live)
+                self.assertEqual(data['completed-clock.json.gz']['elapsed_seconds'], 190.5)
+                self.assertTrue(callable(retention.preserve_completed_clock))
+        finally:
+            retention.preserve_completed_clock = helper
+
     def test_completed_clock_survives_archive_without_large_cache_manifest(self):
         with tempfile.TemporaryDirectory() as tmp:
             results=Path(tmp);live=results/'wk-host-control';live.mkdir()

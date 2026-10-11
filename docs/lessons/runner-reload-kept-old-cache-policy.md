@@ -22,6 +22,8 @@ logs, sources and result data. No compiler call or KVM load ran. The active
 replay was neither restarted nor hot-reloaded; its own timer and verdicts
 remain observations of its actual loaded code.
 
+The October 11 [whole-image publication recurrence and CSV](../history/wk-runs/wk-20261011T002309Z-publication-recovery.md) exposes the same imported-dependency boundary during retention. After a successful named-body audit, the new publisher requested a helper from the watcher's older `retention` module; both publication and the exception handler failed, exiting the sole watcher. `results/wk-20261011T002309Z/batch-failure.json.gz` retains the actual ImportError. A host control reproduces it with the previous publisher and an already imported helper-less module. Publication now reloads the stateless dependency when that helper is absent; seven focused and 136 working-checkout host tests pass. Saved verdicts require no repeated KVM load. The original 5,689.595804-second snapshot remains incomplete and excludes recovery; it is not a completed incremental timing.
+
 ## Root cause
 
 Python retains imported module objects when their importer is reloaded.

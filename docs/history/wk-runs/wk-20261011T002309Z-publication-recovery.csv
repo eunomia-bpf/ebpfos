@@ -1,0 +1,13 @@
+scope,metric,value,unit,raw_source
+host regression diagnostic,before_repair_import_error,1,observations,publication-recovery/module-reload-control.json.gz;publication-recovery/host-tests.log.gz
+host regression diagnostic,after_repair_clock_retained,1,observations,publication-recovery/module-reload-control.json.gz;publication-recovery/host-tests.log.gz
+host regression diagnostic,focused_tests_passed,7,observations,publication-recovery/module-reload-control.json.gz;publication-recovery/host-tests.log.gz
+host regression diagnostic,working_checkout_host_tests_passed,136,observations,publication-recovery/module-reload-control.json.gz;publication-recovery/host-tests.log.gz
+host regression diagnostic,control_compiler_calls,0,observations,publication-recovery/module-reload-control.json.gz;publication-recovery/host-tests.log.gz
+host regression diagnostic,control_KVM_calls,0,observations,publication-recovery/module-reload-control.json.gz;publication-recovery/host-tests.log.gz
+audited originals,compiled,14198,functions,whole-run-audit.json.gz
+audited originals,own_body_admitted,2958,functions,whole-run-audit.json.gz
+audited originals,closure_complete,2737,functions,whole-run-audit.json.gz
+audited original and auxiliary loads,cached_load_records,14354,functions,whole-run-audit.json.gz
+interrupted original process,elapsed_seconds,5689.595803749748,seconds,cache-metrics.json.gz
+interrupted original process,complete,False,boolean,cache-metrics.json.gz

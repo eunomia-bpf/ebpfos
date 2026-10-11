@@ -17,8 +17,13 @@ def metadata(results, source):
              'evidence-control.json.gz', 'compiler-checkpoint.json.gz', 'kernel-comparison.json.gz',
              'completed-clock.json.gz']
     if source.is_dir():
-        from retention import preserve_completed_clock
-        preserve_completed_clock(source)
+        import retention
+        # A running batch can have imported retention before the clock helper
+        # landed. Refresh this stateless dependency at the publication boundary.
+        if not hasattr(retention, 'preserve_completed_clock'):
+            import importlib
+            importlib.reload(retention)
+        retention.preserve_completed_clock(source)
         return {name:json.loads(gzip.decompress((source/name).read_bytes()))
                 for name in names if (source/name).exists()}
     # Retention has already preserved compact metadata from external archives.
