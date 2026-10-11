@@ -1,0 +1,7 @@
+control,before,after,raw_source
+module-level symbolic writer,incorrectly closed; control exit 1,storage open; control passes,results/sc-apic-registry-assembly-20261011.tar.gz
+inline symbolic writer,not separately executed before,storage open; control passes,results/sc-apic-registry-assembly-20261011.tar.gz
+guarded table / direct first entry,passed before,passed after,results/sc-apic-registry-assembly-20261011.tar.gz
+unchecked / volatile / mutable / escaped / missing / stride / unread,passed before assembly extension,passed after,results/sc-apic-registry-assembly-20261011.tar.gz
+APIC partial source facts,registry storage already open,guard cannot close storage; earlier source producer result retained,results/sc-apic-registry-assembly-20261011.tar.gz
+admission / closure-complete / differential,no new KVM,pending WK and differential,results/sc-apic-registry-assembly-20261011.tar.gz

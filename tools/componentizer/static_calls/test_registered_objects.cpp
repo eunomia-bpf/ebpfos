@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "registered_objects.h"
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/InlineAsm.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/Support/SourceMgr.h"
@@ -34,6 +35,13 @@ int main(int argc,char **argv) {
   ebpfos::RegisteredObjectTables tables(*module,argv[2]);
   if(tables.tables.size()!=1 || !observe("probe",tables,2,true) ||
      !observe("first",tables,1,true) || !observe("unchecked",tables,0,false))return 1;
+  // A symbol reference in module assembly is not an LLVM global use.
+  module->appendModuleInlineAsm(".text\nwrite_registration:\nmovabsq $beta, %rax\nmovq %rax, entry_a(%rip)\nret\n");
+  ebpfos::RegisteredObjectTables assemblyTable(*module,argv[2]);
+  if(!observe("first",assemblyTable,1,false)) {
+    errs()<<"Module assembly writer incorrectly closed registration storage\n";return 1;
+  }
+  module->setModuleInlineAsm("");
   auto *first=module->getFunction("first");LoadInst *read=nullptr;
   for(auto &block:*first)for(auto &instruction:block)if(auto *load=dyn_cast<LoadInst>(&instruction))read=load;
   read->setVolatile(true);ebpfos::RegisteredObjectTables volatileTable(*module,argv[2]);
@@ -53,6 +61,12 @@ int main(int argc,char **argv) {
   ebpfos::RegisteredObjectTables escapedTable(*module,argv[2]);
   if(!observe("probe",escapedTable,2,false))return 1;
   call->eraseFromParent();
+  auto *assembly=InlineAsm::get(FunctionType::get(build.getVoidTy(),{build.getPtrTy()},false),
+    "movq $0, entry_a(%rip)","r,~{memory}",true);
+  auto *assemblyWrite=build.CreateCall(assembly,{module->getNamedGlobal("beta")});
+  ebpfos::RegisteredObjectTables symbolicInlineTable(*module,argv[2]);
+  if(!observe("first",symbolicInlineTable,1,false))return 1;
+  assemblyWrite->eraseFromParent();
   auto *slot=module->getNamedGlobal("entry_b");auto *initializer=slot->getInitializer();slot->setInitializer(nullptr);
   ebpfos::RegisteredObjectTables missingTable(*module,argv[2]);
   if(!observe("probe",missingTable,0,false))return 1;
@@ -73,5 +87,5 @@ int main(int argc,char **argv) {
     if(auto *load=dyn_cast<LoadInst>(&instruction);load && load->getType()->isPointerTy()) {
       auto values=unreadTable.values(load);if(!values || values->complete)return 1;
     }
-  outs()<<"Linker object registrations: exact source slots and guarded cursors retained; unchecked, volatile, mutable, escaped, missing and changed-stride inputs remain uncertain: pass\n";
+  outs()<<"Linker object registrations: exact source slots and guarded cursors retained; unchecked, volatile, mutable, escaped, missing, assembly and changed-stride inputs remain uncertain: pass\n";
 }

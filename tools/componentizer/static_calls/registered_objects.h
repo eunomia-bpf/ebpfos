@@ -47,6 +47,14 @@ struct RegisteredObjectTables {
       symbols[name->str()]=value;
     }
     bool unread=llvm::any_of(m,[](auto &f){return f.isMaterializable();});
+    // Module assembly can name a slot without an LLVM operand. Unresolved
+    // inline assembly can do the same through symbolic/absolute addresses.
+    // Keep positive registrations, but do not certify their storage from
+    // a use graph that cannot describe those writes.
+    bool assemblyWrites=!m.getModuleInlineAsm().empty();
+    for(auto &owner:m)for(auto &block:owner)for(auto &instruction:block)
+      if(auto *call=dyn_cast<CallBase>(&instruction);call && call->isInlineAsm() && call->mayWriteToMemory())
+        assemblyWrites=true;
     for(auto section:elf->sections()) {
       auto name=section.getName();if(!name){consumeError(name.takeError());continue;}
       auto flags=object::ELFSectionRef(section).getFlags();
@@ -54,7 +62,7 @@ struct RegisteredObjectTables {
       if(!(flags&ELF::SHF_ALLOC) || (flags&ELF::SHF_EXECINSTR) || !bytes || bytes%8 ||
          bytes>UINT64_MAX-begin || bytes/8>m.global_size())continue;
       Table table;table.section=name->str();std::map<uint64_t,GlobalVariable *> slots;
-      bool complete=!unread;
+      bool complete=!unread && !assemblyWrites;
       for(auto &g:m.globals()) {
         auto found=symbols.find(g.getName().str());
         if(found==symbols.end() || ambiguous.count(g.getName().str()))continue;

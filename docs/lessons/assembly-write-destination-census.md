@@ -22,6 +22,15 @@ The census retained structural constraint parsing and separate field/global labe
 
 ## Notice it early
 
+The [SC registry repair/CSV](../../experiments/sc-static-calls/APIC-REGISTRY-ASSEMBLY-20261011.md)
+reproduces a source effect outside the LLVM global-use graph: module assembly
+writes `entry_a` by symbol while the registry check incorrectly certifies
+the slot immutable. The new control fails the initial header. Module assembly
+and unresolved inline-assembly writes now preserve the registry's uncertainty,
+including a separately checked inline symbolic writer. Positive objects
+remain; no pointer authority or execution result follows. Failed source/log
+and repaired controls: `results/sc-apic-registry-assembly-20261011.tar.gz`.
+
 Test register outputs before indirect outputs, mixed inputs, input-only constraints, scalar globals and bare memory clobbers. Validate fixture constraints with LLVM before using their failure as evidence about Linux lowering. [October 6 round](../history/m2-busybox-unified-rounds.md#2026-10-06-census-of-assembly-memory-outputs-and-global-writes), [commit](https://github.com/eunomia-bpf/ebpfos/commit/8a6a710a).
 
 ## Related lessons
