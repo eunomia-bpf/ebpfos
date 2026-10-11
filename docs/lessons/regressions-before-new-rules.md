@@ -13,6 +13,15 @@ caches while the sole whole-image controller continues; it neither establishes
 absence of other regressions nor replaces the full admission/closure delta.
 The changed guest and multiple compiler artifacts prevent isolated rule
 attribution. Raw: `results/wk-early-losses-20261011T0630/`.
+The [disjoint newly prepared tail/CSV](../history/wk-runs/wk-early-losses-20261011T0634.md)
+then loads 74 additional actual objects in 16.44 seconds: 71 internal-map
+recoveries, two named nullable-pointer rejections and one still-unchecked
+`set_sched_topology` metadata stop (guest kernel BTF missing, -ESRCH).
+Together 207/214 prior losses recover; the remaining 200 are unmeasured.
+All 74 raw triplets, 95 named checks and the 65-root partial closure bound
+match independent readback. A short selected feedback clock must not replace
+the whole-image incremental clock or treat an empty verifier log as a body
+rejection. Raw: `results/wk-early-losses-20261011T0634/`.
 
 ## What happened
 
