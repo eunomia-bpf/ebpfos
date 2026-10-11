@@ -3,7 +3,16 @@
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
 | [P: MC unsigned MUL8/16/32/64, register and memory](unsigned-multiply-20261011.md) | 0 original admissions; `__const_udelay` newly compiles to 20 instructions. Focused load stops at missing dispatcher BTF; containing WK run pending | 1,024/1,024 separate-native/eBPF KVM pairs; five host flag controls pass |
-| [V: share late register outputs with memory-input addresses](../v-verifier/LATE-OUTPUT-ABI-20261011.md) | No original admission claimed; `copy_from_kernel_nofault` newly compiles to 89 BPF slots. Containing WK run pending | 8,192/8,192 separate-native/eBPF KVM pairs across four bounded load widths; arbitrary-address faults untested |
+| [V: share late register outputs with memory-input addresses](../v-verifier/LATE-OUTPUT-ABI-20261011.md) | Admission pending; containing WK `210138` newly emits `copy_from_kernel_nofault` at 91 instructions (paired focused check: 89 slots) | 8,192/8,192 separate-native/eBPF KVM pairs across four bounded load widths; arbitrary-address faults untested |
+
+[Two-core compiler CSV](wk-core-210138-compiler-20261011.csv) reads
+`results/wk-20261011T210138Z/rows/{11038,5300}.json.gz` against completed
+`results/wk-20261011T175901Z/per-function.jsonl.gz`: the nofault hub loses its
+incoming-R8 compilation failure; `_prb_read_valid` retains 205 instructions.
+Both prepared input hashes match the preceding run. Seven compiler artifacts
+changed; the 91-instruction result has no isolated attribution. This is host
+compiler feedback only: no new KVM execution or admission, and the other three
+selected core/MUL rows were pending at this readback.
 
 Matching all-120 coverage remains **35 lifted / 47 aliases / 38 unavailable**.
 `sized_strscpy` compiles to 99 slots; completed WK rejects nullable-pointer arithmetic.
