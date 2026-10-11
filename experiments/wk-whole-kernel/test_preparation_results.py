@@ -134,6 +134,112 @@ class TerminalPreparation(unittest.TestCase):
             self.assertEqual(observed, [body, body])
             self.assertFalse((self.root/'loads/0').exists())
 
+    def failure(self):
+        return dict(verification='link_failure', verifier_class='component_link',
+                    verifier_message='actual driver diagnostic', admitted=False,
+                    own_body_verdict='not_checked')
+
+    def failed_logs(self, terminal='driver', rc=1, standalone=True):
+        names = ['driver'] if standalone else ['source', 'driver', 'types', 'codegen']
+        return {name+'.gz':gzip.compress(json.dumps(dict(rc=rc if name==terminal else 0)).encode()
+                    +b'\nactual '+name.encode()+b' output') for name in names[:names.index(terminal)+1]}
+
+    def test_failure_restores_exact_diagnostics_without_object_or_body_verdict(self):
+        plan = self.plan()
+        identities = plan.failure_identities('source hash', 'root', ['root','callee'], True)
+        row = self.failure(); logs = self.failed_logs()
+        self.assertTrue(plan.save_failure(identities, 'driver', row, logs))
+        restored = dict(admitted=False, own_body_verdict='not_checked', verification='pending')
+        target = self.root/'failed'
+        self.assertTrue(plan.restore_failure(identities, 12, target, restored))
+        self.assertEqual(restored['verifier_message'], row['verifier_message'])
+        self.assertEqual(restored['verification'], 'link_failure')
+        self.assertEqual(restored['own_body_verdict'], 'not_checked')
+        self.assertFalse(restored['admitted'])
+        self.assertFalse((target/'load-objects').exists())
+        self.assertEqual((target/'link/12/driver.gz').read_bytes(),logs['driver.gz'])
+
+    def test_failure_prefix_survives_only_unreached_tool_changes(self):
+        plan = self.plan()
+        identities = plan.failure_identities('input', 'root', ['root','callee'], False)
+        self.assertTrue(plan.save_failure(identities,'driver',self.failure(),self.failed_logs(standalone=False)))
+        for name in ['pass.so','llc-18']:
+            path=self.root/name;path.write_bytes(path.read_bytes()+b'changed unreached tool')
+        new=self.plan()
+        self.assertTrue(new.restore_failure(new.failure_identities('input','root',['root','callee'],False),0,self.root/'hit',self.failure()))
+        for source,members,route in [('changed body/prototype/storage',['root','callee'],False),
+                                      ('input',['root','other'],False),('input',['root','callee'],True)]:
+            self.assertFalse(new.restore_failure(new.failure_identities(source,'root',members,route),0,self.root/'miss',self.failure()))
+        for name in ['driver','linker','vmlinux.btf']:
+            path=self.root/name;original=path.read_bytes();path.write_bytes(original+b'changed reached tool')
+            fresh=self.plan()
+            self.assertFalse(fresh.restore_failure(fresh.failure_identities('input','root',['root','callee'],False),0,self.root/'miss',self.failure()))
+            path.write_bytes(original)
+        self.cache.context={'canonical':'changed'}
+        fresh=self.plan()
+        self.assertFalse(fresh.restore_failure(fresh.failure_identities('input','root',['root','callee'],False),0,self.root/'miss',self.failure()))
+
+    def test_failed_lowering_depends_on_reached_pipeline(self):
+        plan=self.plan();ids=plan.failure_identities('input','root',['root','callee'],False)
+        row=dict(self.failure(),verifier_class='linked_types')
+        self.assertTrue(plan.save_failure(ids,'types',row,self.failed_logs('types',standalone=False)))
+        (self.root/'pass.so').write_bytes(b'changed reached types pass')
+        new=self.plan()
+        self.assertFalse(new.restore_failure(new.failure_identities('input','root',['root','callee'],False),0,self.root/'miss',row))
+
+    def test_source_failure_survives_unreached_driver_change(self):
+        plan=self.plan();ids=plan.failure_identities('input','root',['root','callee'],False)
+        logs=self.failed_logs('source',standalone=False)
+        self.assertTrue(plan.save_failure(ids,'source',self.failure(),logs))
+        (self.root/'driver').write_bytes(b'changed unreached driver')
+        new=self.plan()
+        self.assertTrue(new.restore_failure(new.failure_identities('input','root',['root','callee'],False),0,self.root/'hit',self.failure()))
+
+    def test_transient_or_incomplete_preparations_never_become_terminal_failures(self):
+        plan=self.plan();ids=plan.failure_identities('input','root',[],True)
+        for rc in [0,-9,124]:
+            self.assertFalse(plan.save_failure(ids,'driver',self.failure(),self.failed_logs(rc=rc)))
+        self.assertFalse(plan.save_failure(ids,'driver',self.failure(),{}))
+        self.assertFalse(plan.save_failure(ids,'source',self.failure(),self.failed_logs()))
+        linked=plan.failure_identities('input','root',[],False)
+        logs=self.failed_logs(standalone=False);logs['source.gz']=self.logs(1)['codegen.gz']
+        self.assertFalse(plan.save_failure(linked,'driver',self.failure(),logs))
+        self.assertFalse(plan.restore_failure(ids,0,self.root/'miss',self.failure()))
+
+    def test_assembly_workflow_restores_failure_without_compiler_or_scratch(self):
+        inventory=[dict(id='0',function='root',callees='callee',indirect='0'),
+                   dict(id='1',function='callee',callees='',indirect='0')]
+        rows={0:dict(function='root',compiled=True,verification='pending',admitted=False),
+              1:dict(function='callee',compiled=False,verification='pending')}
+        result=self.root/'prepared-failure';body=b'actual typed root with unresolved callee'
+        run.packed(result/'units/0.bc.gz',body)
+        with patch.object(run,'CACHE',self.cache),patch.object(run,'CANONICAL',self.root), \
+             patch.object(run,'FROZEN_STAGES',[('types',['pass'],'lower,verify')]), \
+             patch.object(run,'environment',return_value={}), \
+             patch('compile_results.shutil.which',side_effect=lambda name:str(self.root/name)):
+            plan=PreparationResults(run,self.root)
+            ids=plan.failure_identities(content(body),'root',['root','callee'],True)
+            calls=[]
+            def fail_driver(_,argv,log,inputs,outputs):
+                calls.append((next(iter(inputs.values())).read_bytes(),Path(argv[0]).name))
+                log.parent.mkdir(parents=True,exist_ok=True)
+                log.write_bytes(gzip.compress(b'{"rc": 1}\nactual driver diagnostic'))
+                return 1,'actual driver diagnostic'
+            with patch.object(run,'cached_command',fail_driver):
+                self.assertEqual(run.assemble_all(self.root,result,None,inventory,rows,1),[])
+            self.assertEqual(calls,[(body,'driver')])
+            rows[0]['verification']='pending'
+            with patch.object(run,'cached_command',side_effect=AssertionError('failure restore ran compiler')), \
+                 patch('preparation_results.PreparationResults',side_effect=AssertionError('stale helper API')):
+                self.assertEqual(run.assemble_all(self.root,result,None,inventory,rows,1),[])
+            self.assertFalse((self.root/'loads/0').exists())
+            self.assertFalse((result/'load-objects').exists())
+            self.assertEqual(rows[0]['blocking_callees'],['callee'])
+            self.assertEqual(rows[0]['verifier_message'],'actual driver diagnostic')
+            self.assertEqual(rows[0]['verification'],'link_failure')
+
+
+
 
 if __name__ == '__main__':
     unittest.main()

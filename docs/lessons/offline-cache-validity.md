@@ -55,6 +55,18 @@ and corrected readbacks are retained. All 173 host tests pass. This is no
 KVM verdict or full incremental-clock claim. Raw:
 `results/wk-leaf-symbol-cache-20261011/`.
 
+The October 11 [deterministic preparation-stop control/CSV](../history/wk-runs/wk-preparation-failure-cache-20261011.md)
+extends terminal reuse to actual failed preparations. Per-stage log hits alone
+still reconstructed intermediate IR. Thirty-two frozen failures restore 296
+byte-identical logs in 0.043744s, without objects, body evidence or compiler/KVM
+calls; this selected host clock is not full changed-rule latency. Reached-prefix
+keys keep body/prototype/member/context and tool changes meaningful, while
+kills/timeouts remain transient. The running watcher had already imported
+the earlier helper: reloading run alone would retain its old API and cache
+exception class, so preparation refreshes the stateless helpers at its next
+phase boundary. All 187 host tests pass. Raw:
+`results/wk-20261011T081925Z/preparation-failure-control/`; parent rows stay unchanged.
+
 ## Root cause
 
 The October 11 [terminal-input materialization control and CSV](../history/wk-runs/wk-terminal-inputs-20261011T011400Z.md)

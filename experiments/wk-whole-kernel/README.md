@@ -120,6 +120,14 @@ pipeline. Missing/damaged outputs fall back to stage caches. Source dependency
 reporting is recomputed before reuse; admission still requires the separate
 exact-object stock verdict. [Host comparison](../../docs/history/wk-runs/wk-20261010T073245Z-terminal-preparation.md)
 records the measured unchanged scope.
+Deterministic preparation stops also reuse the terminal failure and original
+logs under reached-tool prefix keys, without generating an object or a body
+verdict. Missing logs and killed/timed-out attempts keep the stage retry path.
+[Saved-failure control/CSV](../../docs/history/wk-runs/wk-preparation-failure-cache-20261011.md)
+checks 32 real stops and all 296 original logs; its host restore clock does
+not measure whole-image latency. The next phase refreshes the stateless
+helpers so the sole watcher adopts the new API without interrupting its
+active batch.
 The image linker also reads only selected bitcode bodies, with eager metadata
 for source prototypes. [Reader comparison](../../docs/history/wk-runs/wk-20261010T073245Z-lazy-link-input.md)
 records exact eager/lazy output equality and scoped host preparation timings;

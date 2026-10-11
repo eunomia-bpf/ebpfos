@@ -554,8 +554,13 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
     out = build/'loads'; out.mkdir(exist_ok=True)
     outcomes = None
     if CACHE is not None:
-        from preparation_results import PreparationResults
-        outcomes = PreparationResults(sys.modules[__name__], build)
+        # The sole watcher reloads run at its completed replay boundary.
+        # Refresh these stateless helpers too: an already imported class
+        # otherwise retains its earlier API and cache exception type.
+        import importlib
+        import preparation_results
+        importlib.reload(importlib.import_module('compile_results'))
+        outcomes = importlib.reload(preparation_results).PreparationResults(sys.modules[__name__], build)
     def assemble(index):
         row = rows[index]
         if not row['compiled']:
@@ -580,6 +585,7 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
             created_folder = folder.exists()
         source_bytes = None
         preparation_key = None
+        failure_keys = None
         if outcomes is not None:
             from cache import content
             if standalone:
@@ -591,6 +597,10 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
             if outcomes.restore(preparation_key, index, run):
                 row.update(verification='ready', preparation_cached=True,
                            preparation_cache_key=preparation_key)
+                if created_folder: shutil.rmtree(folder)
+                return
+            failure_keys = outcomes.failure_identities(input_hash, row['function'], members, standalone)
+            if outcomes.restore_failure(failure_keys, index, run, row):
                 if created_folder: shutil.rmtree(folder)
                 return
         if not created_folder: folder.mkdir(exist_ok=True)
@@ -611,6 +621,7 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
                 [build/'linker', '--input', prepared, '--members', memberfile,
                 '--entry', row['function'], '--out', folder/'source.bc', '--graph', folder/'graph.tsv'], logs/'source.gz',
                 {'image-unit':prepared,'members':memberfile}, {'unit':folder/'source.bc','graph':folder/'graph.tsv'})
+        failure_stage = 'source'
         if not rc:
             # All source members are global except helpers the existing compiler
             # keeps static. The driver only supplies test storage; never runs.
@@ -618,6 +629,7 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
                 [build/'driver', '--input', folder/'source.bc', '--entry', row['function'],
                 '--btf', CANONICAL/'vmlinux.btf', '--out', folder/'driver.bc'], logs/'driver.gz',
                 {'unit':folder/'source.bc'}, {'unit':folder/'driver.bc'})
+            failure_stage = 'driver'
         if rc:
             row.update(verification='link_failure', verifier_class='component_link', verifier_message=message(text))
         else:
@@ -636,7 +648,12 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
                 if outcomes is not None:
                     outcomes.save(preparation_key, object_bytes,
                                   {path.name:path.read_bytes() for path in logs.glob('*.gz')})
-            else: row.update(verification='link_failure', verifier_class='linked_'+stage, verifier_message=message(text))
+            else:
+                row.update(verification='link_failure', verifier_class='linked_'+stage, verifier_message=message(text))
+                failure_stage = stage
+        if outcomes is not None and row['verification'] == 'link_failure':
+            outcomes.save_failure(failure_keys, failure_stage, row,
+                                  {path.name:path.read_bytes() for path in logs.glob('*.gz')})
         shutil.rmtree(folder)
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         for count, f in enumerate(as_completed([pool.submit(assemble, i) for i in (rows if indices is None else indices)]), 1):

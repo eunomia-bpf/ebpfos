@@ -62,9 +62,67 @@ class PreparationResults:
         self.cache.count('preparation_result', False)
         return False
 
+    def failure_identities(self, input_hash, function, members, standalone):
+        """A terminal stop depends only on the tools reached before it."""
+        recipe = dict(kind='load-preparation-failure', input=input_hash,
+                      entry=function, source_btf=self.btf, context=self.cache.context,
+                      route='unit' if standalone else 'image',
+                      members=None if standalone else sorted(members))
+        reached = dict(recipe)
+        identities = {}
+        if not standalone:
+            reached['linker'] = self.linker
+            identities['source'] = key(dict(reached, terminal='source'))
+        reached['driver'] = self.driver
+        identities['driver'] = key(dict(reached, terminal='driver'))
+        if standalone:
+            identities['codegen'] = key(dict(reached, terminal='codegen', pipeline=self.codegen))
+        else:
+            names = [stage for stage, _, _ in self.lowering.stages] + ['codegen']
+            identities.update((stage, key(dict(reached, terminal=stage, pipeline=prefix)))
+                              for stage, prefix in zip(names, self.lowering.prefixes))
+        return identities
+
+    def restore_failure(self, identities, index, result, row):
+        if self.unchanged():
+            for identity in reversed(list(identities.values())):
+                saved = self.cache.read(identity)
+                if saved is None:
+                    continue
+                record, logs = saved
+                for name, data in logs.items():
+                    target = result/'link'/str(index)/name
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(data)
+                row.update(record['failure'], preparation_cached=True,
+                           preparation_cache_key=identity)
+                self.cache.count('preparation_failure', True)
+                return True
+        self.cache.count('preparation_failure', False)
+        return False
+
+    def save_failure(self, identities, terminal, row, logs):
+        names = list(identities)
+        if terminal not in identities or not self.unchanged():
+            return False
+        reached = names[:names.index(terminal)+1]
+        if any(stage+'.gz' not in logs for stage in reached):
+            return False
+        exits = [json.loads(gzip.decompress(logs[stage+'.gz']).split(b'\n', 1)[0])['rc']
+                 for stage in reached]
+        if any(exits[:-1]) or exits[-1] in {0, -9, 124}:
+            return False
+        failure = {field: row[field] for field in
+                   ('verification', 'verifier_class', 'verifier_message')}
+        if failure['verification'] != 'link_failure':
+            return False
+        self.cache.put(identities[terminal], dict(kind='load-preparation-failure',
+                       failure=failure, origin=str(self.cache.run)), logs)
+        return True
+
     def save(self, identity, obj, logs):
-        # Only a fully completed preparation is terminal. Compiler failures
-        # and host resource failures retain their ordinary stage-cache route.
+        # This record is a complete successful preparation. Deterministic
+        # failures use reached-prefix records; host resource failures retry.
         if not logs or not self.unchanged():
             return False
         if any(json.loads(gzip.decompress(raw).split(b'\n', 1)[0])['rc']
