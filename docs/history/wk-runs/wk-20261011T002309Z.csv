@@ -1,0 +1,11 @@
+scope,metric,value,unit,raw_source
+partial compilation,attempted,13744,functions,progress.json.gz
+partial compilation,compiled,8811,functions,progress.json.gz
+partial compilation,inventory,21330,functions,progress.json.gz
+incomplete run,stock_admission_complete,False,boolean,no summary.json.gz
+partial snapshot,inflight_excluded,0,observation,progress.json.gz
+partial snapshot,completed_cohort,False,observation,progress.json.gz
+partial snapshot,stock_admission_complete,False,observation,progress.json.gz
+partial snapshot,observed_utc,2026-10-11 00:34:03 UTC,observation,progress.json.gz
+current compiler identity,L1 image,2c01257669eaa8e031f08b74790628626bd6a1b57a1f5248620a2f4911e3ca58,image,identity.json.gz
+current compiler identity,source_key,1387cf45dad4327b88bfac331d96ab86626340604fd5bf769bdeb8d4d76b94e6,compiler source,identity.json.gz
