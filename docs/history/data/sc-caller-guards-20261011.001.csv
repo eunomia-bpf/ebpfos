@@ -1,0 +1,1773 @@
+member,line_in_preview,record,key,value
+sc-caller-guards-20261011/controls-build-failed.log,1,observation,text,tools/componentizer/static_calls/test_object_types.cpp:4203:52: error: no member named 'eraseFromParent' in 'llvm::Value'
+sc-caller-guards-20261011/controls-build-failed.log,4,observation,text,1 error generated.
+sc-caller-guards-20261011/baseline-vfs.json,0,json,version,0
+sc-caller-guards-20261011/baseline-vfs.json,0,json,use-external-names,false
+sc-caller-guards-20261011/baseline-vfs.json,0,json,roots.length,1
+sc-caller-guards-20261011/baseline-vfs.json,0,json,roots[0].type,file
+sc-caller-guards-20261011/baseline-vfs.json,0,json,roots[0].name,/workspaces/repository/tools/componentizer/static_calls/indirect_calls.h
+sc-caller-guards-20261011/baseline-vfs.json,0,json,roots[0].external-contents,/workspaces/repository/results/sc-caller-guards-20261011/indirect-before.h
+sc-caller-guards-20261011/final.csv,0,json,rows,58
+sc-caller-guards-20261011/final.csv,0,json,columns.length,6
+sc-caller-guards-20261011/final.csv,0,json,columns[0],function
+sc-caller-guards-20261011/final.csv,0,json,columns[1],kind
+sc-caller-guards-20261011/final.csv,0,json,columns[2],instruction
+sc-caller-guards-20261011/final.csv,0,json,columns[3],offset
+sc-caller-guards-20261011/final.csv,0,json,columns[4],bytes
+sc-caller-guards-20261011/final.csv,0,json,columns[5],data
+sc-caller-guards-20261011/final.csv,0,json,malformed_rows,0
+sc-caller-guards-20261011/final.csv,0,json,header_recognized,true
+sc-caller-guards-20261011/final.csv,0,json,preface.length,0
+sc-caller-guards-20261011/final.csv,0,json,schema_known,true
+sc-caller-guards-20261011/final.csv,0,json,schema_source,named header
+sc-caller-guards-20261011/final.csv,0,json,counts.kind.store,27
+sc-caller-guards-20261011/final.csv,0,json,counts.kind.incoming_buffer,16
+sc-caller-guards-20261011/final.csv,0,json,counts.kind.local_array,15
+sc-caller-guards-20261011/final.csv,0,json,outcomes.length,0
+sc-caller-guards-20261011/final.csv,0,json,numeric.bytes.count,58
+sc-caller-guards-20261011/final.csv,0,json,numeric.bytes.min,1.0
+sc-caller-guards-20261011/final.csv,0,json,numeric.bytes.max,4.0
+sc-caller-guards-20261011/final.csv,0,json,numeric.bytes.sum,100.0
+sc-caller-guards-20261011/final.csv,0,json,small_rows.length,58
+sc-caller-guards-20261011/final.csv,0,json,small_rows[0].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[0][0],put_dec_trunc8
+sc-caller-guards-20261011/final.csv,0,json,small_rows[0][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[0][2],15
+sc-caller-guards-20261011/final.csv,0,json,small_rows[0][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[0][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[0][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[1].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[1][0],put_dec_trunc8
+sc-caller-guards-20261011/final.csv,0,json,small_rows[1][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[1][2],29
+sc-caller-guards-20261011/final.csv,0,json,small_rows[1][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[1][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[1][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[2].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[2][0],put_dec_trunc8
+sc-caller-guards-20261011/final.csv,0,json,small_rows[2][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[2][2],42
+sc-caller-guards-20261011/final.csv,0,json,small_rows[2][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[2][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[2][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[3].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[3][0],put_dec_trunc8
+sc-caller-guards-20261011/final.csv,0,json,small_rows[3][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[3][2],54
+sc-caller-guards-20261011/final.csv,0,json,small_rows[3][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[3][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[3][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[4].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[4][0],put_dec_full8
+sc-caller-guards-20261011/final.csv,0,json,small_rows[4][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[4][2],13
+sc-caller-guards-20261011/final.csv,0,json,small_rows[4][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[4][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[4][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[5].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[5][0],put_dec_full8
+sc-caller-guards-20261011/final.csv,0,json,small_rows[5][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[5][2],25
+sc-caller-guards-20261011/final.csv,0,json,small_rows[5][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[5][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[5][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[6].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[6][0],put_dec_full8
+sc-caller-guards-20261011/final.csv,0,json,small_rows[6][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[6][2],36
+sc-caller-guards-20261011/final.csv,0,json,small_rows[6][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[6][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[6][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[7].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[7][0],put_dec_full8
+sc-caller-guards-20261011/final.csv,0,json,small_rows[7][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[7][2],42
+sc-caller-guards-20261011/final.csv,0,json,small_rows[7][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[7][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[7][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[8].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[8][0],put_dec
+sc-caller-guards-20261011/final.csv,0,json,small_rows[8][1],incoming_buffer
+sc-caller-guards-20261011/final.csv,0,json,small_rows[8][2],11
+sc-caller-guards-20261011/final.csv,0,json,small_rows[8][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[8][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[8][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[9].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[9][0],put_dec
+sc-caller-guards-20261011/final.csv,0,json,small_rows[9][1],incoming_buffer
+sc-caller-guards-20261011/final.csv,0,json,small_rows[9][2],11
+sc-caller-guards-20261011/final.csv,0,json,small_rows[9][3],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[9][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[9][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[10].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[10][0],put_dec
+sc-caller-guards-20261011/final.csv,0,json,small_rows[10][1],incoming_buffer
+sc-caller-guards-20261011/final.csv,0,json,small_rows[10][2],11
+sc-caller-guards-20261011/final.csv,0,json,small_rows[10][3],4
+sc-caller-guards-20261011/final.csv,0,json,small_rows[10][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[10][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[11].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[11][0],put_dec
+sc-caller-guards-20261011/final.csv,0,json,small_rows[11][1],incoming_buffer
+sc-caller-guards-20261011/final.csv,0,json,small_rows[11][2],11
+sc-caller-guards-20261011/final.csv,0,json,small_rows[11][3],6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[11][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[11][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[12].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[12][0],put_dec
+sc-caller-guards-20261011/final.csv,0,json,small_rows[12][1],incoming_buffer
+sc-caller-guards-20261011/final.csv,0,json,small_rows[12][2],11
+sc-caller-guards-20261011/final.csv,0,json,small_rows[12][3],8
+sc-caller-guards-20261011/final.csv,0,json,small_rows[12][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[12][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[13].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[13][0],put_dec
+sc-caller-guards-20261011/final.csv,0,json,small_rows[13][1],incoming_buffer
+sc-caller-guards-20261011/final.csv,0,json,small_rows[13][2],11
+sc-caller-guards-20261011/final.csv,0,json,small_rows[13][3],10
+sc-caller-guards-20261011/final.csv,0,json,small_rows[13][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[13][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[14].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[14][0],put_dec
+sc-caller-guards-20261011/final.csv,0,json,small_rows[14][1],incoming_buffer
+sc-caller-guards-20261011/final.csv,0,json,small_rows[14][2],11
+sc-caller-guards-20261011/final.csv,0,json,small_rows[14][3],12
+sc-caller-guards-20261011/final.csv,0,json,small_rows[14][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[14][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[15].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[15][0],put_dec
+sc-caller-guards-20261011/final.csv,0,json,small_rows[15][1],incoming_buffer
+sc-caller-guards-20261011/final.csv,0,json,small_rows[15][2],11
+sc-caller-guards-20261011/final.csv,0,json,small_rows[15][3],14
+sc-caller-guards-20261011/final.csv,0,json,small_rows[15][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[15][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[16].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[16][0],put_dec
+sc-caller-guards-20261011/final.csv,0,json,small_rows[16][1],incoming_buffer
+sc-caller-guards-20261011/final.csv,0,json,small_rows[16][2],22
+sc-caller-guards-20261011/final.csv,0,json,small_rows[16][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[16][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[16][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[17].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[17][0],put_dec
+sc-caller-guards-20261011/final.csv,0,json,small_rows[17][1],incoming_buffer
+sc-caller-guards-20261011/final.csv,0,json,small_rows[17][2],22
+sc-caller-guards-20261011/final.csv,0,json,small_rows[17][3],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[17][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[17][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[18].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[18][0],put_dec
+sc-caller-guards-20261011/final.csv,0,json,small_rows[18][1],incoming_buffer
+sc-caller-guards-20261011/final.csv,0,json,small_rows[18][2],22
+sc-caller-guards-20261011/final.csv,0,json,small_rows[18][3],4
+sc-caller-guards-20261011/final.csv,0,json,small_rows[18][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[18][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[19].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[19][0],put_dec
+sc-caller-guards-20261011/final.csv,0,json,small_rows[19][1],incoming_buffer
+sc-caller-guards-20261011/final.csv,0,json,small_rows[19][2],22
+sc-caller-guards-20261011/final.csv,0,json,small_rows[19][3],6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[19][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[19][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[20].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[20][0],put_dec
+sc-caller-guards-20261011/final.csv,0,json,small_rows[20][1],incoming_buffer
+sc-caller-guards-20261011/final.csv,0,json,small_rows[20][2],22
+sc-caller-guards-20261011/final.csv,0,json,small_rows[20][3],8
+sc-caller-guards-20261011/final.csv,0,json,small_rows[20][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[20][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[21].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[21][0],put_dec
+sc-caller-guards-20261011/final.csv,0,json,small_rows[21][1],incoming_buffer
+sc-caller-guards-20261011/final.csv,0,json,small_rows[21][2],22
+sc-caller-guards-20261011/final.csv,0,json,small_rows[21][3],10
+sc-caller-guards-20261011/final.csv,0,json,small_rows[21][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[21][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[22].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[22][0],put_dec
+sc-caller-guards-20261011/final.csv,0,json,small_rows[22][1],incoming_buffer
+sc-caller-guards-20261011/final.csv,0,json,small_rows[22][2],22
+sc-caller-guards-20261011/final.csv,0,json,small_rows[22][3],12
+sc-caller-guards-20261011/final.csv,0,json,small_rows[22][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[22][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[23].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[23][0],put_dec
+sc-caller-guards-20261011/final.csv,0,json,small_rows[23][1],incoming_buffer
+sc-caller-guards-20261011/final.csv,0,json,small_rows[23][2],22
+sc-caller-guards-20261011/final.csv,0,json,small_rows[23][3],14
+sc-caller-guards-20261011/final.csv,0,json,small_rows[23][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[23][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[24].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[24][0],ip4_string
+sc-caller-guards-20261011/final.csv,0,json,small_rows[24][1],local_array
+sc-caller-guards-20261011/final.csv,0,json,small_rows[24][2],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[24][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[24][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[24][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[25].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[25][0],ip4_string
+sc-caller-guards-20261011/final.csv,0,json,small_rows[25][1],local_array
+sc-caller-guards-20261011/final.csv,0,json,small_rows[25][2],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[25][3],8
+sc-caller-guards-20261011/final.csv,0,json,small_rows[25][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[25][5],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[26].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[26][0],ip4_string
+sc-caller-guards-20261011/final.csv,0,json,small_rows[26][1],local_array
+sc-caller-guards-20261011/final.csv,0,json,small_rows[26][2],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[26][3],16
+sc-caller-guards-20261011/final.csv,0,json,small_rows[26][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[26][5],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[27].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[27][0],ip4_string
+sc-caller-guards-20261011/final.csv,0,json,small_rows[27][1],local_array
+sc-caller-guards-20261011/final.csv,0,json,small_rows[27][2],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[27][3],22
+sc-caller-guards-20261011/final.csv,0,json,small_rows[27][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[27][5],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[28].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[28][0],ip4_string
+sc-caller-guards-20261011/final.csv,0,json,small_rows[28][1],local_array
+sc-caller-guards-20261011/final.csv,0,json,small_rows[28][2],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[28][3],24
+sc-caller-guards-20261011/final.csv,0,json,small_rows[28][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[28][5],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[29].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[29][0],ip4_string
+sc-caller-guards-20261011/final.csv,0,json,small_rows[29][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[29][2],35
+sc-caller-guards-20261011/final.csv,0,json,small_rows[29][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[29][4],4
+sc-caller-guards-20261011/final.csv,0,json,small_rows[29][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[30].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[30][0],ip4_string
+sc-caller-guards-20261011/final.csv,0,json,small_rows[30][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[30][2],50
+sc-caller-guards-20261011/final.csv,0,json,small_rows[30][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[30][4],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[30][5],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[31].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[31][0],ip4_string
+sc-caller-guards-20261011/final.csv,0,json,small_rows[31][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[31][2],55
+sc-caller-guards-20261011/final.csv,0,json,small_rows[31][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[31][4],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[31][5],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[32].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[32][0],ip4_string
+sc-caller-guards-20261011/final.csv,0,json,small_rows[32][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[32][2],75
+sc-caller-guards-20261011/final.csv,0,json,small_rows[32][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[32][4],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[32][5],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[33].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[33][0],ip4_string
+sc-caller-guards-20261011/final.csv,0,json,small_rows[33][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[33][2],84
+sc-caller-guards-20261011/final.csv,0,json,small_rows[33][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[33][4],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[33][5],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[34].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[34][0],ip4_string
+sc-caller-guards-20261011/final.csv,0,json,small_rows[34][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[34][2],96
+sc-caller-guards-20261011/final.csv,0,json,small_rows[34][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[34][4],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[34][5],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[35].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[35][0],number
+sc-caller-guards-20261011/final.csv,0,json,small_rows[35][1],local_array
+sc-caller-guards-20261011/final.csv,0,json,small_rows[35][2],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[35][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[35][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[35][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[36].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[36][0],number
+sc-caller-guards-20261011/final.csv,0,json,small_rows[36][1],local_array
+sc-caller-guards-20261011/final.csv,0,json,small_rows[36][2],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[36][3],8
+sc-caller-guards-20261011/final.csv,0,json,small_rows[36][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[36][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[37].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[37][0],number
+sc-caller-guards-20261011/final.csv,0,json,small_rows[37][1],local_array
+sc-caller-guards-20261011/final.csv,0,json,small_rows[37][2],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[37][3],16
+sc-caller-guards-20261011/final.csv,0,json,small_rows[37][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[37][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[38].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[38][0],number
+sc-caller-guards-20261011/final.csv,0,json,small_rows[38][1],local_array
+sc-caller-guards-20261011/final.csv,0,json,small_rows[38][2],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[38][3],22
+sc-caller-guards-20261011/final.csv,0,json,small_rows[38][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[38][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[39].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[39][0],number
+sc-caller-guards-20261011/final.csv,0,json,small_rows[39][1],local_array
+sc-caller-guards-20261011/final.csv,0,json,small_rows[39][2],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[39][3],24
+sc-caller-guards-20261011/final.csv,0,json,small_rows[39][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[39][5],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[40].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[40][0],number
+sc-caller-guards-20261011/final.csv,0,json,small_rows[40][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[40][2],94
+sc-caller-guards-20261011/final.csv,0,json,small_rows[40][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[40][4],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[40][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[41].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[41][0],number
+sc-caller-guards-20261011/final.csv,0,json,small_rows[41][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[41][2],119
+sc-caller-guards-20261011/final.csv,0,json,small_rows[41][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[41][4],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[41][5],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[42].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[42][0],number
+sc-caller-guards-20261011/final.csv,0,json,small_rows[42][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[42][2],151
+sc-caller-guards-20261011/final.csv,0,json,small_rows[42][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[42][4],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[42][5],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[43].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[43][0],number
+sc-caller-guards-20261011/final.csv,0,json,small_rows[43][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[43][2],167
+sc-caller-guards-20261011/final.csv,0,json,small_rows[43][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[43][4],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[43][5],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[44].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[44][0],number
+sc-caller-guards-20261011/final.csv,0,json,small_rows[44][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[44][2],180
+sc-caller-guards-20261011/final.csv,0,json,small_rows[44][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[44][4],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[44][5],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[45].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[45][0],number
+sc-caller-guards-20261011/final.csv,0,json,small_rows[45][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[45][2],191
+sc-caller-guards-20261011/final.csv,0,json,small_rows[45][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[45][4],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[45][5],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[46].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[46][0],number
+sc-caller-guards-20261011/final.csv,0,json,small_rows[46][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[46][2],217
+sc-caller-guards-20261011/final.csv,0,json,small_rows[46][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[46][4],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[46][5],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[47].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[47][0],number
+sc-caller-guards-20261011/final.csv,0,json,small_rows[47][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[47][2],250
+sc-caller-guards-20261011/final.csv,0,json,small_rows[47][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[47][4],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[47][5],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[48].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[48][0],number
+sc-caller-guards-20261011/final.csv,0,json,small_rows[48][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[48][2],273
+sc-caller-guards-20261011/final.csv,0,json,small_rows[48][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[48][4],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[48][5],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[49].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[49][0],number
+sc-caller-guards-20261011/final.csv,0,json,small_rows[49][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[49][2],287
+sc-caller-guards-20261011/final.csv,0,json,small_rows[49][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[49][4],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[49][5],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[50].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[50][0],num_to_str
+sc-caller-guards-20261011/final.csv,0,json,small_rows[50][1],local_array
+sc-caller-guards-20261011/final.csv,0,json,small_rows[50][2],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[50][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[50][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[50][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[51].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[51][0],num_to_str
+sc-caller-guards-20261011/final.csv,0,json,small_rows[51][1],local_array
+sc-caller-guards-20261011/final.csv,0,json,small_rows[51][2],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[51][3],8
+sc-caller-guards-20261011/final.csv,0,json,small_rows[51][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[51][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[52].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[52][0],num_to_str
+sc-caller-guards-20261011/final.csv,0,json,small_rows[52][1],local_array
+sc-caller-guards-20261011/final.csv,0,json,small_rows[52][2],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[52][3],16
+sc-caller-guards-20261011/final.csv,0,json,small_rows[52][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[52][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[53].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[53][0],num_to_str
+sc-caller-guards-20261011/final.csv,0,json,small_rows[53][1],local_array
+sc-caller-guards-20261011/final.csv,0,json,small_rows[53][2],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[53][3],22
+sc-caller-guards-20261011/final.csv,0,json,small_rows[53][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[53][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[54].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[54][0],num_to_str
+sc-caller-guards-20261011/final.csv,0,json,small_rows[54][1],local_array
+sc-caller-guards-20261011/final.csv,0,json,small_rows[54][2],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[54][3],24
+sc-caller-guards-20261011/final.csv,0,json,small_rows[54][4],2
+sc-caller-guards-20261011/final.csv,0,json,small_rows[54][5],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[55].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[55][0],num_to_str
+sc-caller-guards-20261011/final.csv,0,json,small_rows[55][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[55][2],14
+sc-caller-guards-20261011/final.csv,0,json,small_rows[55][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[55][4],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[55][5],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[56].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[56][0],num_to_str
+sc-caller-guards-20261011/final.csv,0,json,small_rows[56][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[56][2],41
+sc-caller-guards-20261011/final.csv,0,json,small_rows[56][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[56][4],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[56][5],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[57].length,6
+sc-caller-guards-20261011/final.csv,0,json,small_rows[57][0],num_to_str
+sc-caller-guards-20261011/final.csv,0,json,small_rows[57][1],store
+sc-caller-guards-20261011/final.csv,0,json,small_rows[57][2],63
+sc-caller-guards-20261011/final.csv,0,json,small_rows[57][3],0
+sc-caller-guards-20261011/final.csv,0,json,small_rows[57][4],1
+sc-caller-guards-20261011/final.csv,0,json,small_rows[57][5],0
+sc-caller-guards-20261011/before.csv,0,json,rows,58
+sc-caller-guards-20261011/before.csv,0,json,columns.length,6
+sc-caller-guards-20261011/before.csv,0,json,columns[0],function
+sc-caller-guards-20261011/before.csv,0,json,columns[1],kind
+sc-caller-guards-20261011/before.csv,0,json,columns[2],instruction
+sc-caller-guards-20261011/before.csv,0,json,columns[3],offset
+sc-caller-guards-20261011/before.csv,0,json,columns[4],bytes
+sc-caller-guards-20261011/before.csv,0,json,columns[5],data
+sc-caller-guards-20261011/before.csv,0,json,malformed_rows,0
+sc-caller-guards-20261011/before.csv,0,json,header_recognized,true
+sc-caller-guards-20261011/before.csv,0,json,preface.length,0
+sc-caller-guards-20261011/before.csv,0,json,schema_known,true
+sc-caller-guards-20261011/before.csv,0,json,schema_source,named header
+sc-caller-guards-20261011/before.csv,0,json,counts.kind.store,27
+sc-caller-guards-20261011/before.csv,0,json,counts.kind.incoming_buffer,16
+sc-caller-guards-20261011/before.csv,0,json,counts.kind.local_array,15
+sc-caller-guards-20261011/before.csv,0,json,outcomes.length,0
+sc-caller-guards-20261011/before.csv,0,json,numeric.bytes.count,58
+sc-caller-guards-20261011/before.csv,0,json,numeric.bytes.min,1.0
+sc-caller-guards-20261011/before.csv,0,json,numeric.bytes.max,4.0
+sc-caller-guards-20261011/before.csv,0,json,numeric.bytes.sum,100.0
+sc-caller-guards-20261011/before.csv,0,json,small_rows.length,58
+sc-caller-guards-20261011/before.csv,0,json,small_rows[0].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[0][0],put_dec_trunc8
+sc-caller-guards-20261011/before.csv,0,json,small_rows[0][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[0][2],15
+sc-caller-guards-20261011/before.csv,0,json,small_rows[0][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[0][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[0][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[1].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[1][0],put_dec_trunc8
+sc-caller-guards-20261011/before.csv,0,json,small_rows[1][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[1][2],29
+sc-caller-guards-20261011/before.csv,0,json,small_rows[1][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[1][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[1][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[2].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[2][0],put_dec_trunc8
+sc-caller-guards-20261011/before.csv,0,json,small_rows[2][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[2][2],42
+sc-caller-guards-20261011/before.csv,0,json,small_rows[2][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[2][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[2][5],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[3].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[3][0],put_dec_trunc8
+sc-caller-guards-20261011/before.csv,0,json,small_rows[3][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[3][2],54
+sc-caller-guards-20261011/before.csv,0,json,small_rows[3][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[3][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[3][5],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[4].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[4][0],put_dec_full8
+sc-caller-guards-20261011/before.csv,0,json,small_rows[4][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[4][2],13
+sc-caller-guards-20261011/before.csv,0,json,small_rows[4][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[4][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[4][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[5].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[5][0],put_dec_full8
+sc-caller-guards-20261011/before.csv,0,json,small_rows[5][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[5][2],25
+sc-caller-guards-20261011/before.csv,0,json,small_rows[5][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[5][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[5][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[6].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[6][0],put_dec_full8
+sc-caller-guards-20261011/before.csv,0,json,small_rows[6][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[6][2],36
+sc-caller-guards-20261011/before.csv,0,json,small_rows[6][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[6][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[6][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[7].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[7][0],put_dec_full8
+sc-caller-guards-20261011/before.csv,0,json,small_rows[7][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[7][2],42
+sc-caller-guards-20261011/before.csv,0,json,small_rows[7][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[7][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[7][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[8].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[8][0],put_dec
+sc-caller-guards-20261011/before.csv,0,json,small_rows[8][1],incoming_buffer
+sc-caller-guards-20261011/before.csv,0,json,small_rows[8][2],11
+sc-caller-guards-20261011/before.csv,0,json,small_rows[8][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[8][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[8][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[9].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[9][0],put_dec
+sc-caller-guards-20261011/before.csv,0,json,small_rows[9][1],incoming_buffer
+sc-caller-guards-20261011/before.csv,0,json,small_rows[9][2],11
+sc-caller-guards-20261011/before.csv,0,json,small_rows[9][3],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[9][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[9][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[10].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[10][0],put_dec
+sc-caller-guards-20261011/before.csv,0,json,small_rows[10][1],incoming_buffer
+sc-caller-guards-20261011/before.csv,0,json,small_rows[10][2],11
+sc-caller-guards-20261011/before.csv,0,json,small_rows[10][3],4
+sc-caller-guards-20261011/before.csv,0,json,small_rows[10][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[10][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[11].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[11][0],put_dec
+sc-caller-guards-20261011/before.csv,0,json,small_rows[11][1],incoming_buffer
+sc-caller-guards-20261011/before.csv,0,json,small_rows[11][2],11
+sc-caller-guards-20261011/before.csv,0,json,small_rows[11][3],6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[11][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[11][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[12].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[12][0],put_dec
+sc-caller-guards-20261011/before.csv,0,json,small_rows[12][1],incoming_buffer
+sc-caller-guards-20261011/before.csv,0,json,small_rows[12][2],11
+sc-caller-guards-20261011/before.csv,0,json,small_rows[12][3],8
+sc-caller-guards-20261011/before.csv,0,json,small_rows[12][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[12][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[13].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[13][0],put_dec
+sc-caller-guards-20261011/before.csv,0,json,small_rows[13][1],incoming_buffer
+sc-caller-guards-20261011/before.csv,0,json,small_rows[13][2],11
+sc-caller-guards-20261011/before.csv,0,json,small_rows[13][3],10
+sc-caller-guards-20261011/before.csv,0,json,small_rows[13][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[13][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[14].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[14][0],put_dec
+sc-caller-guards-20261011/before.csv,0,json,small_rows[14][1],incoming_buffer
+sc-caller-guards-20261011/before.csv,0,json,small_rows[14][2],11
+sc-caller-guards-20261011/before.csv,0,json,small_rows[14][3],12
+sc-caller-guards-20261011/before.csv,0,json,small_rows[14][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[14][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[15].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[15][0],put_dec
+sc-caller-guards-20261011/before.csv,0,json,small_rows[15][1],incoming_buffer
+sc-caller-guards-20261011/before.csv,0,json,small_rows[15][2],11
+sc-caller-guards-20261011/before.csv,0,json,small_rows[15][3],14
+sc-caller-guards-20261011/before.csv,0,json,small_rows[15][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[15][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[16].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[16][0],put_dec
+sc-caller-guards-20261011/before.csv,0,json,small_rows[16][1],incoming_buffer
+sc-caller-guards-20261011/before.csv,0,json,small_rows[16][2],22
+sc-caller-guards-20261011/before.csv,0,json,small_rows[16][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[16][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[16][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[17].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[17][0],put_dec
+sc-caller-guards-20261011/before.csv,0,json,small_rows[17][1],incoming_buffer
+sc-caller-guards-20261011/before.csv,0,json,small_rows[17][2],22
+sc-caller-guards-20261011/before.csv,0,json,small_rows[17][3],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[17][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[17][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[18].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[18][0],put_dec
+sc-caller-guards-20261011/before.csv,0,json,small_rows[18][1],incoming_buffer
+sc-caller-guards-20261011/before.csv,0,json,small_rows[18][2],22
+sc-caller-guards-20261011/before.csv,0,json,small_rows[18][3],4
+sc-caller-guards-20261011/before.csv,0,json,small_rows[18][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[18][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[19].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[19][0],put_dec
+sc-caller-guards-20261011/before.csv,0,json,small_rows[19][1],incoming_buffer
+sc-caller-guards-20261011/before.csv,0,json,small_rows[19][2],22
+sc-caller-guards-20261011/before.csv,0,json,small_rows[19][3],6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[19][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[19][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[20].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[20][0],put_dec
+sc-caller-guards-20261011/before.csv,0,json,small_rows[20][1],incoming_buffer
+sc-caller-guards-20261011/before.csv,0,json,small_rows[20][2],22
+sc-caller-guards-20261011/before.csv,0,json,small_rows[20][3],8
+sc-caller-guards-20261011/before.csv,0,json,small_rows[20][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[20][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[21].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[21][0],put_dec
+sc-caller-guards-20261011/before.csv,0,json,small_rows[21][1],incoming_buffer
+sc-caller-guards-20261011/before.csv,0,json,small_rows[21][2],22
+sc-caller-guards-20261011/before.csv,0,json,small_rows[21][3],10
+sc-caller-guards-20261011/before.csv,0,json,small_rows[21][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[21][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[22].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[22][0],put_dec
+sc-caller-guards-20261011/before.csv,0,json,small_rows[22][1],incoming_buffer
+sc-caller-guards-20261011/before.csv,0,json,small_rows[22][2],22
+sc-caller-guards-20261011/before.csv,0,json,small_rows[22][3],12
+sc-caller-guards-20261011/before.csv,0,json,small_rows[22][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[22][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[23].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[23][0],put_dec
+sc-caller-guards-20261011/before.csv,0,json,small_rows[23][1],incoming_buffer
+sc-caller-guards-20261011/before.csv,0,json,small_rows[23][2],22
+sc-caller-guards-20261011/before.csv,0,json,small_rows[23][3],14
+sc-caller-guards-20261011/before.csv,0,json,small_rows[23][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[23][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[24].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[24][0],ip4_string
+sc-caller-guards-20261011/before.csv,0,json,small_rows[24][1],local_array
+sc-caller-guards-20261011/before.csv,0,json,small_rows[24][2],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[24][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[24][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[24][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[25].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[25][0],ip4_string
+sc-caller-guards-20261011/before.csv,0,json,small_rows[25][1],local_array
+sc-caller-guards-20261011/before.csv,0,json,small_rows[25][2],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[25][3],8
+sc-caller-guards-20261011/before.csv,0,json,small_rows[25][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[25][5],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[26].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[26][0],ip4_string
+sc-caller-guards-20261011/before.csv,0,json,small_rows[26][1],local_array
+sc-caller-guards-20261011/before.csv,0,json,small_rows[26][2],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[26][3],16
+sc-caller-guards-20261011/before.csv,0,json,small_rows[26][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[26][5],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[27].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[27][0],ip4_string
+sc-caller-guards-20261011/before.csv,0,json,small_rows[27][1],local_array
+sc-caller-guards-20261011/before.csv,0,json,small_rows[27][2],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[27][3],22
+sc-caller-guards-20261011/before.csv,0,json,small_rows[27][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[27][5],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[28].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[28][0],ip4_string
+sc-caller-guards-20261011/before.csv,0,json,small_rows[28][1],local_array
+sc-caller-guards-20261011/before.csv,0,json,small_rows[28][2],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[28][3],24
+sc-caller-guards-20261011/before.csv,0,json,small_rows[28][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[28][5],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[29].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[29][0],ip4_string
+sc-caller-guards-20261011/before.csv,0,json,small_rows[29][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[29][2],35
+sc-caller-guards-20261011/before.csv,0,json,small_rows[29][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[29][4],4
+sc-caller-guards-20261011/before.csv,0,json,small_rows[29][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[30].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[30][0],ip4_string
+sc-caller-guards-20261011/before.csv,0,json,small_rows[30][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[30][2],50
+sc-caller-guards-20261011/before.csv,0,json,small_rows[30][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[30][4],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[30][5],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[31].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[31][0],ip4_string
+sc-caller-guards-20261011/before.csv,0,json,small_rows[31][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[31][2],55
+sc-caller-guards-20261011/before.csv,0,json,small_rows[31][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[31][4],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[31][5],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[32].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[32][0],ip4_string
+sc-caller-guards-20261011/before.csv,0,json,small_rows[32][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[32][2],75
+sc-caller-guards-20261011/before.csv,0,json,small_rows[32][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[32][4],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[32][5],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[33].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[33][0],ip4_string
+sc-caller-guards-20261011/before.csv,0,json,small_rows[33][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[33][2],84
+sc-caller-guards-20261011/before.csv,0,json,small_rows[33][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[33][4],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[33][5],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[34].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[34][0],ip4_string
+sc-caller-guards-20261011/before.csv,0,json,small_rows[34][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[34][2],96
+sc-caller-guards-20261011/before.csv,0,json,small_rows[34][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[34][4],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[34][5],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[35].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[35][0],number
+sc-caller-guards-20261011/before.csv,0,json,small_rows[35][1],local_array
+sc-caller-guards-20261011/before.csv,0,json,small_rows[35][2],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[35][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[35][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[35][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[36].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[36][0],number
+sc-caller-guards-20261011/before.csv,0,json,small_rows[36][1],local_array
+sc-caller-guards-20261011/before.csv,0,json,small_rows[36][2],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[36][3],8
+sc-caller-guards-20261011/before.csv,0,json,small_rows[36][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[36][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[37].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[37][0],number
+sc-caller-guards-20261011/before.csv,0,json,small_rows[37][1],local_array
+sc-caller-guards-20261011/before.csv,0,json,small_rows[37][2],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[37][3],16
+sc-caller-guards-20261011/before.csv,0,json,small_rows[37][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[37][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[38].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[38][0],number
+sc-caller-guards-20261011/before.csv,0,json,small_rows[38][1],local_array
+sc-caller-guards-20261011/before.csv,0,json,small_rows[38][2],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[38][3],22
+sc-caller-guards-20261011/before.csv,0,json,small_rows[38][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[38][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[39].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[39][0],number
+sc-caller-guards-20261011/before.csv,0,json,small_rows[39][1],local_array
+sc-caller-guards-20261011/before.csv,0,json,small_rows[39][2],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[39][3],24
+sc-caller-guards-20261011/before.csv,0,json,small_rows[39][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[39][5],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[40].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[40][0],number
+sc-caller-guards-20261011/before.csv,0,json,small_rows[40][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[40][2],94
+sc-caller-guards-20261011/before.csv,0,json,small_rows[40][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[40][4],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[40][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[41].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[41][0],number
+sc-caller-guards-20261011/before.csv,0,json,small_rows[41][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[41][2],119
+sc-caller-guards-20261011/before.csv,0,json,small_rows[41][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[41][4],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[41][5],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[42].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[42][0],number
+sc-caller-guards-20261011/before.csv,0,json,small_rows[42][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[42][2],151
+sc-caller-guards-20261011/before.csv,0,json,small_rows[42][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[42][4],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[42][5],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[43].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[43][0],number
+sc-caller-guards-20261011/before.csv,0,json,small_rows[43][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[43][2],167
+sc-caller-guards-20261011/before.csv,0,json,small_rows[43][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[43][4],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[43][5],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[44].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[44][0],number
+sc-caller-guards-20261011/before.csv,0,json,small_rows[44][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[44][2],180
+sc-caller-guards-20261011/before.csv,0,json,small_rows[44][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[44][4],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[44][5],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[45].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[45][0],number
+sc-caller-guards-20261011/before.csv,0,json,small_rows[45][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[45][2],191
+sc-caller-guards-20261011/before.csv,0,json,small_rows[45][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[45][4],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[45][5],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[46].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[46][0],number
+sc-caller-guards-20261011/before.csv,0,json,small_rows[46][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[46][2],217
+sc-caller-guards-20261011/before.csv,0,json,small_rows[46][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[46][4],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[46][5],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[47].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[47][0],number
+sc-caller-guards-20261011/before.csv,0,json,small_rows[47][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[47][2],250
+sc-caller-guards-20261011/before.csv,0,json,small_rows[47][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[47][4],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[47][5],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[48].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[48][0],number
+sc-caller-guards-20261011/before.csv,0,json,small_rows[48][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[48][2],273
+sc-caller-guards-20261011/before.csv,0,json,small_rows[48][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[48][4],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[48][5],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[49].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[49][0],number
+sc-caller-guards-20261011/before.csv,0,json,small_rows[49][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[49][2],287
+sc-caller-guards-20261011/before.csv,0,json,small_rows[49][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[49][4],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[49][5],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[50].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[50][0],num_to_str
+sc-caller-guards-20261011/before.csv,0,json,small_rows[50][1],local_array
+sc-caller-guards-20261011/before.csv,0,json,small_rows[50][2],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[50][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[50][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[50][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[51].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[51][0],num_to_str
+sc-caller-guards-20261011/before.csv,0,json,small_rows[51][1],local_array
+sc-caller-guards-20261011/before.csv,0,json,small_rows[51][2],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[51][3],8
+sc-caller-guards-20261011/before.csv,0,json,small_rows[51][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[51][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[52].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[52][0],num_to_str
+sc-caller-guards-20261011/before.csv,0,json,small_rows[52][1],local_array
+sc-caller-guards-20261011/before.csv,0,json,small_rows[52][2],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[52][3],16
+sc-caller-guards-20261011/before.csv,0,json,small_rows[52][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[52][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[53].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[53][0],num_to_str
+sc-caller-guards-20261011/before.csv,0,json,small_rows[53][1],local_array
+sc-caller-guards-20261011/before.csv,0,json,small_rows[53][2],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[53][3],22
+sc-caller-guards-20261011/before.csv,0,json,small_rows[53][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[53][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[54].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[54][0],num_to_str
+sc-caller-guards-20261011/before.csv,0,json,small_rows[54][1],local_array
+sc-caller-guards-20261011/before.csv,0,json,small_rows[54][2],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[54][3],24
+sc-caller-guards-20261011/before.csv,0,json,small_rows[54][4],2
+sc-caller-guards-20261011/before.csv,0,json,small_rows[54][5],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[55].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[55][0],num_to_str
+sc-caller-guards-20261011/before.csv,0,json,small_rows[55][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[55][2],14
+sc-caller-guards-20261011/before.csv,0,json,small_rows[55][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[55][4],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[55][5],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[56].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[56][0],num_to_str
+sc-caller-guards-20261011/before.csv,0,json,small_rows[56][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[56][2],41
+sc-caller-guards-20261011/before.csv,0,json,small_rows[56][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[56][4],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[56][5],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[57].length,6
+sc-caller-guards-20261011/before.csv,0,json,small_rows[57][0],num_to_str
+sc-caller-guards-20261011/before.csv,0,json,small_rows[57][1],store
+sc-caller-guards-20261011/before.csv,0,json,small_rows[57][2],63
+sc-caller-guards-20261011/before.csv,0,json,small_rows[57][3],0
+sc-caller-guards-20261011/before.csv,0,json,small_rows[57][4],1
+sc-caller-guards-20261011/before.csv,0,json,small_rows[57][5],0
+sc-caller-guards-20261011/controls-before.log,1,observation,text,Native fixed-array elements and first flexible-tail element identify containers; bounds and nominal identity remain separate: pass
+sc-caller-guards-20261011/controls-before.log,3,observation,text,object_types expected=16 same=16 frozen=16 seeded=16 seedless=0 different=0 erased=0 nullable=0 links=88 loaded=88 mismatched=0
+sc-caller-guards-20261011/controls-before.log,3,field,expected,16
+sc-caller-guards-20261011/controls-before.log,3,field,same,16
+sc-caller-guards-20261011/controls-before.log,3,field,frozen,16
+sc-caller-guards-20261011/controls-before.log,3,field,seeded,16
+sc-caller-guards-20261011/controls-before.log,3,field,seedless,0
+sc-caller-guards-20261011/controls-before.log,3,field,different,0
+sc-caller-guards-20261011/controls-before.log,3,field,erased,0
+sc-caller-guards-20261011/controls-before.log,3,field,nullable,0
+sc-caller-guards-20261011/controls-before.log,3,field,links,88
+sc-caller-guards-20261011/controls-before.log,3,field,loaded,88
+sc-caller-guards-20261011/controls-before.log,3,field,mismatched,0
+sc-caller-guards-20261011/controls-before.log,20,observation,text,record_instance_wrap_controls unbounded=0 unbounded_scope=0 inbounds_unbounded=0 narrow_data=1 power_data=1 power_callback_data=0 power_callback_scope=1 wrapped_callback_data=0 wrapped_callback_scope=1
+sc-caller-guards-20261011/controls-before.log,20,field,unbounded,0
+sc-caller-guards-20261011/controls-before.log,20,field,unbounded_scope,0
+sc-caller-guards-20261011/controls-before.log,20,field,inbounds_unbounded,0
+sc-caller-guards-20261011/controls-before.log,20,field,narrow_data,1
+sc-caller-guards-20261011/controls-before.log,20,field,power_data,1
+sc-caller-guards-20261011/controls-before.log,20,field,power_callback_data,0
+sc-caller-guards-20261011/controls-before.log,20,field,power_callback_scope,1
+sc-caller-guards-20261011/controls-before.log,20,field,wrapped_callback_data,0
+sc-caller-guards-20261011/controls-before.log,20,field,wrapped_callback_scope,1
+sc-caller-guards-20261011/controls-before.log,21,observation,text,identity_phi_container_effects_and_refusals=pass
+sc-caller-guards-20261011/controls-before.log,21,field,identity_phi_container_effects_and_refusals,pass
+sc-caller-guards-20261011/controls-before.log,22,observation,text,indexed_record_field_effects_code_transport_and_refusals=pass
+sc-caller-guards-20261011/controls-before.log,22,field,indexed_record_field_effects_code_transport_and_refusals,pass
+sc-caller-guards-20261011/controls-before.log,23,observation,text,native_array_member_fields_code_transport_and_refusals=pass
+sc-caller-guards-20261011/controls-before.log,23,field,native_array_member_fields_code_transport_and_refusals,pass
+sc-caller-guards-20261011/controls-before.log,25,observation,text,phi_edge_span_refusals_and_write_overlays=pass
+sc-caller-guards-20261011/controls-before.log,25,field,phi_edge_span_refusals_and_write_overlays,pass
+sc-caller-guards-20261011/controls-before.log,27,observation,text,nested_phi_intermediate_overlays_refusals=pass
+sc-caller-guards-20261011/controls-before.log,27,field,nested_phi_intermediate_overlays_refusals,pass
+sc-caller-guards-20261011/controls-before.log,29,observation,text,known_caller_storage_survives_exports_and_address_taken_open_inputs=pass
+sc-caller-guards-20261011/controls-before.log,29,field,known_caller_storage_survives_exports_and_address_taken_open_inputs,pass
+sc-caller-guards-20261011/controls-before.log,34,observation,text,Lazy source definitions retain missing producer effects until their bodies are materialized: pass
+sc-caller-guards-20261011/controls-before.log,35,observation,text,"Complete duplicate callback record graphs match across IDs and repeated arguments; changed fields, names, anonymous roots, qualifiers and declaration tags refuse: pass"
+sc-caller-guards-20261011/controls-before.log,36,observation,text,"Descriptor stores retain all 10 bytes: data span excludes callback effects; short, crossing and callback-overlay spans keep writes; source attributes retained: pass"
+sc-caller-guards-20261011/controls-before.log,37,observation,text,"Acyclic PHI path facts and checked allocation sizes bound native flexible tails; callback/erased overlays, overruns, missing contracts, malformed tails and cyclic predicates stay protected: pass"
+sc-caller-guards-20261011/controls-before.log,38,observation,text,"Anonymous zero-offset records retain actual native fields; shifted, ambiguous and changed-stride projections remain unresolved: pass"
+sc-caller-guards-20261011/controls-before.log,39,observation,text,Frozen poison pointers and address bits retain open callable/key/object sets and storage obligations; defined selectors and actuals retain finite targets: pass
+sc-caller-guards-20261011/controls-before.log,40,observation,text,Indexed addresses retain code transport through GEP/select/freeze/PHI; unmarked native storage stays data; pointer types unchanged: pass
+sc-caller-guards-20261011/controls-before.log,41,observation,text,"Integer-derived addresses retain code transport through arithmetic, merges and width changes; clean spans stay data without pointer recovery: pass"
+sc-caller-guards-20261011/controls-before.log,42,observation,text,"Stored SSA functions survive pointer/integer selects, freeze, width changes, tags and seeded cycles; data-only cycles and address selections stay data: pass"
+sc-caller-guards-20261011/controls-before.log,43,observation,text,"Exact escaped scalar callbacks retain typed stores and atomic writers; partial writes, overruns, weak definitions and unresolved producers stay open: pass"
+sc-caller-guards-20261011/controls-before.log,44,observation,text,"Lowered CPU writes use the execution descriptor and native source span; callback arithmetic, erased code, overruns, wrong widths/images and missing footprints stay unresolved: pass"
+sc-caller-guards-20261011/controls-before.log,45,observation,text,"Selected per-CPU area spans recover original source effects; callbacks, crossing spans, wrong images/mappings, erased code and native overlays refuse; result pointers stay untyped: pass"
+sc-caller-guards-20261011/controls-before.log,46,observation,text,"Area effects retain original source spans through all three producers; destination authority stays on the root, callback/erased values and absent, shifted, overrun or incomplete source mappings stay unresolved: pass"
+sc-caller-guards-20261011/controls-before.log,47,observation,text,"Mixed inaccessible writes retain source reads; both prefetch intents are non-writers; ordinary, argument, global and bundled writes remain: pass"
+sc-caller-guards-20261011/controls-before.log,48,observation,text,"Native SysV varargs descriptor extents retain callback overlays, reads and overruns; unsupported source ABIs remain open; intrinsics/attributes preserved: pass"
+sc-caller-guards-20261011/controls-before.log,49,observation,text,"Complete duplicate native records retain all initializer/store/partial-write producers; prototype, qualifier, offset and name differences stay separate: pass"
+sc-caller-guards-20261011/controls-before.log,50,observation,text,"Private addresses selected by bounded load/readonly observers stay confined; foreign storage, writes, capture, overruns, code views and advancing cycles stay unresolved: pass"
+sc-caller-guards-20261011/controls-before.log,51,observation,text,"Native stack storage effects stop at pointer members; full call identities, code/data distinctions, partial callback writes and allocation bounds retained: pass"
+sc-caller-guards-20261011/controls-before.log,52,observation,text,"Ambiguous native SSA declarations constrain all memory views without selecting callees; code uses, overlays, overruns and dominance retained: pass"
+sc-caller-guards-20261011/controls-before.log,53,observation,text,Ambiguous native SSA writes retain unknown values on every callback field without selecting callees: pass
+sc-caller-guards-20261011/controls-before.log,54,observation,text,"Exact code transport retains all native field alternatives; crossing, undominated and incomplete views keep whole storage open: pass"
+sc-caller-guards-20261011/controls-before.log,55,observation,text,"Selected source containers cover only the selected span; incoming overlays, smaller parents, NULL/unknown, erased code, extent and dominance refusals retained: pass"
+sc-caller-guards-20261011/controls-before.log,56,observation,text,"Erased PHI source containers constrain only effects; missing/late anchors, overlays, overruns, unknown inputs and erased code refuse: pass"
+sc-caller-guards-20261011/controls-before.log,57,observation,text,"Wrapped data-only records retain all native views, complete access widths, erased code and field identity refusals: pass"
+sc-caller-guards-20261011/controls-before.log,58,observation,text,"Native containing records retain unknown callback writes before/after a child; ambiguous, smaller, non-dominating parents and overruns refused without partial effects: pass"
+sc-caller-guards-20261011/controls-before.log,59,observation,text,"Aggregate callback copies preserve both containing domains; full zero clears publish NULL for every prototype overlay, partial/nonzero/overrunning clears publish nothing: pass"
+sc-caller-guards-20261011/controls-before.log,60,observation,text,"Erased addresses retain unknown effects on complete dominating native views; containing callback overlays preserved, conflicting/missing/non-dominating views and overruns refused: pass"
+sc-caller-guards-20261011/controls-before.log,61,observation,text,"Unknown code bits retain their bounded native storage field without a guessed prototype or binding; callback overlays preserved, overruns and unknown addresses refused: pass"
+sc-caller-guards-20261011/controls-before.log,62,observation,text,"Single MC/ELF direct CALL delegates to a complete zero-argument BTF body; stores and opaque effects retained; frame, stack-input, mixed/literal/offset, bundle, argument, missing-body and missing-prototype refusals: pass"
+sc-caller-guards-20261011/controls-before.log,63,observation,text,Closed private pointer inputs preserve every actual native parent's callback overlays and formal declarations; unknown/cyclic/external inputs remain open: pass
+sc-caller-guards-20261011/controls-before.log,64,observation,text,"Common native child merges preserve every incoming parent's constant/bounded data spans and callback overlays; merged declarations, overruns and partial code writes remain protected: pass"
+sc-caller-guards-20261011/controls-before.log,65,observation,text,"Decoded MC writes retain unknown values on every native callback span; multiple operands, union overlays and read effects preserved, mixed overruns/changed addresses remain global: pass"
+sc-caller-guards-20261011/controls-before.log,66,observation,text,"Bounded partial stores retain unknown producers on every native callback overlay; unrelated ops remain independent, overruns and erased inputs remain global: pass"
+sc-caller-guards-20261011/controls-before.log,67,observation,text,"Ambiguous native record allocations exclude effects only across every matching source view; callback/erased slots, fragments, physical drift, multiple objects and overruns remain unknown: pass"
+sc-caller-guards-20261011/controls-before.log,68,observation,text,Native first-member container declarations retain enclosing data spans and callback overlays; unrelated records and overruns refused: pass
+sc-caller-guards-20261011/controls-before.log,69,observation,text,Union code stores use the unique overlapping native callback field; data spans check every applicable parent; ambiguous/incompatible/non-dominating/unembedded views refused: pass
+sc-caller-guards-20261011/controls-before.log,70,observation,text,Containing native source views combine only at exact embedded offsets; constant/bounded spans preserve callbacks and refuse unrelated views/overruns: pass
+sc-caller-guards-20261011/controls-before.log,71,observation,text,"Complete native bitfield storage retains per-CPU data/callback spans; overlapping bits/code, narrow integers and pointer/byte-array replacements refused: pass"
+sc-caller-guards-20261011/controls-before.log,72,observation,text,"Nominal pointer merges, seeded pointer-load loops, unknown/NULL, changed-record and conflicting-view refusals: pass"
+sc-caller-guards-20261011/controls-before.log,73,observation,text,Erased-pointer source cast recovers its field without object authority; conflicting views and unanchored duplicate nominal records refused: pass
+sc-caller-guards-20261011/controls-before.log,74,observation,text,Definition source contract without native FUNC recovered; reduced specialization retains source contract; changed IR ABI refused: pass
+sc-caller-guards-20261011/controls-before.log,75,observation,text,"Array/nested data spans and memory intrinsics distinguished; crossing, union callback and unknown-source effects retained: pass"
+sc-caller-guards-20261011/controls-before.log,76,observation,text,"Bounded variable GEP spans avoid callback slots; crossing, partial code, negative, overrun, unbounded and erased-root accesses refused: pass"
+sc-caller-guards-20261011/controls-before.log,77,observation,text,"Complete callback slots copied through nested records and arrays; partial slots, union views, incompatible prototypes and erased sources refused: pass"
+sc-caller-guards-20261011/controls-before.log,78,observation,text,"MC memory operands retain callback reads/writes, actual widths and source identities; native data/per-CPU spans excluded without changing assembly: pass"
+sc-caller-guards-20261011/controls-before.log,79,observation,text,"Complete zeroed callback slots produce NULL; arrays/nested records resolved, partial/nonzero/unknown/erased/overrun clears leave no partial producer: pass"
+sc-caller-guards-20261011/controls-before.log,80,observation,text,Named register reads/writes have no addressable callback effect; instructions and conservative LLVM attributes retained: pass
+sc-caller-guards-20261011/controls-before.log,81,observation,text,"Complete native stack declarations recover scalar and unnamed record storage; callbacks retained, fragments/size drift/multiple/dynamic/conflicting/erased objects refused: pass"
+sc-caller-guards-20261011/controls-before.log,82,observation,text,"Private address parameters retain every actual object/span; mixed, unknown, public, address-taken, recursive and crossing flows stay unresolved; callback fields retained: pass"
+sc-caller-guards-20261011/controls-before.log,83,observation,text,Seeded native record strides preserve nominal types; changed and byte strides refused; erased callee/store slots retain code effects without guessed prototypes: pass
+sc-caller-guards-20261011/controls-before.log,84,observation,text,Local callback/key merge backedges retain all finite inputs; undefined seeds and mutable memory remain unresolved: pass
+sc-caller-guards-20261011/controls-before.log,85,observation,text,Indexed aggregate fields retain native BTF identity; layout-only producer guesses and changed physical storage refused: pass
+sc-caller-guards-20261011/controls-before.log,87,observation,text,native_array_member_source_index_bounds_and_adjacent_callbacks=pass
+sc-caller-guards-20261011/controls-before.log,87,field,native_array_member_source_index_bounds_and_adjacent_callbacks,pass
+sc-caller-guards-20261011/controls-before.log,88,observation,text,native_array_member_signed_index_extension_and_source_guards=pass
+sc-caller-guards-20261011/controls-before.log,88,field,native_array_member_signed_index_extension_and_source_guards,pass
+sc-caller-guards-20261011/controls-before.log,89,observation,text,Private caller path control failed: bounded small input direct=0 joined=0
+sc-caller-guards-20261011/controls-before.log,89,field,direct,0
+sc-caller-guards-20261011/controls-before.log,89,field,joined,0
+sc-caller-guards-20261011/controls-before.log,90,observation,text,"basing retains native fields and spans; unknown selectors, changed GS loads, non-CPU templates and code/crossing spans refused: pass"
+sc-caller-guards-20261011/controls-before.log,91,observation,text,"Closed private scalar inputs and guarded unit induction retain bounded native effects; public, address-taken, unknown inputs, endpoint seeds, skipped endpoints and callback crossings refused: pass"
+sc-caller-guards-20261011/controls-before.log,92,observation,text,"Unused mixed operands retain complete output spills: data/decoded NOP accepted; callbacks, overruns, missing widths, operand references and implicit memory remain protected; IR unchanged: pass"
+sc-caller-guards-20261011/controls-before.log,93,observation,text,"Wrapped erased stores and assembly outputs retain native callback formals, literal code values and instruction displacements: pass"
+sc-caller-guards-20261011/controls-before.log,94,observation,text,"Finite native pointer fields retain only common pointees; possibly poison frozen selectors, mixed/unaligned/scalar/unknown/overrun fields and seedless cycles refuse: pass"
+sc-caller-guards-20261011/after.csv,0,json,rows,58
+sc-caller-guards-20261011/after.csv,0,json,columns.length,6
+sc-caller-guards-20261011/after.csv,0,json,columns[0],function
+sc-caller-guards-20261011/after.csv,0,json,columns[1],kind
+sc-caller-guards-20261011/after.csv,0,json,columns[2],instruction
+sc-caller-guards-20261011/after.csv,0,json,columns[3],offset
+sc-caller-guards-20261011/after.csv,0,json,columns[4],bytes
+sc-caller-guards-20261011/after.csv,0,json,columns[5],data
+sc-caller-guards-20261011/after.csv,0,json,malformed_rows,0
+sc-caller-guards-20261011/after.csv,0,json,header_recognized,true
+sc-caller-guards-20261011/after.csv,0,json,preface.length,0
+sc-caller-guards-20261011/after.csv,0,json,schema_known,true
+sc-caller-guards-20261011/after.csv,0,json,schema_source,named header
+sc-caller-guards-20261011/after.csv,0,json,counts.kind.store,27
+sc-caller-guards-20261011/after.csv,0,json,counts.kind.incoming_buffer,16
+sc-caller-guards-20261011/after.csv,0,json,counts.kind.local_array,15
+sc-caller-guards-20261011/after.csv,0,json,outcomes.length,0
+sc-caller-guards-20261011/after.csv,0,json,numeric.bytes.count,58
+sc-caller-guards-20261011/after.csv,0,json,numeric.bytes.min,1.0
+sc-caller-guards-20261011/after.csv,0,json,numeric.bytes.max,4.0
+sc-caller-guards-20261011/after.csv,0,json,numeric.bytes.sum,100.0
+sc-caller-guards-20261011/after.csv,0,json,small_rows.length,58
+sc-caller-guards-20261011/after.csv,0,json,small_rows[0].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[0][0],put_dec_trunc8
+sc-caller-guards-20261011/after.csv,0,json,small_rows[0][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[0][2],15
+sc-caller-guards-20261011/after.csv,0,json,small_rows[0][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[0][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[0][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[1].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[1][0],put_dec_trunc8
+sc-caller-guards-20261011/after.csv,0,json,small_rows[1][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[1][2],29
+sc-caller-guards-20261011/after.csv,0,json,small_rows[1][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[1][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[1][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[2].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[2][0],put_dec_trunc8
+sc-caller-guards-20261011/after.csv,0,json,small_rows[2][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[2][2],42
+sc-caller-guards-20261011/after.csv,0,json,small_rows[2][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[2][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[2][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[3].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[3][0],put_dec_trunc8
+sc-caller-guards-20261011/after.csv,0,json,small_rows[3][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[3][2],54
+sc-caller-guards-20261011/after.csv,0,json,small_rows[3][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[3][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[3][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[4].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[4][0],put_dec_full8
+sc-caller-guards-20261011/after.csv,0,json,small_rows[4][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[4][2],13
+sc-caller-guards-20261011/after.csv,0,json,small_rows[4][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[4][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[4][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[5].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[5][0],put_dec_full8
+sc-caller-guards-20261011/after.csv,0,json,small_rows[5][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[5][2],25
+sc-caller-guards-20261011/after.csv,0,json,small_rows[5][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[5][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[5][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[6].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[6][0],put_dec_full8
+sc-caller-guards-20261011/after.csv,0,json,small_rows[6][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[6][2],36
+sc-caller-guards-20261011/after.csv,0,json,small_rows[6][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[6][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[6][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[7].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[7][0],put_dec_full8
+sc-caller-guards-20261011/after.csv,0,json,small_rows[7][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[7][2],42
+sc-caller-guards-20261011/after.csv,0,json,small_rows[7][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[7][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[7][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[8].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[8][0],put_dec
+sc-caller-guards-20261011/after.csv,0,json,small_rows[8][1],incoming_buffer
+sc-caller-guards-20261011/after.csv,0,json,small_rows[8][2],11
+sc-caller-guards-20261011/after.csv,0,json,small_rows[8][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[8][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[8][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[9].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[9][0],put_dec
+sc-caller-guards-20261011/after.csv,0,json,small_rows[9][1],incoming_buffer
+sc-caller-guards-20261011/after.csv,0,json,small_rows[9][2],11
+sc-caller-guards-20261011/after.csv,0,json,small_rows[9][3],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[9][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[9][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[10].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[10][0],put_dec
+sc-caller-guards-20261011/after.csv,0,json,small_rows[10][1],incoming_buffer
+sc-caller-guards-20261011/after.csv,0,json,small_rows[10][2],11
+sc-caller-guards-20261011/after.csv,0,json,small_rows[10][3],4
+sc-caller-guards-20261011/after.csv,0,json,small_rows[10][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[10][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[11].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[11][0],put_dec
+sc-caller-guards-20261011/after.csv,0,json,small_rows[11][1],incoming_buffer
+sc-caller-guards-20261011/after.csv,0,json,small_rows[11][2],11
+sc-caller-guards-20261011/after.csv,0,json,small_rows[11][3],6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[11][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[11][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[12].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[12][0],put_dec
+sc-caller-guards-20261011/after.csv,0,json,small_rows[12][1],incoming_buffer
+sc-caller-guards-20261011/after.csv,0,json,small_rows[12][2],11
+sc-caller-guards-20261011/after.csv,0,json,small_rows[12][3],8
+sc-caller-guards-20261011/after.csv,0,json,small_rows[12][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[12][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[13].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[13][0],put_dec
+sc-caller-guards-20261011/after.csv,0,json,small_rows[13][1],incoming_buffer
+sc-caller-guards-20261011/after.csv,0,json,small_rows[13][2],11
+sc-caller-guards-20261011/after.csv,0,json,small_rows[13][3],10
+sc-caller-guards-20261011/after.csv,0,json,small_rows[13][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[13][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[14].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[14][0],put_dec
+sc-caller-guards-20261011/after.csv,0,json,small_rows[14][1],incoming_buffer
+sc-caller-guards-20261011/after.csv,0,json,small_rows[14][2],11
+sc-caller-guards-20261011/after.csv,0,json,small_rows[14][3],12
+sc-caller-guards-20261011/after.csv,0,json,small_rows[14][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[14][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[15].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[15][0],put_dec
+sc-caller-guards-20261011/after.csv,0,json,small_rows[15][1],incoming_buffer
+sc-caller-guards-20261011/after.csv,0,json,small_rows[15][2],11
+sc-caller-guards-20261011/after.csv,0,json,small_rows[15][3],14
+sc-caller-guards-20261011/after.csv,0,json,small_rows[15][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[15][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[16].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[16][0],put_dec
+sc-caller-guards-20261011/after.csv,0,json,small_rows[16][1],incoming_buffer
+sc-caller-guards-20261011/after.csv,0,json,small_rows[16][2],22
+sc-caller-guards-20261011/after.csv,0,json,small_rows[16][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[16][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[16][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[17].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[17][0],put_dec
+sc-caller-guards-20261011/after.csv,0,json,small_rows[17][1],incoming_buffer
+sc-caller-guards-20261011/after.csv,0,json,small_rows[17][2],22
+sc-caller-guards-20261011/after.csv,0,json,small_rows[17][3],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[17][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[17][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[18].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[18][0],put_dec
+sc-caller-guards-20261011/after.csv,0,json,small_rows[18][1],incoming_buffer
+sc-caller-guards-20261011/after.csv,0,json,small_rows[18][2],22
+sc-caller-guards-20261011/after.csv,0,json,small_rows[18][3],4
+sc-caller-guards-20261011/after.csv,0,json,small_rows[18][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[18][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[19].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[19][0],put_dec
+sc-caller-guards-20261011/after.csv,0,json,small_rows[19][1],incoming_buffer
+sc-caller-guards-20261011/after.csv,0,json,small_rows[19][2],22
+sc-caller-guards-20261011/after.csv,0,json,small_rows[19][3],6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[19][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[19][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[20].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[20][0],put_dec
+sc-caller-guards-20261011/after.csv,0,json,small_rows[20][1],incoming_buffer
+sc-caller-guards-20261011/after.csv,0,json,small_rows[20][2],22
+sc-caller-guards-20261011/after.csv,0,json,small_rows[20][3],8
+sc-caller-guards-20261011/after.csv,0,json,small_rows[20][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[20][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[21].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[21][0],put_dec
+sc-caller-guards-20261011/after.csv,0,json,small_rows[21][1],incoming_buffer
+sc-caller-guards-20261011/after.csv,0,json,small_rows[21][2],22
+sc-caller-guards-20261011/after.csv,0,json,small_rows[21][3],10
+sc-caller-guards-20261011/after.csv,0,json,small_rows[21][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[21][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[22].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[22][0],put_dec
+sc-caller-guards-20261011/after.csv,0,json,small_rows[22][1],incoming_buffer
+sc-caller-guards-20261011/after.csv,0,json,small_rows[22][2],22
+sc-caller-guards-20261011/after.csv,0,json,small_rows[22][3],12
+sc-caller-guards-20261011/after.csv,0,json,small_rows[22][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[22][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[23].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[23][0],put_dec
+sc-caller-guards-20261011/after.csv,0,json,small_rows[23][1],incoming_buffer
+sc-caller-guards-20261011/after.csv,0,json,small_rows[23][2],22
+sc-caller-guards-20261011/after.csv,0,json,small_rows[23][3],14
+sc-caller-guards-20261011/after.csv,0,json,small_rows[23][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[23][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[24].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[24][0],ip4_string
+sc-caller-guards-20261011/after.csv,0,json,small_rows[24][1],local_array
+sc-caller-guards-20261011/after.csv,0,json,small_rows[24][2],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[24][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[24][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[24][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[25].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[25][0],ip4_string
+sc-caller-guards-20261011/after.csv,0,json,small_rows[25][1],local_array
+sc-caller-guards-20261011/after.csv,0,json,small_rows[25][2],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[25][3],8
+sc-caller-guards-20261011/after.csv,0,json,small_rows[25][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[25][5],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[26].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[26][0],ip4_string
+sc-caller-guards-20261011/after.csv,0,json,small_rows[26][1],local_array
+sc-caller-guards-20261011/after.csv,0,json,small_rows[26][2],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[26][3],16
+sc-caller-guards-20261011/after.csv,0,json,small_rows[26][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[26][5],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[27].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[27][0],ip4_string
+sc-caller-guards-20261011/after.csv,0,json,small_rows[27][1],local_array
+sc-caller-guards-20261011/after.csv,0,json,small_rows[27][2],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[27][3],22
+sc-caller-guards-20261011/after.csv,0,json,small_rows[27][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[27][5],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[28].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[28][0],ip4_string
+sc-caller-guards-20261011/after.csv,0,json,small_rows[28][1],local_array
+sc-caller-guards-20261011/after.csv,0,json,small_rows[28][2],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[28][3],24
+sc-caller-guards-20261011/after.csv,0,json,small_rows[28][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[28][5],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[29].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[29][0],ip4_string
+sc-caller-guards-20261011/after.csv,0,json,small_rows[29][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[29][2],35
+sc-caller-guards-20261011/after.csv,0,json,small_rows[29][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[29][4],4
+sc-caller-guards-20261011/after.csv,0,json,small_rows[29][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[30].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[30][0],ip4_string
+sc-caller-guards-20261011/after.csv,0,json,small_rows[30][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[30][2],50
+sc-caller-guards-20261011/after.csv,0,json,small_rows[30][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[30][4],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[30][5],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[31].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[31][0],ip4_string
+sc-caller-guards-20261011/after.csv,0,json,small_rows[31][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[31][2],55
+sc-caller-guards-20261011/after.csv,0,json,small_rows[31][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[31][4],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[31][5],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[32].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[32][0],ip4_string
+sc-caller-guards-20261011/after.csv,0,json,small_rows[32][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[32][2],75
+sc-caller-guards-20261011/after.csv,0,json,small_rows[32][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[32][4],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[32][5],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[33].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[33][0],ip4_string
+sc-caller-guards-20261011/after.csv,0,json,small_rows[33][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[33][2],84
+sc-caller-guards-20261011/after.csv,0,json,small_rows[33][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[33][4],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[33][5],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[34].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[34][0],ip4_string
+sc-caller-guards-20261011/after.csv,0,json,small_rows[34][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[34][2],96
+sc-caller-guards-20261011/after.csv,0,json,small_rows[34][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[34][4],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[34][5],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[35].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[35][0],number
+sc-caller-guards-20261011/after.csv,0,json,small_rows[35][1],local_array
+sc-caller-guards-20261011/after.csv,0,json,small_rows[35][2],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[35][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[35][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[35][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[36].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[36][0],number
+sc-caller-guards-20261011/after.csv,0,json,small_rows[36][1],local_array
+sc-caller-guards-20261011/after.csv,0,json,small_rows[36][2],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[36][3],8
+sc-caller-guards-20261011/after.csv,0,json,small_rows[36][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[36][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[37].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[37][0],number
+sc-caller-guards-20261011/after.csv,0,json,small_rows[37][1],local_array
+sc-caller-guards-20261011/after.csv,0,json,small_rows[37][2],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[37][3],16
+sc-caller-guards-20261011/after.csv,0,json,small_rows[37][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[37][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[38].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[38][0],number
+sc-caller-guards-20261011/after.csv,0,json,small_rows[38][1],local_array
+sc-caller-guards-20261011/after.csv,0,json,small_rows[38][2],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[38][3],22
+sc-caller-guards-20261011/after.csv,0,json,small_rows[38][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[38][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[39].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[39][0],number
+sc-caller-guards-20261011/after.csv,0,json,small_rows[39][1],local_array
+sc-caller-guards-20261011/after.csv,0,json,small_rows[39][2],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[39][3],24
+sc-caller-guards-20261011/after.csv,0,json,small_rows[39][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[39][5],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[40].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[40][0],number
+sc-caller-guards-20261011/after.csv,0,json,small_rows[40][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[40][2],94
+sc-caller-guards-20261011/after.csv,0,json,small_rows[40][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[40][4],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[40][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[41].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[41][0],number
+sc-caller-guards-20261011/after.csv,0,json,small_rows[41][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[41][2],119
+sc-caller-guards-20261011/after.csv,0,json,small_rows[41][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[41][4],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[41][5],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[42].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[42][0],number
+sc-caller-guards-20261011/after.csv,0,json,small_rows[42][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[42][2],151
+sc-caller-guards-20261011/after.csv,0,json,small_rows[42][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[42][4],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[42][5],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[43].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[43][0],number
+sc-caller-guards-20261011/after.csv,0,json,small_rows[43][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[43][2],167
+sc-caller-guards-20261011/after.csv,0,json,small_rows[43][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[43][4],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[43][5],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[44].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[44][0],number
+sc-caller-guards-20261011/after.csv,0,json,small_rows[44][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[44][2],180
+sc-caller-guards-20261011/after.csv,0,json,small_rows[44][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[44][4],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[44][5],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[45].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[45][0],number
+sc-caller-guards-20261011/after.csv,0,json,small_rows[45][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[45][2],191
+sc-caller-guards-20261011/after.csv,0,json,small_rows[45][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[45][4],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[45][5],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[46].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[46][0],number
+sc-caller-guards-20261011/after.csv,0,json,small_rows[46][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[46][2],217
+sc-caller-guards-20261011/after.csv,0,json,small_rows[46][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[46][4],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[46][5],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[47].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[47][0],number
+sc-caller-guards-20261011/after.csv,0,json,small_rows[47][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[47][2],250
+sc-caller-guards-20261011/after.csv,0,json,small_rows[47][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[47][4],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[47][5],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[48].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[48][0],number
+sc-caller-guards-20261011/after.csv,0,json,small_rows[48][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[48][2],273
+sc-caller-guards-20261011/after.csv,0,json,small_rows[48][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[48][4],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[48][5],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[49].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[49][0],number
+sc-caller-guards-20261011/after.csv,0,json,small_rows[49][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[49][2],287
+sc-caller-guards-20261011/after.csv,0,json,small_rows[49][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[49][4],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[49][5],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[50].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[50][0],num_to_str
+sc-caller-guards-20261011/after.csv,0,json,small_rows[50][1],local_array
+sc-caller-guards-20261011/after.csv,0,json,small_rows[50][2],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[50][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[50][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[50][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[51].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[51][0],num_to_str
+sc-caller-guards-20261011/after.csv,0,json,small_rows[51][1],local_array
+sc-caller-guards-20261011/after.csv,0,json,small_rows[51][2],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[51][3],8
+sc-caller-guards-20261011/after.csv,0,json,small_rows[51][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[51][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[52].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[52][0],num_to_str
+sc-caller-guards-20261011/after.csv,0,json,small_rows[52][1],local_array
+sc-caller-guards-20261011/after.csv,0,json,small_rows[52][2],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[52][3],16
+sc-caller-guards-20261011/after.csv,0,json,small_rows[52][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[52][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[53].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[53][0],num_to_str
+sc-caller-guards-20261011/after.csv,0,json,small_rows[53][1],local_array
+sc-caller-guards-20261011/after.csv,0,json,small_rows[53][2],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[53][3],22
+sc-caller-guards-20261011/after.csv,0,json,small_rows[53][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[53][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[54].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[54][0],num_to_str
+sc-caller-guards-20261011/after.csv,0,json,small_rows[54][1],local_array
+sc-caller-guards-20261011/after.csv,0,json,small_rows[54][2],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[54][3],24
+sc-caller-guards-20261011/after.csv,0,json,small_rows[54][4],2
+sc-caller-guards-20261011/after.csv,0,json,small_rows[54][5],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[55].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[55][0],num_to_str
+sc-caller-guards-20261011/after.csv,0,json,small_rows[55][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[55][2],14
+sc-caller-guards-20261011/after.csv,0,json,small_rows[55][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[55][4],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[55][5],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[56].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[56][0],num_to_str
+sc-caller-guards-20261011/after.csv,0,json,small_rows[56][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[56][2],41
+sc-caller-guards-20261011/after.csv,0,json,small_rows[56][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[56][4],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[56][5],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[57].length,6
+sc-caller-guards-20261011/after.csv,0,json,small_rows[57][0],num_to_str
+sc-caller-guards-20261011/after.csv,0,json,small_rows[57][1],store
+sc-caller-guards-20261011/after.csv,0,json,small_rows[57][2],63
+sc-caller-guards-20261011/after.csv,0,json,small_rows[57][3],0
+sc-caller-guards-20261011/after.csv,0,json,small_rows[57][4],1
+sc-caller-guards-20261011/after.csv,0,json,small_rows[57][5],0
+sc-caller-guards-20261011/static-tests.log,23,observation,text,"Typed lowering, permitted target selection, unpermitted/open refusals: pass"
+sc-caller-guards-20261011/static-tests.log,24,observation,text,"Read-only discovery, both select targets, prototype, callers, updates, open parameter: pass"
+sc-caller-guards-20261011/static-tests.log,25,observation,text,Field initializers/stores/arguments retained; distinct fields/objects separated; mutable selection refused: pass
+sc-caller-guards-20261011/static-tests.log,26,observation,text,"Actual argument/return effects preserve paired keys, probes and targets through private wrappers: pass"
+sc-caller-guards-20261011/static-tests.log,27,observation,text,Mixed/externally writable key destinations stay open; private nonescaping key slots include every stored key: pass
+sc-caller-guards-20261011/static-tests.log,28,observation,text,Constant descriptor projections preserve paired tracepoints/probes; mutable descriptors stay open: pass
+sc-caller-guards-20261011/static-tests.log,29,observation,text,Mutable callback initializers/stores remain paired to actual objects; binding stays open: pass
+sc-caller-guards-20261011/static-tests.log,30,observation,text,Initialized key/value reads stay paired; key stores and unknown public inputs remain open: pass
+sc-caller-guards-20261011/static-tests.log,31,observation,text,Registration descriptor/object reads retain paired probes and residual writes; all mutable sets stay open: pass
+sc-caller-guards-20261011/static-tests.log,32,observation,text,Static update uses copied source field effects; unknown writers remain open: pass
+sc-caller-guards-20261011/static-tests.log,33,observation,text,Nested record/union initializer leaves and nested source stores retained: pass
+sc-caller-guards-20261011/build-context.json,0,json,head,1d0dc1e6ee8c3796e5183069dff5eef85498eea4
+sc-caller-guards-20261011/build-context.json,0,json,compiler,"Ubuntu clang version 18.1.3 (1ubuntu1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin
+"
+sc-caller-guards-20261011/build-context.json,0,json,native_btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-caller-guards-20261011/build-context.json,0,json,source_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+sc-caller-guards-20261011/build-context.json,0,json,guest,false
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/pass.cpp,d97db74bb452c2d93d7ae58d5b48e141956be21e703402346eea915b645a3fae
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../btf_image.h,def6d09f564d65de134bff72b518b6e529f62f43be3824445a48aa0eaaf6f873
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.kernel/tools/lib/bpf/btf.h,15962b245b5bbcd7d4074715c1a7bf23c09e22c219584827b5f99e74f5120184
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.kernel/tools/lib/bpf/libbpf_common.h,d58d7044c3e30f322614da76e3832c5b31e61469d31c29c53ee8abf736664414
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.kernel/tools/lib/bpf/libbpf_version.h,789b020145ae794421f9273520fcb754983794c3ab6f2a1ab7006a8a9be3b920
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.kernel/tools/lib/bpf/libbpf.h,b5f6cd4a2c7d046210c137a384a06257012fcdaec05eae468700e1df7eea8c0b
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.kernel/tools/lib/bpf/libbpf_legacy.h,7c728386dee398a1f520c1c7d03eb2d0fa6b8c0a09900127a651d43d385f4522
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../btf_image_types.h,f91bb30dcb2cecf89af75afd2c98e81ec1601093236c2cb841904a7803ad9895
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/binding.h,405f4b21415f43b326a856e59fcff45bf54caa6b80015caf2858f0c63f51c97c
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/asm_memory_effects.h,a6eb1c9e5383b283112b9573337b31843fc5ad4a1e8fe546d8334a30ff138715
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/asm_control_effects.h,6e27e642d543f9799687feba237e4fa2d37910d43688ddb98a156d1086a072db
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/../plan/asm_object_assembler.h,83f4a20de90ffef08768655a66f297a606a2aaa8c8d7c8dabd6743f37d9b6058
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/../plan/asm_lifter.h,28792666dda702cefc3286637f90b37326e344e6e2b540742d559f82f6f5e6c0
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/../plan/../idioms/x86_locked_effects.h,81728e7671742b0ccc66fd9f43104bd45cc1918a782a1efb2db8ed63053bcb4f
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/../plan/../idioms/x86_local_effects.h,7b4f55576c94814650daa33af7b0409534f0dfea70039286fa8197fc3466ec54
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/../plan/../idioms/../plan/koperation_binding.h,4f62bb8e6cd043900f92d50be54b96818901a265952f54bab4694854e727c9fe
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/../plan/../idioms/../plan/koperation_emitter.h,ef0a56d51735067fde6a6909d39f99ef4f0a1144f7f51adf0f8b7653c5431116
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/../plan/../idioms/../plan/koperation_result.h,a23fd7b6582de30f6d3a9f9faf39b8f4160f612bbb26992b4b3f209492c481e3
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/../plan/../idioms/percpu_effects.h,5a9ba5fd71f92e02d43e35c77e89a69b039c146beb51af34ee12b3b660e17eb9
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/../plan/../idioms/percpu_address.h,31de94101898c789c1b3e2a8c95ddec4c81100a4950a27ea57addd7c3a0ea3c1
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/../plan/../idioms/percpu_selection.h,0e614170a33eba46918a7fc1189ecd62dba0bf221f3cdd40f1431f16bdb61c78
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/../plan/../idioms/wide_divide.h,3fdf96b802f4ea347ca2245c4b07489775a1d0572f16935569da6065708bc99c
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/../plan/asm_immediate_constraints.h,b30d8e459d905a7d05a33889b56fafe93c866af9f5ddcf89726211f4a53ca02f
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/../plan/asm_sections.h,7e1beb51c5e5b2a103c0c8445cf057691d9692c8315255e08f900f05f3e2b1bd
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/../plan/asm_object.h,b2418adf49678ad47a427cd40980d8d63b049d0343f2f1020fb490fd861ba3c0
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/../plan/mc_instruction_stream.h,698976531082a08cf5fabf24f1ad30a1d4a024af7e26a7cc92097ff24aa7a1b2
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/../plan/asm_inline_constraints.h,c68d41eac3da90eea069947965df96f50d0a2c5eb9b3217f1633b45ca08141c9
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/../plan/asm_function_lifter.h,3cb90ad0ef33c2ed86cea414aa8fd902746bb730cf22df9c256a892924af1de5
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/../plan/asm_vector_state.h,6de41cd7802da69b26ea2c7de4497c249f156e0a77364d5f10cbb88ada4a7628
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/../plan/koperation_binding.h,4f62bb8e6cd043900f92d50be54b96818901a265952f54bab4694854e727c9fe
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/../plan/koperation_emitter.h,ef0a56d51735067fde6a6909d39f99ef4f0a1144f7f51adf0f8b7653c5431116
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/../plan/asm_private_frames.h,7c3902ceda5c06fdac5a9a55839de6caa83cc445db167693fe20c45456b0fa35
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/asm_body_calls.h,a6c48b5cec05bb79d6e48fd7a2f27bc40f288903e4d984422d3d843cef7aafca
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../plan/koperation_result.h,a23fd7b6582de30f6d3a9f9faf39b8f4160f612bbb26992b4b3f209492c481e3
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../idioms/percpu_current_offset.h,2bce7992994f3401807d5d05d1d29f5d8b73adea4795d57d539ea1c473846db9
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../idioms/../plan/asm_lifter.h,28792666dda702cefc3286637f90b37326e344e6e2b540742d559f82f6f5e6c0
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../idioms/percpu_selection.h,0e614170a33eba46918a7fc1189ecd62dba0bf221f3cdd40f1431f16bdb61c78
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../idioms/percpu_store_footprint.h,bed07a380cd5975a83514ea659f134cac83ea0d52a87867dcda9b4cdf0c93ff2
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../idioms/../plan/koperation_result.h,a23fd7b6582de30f6d3a9f9faf39b8f4160f612bbb26992b4b3f209492c481e3
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../idioms/../btf_image.h,def6d09f564d65de134bff72b518b6e529f62f43be3824445a48aa0eaaf6f873
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../idioms/percpu_area_types.h,8822469bec61e48891cf3285a88ca2c5b9f49045bd9a0f2e0bfdaa948b856466
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../component_link/parameter_debug.h,3e6fef16d9f08416685bb1dea9c10e740049ec3422f72c8a8b3e11aa34cda337
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../component_link/promoted_pointer_debug.h,2237e5824d5a8035207e1512711680ea16260ae0a2db62bd0a9e5839a6cc6418
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../component_link/unit_types.h,e1146d4a2765a02617545bcffcd7014b1b592edc05a43c0bb6ae2b96200f97f1
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../debug_linkage.h,8bae43e57f15bdae0917e77f7d4ef2105c0cf3421e30cf40c37826291f8de722
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../btf_storage_types.h,4e7c8419113c5602406143047f52a1722b590faa083a706e90700178e8caa4d6
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/indirect_calls.h,bfba9e5b84fb6c529a69a5dc3e360ac5d5990364bc1b975f1817a93eb7be2780
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/specialize.h,ef706faa1c52f18266eea2e9167b936158fe71487bd1a402ad951a549a7a3c5f
+sc-caller-guards-20261011/build-context.json,0,json,product_dependencies.tools/componentizer/static_calls/../indirect_calls/lower.h,8708b41649deccb95f69486eeefed7809e314bf0637fb458ca244cab24281c7c
+sc-caller-guards-20261011/indirect-final-tests.log,1,observation,text,"MC callback memory effects: scalar and bit-string footprints, per-CPU operands, changed/indexed refusals and existing controls pass"
+sc-caller-guards-20261011/indirect-final-tests.log,41,observation,text,Native fixed-array elements and first flexible-tail element identify containers; bounds and nominal identity remain separate: pass
+sc-caller-guards-20261011/indirect-final-tests.log,43,observation,text,object_types expected=16 same=16 frozen=16 seeded=16 seedless=0 different=0 erased=0 nullable=0 links=88 loaded=88 mismatched=0
+sc-caller-guards-20261011/indirect-final-tests.log,43,field,expected,16
+sc-caller-guards-20261011/indirect-final-tests.log,43,field,same,16
+sc-caller-guards-20261011/indirect-final-tests.log,43,field,frozen,16
+sc-caller-guards-20261011/indirect-final-tests.log,43,field,seeded,16
+sc-caller-guards-20261011/indirect-final-tests.log,43,field,seedless,0
+sc-caller-guards-20261011/indirect-final-tests.log,43,field,different,0
+sc-caller-guards-20261011/indirect-final-tests.log,43,field,erased,0
+sc-caller-guards-20261011/indirect-final-tests.log,43,field,nullable,0
+sc-caller-guards-20261011/indirect-final-tests.log,43,field,links,88
+sc-caller-guards-20261011/indirect-final-tests.log,43,field,loaded,88
+sc-caller-guards-20261011/indirect-final-tests.log,43,field,mismatched,0
+sc-caller-guards-20261011/indirect-final-tests.log,60,observation,text,record_instance_wrap_controls unbounded=0 unbounded_scope=0 inbounds_unbounded=0 narrow_data=1 power_data=1 power_callback_data=0 power_callback_scope=1 wrapped_callback_data=0 wrapped_callback_scope=1
+sc-caller-guards-20261011/indirect-final-tests.log,60,field,unbounded,0
+sc-caller-guards-20261011/indirect-final-tests.log,60,field,unbounded_scope,0
+sc-caller-guards-20261011/indirect-final-tests.log,60,field,inbounds_unbounded,0
+sc-caller-guards-20261011/indirect-final-tests.log,60,field,narrow_data,1
+sc-caller-guards-20261011/indirect-final-tests.log,60,field,power_data,1
+sc-caller-guards-20261011/indirect-final-tests.log,60,field,power_callback_data,0
+sc-caller-guards-20261011/indirect-final-tests.log,60,field,power_callback_scope,1
+sc-caller-guards-20261011/indirect-final-tests.log,60,field,wrapped_callback_data,0
+sc-caller-guards-20261011/indirect-final-tests.log,60,field,wrapped_callback_scope,1
+sc-caller-guards-20261011/indirect-final-tests.log,61,observation,text,identity_phi_container_effects_and_refusals=pass
+sc-caller-guards-20261011/indirect-final-tests.log,61,field,identity_phi_container_effects_and_refusals,pass
+sc-caller-guards-20261011/indirect-final-tests.log,62,observation,text,indexed_record_field_effects_code_transport_and_refusals=pass
+sc-caller-guards-20261011/indirect-final-tests.log,62,field,indexed_record_field_effects_code_transport_and_refusals,pass
+sc-caller-guards-20261011/indirect-final-tests.log,63,observation,text,native_array_member_fields_code_transport_and_refusals=pass
+sc-caller-guards-20261011/indirect-final-tests.log,63,field,native_array_member_fields_code_transport_and_refusals,pass
+sc-caller-guards-20261011/indirect-final-tests.log,65,observation,text,phi_edge_span_refusals_and_write_overlays=pass
+sc-caller-guards-20261011/indirect-final-tests.log,65,field,phi_edge_span_refusals_and_write_overlays,pass
+sc-caller-guards-20261011/indirect-final-tests.log,67,observation,text,nested_phi_intermediate_overlays_refusals=pass
+sc-caller-guards-20261011/indirect-final-tests.log,67,field,nested_phi_intermediate_overlays_refusals,pass
+sc-caller-guards-20261011/indirect-final-tests.log,69,observation,text,known_caller_storage_survives_exports_and_address_taken_open_inputs=pass
+sc-caller-guards-20261011/indirect-final-tests.log,69,field,known_caller_storage_survives_exports_and_address_taken_open_inputs,pass
+sc-caller-guards-20261011/indirect-final-tests.log,74,observation,text,Lazy source definitions retain missing producer effects until their bodies are materialized: pass
+sc-caller-guards-20261011/indirect-final-tests.log,75,observation,text,"Complete duplicate callback record graphs match across IDs and repeated arguments; changed fields, names, anonymous roots, qualifiers and declaration tags refuse: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,76,observation,text,"Descriptor stores retain all 10 bytes: data span excludes callback effects; short, crossing and callback-overlay spans keep writes; source attributes retained: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,77,observation,text,"Acyclic PHI path facts and checked allocation sizes bound native flexible tails; callback/erased overlays, overruns, missing contracts, malformed tails and cyclic predicates stay protected: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,78,observation,text,"Anonymous zero-offset records retain actual native fields; shifted, ambiguous and changed-stride projections remain unresolved: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,79,observation,text,Frozen poison pointers and address bits retain open callable/key/object sets and storage obligations; defined selectors and actuals retain finite targets: pass
+sc-caller-guards-20261011/indirect-final-tests.log,80,observation,text,Indexed addresses retain code transport through GEP/select/freeze/PHI; unmarked native storage stays data; pointer types unchanged: pass
+sc-caller-guards-20261011/indirect-final-tests.log,81,observation,text,"Integer-derived addresses retain code transport through arithmetic, merges and width changes; clean spans stay data without pointer recovery: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,82,observation,text,"Stored SSA functions survive pointer/integer selects, freeze, width changes, tags and seeded cycles; data-only cycles and address selections stay data: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,83,observation,text,"Exact escaped scalar callbacks retain typed stores and atomic writers; partial writes, overruns, weak definitions and unresolved producers stay open: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,84,observation,text,"Lowered CPU writes use the execution descriptor and native source span; callback arithmetic, erased code, overruns, wrong widths/images and missing footprints stay unresolved: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,85,observation,text,"Selected per-CPU area spans recover original source effects; callbacks, crossing spans, wrong images/mappings, erased code and native overlays refuse; result pointers stay untyped: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,86,observation,text,"Area effects retain original source spans through all three producers; destination authority stays on the root, callback/erased values and absent, shifted, overrun or incomplete source mappings stay unresolved: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,87,observation,text,"Mixed inaccessible writes retain source reads; both prefetch intents are non-writers; ordinary, argument, global and bundled writes remain: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,88,observation,text,"Native SysV varargs descriptor extents retain callback overlays, reads and overruns; unsupported source ABIs remain open; intrinsics/attributes preserved: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,89,observation,text,"Complete duplicate native records retain all initializer/store/partial-write producers; prototype, qualifier, offset and name differences stay separate: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,90,observation,text,"Private addresses selected by bounded load/readonly observers stay confined; foreign storage, writes, capture, overruns, code views and advancing cycles stay unresolved: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,91,observation,text,"Native stack storage effects stop at pointer members; full call identities, code/data distinctions, partial callback writes and allocation bounds retained: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,92,observation,text,"Ambiguous native SSA declarations constrain all memory views without selecting callees; code uses, overlays, overruns and dominance retained: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,93,observation,text,Ambiguous native SSA writes retain unknown values on every callback field without selecting callees: pass
+sc-caller-guards-20261011/indirect-final-tests.log,94,observation,text,"Exact code transport retains all native field alternatives; crossing, undominated and incomplete views keep whole storage open: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,95,observation,text,"Selected source containers cover only the selected span; incoming overlays, smaller parents, NULL/unknown, erased code, extent and dominance refusals retained: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,96,observation,text,"Erased PHI source containers constrain only effects; missing/late anchors, overlays, overruns, unknown inputs and erased code refuse: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,97,observation,text,"Wrapped data-only records retain all native views, complete access widths, erased code and field identity refusals: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,98,observation,text,"Native containing records retain unknown callback writes before/after a child; ambiguous, smaller, non-dominating parents and overruns refused without partial effects: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,99,observation,text,"Aggregate callback copies preserve both containing domains; full zero clears publish NULL for every prototype overlay, partial/nonzero/overrunning clears publish nothing: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,100,observation,text,"Erased addresses retain unknown effects on complete dominating native views; containing callback overlays preserved, conflicting/missing/non-dominating views and overruns refused: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,101,observation,text,"Unknown code bits retain their bounded native storage field without a guessed prototype or binding; callback overlays preserved, overruns and unknown addresses refused: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,102,observation,text,"Single MC/ELF direct CALL delegates to a complete zero-argument BTF body; stores and opaque effects retained; frame, stack-input, mixed/literal/offset, bundle, argument, missing-body and missing-prototype refusals: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,103,observation,text,Closed private pointer inputs preserve every actual native parent's callback overlays and formal declarations; unknown/cyclic/external inputs remain open: pass
+sc-caller-guards-20261011/indirect-final-tests.log,104,observation,text,"Common native child merges preserve every incoming parent's constant/bounded data spans and callback overlays; merged declarations, overruns and partial code writes remain protected: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,105,observation,text,"Decoded MC writes retain unknown values on every native callback span; multiple operands, union overlays and read effects preserved, mixed overruns/changed addresses remain global: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,106,observation,text,"Bounded partial stores retain unknown producers on every native callback overlay; unrelated ops remain independent, overruns and erased inputs remain global: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,107,observation,text,"Ambiguous native record allocations exclude effects only across every matching source view; callback/erased slots, fragments, physical drift, multiple objects and overruns remain unknown: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,108,observation,text,Native first-member container declarations retain enclosing data spans and callback overlays; unrelated records and overruns refused: pass
+sc-caller-guards-20261011/indirect-final-tests.log,109,observation,text,Union code stores use the unique overlapping native callback field; data spans check every applicable parent; ambiguous/incompatible/non-dominating/unembedded views refused: pass
+sc-caller-guards-20261011/indirect-final-tests.log,110,observation,text,Containing native source views combine only at exact embedded offsets; constant/bounded spans preserve callbacks and refuse unrelated views/overruns: pass
+sc-caller-guards-20261011/indirect-final-tests.log,111,observation,text,"Complete native bitfield storage retains per-CPU data/callback spans; overlapping bits/code, narrow integers and pointer/byte-array replacements refused: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,112,observation,text,"Nominal pointer merges, seeded pointer-load loops, unknown/NULL, changed-record and conflicting-view refusals: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,113,observation,text,Erased-pointer source cast recovers its field without object authority; conflicting views and unanchored duplicate nominal records refused: pass
+sc-caller-guards-20261011/indirect-final-tests.log,114,observation,text,Definition source contract without native FUNC recovered; reduced specialization retains source contract; changed IR ABI refused: pass
+sc-caller-guards-20261011/indirect-final-tests.log,115,observation,text,"Array/nested data spans and memory intrinsics distinguished; crossing, union callback and unknown-source effects retained: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,116,observation,text,"Bounded variable GEP spans avoid callback slots; crossing, partial code, negative, overrun, unbounded and erased-root accesses refused: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,117,observation,text,"Complete callback slots copied through nested records and arrays; partial slots, union views, incompatible prototypes and erased sources refused: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,118,observation,text,"MC memory operands retain callback reads/writes, actual widths and source identities; native data/per-CPU spans excluded without changing assembly: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,119,observation,text,"Complete zeroed callback slots produce NULL; arrays/nested records resolved, partial/nonzero/unknown/erased/overrun clears leave no partial producer: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,120,observation,text,Named register reads/writes have no addressable callback effect; instructions and conservative LLVM attributes retained: pass
+sc-caller-guards-20261011/indirect-final-tests.log,121,observation,text,"Complete native stack declarations recover scalar and unnamed record storage; callbacks retained, fragments/size drift/multiple/dynamic/conflicting/erased objects refused: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,122,observation,text,"Private address parameters retain every actual object/span; mixed, unknown, public, address-taken, recursive and crossing flows stay unresolved; callback fields retained: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,123,observation,text,Seeded native record strides preserve nominal types; changed and byte strides refused; erased callee/store slots retain code effects without guessed prototypes: pass
+sc-caller-guards-20261011/indirect-final-tests.log,124,observation,text,Local callback/key merge backedges retain all finite inputs; undefined seeds and mutable memory remain unresolved: pass
+sc-caller-guards-20261011/indirect-final-tests.log,125,observation,text,Indexed aggregate fields retain native BTF identity; layout-only producer guesses and changed physical storage refused: pass
+sc-caller-guards-20261011/indirect-final-tests.log,127,observation,text,native_array_member_source_index_bounds_and_adjacent_callbacks=pass
+sc-caller-guards-20261011/indirect-final-tests.log,127,field,native_array_member_source_index_bounds_and_adjacent_callbacks,pass
+sc-caller-guards-20261011/indirect-final-tests.log,128,observation,text,native_array_member_signed_index_extension_and_source_guards=pass
+sc-caller-guards-20261011/indirect-final-tests.log,128,field,native_array_member_signed_index_extension_and_source_guards,pass
+sc-caller-guards-20261011/indirect-final-tests.log,129,observation,text,Private caller path control failed: feasible callback overlay direct=1 joined=1
+sc-caller-guards-20261011/indirect-final-tests.log,129,field,direct,1
+sc-caller-guards-20261011/indirect-final-tests.log,129,field,joined,1
+sc-caller-guards-20261011/indirect-final-tests.log,130,observation,text,"basing retains native fields and spans; unknown selectors, changed GS loads, non-CPU templates and code/crossing spans refused: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,131,observation,text,"Closed private scalar inputs and guarded unit induction retain bounded native effects; public, address-taken, unknown inputs, endpoint seeds, skipped endpoints and callback crossings refused: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,132,observation,text,"Unused mixed operands retain complete output spills: data/decoded NOP accepted; callbacks, overruns, missing widths, operand references and implicit memory remain protected; IR unchanged: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,133,observation,text,"Wrapped erased stores and assembly outputs retain native callback formals, literal code values and instruction displacements: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,134,observation,text,"Finite native pointer fields retain only common pointees; possibly poison frozen selectors, mixed/unaligned/scalar/unknown/overrun fields and seedless cycles refuse: pass"
+sc-caller-guards-20261011/indirect-final-tests.log,144,observation,text,"subprocess.CalledProcessError: Command '['/tmp/sc-caller-guards-work/indirect-final-tests/object-types', '/tmp/sc-caller-guards-work/indirect-final-tests/fixture.bc', '/tmp/sc-caller-guards-work/indirect-final-tests/fixture.o']' returned non-zero exit status 1."
+sc-caller-guards-20261011/controls-stale-input-failed.log,1,observation,text,"MC callback memory effects: scalar and bit-string footprints, per-CPU operands, changed/indexed refusals and existing controls pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,41,observation,text,Native fixed-array elements and first flexible-tail element identify containers; bounds and nominal identity remain separate: pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,43,observation,text,object_types expected=16 same=16 frozen=16 seeded=16 seedless=0 different=0 erased=0 nullable=0 links=88 loaded=88 mismatched=0
+sc-caller-guards-20261011/controls-stale-input-failed.log,43,field,expected,16
+sc-caller-guards-20261011/controls-stale-input-failed.log,43,field,same,16
+sc-caller-guards-20261011/controls-stale-input-failed.log,43,field,frozen,16
+sc-caller-guards-20261011/controls-stale-input-failed.log,43,field,seeded,16
+sc-caller-guards-20261011/controls-stale-input-failed.log,43,field,seedless,0
+sc-caller-guards-20261011/controls-stale-input-failed.log,43,field,different,0
+sc-caller-guards-20261011/controls-stale-input-failed.log,43,field,erased,0
+sc-caller-guards-20261011/controls-stale-input-failed.log,43,field,nullable,0
+sc-caller-guards-20261011/controls-stale-input-failed.log,43,field,links,88
+sc-caller-guards-20261011/controls-stale-input-failed.log,43,field,loaded,88
+sc-caller-guards-20261011/controls-stale-input-failed.log,43,field,mismatched,0
+sc-caller-guards-20261011/controls-stale-input-failed.log,60,observation,text,record_instance_wrap_controls unbounded=0 unbounded_scope=0 inbounds_unbounded=0 narrow_data=1 power_data=1 power_callback_data=0 power_callback_scope=1 wrapped_callback_data=0 wrapped_callback_scope=1
+sc-caller-guards-20261011/controls-stale-input-failed.log,60,field,unbounded,0
+sc-caller-guards-20261011/controls-stale-input-failed.log,60,field,unbounded_scope,0
+sc-caller-guards-20261011/controls-stale-input-failed.log,60,field,inbounds_unbounded,0
+sc-caller-guards-20261011/controls-stale-input-failed.log,60,field,narrow_data,1
+sc-caller-guards-20261011/controls-stale-input-failed.log,60,field,power_data,1
+sc-caller-guards-20261011/controls-stale-input-failed.log,60,field,power_callback_data,0
+sc-caller-guards-20261011/controls-stale-input-failed.log,60,field,power_callback_scope,1
+sc-caller-guards-20261011/controls-stale-input-failed.log,60,field,wrapped_callback_data,0
+sc-caller-guards-20261011/controls-stale-input-failed.log,60,field,wrapped_callback_scope,1
+sc-caller-guards-20261011/controls-stale-input-failed.log,61,observation,text,identity_phi_container_effects_and_refusals=pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,61,field,identity_phi_container_effects_and_refusals,pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,62,observation,text,indexed_record_field_effects_code_transport_and_refusals=pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,62,field,indexed_record_field_effects_code_transport_and_refusals,pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,63,observation,text,native_array_member_fields_code_transport_and_refusals=pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,63,field,native_array_member_fields_code_transport_and_refusals,pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,65,observation,text,phi_edge_span_refusals_and_write_overlays=pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,65,field,phi_edge_span_refusals_and_write_overlays,pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,67,observation,text,nested_phi_intermediate_overlays_refusals=pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,67,field,nested_phi_intermediate_overlays_refusals,pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,69,observation,text,known_caller_storage_survives_exports_and_address_taken_open_inputs=pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,69,field,known_caller_storage_survives_exports_and_address_taken_open_inputs,pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,74,observation,text,Lazy source definitions retain missing producer effects until their bodies are materialized: pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,75,observation,text,"Complete duplicate callback record graphs match across IDs and repeated arguments; changed fields, names, anonymous roots, qualifiers and declaration tags refuse: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,76,observation,text,"Descriptor stores retain all 10 bytes: data span excludes callback effects; short, crossing and callback-overlay spans keep writes; source attributes retained: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,77,observation,text,"Acyclic PHI path facts and checked allocation sizes bound native flexible tails; callback/erased overlays, overruns, missing contracts, malformed tails and cyclic predicates stay protected: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,78,observation,text,"Anonymous zero-offset records retain actual native fields; shifted, ambiguous and changed-stride projections remain unresolved: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,79,observation,text,Frozen poison pointers and address bits retain open callable/key/object sets and storage obligations; defined selectors and actuals retain finite targets: pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,80,observation,text,Indexed addresses retain code transport through GEP/select/freeze/PHI; unmarked native storage stays data; pointer types unchanged: pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,81,observation,text,"Integer-derived addresses retain code transport through arithmetic, merges and width changes; clean spans stay data without pointer recovery: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,82,observation,text,"Stored SSA functions survive pointer/integer selects, freeze, width changes, tags and seeded cycles; data-only cycles and address selections stay data: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,83,observation,text,"Exact escaped scalar callbacks retain typed stores and atomic writers; partial writes, overruns, weak definitions and unresolved producers stay open: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,84,observation,text,"Lowered CPU writes use the execution descriptor and native source span; callback arithmetic, erased code, overruns, wrong widths/images and missing footprints stay unresolved: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,85,observation,text,"Selected per-CPU area spans recover original source effects; callbacks, crossing spans, wrong images/mappings, erased code and native overlays refuse; result pointers stay untyped: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,86,observation,text,"Area effects retain original source spans through all three producers; destination authority stays on the root, callback/erased values and absent, shifted, overrun or incomplete source mappings stay unresolved: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,87,observation,text,"Mixed inaccessible writes retain source reads; both prefetch intents are non-writers; ordinary, argument, global and bundled writes remain: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,88,observation,text,"Native SysV varargs descriptor extents retain callback overlays, reads and overruns; unsupported source ABIs remain open; intrinsics/attributes preserved: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,89,observation,text,"Complete duplicate native records retain all initializer/store/partial-write producers; prototype, qualifier, offset and name differences stay separate: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,90,observation,text,"Private addresses selected by bounded load/readonly observers stay confined; foreign storage, writes, capture, overruns, code views and advancing cycles stay unresolved: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,91,observation,text,"Native stack storage effects stop at pointer members; full call identities, code/data distinctions, partial callback writes and allocation bounds retained: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,92,observation,text,"Ambiguous native SSA declarations constrain all memory views without selecting callees; code uses, overlays, overruns and dominance retained: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,93,observation,text,Ambiguous native SSA writes retain unknown values on every callback field without selecting callees: pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,94,observation,text,"Exact code transport retains all native field alternatives; crossing, undominated and incomplete views keep whole storage open: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,95,observation,text,"Selected source containers cover only the selected span; incoming overlays, smaller parents, NULL/unknown, erased code, extent and dominance refusals retained: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,96,observation,text,"Erased PHI source containers constrain only effects; missing/late anchors, overlays, overruns, unknown inputs and erased code refuse: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,97,observation,text,"Wrapped data-only records retain all native views, complete access widths, erased code and field identity refusals: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,98,observation,text,"Native containing records retain unknown callback writes before/after a child; ambiguous, smaller, non-dominating parents and overruns refused without partial effects: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,99,observation,text,"Aggregate callback copies preserve both containing domains; full zero clears publish NULL for every prototype overlay, partial/nonzero/overrunning clears publish nothing: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,100,observation,text,"Erased addresses retain unknown effects on complete dominating native views; containing callback overlays preserved, conflicting/missing/non-dominating views and overruns refused: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,101,observation,text,"Unknown code bits retain their bounded native storage field without a guessed prototype or binding; callback overlays preserved, overruns and unknown addresses refused: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,102,observation,text,"Single MC/ELF direct CALL delegates to a complete zero-argument BTF body; stores and opaque effects retained; frame, stack-input, mixed/literal/offset, bundle, argument, missing-body and missing-prototype refusals: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,103,observation,text,Closed private pointer inputs preserve every actual native parent's callback overlays and formal declarations; unknown/cyclic/external inputs remain open: pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,104,observation,text,"Common native child merges preserve every incoming parent's constant/bounded data spans and callback overlays; merged declarations, overruns and partial code writes remain protected: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,105,observation,text,"Decoded MC writes retain unknown values on every native callback span; multiple operands, union overlays and read effects preserved, mixed overruns/changed addresses remain global: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,106,observation,text,"Bounded partial stores retain unknown producers on every native callback overlay; unrelated ops remain independent, overruns and erased inputs remain global: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,107,observation,text,"Ambiguous native record allocations exclude effects only across every matching source view; callback/erased slots, fragments, physical drift, multiple objects and overruns remain unknown: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,108,observation,text,Native first-member container declarations retain enclosing data spans and callback overlays; unrelated records and overruns refused: pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,109,observation,text,Union code stores use the unique overlapping native callback field; data spans check every applicable parent; ambiguous/incompatible/non-dominating/unembedded views refused: pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,110,observation,text,Containing native source views combine only at exact embedded offsets; constant/bounded spans preserve callbacks and refuse unrelated views/overruns: pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,111,observation,text,"Complete native bitfield storage retains per-CPU data/callback spans; overlapping bits/code, narrow integers and pointer/byte-array replacements refused: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,112,observation,text,"Nominal pointer merges, seeded pointer-load loops, unknown/NULL, changed-record and conflicting-view refusals: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,113,observation,text,Erased-pointer source cast recovers its field without object authority; conflicting views and unanchored duplicate nominal records refused: pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,114,observation,text,Definition source contract without native FUNC recovered; reduced specialization retains source contract; changed IR ABI refused: pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,115,observation,text,"Array/nested data spans and memory intrinsics distinguished; crossing, union callback and unknown-source effects retained: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,116,observation,text,"Bounded variable GEP spans avoid callback slots; crossing, partial code, negative, overrun, unbounded and erased-root accesses refused: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,117,observation,text,"Complete callback slots copied through nested records and arrays; partial slots, union views, incompatible prototypes and erased sources refused: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,118,observation,text,"MC memory operands retain callback reads/writes, actual widths and source identities; native data/per-CPU spans excluded without changing assembly: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,119,observation,text,"Complete zeroed callback slots produce NULL; arrays/nested records resolved, partial/nonzero/unknown/erased/overrun clears leave no partial producer: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,120,observation,text,Named register reads/writes have no addressable callback effect; instructions and conservative LLVM attributes retained: pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,121,observation,text,"Complete native stack declarations recover scalar and unnamed record storage; callbacks retained, fragments/size drift/multiple/dynamic/conflicting/erased objects refused: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,122,observation,text,"Private address parameters retain every actual object/span; mixed, unknown, public, address-taken, recursive and crossing flows stay unresolved; callback fields retained: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,123,observation,text,Seeded native record strides preserve nominal types; changed and byte strides refused; erased callee/store slots retain code effects without guessed prototypes: pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,124,observation,text,Local callback/key merge backedges retain all finite inputs; undefined seeds and mutable memory remain unresolved: pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,125,observation,text,Indexed aggregate fields retain native BTF identity; layout-only producer guesses and changed physical storage refused: pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,127,observation,text,native_array_member_source_index_bounds_and_adjacent_callbacks=pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,127,field,native_array_member_source_index_bounds_and_adjacent_callbacks,pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,128,observation,text,native_array_member_signed_index_extension_and_source_guards=pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,128,field,native_array_member_signed_index_extension_and_source_guards,pass
+sc-caller-guards-20261011/controls-stale-input-failed.log,129,observation,text,Private caller path control failed: unknown small input direct=1 joined=1
+sc-caller-guards-20261011/controls-stale-input-failed.log,129,field,direct,1
+sc-caller-guards-20261011/controls-stale-input-failed.log,129,field,joined,1
+sc-caller-guards-20261011/controls-stale-input-failed.log,130,observation,text,"basing retains native fields and spans; unknown selectors, changed GS loads, non-CPU templates and code/crossing spans refused: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,131,observation,text,"Closed private scalar inputs and guarded unit induction retain bounded native effects; public, address-taken, unknown inputs, endpoint seeds, skipped endpoints and callback crossings refused: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,132,observation,text,"Unused mixed operands retain complete output spills: data/decoded NOP accepted; callbacks, overruns, missing widths, operand references and implicit memory remain protected; IR unchanged: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,133,observation,text,"Wrapped erased stores and assembly outputs retain native callback formals, literal code values and instruction displacements: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,134,observation,text,"Finite native pointer fields retain only common pointees; possibly poison frozen selectors, mixed/unaligned/scalar/unknown/overrun fields and seedless cycles refuse: pass"
+sc-caller-guards-20261011/controls-stale-input-failed.log,144,observation,text,"subprocess.CalledProcessError: Command '['/tmp/sc-caller-guards-work/indirect-tests/object-types', '/tmp/sc-caller-guards-work/indirect-tests/fixture.bc', '/tmp/sc-caller-guards-work/indirect-tests/fixture.o']' returned non-zero exit status 1."
+sc-caller-guards-20261011/indirect-tests.log,1,observation,text,"MC callback memory effects: scalar and bit-string footprints, per-CPU operands, changed/indexed refusals and existing controls pass"
+sc-caller-guards-20261011/indirect-tests.log,41,observation,text,Native fixed-array elements and first flexible-tail element identify containers; bounds and nominal identity remain separate: pass
+sc-caller-guards-20261011/indirect-tests.log,43,observation,text,object_types expected=16 same=16 frozen=16 seeded=16 seedless=0 different=0 erased=0 nullable=0 links=88 loaded=88 mismatched=0
+sc-caller-guards-20261011/indirect-tests.log,43,field,expected,16
+sc-caller-guards-20261011/indirect-tests.log,43,field,same,16
+sc-caller-guards-20261011/indirect-tests.log,43,field,frozen,16
+sc-caller-guards-20261011/indirect-tests.log,43,field,seeded,16
+sc-caller-guards-20261011/indirect-tests.log,43,field,seedless,0
+sc-caller-guards-20261011/indirect-tests.log,43,field,different,0
+sc-caller-guards-20261011/indirect-tests.log,43,field,erased,0
+sc-caller-guards-20261011/indirect-tests.log,43,field,nullable,0
+sc-caller-guards-20261011/indirect-tests.log,43,field,links,88
+sc-caller-guards-20261011/indirect-tests.log,43,field,loaded,88
+sc-caller-guards-20261011/indirect-tests.log,43,field,mismatched,0
+sc-caller-guards-20261011/indirect-tests.log,60,observation,text,record_instance_wrap_controls unbounded=0 unbounded_scope=0 inbounds_unbounded=0 narrow_data=1 power_data=1 power_callback_data=0 power_callback_scope=1 wrapped_callback_data=0 wrapped_callback_scope=1
+sc-caller-guards-20261011/indirect-tests.log,60,field,unbounded,0
+sc-caller-guards-20261011/indirect-tests.log,60,field,unbounded_scope,0
+sc-caller-guards-20261011/indirect-tests.log,60,field,inbounds_unbounded,0
+sc-caller-guards-20261011/indirect-tests.log,60,field,narrow_data,1
+sc-caller-guards-20261011/indirect-tests.log,60,field,power_data,1
+sc-caller-guards-20261011/indirect-tests.log,60,field,power_callback_data,0
+sc-caller-guards-20261011/indirect-tests.log,60,field,power_callback_scope,1
+sc-caller-guards-20261011/indirect-tests.log,60,field,wrapped_callback_data,0
+sc-caller-guards-20261011/indirect-tests.log,60,field,wrapped_callback_scope,1
+sc-caller-guards-20261011/indirect-tests.log,61,observation,text,identity_phi_container_effects_and_refusals=pass
+sc-caller-guards-20261011/indirect-tests.log,61,field,identity_phi_container_effects_and_refusals,pass
+sc-caller-guards-20261011/indirect-tests.log,62,observation,text,indexed_record_field_effects_code_transport_and_refusals=pass
+sc-caller-guards-20261011/indirect-tests.log,62,field,indexed_record_field_effects_code_transport_and_refusals,pass
+sc-caller-guards-20261011/indirect-tests.log,63,observation,text,native_array_member_fields_code_transport_and_refusals=pass
+sc-caller-guards-20261011/indirect-tests.log,63,field,native_array_member_fields_code_transport_and_refusals,pass
+sc-caller-guards-20261011/indirect-tests.log,65,observation,text,phi_edge_span_refusals_and_write_overlays=pass
+sc-caller-guards-20261011/indirect-tests.log,65,field,phi_edge_span_refusals_and_write_overlays,pass
+sc-caller-guards-20261011/indirect-tests.log,67,observation,text,nested_phi_intermediate_overlays_refusals=pass
+sc-caller-guards-20261011/indirect-tests.log,67,field,nested_phi_intermediate_overlays_refusals,pass
+sc-caller-guards-20261011/indirect-tests.log,69,observation,text,known_caller_storage_survives_exports_and_address_taken_open_inputs=pass
+sc-caller-guards-20261011/indirect-tests.log,69,field,known_caller_storage_survives_exports_and_address_taken_open_inputs,pass
+sc-caller-guards-20261011/indirect-tests.log,74,observation,text,Lazy source definitions retain missing producer effects until their bodies are materialized: pass
+sc-caller-guards-20261011/indirect-tests.log,75,observation,text,"Complete duplicate callback record graphs match across IDs and repeated arguments; changed fields, names, anonymous roots, qualifiers and declaration tags refuse: pass"
+sc-caller-guards-20261011/indirect-tests.log,76,observation,text,"Descriptor stores retain all 10 bytes: data span excludes callback effects; short, crossing and callback-overlay spans keep writes; source attributes retained: pass"
+sc-caller-guards-20261011/indirect-tests.log,77,observation,text,"Acyclic PHI path facts and checked allocation sizes bound native flexible tails; callback/erased overlays, overruns, missing contracts, malformed tails and cyclic predicates stay protected: pass"
+sc-caller-guards-20261011/indirect-tests.log,78,observation,text,"Anonymous zero-offset records retain actual native fields; shifted, ambiguous and changed-stride projections remain unresolved: pass"
+sc-caller-guards-20261011/indirect-tests.log,79,observation,text,Frozen poison pointers and address bits retain open callable/key/object sets and storage obligations; defined selectors and actuals retain finite targets: pass
+sc-caller-guards-20261011/indirect-tests.log,80,observation,text,Indexed addresses retain code transport through GEP/select/freeze/PHI; unmarked native storage stays data; pointer types unchanged: pass
+sc-caller-guards-20261011/indirect-tests.log,81,observation,text,"Integer-derived addresses retain code transport through arithmetic, merges and width changes; clean spans stay data without pointer recovery: pass"
+sc-caller-guards-20261011/indirect-tests.log,82,observation,text,"Stored SSA functions survive pointer/integer selects, freeze, width changes, tags and seeded cycles; data-only cycles and address selections stay data: pass"
+sc-caller-guards-20261011/indirect-tests.log,83,observation,text,"Exact escaped scalar callbacks retain typed stores and atomic writers; partial writes, overruns, weak definitions and unresolved producers stay open: pass"
+sc-caller-guards-20261011/indirect-tests.log,84,observation,text,"Lowered CPU writes use the execution descriptor and native source span; callback arithmetic, erased code, overruns, wrong widths/images and missing footprints stay unresolved: pass"
+sc-caller-guards-20261011/indirect-tests.log,85,observation,text,"Selected per-CPU area spans recover original source effects; callbacks, crossing spans, wrong images/mappings, erased code and native overlays refuse; result pointers stay untyped: pass"
+sc-caller-guards-20261011/indirect-tests.log,86,observation,text,"Area effects retain original source spans through all three producers; destination authority stays on the root, callback/erased values and absent, shifted, overrun or incomplete source mappings stay unresolved: pass"
+sc-caller-guards-20261011/indirect-tests.log,87,observation,text,"Mixed inaccessible writes retain source reads; both prefetch intents are non-writers; ordinary, argument, global and bundled writes remain: pass"
+sc-caller-guards-20261011/indirect-tests.log,88,observation,text,"Native SysV varargs descriptor extents retain callback overlays, reads and overruns; unsupported source ABIs remain open; intrinsics/attributes preserved: pass"
+sc-caller-guards-20261011/indirect-tests.log,89,observation,text,"Complete duplicate native records retain all initializer/store/partial-write producers; prototype, qualifier, offset and name differences stay separate: pass"
+sc-caller-guards-20261011/indirect-tests.log,90,observation,text,"Private addresses selected by bounded load/readonly observers stay confined; foreign storage, writes, capture, overruns, code views and advancing cycles stay unresolved: pass"
+sc-caller-guards-20261011/indirect-tests.log,91,observation,text,"Native stack storage effects stop at pointer members; full call identities, code/data distinctions, partial callback writes and allocation bounds retained: pass"
+sc-caller-guards-20261011/indirect-tests.log,92,observation,text,"Ambiguous native SSA declarations constrain all memory views without selecting callees; code uses, overlays, overruns and dominance retained: pass"
+sc-caller-guards-20261011/indirect-tests.log,93,observation,text,Ambiguous native SSA writes retain unknown values on every callback field without selecting callees: pass
+sc-caller-guards-20261011/indirect-tests.log,94,observation,text,"Exact code transport retains all native field alternatives; crossing, undominated and incomplete views keep whole storage open: pass"
+sc-caller-guards-20261011/indirect-tests.log,95,observation,text,"Selected source containers cover only the selected span; incoming overlays, smaller parents, NULL/unknown, erased code, extent and dominance refusals retained: pass"
+sc-caller-guards-20261011/indirect-tests.log,96,observation,text,"Erased PHI source containers constrain only effects; missing/late anchors, overlays, overruns, unknown inputs and erased code refuse: pass"
+sc-caller-guards-20261011/indirect-tests.log,97,observation,text,"Wrapped data-only records retain all native views, complete access widths, erased code and field identity refusals: pass"
+sc-caller-guards-20261011/indirect-tests.log,98,observation,text,"Native containing records retain unknown callback writes before/after a child; ambiguous, smaller, non-dominating parents and overruns refused without partial effects: pass"
+sc-caller-guards-20261011/indirect-tests.log,99,observation,text,"Aggregate callback copies preserve both containing domains; full zero clears publish NULL for every prototype overlay, partial/nonzero/overrunning clears publish nothing: pass"
+sc-caller-guards-20261011/indirect-tests.log,100,observation,text,"Erased addresses retain unknown effects on complete dominating native views; containing callback overlays preserved, conflicting/missing/non-dominating views and overruns refused: pass"
+sc-caller-guards-20261011/indirect-tests.log,101,observation,text,"Unknown code bits retain their bounded native storage field without a guessed prototype or binding; callback overlays preserved, overruns and unknown addresses refused: pass"
+sc-caller-guards-20261011/indirect-tests.log,102,observation,text,"Single MC/ELF direct CALL delegates to a complete zero-argument BTF body; stores and opaque effects retained; frame, stack-input, mixed/literal/offset, bundle, argument, missing-body and missing-prototype refusals: pass"
+sc-caller-guards-20261011/indirect-tests.log,103,observation,text,Closed private pointer inputs preserve every actual native parent's callback overlays and formal declarations; unknown/cyclic/external inputs remain open: pass
+sc-caller-guards-20261011/indirect-tests.log,104,observation,text,"Common native child merges preserve every incoming parent's constant/bounded data spans and callback overlays; merged declarations, overruns and partial code writes remain protected: pass"
+sc-caller-guards-20261011/indirect-tests.log,105,observation,text,"Decoded MC writes retain unknown values on every native callback span; multiple operands, union overlays and read effects preserved, mixed overruns/changed addresses remain global: pass"
+sc-caller-guards-20261011/indirect-tests.log,106,observation,text,"Bounded partial stores retain unknown producers on every native callback overlay; unrelated ops remain independent, overruns and erased inputs remain global: pass"
+sc-caller-guards-20261011/indirect-tests.log,107,observation,text,"Ambiguous native record allocations exclude effects only across every matching source view; callback/erased slots, fragments, physical drift, multiple objects and overruns remain unknown: pass"
+sc-caller-guards-20261011/indirect-tests.log,108,observation,text,Native first-member container declarations retain enclosing data spans and callback overlays; unrelated records and overruns refused: pass
+sc-caller-guards-20261011/indirect-tests.log,109,observation,text,Union code stores use the unique overlapping native callback field; data spans check every applicable parent; ambiguous/incompatible/non-dominating/unembedded views refused: pass
+sc-caller-guards-20261011/indirect-tests.log,110,observation,text,Containing native source views combine only at exact embedded offsets; constant/bounded spans preserve callbacks and refuse unrelated views/overruns: pass
+sc-caller-guards-20261011/indirect-tests.log,111,observation,text,"Complete native bitfield storage retains per-CPU data/callback spans; overlapping bits/code, narrow integers and pointer/byte-array replacements refused: pass"
+sc-caller-guards-20261011/indirect-tests.log,112,observation,text,"Nominal pointer merges, seeded pointer-load loops, unknown/NULL, changed-record and conflicting-view refusals: pass"
+sc-caller-guards-20261011/indirect-tests.log,113,observation,text,Erased-pointer source cast recovers its field without object authority; conflicting views and unanchored duplicate nominal records refused: pass
+sc-caller-guards-20261011/indirect-tests.log,114,observation,text,Definition source contract without native FUNC recovered; reduced specialization retains source contract; changed IR ABI refused: pass
+sc-caller-guards-20261011/indirect-tests.log,115,observation,text,"Array/nested data spans and memory intrinsics distinguished; crossing, union callback and unknown-source effects retained: pass"
+sc-caller-guards-20261011/indirect-tests.log,116,observation,text,"Bounded variable GEP spans avoid callback slots; crossing, partial code, negative, overrun, unbounded and erased-root accesses refused: pass"
+sc-caller-guards-20261011/indirect-tests.log,117,observation,text,"Complete callback slots copied through nested records and arrays; partial slots, union views, incompatible prototypes and erased sources refused: pass"
+sc-caller-guards-20261011/indirect-tests.log,118,observation,text,"MC memory operands retain callback reads/writes, actual widths and source identities; native data/per-CPU spans excluded without changing assembly: pass"
+sc-caller-guards-20261011/indirect-tests.log,119,observation,text,"Complete zeroed callback slots produce NULL; arrays/nested records resolved, partial/nonzero/unknown/erased/overrun clears leave no partial producer: pass"
+sc-caller-guards-20261011/indirect-tests.log,120,observation,text,Named register reads/writes have no addressable callback effect; instructions and conservative LLVM attributes retained: pass
+sc-caller-guards-20261011/indirect-tests.log,121,observation,text,"Complete native stack declarations recover scalar and unnamed record storage; callbacks retained, fragments/size drift/multiple/dynamic/conflicting/erased objects refused: pass"
+sc-caller-guards-20261011/indirect-tests.log,122,observation,text,"Private address parameters retain every actual object/span; mixed, unknown, public, address-taken, recursive and crossing flows stay unresolved; callback fields retained: pass"
+sc-caller-guards-20261011/indirect-tests.log,123,observation,text,Seeded native record strides preserve nominal types; changed and byte strides refused; erased callee/store slots retain code effects without guessed prototypes: pass
+sc-caller-guards-20261011/indirect-tests.log,124,observation,text,Local callback/key merge backedges retain all finite inputs; undefined seeds and mutable memory remain unresolved: pass
+sc-caller-guards-20261011/indirect-tests.log,125,observation,text,Indexed aggregate fields retain native BTF identity; layout-only producer guesses and changed physical storage refused: pass
+sc-caller-guards-20261011/indirect-tests.log,127,observation,text,native_array_member_source_index_bounds_and_adjacent_callbacks=pass
+sc-caller-guards-20261011/indirect-tests.log,127,field,native_array_member_source_index_bounds_and_adjacent_callbacks,pass
+sc-caller-guards-20261011/indirect-tests.log,128,observation,text,native_array_member_signed_index_extension_and_source_guards=pass
+sc-caller-guards-20261011/indirect-tests.log,128,field,native_array_member_signed_index_extension_and_source_guards,pass
+sc-caller-guards-20261011/indirect-tests.log,129,observation,text,Private caller path control failed: unknown small input direct=1 joined=1
+sc-caller-guards-20261011/indirect-tests.log,129,field,direct,1
+sc-caller-guards-20261011/indirect-tests.log,129,field,joined,1
+sc-caller-guards-20261011/indirect-tests.log,130,observation,text,"basing retains native fields and spans; unknown selectors, changed GS loads, non-CPU templates and code/crossing spans refused: pass"
+sc-caller-guards-20261011/indirect-tests.log,131,observation,text,"Closed private scalar inputs and guarded unit induction retain bounded native effects; public, address-taken, unknown inputs, endpoint seeds, skipped endpoints and callback crossings refused: pass"
+sc-caller-guards-20261011/indirect-tests.log,132,observation,text,"Unused mixed operands retain complete output spills: data/decoded NOP accepted; callbacks, overruns, missing widths, operand references and implicit memory remain protected; IR unchanged: pass"
+sc-caller-guards-20261011/indirect-tests.log,133,observation,text,"Wrapped erased stores and assembly outputs retain native callback formals, literal code values and instruction displacements: pass"
+sc-caller-guards-20261011/indirect-tests.log,134,observation,text,"Finite native pointer fields retain only common pointees; possibly poison frozen selectors, mixed/unaligned/scalar/unknown/overrun fields and seedless cycles refuse: pass"
+sc-caller-guards-20261011/indirect-tests.log,144,observation,text,"subprocess.CalledProcessError: Command '['/tmp/sc-caller-guards-work/indirect-tests/object-types', '/tmp/sc-caller-guards-work/indirect-tests/fixture.bc', '/tmp/sc-caller-guards-work/indirect-tests/fixture.o']' returned non-zero exit status 1."
+sc-caller-guards-20261011:artifact-counts,0,json,regular_files,70
+sc-caller-guards-20261011:artifact-counts,0,json,member_bytes,2333547
+sc-caller-guards-20261011:artifact-counts,0,json,extensions..log,15
+sc-caller-guards-20261011:artifact-counts,0,json,extensions..json,2
+sc-caller-guards-20261011:artifact-counts,0,json,extensions..csv,3
+sc-caller-guards-20261011:artifact-counts,0,json,extensions..cpp,5
+sc-caller-guards-20261011:artifact-counts,0,json,extensions..d,1
+sc-caller-guards-20261011:artifact-counts,0,json,extensions..h,42
+sc-caller-guards-20261011:artifact-counts,0,json,extensions..py,2
