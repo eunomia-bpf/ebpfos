@@ -106,3 +106,10 @@ are measured. Arbitrary readers/writers, count overflow, owner death, source
 locks/RCU, automatic lowering, relative performance, general access quiescence
 and code retirement remain open. The existing migration lesson is extended;
 no product or verifier rule is added.
+
+Publication preflight rejects a concurrent V progress-row edit before staging.
+The prototype and existing lesson are published in 19 explicit paths; PX2's
+row follows separately once that foreign edit is committed. The first normal
+push reports a shared main-ref lock race; normal retry and remote ancestry
+confirm that the prototype is already on main. Compressed publication logs
+retain the rejected preflight, actual committed paths and remote checks.
