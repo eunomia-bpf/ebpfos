@@ -1,0 +1,77 @@
+member,line_in_preview,record,key,value
+u-halving-search-20261011/bounded.json.gz,0,json,rc,0
+u-halving-search-20261011/bounded.json.gz,0,json,errno,22
+u-halving-search-20261011/bounded.json.gz,0,json,stage,load
+u-halving-search-20261011/bounded.json.gz,0,json,load_instructions,56
+u-halving-search-20261011/bounded.json.gz,0,json,global_functions,3
+u-halving-search-20261011/search-load-command.json.gz,0,json,argv.length,16
+u-halving-search-20261011/search-load-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-halving-search-20261011/search-load-command.json.gz,0,json,argv[1],-enable-kvm
+u-halving-search-20261011/search-load-command.json.gz,0,json,argv[2],-cpu
+u-halving-search-20261011/search-load-command.json.gz,0,json,argv[3],host
+u-halving-search-20261011/search-load-command.json.gz,0,json,argv[4],-smp
+u-halving-search-20261011/search-load-command.json.gz,0,json,argv[5],4
+u-halving-search-20261011/search-load-command.json.gz,0,json,argv[6],-m
+u-halving-search-20261011/search-load-command.json.gz,0,json,argv[7],1024
+u-halving-search-20261011/search-load-command.json.gz,0,json,argv[8],-kernel
+u-halving-search-20261011/search-load-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+u-halving-search-20261011/search-load-command.json.gz,0,json,argv[10],-initrd
+u-halving-search-20261011/search-load-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-loop-work/search-load-initramfs.gz
+u-halving-search-20261011/search-load-command.json.gz,0,json,argv[12],-append
+u-halving-search-20261011/search-load-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-halving-search-20261011/search-load-command.json.gz,0,json,argv[14],-nographic
+u-halving-search-20261011/search-load-command.json.gz,0,json,argv[15],-no-reboot
+u-halving-search-20261011/search-load-command.json.gz,0,json,image_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+u-halving-search-20261011/search-native-command.json.gz,0,json,argv.length,16
+u-halving-search-20261011/search-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-halving-search-20261011/search-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-halving-search-20261011/search-native-command.json.gz,0,json,argv[2],-cpu
+u-halving-search-20261011/search-native-command.json.gz,0,json,argv[3],host
+u-halving-search-20261011/search-native-command.json.gz,0,json,argv[4],-smp
+u-halving-search-20261011/search-native-command.json.gz,0,json,argv[5],4
+u-halving-search-20261011/search-native-command.json.gz,0,json,argv[6],-m
+u-halving-search-20261011/search-native-command.json.gz,0,json,argv[7],1024
+u-halving-search-20261011/search-native-command.json.gz,0,json,argv[8],-kernel
+u-halving-search-20261011/search-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-halving-search-20261011/search-native-command.json.gz,0,json,argv[10],-initrd
+u-halving-search-20261011/search-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-loop-work/search-native-initramfs.gz
+u-halving-search-20261011/search-native-command.json.gz,0,json,argv[12],-append
+u-halving-search-20261011/search-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-halving-search-20261011/search-native-command.json.gz,0,json,argv[14],-nographic
+u-halving-search-20261011/search-native-command.json.gz,0,json,argv[15],-no-reboot
+u-halving-search-20261011/search-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-halving-search-20261011/search-execute-command.json.gz,0,json,argv.length,16
+u-halving-search-20261011/search-execute-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-halving-search-20261011/search-execute-command.json.gz,0,json,argv[1],-enable-kvm
+u-halving-search-20261011/search-execute-command.json.gz,0,json,argv[2],-cpu
+u-halving-search-20261011/search-execute-command.json.gz,0,json,argv[3],host
+u-halving-search-20261011/search-execute-command.json.gz,0,json,argv[4],-smp
+u-halving-search-20261011/search-execute-command.json.gz,0,json,argv[5],4
+u-halving-search-20261011/search-execute-command.json.gz,0,json,argv[6],-m
+u-halving-search-20261011/search-execute-command.json.gz,0,json,argv[7],1024
+u-halving-search-20261011/search-execute-command.json.gz,0,json,argv[8],-kernel
+u-halving-search-20261011/search-execute-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+u-halving-search-20261011/search-execute-command.json.gz,0,json,argv[10],-initrd
+u-halving-search-20261011/search-execute-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-loop-work/search-execute-initramfs.gz
+u-halving-search-20261011/search-execute-command.json.gz,0,json,argv[12],-append
+u-halving-search-20261011/search-execute-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-halving-search-20261011/search-execute-command.json.gz,0,json,argv[14],-nographic
+u-halving-search-20261011/search-execute-command.json.gz,0,json,argv[15],-no-reboot
+u-halving-search-20261011/search-execute-command.json.gz,0,json,image_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+u-halving-search-20261011/base.json.gz,0,json,rc,-28
+u-halving-search-20261011/base.json.gz,0,json,errno,28
+u-halving-search-20261011/base.json.gz,0,json,stage,load
+u-halving-search-20261011/base.json.gz,0,json,load_instructions,52
+u-halving-search-20261011/base.json.gz,0,json,global_functions,0
+u-halving-search-20261011/base.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+u-halving-search-20261011/base.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+u-halving-search-20261011/base.log.gz,5,observation,text,libbpf: failed to load object '/base.o'
+u-halving-search-20261011/initial/compiled/control.log.gz,5,observation,text,libbpf: prog 'halving_control': BPF program load failed: -EINVAL
+u-halving-search-20261011/initial/compiled/control.log.gz,6,observation,text,libbpf: prog 'halving_control': failed to load: -EINVAL
+u-halving-search-20261011/initial/compiled/control.log.gz,7,observation,text,libbpf: failed to load object '/execution.o'
+u-halving-search-20261011/initial/typed/compiled/control.log.gz,3,observation,text,libbpf: prog 'halving_control': BPF program load failed: -EINVAL
+u-halving-search-20261011/initial/typed/compiled/control.log.gz,4,observation,text,libbpf: prog 'halving_control': failed to load: -EINVAL
+u-halving-search-20261011/initial/typed/compiled/control.log.gz,5,observation,text,libbpf: failed to load object '/execution.o'
+u-halving-search-20261011:artifact-counts,0,json,regular_files,39
+u-halving-search-20261011:artifact-counts,0,json,member_bytes,838116
+u-halving-search-20261011:artifact-counts,0,json,extensions..gz,39
