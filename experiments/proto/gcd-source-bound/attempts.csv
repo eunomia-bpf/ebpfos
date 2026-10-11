@@ -1,0 +1,5 @@
+attempt,stage,rc,guests,loads,detail,raw
+attempt-1,host shape build,1,0,0,Private BasicBlock instruction list and omitted Local.h declarations,/workspaces/repository/results/proto-gcd-source-bound-20261011/attempt-1/shape-build.log.gz
+attempt-2,native KVM differential,1,1,0,Loop exit used first-visit definition; missing LCSSA,/workspaces/repository/results/proto-gcd-source-bound-20261011/attempt-2/native/0.csv.gz
+stock transport interruption,stock KVM output transfer,unrecorded,1,5,Five loader invocations reached transfer; runner/guest disappeared before marker; cause unconfirmed,/workspaces/repository/results/proto-gcd-source-bound-20261011/stock-interrupted-serial.log.gz
+final,native and stock KVM,0,2,5,completed,/workspaces/repository/results/proto-gcd-source-bound-20261011/completion.json.gz

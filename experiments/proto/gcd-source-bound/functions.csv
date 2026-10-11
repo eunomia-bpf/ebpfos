@@ -1,0 +1,17 @@
+object,name,slots
+0,gcd,303
+0,__wk_load_test,8
+1,gcd,263
+1,__wk_load_test,8
+2,gcd,4545
+2,__wk_load_test,8
+3,gcd,95
+3,shift_count_0,60
+3,shift_count_1,60
+3,shift_count_2,60
+3,__wk_load_test,8
+4,gcd,794
+4,shift_count_0,60
+4,shift_count_1,60
+4,shift_count_2,60
+4,__wk_load_test,8

@@ -27,3 +27,34 @@ Inspect processed instructions, total states and actual terminal diagnostics, ra
 ## Related lessons
 
 [loop scalar range](loop-scalar-range.md), [loop caps short io](loop-caps-short-io.md), [execution context](execution-context.md).
+
+## Source arithmetic bound and repeated scalar slices, 2026-10-11
+
+The [GCD prototype](../../experiments/proto/gcd-source-bound/analysis.md) selects
+one saved WK scalar infinite-loop failure. In its efficient branch, both header
+operands are positive odd values; subtracting the smaller and removing powers
+of two makes the next mathematical sum at most half the old one. A conservative
+65-visit unfolding follows from u64 width rather than a caller work cap. The
+prototype manually establishes this premise; no automatic bound recognizer or
+complete-source transformation is installed.
+
+Stock KVM rejects complete source, the fast-only loop and outlining alone as
+infinite at 393/390/200 processed instructions. Unfolding the fast branch admits
+at 140,841 instructions, 15,052 total states and 3,127 peak states. Outlining
+three integer shift-count slices before unfolding admits at 2,385 instructions
+and 247 total/peak states. The root and all three helper globals have named
+independent successes. Root-plus-helper slots fall from 4,545 to 974; each
+helper has 60 slots and zero stack. These are proof costs and code sizes,
+not cycles or a claim about every verifier pruning decision.
+
+The corrected separate native LLVM comparisons cover 112,257 input pairs and
+six results each, all matching std::gcd. That library reference also uses binary
+GCD; it is not an independent division-algorithm control. The reference loop
+observes at most 63 visits, whereas a deliberately four-visit unfolding gives
+12,360 wrong results. The source arithmetic argument owns the bound; finite
+coverage does not prove it. Raw `results/proto-gcd-source-bound-20261011/` and
+fourteen adjacent CSVs retain successful/rejected checks, the earlier exit-value
+bug and interrupted transfer separately. No BPF entry executes or WK gain is
+credited; the frozen fast-branch premise excludes the complete source key's
+mutable alternative. A finite bound plus reusable scalar proof boundaries can
+help this source shape, while smaller functions alone leave its loop unresolved.

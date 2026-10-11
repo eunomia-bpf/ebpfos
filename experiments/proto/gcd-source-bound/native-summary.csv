@@ -1,0 +1,6 @@
+kind,cases,native_comparisons,mismatches,short_unfold_bad,maximum_reference_visits,potential_violations
+u8-grid,65536,393216,0,3580,7,0
+width-edges,36481,218886,0,5192,63,0
+random-u64,8192,49152,0,1540,53,0
+common-three,2048,12288,0,2048,53,0
+all,112257,673542,0,12360,63,0

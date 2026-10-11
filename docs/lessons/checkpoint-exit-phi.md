@@ -46,3 +46,26 @@ validating only the loop body misses this case. Preserve the actual SSA
 definition rather than inventing an exit value.
 [Attempt extract](../../experiments/proto/bitmap-word-loop/attempts.csv), raw
 `results/proto-bitmap-word-loop-20261011/5-unfold.log.gz` and `retry/`.
+
+## LLVM-valid unfolding returned the first visit's value, 2026-10-11
+
+The [binary-GCD control](../../experiments/proto/gcd-source-bound/analysis.md)
+reencountered exit-value preservation in a different observable form. The first
+cloner remapped existing exit PHIs but the equality exit directly used a loop
+header value. That original definition dominated every unfolded path, so LLVM
+verification passed. It still described the first visit, not the value from
+whichever copied visit reached the exit. In a real native KVM run, 18,581 of
+112,257 input pairs failed in each of the two unfolded forms. For (9,3), source
+and oracle return three while the wrong unfolding returns nine. The other
+source and outlined controls agree with the oracle.
+
+Forming loop-closed SSA before cloning inserts PHIs for these escaping values.
+Mapping each exit edge to its own visit then repairs the observed bug. The
+corrected KVM run has zero differences over 673,542 native variant comparisons;
+the two corrected source-bounded fast-branch unfoldings also admit in stock
+KVM. No BPF execution or complete two-branch source admission is implied.
+Raw `results/proto-gcd-source-bound-20261011/attempt-2/` retains the failing
+executed objects, all inputs and outputs; adjacent failed-native and example
+CSVs preserve the first wrong result. An SSA validity check alone cannot catch
+selection of the wrong still-dominating source value. Observe results after
+multiple visits and preserve every escaping definition, not just existing PHIs.

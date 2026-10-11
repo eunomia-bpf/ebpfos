@@ -1,0 +1,4 @@
+object,rc,errno,stage,load_instructions,global_functions,complete_verifier_log,processed,total_states,raw
+2,0,22,load,4553,2,0,,,/workspaces/repository/results/proto-gcd-source-bound-20261011/interrupted-loads/2.json.gz
+3,-22,22,load,283,0,1,200,20,/workspaces/repository/results/proto-gcd-source-bound-20261011/interrupted-loads/3.json.gz
+4,0,22,load,982,5,1,2385,247,/workspaces/repository/results/proto-gcd-source-bound-20261011/interrupted-loads/4.json.gz

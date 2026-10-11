@@ -1,0 +1,6 @@
+object,branch,unfold_visits,outlined,root_slots,helper_slots,root_stack,rc,errno,stage,load_instructions,global_functions,processed,max_states_per_insn,total_states,peak_states,mark_read,verdict,message,log_bytes,raw
+0,complete,0,False,303,0,0,-22,22,load,311,0,393,1,38,38,0,infinite_loop,infinite loop detected at insn 211,165206,/workspaces/repository/results/proto-gcd-source-bound-20261011/loads/0.verifier.gz
+1,fast only,0,False,263,0,0,-22,22,load,271,0,390,1,38,38,0,infinite_loop,infinite loop detected at insn 207,160293,/workspaces/repository/results/proto-gcd-source-bound-20261011/loads/1.verifier.gz
+2,fast only,65,False,4545,0,0,0,22,load,4553,2,140841,6,15052,3127,0,admitted,,54744697,/workspaces/repository/results/proto-gcd-source-bound-20261011/loads/2.verifier.gz
+3,fast only,0,True,95,180,0,-22,22,load,283,0,200,1,20,20,0,infinite_loop,infinite loop detected at insn 30,73786,/workspaces/repository/results/proto-gcd-source-bound-20261011/loads/3.verifier.gz
+4,fast only,65,True,794,180,0,0,22,load,982,5,2385,1,247,247,0,admitted,,718625,/workspaces/repository/results/proto-gcd-source-bound-20261011/loads/4.verifier.gz

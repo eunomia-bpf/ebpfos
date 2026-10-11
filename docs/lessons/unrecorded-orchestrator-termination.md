@@ -33,3 +33,22 @@ The stopped round remained incomplete and its raw archive was retained. Complete
 Check that every phase records its actual command, start and final exit outcome. Resume a deliberate host failure and verify completed work stays completed while failed work remains visibly failed until retried.
 
 Check the final exit record for each actual bootstrap/measurement process, rather than inferring completion from prepared contracts or an independently successful reload. Keep the last completed source cohort visible while a replacement is incomplete. [whole October 6 handoff at e41132cd](https://github.com/eunomia-bpf/ebpfos/blob/e41132cd53e5b8c04962ceeb1c65b7b3853d5af9/experiments/m2-busybox-set/REPIN.md), [stopped-round handoff at de8da77e](https://github.com/eunomia-bpf/ebpfos/blob/de8da77e66e094747dd23ad4817bcf9ba948a68f/experiments/m2-busybox-set/REPIN.md).
+
+## GCD stock-transfer interruption, 2026-10-11
+
+The [GCD prototype](../../experiments/proto/gcd-source-bound/analysis.md) completes
+its corrected native comparison and begins transferring five stock loader
+outputs. Its runner and guest disappear before the completion marker; no exit
+record or starting OOM-counter baseline identifies the cause. The partial
+serial stream yields three complete JSON load records, only two with complete
+verifier logs. An earlier success record without its named-check log does not
+replace the final independent proof record.
+
+Recovery reloads only the five saved objects, retaining the failed transport
+and corrected native data. The new stock guest completes its transfer with two
+named root admissions and all three arithmetic helpers independently safe in
+the combined object. Raw `results/proto-gcd-source-bound-20261011/` retains both
+streams, recoverable members, disappearance observation and resumed transport;
+adjacent attempts and partial-stock CSVs keep their separate scopes. The cause
+stays unconfirmed. Saving completed phase data allows focused recovery without
+rerunning an already passing native comparison or hiding the interruption.

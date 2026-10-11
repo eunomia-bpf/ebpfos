@@ -67,3 +67,15 @@ compiler gate. [Alias diagnostics](../history/data/proto-list-tree-writer-phases
 ## Alias collection recurrence
 
 The [native list/tree extraction](../history/data/proto-list-tree-writer-phases-20261010.md) retained two LLVM 18 host failures: `Module::aliases()` exposes an inspection range without `clear`, and `getAliasList()` is private. The corrected source iterates `make_early_inc_range(selected->aliases())`, refuses an alias with retained uses and calls `eraseFromParent()` on unused aliases. [Original diagnostics and corrected build](../history/data/proto-list-tree-writer-phases-20261010.host-failures.csv), [commands](../history/data/proto-list-tree-writer-phases-20261010.commands.csv). This is the same inspection-versus-mutation API mistake; it adds no verifier rule. Preserving uses is necessary before erasing unrelated declarations from this native diagnostic, and the later guest success does not erase the failed host attempts.
+
+## Instruction-list insertion recurrence, 2026-10-11
+
+The [GCD scalar-slice diagnostic](../../experiments/proto/gcd-source-bound/analysis.md)
+initially appended cloned instructions through `BasicBlock::getInstList()`.
+LLVM 18.1.3 makes that list private. The same host attempt omitted `Local.h`,
+which declares `ConstantFoldTerminator` and `removeUnreachableBlocks`; compilation
+failed before any guest. Public `Instruction::insertInto` and the actual utility
+header repair those uses without bypassing LLVM bookkeeping. Raw
+`results/proto-gcd-source-bound-20261011/attempt-1/shape-build.log.gz` and the
+adjacent attempts CSV retain the diagnostic. This extends the existing
+inspection-versus-mutation API lesson, not a verifier or kernel failure.
