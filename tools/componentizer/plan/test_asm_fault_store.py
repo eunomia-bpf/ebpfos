@@ -10,6 +10,42 @@ PLUGIN=Path(os.environ['ASM_INLINE_PLUGIN']).resolve()
 
 
 class FaultStore(unittest.TestCase):
+    def test_output_only_load_with_observed_fault_destination_stays_unbound(self):
+        # Canonical arch_get_kernel_nofault stores this asm-goto lvalue output
+        # on the recovery edge too. The destination's initializer is not a
+        # register input, and EX_TYPE_UACCESS does not define a fault value.
+        for width,suffix in ((16,'w'),(32,'l'),(64,'q')):
+            for through_phi in (False,True):
+                with self.subTest(width=width,phi=through_phi),tempfile.TemporaryDirectory() as directory:
+                    work=Path(directory)
+                    fault_value='%recovered' if through_phi else '%value'
+                    phi=f'%recovered=phi i{width} [ %value, %entry ]\n' if through_phi else ''
+                    source=fr'''target triple = "x86_64-pc-linux-gnu"
+define i32 @nofault(ptr %src,ptr %dest) {{
+entry:
+store i{width} 17,ptr %dest
+%value=callbr i{width} asm sideeffect "1:mov{suffix} $1,$0\0A.pushsection __ex_table, \22a\22\0A.balign 4\0A.long 1b-.\0A.long ${{2:l}}-.\0A.long 3\0A.popsection", "=r,*m,!i,~{{memory}},~{{flags}}"(ptr elementtype(i{width}) %src) to label %ok [label %bad]
+ok:
+store i{width} %value,ptr %dest
+ret i32 0
+bad:
+{phi}store i{width} {fault_value},ptr %dest
+ret i32 -14
+}}
+!ebpfos.koperation.bindings=!{{!0}}
+!0=!{{!"fault_mov{width}",i32 101}}
+'''
+                    (work/'input.ll').write_text(source)
+                    result=subprocess.run(['opt-18','-load-pass-plugin='+str(PLUGIN),
+                        '-passes=p-x86-lower,verify','-S',work/'input.ll','-o',work/'output.ll'],
+                        capture_output=True,text=True)
+                    self.assertEqual(result.returncode,0,result.stderr)
+                    output=(work/'output.ll').read_text()
+                    self.assertIn('callbr',output)
+                    self.assertIn('unbound.register.',output)
+                    self.assertIn(f'store i{width} {fault_value}, ptr %dest',output)
+                    self.assertIn('ret i32 -14',output)
+
     def test_streaming_store_fence_bindings_and_footprints(self):
         for width,part in ((32,'k'),(64,'q')):
             for kind in (1,3):

@@ -1,0 +1,146 @@
+metric,function,width,baseline,candidate,unit,detail
+selected,,,120,120,count,
+lifted,,,35,35,count,
+assembly_aliases,,,47,47,count,
+unavailable,,,38,38,count,
+caller_variants,,,5,5,count,
+native_inline_register_sites,,,79,79,count,
+assembly_extent_status,copy_mc_enhanced_fast_string,,unavailable,unavailable,,no status change
+assembly_extent_status,__switch_to_asm,,unavailable,unavailable,,no status change
+assembly_extent_status,blake2s_compress_avx512,,lifted,lifted,,no status change
+assembly_extent_status,blake2s_compress_ssse3,,lifted,lifted,,no status change
+assembly_extent_status,asm_load_gs_index,,unavailable,unavailable,,no status change
+assembly_extent_status,ibt_selftest,,unavailable,unavailable,,no status change
+assembly_extent_status,int3_selftest_asm,,unavailable,unavailable,,no status change
+assembly_extent_status,copy_to_nontemporal,,lifted,lifted,,no status change
+assembly_extent_status,csum_partial_copy_generic,,lifted,lifted,,no status change
+assembly_extent_status,asm_acpi_mp_play_dead,,unavailable,unavailable,,no status change
+assembly_extent_status,rdmsr_safe_regs,,lifted,lifted,,no status change
+assembly_extent_status,wrmsr_safe_regs,,lifted,lifted,,no status change
+assembly_extent_status,__memcpy,,lifted,lifted,,no status change
+assembly_extent_status,__pi_startup_64_load_idt,,unavailable,unavailable,,no status change
+assembly_extent_status,copy_page,,lifted,lifted,,no status change
+assembly_extent_status,sha256_ni_finup2x,,unavailable,unavailable,,no status change
+assembly_extent_status,sha256_ni_transform,,lifted,lifted,,no status change
+assembly_extent_status,sha256_transform_avx,,lifted,lifted,,no status change
+assembly_extent_status,sha256_transform_rorx,,lifted,lifted,,no status change
+assembly_extent_status,sha256_transform_ssse3,,lifted,lifted,,no status change
+assembly_extent_status,write_ibpb,,unavailable,unavailable,,no status change
+assembly_extent_status,__WARN_trap,,unavailable,unavailable,,no status change
+assembly_extent_status,__clear_pages_unrolled,,lifted,lifted,,no status change
+assembly_extent_status,__fentry__,,lifted,lifted,,no status change
+assembly_extent_status,__get_user_1,,unavailable,unavailable,,no status change
+assembly_extent_status,__get_user_2,,unavailable,unavailable,,no status change
+assembly_extent_status,__get_user_4,,unavailable,unavailable,,no status change
+assembly_extent_status,__get_user_8,,unavailable,unavailable,,no status change
+assembly_extent_status,__get_user_nocheck_1,,unavailable,unavailable,,no status change
+assembly_extent_status,__get_user_nocheck_2,,unavailable,unavailable,,no status change
+assembly_extent_status,__get_user_nocheck_4,,unavailable,unavailable,,no status change
+assembly_extent_status,__get_user_nocheck_8,,unavailable,unavailable,,no status change
+assembly_extent_status,__memmove,,lifted,lifted,,no status change
+assembly_extent_status,__memset,,lifted,lifted,,no status change
+assembly_extent_status,__pi___startup_64,,unavailable,unavailable,,no status change
+assembly_extent_status,__pi_memcpy,,lifted,lifted,,no status change
+assembly_extent_status,__pi_memset,,lifted,lifted,,no status change
+assembly_extent_status,__pi_startup_64_setup_gdt_idt,,unavailable,unavailable,,no status change
+assembly_extent_status,__put_user_1,,unavailable,unavailable,,no status change
+assembly_extent_status,__put_user_2,,unavailable,unavailable,,no status change
+assembly_extent_status,__put_user_4,,unavailable,unavailable,,no status change
+assembly_extent_status,__put_user_8,,unavailable,unavailable,,no status change
+assembly_extent_status,__put_user_nocheck_1,,unavailable,unavailable,,no status change
+assembly_extent_status,__put_user_nocheck_2,,unavailable,unavailable,,no status change
+assembly_extent_status,__put_user_nocheck_4,,unavailable,unavailable,,no status change
+assembly_extent_status,__put_user_nocheck_8,,unavailable,unavailable,,no status change
+assembly_extent_status,__static_call_return,,lifted,lifted,,no status change
+assembly_extent_status,__sw_hweight32,,lifted,lifted,,no status change
+assembly_extent_status,__sw_hweight64,,lifted,lifted,,no status change
+assembly_extent_status,arch_bpf_timed_may_goto,,unavailable,unavailable,,no status change
+assembly_extent_status,clear_bhb_loop,,unavailable,unavailable,,no status change
+assembly_extent_status,compat_sys_epoll_pwait,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_epoll_pwait2,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_fadvise64_64,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_fanotify_mark,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_get_robust_list,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_getitimer,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_getsockopt,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_io_pgetevents,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_io_pgetevents_time64,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_io_setup,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_io_submit,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_ipc,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_kexec_load,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_keyctl,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_mq_getsetattr,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_mq_notify,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_mq_open,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_msgctl,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_msgrcv,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_msgsnd,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_old_msgctl,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_old_semctl,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_old_shmctl,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_open_by_handle_at,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_ppoll_time32,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_process_vm_readv,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_process_vm_writev,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_pselect6_time32,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_recv,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_recvfrom,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_recvmmsg_time32,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_recvmmsg_time64,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_recvmsg,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_rt_sigtimedwait_time32,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_s390_ipc,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_semctl,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_sendmmsg,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_sendmsg,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_set_robust_list,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_setitimer,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_setsockopt,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_shmat,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_shmctl,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_signalfd,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_signalfd4,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_socketcall,,assembly alias,assembly alias,,no status change
+assembly_extent_status,compat_sys_timer_create,,assembly alias,assembly alias,,no status change
+assembly_extent_status,copy_page_regs,,lifted,lifted,,no status change
+assembly_extent_status,ftrace_caller,,unavailable,unavailable,,no status change
+assembly_extent_status,ftrace_regs_caller,,unavailable,unavailable,,no status change
+assembly_extent_status,ftrace_stub,,lifted,lifted,,no status change
+assembly_extent_status,ftrace_stub_direct_tramp,,unavailable,unavailable,,no status change
+assembly_extent_status,ftrace_stub_graph,,lifted,lifted,,no status change
+assembly_extent_status,int3_selftest_callee,,lifted,lifted,,no status change
+assembly_extent_status,memcpy,,lifted,lifted,,no status change
+assembly_extent_status,memcpy_orig,,lifted,lifted,,no status change
+assembly_extent_status,memmove,,lifted,lifted,,no status change
+assembly_extent_status,memset,,lifted,lifted,,no status change
+assembly_extent_status,memset_orig,,lifted,lifted,,no status change
+assembly_extent_status,native_save_fl,,unavailable,unavailable,,no status change
+assembly_extent_status,nop_func,,lifted,lifted,,no status change
+assembly_extent_status,preempt_schedule_notrace_thunk,,lifted,lifted,,no status change
+assembly_extent_status,preempt_schedule_thunk,,lifted,lifted,,no status change
+assembly_extent_status,rep_movs_alternative,,lifted,lifted,,no status change
+assembly_extent_status,rep_stos_alternative,,lifted,lifted,,no status change
+assembly_extent_status,sev_verify_cbit,,unavailable,unavailable,,no status change
+assembly_extent_status,this_cpu_cmpxchg16b_emu,,unavailable,unavailable,,no status change
+assembly_extent_status,verify_cpu,,unavailable,unavailable,,no status change
+assembly_extent_status,warn_thunk_thunk,,unavailable,unavailable,,no status change
+original_compilation,copy_from_kernel_nofault,,False,False,,error: unlowered x86 assembly: function reads incoming state not bound by its caller ABI: unbound.register.8 in copy_from_kernel_nofault
+fault_edge_observes_output,copy_from_kernel_nofault,64,True,True,source IR,block 21: PHI then store; output-only constraint has no incoming value
+fault_edge_observes_output,copy_from_kernel_nofault,32,True,True,source IR,block 32: direct store; output-only constraint has no incoming value
+fault_edge_observes_output,copy_from_kernel_nofault,16,True,True,source IR,block 44: direct store; output-only constraint has no incoming value
+candidate_shipped,,,False,False,,withdrawn; no original admission or closure gain
+host_candidate_methods,,,,5,passed,
+host_fault_store_methods,,,4,4,passed,new observed-output control includes direct and PHI fault stores at 16/32/64 bits
+differential_pairs,,,,1024,pairs,"512 mapped protected MOV16/32/64 loads and 512 explicit goto exits; complete values, untouched caller output and neighboring bytes; actual page faults are not executed"
+differential_mismatches,,,,0,pairs,
+stock_family_processed_insns,,,,2011,instructions,limit 1000000 unchanged; JIT 1095 bytes; one subprogram
+failed_family_attempt,,,,1,attempt,block-based PHI use accounting refused the 64-bit load; llc rejected residual x86 assembly
+failed_preparation_attempt,,,,1,attempt,prepare-batch has no --source-object-store option; restored objects passed as --object-build instead
+canonical_ir,,,,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,SHA256,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+family_native_image,,,,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,SHA256,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+family_bpf_image,,,,1c95974881b69fe2389fea86999cff4221d8141ef55d0f936f85e828c21e1554,SHA256,.build/p-cache-control-20261011/image/arch/x86/boot/bzImage
+family_btf,,,,6e7521f1d09d38cc5632e3c1222a158094f475b49cc982830c4a1951c885378e,SHA256,.build/p-cache-control-20261011/image/vmlinux
+core_btf,,,,5834026e8f36c4451b3707c2398d8822af2b3fba8a1b2e3972c64734dc49281a,SHA256,.build/u-percpu-symbols/kernel/vmlinux
+candidate_base,,,,a998bb87cc09f35709d7f89905b3c6281127e3d3,git commit,
+WK_latest_completed,,,14198,2958,compiled / own-body admitted,002309; closure-complete 2737; no P-owned comparable loss; containing later run pending

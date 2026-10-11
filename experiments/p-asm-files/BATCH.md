@@ -6,6 +6,19 @@ IR-body denominator; full-run changes have no per-rule attribution.
 Execution rows compare native/BPF separately in KVM. Retired CPU arrays violate design;
 U owns routing.
 
+[Goto-output CSV](goto-output-20261011.csv) cites
+[`results/p-goto-output-20261011.tar.gz`](../../results/p-goto-output-20261011.tar.gz)
+(expanded `results/p-goto-output-20261011/`). The candidate is **withdrawn**:
+the U-prepared canonical `copy_from_kernel_nofault` unit stores each remaining
+16/32/64-bit output on its fault edge. Both scoped WK `002309` pipelines stop
+at `unbound.register.8`; no original load or execution follows. The caller's
+constraints supply no incoming fault-result value. The all-120 MC pass retains
+the same 35 lifted/47 alias/38 unavailable names and five caller variants.
+LLVM 18.1.3; the family uses the preceding cache-control L1 image/BTF and a
+separate canonical native guest, with unchanged stock limits. The archive
+retains the candidate patch, source objects, source IR, commands, first failed
+PHI-use accounting and final KVM logs. No whole-image compilation/load run.
+
 [Cache-control CSV](cache-control-20261011.csv) cites
 [`results/p-cache-control-20261011.tar.gz`](../../results/p-cache-control-20261011.tar.gz)
 (expanded `results/p-cache-control-20261011/`). LLVM 18.1.3; WK `002309` stages,
@@ -30,6 +43,7 @@ input, raw result, compiler rule or admission count changed.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| Withheld rule for asm-goto outputs unused on the goto edge; preserve observed fault-edge stores | **0.** Core nofault copy still refuses all three output-only fault results. Four host methods pass, including six direct/PHI store negatives; no product lowering ships | **1,024/1,024 separate native/eBPF KVM pairs** for a caller that discards the goto output: 512 mapped MOV16/32/64 loads, 512 explicit goto exits. Stock admits family (2,011 processed instructions). Actual faults and the original copy are unexecuted |
 | MC WBINVD/WBNOINVD: distinct single-instruction operations, source registers/flags retained; WBNOINVD requires its CPU feature | **Two focused original admissions:** `__wbinvd`, `__wbnoinvd` (three instructions each). **3/3 newly compiled**; `__cpa_flush_all` (12 instructions) next stops at unresolved `__flush_tlb_all`. Full-image gain pending WK | **1,024/1,024 separate native/eBPF KVM pairs**, 512 per opcode, full scalar/memory results and CF/ZF/SF/OF/PF. Stock admits family (209 processed instructions) and both original global functions; three host methods pass. Cache writeback/residency is not independently measured |
 | Completed WK `002309`: configured MC bindings over all 120 selected extents | **0 gains, 0 losses** versus `222602`. All 120 retain **35 lifted/47 aliases/38 unavailable; 32 compiled, 10 admitted, 5 rejected, 17 not checked, 3 not compiled**, plus five caller variants | Reused WK admission logs; no new KVM execution. Existing safe-MSR differential evidence remains unchanged; recent CMOV/access and register-width repairs await a containing snapshot |
 | Preserve the unconditional memory source of CMOV16/32/64 through LLVM optimization | **No image gain claimed; WK pending.** The old compiler deleted a false-predicate source read, allowing the resulting control to admit; the corrected control rejects its scalar address | **1,024/1,024 separate native/BPF KVM pairs**, all sixteen conditions, register/memory sources and full destination results; three CMOV host methods pass. Invalid source is load-only, never executed |

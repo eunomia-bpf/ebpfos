@@ -21,6 +21,19 @@ need not supply that output with the caller's initializer. This is an
 observed image behavior, not a portable promise that every failed copy writes
 `1`, and not a diagnosis of a new kernel bug.
 
+On 2026-10-11 the same assumption recurred while testing an MC rule that
+discards outputs unused on an asm-goto exit. The U-prepared canonical
+`copy_from_kernel_nofault` IR instead stores all three remaining output-only
+MOV results on their fault edges: i64 through a PHI in block 21, i32 in block
+32 and i16 in block 44. Neither the baseline nor candidate compiles that
+unit; both retain the incoming-register refusal. A different caller which
+discards the goto output passes 1,024 separate native/eBPF KVM pairs, but
+that caller cannot repair this source. The candidate was withdrawn.
+[Analysis and CSV](../../experiments/p-asm-files/BATCH.md) cite
+`results/p-goto-output-20261011.tar.gz`, including `core-original.ll`, both
+scoped compiler logs, the withheld patch and the differential logs. Actual
+faults and the original copy were not executed in this control.
+
 ## Options and trade-offs
 
 Run 02 records native status explicitly and checks copy data only on success.
@@ -47,6 +60,12 @@ The [native probe](../../experiments/proto/nested-pagefault-scopes/probe.c) owns
 ## Notice it early
 
 Give each compared operation its own status, value and destination-write contract. Keep native disassembly for the actual failing image, and validate fault cases as well as successful reads. Reused oracle assumptions need evidence from the new operation.
+
+Inspect the asm-goto output's uses on every recovery edge before relaxing an
+incoming-register requirement. A PHI can carry that result to an observable
+store. [Fault-store controls](../../tools/componentizer/plan/test_asm_fault_store.py)
+retain direct and PHI fault stores at 16/32/64 bits even when the destination
+has an initializer; the existing tied-input control still lifts.
 
 ## Related lessons
 
