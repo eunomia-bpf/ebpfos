@@ -88,3 +88,29 @@ proof. Preserving actual shared mutations in a native oracle is necessary to
 observe these errors. Simultaneous publication, cancellation, allocation
 failure, generated continuations and general source lifetime protocols remain
 open; the existing architecture and rules are unchanged.
+
+## Payload write before failed binding publication (2026-10-11)
+
+[Binding failure after preparation](../../experiments/proto/migration-access-binding-failure/README.md)
+keeps accepted slot 1 pending while another submission writes a payload and
+then really fails insertion of key 1 into a full capacity-one binding HASH.
+All 48 failures per guest return -E2BIG (-7); key 0 still selects slot 1.
+Removing only the failed count contribution 3→2 is correct, yet leaving its
+payload overwrite changes accepted work from delta+4 to delta+6 and finishes
+two above the accepted sum in all sixteen trials per guest. Count zero,
+balanced release and the intact marker conceal the changed work.
+
+Sixteen restorations of the saved bound payload and sixteen distinct-slot
+preparations per guest preserve the accepted sum. Restoration finishes before
+that entry begins; simultaneous consumption or rollback ownership is unmeasured.
+The distinct slot retains prepared bytes without a binding and is not counted
+or executed. All 96 native/stock-JIT cases / 1,344 snapshots / 192 reports /
+1,248 entries match, including the bad policy; 48 stock loads admit at unchanged
+budgets. First builds, guests and extraction pass; unexpected errors are zero.
+
+Failure of the last binding update does not undo earlier stores to reachable
+payload storage. This is another instance of preserving record contents and
+source mutation protocols, now during failed publication. Count cleanup alone
+cannot restore accepted work. Ordered restoration is a finite control, not a
+general concurrent rollback rule; distinct preparation leaves resource cleanup
+and later reuse open. The earlier allocation and lifetime limits still apply.

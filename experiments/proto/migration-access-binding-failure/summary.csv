@@ -1,0 +1,7 @@
+run,mode,policy,trials,source_entries,count_reservations,successful_publications,failed_binding_publications,failed_contributions_removed,payload_restorations,continuations_completed,reservations,releases,migrations,copies_refused,changed_bound_delta,wrong_counter_sums,count_underflows,changed_markers,timeouts,unexpected_errors
+proto-migration-access-binding-failure-20261011-01,native,leave_bound_payload,16,208,32,32,16,16,0,32,16,16,16,64,16,16,0,0,0,0
+proto-migration-access-binding-failure-20261011-01,native,restore_bound_payload,16,208,32,32,16,16,16,32,16,16,16,64,0,0,0,0,0,0
+proto-migration-access-binding-failure-20261011-01,native,distinct_payload,16,208,32,32,16,16,0,32,16,16,16,64,0,0,0,0,0,0
+proto-migration-access-binding-failure-20261011-01,compiled,leave_bound_payload,16,208,32,32,16,16,0,32,16,16,16,64,16,16,0,0,0,0
+proto-migration-access-binding-failure-20261011-01,compiled,restore_bound_payload,16,208,32,32,16,16,16,32,16,16,16,64,0,0,0,0,0,0
+proto-migration-access-binding-failure-20261011-01,compiled,distinct_payload,16,208,32,32,16,16,0,32,16,16,16,64,0,0,0,0,0,0
