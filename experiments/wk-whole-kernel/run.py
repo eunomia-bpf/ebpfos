@@ -282,14 +282,13 @@ def prepare_call_bindings(build, run):
 
 def stages(build, source, work):
     if FROZEN_STAGES is not None: return FROZEN_STAGES
+    from pipeline import optimizer_stages
     early = ['sections', 'clamp', 'fences']
     return [
         ('idioms', early, 'u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify'),
         ('assembly', ['kop-bindings', 'assembly'], 'ebpfos-koperation-bindings,p-x86-lower,verify'),
-        ('optimize', ['assembly', 'memory', 'bounds', 'cttz', 'returns', 'induction', 'loop-counts', 'offsets', 'scaled', 'rounded', 'identities', 'roundtrips', 'tables', 'scalar-switches'],
-            'ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,'
-            'function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify'),
         ('types', ['types', 'abi', 'arg-packets', 'subprograms', 'fences', 'wide-integers'], 'ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify'),
+        *optimizer_stages(),
         ('assembly-requirements', ['assembly'], 'p-x86-require-lowered,verify'),
     ]
 
