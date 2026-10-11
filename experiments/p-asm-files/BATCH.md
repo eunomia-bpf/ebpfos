@@ -8,6 +8,18 @@ original IR-body denominator; full-run changes have no per-rule attribution.
 Execution rows compare native/BPF separately in KVM. Retired CPU arrays violate design;
 U owns routing.
 
+[WK's complete compilation checkpoint](../../docs/history/wk-runs/wk-20261011T052645Z-compiler-checkpoint.md)
+is **16,029/20,965**, 451 gained and zero lost; admission/closure remain pending.
+[Narrow-exchange CSV](narrow-exchange-readback-20261011.csv) reads two terminal
+rows from that run. No new compiler/KVM call or P-rule gain is claimed.
+
+| Rule | Functions newly admitted | Differential test |
+|---|---:|---|
+| Exact-width, implicitly locked XCHG16rm: atomic-effect contract needed (U); MC width binding follows (P) | Unmeasured. `queued_spin_lock_slowpath` and `resilient_queued_spin_lock_slowpath` now reach this first failure after CPU-storage lowering | Unrun; current subword contracts implement AND/OR, not exchange |
+
+Exchange must return the old halfword, preserve flags and update exactly two
+bytes atomically. The existing 32-bit exchange cannot supply that footprint.
+
 [Current WK scoped CSV](wk-052645-scoped-20261011.csv) cites
 `results/p-wk-scope-20261011/` (compressed as `results/p-wk-scope-20261011.tar.gz`).
 Saved compilation rows only; no new compilation or KVM call, and no admission verdict.
