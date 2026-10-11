@@ -56,3 +56,15 @@ and `store64_ids` collided with fault-store labels during LTO despite C static
 objects. Prefixing the ID labels by their actual family fixed the build; exported
 descriptor names stayed unchanged. Failed and corrected link logs remain in
 `results/u-percpu-stores-20261011/diagnostics/`; no failed image is a KVM verdict.
+
+## Field-pair fixture recurrence, October 11
+
+The [field-pair control](../../experiments/proto/entry-object-fields/analysis.md)
+repeated the `license` symbol/section collision in
+`results/proto-entry-object-fields-20261011-01/component-build.log.gz`.
+The native module compiled, but BPF assembly stopped before either guest.
+Renaming only the fixture globals to `component_license` and
+`replacement_license` preserves the GPL sections. The second attempt admits
+129 programs and executes the separate native/JIT comparison; its
+`attempts.csv` retains the initial zero-execution preparation failure.
+This is the existing namespace trap, with no verifier or product change.

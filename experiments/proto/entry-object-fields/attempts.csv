@@ -1,0 +1,4 @@
+run,mode,status,trials,completed_calls,helper_calls,mixed_pairs,controller_rc,errors,timeouts
+proto-entry-object-fields-20261011-01,host,license_symbol_collision,0,0,0,,,,
+proto-entry-object-fields-20261011-02,native,completed_and_extracted,64,128,256,16,0,0,0
+proto-entry-object-fields-20261011-02,compiled,completed_and_extracted,64,128,256,16,0,0,0

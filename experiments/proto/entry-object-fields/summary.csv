@@ -1,0 +1,9 @@
+run,mode,policy,read_order,trials,old_objects_read,mixed_pairs,wholly_updated_old_pairs,original_old_pairs,fresh_current_pairs,new_helper_calls,completed_calls,errors,timeouts
+proto-entry-object-fields-20261011-02,native,replace_only,after_pause,16,16,0,0,16,16,64,32,0,0
+proto-entry-object-fields-20261011-02,native,replace_and_mutate_old,after_pause,16,16,0,16,0,16,64,32,0,0
+proto-entry-object-fields-20261011-02,native,replace_only,across_pause,16,16,0,0,16,16,64,32,0,0
+proto-entry-object-fields-20261011-02,native,replace_and_mutate_old,across_pause,16,16,16,0,0,16,64,32,0,0
+proto-entry-object-fields-20261011-02,compiled,replace_only,after_pause,16,16,0,0,16,16,64,32,0,0
+proto-entry-object-fields-20261011-02,compiled,replace_and_mutate_old,after_pause,16,16,0,16,0,16,64,32,0,0
+proto-entry-object-fields-20261011-02,compiled,replace_only,across_pause,16,16,0,0,16,16,64,32,0,0
+proto-entry-object-fields-20261011-02,compiled,replace_and_mutate_old,across_pause,16,16,16,0,0,16,64,32,0,0

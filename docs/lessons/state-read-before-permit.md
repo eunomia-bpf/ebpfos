@@ -54,3 +54,25 @@ acquisition races or migration compatibility. Lifetime preservation and
 selection of current state remain distinct. The combined run-time choice of
 acquisition order still rejects at its pointer join; independently fixed
 fixture orders are not a compiler repair.
+
+## Mutable fields in an owned object, October 11
+
+The [field-pair control](../../experiments/proto/entry-object-fields/analysis.md)
+updates the removed object before dropping its owner while a caller retains
+another reference. In `results/proto-entry-object-fields-20261011-02/`, all
+16 callers per guest reading across that update combine an original left
+field and updated right field. The relation held by both complete states
+fails for that pair, although both reads stay within the same live, typed
+object. Both new helpers receive those values. All 16 after-update controls
+read the fully updated old pair; the 32 no-update controls read its original
+pair, and all 64 fresh calls select the replacement pair. Separate native
+and stock-JIT boots match 128 calls / 256 helper calls each and 896 stage rows
+across both boots. All 129 loads admit; final errors are zero.
+
+Owning a reference does not exclude a writer or freeze a field snapshot.
+Reading both fields afterward obtains the updated old object in this forced
+schedule, with no writer remaining between those reads; it establishes no
+general snapshot protocol. The observed relation failure is source behavior,
+not a compiler error. No field-width tearing, migration, physical reclamation
+or arbitrary concurrency is measured. The two scalar read orders share one
+admitted body, without repairing the previous owning-pointer join rejection.
