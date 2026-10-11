@@ -23,3 +23,19 @@ The historical comparison shared visited pairs and checked the final pass for re
 ## Notice it early
 
 Use branching mutually recursive records and callbacks, with a mismatch beyond a shared subtree. Measure actual traversal work and repeat-pass behavior, retaining abandoned or timed-out attempts as incomplete.
+
+## Accessed-layout recurrence, 2026-10-11
+
+The [object-argument step](../../experiments/u-imports/typed-object-arguments-20261011.md)
+first followed unused callback/data targets from `device` into a different
+`file` layout. A nominal-only alternative would miss the layout of a loaded
+pointee. The final checker shares visited pairs for embedded layouts, then
+walks source SSA uses and checks each loaded object's direct layout before its
+offsets can become ordinary BTF accesses. Unknown/dynamic addresses remain on
+the existing lowering; pointer members carry nominal targets, not embedded
+layouts. A changed nested leaf width rejects in the host control. The earlier
+positive test had checked a legacy tag instead of the new argument attribute;
+its corrected assertion checks both and changes native BTF to include the
+complete leaf. These controls establish checked cases, not graph completeness
+or new WK admissions. Raw: `results/u-typed-object-arguments-20261011/`;
+[host extract](../../experiments/u-imports/typed-object-arguments-20261011-host.csv).

@@ -41,3 +41,10 @@ The [read-only aggregate-unit run](../history/data/lk-cpp-unit-constants-2026100
 The [indirect-member archive](../history/data/lk-indirect-members-20261005.tar.gz.md) supplies another retained `R_X86_64_PC32` failure against `current` after passing `-fPIC` only at shared-library link time. Its [attempts](../history/data/lk-indirect-members-20261005.tar.gz.attempts.csv) retain the original failure; the [historical repaired writer](https://github.com/eunomia-bpf/ebpfos/blob/e230ec168/tools/componentizer/component_link/test-indirect-members.py) uses `-Wl,-Bsymbolic` for the controlled local oracle. That host binding assumption is not a general Linux symbol-interposition repair or stock admission result. The final guest separately executes ordinary callback subprograms.
 
 The [October 8 LFENCE preparation](../history/data/p-inline-lfence-20261008.tar.gz.md) repeats the non-PIC `R_X86_64_TPOFF32` failure against `buf.0`, after an earlier missing `bpf/btf.h` diagnostic. Its recovery preserves both failed attempts separately from the matched compiler comparison and separately archived KVM control. A further [generator/pass-plugin role mismatch](generator-used-as-llvm-pass-plugin.md) failed LLVM's entry-point lookup; that interface failure is distinct from this relocation requirement. Frozen and verified host controls pass, while the separately saved final timestamp-alternative control fails, so successful packaging does not establish all host controls or current Linux admission.
+
+The 2026-10-11 [typed-reader preparation](../../experiments/u-imports/typed-object-arguments-20261011.md)
+repeated `R_X86_64_TPOFF32` against `buf.0` with the existing executable's
+static archive. Linking the host's shared `libbpf.so.1` repaired the plugin;
+standalone controls retained their static library. Raw `initial-build.log` and
+`build-final-rule.log` remain under `results/u-typed-object-arguments-20261011/`.
+This was a host prerequisite, not a verifier rejection.

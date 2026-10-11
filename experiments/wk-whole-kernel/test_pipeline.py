@@ -10,6 +10,16 @@ import run
 
 
 class PipelineRecovery(unittest.TestCase):
+    def test_typed_objects_follow_live_l1_recipe(self):
+        with patch.object(run,'FROZEN_STAGES',None):
+            for kernel,expected in [(None,'ebpfos-btf-types'),(Path('/l1'),'ebpfos-btf-object-types')]:
+                with patch.object(run,'KERNEL_BUILD',kernel):
+                    stage=next(s for s in run.stages(None,None,None) if s[0]=='types')
+                    self.assertIn(expected,stage[2].split(','))
+        frozen=[['types',[],'historical-btf']]
+        with patch.object(run,'FROZEN_STAGES',frozen),patch.object(run,'KERNEL_BUILD',Path('/l1')):
+            self.assertEqual(run.stages(None,None,None),frozen)
+
     def test_saved_late_stage_failure_survives_recovery(self):
         # A new diagnostic pass ran after types, before codegen. Recovery
         # must retain its rejection even when today's wiring differs.

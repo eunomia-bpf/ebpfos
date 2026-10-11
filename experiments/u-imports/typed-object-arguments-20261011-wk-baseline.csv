@@ -1,0 +1,6 @@
+run,function,compiled,admitted,closed,cause,message,source_ir_sha256
+wk-20261010T222602Z,init_cea_offsets,1,0,0,offset_bounds,math between map_value pointer and register with unbounded min value is not allowed,2c22355a757296573fa0983cbea16492b723fb57e702f0313b8908a0585665c2
+wk-20261010T222602Z,nr_processes,1,0,0,offset_bounds,math between map_value pointer and register with unbounded min value is not allowed,305646c762204b1b9d1a23ac3cbdb465b036cd803980bfea1a40cc0b7757fc9d
+wk-20261010T222602Z,task_prio,1,1,1,,,3271a5cd9cfe94ae8db306d0ce60c5e217754b35a1b1142d19eed742493b43bd
+wk-20261010T222602Z,__bpf_lru_node_move_to_free,1,0,0,no_diagnostic_store,no terminating verifier diagnostic (last instruction: memory store),2e7b99a9ad078ad5ee8772ba28c09588bd4dafacc68ee35362e0884915a30abc
+wk-20261010T222602Z,device_is_bound,1,1,1,,,8547ff1c1b42c14e059da092f7d54daa62c586ed40f7414cca616f036feab3f7

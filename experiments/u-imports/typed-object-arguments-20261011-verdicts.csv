@@ -1,0 +1,9 @@
+phase,case,verdict,message,instructions,executed,raw
+writer-candidate,device.o,admit,accepted; processed 17 insns,17,1,writer-candidate-verifier-jit.tar.gz:device.o.verifier
+writer-candidate,global-chain.o,admit,accepted; processed 8 insns,8,0,writer-candidate-verifier-jit.tar.gz:global-chain.o.verifier
+writer-candidate,invalid-writer.o,reject,Caller passes invalid args into func#1 ('__bpf_lru_node_move_to_free'),5,0,writer-candidate-verifier-jit.tar.gz:invalid-writer.o.verifier
+writer-candidate,writer.o,reject,Caller passes invalid args into func#1 ('__bpf_lru_node_move_to_free'),5,0,writer-candidate-verifier-jit.tar.gz:writer.o.verifier
+final,device.o,admit,accepted; processed 17 insns,17,1,verifier-jit.tar.gz:device.o.verifier
+final,global-chain.o,admit,accepted; processed 8 insns,8,0,verifier-jit.tar.gz:global-chain.o.verifier
+final,invalid-writer.o,reject,Caller passes invalid args into func#1 ('__bpf_lru_node_move_to_free'),5,0,verifier-jit.tar.gz:invalid-writer.o.verifier
+final,writer.o,reject,Caller passes invalid args into func#1 ('__bpf_lru_node_move_to_free'),5,0,verifier-jit.tar.gz:writer.o.verifier

@@ -284,11 +284,12 @@ def stages(build, source, work):
     if FROZEN_STAGES is not None: return FROZEN_STAGES
     from pipeline import optimizer_stages
     early = ['sections', 'clamp', 'fences']
+    object_types = 'ebpfos-btf-object-types' if KERNEL_BUILD else 'ebpfos-btf-types'
     return [
         ('idioms', early, 'u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify'),
         ('assembly', ['kop-bindings', 'assembly'], 'ebpfos-koperation-bindings,p-x86-lower,verify'),
         *optimizer_stages(),
-        ('types', ['types', 'abi', 'arg-packets', 'subprograms', 'fences', 'wide-integers'], 'ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify'),
+        ('types', ['types', 'abi', 'arg-packets', 'subprograms', 'fences', 'wide-integers'], 'ebpfos-bpf-fences,ebpfos-wide-integers,'+object_types+',ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify'),
         ('assembly-requirements', ['assembly'], 'p-x86-require-lowered,verify'),
     ]
 

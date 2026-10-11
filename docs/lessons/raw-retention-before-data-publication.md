@@ -90,3 +90,15 @@ Refuse the publisher while fixture objects are still present, and verify every a
 ## Related lessons
 
 [Interrupted replay](interrupted-replay-request.md), [damaged cache output](damaged-generated-cache-output.md), [compact metadata loss](compact-archive-lost-report-metadata.md), [register traces versus key data](verifier-register-traces-versus-key-data.md), [disk pressure](disk-pressure.md).
+
+## Retry overwrite, 2026-10-11
+
+The [object-reader control](../../experiments/u-imports/typed-object-arguments-20261011.md)
+preserved the candidate BPF serial and verifier archive under separate names,
+but reused `native.serial.log` before publication. The earlier native raw was
+overwritten; its summary survives. The report claims matching output only for
+the final retained native/BPF pair, not for the missing earlier native trace.
+[Availability extract](../../experiments/u-imports/typed-object-arguments-20261011-retention-scope.csv).
+Freeze each attempt's output directory before a retry; raw retention includes
+protection against overwrites, not only deletion. No rerun can recover that
+historical serial. The final run's compressed raw and CSV remain retained.

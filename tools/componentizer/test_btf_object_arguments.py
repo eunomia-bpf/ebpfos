@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""BTF object calls preserve pointers and require verified caller contracts."""
+import argparse
+import json
+import os
+import struct
+from pathlib import Path
+import subprocess
+from test_abi_frame_types import btf_types
+
+SOURCE = r'''
+typedef unsigned long word;
+struct node { struct node *next; word value; };
+struct leaf { word value; };
+struct branch { struct leaf *child; };
+word leaf_read(const struct leaf *p) { return p->value; }
+word nested(const struct branch *p) { return p->child->value; }
+__attribute__((noinline)) word chain(const struct node *p) { return p->next->value; }
+word checked(const struct node *p) { return p && p->next ? p->next->value : 9; }
+void write(struct node *p,word v) { if(p)p->value=v; }
+__attribute__((nonnull(1))) void required(struct node *p,word v) { p->value=v; }
+word caller(const struct node *p) { return chain(p); }
+const struct node *follow(const struct node *p) { return p->next; }
+word stack_reload(const struct node *p) { const struct node *volatile saved=p; return saved->next->value; }
+word explicit(struct node *p __attribute__((btf_decl_tag("arg:untrusted")))) { return p->value; }
+word user(struct node __attribute__((btf_type_tag("user"))) *p) { return p->value; }
+union overlay { struct node *p; word bits; };
+word union_read(union overlay *p) { return p->bits; }
+struct node___other { word value; };
+word flavour(struct node___other *p) { return p->value; }
+'''
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--plugin',type=Path,required=True)
+    p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+    commands=[]
+    def run(label,argv,env=None):
+        r=subprocess.run(list(map(str,argv)),text=True,capture_output=True,env=env)
+        (a.out/(label+'.log')).write_text(r.stdout+r.stderr)
+        commands.append(dict(label=label,argv=list(map(str,argv)),rc=r.returncode))
+        (a.out/'commands.json').write_text(json.dumps(commands,indent=2))
+        r.check_returncode();return r.stdout
+    def tags(path):
+        kinds=btf_types(path);names={i:t['name'] for i,t in kinds.items() if t['kind']==12}
+        return {(names.get(t['target']),t['name'],struct.unpack('<i',t['payload'])[0]) for t in kinds.values() if t['kind']==17}
+    def lower(label,source,native):
+        (a.out/(label+'.c')).write_text(source)
+        run(label+'-cc',['clang-18','-O2','-g','-target','bpf','-emit-llvm','-c',a.out/(label+'.c'),'-o',a.out/(label+'.bc')])
+        before=run(label+'-before',['llvm-dis-18',a.out/(label+'.bc'),'-o','-'])
+        env={**os.environ,'EBPFOS_TYPE_BTF':str(native.resolve())}
+        cmd=['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-object-types,verify']
+        result=json.loads(run(label+'-lower',[*cmd,a.out/(label+'.bc'),'-o',a.out/(label+'.typed.bc')],env))
+        run(label+'-llc',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(label+'.typed.bc'),'-o',a.out/(label+'.o')])
+        after=run(label+'-after',['llvm-dis-18',a.out/(label+'.typed.bc'),'-o','-'])
+        return result,tags(a.out/(label+'.o')),before,after
+    # BTF intentionally contains no same-name flavour in the positive arm.
+    positive=SOURCE[:SOURCE.index('struct node___other')]
+    (a.out/'native.c').write_text(positive)
+    run('native',['clang-18','-O2','-g','-target','bpf','-c',a.out/'native.c','-o',a.out/'native.o'])
+    result,found,before,after=lower('positive',positive,a.out/'native.o')
+    for n in ('chain','checked','caller','nested','leaf_read'):
+        assert (n,'arg:untrusted',0) in found,n
+        assert 'ebpfos.typed.object' in next(line for line in after.splitlines() if line.startswith('define ') and '@'+n+'(' in line),n
+    assert ('explicit','arg:untrusted',0) in found
+    for n in ('user','union_read','explicit','write','required','follow','stack_reload'):
+        definition=next(line for line in after.splitlines() if line.startswith('define ') and '@'+n+'(' in line)
+        assert 'ebpfos.typed.object' not in definition,n
+    assert any(t['kind']==18 and t['name']=='user' for t in btf_types(a.out/'positive.o').values())
+    def body(text,name):
+        start=text.index('@'+name+'(');start=text.index('{',start);end=text.index('\n}',start)
+        return [' '.join(line.split(', !dbg')[0].split()) for line in text[start:end].splitlines()[1:] if 'llvm.dbg.' not in line]
+    for n in ('chain','checked','write','required','caller','nested','leaf_read'):assert body(before,n)==body(after,n),n
+    assert 'call i64 @__ebpfos_read_' not in '\n'.join(body(after,'chain'))
+    second=json.loads(run('repeat',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-object-types,verify',a.out/'positive.typed.bc','-o',a.out/'repeat.bc'],{**os.environ,'EBPFOS_TYPE_BTF':str((a.out/'native.o').resolve())}))
+    assert second['typed_object_parameters']==0,second
+    assert (a.out/'positive.typed.bc').read_bytes()==(a.out/'repeat.bc').read_bytes()
+    # Same total extent, different member widths: no object contract.
+    bad=positive.replace('word value;','unsigned value; unsigned padding;')
+    wrong,_,_,_=lower('layout-mismatch',bad,a.out/'native.o');assert wrong['typed_object_parameters']==0,wrong
+    nested=positive.replace('struct leaf { word value; };','struct leaf { unsigned value; unsigned padding; };')
+    wrong_nested,_,_,_=lower('nested-layout-mismatch',nested,a.out/'native.o')
+    assert wrong_nested['typed_object_parameters']==3,wrong_nested
+    (a.out/'flavour.c').write_text(SOURCE)
+    run('flavour-native',['clang-18','-O2','-g','-target','bpf','-c',a.out/'flavour.c','-o',a.out/'flavour-native.o'])
+    ambiguous,_,_,_=lower('ambiguous',positive,a.out/'flavour-native.o');assert ambiguous['typed_object_parameters']==2,ambiguous
+    print(json.dumps(dict(controls=15,typed_parameters=result['typed_object_parameters'],source_bodies_unchanged=7)))
+
+if __name__=='__main__':main()

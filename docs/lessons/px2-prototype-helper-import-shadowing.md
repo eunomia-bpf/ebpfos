@@ -64,3 +64,10 @@ The [integer-field ABI diagnostic/CSV](../../experiments/v-verifier/INTEGER-FIEL
 repeated `PyInit_types` before launching a guest. Moving its orchestration
 script outside the frozen-plugin directory repaired the import; the failed
 host diagnostic remains as `shadowing-import.log` in its compressed raw.
+
+The 2026-10-11 [object-argument replay](../../experiments/u-imports/typed-object-arguments-20261011.md)
+again placed `types.so` beside its orchestration script, causing `PyInit_types`
+before a guest launch. Running the script through standard input from the
+repository root repaired module lookup. The recorded focused recipe and guest
+commands retain the separate host failure; no product import path changed.
+Raw: `results/u-typed-object-arguments-20261011/`.

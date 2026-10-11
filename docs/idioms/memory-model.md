@@ -85,32 +85,31 @@ independent global contracts are checked. Negative programs are never executed.
 
 ## Implementation and remaining obligations
 
-Kernel **`094d11884` is pushed**: generic value/lifetime checking, per-function
-L1 authority, conservative nullable reloads and RCU field contracts; the
-destination-only hook is removed. A new load-only counterexample admitted an
-RCU pointer into ordinary `task_struct.last_wakee` at eleven instructions.
-The rule now rejects that scope erasure, even after an ordinary parent walk.
-The private test-run fixture stays under tests, outside the kernel gitlink.
-The old real-LRU match does **not** establish current strict admission.
+Kernel **`094d11884` is pushed**: generic stored-value/lifetime checks,
+per-function L1 authority, conservative nullable reloads and RCU field contracts.
+The eleven-instruction RCU publication counterexample now rejects directly and
+after an ordinary parent walk. The private execution fixture stays outside the
+kernel gitlink. Earlier real-LRU matches do not establish strict admission.
 [Historical controls](../history/2026-10-10-memory-model-strict-control-history.md).
 
-[C++ whole-image writer accounting](../../experiments/u-imports/pointer-field-facts-20261010.md)
-visits all 20,965 canonical functions, finds 2,824 resolved pointer-field slots,
-and includes NULL stores/initializers and conservative unresolved writers.
-Nine safety controls and 25 existing scalar controls pass. Facts remain
-candidates, `effective_nullable=1`: **no read promotions**. This is IR analysis,
-not a second compilation/admission batch. The libbpf C binder carries named
-write sets to the final function indices; eight ownership-binding checks pass.
-Construction/publication proof, non-null read promotions, tagged parent
-provenance and typed current-task/scalar per-CPU storage remain to implement.
-WK alone measures gains; no admission gain or all-eBPF boot is claimed.
+[C++ writer accounting](../../experiments/u-imports/pointer-field-facts-20261010.md)
+visits all 20,965 canonical functions and resolves 2,824 pointer slots, including
+NULL stores/initializers and conservative unresolved writers. Effective facts
+remain nullable: **no read promotions**. Named write sets bind to final global
+records before load. Fixed-array destinations keep original source bounds
+checks; LRU reaches its unchecked nullable destination and rejects at 29.
+[Compiler-to-loader evidence](../../experiments/u-imports/load-authority-20261011.md)
+retains 12 admits / 38 rejects / two unmeasured prerequisites. Construction,
+publication and tagged-parent proofs remain open.
 
-[Compiler-to-loader integration](../../experiments/u-imports/load-authority-20261011.md)
-now carries the combined destination table through WK's pre-load adapter.
-Fixed-array destinations retain source bounds checks; the real LRU control
-again reaches the unchecked nullable destination and rejects. The replay
-retains 12 admits / 38 rejects / two unmeasured prerequisites, and no unsafe
-admission. Facts remain nullable and annotation count remains zero.
+[Compiler object readers](../../experiments/u-imports/typed-object-arguments-20261011.md)
+now emit stock untrusted BTF argument contracts for source read-only,
+scalar-returning globals with matching accessed layouts. Canonical read:
+17 instructions, 64/64 separate native matches; loaded task pointer into global
+`task_prio`: admit, 8, load only. Writer emission is withheld after the LRU
+candidate rejects at its caller. Typed writer producers, pointer exports and
+CPU storage remain open. No non-null/ownership facts or safety annotations
+were added; both sampled readers already admitted in WK, so gain is pending.
 
 Typed JIT reads can yield zero where native Linux faults or exception recovery
 retains a sentinel. Valid-object differentials do not resolve that semantic

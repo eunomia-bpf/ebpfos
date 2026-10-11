@@ -317,6 +317,243 @@ static bool incompleteDefinitionParameter(ImageTypes &types, unsigned id,
 static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unused);
 static unsigned readonlyChains(Module &module);
 
+// Embedded objects carry layout; pointer members carry nominal target types.
+// The use walk below checks each loaded object's layout before it is accessed.
+// Unused pointer targets and callback parameter objects embed no offsets here.
+static bool objectParameterLayout(ImageTypes &types,unsigned id,DIType *source,
+    bool pointerTarget=false,bool outer=true,
+    std::set<std::tuple<unsigned,DIType *,bool>> *visited=nullptr) {
+  std::set<std::tuple<unsigned,DIType *,bool>> local;
+  if (!visited)visited=&local;
+  if (!id)return !source;
+  if (!source)return false;
+  if (!visited->insert({id,source,pointerTarget}).second)return true;
+  auto *native=types.image.type(id);
+  auto *derived=dyn_cast<DIDerivedType>(source);
+  unsigned tag=source->getTag();
+  if (btf_is_ptr(native)) {
+    if (!derived || tag!=dwarf::DW_TAG_pointer_type ||
+        source->getSizeInBits()!=types.layout.getPointerSizeInBits(0))return false;
+    unsigned next=native->type;
+    std::vector<std::string> tags;
+    while (next && btf_is_type_tag(types.image.type(next))) {
+      tags.push_back(types.image.name(next));next=types.image.type(next)->type;
+    }
+    auto original=ImageTypes::pointerTags(derived);
+    return (original.empty() || original==tags) &&
+        objectParameterLayout(types,next,derived->getBaseType(),pointerTarget,outer,visited);
+  }
+  if (btf_is_typedef(native) || btf_is_const(native) || btf_is_volatile(native) || btf_is_restrict(native)) {
+    unsigned expected=btf_is_typedef(native) ? dwarf::DW_TAG_typedef :
+        btf_is_const(native) ? dwarf::DW_TAG_const_type :
+        btf_is_volatile(native) ? dwarf::DW_TAG_volatile_type : dwarf::DW_TAG_restrict_type;
+    return derived && tag==expected && (!btf_is_typedef(native) || source->getName()==types.image.name(id)) &&
+        objectParameterLayout(types,native->type,derived->getBaseType(),pointerTarget,outer,visited);
+  }
+  if (btf_is_struct(native) || btf_is_union(native) || btf_is_fwd(native)) {
+    auto *record=dyn_cast<DICompositeType>(source);
+    bool isUnion=btf_is_union(native) || (btf_is_fwd(native) && btf_kflag(native));
+    if (!record || tag!=(isUnion ? dwarf::DW_TAG_union_type : dwarf::DW_TAG_structure_type) ||
+        source->getName()!=types.image.name(id) || !record->getAnnotations().empty())return false;
+    if (pointerTarget)return true;
+    // A source forward declaration embeds no offsets or member layout.
+    // Only pointees may be incomplete; the incoming object itself is complete.
+    if (!outer && record->isForwardDecl())
+      return !source->getSizeInBits() && record->getElements().empty();
+    if (btf_is_fwd(native) || record->isForwardDecl() || source->getSizeInBits()!=native->size*8)return false;
+    SmallVector<DIDerivedType *,16> members;
+    for (auto *element:record->getElements())
+      if (auto *member=dyn_cast<DIDerivedType>(element);member &&
+          member->getTag()==dwarf::DW_TAG_member && !member->isStaticMember())members.push_back(member);
+    if (members.size()!=btf_vlen(native))return false;
+    for (unsigned i=0;i<members.size();++i) {
+      auto *member=members[i];auto field=btf_members(native)[i];
+      unsigned bits=btf_member_bitfield_size(native,i);
+      int64_t size=btf__resolve_size(types.image.data,field.type);
+      if (member->getName()!=btf__name_by_offset(types.image.data,field.name_off) ||
+          member->getOffsetInBits()!=btf_member_bit_offset(native,i) || size<0 ||
+          member->getSizeInBits()!=(bits ? bits : uint64_t(size)*8) ||
+          !objectParameterLayout(types,field.type,member->getBaseType(),
+              btf_is_ptr(types.image.type(types.image.strip(field.type,false))),false,visited))return false;
+    }
+    return true;
+  }
+  if (btf_is_array(native)) {
+    auto *array=dyn_cast<DICompositeType>(source);
+    if (!array || tag!=dwarf::DW_TAG_array_type || array->getElements().size()!=1)return false;
+    auto *range=dyn_cast_or_null<DISubrange>(array->getElements()[0]);
+    auto *count=range ? range->getCount().dyn_cast<ConstantInt *>() : nullptr;
+    bool flexible=count && count->getValue().isAllOnes() && !source->getSizeInBits() && !btf_array(native)->nelems;
+    return count && (flexible || (count->getValue().isIntN(32) &&
+        count->getZExtValue()==btf_array(native)->nelems)) &&
+        objectParameterLayout(types,btf_array(native)->type,array->getBaseType(),pointerTarget,false,visited);
+  }
+  if (btf_is_func_proto(native)) {
+    auto *signature=dyn_cast<DISubroutineType>(source);
+    if (!signature)return false;
+    auto params=signature->getTypeArray();
+    if (params.size()!=btf_vlen(native)+1)return false;
+    for (unsigned i=0;i<params.size();++i)
+      if (!objectParameterLayout(types,i ? btf_params(native)[i-1].type : native->type,
+          dyn_cast_or_null<DIType>(params[i]),true,false,visited))return false;
+    return true;
+  }
+  return types.describesParameter(id,source);
+}
+
+static DIType *objectFieldSource(DIType *source,int64_t offset,uint64_t bytes) {
+  while (auto *derived=dyn_cast_or_null<DIDerivedType>(source)) {
+    unsigned tag=derived->getTag();
+    if (tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+        tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+    source=derived->getBaseType();
+  }
+  auto *record=dyn_cast_or_null<DICompositeType>(source);
+  if (!record || record->getTag()!=dwarf::DW_TAG_structure_type || offset<0)return nullptr;
+  for (auto *element:record->getElements()) {
+    auto *member=dyn_cast<DIDerivedType>(element);
+    if (!member || member->getTag()!=dwarf::DW_TAG_member || member->isStaticMember())continue;
+    uint64_t start=member->getOffsetInBits();
+    if (start==uint64_t(offset)*8 && member->getSizeInBits()==bytes*8)return member->getBaseType();
+    if (start<=uint64_t(offset)*8 && uint64_t(offset)*8+bytes*8<=start+member->getSizeInBits())
+      if (auto *nested=objectFieldSource(member->getBaseType(),offset-start/8,bytes))return nested;
+  }
+  return nullptr;
+}
+
+// Follow actual source pointer uses, without inserting checks or instructions.
+// Unresolved/dynamic addresses and integer pointer representations keep their
+// existing lowering. Every loaded pointer must have a matching complete object
+// layout before its offsets can reach ordinary BTF reads or writes.
+static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned pointer,DIType *source) {
+  struct State {Value *value;unsigned object;DIType *source;int64_t offset;};
+  SmallVector<State,16> work;
+  DenseMap<Value *,std::tuple<unsigned,DIType *,int64_t>> seen;
+  auto enter=[&](Value *value,unsigned id,DIType *description,int64_t offset)->bool {
+    auto key=std::make_tuple(id,description,offset);
+    auto [where,inserted]=seen.try_emplace(value,key);
+    if (!inserted)return where->second==key;
+    work.push_back({value,id,description,offset});return true;
+  };
+  auto pointee=[&](Value *value,unsigned id,DIType *description)->bool {
+    id=types.image.strip(id,false);
+    auto *ptr=types.image.type(id);
+    auto *debug=dyn_cast_or_null<DIDerivedType>(description);
+    if (!ptr || !btf_is_ptr(ptr) || !debug || debug->getTag()!=dwarf::DW_TAG_pointer_type ||
+        !objectParameterLayout(types,id,description))return false;
+    unsigned object=types.image.strip(ptr->type,false);
+    auto *record=types.image.type(object);
+    // Opaque or scalar pointees may be compared/published, but this walk
+    // grants them no dereference or address arithmetic.
+    return enter(value,record && btf_is_struct(record) ? object : 0,debug->getBaseType(),0);
+  };
+  if (!pointee(&argument,pointer,source))return false;
+  for (unsigned i=0;i<work.size();++i) {
+    auto state=work[i];
+    for (User *user:state.value->users()) {
+      auto *instruction=dyn_cast<Instruction>(user);
+      if (!instruction || isa<DbgInfoIntrinsic>(instruction))continue;
+      if (auto *gep=dyn_cast<GetElementPtrInst>(instruction)) {
+        APInt offset(types.layout.getIndexTypeSizeInBits(gep->getType()),0);
+        if (!state.object || gep->getPointerOperand()!=state.value || !gep->accumulateConstantOffset(types.layout,offset) ||
+            !offset.isSignedIntN(64))return false;
+        int64_t delta=offset.getSExtValue();
+        if ((delta>0 && state.offset>INT64_MAX-delta) || (delta<0 && state.offset<INT64_MIN-delta) ||
+            !enter(gep,state.object,state.source,state.offset+delta))return false;
+      } else if (auto *load=dyn_cast<LoadInst>(instruction)) {
+        if (load->getPointerOperand()!=state.value)return false;
+        auto width=types.layout.getTypeStoreSize(load->getType());
+        if (width.isScalable())return false;
+        auto field=types.field(state.object,state.offset,width.getFixedValue());
+        if (!field)return false;
+        auto *native=types.image.type(types.image.strip(*field,false));
+        if (btf_is_ptr(native)) {
+          if (!load->getType()->isPointerTy())return false;
+          auto *description=objectFieldSource(state.source,state.offset,width.getFixedValue());
+          if (!description || !pointee(load,*field,description))return false;
+        } else if (load->getType()->isPointerTy())return false;
+      } else if (isa<StoreInst>(instruction)) {
+        // Even local publication can hide a later reload from this use walk.
+        // Leave such functions on their current lowering.
+        return false;
+      } else if (isa<ICmpInst>(instruction) || isa<ReturnInst>(instruction)) {
+        // Comparisons add no source object offsets.
+      } else if (auto *call=dyn_cast<CallBase>(instruction)) {
+        if (!call->getCalledFunction() || call->getCalledOperand()==state.value)return false;
+        // The independently checked callee contract governs its accesses.
+      } else if (isa<BitCastInst>(instruction) || isa<FreezeInst>(instruction)) {
+        if (!enter(instruction,state.object,state.source,state.offset))return false;
+      } else return false;
+    }
+  }
+  return true;
+}
+
+// Read-only kernel object arguments use existing untrusted BTF contracts.
+// Writers still need typed caller producers before their contract can change.
+// These tags do not establish field non-nullness, ownership or live phase.
+static unsigned typedObjectParameters(Module &module, ImageTypes &types) {
+  unsigned count=0;
+  auto &context=module.getContext();
+  std::map<std::string,unsigned> names;
+  for (unsigned id=1;id<btf__type_cnt(types.image.data);++id)
+    if (btf_is_struct(types.image.type(id)))
+      ++names[StringRef(types.image.name(id)).split("___").first.str()];
+  for (Function &function:module) {
+    auto *scope=function.getSubprogram();
+    auto *proto=prototype(types,function);
+    // Ordinary BPF globals still return scalar registers. Pointer exports and
+    // pointer-producing calls need their own verified producer contracts.
+    auto *result=function.getReturnType();
+    if (function.isDeclaration() || function.hasLocalLinkage() || !function.onlyReadsMemory() || !scope ||
+        !(result->isVoidTy() || (result->isIntegerTy() && result->getIntegerBitWidth()<=64)) ||
+        !scope->getType() || !matches(types,function,proto))continue;
+    if (any_of(instructions(function),[](Instruction &value) {
+          return isa<CallBase>(value) && value.getType()->isPointerTy();
+        }))continue;
+    auto signature=scope->getType()->getTypeArray();
+    if (signature.size()!=function.arg_size()+1)continue;
+    SmallVector<Metadata *,8> retained;
+    DenseMap<DILocalVariable *,DILocalVariable *> replacements;
+    for (DINode *node:scope->getRetainedNodes()) {
+      auto *variable=dyn_cast<DILocalVariable>(node);
+      unsigned index=variable ? variable->getArg() : 0;
+      if (!index || index>function.arg_size() || variable->getScope()!=scope ||
+          !variable->getAnnotations().empty()) {retained.push_back(node);continue;}
+      auto *argument=function.getArg(index-1);
+      auto *source=dyn_cast_or_null<DIType>(signature[index]);
+      unsigned id=types.image.strip(btf_params(proto)[index-1].type,false);
+      auto *pointer=types.image.type(id);
+      unsigned target=pointer && btf_is_ptr(pointer) ? types.image.strip(pointer->type,false) : 0;
+      auto *record=types.image.type(target);
+      if (!argument->getType()->isPointerTy() || argument->getType()->getPointerAddressSpace() ||
+          argument->hasByValAttr() || variable->getType()!=source || !record ||
+          !btf_is_struct(record) || !record->size || types.image.name(target).empty() ||
+          !objectParameterUses(types,*argument,id,source)) {retained.push_back(node);continue;}
+      // The stock resolver requires an unambiguous kernel record name.
+      std::string wanted=types.image.name(target);
+      if (names[StringRef(wanted).split("___").first.str()]!=1) {retained.push_back(node);continue;}
+      SmallVector<Metadata *,1> annotations;
+      auto tag=[&](StringRef name) {annotations.push_back(MDTuple::get(context,{
+          MDString::get(context,"btf_decl_tag"),MDString::get(context,name)}));};
+      tag("arg:untrusted");
+      auto *next=DILocalVariable::get(context,scope,variable->getName(),variable->getFile(),
+          variable->getLine(),source,index,variable->getFlags(),variable->getAlignInBits(),
+          MDTuple::get(context,annotations));
+      retained.push_back(next);replacements[variable]=next;
+      argument->addAttr(Attribute::get(context,"ebpfos.typed.object"));++count;
+    }
+    scope->replaceRetainedNodes(MDTuple::get(context,retained));
+    for (Instruction &instruction:instructions(function)) {
+      if (auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))
+        if (auto *next=replacements.lookup(value->getVariable()))value->setVariable(next);
+      for (DPValue &value:instruction.getDbgValueRange())
+        if (auto *next=replacements.lookup(value.getVariable()))value.setVariable(next);
+    }
+  }
+  return count;
+}
+
 // Completing a source prototype must also update its parameter variables.
 // BTF declaration tags are attached to those nodes; leaving their old types
 // disconnects the recovered signature from the global-call contract consumer.
@@ -577,6 +814,8 @@ static unsigned completeForwardEnums(Module &module, ImageTypes &types,
 }
 
 struct TypeRecovery : PassInfoMixin<TypeRecovery> {
+  bool objectModel=false;
+  explicit TypeRecovery(bool objects=false) : objectModel(objects) {}
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
     if (!path)report_fatal_error("ebpfos-btf-types requires EBPFOS_TYPE_BTF");
@@ -836,6 +1075,8 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     // Finish retained parameter nodes before annotating ordinary BPF calls.
     // Otherwise a second pass sees parameters absent on the first pass.
     debug.finalize();
+    unsigned objectParameters=objectModel ? typedObjectParameters(module,types) : 0;
+    changed |= objectParameters!=0;
     unsigned pointerDifferences=ebpfos::lowerSameObjectPointerDifferences(module);
     unsigned memoryEqualities=ebpfos::lowerFixedMemoryEquality(module);
     unsigned pointerExchanges=ebpfos::lowerPointerExchangeValues(module);
@@ -855,7 +1096,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         {"integer_pointer_values",integerPointers},{"loop_pointer_values",loopPointers},
         {"field_accesses",fields},{"container_relations",containers},
         {"call_parameters",callTypes},{"unused_pointer_operands",unused},{"koperation_pointer_results",koperationReturns},
-        {"forward_enums",enums},{"read_chain_loads",chainLoads},
+        {"forward_enums",enums},{"read_chain_loads",chainLoads},{"typed_object_parameters",objectParameters},
         {"same_object_pointer_differences",pointerDifferences},
         {"fixed_memory_equalities",memoryEqualities},{"pointer_exchanges",pointerExchanges},{"user_address_copies",userAddresses}})<<'\n';
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
@@ -1526,6 +1767,7 @@ static unsigned readonlyChains(Module &module) {
       auto *argument=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(
           load->getPointerOperand(),offset,module.getDataLayout()));
       if(!argument || offset<0)continue;
+      if(function.getAttributes().hasParamAttr(argument->getArgNo(),"ebpfos.typed.object"))continue;
       auto contract=function.getAttributes().getParamAttr(
           argument->getArgNo(),"ebpfos.record.writer.extent");
       auto *record=ebpfos::writableSourceRecordType(*argument,
@@ -1638,6 +1880,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
     [](PassBuilder &builder) {builder.registerPipelineParsingCallback(
       [](StringRef name,ModulePassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
         if (name=="ebpfos-btf-types")passes.addPass(TypeRecovery());
+        else if (name=="ebpfos-btf-object-types")passes.addPass(TypeRecovery(true));
         else if (name=="ebpfos-btf-call-types")passes.addPass(CallTypes());
         else if (name=="ebpfos-btf-read-chains")passes.addPass(ReadChains());
         else return false;

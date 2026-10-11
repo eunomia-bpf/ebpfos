@@ -1,0 +1,3 @@
+phase,native_serial_retained,bpf_serial_retained,verifier_archive_retained,paired_differential_claim
+writer-candidate,0,1,1,0
+final,1,1,1,1

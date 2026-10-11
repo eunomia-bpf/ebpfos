@@ -225,6 +225,10 @@ inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
       if (!call || !call->isArgOperand(&use) || call->hasOperandBundles() ||
           call->isMustTailCall())return false;
       auto *callee=call->getCalledFunction();unsigned index=call->getArgOperandNo(&use);
+      // Preserve source object walks across calls instead of forcing their
+      // pointer producers through a scalar-returning reader ABI.
+      if(callee && index<callee->arg_size() &&
+          callee->getAttributes().hasParamAttr(index,"ebpfos.typed.object"))return false;
       if (!callee || callee->isInterposable() || index>=callee->arg_size() ||
           call->getFunctionType()!=callee->getFunctionType())return false;
       auto &formal=*callee->getArg(index);
@@ -367,6 +371,7 @@ inline bool closedReadArgumentCall(CallBase &call,Use &use) {
   if(!callee || callee->isInterposable() || callee->isVarArg() ||
       call.getFunctionType()!=callee->getFunctionType())return false;
   unsigned index=call.getArgOperandNo(&use);if(index>=callee->arg_size())return false;
+  if(callee->getAttributes().hasParamAttr(index,"ebpfos.typed.object"))return false;
   auto *formal=callee->getArg(index);
   if(!formal->getType()->isPointerTy() || formal->getType()->getPointerAddressSpace() ||
       formal->hasByValAttr() || formal->hasInAllocaAttr() || formal->hasPreallocatedAttr() ||

@@ -1,0 +1,19 @@
+check,result,detail,raw
+matching readonly BTF contracts,pass,final rule,host-controls-published.log
+writers unchanged,pass,final rule,host-controls-published.log
+existing source annotations preserved,pass,final rule,host-controls-published.log
+seven source instruction bodies unchanged,pass,final rule,host-controls-published.log
+pointer-return exports excluded,pass,final rule,host-controls-published.log
+local pointer publication excluded,pass,volatile stack reload is not outside the checked use graph,host-controls-published.log
+union root excluded,pass,final rule,host-controls-published.log
+user address space excluded,pass,final rule,host-controls-published.log
+user TYPE_TAG retained,pass,final rule,host-controls-published.log
+typed chain is not scalar-outlined,pass,final rule,host-controls-published.log
+repeat emits zero contracts,pass,final rule,host-controls-published.log
+repeat bitcode identical,pass,final rule,host-controls-published.log
+root layout mismatch refused,pass,final rule,host-controls-published.log
+loaded pointee layout mismatch refused,pass,final rule,host-controls-published.log
+ambiguous essential BTF name refused,pass,final rule,host-controls-published.log
+WK L1/stock/frozen recipe,pass,4 tests,wk-pipeline-tests.log
+legacy chain test,failed in candidate and committed baseline,"expected 75, actual 78; same-input lowered bitcode byte identical",legacy-read-controls.log; baseline-legacy-read-tests.log; baseline-same-input.log
+legacy type inspection,failed in candidate and committed baseline,existing inspector returned nonzero without message,legacy-type-tests.log; baseline-legacy-type-tests.log
