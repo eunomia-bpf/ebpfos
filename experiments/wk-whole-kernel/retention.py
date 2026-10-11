@@ -16,8 +16,22 @@ METADATA = ('summary.json.gz', 'per-function.jsonl.gz', 'auxiliary-functions.jso
             'progress.json.gz', 'compiler-checkpoint.json.gz', 'evidence-control.json.gz',
             'batch-failure.json.gz', 'single-pass-interrupted.json.gz',
             'kernel-comparison.json.gz', 'kernel-comparison-functions.jsonl.gz',
-            'prepared-image.json.gz', 'prepared-snapshot.json.gz')
+            'prepared-image.json.gz', 'prepared-snapshot.json.gz', 'completed-clock.json.gz')
 RUN_NAME = r'wk-\d{8}T\d{6}Z'
+
+
+def preserve_completed_clock(directory):
+    """Retain the final measured clock without the cache's large GC manifests."""
+    path = directory/'cache-metrics.json.gz'
+    if not path.exists(): return
+    data = json.loads(gzip.decompress(path.read_bytes()))
+    if not data.get('complete'): return
+    clock = dict(elapsed_seconds=data['elapsed_seconds'], complete=True,
+        scope='through first report/audit/publication and payload retention; before cache pruning')
+    packed = gzip.compress(json.dumps(clock, sort_keys=True).encode(), mtime=0)
+    target = directory/'completed-clock.json.gz'
+    if not target.exists() or target.read_bytes() != packed:
+        target.write_bytes(packed)
 
 
 def load_records(path):
@@ -44,6 +58,7 @@ def load_records(path):
 
 def preserve_metadata(directory, history):
     """Save current tables before an external cleanup can archive the raw run."""
+    preserve_completed_clock(directory)
     target = history / (directory.name + '.tar.gz')
     paths = [directory / name for name in METADATA if (directory / name).exists()]
     if target.exists():

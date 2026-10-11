@@ -1,0 +1,32 @@
+scope,metric,value
+wk-20261010T201109Z,archived_completed_clock_before,False
+wk-20261010T201109Z,archived_completed_clock_after,True
+wk-20261010T201109Z,live_archive_equal,True
+wk-20261010T201109Z,elapsed_seconds,8073.5088885668665
+wk-20261010T201109Z,minutes,134.55848147611445
+wk-20261010T201109Z,packed_clock_bytes,142
+wk-20261010T201109Z,manifest_ref_lists_retained,False
+wk-20261010T222602Z,archived_completed_clock_before,False
+wk-20261010T222602Z,archived_completed_clock_after,True
+wk-20261010T222602Z,live_archive_equal,True
+wk-20261010T222602Z,elapsed_seconds,6217.766635368578
+wk-20261010T222602Z,minutes,103.62944392280964
+wk-20261010T222602Z,packed_clock_bytes,141
+wk-20261010T222602Z,manifest_ref_lists_retained,False
+returns.so,pass_name,SourceReturns
+returns.so,plugin_sha256,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+returns.so,observed_in_default_o2,True
+returns.so,absent_without_plugins,True
+memory.so,pass_name,MemoryLoops
+memory.so,plugin_sha256,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+memory.so,observed_in_default_o2,True
+memory.so,absent_without_plugins,True
+cttz.so,pass_name,LowerCttz
+cttz.so,plugin_sha256,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+cttz.so,observed_in_default_o2,True
+cttz.so,absent_without_plugins,True
+host diagnostics,focused_tests,6
+host diagnostics,full_suite_tests,130
+host diagnostics,elapsed_seconds,36.51693128421903
+scope,new_KVM_calls,0
+scope,new_admission_credit,0

@@ -10,6 +10,18 @@ The [frozen analysis](https://github.com/eunomia-bpf/ebpfos/blob/926ae33a/docs/h
 
 ## Root cause
 
+The October 11 [completed-clock control and CSV](../history/wk-runs/wk-clock-retention-20261011T003940Z.md)
+records a recurrence: both completed L1 compact archives omitted final cache
+clocks, retaining only the earlier pre-report snapshots. Actual raw metrics
+show 8,073.508889s and 6,217.766635s; losing them would erase the distinction
+after raw retention. A derived three-field `completed-clock.json.gz` now
+preserves the measured clock and its scope through first publication/retention,
+before cache pruning. It is produced only from `complete=true`; large GC
+manifests are omitted. Both real live/archived analysis and CSV pairs agree
+exactly after repair; six focused evidence tests and 130 full host tests pass.
+No new KVM or admission follows from this metadata repair, and the few-minute
+changed-rule target remains unmet.
+
 The compact metadata list predated report inputs for partial checkpoints and host controls. Source inspection and the before/after control show that archival and report generation disagreed about which records remained necessary. This differs from deleting raw before publication: here a retained compact representation could not reproduce the existing publication.
 
 ## Options and trade-offs

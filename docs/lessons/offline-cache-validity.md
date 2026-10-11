@@ -37,6 +37,17 @@ A later [validated packed-output restore control and CSV](../history/wk-runs/wk-
 
 ## Root cause
 
+The October 11 [optimizer callback trace and CSV](../history/wk-runs/wk-clock-retention-20261011T003940Z.md)
+also constrain a proposed narrower optimize cache. Actual LLVM 18
+`default<O2>` traces with the active frozen `returns.so`, `memory.so` and
+`cttz.so` contain `SourceReturns`, `MemoryLoops` and `LowerCttz`, absent when
+those plugins are unloaded. Their registered pipeline-start/optimizer-last
+callbacks execute transformations beyond explicitly named pass strings.
+Dropping these dependencies while splitting the pipeline would omit real
+compiler work. The diagnostic deploys no split or narrower cache key and
+establishes no Linux equivalence or changed-rule speedup. All command traces,
+generated tiny IR and actual plugin hashes are compressed beside its analysis.
+
 The [newly ready source-group checkpoint and CSV](../history/wk-runs/wk-20261010T132432Z-early-ready-source-groups.md)
 also records actual code generation varying with the linked context: `put_dec`
 has 264 independent instruction bytes and 304 bytes inside `vmstat_show`.

@@ -12,6 +12,43 @@ from retention import preserve_metadata, prune
 
 
 class Evidence(unittest.TestCase):
+    def test_completed_clock_survives_archive_without_large_cache_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            results=Path(tmp);live=results/'wk-host-control';live.mkdir()
+            history=results/'wk-history';history.mkdir()
+            (live/'summary.json.gz').write_bytes(gzip.compress(json.dumps(dict(
+                diagnostic=False,compiled=1,admitted=1,closure_complete=1,
+                incremental=dict(pre_report_seconds=170))).encode()))
+            (live/'per-function.jsonl.gz').write_bytes(gzip.compress(b'{}\n'))
+            (live/'cache-metrics.json.gz').write_bytes(gzip.compress(json.dumps(dict(
+                complete=True,elapsed_seconds=190.5,records=['GC manifest only'],blobs=['GC manifest only'])).encode()))
+            before=metadata(results,live)
+            clock=before['completed-clock.json.gz']
+            self.assertEqual(clock['elapsed_seconds'],190.5)
+            self.assertNotIn('records',clock)
+            self.assertNotIn('blobs',clock)
+            preserve_metadata(live,history)
+            after=metadata(results,results/(live.name+'.tar.gz'))
+            self.assertEqual(before,after)
+            self.assertEqual(render(live.name,before),render(live.name,after))
+            text,table=render(live.name,after)
+            rows=list(csv.DictReader(io.StringIO(table)))
+            self.assertEqual(next(r for r in rows if r['scope']=='completed batch cache clock' and r['metric']=='elapsed')['value'],'190.5')
+            self.assertIn('before cache pruning',text)
+            self.assertIn('not an isolated single-rule measurement',text)
+
+    def test_incomplete_cache_snapshot_does_not_claim_completed_clock(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            results=Path(tmp);live=results/'wk-host-control';live.mkdir()
+            (live/'cache-metrics.json.gz').write_bytes(gzip.compress(json.dumps(dict(
+                complete=False,elapsed_seconds=170)).encode()))
+            data=metadata(results,live)
+            self.assertNotIn('completed-clock.json.gz',data)
+            self.assertFalse((live/'completed-clock.json.gz').exists())
+            text,table=render(live.name,data)
+            self.assertNotIn('completed batch cache clock',table)
+            self.assertIn('incomplete batch',text)
+
     def test_archived_publication_retains_live_control_data(self):
         with tempfile.TemporaryDirectory() as tmp:
             results=Path(tmp);live=results/'wk-host-control';live.mkdir()

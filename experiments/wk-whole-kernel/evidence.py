@@ -14,8 +14,11 @@ ROOT = Path(__file__).resolve().parents[2]
 def metadata(results, source):
     names = ['summary.json.gz', 'identity.json.gz', 'single-pass-timing.json.gz',
              'progress.json.gz', 'batch-failure.json.gz', 'single-pass-interrupted.json.gz',
-             'evidence-control.json.gz', 'compiler-checkpoint.json.gz', 'kernel-comparison.json.gz']
+             'evidence-control.json.gz', 'compiler-checkpoint.json.gz', 'kernel-comparison.json.gz',
+             'completed-clock.json.gz']
     if source.is_dir():
+        from retention import preserve_completed_clock
+        preserve_completed_clock(source)
         return {name:json.loads(gzip.decompress((source/name).read_bytes()))
                 for name in names if (source/name).exists()}
     # Retention has already preserved compact metadata from external archives.
@@ -99,6 +102,10 @@ def render(name, data):
     for metric,value in summary.get('incremental',{}).get('operations',{}).items():row('cache operation',metric,value,'operations')
     incremental = summary.get('incremental',{})
     if 'pre_report_seconds' in incremental:row('before report/audit','elapsed',incremental['pre_report_seconds'],'seconds')
+    clock = data.get('completed-clock.json.gz')
+    if clock:
+        row('completed batch cache clock','elapsed',clock['elapsed_seconds'],'seconds','completed-clock.json.gz')
+        row('completed batch cache clock','scope',clock['scope'],'scope','completed-clock.json.gz')
     timing = data.get('single-pass-timing.json.gz')
     control = data.get('evidence-control.json.gz')
     if control:row('host regression diagnostics','tests_passed',control['tests_passed'],'tests','evidence-control.json.gz')
@@ -156,6 +163,10 @@ def render(name, data):
     if incremental:
         text += f'The recorded pre-report cache clock is {incremental.get("pre_report_seconds")} seconds; '
         text += 'it excludes later report/audit/publication work and is not a single-rule end-to-end timing.\n\n'
+    if clock:
+        text += (f'The completed batch cache clock is {clock["elapsed_seconds"]:.6f} seconds '
+                 f'({clock["elapsed_seconds"]/60:.2f} minutes), {clock["scope"]}. '
+                 'It is not an isolated single-rule measurement.\n\n')
     if timing:
         text += f'The completed one-plugin comparison took {timing["elapsed_seconds"]:.3f} seconds '
         text += 'including reporting/audit. Its frozen baseline, changed plugin, phase clocks '
