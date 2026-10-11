@@ -1,0 +1,5 @@
+run,mode,policy,trials,entry_attempts,late_attempts_denied,completed_calls,helper_calls,second_attach_ebusy,active_at_publication,mixed_old_calls,state_changes_retained_after_rollback,restored_original_calls,successful_new_calls,final_active,denied_contended,open_errors,local_errors,timeouts,errors
+proto-compiled-entry-drain-20261011-03,native,close_only,16,816,768,48,96,,16,16,16,16,16,0,0,0,0,0,0
+proto-compiled-entry-drain-20261011-03,native,drain_before_patch,16,816,768,48,96,,0,0,0,16,16,0,0,0,0,0,0
+proto-compiled-entry-drain-20261011-03,compiled,close_only,16,816,768,48,96,16,16,16,16,16,16,0,0,0,0,0,0
+proto-compiled-entry-drain-20261011-03,compiled,drain_before_patch,16,816,768,48,96,16,0,0,0,16,16,0,0,0,0,0,0

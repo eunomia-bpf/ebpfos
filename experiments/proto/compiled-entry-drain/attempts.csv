@@ -1,0 +1,6 @@
+run,phase,mode,rc,completed_calls,late_attempts_denied,execution_errors,reason
+proto-compiled-entry-drain-20261011-01,module_build,,2,0,0,,GATE_CALL collides with x86 descriptor enumerator
+proto-compiled-entry-drain-20261011-02,module_build,,2,0,0,,one GATE_OPEN reference missed by rename
+proto-compiled-entry-drain-20261011-02,controller_syntax,,0,0,0,,format and renamed commands checked before third build
+proto-compiled-entry-drain-20261011-03,KVM,native,0,96,1536,0,completed
+proto-compiled-entry-drain-20261011-03,KVM,compiled,0,96,1536,0,completed

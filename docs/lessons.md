@@ -880,7 +880,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Verifier timing creates an early-bootstrap clock dependency](lessons/bootstrap-verifier-clock-dependency.md) — The loader faulted before analysis until timekeeping initialized, independently of the tiny program's helper-free body.
 - [BTF layout information does not supply live-object ownership](lessons/px1-btf-migration-quiescence.md) — offsets and widths describe a transform but supply neither stable source memory nor a complete live-object registry.
 - [Stop callback producers before draining their consumers](lessons/px1-effect-removal-order.md) — The timer was still a producer after work cancellation, so it could queue a fresh callback.
-- [Closing entries excludes new readers but does not drain existing sleepers](lessons/px1-entry-gate-existing-sleepers.md) — Closing admission cannot finish an already admitted sleeping call.
+- [Closing entries excludes new readers but does not drain existing sleepers](lessons/px1-entry-gate-existing-sleepers.md) — Native sleepers and compiled held callers survive closure; the compiled control needs active count zero before replacing two helpers.
 - [Entry replay duplicates effects of a sleeping pipe write](lessons/px1-entry-restart-partial-effects.md) — The sleeping write had already published part of its source effect before interruption.
 - [Retaining field values does not retain pointers into relocated objects](lessons/px1-migration-interior-pointers.md) — Scalar field copying left aliases referring to the old allocation.
 - [Partial migrations require unpublished storage or undo](lessons/px1-migration-rollback-storage.md) — The in-place negative control made partial writes visible before a failed migration could commit.
