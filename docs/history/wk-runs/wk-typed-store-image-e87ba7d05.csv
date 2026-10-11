@@ -6,31 +6,15 @@ kernel_build,"""/workspaces/repository/.build/wk-typed-store-e87ba7d05/image""",
 jobs,4,state.json.gz
 canonical_configuration,"""/workspaces/canonical/20261006-2d3e88d9f/kernel.config""",state.json.gz
 configuration_delta,{},state.json.gz
-state,"""building""",state.json.gz
-queued,false,state.json.gz
+state,"""built""",state.json.gz
+queued,true,state.json.gz
 canonical_assets_copied,false,state.json.gz
 private_fixture_source,false,state.json.gz
 refresh,true,state.json.gz
 controller_pid,3351123,state.json.gz
+image_sha256,"""e41a58eeb4613604f9198afe844fa68851868b0ca74dcc48be47ae606e904486""",state.json.gz
+btf_sha256,"""f31092d9fcf8686597939bbd0bced1f86f543eda2913d2debf5df441a9549e84""",state.json.gz
+elapsed_seconds,397.5023909667507,state.json.gz
 command_0,"[""git"", ""-C"", ""/workspaces/repository/kernel"", ""archive"", ""e87ba7d05ee5abef69ca792f3fc2f0c737dc11ec""]",commands.json.gz
 command_1,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-e87ba7d05/source"", ""O=/workspaces/repository/.build/wk-typed-store-e87ba7d05/image"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-j4"", ""olddefconfig""]",commands.json.gz
 command_2,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-e87ba7d05/source"", ""O=/workspaces/repository/.build/wk-typed-store-e87ba7d05/image"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-j4"", ""bzImage""]",commands.json.gz
-startup/scope,"""live detached host image build startup, not completion or KVM""",startup-observation.json.gz
-startup/observed_unix,1791699486.5951746,startup-observation.json.gz
-startup/builder_pid,3351123,startup-observation.json.gz
-startup/main_controller_pid,2549854,startup-observation.json.gz
-startup/pin,"""e87ba7d05ee5abef69ca792f3fc2f0c737dc11ec""",startup-observation.json.gz
-startup/committed_arithmetic_source,true,startup-observation.json.gz
-startup/private_fixture_source,false,startup-observation.json.gz
-startup/queue_installed,false,startup-observation.json.gz
-startup/configuration_delta_observed,{},startup-observation.json.gz
-startup/initial_zero_elapsed_is_unfinished,true,startup-observation.json.gz
-startup/previous_pending_queue,"{""kernel_build"": ""/workspaces/repository/.build/wk-typed-store-7b676bf60/image"", ""pin"": ""7b676bf601dcac41b5b49c3018b1c9962e690e64""}",startup-observation.json.gz
-startup/actual_kernel_upstream,"""origin/ebpfos/v7.1.8""",startup-observation.json.gz
-kernel-ref/scope,"""host correction of wrong parent-name submodule ancestry lookup; no kernel or parent-gitlink changes""",kernel-ref-readback.json.gz
-kernel-ref/attempted_ref,"""origin/main""",kernel-ref-readback.json.gz
-kernel-ref/attempted_rc,128,kernel-ref-readback.json.gz
-kernel-ref/attempted_output,"""fatal: Not a valid object name origin/main\n""",kernel-ref-readback.json.gz
-kernel-ref/actual_upstream,"""origin/ebpfos/v7.1.8""",kernel-ref-readback.json.gz
-kernel-ref/pin,"""e87ba7d05ee5abef69ca792f3fc2f0c737dc11ec""",kernel-ref-readback.json.gz
-kernel-ref/actual_upstream_contains_pin,true,kernel-ref-readback.json.gz
