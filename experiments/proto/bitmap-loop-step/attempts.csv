@@ -1,0 +1,5 @@
+attempt,stage,rc,native_cases,stock_loads,detail,raw
+attempt-1,host cut-build,1,0,0,Missing IntrinsicInst header and incorrect LLVM18 clone enum spelling,/workspaces/repository/results/proto-bitmap-loop-step-20261011/attempt-1/cut-build.log.gz
+attempt-2,host native-1-cut,9,0,0,Foreign loop debug locations and absent debug location on copied calls,/workspaces/repository/results/proto-bitmap-loop-step-20261011/attempt-2/native-1-cut.log.gz
+attempt-3,host native-4-cut,9,0,0,Missing debug locations on new group calls,/workspaces/repository/results/proto-bitmap-loop-step-20261011/attempt-3/native-4-cut.log.gz
+final,native and stock KVM,0,8197,4,completed; argument-record diagnostics 12,/workspaces/repository/results/proto-bitmap-loop-step-20261011/completion.json.gz

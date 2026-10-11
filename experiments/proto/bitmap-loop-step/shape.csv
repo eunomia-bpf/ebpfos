@@ -1,0 +1,5 @@
+object,quantum,loops_in_module,step_call_sites,original_root_present,repeated_step_bytes_equal,scalar_cursor_bytes,raw
+0,0,1,0,1,not present,0,/workspaces/repository/results/proto-bitmap-loop-step-20261011/0.ll.gz
+1,1,0,1,0,1,8,/workspaces/repository/results/proto-bitmap-loop-step-20261011/1.ll.gz
+2,4,0,4,0,1,8,/workspaces/repository/results/proto-bitmap-loop-step-20261011/2.ll.gz
+3,16,0,16,0,1,8,/workspaces/repository/results/proto-bitmap-loop-step-20261011/3.ll.gz

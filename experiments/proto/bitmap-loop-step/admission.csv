@@ -1,0 +1,5 @@
+object,quantum,kind,root,root_slots,step_slots,root_stack,rc,errno,stage,load_instructions,global_functions,processed,max_states_per_insn,total_states,peak_states,mark_read,verdict,message,log_bytes,raw
+0,0,source,__bitmap_weight,92,0,24,-7,7,load,101,0,1000001,4,8626,8626,0,instruction_work,BPF program is too large. Processed 1000001 insn,150496933,/workspaces/repository/results/proto-bitmap-loop-step-20261011/loads/0.verifier.gz
+1,1,compiled step,bitmap_step,100,100,0,0,22,load,115,3,117,0,6,6,0,admitted,,23556,/workspaces/repository/results/proto-bitmap-loop-step-20261011/loads/1.verifier.gz
+2,4,compiled group,bitmap_group_4,39,100,0,0,22,load,154,4,143,0,9,9,0,admitted,,29882,/workspaces/repository/results/proto-bitmap-loop-step-20261011/loads/2.verifier.gz
+3,16,compiled group,bitmap_group_16,159,100,0,0,22,load,274,4,263,0,21,21,0,admitted,,53811,/workspaces/repository/results/proto-bitmap-loop-step-20261011/loads/3.verifier.gz

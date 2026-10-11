@@ -27,3 +27,32 @@ List the state and effects a continuation must retain, and measure the actual re
 ## Related lessons
 
 [px2 loop proof work](px2-loop-proof-work.md), [loop caps short io](loop-caps-short-io.md), [execution context](execution-context.md), [performance attribution](performance-attribution.md).
+
+## Actual bitmap LLVM cut, 2026-10-11
+
+The [bitmap-loop-step prototype](../../experiments/proto/bitmap-loop-step/analysis.md)
+replaces the saved `__bitmap_weight` backedge with a pending return while
+retaining its completion branch and last-word mask. Separate native x86 builds
+of the original and transformed LLVM bodies complete 8,197 fixed-record inputs
+at quanta 1/4/16: 24,591 comparisons, zero mismatches, 321,468 pending returns.
+The longest operation uses 64/16/4 physical calls. Dropping the count changes
+7,440 answers; resetting the word index prevents completion in 7,936 diagnostic
+cases. These wrong controls never supply a source completion.
+
+An eight-byte scalar cursor holds word index/count and excludes original
+arguments. Twelve staged argument-cell changes require the original captured
+bitmap value; the [snapshot lesson](checkpoint-scalar-snapshots.md) owns that
+fact. Larger groups are ordinary calls to the same finite primitive, with
+completion checked between calls, rather than a larger source work cap.
+
+Stock KVM admits the finite primitive and four-/sixteen-call groups with named
+independent successes: 117/143/263 processed instructions, 6/9/21 total and peak
+states. The unchanged original still reaches 1,000,001. The primitive grows
+from the original 92 slots to 100; its stack drops from 24 to zero bytes.
+Adjacent CSVs and raw `results/proto-bitmap-loop-step-20261011/` retain those
+load-only verdicts separately from native completion. No BPF entry executes,
+no cycle or frame-transport cost is measured, and no all-source/WK admission
+or compiled dispatcher is established. Finite-step admission still leaves
+same-CPU/context re-entry, typed pointer extent/lifetime and valid cursor origin
+as obligations of the compiled runtime. This extends the existing scoped
+observation, without a new dispatch mechanism or verifier rule.

@@ -1,0 +1,4 @@
+quantum,cases,regular_cases,null_tail_cases,comparisons,mismatches,pending,maximum_calls,maximum_pending,reset_sum_bad,reset_index_limited,scalar_cursor_bytes,raw
+1,8197,8192,5,8197,0,250031,64,63,7440,7936,8,/workspaces/repository/results/proto-bitmap-loop-step-20261011/native/0.csv.gz
+4,8197,8192,5,8197,0,59531,16,15,not tested,not tested,8,/workspaces/repository/results/proto-bitmap-loop-step-20261011/native/0.csv.gz
+16,8197,8192,5,8197,0,11906,4,3,not tested,not tested,8,/workspaces/repository/results/proto-bitmap-loop-step-20261011/native/0.csv.gz

@@ -25,3 +25,26 @@ Change pre-loop source memory during the loop and inspect both iteration and com
 ## Related lessons
 
 [Bounded I/O continuation](loop-caps-short-io.md), [checkpoint exit PHIs](checkpoint-exit-phi.md), [entry restart partial effects](px1-entry-restart-partial-effects.md).
+
+## Bitmap argument-record capture, 2026-10-11
+
+The [bitmap LLVM-cut prototype](../../experiments/proto/bitmap-loop-step/analysis.md)
+keeps a word index and count in an eight-byte scalar cursor, but re-enters its
+saved scalar-tail prelude. That prelude reads the encoded bitmap address from
+an argument cell. A fixed bit count permits recomputing the word limit; the
+memory-loaded address needs its original value or an immutable argument record.
+
+Twelve native stock-KVM controls change that cell after the first pending
+return, keeping both old/new bitmaps allocated and unchanged. Re-reading the
+new cell changes every answer; freezing the original encoded value preserves
+all twelve original-source results. This staged control isolates argument
+capture, not live bitmap mutation. The main fixed-record comparisons complete
+24,591 source/step/oracle pairs at quanta 1/4/16 with zero differences.
+Raw: `results/proto-bitmap-loop-step-20261011/`; adjacent argument-record,
+case and summary CSVs retain outputs and scope.
+
+These are native executions of compiled original/cut LLVM bodies, not a
+compiled re-entry runtime or pointer-authority proof. Eight scalar bytes exclude
+captured arguments, their storage and lifetime. Retaining cursor PHIs alone
+cannot justify reloading a value the source captured once. This updates the
+existing capture obligation; no scalar-pointer storage rule is introduced.

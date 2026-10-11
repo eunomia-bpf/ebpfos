@@ -101,3 +101,28 @@ is separate from establishing the source contract or admission.
 raw `results/proto-zone-order-call-boundary-20261011/`, including the failed
 `2-shape.log.gz`, `retry/shape-build.log.gz`, `final/2-shape.log.gz` and successful
 `final-corrected/` build/load output.
+
+## New loop-step ABI and call locations, 2026-10-11
+
+The [bitmap cut prototype](../../experiments/proto/bitmap-loop-step/analysis.md)
+clones a two-argument/i32-return source body into a four-argument/i64-return
+step. Its first LLVM-verifier attempt retained loop metadata with locations
+owned by the original subprogram and cleared locations on copied calls.
+After repairing those, a separate attempt still omitted locations on the new
+four-call wrapper. Both host failures precede every guest; they are not stock
+verifier rejections or negative admission results.
+
+The diagnostic now gives the physical step ABI four retained named parameters,
+assigns copied/new calls to their own diagnostic scopes, and removes loop
+metadata only after removing the corresponding backedge. Original source
+inventory remains in the selected raw input. It deliberately describes the
+new ABI rather than pretending its formal arguments are the original source
+formals. This is prototype metadata preparation, not a product source-scope
+preservation or write-authority scheme. Full product cloning still needs the
+complete source ownership graph described above.
+
+Raw: `results/proto-bitmap-loop-step-20261011/attempt-2/` and `attempt-3/`;
+[attempts](../../experiments/proto/bitmap-loop-step/attempts.csv) separate
+LLVM host rc 9 from final KVM outcomes. The earlier missing-header/enum-spelling
+build failure is retained separately. A valid instruction clone or a new
+subprogram alone does not repair every call and loop-location owner.
