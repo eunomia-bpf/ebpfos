@@ -3,6 +3,7 @@
 #include "../debug_linkage.h"
 #include "../component_link/parameter_debug.h"
 #include "numeric_address_uses.h"
+#include "llvm/Analysis/ValueTracking.h"
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/IR/IRBuilder.h"
 #include <map>
@@ -29,11 +30,66 @@ inline bool fixedArgumentAddress(llvm::Constant *value) {
   auto *global = dyn_cast_or_null<GlobalVariable>(value);
   return global && global->isConstant() && global->hasInitializer();
 }
+// Binding a real immutable index table removes the unrelated full element
+// range from a private scatter helper's independent interface. The ordinary
+// table lowering and writer analysis still check the actual specialized body;
+// this matcher adds no bounds, assumptions or memory permission.
+inline bool fixedIndexTableArgument(llvm::Argument &argument, llvm::Constant *value) {
+  using namespace llvm;
+  auto *global=dyn_cast_or_null<GlobalVariable>(value);
+  auto *array=global ? dyn_cast<ArrayType>(global->getValueType()) : nullptr;
+  if (!global || !global->isConstant() || !global->hasInitializer() ||
+      global->isInterposable() || global->getAddressSpace() || !array ||
+      !array->getNumElements() || array->getNumElements()>256 ||
+      !array->getElementType()->isIntegerTy() ||
+      array->getElementType()->getIntegerBitWidth()>64)return false;
+  for (unsigned index=0;index<array->getNumElements();++index) {
+    auto *cell=dyn_cast_or_null<ConstantInt>(global->getInitializer()->getAggregateElement(index));
+    if (!cell || cell->isNegative())return false;
+  }
+  SmallVector<Value *,16> addresses{&argument};SmallPtrSet<Value *,32> seen;
+  bool indexedStore=false;
+  while (!addresses.empty()) {
+    auto *address=addresses.pop_back_val();if(!seen.insert(address).second)continue;
+    for (User *user:address->users()) {
+      if (isa<DbgVariableIntrinsic>(user))continue;
+      if (auto *gep=dyn_cast<GetElementPtrInst>(user)) {
+        if (gep->getPointerOperand()!=address || gep->getPointerAddressSpace())return false;
+        addresses.push_back(gep);continue;
+      }
+      auto *load=dyn_cast<LoadInst>(user);
+      if (!load || load->getPointerOperand()!=address || load->isVolatile() ||
+          load->isAtomic() || load->getType()!=array->getElementType())return false;
+      SmallVector<Value *,8> indices{load};SmallPtrSet<Value *,16> indexSeen;
+      while (!indices.empty()) {
+        auto *index=indices.pop_back_val();if(!indexSeen.insert(index).second)continue;
+        for (Use &use:index->uses()) {
+          auto *observer=use.getUser();
+          if (isa<DbgVariableIntrinsic>(observer))continue;
+          if (isa<ZExtInst>(observer) || isa<SExtInst>(observer)) {
+            indices.push_back(cast<Instruction>(observer));continue;
+          }
+          auto *gep=dyn_cast<GetElementPtrInst>(observer);
+          auto *output=gep ? dyn_cast<Argument>(getUnderlyingObject(gep->getPointerOperand())) : nullptr;
+          if (!gep || &use==&gep->getOperandUse(0) || !output || output==&argument ||
+              output->getParent()!=argument.getParent() || gep->getPointerAddressSpace())return false;
+          for (User *consumer:gep->users())
+            if (auto *store=dyn_cast<StoreInst>(consumer);store && store->getPointerOperand()==gep)
+              indexedStore=true;
+        }
+      }
+    }
+  }
+  return indexedStore;
+}
+
 // Bind literal scalar, NULL, immutable global and bound function inputs at direct calls whose registers
 // would otherwise exceed BPF's ABI. Each specialized body is the real source
 // body with those inputs substituted; other calls and the original interface
 // remain. No pointer is converted to bits or recovered from an argument slot.
-inline unsigned specializeConstantPointerArguments(llvm::Module &module) {
+// The early index-table mode applies only to private fastcc helpers that
+// already fit the register ABI, before read-address transport erases the table.
+inline unsigned specializeConstantPointerArguments(llvm::Module &module, bool indexTablesOnly=false) {
   using namespace llvm;
   SmallVector<CallInst *, 64> pending;
   for (Function &function : module) for (Instruction &instruction : instructions(function))
@@ -44,7 +100,9 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module) {
     CallInst *call = pending.pop_back_val();
     Function *original = call->getCalledFunction();
     if (!original || original->isDeclaration() || original->isIntrinsic() ||
-        original->isInterposable() || original->isVarArg() || original->arg_size() <= 5 ||
+        original->isInterposable() || original->isVarArg() ||
+        (indexTablesOnly ? (original->arg_size()>5 || !original->hasLocalLinkage() ||
+                            original->getCallingConv()!=CallingConv::Fast) : original->arg_size()<=5) ||
         call->getFunctionType() != original->getFunctionType() || call->isMustTailCall() ||
         call->hasOperandBundles() || call->getMetadata("ebpfos.binding") || original->hasFnAttribute(Attribute::Naked) ||
         original->hasFnAttribute(Attribute::AllocSize)) continue;
@@ -53,7 +111,7 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module) {
     std::vector<std::pair<unsigned, Constant *>> constants;
     for (Argument &argument : original->args()) {
       unsigned index = argument.getArgNo();
-      if (argument.getType()->isIntegerTy() &&
+      if (!indexTablesOnly && argument.getType()->isIntegerTy() &&
           isa<ConstantInt>(call->getArgOperand(index))) {
         bound.push_back(index);
         constants.emplace_back(index, cast<Constant>(call->getArgOperand(index)));
@@ -63,12 +121,12 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module) {
       auto descriptor = original->getAttributes().getParamAttr(index, "ebpfos.address.value");
       // Existing numeric/ignored/read address slots already fit the ordinary
       // argument record. Specialize only the remaining memory capabilities.
-      if (descriptor.isStringAttribute() && (descriptor.getValueAsString() == "unused" ||
+      if (!indexTablesOnly && descriptor.isStringAttribute() && (descriptor.getValueAsString() == "unused" ||
           descriptor.getValueAsString() == "read" || descriptor.getValueAsString() == "i64")) continue;
       ++pointers;
       auto *value = dyn_cast<Constant>(call->getArgOperand(index));
-      bool fixed = value && (isa<ConstantPointerNull>(value) ||
-          fixedArgumentAddress(value));
+      bool fixed = value && (indexTablesOnly ? fixedIndexTableArgument(argument,value) :
+          (isa<ConstantPointerNull>(value) || fixedArgumentAddress(value)));
       if (!argument.getType()->getPointerAddressSpace() && fixed &&
           !argument.hasByValAttr() && !argument.hasStructRetAttr() &&
           !argument.hasInAllocaAttr() && !argument.hasPreallocatedAttr()) {
@@ -81,7 +139,7 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module) {
     });
     // A five-register body needs no scalar packet. Reserve its register only
     // when remaining inputs still require the existing packet ABI.
-    if (pointers <= 4 || bound.empty() ||
+    if ((!indexTablesOnly && pointers <= 4) || bound.empty() ||
         (original->arg_size() - bound.size() > 5 && pointers - boundPointers > 4)) continue;
     if (llvm::any_of(instructions(*original), [](Instruction &instruction) {
           auto *site = dyn_cast<CallBase>(&instruction);

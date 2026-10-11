@@ -4,6 +4,15 @@ A compiler control can acquire immutable table reads during optimization even wh
 
 ## What happened
 
+The October 11 [literal-argument rule/CSV](../../experiments/v-verifier/CONSTANT-INDEX-ARGUMENTS-20261011.md)
+finds WK's UUID/GUID helpers describing a byte-table index as the full 256-byte
+output range, although both actual immutable tables contain only indices 0–15.
+Binding literal tables before address transport preserves their contents for
+existing table folding and output analysis. A selected-table formal is not a
+literal call operand: the retained joined-table control produces zero clones.
+The four source/helper emissions and 8,192-pair KVM representative pass; actual
+UUID/GUID admission still awaits WK's containing full run.
+
 On 2026-10-10 [779078b2](https://github.com/eunomia-bpf/ebpfos/commit/779078b2) recorded an overflow differential control whose optimized switch formed constant-table reads through pointer selects. The existing table pass did not fold those reads, and the stock verifier rejected the address bounds. The failed attempt remains in `results/v-overflow-results-20261010.tar.gz`, `differential-corner/`, alongside the final control. The [frozen rule report](https://github.com/eunomia-bpf/ebpfos/blob/779078b2/experiments/v-verifier/WHOLE-IMAGE.md) explicitly leaves selected-pointer bounds open.
 
 The final input builder constructs its signed-minimum corner with one scalar branch. Its unchanged multiplication exports remain global: 4,096 separate native/BPF KVM pairs match six output words, including 64 minimum × −1 cases. That isolates multiplication; it does not repair or validate the failed table-address lowering. The expanded [V history](../history/2026-10-10-v-verifier-rounds.md) preserves the rule table and failed controls.

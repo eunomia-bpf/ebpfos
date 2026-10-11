@@ -20,6 +20,13 @@ spelling and absent archived codegen command were controller diagnostics,
 corrected before the final matched source checks. Check the actual entry ABI,
 ELF program section and recipe before attributing failures to the rule.
 
+The [literal-table control/CSV](../../experiments/v-verifier/CONSTANT-INDEX-ARGUMENTS-20261011.md)
+repeats the stripped diagnostic-entry section failure before any load. Its ABI
+suite also stopped because its textual variants no longer matched the shared
+fixture's conditional fixed/variadic signature; normalizing only that diagnostic
+signature restores all 20 cases without changing the shared fixture. Failed
+attempts and final recipes remain together in the cited compressed raw.
+
 ## What happened
 
 The [completed October 11 `145603Z` named delta/CSV](../history/wk-runs/wk-20261011T145603Z-completed-name-delta.md)

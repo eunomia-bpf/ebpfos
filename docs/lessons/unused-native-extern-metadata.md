@@ -4,6 +4,15 @@ A source declaration with no reachable IR use can survive in debug/BTF metadata 
 
 ## What happened
 
+The October 11 [literal-table control and CSV](../../experiments/v-verifier/CONSTANT-INDEX-ARGUMENTS-20261011.md)
+retained unused external debug declarations after folding the immutable tables.
+Libbpf rejected `VAR second linkage=2`, then loaded without program BTF;
+the differential runner correctly refused that changed verification mode.
+Ordinary `globaldce,strip-dead-debug-info` removes the dead declarations while
+both executable sections remain byte-identical. The final entry and five independently checked
+BTF helpers admit and 8,192 separate-native KVM pairs match. Both attempts
+remain in `results/v-constant-index-arguments-20261011/raw.tar.gz`.
+
 On 2026-10-05, 8ad2560d inspected 24 missing-variable-BTF first failures in the 784-object original cut. The symbols lacked executable relocations; DCE and the C++ unused-extern pass removed 21. Three retained IR uses until instcombine removed a tautological-assumption load and unreachable/dead constant users were pruned. All 24 reported relocations then disappeared, but two four-vCPU KVM rounds each admitted zero of 24 and exposed later faults/variables/container access. The full cohort was not rerun. Raw: results/u-unused-extern-20261005/ and results/u-unused-extern-2-20261005/. [Whole dead-extern report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/u-imports/UNUSED-EXTERNS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/8ad2560d).
 
 ## Root cause

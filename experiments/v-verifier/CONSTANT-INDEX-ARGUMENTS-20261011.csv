@@ -1,0 +1,192 @@
+scope,metric,value,unit,raw_source
+archive,sha256,1c1d097871adb9ba83c9a19e1044cb148c0c8299404d1210930cdf11668eebd1,hash,results/v-constant-index-arguments-20261011/raw.tar.gz
+archive,bytes,36923003,bytes,results/v-constant-index-arguments-20261011/raw.tar.gz
+archive,regular_members,1607,files,results/v-constant-index-arguments-20261011/raw.tar.gz
+is_x86_event,WK_175901_id,210,saved WK row,diagnostics/wk-175901-selected.json
+is_x86_event,WK_175901_compiled,True,saved WK row,diagnostics/wk-175901-selected.json
+is_x86_event,WK_175901_own_body_verdict,rejected,saved WK row,diagnostics/wk-175901-selected.json
+is_x86_event,WK_175901_own_body_admitted,False,saved WK row,diagnostics/wk-175901-selected.json
+is_x86_event,WK_175901_closure_complete,False,saved WK row,diagnostics/wk-175901-selected.json
+is_x86_event,WK_175901_verifier_class,pointer_provenance,saved WK row,diagnostics/wk-175901-selected.json
+is_x86_event,WK_175901_verifier_message,R1 invalid mem access 'untrusted_ptr_or_null_',saved WK row,diagnostics/wk-175901-selected.json
+init_scattered_cpuid_features,WK_175901_id,1473,saved WK row,diagnostics/wk-175901-selected.json
+init_scattered_cpuid_features,WK_175901_compiled,True,saved WK row,diagnostics/wk-175901-selected.json
+init_scattered_cpuid_features,WK_175901_own_body_verdict,admitted,saved WK row,diagnostics/wk-175901-selected.json
+init_scattered_cpuid_features,WK_175901_own_body_admitted,True,saved WK row,diagnostics/wk-175901-selected.json
+init_scattered_cpuid_features,WK_175901_closure_complete,True,saved WK row,diagnostics/wk-175901-selected.json
+init_scattered_cpuid_features,WK_175901_verifier_class,None,saved WK row,diagnostics/wk-175901-selected.json
+init_scattered_cpuid_features,WK_175901_verifier_message,,saved WK row,diagnostics/wk-175901-selected.json
+regsafe,WK_175901_id,9514,saved WK row,diagnostics/wk-175901-selected.json
+regsafe,WK_175901_compiled,True,saved WK row,diagnostics/wk-175901-selected.json
+regsafe,WK_175901_own_body_verdict,admitted,saved WK row,diagnostics/wk-175901-selected.json
+regsafe,WK_175901_own_body_admitted,True,saved WK row,diagnostics/wk-175901-selected.json
+regsafe,WK_175901_closure_complete,False,saved WK row,diagnostics/wk-175901-selected.json
+regsafe,WK_175901_verifier_class,None,saved WK row,diagnostics/wk-175901-selected.json
+regsafe,WK_175901_verifier_message,,saved WK row,diagnostics/wk-175901-selected.json
+regs_exact,WK_175901_id,9515,saved WK row,diagnostics/wk-175901-selected.json
+regs_exact,WK_175901_compiled,True,saved WK row,diagnostics/wk-175901-selected.json
+regs_exact,WK_175901_own_body_verdict,admitted,saved WK row,diagnostics/wk-175901-selected.json
+regs_exact,WK_175901_own_body_admitted,True,saved WK row,diagnostics/wk-175901-selected.json
+regs_exact,WK_175901_closure_complete,False,saved WK row,diagnostics/wk-175901-selected.json
+regs_exact,WK_175901_verifier_class,None,saved WK row,diagnostics/wk-175901-selected.json
+regs_exact,WK_175901_verifier_message,,saved WK row,diagnostics/wk-175901-selected.json
+uuid_parse,WK_175901_id,15174,saved WK row,diagnostics/wk-175901-selected.json
+uuid_parse,WK_175901_compiled,True,saved WK row,diagnostics/wk-175901-selected.json
+uuid_parse,WK_175901_own_body_verdict,rejected,saved WK row,diagnostics/wk-175901-selected.json
+uuid_parse,WK_175901_own_body_admitted,False,saved WK row,diagnostics/wk-175901-selected.json
+uuid_parse,WK_175901_closure_complete,False,saved WK row,diagnostics/wk-175901-selected.json
+uuid_parse,WK_175901_verifier_class,memory_bounds,saved WK row,diagnostics/wk-175901-selected.json
+uuid_parse,WK_175901_verifier_message,"invalid access to memory, mem_size=16 off=0 size=256",saved WK row,diagnostics/wk-175901-selected.json
+guid_parse,WK_175901_id,15178,saved WK row,diagnostics/wk-175901-selected.json
+guid_parse,WK_175901_compiled,True,saved WK row,diagnostics/wk-175901-selected.json
+guid_parse,WK_175901_own_body_verdict,rejected,saved WK row,diagnostics/wk-175901-selected.json
+guid_parse,WK_175901_own_body_admitted,False,saved WK row,diagnostics/wk-175901-selected.json
+guid_parse,WK_175901_closure_complete,False,saved WK row,diagnostics/wk-175901-selected.json
+guid_parse,WK_175901_verifier_class,memory_bounds,saved WK row,diagnostics/wk-175901-selected.json
+guid_parse,WK_175901_verifier_message,"invalid access to memory, mem_size=16 off=0 size=256",saved WK row,diagnostics/wk-175901-selected.json
+inat_get_avx_attribute,WK_175901_id,20907,saved WK row,diagnostics/wk-175901-selected.json
+inat_get_avx_attribute,WK_175901_compiled,True,saved WK row,diagnostics/wk-175901-selected.json
+inat_get_avx_attribute,WK_175901_own_body_verdict,admitted,saved WK row,diagnostics/wk-175901-selected.json
+inat_get_avx_attribute,WK_175901_own_body_admitted,True,saved WK row,diagnostics/wk-175901-selected.json
+inat_get_avx_attribute,WK_175901_closure_complete,True,saved WK row,diagnostics/wk-175901-selected.json
+inat_get_avx_attribute,WK_175901_verifier_class,None,saved WK row,diagnostics/wk-175901-selected.json
+inat_get_avx_attribute,WK_175901_verifier_message,,saved WK row,diagnostics/wk-175901-selected.json
+__uuid_parse,baseline_output_parameter_bytes,256,bytes,diagnostics/parameter-extents.json
+__ebpfos_constant_args___uuid_parse_2_0,final_output_parameter_bytes,16,bytes,diagnostics/parameter-extents.json
+__ebpfos_constant_args___uuid_parse_2_1,final_output_parameter_bytes,16,bytes,diagnostics/parameter-extents.json
+uuid_parse,final_codegen_rc,0,return code,diagnostics/final-compile-summary.json
+guid_parse,final_codegen_rc,0,return code,diagnostics/final-compile-summary.json
+__ebpfos_constant_args___uuid_parse_2_0,final_codegen_rc,0,return code,diagnostics/final-compile-summary.json
+__ebpfos_constant_args___uuid_parse_2_1,final_codegen_rc,0,return code,diagnostics/final-compile-summary.json
+constant_index_first,control_codegen_rc,0,return code,diagnostics/final-compile-summary.json
+constant_index_second,control_codegen_rc,0,return code,diagnostics/final-compile-summary.json
+constant_index_control,control_codegen_rc,0,return code,diagnostics/final-compile-summary.json
+__v_scalar_driver,control_codegen_rc,0,return code,diagnostics/final-compile-summary.json
+__ebpfos_constant_args_scatter_1_0,control_codegen_rc,0,return code,diagnostics/final-compile-summary.json
+__ebpfos_constant_args_scatter_1_1,control_codegen_rc,0,return code,diagnostics/final-compile-summary.json
+literal,host_index_specializations,2,clones,diagnostics/index-host-controls/summary.json
+mutable,host_index_specializations,0,clones,diagnostics/index-host-controls/summary.json
+volatile,host_index_specializations,0,clones,diagnostics/index-host-controls/summary.json
+public,host_index_specializations,0,clones,diagnostics/index-host-controls/summary.json
+non-index,host_index_specializations,0,clones,diagnostics/index-host-controls/summary.json
+joined,host_index_specializations,0,clones,diagnostics/index-host-controls/summary.json
+missing-debug,host_index_specializations,0,clones,diagnostics/index-host-controls/summary.json
+cases/null,host_suite_case,"{""specialized"":true}",checked result,diagnostics/existing-controls-fixed/summary.json
+cases/dynamic,host_suite_case,"{""specialized"":false}",checked result,diagnostics/existing-controls-fixed/summary.json
+cases/missing-debug,host_suite_case,"{""specialized"":false}",checked result,diagnostics/existing-controls-fixed/summary.json
+constant_cases/immutable,host_suite_case,"{""bound_bodies"":4}",checked result,diagnostics/existing-controls-fixed/summary.json
+constant_cases/poison,host_suite_case,"{""bound_bodies"":3,""invalid_address_not_bound"":true}",checked result,diagnostics/existing-controls-fixed/summary.json
+constant_cases/undef,host_suite_case,"{""bound_bodies"":3,""invalid_address_not_bound"":true}",checked result,diagnostics/existing-controls-fixed/summary.json
+constant_cases/inttoptr,host_suite_case,"{""bound_bodies"":3,""invalid_address_not_bound"":true}",checked result,diagnostics/existing-controls-fixed/summary.json
+constant_cases/mutable,host_suite_case,"{""bound_bodies"":0}",checked result,diagnostics/existing-controls-fixed/summary.json
+constant_cases/external,host_suite_case,"{""bound_bodies"":0}",checked result,diagnostics/existing-controls-fixed/summary.json
+five_register_cases/fixed,host_suite_case,"{""bound_bodies"":2}",checked result,diagnostics/existing-controls-fixed/summary.json
+five_register_cases/narrow,host_suite_case,"{""bound_bodies"":2}",checked result,diagnostics/existing-controls-fixed/summary.json
+five_register_cases/scalar-remains,host_suite_case,"{""bound_bodies"":0}",checked result,diagnostics/existing-controls-fixed/summary.json
+five_register_cases/missing-debug,host_suite_case,"{""bound_bodies"":0}",checked result,diagnostics/existing-controls-fixed/summary.json
+five_register_cases/null-six,host_suite_case,"{""bound_bodies"":1}",checked result,diagnostics/existing-controls-fixed/summary.json
+function_address_cases/local,host_suite_case,"{""bound_bodies"":2}",checked result,diagnostics/existing-controls-fixed/summary.json
+function_address_cases/global,host_suite_case,"{""bound_bodies"":2}",checked result,diagnostics/existing-controls-fixed/summary.json
+function_address_cases/weak,host_suite_case,"{""bound_bodies"":0}",checked result,diagnostics/existing-controls-fixed/summary.json
+function_address_cases/preemptable,host_suite_case,"{""bound_bodies"":0}",checked result,diagnostics/existing-controls-fixed/summary.json
+function_address_cases/external,host_suite_case,"{""bound_bodies"":0}",checked result,diagnostics/existing-controls-fixed/summary.json
+function_address_cases/dynamic,host_suite_case,"{""bound_bodies"":0}",checked result,diagnostics/existing-controls-fixed/summary.json
+host controls,existing_ABI_cases,20,cases,diagnostics/existing-controls-fixed/summary.json
+host controls,index_table_cases,7,cases,diagnostics/index-host-controls/summary.json
+KVM differential,paired_cases,8192,measured value,raw/differential-clean/comparison.json
+KVM differential,differences,0,measured value,raw/differential-clean/comparison.json
+KVM differential,vcpus,4,measured value,raw/differential-clean/comparison.json
+KVM differential,input_seed_stride,7919,measured value,raw/differential-clean/comparison.json
+KVM differential,image_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1,measured value,raw/differential-clean/comparison.json
+KVM differential,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,measured value,raw/differential-clean/comparison.json
+KVM differential,plugin_sha256,569abdc6d16e65c85db36e6031f57348ec85c23ae0933aafdfe50f3566ddc905,measured value,raw/differential-clean/comparison.json
+KVM differential,BTF_functions,6,count,raw/differential-clean/stock-verifier.log;raw/differential-clean/bpf-kvm.log
+KVM differential,independent_helper_checks,5,count,raw/differential-clean/stock-verifier.log;raw/differential-clean/bpf-kvm.log
+KVM differential,entry_programs,1,count,raw/differential-clean/stock-verifier.log;raw/differential-clean/bpf-kvm.log
+KVM differential,static_instructions,288,count,raw/differential-clean/stock-verifier.log;raw/differential-clean/bpf-kvm.log
+KVM differential,processed_instructions,289,count,raw/differential-clean/stock-verifier.log;raw/differential-clean/bpf-kvm.log
+KVM differential,verifier_limit,1000000,count,raw/differential-clean/stock-verifier.log;raw/differential-clean/bpf-kvm.log
+KVM differential,observed_words,6,count,raw/differential-clean/stock-verifier.log;raw/differential-clean/bpf-kvm.log
+.text,before_after_equal_sha256,e53c4fde4ebbf85bae8e95d3ae3b9b15dd93599f3ca338ec8ec70277a452d509,hash,diagnostics/executable-section-comparison.json
+.text,bytes,2048,bytes,diagnostics/executable-section-comparison.json
+syscall,before_after_equal_sha256,a28aa978f353e8d5f3a162017784d16f8cff0c5523c1b38e775fe4a6572c0e8e,hash,diagnostics/executable-section-comparison.json
+syscall,bytes,256,bytes,diagnostics/executable-section-comparison.json
+existing-controls,attempt_status,stale fixed/variadic diagnostic signature; host build stopped,status,diagnostics/existing-controls
+differential,attempt_status,entry section stripped; stopped before load,status,raw/differential
+differential-final,attempt_status,optional BTF fallback; runner refused; no execution credit,status,raw/differential-final
+differential-clean,attempt_status,typed BTF helper checks and 8192 matching pairs,status,raw/differential-clean
+tools/componentizer/idioms/test_constant_pointer_arguments.py,final_source_sha256,de9e5fedc9c59220f556462db6fe391526daf6f5a1e127c588cc81fb3a6ddd57,hash,diagnostics/evidence-manifest.json
+tools/componentizer/idioms/constant_pointer_arguments.h,final_source_sha256,d718267db63414e05ae9cc35c5fef82bb5cd75829546cd82e38e6b8eff5eecb3,hash,diagnostics/evidence-manifest.json
+tools/componentizer/whole_kernel/batch_units.cpp,final_source_sha256,625894e680d459b84bd60818bd64dc8b16460c13c975657a9aa3614e5ed3b79c,hash,diagnostics/evidence-manifest.json
+btf_field_type_name,WK_145603_id,8751,saved WK row,diagnostics/wk-finite-result-gains.json
+btf_field_type_name,WK_145603_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+btf_field_type_name,WK_145603_admitted,False,saved WK row,diagnostics/wk-finite-result-gains.json
+btf_field_type_name,WK_145603_closure_complete,False,saved WK row,diagnostics/wk-finite-result-gains.json
+btf_field_type_name,WK_145603_own_body_verdict,rejected,saved WK row,diagnostics/wk-finite-result-gains.json
+btf_field_type_name,WK_145603_diagnostic,At subprogram exit the register R0 is not a scalar value (map_value),saved WK row,diagnostics/wk-finite-result-gains.json
+btf_field_type_name,WK_175901_id,21355,saved WK row,diagnostics/wk-finite-result-gains.json
+btf_field_type_name,WK_175901_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+btf_field_type_name,WK_175901_admitted,True,saved WK row,diagnostics/wk-finite-result-gains.json
+btf_field_type_name,WK_175901_closure_complete,True,saved WK row,diagnostics/wk-finite-result-gains.json
+btf_field_type_name,WK_175901_own_body_verdict,admitted,saved WK row,diagnostics/wk-finite-result-gains.json
+btf_field_type_name,WK_175901_diagnostic,,saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_145603_id,2633,saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_145603_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_145603_admitted,False,saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_145603_closure_complete,False,saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_145603_own_body_verdict,rejected,saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_145603_diagnostic,At subprogram exit the register R0 is not a scalar value (map_value),saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_175901_id,21348,saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_175901_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_175901_admitted,True,saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_175901_closure_complete,True,saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_175901_own_body_verdict,admitted,saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_175901_diagnostic,,saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_145603_id,9980,saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_145603_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_145603_admitted,False,saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_145603_closure_complete,False,saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_145603_own_body_verdict,rejected,saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_145603_diagnostic,At subprogram exit the register R0 is not a scalar value (map_value),saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_175901_id,21357,saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_175901_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_175901_admitted,True,saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_175901_closure_complete,True,saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_175901_own_body_verdict,admitted,saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_175901_diagnostic,,saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_145603_id,1123,saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_145603_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_145603_admitted,False,saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_145603_closure_complete,False,saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_145603_own_body_verdict,rejected,saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_145603_diagnostic,At subprogram exit the register R0 is not a scalar value (map_value),saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_175901_id,21347,saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_175901_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_175901_admitted,True,saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_175901_closure_complete,True,saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_175901_own_body_verdict,admitted,saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_175901_diagnostic,,saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_145603_id,3932,saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_145603_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_145603_admitted,False,saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_145603_closure_complete,False,saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_145603_own_body_verdict,rejected,saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_145603_diagnostic,At subprogram exit the register R0 is not a scalar value (map_value),saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_175901_id,21350,saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_175901_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_175901_admitted,True,saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_175901_closure_complete,True,saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_175901_own_body_verdict,admitted,saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_175901_diagnostic,,saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_145603_id,9524,saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_145603_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_145603_admitted,False,saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_145603_closure_complete,False,saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_145603_own_body_verdict,rejected,saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_145603_diagnostic,At subprogram exit the register R0 is not a scalar value (map_value),saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_175901_id,21356,saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_175901_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_175901_admitted,True,saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_175901_closure_complete,True,saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_175901_own_body_verdict,admitted,saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_175901_diagnostic,,saved WK row,diagnostics/wk-finite-result-gains.json

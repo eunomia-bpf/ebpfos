@@ -228,6 +228,8 @@ int main(int argc, char **argv) {
     errs() << "BYVAL_SOURCE_PROTOTYPES arguments=" << ebpfos::explicitByvalArguments(*source, true) << '\n';
     errs() << "CURSOR_RESULT_CONTRACTS functions=" << ebpfos::lowerCursorResultOffsets(*source) << '\n';
     errs() << "FINITE_SYMBOL_RESULT_CONTRACTS functions=" << ebpfos::lowerFiniteSymbolResults(*source) << '\n';
+    errs() << "CONSTANT_INDEX_TABLE_SPECIALIZATIONS functions="
+           << ebpfos::specializeConstantPointerArguments(*source,true) << '\n';
     errs() << "NUMERIC_GRAPH_CONTRACTS arguments="
            << ebpfos::markNumericGraphContracts(*source) << '\n';
     errs() << "SCALAR_INDEX_ARGUMENTS arguments=" << ebpfos::markScalarIndexArguments(*source) << '\n';

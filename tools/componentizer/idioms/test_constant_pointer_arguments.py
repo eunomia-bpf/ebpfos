@@ -216,6 +216,12 @@ define i64 @tail_caller(ptr %a, ptr %b, ptr %c, ptr %d, ptr %e, i64 %seed, i1 %a
     # a NULL-only six-pointer case, and an unfixed scalar tail separate.
     memory_fixture = fixture.with_name('memory_call_arguments.c')
     memory_source = memory_fixture.read_text()
+    # This suite varies the fixed C interface. The shared fixture also has a
+    # variadic interface; normalize only that signature before deriving cases.
+    signature_start = memory_source.index('word seed,\n#ifdef VARIADIC_MEMORY_CONTROL')
+    signature_end = memory_source.index('\n#endif', signature_start) + len('\n#endif')
+    memory_source = (memory_source[:signature_start] + 'word seed,word flags) {' +
+                     memory_source[signature_end:])
     five_register_cases = {}
     for variant in ('fixed', 'narrow', 'scalar-remains', 'missing-debug', 'null-six'):
         source = args.out / ('five-register-' + variant + '.c')

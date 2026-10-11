@@ -1,6 +1,6 @@
 scope,metric,value,unit,raw_source
 WK 115921,map_value_return_rejections,60,functions,wk-readback.json
-finite-symbol result ABI,containing_WK_admission_delta,pending,functions,WK next containing full run
+finite-symbol result ABI,containing_WK_admission_delta,4,functions,WK 175901 completed-name-delta/changed-functions.json.gz; results/v-constant-index-arguments-20261011/raw.tar.gz
 is_x86_event,WK_115921_id,210,function id,wk-readback.json
 is_x86_event,WK_115921_own_admitted,0,boolean,wk-readback.json
 is_x86_event,WK_115921_rejection,R1 invalid mem access 'untrusted_ptr_or_null_',message,wk-readback.json
@@ -68,7 +68,7 @@ consumed tool/source,tools/componentizer/idioms/test_finite_symbol_results.cpp,5
 consumed tool/source,tools/componentizer/idioms/test_finite_symbol_results.py,97baad443e815d3ed4dd695e5db6612aa3781e906559f1065111f2bd67227878,sha256,identity.json
 consumed tool/source,experiments/v-verifier/scalar_differential_runner.c,b2b7f8f30c5bc7dc75e7bbff0e4ef45aa59d067e6ebbe7e5375bf5de5294cf7e,sha256,identity.json
 consumed tool/source,tools/componentizer/whole_kernel/scalar_test_driver.cpp,a0ce1fa69435c65feaaa7578f5d6da3d499dc9052857708d22c917c8e2948140,sha256,identity.json
-mutable-symbol result ABI,containing_WK_admission_delta,pending,functions,WK next containing full run
+mutable-symbol result ABI,containing_WK_admission_delta,1,functions,WK 175901 completed-name-delta/changed-functions.json.gz; results/v-constant-index-arguments-20261011/raw.tar.gz
 ns_tree_from_type,WK_115921_id,3932,function id,results/v-mutable-symbol-results-20261011/wk-readback.json
 ns_tree_from_type,WK_115921_own_admitted,0,boolean,results/v-mutable-symbol-results-20261011/wk-readback.json
 ns_tree_from_type,WK_115921_rejection,At subprogram exit the register R0 is not a scalar value (map_value),message,results/v-mutable-symbol-results-20261011/wk-readback.json
@@ -117,7 +117,7 @@ scalar_reg_for_stack,baseline_changed,0,functions,results/v-argument-symbol-resu
 scalar_reg_for_stack,candidate_changed,1,functions,results/v-argument-symbol-results-20261011/scoped/commands.json
 scalar_reg_for_stack,baseline_object_emitted,1,boolean,results/v-argument-symbol-results-20261011/scoped/commands.json
 scalar_reg_for_stack,candidate_object_emitted,1,boolean,results/v-argument-symbol-results-20261011/scoped/commands.json
-argument-symbol result ABI,containing_WK_admission_delta,pending,functions,results/v-argument-symbol-results-20261011/wk-row.json
+argument-symbol result ABI,containing_WK_admission_delta,1,functions,WK 175901 completed-name-delta/changed-functions.json.gz; results/v-constant-index-arguments-20261011/raw.tar.gz
 argument KVM differential,paired_cases,8192,pairs,results/v-argument-symbol-results-20261011/key-comparison.json
 argument KVM differential,differences,0,pairs,results/v-argument-symbol-results-20261011/key-comparison.json
 argument KVM differential,distinct_six_word_tuples,5378,value,results/v-argument-symbol-results-20261011/key-comparison.json
@@ -137,3 +137,78 @@ argument host controls,copied_callsite_storage_excluded,1,boolean,results/v-argu
 argument host controls,final_prepared_byte_identical_to_KVM,1,boolean,results/v-argument-symbol-results-20261011/final-tools.json
 scalar_reg_for_stack,final_output_byte_identical,1,boolean,results/v-argument-symbol-results-20261011/scoped/verification.json
 argument evidence,raw_archive_sha256,e3915edb55fc42820188e095d02889e096b4272a75b8f701b68e99904ee59047,sha256,results/v-argument-symbol-results-20261011.tar.gz
+btf_field_type_name,WK_145603_id,8751,saved WK row,diagnostics/wk-finite-result-gains.json
+btf_field_type_name,WK_145603_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+btf_field_type_name,WK_145603_admitted,False,saved WK row,diagnostics/wk-finite-result-gains.json
+btf_field_type_name,WK_145603_closure_complete,False,saved WK row,diagnostics/wk-finite-result-gains.json
+btf_field_type_name,WK_145603_own_body_verdict,rejected,saved WK row,diagnostics/wk-finite-result-gains.json
+btf_field_type_name,WK_145603_diagnostic,At subprogram exit the register R0 is not a scalar value (map_value),saved WK row,diagnostics/wk-finite-result-gains.json
+btf_field_type_name,WK_175901_id,21355,saved WK row,diagnostics/wk-finite-result-gains.json
+btf_field_type_name,WK_175901_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+btf_field_type_name,WK_175901_admitted,True,saved WK row,diagnostics/wk-finite-result-gains.json
+btf_field_type_name,WK_175901_closure_complete,True,saved WK row,diagnostics/wk-finite-result-gains.json
+btf_field_type_name,WK_175901_own_body_verdict,admitted,saved WK row,diagnostics/wk-finite-result-gains.json
+btf_field_type_name,WK_175901_diagnostic,,saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_145603_id,2633,saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_145603_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_145603_admitted,False,saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_145603_closure_complete,False,saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_145603_own_body_verdict,rejected,saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_145603_diagnostic,At subprogram exit the register R0 is not a scalar value (map_value),saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_175901_id,21348,saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_175901_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_175901_admitted,True,saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_175901_closure_complete,True,saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_175901_own_body_verdict,admitted,saved WK row,diagnostics/wk-finite-result-gains.json
+cattr_name,WK_175901_diagnostic,,saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_145603_id,9980,saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_145603_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_145603_admitted,False,saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_145603_closure_complete,False,saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_145603_own_body_verdict,rejected,saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_145603_diagnostic,At subprogram exit the register R0 is not a scalar value (map_value),saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_175901_id,21357,saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_175901_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_175901_admitted,True,saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_175901_closure_complete,True,saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_175901_own_body_verdict,admitted,saved WK row,diagnostics/wk-finite-result-gains.json
+core_relo_kind_str,WK_175901_diagnostic,,saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_145603_id,1123,saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_145603_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_145603_admitted,False,saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_145603_closure_complete,False,saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_145603_own_body_verdict,rejected,saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_145603_diagnostic,At subprogram exit the register R0 is not a scalar value (map_value),saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_175901_id,21347,saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_175901_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_175901_admitted,True,saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_175901_closure_complete,True,saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_175901_own_body_verdict,admitted,saved WK row,diagnostics/wk-finite-result-gains.json
+e820_type_to_string,WK_175901_diagnostic,,saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_145603_id,3932,saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_145603_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_145603_admitted,False,saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_145603_closure_complete,False,saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_145603_own_body_verdict,rejected,saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_145603_diagnostic,At subprogram exit the register R0 is not a scalar value (map_value),saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_175901_id,21350,saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_175901_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_175901_admitted,True,saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_175901_closure_complete,True,saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_175901_own_body_verdict,admitted,saved WK row,diagnostics/wk-finite-result-gains.json
+ns_tree_from_type,WK_175901_diagnostic,,saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_145603_id,9524,saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_145603_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_145603_admitted,False,saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_145603_closure_complete,False,saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_145603_own_body_verdict,rejected,saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_145603_diagnostic,At subprogram exit the register R0 is not a scalar value (map_value),saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_175901_id,21356,saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_175901_compiled,True,saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_175901_admitted,True,saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_175901_closure_complete,True,saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_175901_own_body_verdict,admitted,saved WK row,diagnostics/wk-finite-result-gains.json
+scalar_reg_for_stack,WK_175901_diagnostic,,saved WK row,diagnostics/wk-finite-result-gains.json
+WK 175901,finite_selector_named_gains,6,functions,WK completed named delta; results/v-constant-index-arguments-20261011/raw.tar.gz
+WK 175901,finite_selector_named_closure_gains,6,functions,WK completed named delta; results/v-constant-index-arguments-20261011/raw.tar.gz
+WK 175901,attribution,whole context; nine compiler artifacts and image/BTF changed,scope,docs/history/wk-runs/wk-20261011T175901Z-completed-name-delta.md
