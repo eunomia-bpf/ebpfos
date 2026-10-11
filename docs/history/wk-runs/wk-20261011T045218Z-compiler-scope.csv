@@ -1,0 +1,46 @@
+scope,metric,value,unit,function,id,compiled,prefix_original,named_original,raw_source
+completed compilation readback,denominator,20965,functions,,,,,,compiler-scope/result.json.gz
+completed compilation readback,prepared_functions,21360,functions,,,,,,compiler-scope/result.json.gz
+completed compilation readback,misclassified,36,functions,,,,,,compiler-scope/result.json.gz
+completed compilation readback,wrong_prefix_originals,15579,functions,,,,,,compiler-scope/result.json.gz
+completed compilation readback,wrong_prefix_auxiliaries,261,functions,,,,,,compiler-scope/result.json.gz
+completed compilation readback,compiled_originals,15578,functions,,,,,,compiler-scope/result.json.gz
+completed compilation readback,compiled_auxiliary,262,functions,,,,,,compiler-scope/result.json.gz
+completed compilation readback,independent_compiler_calls,0,operations,,,,,,compiler-scope/result.json.gz
+completed compilation readback,new_kvm_loads,0,operations,,,,,,compiler-scope/result.json.gz
+cohort correction,wrong numeric-prefix membership,1,function,__memcpy,792,True,True,False,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,nop_func,1175,True,True,False,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,int3_selftest_callee,1203,True,True,False,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,__static_call_return,1288,True,True,False,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,rdmsr_safe_regs,1714,True,True,False,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,wrmsr_safe_regs,1715,True,True,False,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,__fentry__,2264,True,True,False,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,ftrace_stub,6841,True,True,False,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,ftrace_stub_graph,7685,True,True,False,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,copy_page,11500,True,True,False,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,copy_to_nontemporal,15259,True,True,False,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,blake2s_compress_avx512,15461,True,True,False,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,blake2s_compress_ssse3,15462,True,True,False,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,sha256_transform_ssse3,15501,True,True,False,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,sha256_transform_avx,15502,True,True,False,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,sha256_transform_rorx,15503,False,True,False,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,sha256_ni_transform,15504,True,True,False,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,csum_partial_copy_generic,20919,True,True,False,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,insn_get_modrm,20965,True,False,True,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,insn_rip_relative,20966,True,False,True,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,insn_get_sib,20967,True,False,True,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,insn_get_displacement,20968,True,False,True,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,insn_get_immediate,20969,True,False,True,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,__get_immptr,20970,True,False,True,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,__get_immv32,20971,True,False,True,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,__get_immv,20972,True,False,True,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,insn_get_length,20973,True,False,True,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,insn_decode,20974,True,False,True,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,num_digits,20975,True,False,True,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,copy_from_user_nmi,20976,False,False,True,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,arch_wb_cache_pmem,20977,True,False,True,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,__memcpy_flushcache,20978,True,False,True,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,copy_user_flushcache,20979,False,False,True,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,ip6_string,21331,True,False,True,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,put_dec_trunc8,21332,True,False,True,compiler-scope/misclassified.jsonl.gz
+cohort correction,wrong numeric-prefix membership,1,function,put_dec_full8,21333,True,False,True,compiler-scope/misclassified.jsonl.gz
