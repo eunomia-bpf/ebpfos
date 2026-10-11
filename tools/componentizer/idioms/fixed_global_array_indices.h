@@ -86,7 +86,7 @@ inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
     if ((!record && !element->isIntegerTy()) || !element->isSized() || !integers(integers, element)) continue;
     unsigned operand = 0;
     if (row->getSourceElementType() == element && row->getNumIndices() == 1) operand = 1;
-    if (array && row->getSourceElementType() == array && row->getNumIndices() == 2)
+    if (array && row->getSourceElementType() == array && row->getNumIndices() >= 2)
       if (auto *zero = dyn_cast<ConstantInt>(row->getOperand(1)); zero && zero->isZero()) operand = 2;
     if (!operand) continue;
     Value *index = row->getOperand(operand);
@@ -94,6 +94,24 @@ inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
     auto allocation = layout.getTypeAllocSize(element);
     if (!integer || isa<Constant>(index) || allocation.isScalable() || !allocation.getFixedValue()) continue;
     uint64_t stride = allocation.getFixedValue();
+    // LLVM may combine the row and its constant member indices into one
+    // GEP. Recover the same row-relative displacement rather than requiring
+    // a separate row pointer. A second variable index is not a fixed field.
+    uint64_t offset = 0;
+    if (row->getNumOperands() > operand + 1) {
+      if (!record) continue;
+      MapVector<Value *, APInt> terms;
+      APInt displacement(64, 0);
+      if (!row->collectOffset(layout, 64, terms, displacement) ||
+          terms.size() != 1 || terms.begin()->first != index ||
+          terms.begin()->second != stride || displacement.isNegative() ||
+          displacement.getZExtValue() >= stride) continue;
+      bool fixed = true;
+      for (unsigned i = operand + 1; i < row->getNumOperands(); ++i)
+        fixed &= isa<ConstantInt>(row->getOperand(i));
+      if (!fixed) continue;
+      offset = displacement.getZExtValue();
+    }
     unsigned width = integer->getBitWidth();
     if (width > 64 || APInt(width, count).getZExtValue() != count || APInt(width, count).isNegative()) continue;
     if (computeKnownBits(index, layout, 0, nullptr, row).getMaxValue().ult(APInt(width, count))) continue;
@@ -111,7 +129,7 @@ inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
       high.sadd_ov(APInt(64, stride - 1), overflow);
       if (overflow) continue;
     }
-    SmallVector<std::pair<Value *, uint64_t>, 8> pending{{row, 0}};
+    SmallVector<std::pair<Value *, uint64_t>, 8> pending{{row, offset}};
     SmallPtrSet<Value *, 16> seen;
     bool accessed = false, supported = true;
     while (!pending.empty() && supported) {

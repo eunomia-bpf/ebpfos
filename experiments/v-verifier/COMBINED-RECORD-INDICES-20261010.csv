@@ -1,0 +1,58 @@
+subject,field,value,evidence
+ntp_clear/before,rc,-13,verdicts/64650.json.gz; derived/before/6465/program.o
+ntp_clear/before,named_safe,False,verdicts/64650.json.gz; derived/before/6465/program.o
+ntp_clear/before,slots,31,verdicts/64650.json.gz; derived/before/6465/program.o
+ntp_clear/before,processed,12,verdicts/64650.json.gz; derived/before/6465/program.o
+ntp_clear/after,rc,0,verdicts/64651.json.gz; derived/after/6465/program.o
+ntp_clear/after,named_safe,True,verdicts/64651.json.gz; derived/after/6465/program.o
+ntp_clear/after,slots,26,verdicts/64651.json.gz; derived/after/6465/program.o
+ntp_clear/after,processed,29,verdicts/64651.json.gz; derived/after/6465/program.o
+ntp_adjtimex/before,rc,-13,verdicts/64710.json.gz; derived/before/6471/program.o
+ntp_adjtimex/before,named_safe,False,verdicts/64710.json.gz; derived/before/6471/program.o
+ntp_adjtimex/before,slots,470,verdicts/64710.json.gz; derived/before/6471/program.o
+ntp_adjtimex/before,processed,32,verdicts/64710.json.gz; derived/before/6471/program.o
+ntp_adjtimex/after,rc,0,verdicts/64711.json.gz; derived/after/6471/program.o
+ntp_adjtimex/after,named_safe,True,verdicts/64711.json.gz; derived/after/6471/program.o
+ntp_adjtimex/after,slots,428,verdicts/64711.json.gz; derived/after/6471/program.o
+ntp_adjtimex/after,processed,823,verdicts/64711.json.gz; derived/after/6471/program.o
+WK/20261010T222602Z/ntp_clear,id,6467,wk-selected.json; results/wk-20261010T222602Z/per-function.jsonl.gz
+WK/20261010T222602Z/ntp_clear,compiled,True,wk-selected.json; results/wk-20261010T222602Z/per-function.jsonl.gz
+WK/20261010T222602Z/ntp_clear,own_body_admitted,True,wk-selected.json; results/wk-20261010T222602Z/per-function.jsonl.gz
+WK/20261010T222602Z/ntp_clear,closure_complete,True,wk-selected.json; results/wk-20261010T222602Z/per-function.jsonl.gz
+WK/20261010T222602Z/ntp_adjtimex,id,6473,wk-selected.json; results/wk-20261010T222602Z/per-function.jsonl.gz
+WK/20261010T222602Z/ntp_adjtimex,compiled,True,wk-selected.json; results/wk-20261010T222602Z/per-function.jsonl.gz
+WK/20261010T222602Z/ntp_adjtimex,own_body_admitted,True,wk-selected.json; results/wk-20261010T222602Z/per-function.jsonl.gz
+WK/20261010T222602Z/ntp_adjtimex,closure_complete,True,wk-selected.json; results/wk-20261010T222602Z/per-function.jsonl.gz
+WK/20261010T222602Z,compiled_net,-29,wk-named-delta.json
+WK/20261010T222602Z,admitted_net,11,wk-named-delta.json
+WK/20261010T222602Z,closure_complete_net,9,wk-named-delta.json
+WK/20261010T222602Z,admission_losses,0,wk-named-delta.json
+host-fixed-arrays,positive_functions,26,host-fixed-arrays/summary.json
+host-fixed-arrays,bounded_geps,28,host-fixed-arrays/summary.json
+host-fixed-arrays,bounded_loop_counts,6,host-fixed-arrays/summary.json
+host-fixed-arrays,implicit_and_early_exit_counts_unchanged,True,host-fixed-arrays/summary.json
+host-fixed-arrays,excluded_functions,39,host-fixed-arrays/summary.json
+host-fixed-arrays,idempotent,True,host-fixed-arrays/summary.json
+host-fixed-arrays,native_no_change,True,host-fixed-arrays/summary.json
+host-fixed-arrays,wrapping_pointer_identity_controls,2,host-fixed-arrays/summary.json
+host-fixed-arrays,host_pairs,909,host-fixed-arrays/summary.json
+host-fixed-arrays,host_differences,0,host-fixed-arrays/summary.json
+host-scalar-storage,pairs,11,host-scalar-storage/summary.json
+host-scalar-storage,supported,4,host-scalar-storage/summary.json
+host-scalar-storage,exclusions,12,host-scalar-storage/summary.json
+host-scalar-storage,repeat_stable,True,host-scalar-storage/summary.json
+host-scalar-storage,native_unchanged,True,host-scalar-storage/summary.json
+differential,paired_cases,8192,differential/comparison.json
+differential,differences,0,differential/comparison.json
+differential,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,differential/comparison.json
+differential,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential/comparison.json
+differential,plugin_sha256,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf,differential/comparison.json
+differential,distinct_results,381,differential/comparison.json
+identity,compiler/candidate-offsets.so,7affa8cc8c9924c43d177cf5d7c92d33e15f0f98915080054cc9a994db9983ec,compiler/candidate-offsets.so
+identity,compiler/baseline-offsets.so,9c07567a8caf7ba45cb19cdd005da90033ce7e64274de75ca1706c40f6ee32c0,compiler/baseline-offsets.so
+identity,derived/native.bc,4d1649532df403ad54e2e5e133778fd29496dd9fcf1d577e70c39f48af57337e,derived/native.bc
+identity,derived/bpf-bounded.bc,0a27364543a598666569f8f8a7d2f38e90dc361a28948ff9e8cf2c4bf867c74c,derived/bpf-bounded.bc
+identity,compiler/source/componentizer/idioms/fixed_global_array_indices.h,c7ce44853f6d06eed81c823356e3b652938f9adfcfbd1994e5a11c6348105ef1,compiler/source/componentizer/idioms/fixed_global_array_indices.h
+archive,sha256,b4952ccc0256b333020ea0e139eefe26a0cd8f2fdf614b08e96b14d2d6c1e5eb,results/v-combined-record-indices-20261010.tar.gz
+archive,bytes,11761961,results/v-combined-record-indices-20261010.tar.gz
+archive,members,384,results/v-combined-record-indices-20261010.tar.gz

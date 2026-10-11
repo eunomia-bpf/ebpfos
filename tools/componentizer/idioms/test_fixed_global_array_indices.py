@@ -111,6 +111,27 @@ declare void @may_not_return()
     cases['row_store'] = ('i64', 'i32 %i, i64 %bits', narrow + row +
         '%q = getelementptr i8, ptr %p, i64 2\n%short = trunc i64 %bits to i16\n'
         'store volatile i16 %short, ptr %q\n%value = load i64, ptr %p\nret i64 %value', 1)
+    combined = '%p = getelementptr [17 x { i16, i16, i32 }], ptr @integer_rows, i64 0, i64 %index, i32 1\n'
+    cases['combined_store'] = ('i16', 'i32 %i, i64 %bits', narrow + combined +
+        '%short = trunc i64 %bits to i16\nstore volatile i16 %short, ptr %p\n'
+        '%value = load volatile i16, ptr %p\nret i16 %value', 1)
+    cases['combined_first_store'] = ('i16', 'i32 %i, i64 %bits', narrow +
+        combined.replace('i32 1\n', 'i32 0\n') +
+        '%short = trunc i64 %bits to i16\nstore i16 %short, ptr %p\n'
+        '%value = load i16, ptr %p\nret i16 %value', 1)
+    cases['combined_nested_store'] = ('i64', 'i32 %i, i64 %bits', narrow +
+        '%p = getelementptr [17 x { i32, [2 x i64] }], ptr @nested, i64 0, i64 %index, i32 1, i64 1\n'
+        'store volatile i64 %bits, ptr %p\n%value = load volatile i64, ptr %p\nret i64 %value', 1)
+    cases['combined_wrapping'] = ('i16', 'i64 %index', combined +
+        '%value = load i16, ptr %p\nret i16 %value', 0)
+    cases['combined_crossing'] = ('i64', 'i32 %i', narrow + combined +
+        '%value = load i64, ptr %p, align 1\nret i64 %value', 0)
+    cases['combined_one_past'] = ('i64', 'i32 %i', narrow +
+        '%p = getelementptr [17 x { i32, [2 x i64] }], ptr @nested, i64 0, i64 %index, i32 1, i64 2\n'
+        '%value = load i64, ptr %p\nret i64 %value', 0)
+    cases['combined_escape'] = ('ptr', 'i32 %i', narrow + combined + 'ret ptr %p', 0)
+    cases['combined_vector_store'] = ('void', 'i32 %i', narrow + combined +
+        'store <2 x i16> zeroinitializer, ptr %p, align 1\nret void', 0)
     atomic = '%old = atomicrmw volatile or ptr %p, i64 %bits seq_cst, align 8\nret i64 %old'
     cases['row_rmw'] = ('i64', 'i32 %i, i64 %bits', narrow +
         '%p = getelementptr i64, ptr @atomic_rows, i64 %index\n' + atomic, 1)
@@ -362,6 +383,16 @@ ret i64 -1
                 found = index < count or (count <= 0 and (name != 'loop_unsigned_zero' or index == 0))
                 expected = index if found else (1 << 64) - 1
                 assert before == after == expected, (name, count, index, before, after)
+                pairs += 1
+    for name in ('combined_store', 'combined_first_store', 'combined_nested_store'):
+        for library in libraries:
+            function = getattr(library, name)
+            function.restype = ctypes.c_uint64 if name == 'combined_nested_store' else ctypes.c_uint16
+            function.argtypes = [ctypes.c_int32, ctypes.c_uint64]
+        for index in range(17):
+            for bits in (0, 1, 0xffff, 0x12345678abcdef01, (1 << 64) - 1):
+                expected = bits if name == 'combined_nested_store' else bits & 0xffff
+                assert [getattr(library, name)(index, bits) for library in libraries] == [expected, expected]
                 pairs += 1
     summary = {'positive_functions': sum(case[3] > 0 for case in cases.values()),
                'bounded_geps': sum(case[3] for case in cases.values()),

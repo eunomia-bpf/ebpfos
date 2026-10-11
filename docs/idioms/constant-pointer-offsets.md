@@ -48,7 +48,10 @@ and per-CPU storage; it adds no pointer or write authority.
 [Record-array control/CSV](../../experiments/v-verifier/RECORD-ARRAY-BOUNDS-20261010.md).
 
 Scalarized integer records may instead use one row address followed by
-constant byte offsets. Follow every use to complete integer loads/stores
+constant byte offsets, or combine the row and constant member indices in one
+GEP. For the combined form, recover exactly one variable row term with its
+actual element stride and a nonnegative displacement inside that row.
+Follow every use to complete integer loads/stores
 inside that row; reject escapes, variable or crossing offsets and
 pointer/float payloads. The actual initialized global extent and nonwrapping
 row scale establish the same index domain. Complete scalar-cell atomic RMWs
@@ -58,6 +61,8 @@ adds no kernel-object write contract or pointer authority. Per-CPU globals
 remain excluded. [Scalarized rows/CSV](../../experiments/v-verifier/SCALARIZED-ARRAY-ROWS-20261010.md)
 records an IDT bound repair with a remaining input-extent rejection; WK
 admission credit remains pending.
+[Combined member indices/CSVs](../../experiments/v-verifier/COMBINED-RECORD-INDICES-20261010.md)
+records the NTP array repair, containing WK gains and separate KVM comparison.
 
 For a fixed stack array, even a bounded variable index can become a prohibited
 pointer OR during BPF instruction selection. The late ABI pass reuses finite

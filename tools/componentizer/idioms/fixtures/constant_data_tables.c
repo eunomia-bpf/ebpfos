@@ -1,7 +1,33 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Generic controls: immutable integer cells and pointers to real mutable data.
 typedef unsigned long word;
-#ifdef PACKED_CELL_BOUNDS
+#ifdef COMBINED_RECORD_INDICES
+struct scalar_record { unsigned short low, high; unsigned flags; word value; };
+static volatile struct scalar_record mutable_records[3];
+__attribute__((noinline)) void record_configure(unsigned index, word bits, word salt) {
+  mutable_records[index].low = (unsigned short)bits;
+  mutable_records[index].high = (unsigned short)(bits >> 32);
+  mutable_records[index].flags = (unsigned)salt;
+  mutable_records[index].value = bits ^ (salt * 1009 + 17);
+}
+__attribute__((noinline)) word record_read(unsigned index) {
+  return mutable_records[index].value + mutable_records[index].low +
+      17UL * mutable_records[index].high + 31UL * mutable_records[index].flags;
+}
+struct input { word argument[5]; word result; };
+__attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input *input) {
+  unsigned index = (unsigned)(input->argument[0] % 3);
+  record_configure(index, input->argument[1], input->argument[2]);
+  word a = record_read(index);
+  unsigned next = (index + 1) % 3;
+  record_configure(next, input->argument[3], input->argument[4]);
+  word b = record_read(next);
+  input->argument[3] = a;
+  input->argument[4] = b;
+  input->result = a ^ (b * 67);
+  return 0;
+}
+#elif defined(PACKED_CELL_BOUNDS)
 #define CELLS 0, 1, 7, 19, 31, 47, 63, 79, 97, 113, 127, 130, 107, 23, 2, 61
 static const unsigned char packed_first[256] = {
   CELLS, CELLS, CELLS, CELLS, CELLS, CELLS, CELLS, CELLS,

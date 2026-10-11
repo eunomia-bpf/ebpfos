@@ -147,4 +147,19 @@ retained, separately from the corrected scoped admissions and 4,096 pairs.
 
 ## Related lessons
 
+The [combined-record follow-up/CSVs](../../experiments/v-verifier/COMBINED-RECORD-INDICES-20261010.md)
+recurs in `ntp_clear` and `ntp_adjtimex`: LLVM places the row index and member
+index in one GEP, while the integer-row rule expected separate addresses.
+Recovering one scaled row term plus a constant within-row displacement fixes
+both scoped stock loads. WK `20261010T222602Z` also records both as named
+admission and closure gains; the shared run has no admission losses.
+The generic control matches 8,192 separate native/eBPF KVM pairs. Its first
+ordinary-C version let LLVM SLP combine two stores into a vector, outside the
+scalar rule; that load rejected and executed zero BPF cases. Explicit volatile
+scalar accesses exercise the intended rule, and a vector-store exclusion
+retains that boundary. A later interrupted comparison and an initial host
+expectation polluted by earlier fixture writes remain in the raw archive;
+neither is counted as a completed comparison. Raw:
+`results/v-combined-record-indices-20261010.tar.gz`.
+
 [Known bits versus intervals](known-bits-remainder-interval.md), [callee bounds before masking](callee-return-bounds-before-masking.md), [checked address reassociation](checked-sum-address-reassociation.md), [source-width index flow](truncated-index-check-copy.md).
