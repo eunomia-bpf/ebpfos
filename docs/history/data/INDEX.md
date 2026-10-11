@@ -1,8 +1,8 @@
 # Retained result records
 
-Inventory updated 2026-10-11T02:17:57.298256+00:00. 3197 entries.
+Inventory updated 2026-10-11T02:18:45.818250+00:00. 3197 entries.
 
-Recorded retained storage: 19,304,816,640 allocated bytes (17.979 GiB). Raw storage freed and recorded in this inventory: 65,459,953,664 allocated bytes (60.964 GiB).
+Recorded retained storage: 19,304,505,344 allocated bytes (17.979 GiB). Raw storage freed and recorded in this inventory: 65,460,264,960 allocated bytes (60.965 GiB).
 
 Coverage and remaining evidence limits: [review](REVIEW.md), [totals](review.csv).
 
@@ -2857,7 +2857,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | px3-stack-barrier-20261010-02 | 12,288 | 2026-10-10 | PX3: px3-stack-barrier-20261010-02 | [px3-stack-barrier-20261010-02.md](../../../docs/history/data/px3-stack-barrier-20261010-02.md) | [px3-stack-barrier-20261010-02.001.csv](../../../docs/history/data/px3-stack-barrier-20261010-02.001.csv) | deleted after analysis/extract push 161a9601 |
 | px3-stack-barrier-20261010-03 | 290,816 | 2026-10-10 | PX3: px3-stack-barrier-20261010-03 | [px3-stack-barrier-20261010-03.md](../../../docs/history/data/px3-stack-barrier-20261010-03.md) | [px3-stack-barrier-20261010-03.001.csv](../../../docs/history/data/px3-stack-barrier-20261010-03.001.csv) | deleted after analysis/extract push 7ead470b |
 | px3-stack-barrier-20261010-04 | 155,648 | 2026-10-10 | PX3: px3-stack-barrier-20261010-04 | [px3-stack-barrier-20261010-04.md](../../../docs/history/data/px3-stack-barrier-20261010-04.md) | [px3-stack-barrier-20261010-04.001.csv](../../../docs/history/data/px3-stack-barrier-20261010-04.001.csv) | retained directory |
-| px3-stack-barrier-20261010-05 | 311,296 | 2026-10-10 | PX3: px3-stack-barrier-20261010-05 | [px3-stack-barrier-20261010-05.md](../../../docs/history/data/px3-stack-barrier-20261010-05.md) | [px3-stack-barrier-20261010-05.001.csv](../../../docs/history/data/px3-stack-barrier-20261010-05.001.csv) | retained directory |
+| px3-stack-barrier-20261010-05 | 311,296 | 2026-10-10 | PX3: px3-stack-barrier-20261010-05 | [px3-stack-barrier-20261010-05.md](../../../docs/history/data/px3-stack-barrier-20261010-05.md) | [px3-stack-barrier-20261010-05.001.csv](../../../docs/history/data/px3-stack-barrier-20261010-05.001.csv) | deleted after analysis/extract push f792da29 |
 | px3-sti-interrupt-delay-20261010-01 | 15,319,040 | 2026-10-10 | PX3: px3-sti-interrupt-delay-20261010-01 | [px3-sti-interrupt-delay-20261010-01.md](../../../docs/history/data/px3-sti-interrupt-delay-20261010-01.md) | [px3-sti-interrupt-delay-20261010-01.001.csv](../../../docs/history/data/px3-sti-interrupt-delay-20261010-01.001.csv), [measurements.csv](../../../experiments/proto/sti-interrupt-delay/measurements.csv) | retained directory |
 | px3-sti-interrupt-delay-20261010-02 | 15,314,944 | 2026-10-10 | PX3: px3-sti-interrupt-delay-20261010-02 | [px3-sti-interrupt-delay-20261010-02.md](../../../docs/history/data/px3-sti-interrupt-delay-20261010-02.md) | [px3-sti-interrupt-delay-20261010-02.001.csv](../../../docs/history/data/px3-sti-interrupt-delay-20261010-02.001.csv), [measurements.csv](../../../experiments/proto/sti-interrupt-delay/measurements.csv) | retained directory |
 | px3-swapgs-20261010-01 | 24,576 | 2026-10-10 | PX3: px3-swapgs-20261010-01 | [px3-swapgs-20261010-01.md](../../../docs/history/data/px3-swapgs-20261010-01.md) | [px3-swapgs-20261010-01.001.csv](../../../docs/history/data/px3-swapgs-20261010-01.001.csv) | deleted after analysis/extract push 41151671 |
