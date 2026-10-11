@@ -1,0 +1,12 @@
+member,line_in_preview,record,key,value
+px1-work-prefix-cancel-20261010a/interruption.json.gz,0,json,status,interrupted-no-guest-evidence
+px1-work-prefix-cancel-20261010a/interruption.json.gz,0,json,module_output_present,true
+px1-work-prefix-cancel-20261010a/interruption.json.gz,0,json,client_output_present,false
+px1-work-prefix-cancel-20261010a/interruption.json.gz,0,json,console_present,false
+px1-work-prefix-cancel-20261010a/interruption.json.gz,0,json,runner_log_bytes,0
+px1-work-prefix-cancel-20261010a/interruption.json.gz,0,json,build_log_uncompressed_bytes,0
+px1-work-prefix-cancel-20261010a/interruption.json.gz,0,json,exit_status,unavailable
+px1-work-prefix-cancel-20261010a/interruption.json.gz,0,json,cause,unestablished; runner process absent on resumption
+px1-work-prefix-cancel-20261010a:artifact-counts,0,json,regular_files,5
+px1-work-prefix-cancel-20261010a:artifact-counts,0,json,member_bytes,1589126
+px1-work-prefix-cancel-20261010a:artifact-counts,0,json,extensions..gz,5
