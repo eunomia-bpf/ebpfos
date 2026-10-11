@@ -1,29 +1,21 @@
-# sc-paired-source-updates-20261009.commit.json
+# paired source updates commit record
 
-Recorded 2026-10-10 from `results/sc-paired-source-updates-20261009.commit.json`. Run date 2026-10-09 (name); lane SC; stored allocation 4,096 bytes.
+Raw: `results/sc-paired-source-updates-20261009.commit.json`. [Original 1](sc-paired-source-updates-20261009.commit.json.001.csv) retain selected commands, summary fields, original diagnostics and verdicts. [Prior technical narrative](sc-paired-source-updates-20261009.commit.json.analysis-history.csv) preserves the former report verbatim, including its historical observations and scope.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc paired source updates 20261009.commit.json. The commands, tables and diagnostics below define the recoverable scope.
+| Rule / record | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| Archived paired source updates commit record | None newly measured by this maintenance | Saved control/diagnostic observations in the original CSV; no rerun |
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+## Current result and open problems
 
-Observed results (source statements, including failed attempts):
+The original record preserves call/effect/dependency observations or their archive/publication metadata. Host source analysis and completed archive/publication steps do not establish guest execution or a newly admitted Linux closure. Retained diagnostics and target-set obligations remain separate from any original scoped control verdict.
 
-- `sc-paired-source-updates-20261009.commit.json`: archived_sources_match_commit.static_calls/pass.cpp=e9d4312cc9ff35239e151af78835638b31ae2f1024526fae5503040ad37fed24
-- `sc-paired-source-updates-20261009.commit.json:artifact-counts`: regular_files=1
-- `sc-paired-source-updates-20261009.commit.json:artifact-counts`: member_bytes=704
+The original report and CSV refer to the archived inputs and compiler/image identities actually recorded there. Missing identities and invocations remain unknown; no current source state is substituted. Source inventories, object headers, host compilation and verifier processing lines do not by themselves establish executed native/BPF equivalence. Repeated diagnostics do not count as independent experiments. The original bounded control does not establish arbitrary interleavings, whole-kernel admission, all-eBPF boot or BusyBox.
 
-The extract contains 12 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+ Current per-function admission belongs to WK, separately from these archived observations.
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+This maintenance changes documentation/storage only. It ran no compiler, verifier, KVM, whole-image round or fixture and copied no canonical IR/BTF/image.
 
-Inspection listed 1 regular files and read 2 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+## Retention
 
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Reader inspection version: 9.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [sc-paired-source-updates-20261009.commit.json.001.csv](sc-paired-source-updates-20261009.commit.json.001.csv).
+No documented extraction hold or current executable consumer was found. Raw remains until this analysis and every linked CSV are pushed/indexed; retirement checks actual age and open readers.

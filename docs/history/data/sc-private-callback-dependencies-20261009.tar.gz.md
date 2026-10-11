@@ -1,49 +1,21 @@
-# sc-private-callback-dependencies-20261009.tar.gz
+# private callback dependencies
 
-Recorded 2026-10-10 from `results/sc-private-callback-dependencies-20261009.tar.gz`. Run date 2026-10-09 (name); lane SC; stored allocation 3,768,320 bytes.
+Raw: `results/sc-private-callback-dependencies-20261009.tar.gz`. [Original 1](sc-private-callback-dependencies-20261009.tar.gz.001.csv), [Original 2](sc-private-callback-dependencies-20261009.tar.gz.002.csv), [Original 3](sc-private-callback-dependencies-20261009.tar.gz.003.csv), [Original 4](sc-private-callback-dependencies-20261009.tar.gz.004.csv), [Original 5](sc-private-callback-dependencies-20261009.tar.gz.005.csv), [Original 6](sc-private-callback-dependencies-20261009.tar.gz.006.csv) retain selected commands, summary fields, original diagnostics and verdicts. [Prior technical narrative](sc-private-callback-dependencies-20261009.tar.gz.analysis-history.csv) preserves the former report verbatim, including its historical observations and scope.
 
-The existing committed analysis describes the experiment and its inputs:
+| Rule / record | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| Archived private callback dependencies | None newly measured by this maintenance | Saved control/diagnostic observations in the original CSV; no rerun |
 
-From [docs/history/2026-10-10-sc-static-calls-rounds.md](../../../docs/history/2026-10-10-sc-static-calls-rounds.md):
+## Current result and open problems
 
-> Raw ranking: `results/sc-core-container-effects-20261010.tar.gz` (`priority/`).
-> Target replay: `results/sc-hub-verdicts-20261010.tar.gz`
-> (`bindings.json`, `verdicts.json`, `hubs.json`, `checks.json`, `check.py`).
-> Source checks: `results/sc-integer-address-erasure-20261010.tar.gz`
-> (numeric address-origin repair; all 804 focused rows unchanged);
-> `results/sc-array-index-effects-20261010.tar.gz`;
-> `results/sc-indexed-code-erasure-20261010.tar.gz`;
-> `results/sc-array-member-effects-20261010.tar.gz`.
-> Earlier immutable-array specialization and compiler controls: STATUS.md,
-> `results/sc-private-callback-dependencies-20261009.tar.gz`.
+The original record preserves call/effect/dependency observations or their archive/publication metadata. Host source analysis and completed archive/publication steps do not establish guest execution or a newly admitted Linux closure. Retained diagnostics and target-set obligations remain separate from any original scoped control verdict.
 
-Recorded command/input/tool observations:
+The original report and CSV refer to the archived inputs and compiler/image identities actually recorded there. Missing identities and invocations remain unknown; no current source state is substituted. Source inventories, object headers, host compilation and verifier processing lines do not by themselves establish executed native/BPF equivalence. Repeated diagnostics do not count as independent experiments. The original bounded control does not establish arbitrary interleavings, whole-kernel admission, all-eBPF boot or BusyBox.
 
-- `sc-private-callback-dependencies-20261009/final-static-suite/__SCK__open-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-private-callback-dependencies-20261009/final.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-private-callback-dependencies-20261009/final-static-suite/lowered.bc -disable-output
-- `sc-private-callback-dependencies-20261009/final-static-suite/__SCK__sample-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-private-callback-dependencies-20261009/final.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-private-callback-dependencies-20261009/final-static-suite/lowered.bc -disable-output
-- `sc-private-callback-dependencies-20261009/final-static-suite/field-selection-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-private-callback-dependencies-20261009/final.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-private-callback-dependencies-20261009/final-static-suite/fields-lowered.bc -disable-output
+ Current per-function admission belongs to WK, separately from these archived observations.
 
-Observed results (source statements, including failed attempts):
+This maintenance changes documentation/storage only. It ran no compiler, verifier, KVM, whole-image round or fixture and copied no canonical IR/BTF/image.
 
-- `sc-private-callback-dependencies-20261009/controls/argument_taken_fixture-bindings.json`: callback_refusals[0].reason=callback_prototype_mismatch
-- `sc-private-callback-dependencies-20261009/controls/baseline-bindings.json`: callback_refusals[0].reason=callback_prototype_mismatch
-- `sc-private-callback-dependencies-20261009/controls/argument_taken_fixture-bindings.json`: write_effects.unattributed_by_reason.opaque_indirect_memory_effect=7
-- `sc-private-callback-dependencies-20261009.tar.gz:artifact-counts`: member_bytes=12734429
-- `sc-private-callback-dependencies-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=2
-- `sc-private-callback-dependencies-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=34
+## Retention
 
-The extract contains 37,997 observation/field/table rows from 112 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 447 regular files and read 130 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Reader inspection version: 9.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [sc-private-callback-dependencies-20261009.tar.gz.001.csv](sc-private-callback-dependencies-20261009.tar.gz.001.csv), [sc-private-callback-dependencies-20261009.tar.gz.002.csv](sc-private-callback-dependencies-20261009.tar.gz.002.csv), [sc-private-callback-dependencies-20261009.tar.gz.003.csv](sc-private-callback-dependencies-20261009.tar.gz.003.csv), [sc-private-callback-dependencies-20261009.tar.gz.004.csv](sc-private-callback-dependencies-20261009.tar.gz.004.csv), [sc-private-callback-dependencies-20261009.tar.gz.005.csv](sc-private-callback-dependencies-20261009.tar.gz.005.csv), [sc-private-callback-dependencies-20261009.tar.gz.006.csv](sc-private-callback-dependencies-20261009.tar.gz.006.csv).
+No documented extraction hold or current executable consumer was found. Raw remains until this analysis and every linked CSV are pushed/indexed; retirement checks actual age and open readers.
