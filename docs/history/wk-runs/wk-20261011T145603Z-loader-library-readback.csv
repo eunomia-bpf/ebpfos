@@ -12,3 +12,5 @@ observed scope,selected_library_matches_saved_context,True,readback.json.gz
 observed scope,actual_loader_matches_saved_identity,True,readback.json.gz
 observed scope,evidence_scope,absence/presence of symbol alone is not a runtime transport test; transport failure is from U retained KVM control on this exact archive,readback.json.gz
 frozen report limitation,text,Frozen loader uses canonical libbpf without L1 field-access transport; matching-library field-authority measurement remains pending. [Library readback/CSV](../../docs/history/wk-runs/wk-20261011T145603Z-loader-library-readback.md).,../verifier-limitation.json.gz
+report metadata readback,actual_run_note_visible,True,report-readback.json.gz
+report metadata readback,queued_image_note_excluded,True,report-readback.json.gz
