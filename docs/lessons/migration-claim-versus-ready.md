@@ -445,3 +445,41 @@ partial submission, cancellation, owner death, source lock/RCU discipline,
 whole-call quiescence and code retirement remain open. This extends the existing
 early-release trap without adding a product per-call charge or changing a
 compiler/verifier rule; replacement safety remains in design.md.
+
+## Partial group submission retained nonexistent completion work
+
+[Migration access partial group](../../experiments/proto/migration-access-partial-group/README.md)
+measures one parent taking one shared reservation for two planned continuations.
+The first publication into a real capacity-one HASH map succeeds; the second
+fails -E2BIG=-7. Both separate native/stock-JIT KVM guests use actual kernel maps.
+All 48 second attempts per guest fail, leaving key 1 absent and key 0 intact.
+The parent returns error 7 with its first publication and counter increment
+already committed. This differs from the earlier failed-publication test's
+second parent, which owned a separate reservation and performed no counter write.
+
+All 16 policies that retain the failed child's completion contribution end with
+remaining=1 and retained access even after every stored continuation finishes;
+late copy/read reject 16. All 16 policies that subtract the failed contribution
+and release the whole group allow early copying, then send the successful
+child's saved-address increment into the marker. All 16 failed-child-only
+cleanups preserve that child's protection, reject early copying and match the
+one-child control's final fields/read after completion. The group's ownership
+flag prevents double release in the premature-release cases; no count underflow
+or wrapping creates the result.
+
+Native/JIT match 128 trials / 768 source entries. Each guest completes 64 stored
+continuations, takes 64 reservations, releases 48 and retains sixteen in the
+negative missing-cleanup cases. All 64 stock loads admit at unchanged budgets;
+first builds, guests and independent extraction succeed, with zero unexpected
+errors or recursion misses. Compressed raw evidence remains retained.
+
+Planned completion work differs from stored work after partial submission.
+Cleanup must remove the nonexistent child's contribution while retaining access
+for already published work. Releasing an entire group is not the same as
+releasing a failed entry's separate reservation. This extends the existing
+cleanup/early-release trap. Only a real storage-capacity failure and serialized
+entries are measured; general allocation failure, concurrent submission,
+cancellation, owner death, source lock/RCU discipline, generated continuations,
+whole-call quiescence and retirement remain open. Two blocked copy attempts are
+observed, not an infinite-hang claim. No product per-call charge or compiler,
+kernel or verifier rule changes; replacement safety remains in design.md.

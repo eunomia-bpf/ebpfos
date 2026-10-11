@@ -1,0 +1,9 @@
+run,mode,policy,trials,source_entries,published_records,real_publication_failures,failed_child_contributions_removed,groups_released_on_failure,continuations_completed,early_copy_rejections,late_copy_rejections,migrations,reads_rejected,reservations,releases,leaked_reservations,phantom_remaining_children,changed_markers,missing_counter_updates,unexpected_errors
+proto-migration-access-partial-group-20261011-01,native,one_child,16,96,16,0,0,0,16,16,0,16,0,16,16,0,0,0,0,0
+proto-migration-access-partial-group-20261011-01,native,keep_failed_child,16,96,16,16,0,0,16,16,16,0,16,16,0,16,16,0,0,0
+proto-migration-access-partial-group-20261011-01,native,release_group,16,96,16,16,16,16,16,0,16,16,0,16,16,0,0,16,16,0
+proto-migration-access-partial-group-20261011-01,native,drop_failed_child,16,96,16,16,16,0,16,16,0,16,0,16,16,0,0,0,0,0
+proto-migration-access-partial-group-20261011-01,compiled,one_child,16,96,16,0,0,0,16,16,0,16,0,16,16,0,0,0,0,0
+proto-migration-access-partial-group-20261011-01,compiled,keep_failed_child,16,96,16,16,0,0,16,16,16,0,16,16,0,16,16,0,0,0
+proto-migration-access-partial-group-20261011-01,compiled,release_group,16,96,16,16,16,16,16,0,16,16,0,16,16,0,0,16,16,0
+proto-migration-access-partial-group-20261011-01,compiled,drop_failed_child,16,96,16,16,16,0,16,16,0,16,0,16,16,0,0,0,0,0
