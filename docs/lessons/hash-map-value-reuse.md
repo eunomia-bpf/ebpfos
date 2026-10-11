@@ -142,3 +142,32 @@ requires exclusion from consumption or preservation of intervening changes;
 this experiment measures the lost claim, not a general ownership solution.
 The ordered and distinct-slot controls establish only their finite schedules.
 General concurrent rollback, reclamation and source synchronization remain open.
+
+## Ownership before payload preparation (2026-10-11)
+
+[Preparation claim](../../experiments/proto/migration-access-preparation-claim/README.md)
+claims a bound record active 1→2 before writing prepared fields. In all sixteen
+early-claim trials per guest, a held-stage consumer observes two and refuses;
+after the real binding insertion fails, restoration and own-count cleanup let
+the accepted continuation run with its original increment. Sixteen distinct
+unbound preparation controls per guest also preserve that increment.
+
+In all sixteen late-claim trials per guest, the accepted entry consumes the
+prepared increment before the producer claims ownership. The later comparison
+observes zero and refuses restoration. This prevents the preceding experiment's
+revived claim, marker change and count underflow, yet leaves the counter two
+above the accepted sum. No final repeat succeeds under any policy. Counts drain
+to zero and reservation/release totals balance even with the wrong increment.
+
+All 96 separate native/stock-JIT cases / 1,248 snapshots / 192 reports / 1,152
+entries match, including the wrong-sum policy. All 48 stock loads admit at
+unchanged budgets; first builds, guests and extraction pass. Forty-eight binding
+failures per guest are actual -E2BIG insertions; timeouts and unexpected errors
+are zero. Native slots remain shared and expose the same mutations.
+
+Ownership acquired after a visible payload mutation can prevent stale rollback
+without undoing the already-observed effect. The early claim excludes consumption
+before this mutation in the finite fixture; it is a source synchronization phase,
+not a verifier change or general compiler rule. Successful-publication handoff,
+reservation/restoration failures, other producers and general source lifetime
+protocols remain open. Existing architecture and safety rules are unchanged.

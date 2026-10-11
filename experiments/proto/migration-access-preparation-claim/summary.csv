@@ -1,0 +1,7 @@
+run,mode,policy,trials,source_entries,count_reservations,successful_publications,failed_binding_publications,failed_contributions_removed,payload_claim_attempts,payload_claim_successes,payload_restorations,restores_refused,held_failures,continuations_completed,continuations_refused,reservations,releases,migrations,copies_refused,changed_accepted_delta,wrong_counter_sums,revived_completed_claims,count_underflows,changed_markers,timeouts,unexpected_errors
+proto-migration-access-preparation-claim-20261011-01,native,claim_before_preparation,16,192,16,16,16,16,16,16,16,0,16,16,32,16,16,16,48,0,0,0,0,0,0,0
+proto-migration-access-preparation-claim-20261011-01,native,claim_after_consumption,16,192,16,16,16,16,16,0,0,16,16,16,32,16,16,16,48,16,16,0,0,0,0,0
+proto-migration-access-preparation-claim-20261011-01,native,distinct_payload,16,192,16,16,16,16,0,0,0,0,16,16,32,16,16,16,48,0,0,0,0,0,0,0
+proto-migration-access-preparation-claim-20261011-01,compiled,claim_before_preparation,16,192,16,16,16,16,16,16,16,0,16,16,32,16,16,16,48,0,0,0,0,0,0,0
+proto-migration-access-preparation-claim-20261011-01,compiled,claim_after_consumption,16,192,16,16,16,16,16,0,0,16,16,16,32,16,16,16,48,16,16,0,0,0,0,0
+proto-migration-access-preparation-claim-20261011-01,compiled,distinct_payload,16,192,16,16,16,16,0,0,0,0,16,16,32,16,16,16,48,0,0,0,0,0,0,0
