@@ -1,0 +1,34 @@
+scope,metric,value,raw_source
+before,observed_utc,"""2026-10-11T15:26:35.481955+00:00""",leaf-symbol-context/before-readback.json.gz
+before,scope,"""real host llvm-nm on one frozen compiled ELF; no KVM/load/entry execution""",leaf-symbol-context/before-readback.json.gz
+before,object_sha256,"""bc359c020f2a92a5ccad6989746ce46cbe62029ef22a9d67d7e5a23c54495891""",leaf-symbol-context/before-readback.json.gz
+before,object_bytes,513560,leaf-symbol-context/before-readback.json.gz
+before,nm_sha256,"""3f85dd567c2806f2c031e317871e7145f858072fc9595aba4dc33d2e3a671402""",leaf-symbol-context/before-readback.json.gz
+before,llvm_shared_library_sha256,"""5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0""",leaf-symbol-context/before-readback.json.gz
+before,same_stdout,true,leaf-symbol-context/before-readback.json.gz
+before,stdout_sha256,"""31373fe9e54e85eea5326db81479a2829e98229ad9dfcacd190e514e7db13ebd""",leaf-symbol-context/before-readback.json.gz
+before,process_queries,2,leaf-symbol-context/before-readback.json.gz
+before,second_object_materialized,true,leaf-symbol-context/before-readback.json.gz
+before,diagnostic_loader_sha256,"""a0c3a1241da90f396f2a8dcc2fe281286b0823d511422cc6d6a29d46aa191680""",leaf-symbol-context/before-readback.json.gz
+before,diagnostic_load_keys_distinct,true,leaf-symbol-context/before-readback.json.gz
+before,elapsed_host_control_seconds,0.05646307114511728,leaf-symbol-context/before-readback.json.gz
+before,leaf_symbols_executed,2,leaf-symbol-context/before-readback.json.gz
+after,observed_utc,"""2026-10-11T15:26:35.832814+00:00""",leaf-symbol-context/after-readback.json.gz
+after,scope,"""real host llvm-nm on one frozen compiled ELF; no KVM/load/entry execution""",leaf-symbol-context/after-readback.json.gz
+after,object_sha256,"""bc359c020f2a92a5ccad6989746ce46cbe62029ef22a9d67d7e5a23c54495891""",leaf-symbol-context/after-readback.json.gz
+after,object_bytes,513560,leaf-symbol-context/after-readback.json.gz
+after,nm_sha256,"""3f85dd567c2806f2c031e317871e7145f858072fc9595aba4dc33d2e3a671402""",leaf-symbol-context/after-readback.json.gz
+after,llvm_shared_library_sha256,"""5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0""",leaf-symbol-context/after-readback.json.gz
+after,same_stdout,true,leaf-symbol-context/after-readback.json.gz
+after,stdout_sha256,"""31373fe9e54e85eea5326db81479a2829e98229ad9dfcacd190e514e7db13ebd""",leaf-symbol-context/after-readback.json.gz
+after,process_queries,1,leaf-symbol-context/after-readback.json.gz
+after,second_object_materialized,false,leaf-symbol-context/after-readback.json.gz
+after,diagnostic_loader_sha256,"""a0c3a1241da90f396f2a8dcc2fe281286b0823d511422cc6d6a29d46aa191680""",leaf-symbol-context/after-readback.json.gz
+after,diagnostic_load_keys_distinct,true,leaf-symbol-context/after-readback.json.gz
+after,elapsed_host_control_seconds,0.02773976419121027,leaf-symbol-context/after-readback.json.gz
+after,leaf_symbols_executed,1,leaf-symbol-context/after-readback.json.gz
+after,leaf_symbols_reused,1,leaf-symbol-context/after-readback.json.gz
+focused host tests,passed,6,leaf-symbol-context/host-tests-focused.log.gz
+focused host tests,unittest_seconds,0.020,leaf-symbol-context/host-tests-focused.log.gz
+full host tests,passed,209,leaf-symbol-context/host-tests-full.log.gz
+full host tests,unittest_seconds,4.802,leaf-symbol-context/host-tests-full.log.gz

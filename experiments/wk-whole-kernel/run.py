@@ -210,7 +210,10 @@ def undefined_symbols(object_bytes, object_path, log):
     tool = Path(shutil.which('llvm-nm-18'))
     recipe = dict(kind='leaf-undefined-symbols', object=content(object_bytes),
                   tool=CACHE.file(tool) if CACHE is not None else digest(tool),
-                  context=CACHE.context if CACHE is not None else {},
+                  # llvm-nm consumes the ELF and its shared LLVM library;
+                  # guest image/BTF context belongs to the later load key.
+                  context={name:CACHE.context[name] for name in ('llvm',)
+                           if name in CACHE.context} if CACHE is not None else {},
                   flags=['--undefined-only'])
     identity = key(recipe)
     if CACHE is not None:

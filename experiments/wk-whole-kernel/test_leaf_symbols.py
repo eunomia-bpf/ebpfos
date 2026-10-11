@@ -66,6 +66,21 @@ class LeafSymbols(unittest.TestCase):
             self.query(b'object', 'second')
         self.assertEqual(invoke.call_count, 2)
 
+    def test_changed_image_and_btf_reuse_identical_object_and_llvm(self):
+        result = subprocess.CompletedProcess([], 0, b' U real_callee\n', b'')
+        with patch.object(run, 'CACHE', self.cache), \
+             patch.object(run.shutil, 'which', return_value=str(self.tool)), \
+             patch.object(run.subprocess, 'run', return_value=result) as invoke:
+            self.cache.context = {'llvm':'same shared library', 'image':'first image',
+                                  'btf':'first descriptor'}
+            self.assertEqual(self.query(b'object with real callee', 'first'), ' U real_callee\n')
+            self.cache.context = {'llvm':'same shared library', 'image':'changed image',
+                                  'btf':'changed descriptor'}
+            self.assertEqual(self.query(b'object with real callee', 'second'), ' U real_callee\n')
+        self.assertEqual(invoke.call_count, 1)
+        self.assertFalse((self.root/'second').exists())
+        self.assertEqual((self.root/'first.gz').read_bytes(), (self.root/'second.gz').read_bytes())
+
     def test_failed_query_never_becomes_a_closed_leaf_or_cached_success(self):
         result = subprocess.CompletedProcess([], 1, b'', b'bad ELF')
         with patch.object(run, 'CACHE', self.cache), \
