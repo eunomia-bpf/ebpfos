@@ -85,3 +85,18 @@ Raw `results/sc-core-native-flows-20261011.tar.gz` retains paired source checks
 and existing compiler boundary suites. Other unknown writes keep APIC/clock
 open. This is host compiler evidence; WK admission and KVM differential are
 pending. Check source-field identity separately from a common pointee type.
+
+## October 11: independently checked scalar helpers
+
+U's [scalar shift-count rule/CSV](../../experiments/u-imports/scalar-shift-counts-20261011.md)
+recurs at two metadata boundaries. A new DIBuilder in the existing source
+module left the helper definition without a compile unit; explicitly retaining
+the parent's unit repairs the LLVM verifier failure. Applying extraction after
+the execution driver's finalization then emitted unnormalized helper BTF:
+libbpf reported EINVAL, ignored optional BTF, and static checking hit one
+million instructions. Reusing the existing subprogram finalizer after extraction
+repairs the adapter; production extracts before that finalizer. The source and
+helper independently admit, and 4,446 real KVM executions match a separate
+original-Linux guest. Both failed attempts remain compressed under
+`results/u-radix-shifts-20261011/`. IR validity alone does not establish valid
+program BTF or an independently tested global argument contract.

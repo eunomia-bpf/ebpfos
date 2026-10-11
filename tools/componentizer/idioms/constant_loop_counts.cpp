@@ -18,6 +18,7 @@
 #include "finite_effect_loops.h"
 #include "subtraction_loops.h"
 #include "halving_loop_bounds.h"
+#include "scalar_shift_counts.h"
 using namespace llvm;
 namespace {
 struct FiniteEffectCleanup : PassInfoMixin<FiniteEffectCleanup> {
@@ -132,6 +133,10 @@ struct ConstantLoopCounts : PassInfoMixin<ConstantLoopCounts> {
 }
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"constant-loop-counts",LLVM_VERSION_STRING,[](PassBuilder &builder) {
+    builder.registerPipelineParsingCallback([](StringRef name,ModulePassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
+      if (name!="ebpfos-scalar-shift-counts") return false;
+      passes.addPass(ebpfos::ScalarShiftCounts()); return true;
+    });
     builder.registerPipelineParsingCallback([](StringRef name,FunctionPassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
       if (name=="ebpfos-subtraction-loops") {
         passes.addPass(ebpfos::SubtractionLoops()); return true;

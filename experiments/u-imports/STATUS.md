@@ -1,12 +1,12 @@
 # U — generic effect compiler rules
 
-WK alone runs the whole image. Completed `115921Z`: **17,248 compiled /
-2,975 own-body admitted / 2,753 closure-complete** of 20,965, with no new
-admission losses versus the preceding completed run. All four registration
-losses recover; the two historical remote CPU-offset regressions remain open.
-Active `145603Z`: 17,625 originals compiled; admission/closure pending.
-Recovery and new-rule credit require WK's containing full run. No full batch
-launched by U; focused results below remain separate.
+WK alone runs the whole image. Completed `145603Z`: **17,625 compiled /
+2,978 own-body admitted / 2,753 closure-complete** of 20,965. Its three own-body
+recoveries have changed verifier context and no isolated U credit; no new
+admission losses. The two historical remote CPU-offset regressions remain open.
+Active `175901Z` uses matching L1 `3fde97bea` and its libbpf; the four halving
+gains are included, full verdicts pending. The new scalar outlining rule needs
+WK's next containing full run. No full batch launched by U.
 
 [Source upper-bound candidate](source-loop-bounds-20261011.md): **0 gains**
 in four paired core KVM loads; remaining BTF-parent/zone-outer loops reject.
@@ -15,20 +15,21 @@ remain as recorded below.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| [Pure scalar shift-count boundaries](scalar-shift-counts-20261011.md) | **1 focused original gain:** `int_sqrt`; source and scalar helper independently admit. **Containing WK run pending**. | **4,446/4,446** canonical source results and packet guards match separate stock Linux; no counter or source check added. |
 | [Proved source halving bounds](halving-loops-20261011.md), [core follow-up](halving-core-followup-20261011.md) | **4 focused original own-body gains:** `search_extable`, `cp_in_range16`, `cp_in_range32`, `btf_record_find`; **containing WK run pending**. | **1,632/1,632** canonical core lookups and buffers match separate stock Linux; no installed exception-table or BTF-record execution. |
 | [GS arithmetic and exact write footprints](percpu-arithmetic-20261011.md) | **2 focused global admissions:** canonical `account_user_time` / `account_guest_time`; **WK gain pending**. 34 unique KVM controls pass (24 valid, 10 refusals). Kernel **e87ba7d05** pushed before gitlink. | **1,024/1,024** separate-native source records; wraparound, ZF/SF and neighboring bytes. |
 | [Internal-map loader repair](map-ownership-20261011.md) | **3 isolated focused recoveries** of byte-identical objects; an earlier WK replay observed **136 selected map-loss recoveries** across changed artifacts, without isolated attribution. Original U regressions: 12/14 admitted; `init_cea_offsets` / `nr_processes` still reject. | **1,024/1,024** private data/bss/rodata state records match separate native Linux. |
 | [LOCK AND/OR byte/halfword and proof scratch repair](locked-bits-20261011.md) | **WK pending:** three canonical callers compile; standalone objects lack real callee bindings. 20 KVM controls pass (10 valid plus 2 stock diagnostic admissions, 8 refusals). Both scratch counterexamples repaired. | **1,024/1,024** instruction-family source effects match separate native Linux; global source independently checked. |
 | [Original-layout CPU operations](percpu-symbols-20261011.md), [immediate](percpu-stores-20261011.md) / [register stores](percpu-register-stores-20261011.md) | Scoped RCU admission; newest GS store callers emit. Whole-image credit pending; kernel previously **545b245f4**, pushed before gitlink. | Current-task/source priority **5/5**; both store families **1,024/1,024** separate native records. |
 
-Annotations **1 total**, **0 added** by the halving rule; no non-null promotion, instance arrays, raised budget or
+Annotations **1 total**, **0 added** by these scalar rules; no non-null promotion, instance arrays, raised budget or
 inserted source checks. Scalar CPU writers, remaining GS RMW/cmpxchg, dynamic/remote/allocation
 producers, phase/tagged-pointer proofs and the two historical CPU-offset
 regressions remain open. All-eBPF boot/BusyBox untested.
 
-WK's next image is [built and queued](../../docs/history/wk-runs/wk-typed-store-image-3fde97bea.md).
+WK's active image is [built](../../docs/history/wk-runs/wk-typed-store-image-3fde97bea.md).
 The current [whole-image ranking](../wk-whole-kernel/STATUS.md)
-exposes `__mod_zone_page_state` (12,204 overlapping blocked roots): its
+exposes `__mod_zone_page_state` (12,613 overlapping blocked roots): its
 dynamic per-CPU object producer is required before its GS byte accesses.
 Stock `per_cpu_ptr` remains nullable and scalar storage read-only; neither
 historical offset regression is credited as recovered.

@@ -609,3 +609,12 @@ python3 tools/componentizer/idioms/test_finite_scalar_domains.py \
   --plugin .build/u-kfifo-tight-closures/private-scalar-ranges.so \
   --out results/u-kfifo-finite-host-controls
 ```
+
+### Pure scalar shift counts
+
+`ebpfos-scalar-shift-counts` extracts a same-block pure shift-count slice with
+one 32- or 64-bit scalar input into an ordinary global scalar subprogram. It
+preserves every source load, store, branch and loop; helper clones drop
+context-dependent poison flags and metadata. The ten-node threshold measures
+compiler profitability. No pointer, bound, nullability or lifetime fact is
+added. The normal subprogram finalizer supplies the physical BTF contract.

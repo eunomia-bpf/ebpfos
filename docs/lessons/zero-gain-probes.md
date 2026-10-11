@@ -17,6 +17,14 @@ CSV readback counts 33 paired products, including both field-authority
 objects; the report's initial count of 32 was corrected. Only
 `loop-counts.so` differs between the actual product sets.
 
+U's [scalar shift-count control/CSV](../../experiments/u-imports/scalar-shift-counts-20261011.md)
+finds a different remaining barrier: `int_sqrt` already terminates, but exposing
+its proved 32-iteration bound alone still processes one million instructions.
+Independently checking the pure scalar bit-scan slice admits the complete
+original without that extra predicate. The counter-only candidate is withdrawn;
+its rejection stays beside the successful integrated load and differential.
+A termination bound and repeated verifier work are separate causes.
+
 ## What happened
 
 SC's [October 11 leading-array screen/CSV](../../experiments/sc-static-calls/CORE-RING-EFFECTS-20261011.md)
