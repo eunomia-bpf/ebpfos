@@ -1,0 +1,13 @@
+member,line_in_preview,record,key,value
+proto-migration-prefix-reentry-20261011-01/component-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-target"", ""bpf"", ""-mcpu=v3"", ""-I/usr/include/x86_64-linux-gnu"", ""-c"", ""/workspaces/repository/experiments/proto/migration-prefix-reentry/component.c"", ""-o"", ""/workspaces/repository/results/proto-migration-prefix-reentry-20261011-01/work/component.o""], ""rc"": 1}"
+proto-migration-prefix-reentry-20261011-01/component-build.log.gz,1,json_log_field,rc,1
+proto-migration-prefix-reentry-20261011-01/component-build.log.gz,1,field,mcpu,"v3"","
+proto-migration-prefix-reentry-20261011-01/component-build.log.gz,2,observation,text,/workspaces/repository/experiments/proto/migration-prefix-reentry/component.c:3:10: fatal error: 'bpf/bpf_helpers.h' file not found
+proto-migration-prefix-reentry-20261011-01/component-build.log.gz,5,observation,text,1 error generated.
+proto-migration-prefix-reentry-20261011-01/failure.log.gz,5,observation,text,raise RuntimeError(name + ': ' + result.stderr.decode(errors='replace')[-3000:])
+proto-migration-prefix-reentry-20261011-01/failure.log.gz,5,field,errors,'replace')[-3000:])
+proto-migration-prefix-reentry-20261011-01/failure.log.gz,6,observation,text,RuntimeError: component-build: /workspaces/repository/experiments/proto/migration-prefix-reentry/component.c:3:10: fatal error: 'bpf/bpf_helpers.h' file not found
+proto-migration-prefix-reentry-20261011-01/failure.log.gz,9,observation,text,1 error generated.
+proto-migration-prefix-reentry-20261011-01:artifact-counts,0,json,regular_files,9
+proto-migration-prefix-reentry-20261011-01:artifact-counts,0,json,member_bytes,10433
+proto-migration-prefix-reentry-20261011-01:artifact-counts,0,json,extensions..gz,9
