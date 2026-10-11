@@ -1,0 +1,13 @@
+run,mode,policy,trials,source_entries,writes,reads,claims,prefix_calls,prefix_applied,prefix_skipped,suffix_applied,held_prefixes,reentries_before_owner_return,saved_counter_overwritten,wrong_counter_histories,final_states_matching_baseline,timeouts,errors
+proto-migration-progress-window-20261011-01,native,no_migration,16,64,32,32,0,0,0,0,0,0,0,0,0,16,0,0
+proto-migration-progress-window-20261011-01,native,phase_after_store,16,144,32,32,16,32,32,0,16,16,16,16,16,0,0,0
+proto-migration-progress-window-20261011-01,native,reserve_before_store,16,144,32,32,16,32,16,16,16,16,16,0,0,16,0,0
+proto-migration-progress-window-20261011-01,native,join_before_reentry,16,144,32,32,16,32,16,16,16,16,0,0,0,16,0,0
+proto-migration-progress-window-20261011-02,native,no_migration,16,64,32,32,0,0,0,0,0,0,0,0,0,16,0,0
+proto-migration-progress-window-20261011-02,native,phase_after_store,16,144,32,32,16,32,32,0,16,16,16,16,16,0,0,0
+proto-migration-progress-window-20261011-02,native,reserve_before_store,16,144,32,32,16,32,16,16,16,16,16,0,0,16,0,0
+proto-migration-progress-window-20261011-02,native,join_before_reentry,16,144,32,32,16,32,16,16,16,16,0,0,0,16,0,0
+proto-migration-progress-window-20261011-02,compiled,no_migration,16,64,32,32,0,0,0,0,0,0,0,0,0,16,0,0
+proto-migration-progress-window-20261011-02,compiled,phase_after_store,16,144,32,32,16,32,32,0,16,16,16,16,16,0,0,0
+proto-migration-progress-window-20261011-02,compiled,reserve_before_store,16,144,32,32,16,32,16,16,16,16,16,0,0,16,0,0
+proto-migration-progress-window-20261011-02,compiled,join_before_reentry,16,144,32,32,16,32,16,16,16,16,0,0,0,16,0,0

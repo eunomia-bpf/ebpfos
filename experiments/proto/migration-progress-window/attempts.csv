@@ -1,0 +1,5 @@
+run,mode,status,trials,source_entries,writes,reads,claims,prefix_calls,prefix_applied,prefix_skipped,suffix_applied,held_prefixes,wrong_counter_histories,controller_rc,admission_error,timeouts,errors
+proto-migration-progress-window-20261011-01,native,completed_and_extracted,64,496,128,128,48,96,64,32,48,48,16,0,0,0,0
+proto-migration-progress-window-20261011-01,compiled,rejected_callback_context,0,0,0,0,0,0,0,0,0,0,0,3,-13,0,1
+proto-migration-progress-window-20261011-02,native,completed_and_extracted,64,496,128,128,48,96,64,32,48,48,16,0,0,0,0
+proto-migration-progress-window-20261011-02,compiled,completed_and_extracted,64,496,128,128,48,96,64,32,48,48,16,0,0,0,0

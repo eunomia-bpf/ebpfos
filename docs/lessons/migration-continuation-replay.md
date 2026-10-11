@@ -44,3 +44,28 @@ the election or readiness state. This extends the completed-copy replay
 trap above rather than adding another rule. It tests re-entry after phase
 1 has been recorded; interruption within that prefix, simultaneous copies,
 rollback and general recovery remain unmeasured.
+
+## Re-entry before progress was published
+
+[Migration progress window](../../experiments/proto/migration-progress-window/README.md)
+held the original CPU-2 prefix after it saved the counter and overwrote its
+source word, but before it published phase 1. All 16 CPU-1 reentries per
+native/stock-JIT guest saw phase 0 and repeated that work while the original
+invocation remained active. The saved counter became the marker, causing
+wrong later reads, writes and final state. Word accesses were atomic;
+native report observation introduced no concurrent ordinary C field access.
+
+All 16 controls that first reserved phase copying=3 skipped the overlapping
+re-entry. All 16 controls that joined the original invocation before
+re-entry skipped phase 1. Both preserved the actual unchanged history.
+The successful native/JIT pair matched 128 trials and 1,408 states with
+48 held prefixes per guest and zero timeouts; all 64 corrected loads admitted.
+An earlier native run matched; its compiled load rejected the hold's
+map-valued callback context. The stack-context correction, rejection and
+all execution evidence remain in the analysis and CSVs.
+
+Recording completed progress after a store does not atomically checkpoint
+the work. Re-entry must also respect an invocation whose updates are still
+in progress. Reservation covers this measured interval; recovery when the
+reserved owner fails or never finishes remains unmeasured. This extends
+the same repeated-effects trap above, without adding a product rule.
