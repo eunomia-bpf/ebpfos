@@ -23,3 +23,39 @@ A short raw-spinlock publication section preserves non-sleeping readers while re
 ## Notice it early
 
 Check writer preemption and reader execution context together. Keep blocking work outside raw publication sections and test the actual configured lock model.
+
+
+## A latch reader completes inside its paused writer's NMI, 2026-10-11
+
+The [latched-tree prototype](../../experiments/proto/latch-tree-nmi-reader/analysis.md)
+uses Linux's actual header reader and per-copy insertion/erasure on private
+trees in native KVM. A targeted APIC NMI interrupts the writer at six latch
+boundaries. All 2,016 bounded-step comparisons in 672 actual NMIs match the
+source answer and visited-node order; 4,992 pending returns preserve context
+and withhold the result until validation. A 24-byte native cursor retains
+the node, candidate, full sequence and phase, with root/key and caller
+context outside it. One-action lookups need at most 15 calls in this grid.
+
+Odd has a different meaning from an ordinary sequence counter: it selects
+the stable copy 1. In 224 NMIs a wrong ordinary odd-wait diagnostic sees odd
+through all 64 polls while the correct lookup completes. No unbounded wrong
+wait or actual deadlock is run. The interrupted writer cannot advance on
+that CPU until NMI return; converting latch selection into an ordinary wait
+would create this dependency. Selecting the other valid copy changes 40
+NMI answers. Thus the reader/writer context question includes which precise
+sequence protocol the source uses, not merely whether a writer is paused.
+
+A separate staged update advances the full sequence by two after the old
+candidate is found. Parity stays the same. All 24 correct readers retry
+once and match a fresh source lookup; parity-only validation accepts a
+wrong old answer in all 24. Keep copy selection and full-counter validation
+distinct across a compiler cut. Each tested chain finishes within its NMI;
+these calls do not authorize leaving RCU, sleeping or yielding that lookup.
+
+Raw: `results/proto-latch-tree-nmi-reader-20261011/`, with seven adjacent
+CSVs. The selected cached WK `bpf_ksym_find` remains rejected for an infinite
+loop; this run makes no fresh BPF load or execution and installs no compiler
+rule. Private exact-key trees isolate the common latch protocol, not live
+symbol registration, arbitrary SMP interleavings or reclamation. Under
+[Design P3/P4/P7](../design.md), a generic cut still needs admitted typed
+state, lifetime/order preservation and the actual caller's context.

@@ -1,0 +1,4 @@
+attempt,kind,rc,guest_executed,detail,raw
+1,host_module_build,2,0,READ_ONCE-based RCU macro needs an lvalue; logging format lacked one unsigned field,attempt-1-module-build.log.gz
+2,host_module_build,0,0,Module built; missing MODULE_DESCRIPTION warning retained,module-build.log.gz
+2,native_KVM_module,0,1,672 actual NMIs; 2016 step comparisons; 24 sequence-change controls; no positive failures,native/kernel.log.gz

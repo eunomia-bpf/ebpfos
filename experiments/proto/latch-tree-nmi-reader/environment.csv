@@ -1,0 +1,11 @@
+property,value
+native_guest,Linux (none) 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026 x86_64 GNU/Linux
+native_compiler,gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+qemu,QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+vcpus,4
+memory_mib,1024
+nmi_cpus_observed,2
+image,.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+header_source,results/px3-percpu-context-exclusion-20261010-01/headers-and-build-source.tar.gz
+insmod_rc,0
+rmmod_rc,0

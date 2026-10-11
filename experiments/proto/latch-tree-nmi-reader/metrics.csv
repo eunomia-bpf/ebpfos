@@ -1,0 +1,16 @@
+metric,value
+actual_nmis,672
+step_comparisons,2016
+positive_bad,0
+nmi_pending,4992
+nmi_odd_wait_exhausted,224
+nmi_wrong_copy_diff,40
+validation_cases,24
+validation_pending,73
+parity_only_wrong_answer,24
+cursor_bytes,24
+max_nmi_calls,15
+max_validation_calls_after_cut,15
+max_nmi_source_visits,12
+fresh_bpf_loads,0
+bpf_entry_executions,0

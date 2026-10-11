@@ -1,0 +1,2 @@
+function,id,instructions,load_instructions,rc,verifier_message,own_body_verdict,cached,raw_run,loop_count,loop_depth
+bpf_ksym_find,8355,57,66,-22,infinite loop detected at insn 8,rejected,True,results/wk-20261011T002309Z/,2,2
