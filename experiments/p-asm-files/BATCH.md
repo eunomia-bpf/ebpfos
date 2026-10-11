@@ -24,6 +24,9 @@ retains **35 lifted / 47 aliases / 38 unavailable**, five caller variants and
 zero changed named outcomes. The archive retains the failed baseline controls,
 frozen compiler source, selected units, commands and both reports. WK owns the
 next full admission measurement.
+After analysis and CSV were pushed in `8054f3285`, this step's build and
+expanded raw were retired; compressed source/tools/evidence remain. The CSV
+records the removed paths and retained archive size.
 
 [FS-base CSV](fsbase-read-20261011.csv) cites
 [`results/p-fsbase-20261011.tar.gz`](../../results/p-fsbase-20261011.tar.gz)

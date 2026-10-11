@@ -457,3 +457,6 @@ control,scope,newly_admitted,0,scoped-summary.json
 publication,CSV,first_staged_check_rc,2,publication-notes.json
 publication,CSV,parsed_records_equal,1,csv-publication.json
 publication,CSV,no_index_replay_rc,3,csv-whitespace-replay.log
+retirement,.build/p-trap-context-20261011,removed_allocated_bytes,26140672,retirement.json
+retirement,results/p-trap-context-20261011,removed_allocated_bytes,45334528,retirement.json
+retirement,compressed_raw,retained_bytes,25177908,results/p-trap-context-20261011.tar.gz
