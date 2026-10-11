@@ -1,0 +1,12 @@
+kind,name,value
+request,scope,deferred sequential offline-cache timing request; no compiler or KVM executed by scheduler
+request,after,wk-20261011T002309Z
+request,replacement_sha256,87d2925b66827b7f2bae5f3d089c838d95b340268aa3b6ecad0076d60f54c0cb
+request,replacement_bytes,112888
+request,plugin,loop-counts.so
+request,purpose,"after the first completed baseline using split optimization and stable assembly source paths: repeat the recorded prior-loop-plugin-only full-image latency control; freeze every other baseline artifact, actual pass list, canonical input, image/BTF and protocol; diagnostic variant, not an isolated heuristic or typical-change distribution"
+request,replacement,/workspaces/repository/.build/wk-whole-kernel/post-cache-loop-replay/loop-counts.so
+event,deferred_until_next_split_baseline,2026-10-11T01:52:25.169353+00:00
+state,completed_timing,false
+scope,scheduler_compiler_calls,0
+scope,scheduler_KVM_calls,0
