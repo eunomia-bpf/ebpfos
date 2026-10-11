@@ -32,6 +32,16 @@ The historical initialized-flexible-allocation mismatch is **fixed in its record
 
 Compare source/debug extents with actual ELF allocation and validate BTF before publishing a pin. Verify the built encoder includes its current patch.
 
+## Relocatable DATASEC recurrence, 2026-10-11
+
+[U's template-address host controls/CSV](../../experiments/u-imports/cpu-template-addresses-20261011.md)
+initially bind zero symbols from Clang's raw relocatable BTF: its DATASEC
+size is zero until ELF relocation/fixup. Opening that ELF with libbpf and
+using its resolved BTF supplies the actual section size and member offsets;
+all 17 final controls pass. The original ELF and resolved BTF are retained
+under `results/u-cpu-template-addresses-20261011/host/`. This is fixture
+preparation, not a native-image layout change or admission gain.
+
 ## Related lessons
 
 [raw BTF pointer width inference](raw-btf-pointer-width-inference.md), [debug type recovery](debug-type-recovery.md), [changed vmlinux](changed-vmlinux.md), [source census authority](source-census-authority.md).

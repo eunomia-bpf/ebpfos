@@ -52,6 +52,17 @@ unit. Sixteen WK rows have the alias-related first diagnostic, but the next
 containing full-run admission count is pending. Raw:
 `results/v-linker-data-aliases-20261010.tar.gz`.
 
+## Per-CPU template storage recurrence, 2026-10-11
+
+[U's focused correction/CSV](../../experiments/u-imports/cpu-template-addresses-20261011.md)
+finds that native BTF identity alone left `_cea_offset`'s ordinary address
+in private BPF map storage. Replacing remaining template references with
+the original section root plus exact field offset repairs storage identity,
+not remote allocation validity. Four paired KVM loads retain both rejections;
+1,024 separate-native GS records validate the unchanged execution path only.
+Raw `results/u-cpu-template-addresses-20261011/` retains source IR, complete
+verifier messages and identities. Scalar CPU deltas remain scalars.
+
 ## Related lessons
 
 [Loaded addresses and pointer authority](loaded-pointer-is-scalar.md), [constant storage address chains](constant-storage-address-chains.md), [per-function units](per-function-compilation.md), [compiler snapshot dependencies](frozen-compiler-header-layout.md).

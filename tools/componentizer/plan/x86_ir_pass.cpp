@@ -94,6 +94,7 @@ struct LowerMemory : PassInfoMixin<LowerMemory> {
           asm_lifter::liftXchg(call, assembly) ||
           asm_lifter::liftMemoryRmw(call, assembly)) ++changed;
     }
+    changed += x86_effects::exposeCpuTemplateAddresses(module);
     errs() << "P_X86_MEMORY_LOWER changed=" << changed << '\n';
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }

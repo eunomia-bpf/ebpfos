@@ -71,3 +71,13 @@ repeats `copyfile` losing BusyBox's mode. The first stock guest panics with
 the four successful paired loads and separate differential guests reuse the
 already compiled object bytes. The failed and corrected consoles are retained
 in `results/u-atomic-retry-20261011/`; the panic supplies no verifier verdict.
+
+## Frozen U products recurrence, 2026-10-11
+
+[Template-address diagnostics/CSV](../../experiments/u-imports/cpu-template-addresses-20261011.md)
+find copied `units` and `field-tool` products at mode 0644. Both launches
+fail before compilation/measurement despite unchanged bytes. The focused
+check uses the existing executable extractor and actual WK field tool;
+their paths/modes are recorded separately. Preserve modes when copying host
+executables; neither launch refusal is a verifier result. Raw:
+`results/u-cpu-template-addresses-20261011/host/initial-diagnostics.json.gz`.

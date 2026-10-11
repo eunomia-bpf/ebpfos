@@ -22,6 +22,8 @@ def main():
  source+='word source_offset(void) { word p; asm volatile("movq %%gs:%1,%0":"=r"(p):"m"(cpu_sample.full)); return p; }\n'
  source+='word selected(void) { word off; asm volatile("movq %%gs:%1,%0":"=r"(off):"m"(this_cpu_off)); return ((struct sample *)((word)&cpu_sample+off))->count; }\n'
  source+='word shared_delta(void) { word off; asm volatile("movq %%gs:%1,%0":"=r"(off):"m"(this_cpu_off)); return ((struct sample *)((word)&cpu_sample+off))->count+((struct sample *)((word)&cpu_other+off))->count; }\n'
+ source+='word template_address(void) { return (word)&cpu_sample.full; }\n'
+ source+='unsigned int template_read(void) { return cpu_sample.count; }\n'
  (a.out/'source.c').write_text(source);run('source',['clang-18','-O2','-g','-emit-llvm','-c',a.out/'source.c','-o',a.out/'source.bc'])
  env={**os.environ,'EBPFOS_TYPE_BTF':str((a.out/'native.o').resolve())}
  args=['opt-18','-load-pass-plugin='+str(a.bindings.resolve()),'-load-pass-plugin='+str(a.assembly.resolve())]
@@ -49,6 +51,39 @@ def main():
  for name in ('read8','read16','read32','read64'):
   assert '%gs:' in text.split('@'+name+'(',1)[1].split('\n}',1)[0],name
  checks.append(dict(case='native-layout-mismatch-refused',passed=True))
+ # The native section view must also own ordinary template addresses. Keeping
+ # a source initializer here would silently allocate private BPF map storage.
+ area_native=native.replace('section(".data..percpu")','section(".data")')
+ area_native+='struct __percpu_layout { struct sample cpu_sample; struct sample cpu_other; word this_cpu_off; struct task_struct *current_task; }; struct __percpu_layout __percpu_area __attribute__((section(".data..percpu")));\n'
+ (a.out/'area-native.c').write_text(area_native)
+ run('area-native',['clang-18','-target','bpf','-O2','-g','-c',a.out/'area-native.c','-o',a.out/'area-native.o'])
+ # Clang's relocatable BTF leaves DATASEC sizes/offsets for libbpf to resolve
+ # from the ELF. Feed that actual section layout to the image binding pass.
+ (a.out/'area-layout.c').write_text('''#include <bpf/libbpf.h>
+#include <bpf/btf.h>
+#include <stdio.h>
+int main(int argc,char **argv) { struct bpf_object *o=bpf_object__open_file(argv[1],0); if(libbpf_get_error(o))return 1; unsigned n; const void *p=btf__raw_data(bpf_object__btf(o),&n); FILE *f=fopen(argv[2],"wb"); if(!f)return 2; int ok=fwrite(p,1,n,f)==n; fclose(f); bpf_object__close(o); return !ok; }
+''')
+ root=Path(__file__).resolve().parents[3]
+ run('area-layout-tool',['cc','-I',root/'kernel/tools/lib','-I',root/'kernel/tools/include',a.out/'area-layout.c','-l:libbpf.so.1','-lelf','-lz','-o',a.out/'area-layout'])
+ run('area-layout',[a.out/'area-layout',a.out/'area-native.o',a.out/'area-native.btf'])
+ area_env={**env,'EBPFOS_TYPE_BTF':str((a.out/'area-native.btf').resolve())}
+ area_passes='ebpfos-koperation-bindings,p-x86-lower,p-x86-memory-lower,verify'
+ run('area-lower',args+['-passes='+area_passes,a.out/'source.bc','-o',a.out/'area.bc'],area_env)
+ run('area-dis',['llvm-dis-18',a.out/'area.bc','-o',a.out/'area.ll'])
+ area_text=(a.out/'area.ll').read_text()
+ for name in ('template_address','template_read','shared_delta'):
+  body=area_text.split('@'+name+'(',1)[1].split('\n}',1)[0]
+  assert '@__percpu_area' in body and '@cpu_sample' not in body and '@cpu_other' not in body,name
+  assert 'inttoptr (i64 154 to ptr)' not in body,name
+ checks.append(dict(case='ordinary-address-uses-native-section-not-map',passed=True))
+ assert '@cpu_sample = external ' in area_text and '@cpu_other = external ' in area_text
+ assert 'getelementptr inbounds (%struct.sample, ptr @__percpu_area, i64 0, i32 1)' in area_text
+ assert 'getelementptr (i8, ptr @__percpu_area, i64 16)' in area_text
+ checks.append(dict(case='source-initializers-retired-exact-field-offset',passed=True))
+ run('area-repeat',args+['-passes='+area_passes,a.out/'area.bc','-o',a.out/'area-repeat.bc'],area_env)
+ assert (a.out/'area.bc').read_bytes()==(a.out/'area-repeat.bc').read_bytes()
+ checks.append(dict(case='native-section-address-repeat-identical',passed=True))
  if a.field_tool:
   fields=common+'struct sample missing __attribute__((section(".data..percpu")));\n'
   fields+='void write_selected(void) { struct sample *p=((void *(*)(void *))154)(&cpu_sample); p->count=7; }\n'

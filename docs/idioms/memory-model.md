@@ -181,6 +181,14 @@ table: `init_cea_offsets` rejects scalar addition to `map_value` at instruction
 A bounded possible-mask index still needs an allocated, live remote-object
 producer; no unchecked non-null fact or source guard is introduced.
 
+[Template-address correction and CSV](../../experiments/u-imports/cpu-template-addresses-20261011.md)
+finds `_cea_offset` still addressed copied BPF map storage despite its native
+BTF binding. Remaining per-CPU addresses now use the original section root
+plus the matching field offset after GS lowering, retaining source-effect
+metadata. Both remote bodies still reject scalar delta addition: **zero gains**,
+no execution of either body, no allocation/NULL/lifetime promotion. The existing
+valid GS path matches 1,024 separate-native records; annotations +0.
+
 [GS exchange-add control/CSVs](../../experiments/u-imports/percpu-xadd-20261011.md): 80 load controls pass (62 admit/18 reject), the source global independently admits, and 1,024 separate-native records match both old values and complete effects. Missing/other-global authority and invalid templates still reject; annotations +0. Indexed core lock-array stores remain unproved. Matching libbpf is required to deliver the pre-load authority table.
 
 Typed JIT reads can yield zero where native Linux faults or exception recovery

@@ -89,6 +89,34 @@ inline void exposeCpuSymbol(GlobalVariable &global) {
   debug.finalize();
 }
 
+// After GS instructions have consumed their source operands, ordinary address
+// expressions must still name Linux's section, not a private BPF data map.
+// This is only a template address: adding a loaded scalar CPU delta does not
+// acquire a selected-object, non-null or lifetime capability.
+inline unsigned exposeCpuTemplateAddresses(Module &module) {
+  SmallVector<GlobalVariable *,16> sources;
+  for (auto &global:module.globals())
+    if (cpuAreaBound(global) && !global.use_empty())sources.push_back(&global);
+  unsigned changed=0;
+  for (auto *source:sources) {
+    if (!source->getMetadata("ebpfos.percpu.symbol") ||
+        source->getAddressSpace() || source->isConstant() ||
+        source->isThreadLocal() || !source->getValueType()->isSized())continue;
+    auto size=module.getDataLayout().getTypeAllocSize(source->getValueType());
+    unsigned offset=cpuAreaNumber(*source,2),extent=cpuAreaNumber(*source,3);
+    if (size.isScalable() || offset>extent || size.getFixedValue()>extent-offset)continue;
+    auto *root=cpuTemplate(*source);if (!root)continue;
+    exposeCpuSymbol(*source);
+    auto *address=ConstantExpr::getGetElementPtr(Type::getInt8Ty(module.getContext()),
+        root,ConstantInt::get(Type::getInt64Ty(module.getContext()),offset));
+    // Source-effect metadata retains the original variable and footprint;
+    // its identity is not replaced by the section-wide address expression.
+    source->replaceNonMetadataUsesWith(address);
+    ++changed;
+  }
+  return changed;
+}
+
 inline Value *cpuPointerRead(IRBuilder<> &builder, Value *address, unsigned bits) {
   if (bits!=64)return nullptr;
   auto field=cpuFieldAddress(address,8,builder.GetInsertBlock()->getModule()->getDataLayout());
