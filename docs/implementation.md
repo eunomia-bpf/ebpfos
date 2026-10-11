@@ -205,9 +205,13 @@ raw path. Raw logs are compressed; inputs and images were read in place.
 | [Typed PTE store and TLB flush](../experiments/proto/page-table-typed-update/README.md) | 1,024 native updates, zero checks: 512 fenced/unflushed loads and stores retain the old page, all 512 INVLPG cases select the replacement. U landed image admits three authorized scalar PTE stores including unproved PFN zero; missing authority and bounds reject. Existing INVLPG service rejects at fentry, admits scalar address in syscall context. Four admit / three reject, load-only; no compiled MM or mapping proof. Initial volatile-struct host error retained; new PTE mapping lesson. |
 | [Compiled NMI context](../experiments/proto/nmi-context-contract/README.md) | 512 real NMIs on four vCPUs, 256 native / 256 compiled calls, zero storage, identity or context errors and recursion misses. Trusted task PID read and non-sleeping CPU/time helpers admit (243 instructions / 1,280 JIT bytes). Sleepable raw program loads but cannot attach; non-sleepable user-copy helper rejects. Initial incomplete run, host build errors and mistaken load expectation retained. Existing execution-context lesson extended; no general NMI closure proof. |
 
-Remaining coordinator prototype for PX2: per-CPU base as a typed KOperation
-result under U's landed rule. Stack/register handover, page-table and NMI context controls
-above are published. Remaining XSAVE/XRSTOR questions are left unrun at the
+The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
+records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed
+LEA does not select the object. Eight landed-rule load controls admit two and
+reject six, keeping origin, authority and bounds separate. No typed-base
+KOperation is implemented; U owns the remaining producer contract.
+Stack/register handover, page-table and NMI context controls above are
+published. Remaining XSAVE/XRSTOR questions are left unrun at the
 coordinator's request.
 
 Earlier questions are deferred: a smaller bootstrap initialization closure than

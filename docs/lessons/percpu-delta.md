@@ -27,3 +27,28 @@ Check whether a machine result is an address, offset or slot containing another 
 ## Related lessons
 
 [btf datasec pointer](btf-datasec-pointer.md), [loaded pointer is scalar](loaded-pointer-is-scalar.md), [execution context](execution-context.md).
+
+## GS observations under the landed store rule
+
+The [2026-10-11 GS-origin prototype](../../experiments/proto/percpu-gs-origin/analysis.md),
+raw `results/proto-percpu-gs-origin-20261011/`, records 64 native KVM cases
+on four CPUs. GS base, RDGSBASE and `this_cpu_off` agree with the relocation
+delta. Template plus delta selects the private Linux per-CPU slot; a
+GS-relative load reads its expected value. A GS-prefixed LEA, with the prefix
+present in the executed module, returns only the template address. It cannot
+serve as the proposed one-instruction selected-object address producer.
+
+Eight separate load-only controls on U's landed image admit the known typed
+`rcu_data` selection/read and authorized scalar field store; six reject.
+Template-plus-delta arithmetic still lacks a checked typed origin. A grant
+for offset 520 does not permit a store at 528; a grant for 528 reaches the
+independent record-bounds rejection. No admitted store is executed, and no
+typed-base KOperation is implemented or credited. The adjacent CSV files
+retain every observation and verdict.
+
+Reading GS base is one instruction where FSGSBASE is available and enabled,
+but its result alone supplies no object bounds or field authority. The
+producer contract must describe the actual selected address, source CPU and
+preserved lifetime conditions. Check the result against the original
+Linux template/delta relation before attaching a pointer type; an address
+prefix or a field grant cannot replace that relation. U owns the contract.

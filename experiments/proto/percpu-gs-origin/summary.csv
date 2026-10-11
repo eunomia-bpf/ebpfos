@@ -1,0 +1,2 @@
+native_cases,vcpus,rdgsbase_reads,native_failures,affinity_restore,loads,admitted,rejected,bpf_executions,raw
+64,4,64,0,0,8,2,6,0,results/proto-percpu-gs-origin-20261011

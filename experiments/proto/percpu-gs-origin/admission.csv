@@ -1,0 +1,9 @@
+case,admitted,errno,insns,authority,executed,guest,type_id,record_size,access_offset,access_size,authority_offset,processed,instruction_limit,max_states_per_insn,total_states,peak_states,terminal_message,raw
+selected_read,1,0,6,0,0,landed,41732,528,520,4,,5,1000000,0,0,0,,results/proto-percpu-gs-origin-20261011/landed/selected_read.verifier.gz
+selected_write,1,0,6,1,0,landed,41732,528,520,4,520,5,1000000,0,0,0,,results/proto-percpu-gs-origin-20261011/landed/selected_write.verifier.gz
+selected_write_no_authority,0,13,6,0,0,landed,41732,528,520,4,,3,1000000,0,0,0,pointer store: field authority missing for func#0 type=41732 off=520 size=4,results/proto-percpu-gs-origin-20261011/landed/selected_write_no_authority.verifier.gz
+template_direct_read,0,13,5,0,0,landed,41732,528,520,4,,2,1000000,0,0,0,R1 is ptr_rcu_data access percpu memory: off=520,results/proto-percpu-gs-origin-20261011/landed/template_direct_read.verifier.gz
+template_plus_delta,0,22,10,0,0,landed,41732,528,520,4,,5,1000000,0,0,0,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,results/proto-percpu-gs-origin-20261011/landed/template_plus_delta.verifier.gz
+selected_plus_delta,0,22,11,0,0,landed,41732,528,520,4,,6,1000000,0,0,0,math between ptr_ pointer and register with unbounded min value is not allowed,results/proto-percpu-gs-origin-20261011/landed/selected_plus_delta.verifier.gz
+selected_outside_record,0,13,6,1,0,landed,41732,528,528,4,520,3,1000000,0,0,0,pointer store: field authority missing for func#0 type=41732 off=528 size=4,results/proto-percpu-gs-origin-20261011/landed/selected_outside_record.verifier.gz
+outside_authority_row,0,13,6,1,0,bounds,41732,528,528,4,528,3,1000000,0,0,0,access beyond struct rcu_data at off 528 size 4,results/proto-percpu-gs-origin-20261011/bounds/outside_authority_row.verifier.gz
