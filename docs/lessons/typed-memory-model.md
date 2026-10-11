@@ -67,6 +67,13 @@ remain admitted. Recovery of the earlier losses does not retire this later
 regression. The NULL writer below still excludes a blanket non-null field
 annotation; no additional rule or KVM run follows from this readback.
 
+The [October 11 field-argument screen/CSV](../../experiments/v-verifier/FIELD-ARGUMENT-SCREEN-20261011.md)
+corrects V's later blanket hold: the original decisive criteria permit
+separately rejected real bodies. U's landing matrix records the required
+safety controls and valid insertion differential; its two unmeasured
+prerequisites do not undo those results. This readback permits the approved
+model's compiler work but proves no missing `pmu` use-phase fact.
+
 The same regression's writer-table readback finds a real NULL assignment to
 `perf_event.pmu` in `perf_try_init_event`'s error path (source line 13118).
 U's archived accounting records two writes, one NULL and one maybe-NULL,
