@@ -8,7 +8,11 @@ R=Path(__file__).resolve().parents[2];B=R/'.build/u-cpu-bindings-next';T=B/'tool
 def run(label,args,env=None):
  args=list(map(str,args));p=subprocess.run(args,capture_output=True,env=env);(RAW/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=args,rc=p.returncode)).encode()+b'\n'+p.stdout+p.stderr));print(label,p.returncode,p.stderr.decode()[-1000:],flush=True);p.check_returncode();return p.stdout
 common=['clang++-18','-O2','-static','-std=c++17','-I',R/'kernel/tools/lib','-I',R/'kernel/tools/include','-I',R/'kernel/tools/include/uapi']
-libs=[R/'/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a','-lelf','-lz','-lzstd'];source=R/'tests/typed-kernel-memory/percpu_operands.cpp'
+libs=[R/'/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a','-lelf','-lz','-lzstd']
+# This is the historical nine-case replay on abcf8e9b6; retain its source
+# contract while the current control adds independently checked globals.
+source=B/'historical-operands.cpp'
+source.write_bytes(run('historical-source',['git','show','d71882508:tests/typed-kernel-memory/percpu_operands.cpp']))
 run('control-build',[*common,source,*libs,'-o',B/'operand-bpf'])
 raw=run('describe',[B/'operand-bpf','describe',K/'vmlinux']);offset,size=map(int,raw.split());(B/'layout.json').write_text(json.dumps(dict(offset=offset,size=size)))
 run('source',['clang-18','-O2','-g','-DCPU_NUMBER_OFFSET='+str(offset),'-emit-llvm','-c',R/'tests/typed-kernel-memory/percpu_operands.c','-o',B/'operands.bc'])

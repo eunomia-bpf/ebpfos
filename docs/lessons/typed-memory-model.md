@@ -325,3 +325,25 @@ with caller-derived types and the required field authority. Their 1,024-read
 native comparison does not establish independent global admission. No verifier
 check is weakened to bypass this remaining ABI obligation. Raw:
 `results/u-cpu-bindings-20261011/final/`.
+
+## Qualified global classification repair, 2026-10-11
+
+[Focused control/messages and CSVs](../../experiments/u-imports/percpu-global-contracts-20261011.md)
+retain a valid trusted per-CPU global rejected before its GS instruction:
+`R1 type=percpu_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_`. Exact space
+matching alone did not make helper-oriented pointer classification a complete
+global contract. Kernel 5c4c21634 compares underlying classes only after exact
+space matching, then runs the ordinary native pointee/offset checks against
+the unchanged register. Helper checks, lifetime and nullability restrictions
+remain. Wrong pointee, scalar/NULL stores and foreign authority reject; global
+read/update and global-to-global reads admit. Three read paths match 3,072
+separate-native GS records; no actual current-task or CPU-number writer runs.
+
+The first GCC replay also correctly reported absent native primitive tags:
+its diagnostic primitive loads differ from canonical Clang and cannot establish
+qualified-field safety. The strict assertion failed after both guests completed;
+raw `results/u-percpu-global-contracts-20261011/controller-first.log.gz` and
+`gcc-candidate-outputs.tar.gz` retain every result. GCC's 62 required controls
+are separate from 15 unqualified diagnostics; canonical Clang replay is required.
+This repeats the existing configuration/layout cohort trap, with no unchecked
+annotation or qualifier promotion.

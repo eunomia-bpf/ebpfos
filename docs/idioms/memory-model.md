@@ -157,9 +157,15 @@ Clang configuration now verifies native tags without it. [Loaded GS operands
 and messages](../../experiments/u-imports/percpu-operands-20261011.md) now emit
 constant source offsets through loaded/formal pointers: static typed read/update
 controls admit, missing/other-function authority reject, and 1,024 reads match
-separate native GS execution. Correct-BTF trusted per-CPU globals still reject
-at argument type classification; untrusted globals cannot select writable CPU
-objects. Canonical SRCU now compiles but its write authority remains unresolved;
+separate native GS execution. [Qualified global control and all messages](../../experiments/u-imports/percpu-global-contracts-20261011.md)
+uses the same pointee/offset checks after exact address-space matching, retaining
+qualifiers in actual and independent entry states. L1 **5c4c21634** admits
+trusted CPU read/update and global-to-global reads; scalar/NULL/wrong-pointee
+current-task stores, missing/other-global authority and direct template reads
+reject. GCC passes 62 required cases and 3,072 separate-native read records;
+its 15 unqualified primitive diagnostics do not validate native tags. Canonical
+Clang replay is pending. Untrusted globals cannot select writable CPU objects.
+Canonical SRCU now compiles but its write authority remains unresolved;
 the core zone index and remote scalar-delta regressions remain open. Keep those
 as required proofs, with no inserted source checks, new annotations or promotions.
 
