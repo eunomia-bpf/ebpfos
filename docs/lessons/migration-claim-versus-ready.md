@@ -636,3 +636,43 @@ cancellation, owner death, source lock/RCU discipline, generated continuations,
 Linux workqueue drain, whole-call quiescence and retirement remain open. Counts
 remain a diagnostic, not a product per-call charge. No compiler, kernel or
 verifier rule changes; safety remains in design.md.
+
+## Cancellation and failure cleanup removed one contribution twice
+
+[Migration access publication cancellation](../../experiments/proto/migration-access-publication-cancel/README.md)
+measures cancellation while a new publication is held, followed by actual
+publication failure. A parent takes one reservation, publishes key 0 in a
+capacity-one kernel HASH map, increments the counter and returns. CPU 2 adds
+another pending contribution 1→2 and holds before key 1 publication. CPU 1
+claims submission ownership 1→0 and subtracts pending 2→1. Key 0 remains active.
+All 48 second publications per separate native/stock-JIT KVM guest really fail
+-E2BIG=-7; key 1 remains absent. Both guests use actual kernel maps.
+
+All 16 unconditional failure cleanups subtract pending 1→0 after cancellation
+already removed their contribution. They release access and permit layout
+copying while key 0 is still pending. Key 0 then writes the marker through its
+saved offset, loses its counter update and subtracts pending zero to UINT64_MAX.
+Premature copying precedes the count underflow. All 16 claimed cleanups receive
+zero from the submission-ownership comparison and skip subtraction, retaining
+access until key 0 updates the counter and completes. All 16 failure-first
+controls claim cleanup first, subtract 2→1 and reject later cancellation with
+125; key 0 again finishes correctly. Cancellation here is an explicit fixture
+operation, not cancellation of the real kernel publication helper.
+
+Native/JIT match 96 trials / 1,248 snapshots / 192 reports / 1,056 entries.
+Each guest takes/releases 48 reservations, including the corrupted cases.
+Balanced totals miss release before the last field use. All 48 stock loads
+admit at unchanged budgets; first builds, guests and extraction pass with zero
+timeouts, recursion misses or unexpected errors. Both boots report unstable
+tracing clocks and switch to the global clock; no timing claim is made.
+Compressed raw evidence remains retained.
+
+The previous count-rollback test required subtracting only one's contribution
+from the current count. This test adds the ownership obligation: cancellation
+and failure cleanup must not both remove that same contribution. A single
+successful claim orders cleanup in the two measured schedules. Successful
+publication after cancellation, retries, group reuse, other allocation failures,
+owner death, source lock/RCU discipline, generated continuations, Linux workqueue
+drain, whole-call quiescence and retirement remain open. Counts remain diagnostic,
+not a product per-call charge. This extends the existing cleanup/access trap;
+no compiler, kernel or verifier rule changes. Safety remains in design.md.

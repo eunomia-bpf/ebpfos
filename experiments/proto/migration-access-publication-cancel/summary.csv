@@ -1,0 +1,7 @@
+run,mode,policy,trials,source_entries,held_publications,successful_parent_publications,failed_second_publications,cancellations,cancellations_rejected,failed_cleanup_claims,failed_cleanup_skips,duplicate_cleanups,continuations_completed,reservations,releases,migrations,copies_rejected,count_underflows,changed_markers,missing_successful_updates,timeouts,unexpected_errors
+proto-migration-access-publication-cancel-20261011-01,native,unconditional_cleanup,16,176,16,16,16,16,0,0,0,16,16,16,16,16,48,16,16,16,0,0
+proto-migration-access-publication-cancel-20261011-01,native,claimed_cleanup,16,176,16,16,16,16,0,0,16,0,16,16,16,16,48,0,0,0,0,0
+proto-migration-access-publication-cancel-20261011-01,native,fail_before_cancel,16,176,16,16,16,0,16,16,0,0,16,16,16,16,48,0,0,0,0,0
+proto-migration-access-publication-cancel-20261011-01,compiled,unconditional_cleanup,16,176,16,16,16,16,0,0,0,16,16,16,16,16,48,16,16,16,0,0
+proto-migration-access-publication-cancel-20261011-01,compiled,claimed_cleanup,16,176,16,16,16,16,0,0,16,0,16,16,16,16,48,0,0,0,0,0
+proto-migration-access-publication-cancel-20261011-01,compiled,fail_before_cancel,16,176,16,16,16,0,16,16,0,0,16,16,16,16,48,0,0,0,0,0
