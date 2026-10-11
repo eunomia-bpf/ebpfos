@@ -69,3 +69,27 @@ executed objects, all inputs and outputs; adjacent failed-native and example
 CSVs preserve the first wrong result. An SSA validity check alone cannot catch
 selection of the wrong still-dominating source value. Observe results after
 multiple visits and preserve every escaping definition, not just existing PHIs.
+
+## Nested-header resumption needs the outer PHI's loaded value, 2026-10-11
+
+The [compiled strcspn step](../../experiments/proto/strcspn-compiled-steps/analysis.md)
+cuts both nested scan backedges in the saved LLVM body. Demoting cross-block
+instructions and PHIs initially produced a 160-byte frame. LLVM rejected the
+new inner-header resume edge: loads inserted when demoting outer PHIs no
+longer dominated inner comparisons, pointer arithmetic and completion uses.
+Those loads were new definitions created after the original spill selection.
+
+A second cross-block spill pass preserves them before either pending return.
+The resulting 184-byte record passes LLVM verification; stock KVM admits the
+step and four-/sixteen-call groups at 184/199/247 processed instructions. The
+final native KVM run completes 6,348 comparisons with identical source read
+sequences, six controlled mutations and 279,483 resumed calls from distinct
+allocations, with no differences. No BPF execution or complete WK admission
+is implied. Raw `results/proto-strcspn-compiled-steps-20261011/attempt-1/`
+retains the failed compiler check; attempts 3 and 5 retain stock admission
+and final native execution, with adjacent attempt, admission and summary CSVs.
+
+The boundary must carry every value used after resumption, including values
+introduced by earlier SSA repairs. Demoting the original PHIs alone is not
+a complete boundary-state calculation. This is the same escaping-definition
+obligation as exit cloning, now exposed by entry at a nested header.

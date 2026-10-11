@@ -1,0 +1,2 @@
+function,id,instructions,load_instructions,rc,errno,own_body_verdict,verifier_message,compilation_cache_key
+strcspn,20773,63,69,-22,22,rejected,infinite loop detected at insn 29,18c1ceb62c03508282aa2d71cb741edd61a3d9ea10a3af09122c9d483d9390b0

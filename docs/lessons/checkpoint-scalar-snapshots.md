@@ -48,3 +48,31 @@ compiled re-entry runtime or pointer-authority proof. Eight scalar bytes exclude
 captured arguments, their storage and lifetime. Retaining cursor PHIs alone
 cannot justify reloading a value the source captured once. This updates the
 existing capture obligation; no scalar-pointer storage rule is introduced.
+
+## Nested string scans retain the first reject byte, 2026-10-11
+
+The [actual LLVM strcspn cut](../../experiments/proto/strcspn-compiled-steps/analysis.md)
+now carries both nested scan states and pre-loop captures in a 184-byte scalar
+record. Separate native original/cut objects in KVM agree on all 6,348 fixed
+string comparisons and every read's address/byte sequence. Six further cases
+change the argument cells or first reject byte after the first pending group.
+For the original, a native observation hook stages the same reject-byte write
+after the corresponding third/sixth/eighteenth source read. Source and cut
+return 257 with matching reads; fresh-entry restart rereads the changed first
+byte and incorrectly returns zero in all three controls. Both old/new strings
+remain allocated. These controlled interleavings are not a general kernel
+string concurrency or pointer-lifetime proof.
+
+The final harness also resumes from a different allocation after each of
+279,483 pending returns. Earlier versions copied through heap storage but
+executed at the old record address; their results did not establish relocation.
+The repaired run checks the changed address explicitly and has zero relocation
+errors. It retains all source addresses at full width and introduces no typed
+kernel pointer authority. Native instrumentation drops source purity/capture
+promises because its observer logs addresses and stages writes; that diagnostic
+hook never enters BPF. All final BPF objects remain byte-identical to their
+previous stock load controls. Raw
+`results/proto-strcspn-compiled-steps-20261011/attempt-5/` and adjacent case,
+mutation, summary and byte-comparison CSVs retain the final scope. Pre-loop
+read results and captured address cells have source-time meaning even when
+only the inner loop is resumed.

@@ -1,0 +1,4 @@
+quantum,cases,answer_errors,read_trace_errors,pending,outer_pending,inner_pending,max_calls,max_reads,source_reads,wrong_cycles,done_errors,invalid_errors,canary_errors,relocation_errors,raw
+1,2116,0,0,213510,27129,186381,16962,16964,218947,1196,0,0,0,0,results/proto-strcspn-compiled-steps-20261011/attempt-5/native/0.csv.gz
+4,2116,0,0,52938,20600,32338,4241,16964,218947,833,0,0,0,0,results/proto-strcspn-compiled-steps-20261011/attempt-5/native/0.csv.gz
+16,2116,0,0,13035,4998,8037,1061,16964,218947,374,0,0,0,0,results/proto-strcspn-compiled-steps-20261011/attempt-5/native/0.csv.gz

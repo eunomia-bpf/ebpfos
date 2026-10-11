@@ -1,0 +1,8 @@
+attempt,object,quantum,rc,errno,stage,load_instructions,global_functions,processed,max_states_per_insn,total_states,peak_states,mark_read,verdict,message,raw
+2,0,0,-22,22,load,69,0,143,1,11,11,0,infinite_loop,infinite loop detected at insn 29,results/proto-strcspn-compiled-steps-20261011/attempt-2/loads/0.verifier.gz
+2,1,1,-13,13,load,136,0,11,0,1,1,0,nullable_state,R6 invalid mem access 'mem_or_null',results/proto-strcspn-compiled-steps-20261011/attempt-2/loads/1.verifier.gz
+2,2,4,-13,13,load,151,0,26,0,2,2,0,nullable_state,R6 invalid mem access 'mem_or_null',results/proto-strcspn-compiled-steps-20261011/attempt-2/loads/2.verifier.gz
+2,3,16,-13,13,load,199,0,74,0,8,8,0,nullable_state,R6 invalid mem access 'mem_or_null',results/proto-strcspn-compiled-steps-20261011/attempt-2/loads/3.verifier.gz
+3,1,1,0,22,load,131,3,184,0,13,13,0,admitted,,results/proto-strcspn-compiled-steps-20261011/attempt-3/loads/1.verifier.gz
+3,2,4,0,22,load,146,4,199,0,15,15,0,admitted,,results/proto-strcspn-compiled-steps-20261011/attempt-3/loads/2.verifier.gz
+3,3,16,0,22,load,194,4,247,0,21,21,0,admitted,,results/proto-strcspn-compiled-steps-20261011/attempt-3/loads/3.verifier.gz

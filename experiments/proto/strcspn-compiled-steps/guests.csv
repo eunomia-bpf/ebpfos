@@ -1,0 +1,7 @@
+attempt,guest,uname,vcpus,memory_mib,kvm,image,completed_loads,native_cases,bpf_entry_executions,raw
+2,native,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,4096,1,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,0,6348,0,results/proto-strcspn-compiled-steps-20261011/attempt-2/native-serial.log.gz
+2,stock,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,4096,1,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,4,0,0,results/proto-strcspn-compiled-steps-20261011/attempt-2/stock-serial.log.gz
+3,native,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,4096,1,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,0,6348,0,results/proto-strcspn-compiled-steps-20261011/attempt-3/native-serial.log.gz
+3,stock,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,4096,1,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,3,0,0,results/proto-strcspn-compiled-steps-20261011/attempt-3/stock-serial.log.gz
+4,native,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,4096,1,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,0,6348,0,results/proto-strcspn-compiled-steps-20261011/attempt-4/native-serial.log.gz
+5,native,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,4096,1,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,0,6348,0,results/proto-strcspn-compiled-steps-20261011/attempt-5/native-serial.log.gz

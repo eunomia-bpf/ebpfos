@@ -1,0 +1,15 @@
+attempt,object,name,number,independent_safe,raw
+2,0,__wk_btf_7374726373706e,1,0,results/proto-strcspn-compiled-steps-20261011/attempt-2/loads/0.verifier.gz
+2,1,strcspn,1,0,results/proto-strcspn-compiled-steps-20261011/attempt-2/loads/1.verifier.gz
+2,2,strcspn_group_4,1,1,results/proto-strcspn-compiled-steps-20261011/attempt-2/loads/2.verifier.gz
+2,2,strcspn,2,0,results/proto-strcspn-compiled-steps-20261011/attempt-2/loads/2.verifier.gz
+2,3,strcspn_group_16,1,1,results/proto-strcspn-compiled-steps-20261011/attempt-2/loads/3.verifier.gz
+2,3,strcspn,2,0,results/proto-strcspn-compiled-steps-20261011/attempt-2/loads/3.verifier.gz
+3,1,strcspn_step,1,1,results/proto-strcspn-compiled-steps-20261011/attempt-3/loads/1.verifier.gz
+3,1,__wk_btf_5f5f656270666f735f726561645f385f6131,2,1,results/proto-strcspn-compiled-steps-20261011/attempt-3/loads/1.verifier.gz
+3,2,strcspn_group_4,1,1,results/proto-strcspn-compiled-steps-20261011/attempt-3/loads/2.verifier.gz
+3,2,strcspn_step,2,1,results/proto-strcspn-compiled-steps-20261011/attempt-3/loads/2.verifier.gz
+3,2,__wk_btf_5f5f656270666f735f726561645f385f6131,3,1,results/proto-strcspn-compiled-steps-20261011/attempt-3/loads/2.verifier.gz
+3,3,strcspn_group_16,1,1,results/proto-strcspn-compiled-steps-20261011/attempt-3/loads/3.verifier.gz
+3,3,strcspn_step,2,1,results/proto-strcspn-compiled-steps-20261011/attempt-3/loads/3.verifier.gz
+3,3,__wk_btf_5f5f656270666f735f726561645f385f6131,3,1,results/proto-strcspn-compiled-steps-20261011/attempt-3/loads/3.verifier.gz

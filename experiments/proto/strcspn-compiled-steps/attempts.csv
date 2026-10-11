@@ -1,0 +1,8 @@
+stage,execution,rc,result,raw
+preflight,host_build,1,Twine needs explicit .str() for DI member name,results/proto-strcspn-compiled-steps-20261011/preflight-build.log.gz
+initial,host_orchestration,1,old WK raw removed; use prior committed-prototype saved selected row,results/proto-strcspn-compiled-steps-20261011/initial-run.log.gz
+attempt-1,host_transform,9,outer PHI demotion loads do not dominate inner-header resume,results/proto-strcspn-compiled-steps-20261011/attempt-1/native-1-shape.log.gz
+attempt-2,KVM,0,6348 native matches; original loop reject; three nullable state rejects,results/proto-strcspn-compiled-steps-20261011/attempt-2/completion.json.gz
+attempt-3,KVM,0,"6348 native matches, six mutations, three admitted compiled steps",results/proto-strcspn-compiled-steps-20261011/attempt-3/completion.json.gz
+attempt-4,KVM,0,remove native observer purity promises; matches unchanged; BPF objects byte-identical,results/proto-strcspn-compiled-steps-20261011/attempt-4/completion.json.gz
+attempt-5,KVM,0,resume from a different allocation after every pending return; all checks pass,results/proto-strcspn-compiled-steps-20261011/attempt-5/completion.json.gz

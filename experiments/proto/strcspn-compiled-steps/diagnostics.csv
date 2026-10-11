@@ -1,0 +1,8 @@
+attempt,object,message,raw
+2,0,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-strcspn-compiled-steps-20261011/attempt-2/loads/0.verifier.gz
+2,1,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-strcspn-compiled-steps-20261011/attempt-2/loads/1.verifier.gz
+2,2,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-strcspn-compiled-steps-20261011/attempt-2/loads/2.verifier.gz
+2,3,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-strcspn-compiled-steps-20261011/attempt-2/loads/3.verifier.gz
+3,1,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-strcspn-compiled-steps-20261011/attempt-3/loads/1.verifier.gz
+3,2,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-strcspn-compiled-steps-20261011/attempt-3/loads/2.verifier.gz
+3,3,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-strcspn-compiled-steps-20261011/attempt-3/loads/3.verifier.gz

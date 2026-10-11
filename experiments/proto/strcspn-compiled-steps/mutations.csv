@@ -1,0 +1,7 @@
+kind,quantum,first_reads,source_answer,cut_answer,fresh_answer,trace_equal,null_status,correct
+reject_first_byte,1,3,257,257,0,1,2,1
+argument_cells,1,0,257,257,0,1,2,1
+reject_first_byte,4,6,257,257,0,1,2,1
+argument_cells,4,0,257,257,0,1,2,1
+reject_first_byte,16,18,257,257,0,1,2,1
+argument_cells,16,0,257,257,0,1,2,1
