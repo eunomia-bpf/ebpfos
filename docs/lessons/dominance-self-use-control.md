@@ -20,6 +20,15 @@ The fixture supplies its declaration before the checked use; product dominance s
 
 ## Notice it early
 
+The [SC caller-path comparison/CSV](../../experiments/sc-static-calls/CALLER-PATH-SPANS-20261011.md)
+repeats this at an incoming call. Its alternative callback declaration uses
+the checked call as its definition, so the view is unavailable to that call
+and the expected refusal fails. Moving the definition to the earlier scalar
+extension makes both direct and PHI spans retain the callback field. A
+separate native callback storage control already refuses correctly. Raw
+failed source/log and corrected controls are in
+`results/sc-caller-guards-20261011.tar.gz`; product dominance is unchanged.
+
 Make a negative control fail for the intended reason before evaluating a repair. Inspect the precise LLVM API and declaration placement, and vary metadata availability independently of the storage effect.
 
 ## Related lessons

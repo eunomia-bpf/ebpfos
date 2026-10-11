@@ -86,6 +86,7 @@ struct IndirectAnalysis {
   // instruction's path facts separate; a guard in another block is no bound.
   std::map<Function *,std::unique_ptr<RangeContext>> ranges;
   std::set<Value *> rangePath;
+  std::vector<std::pair<Function *,CallBase *>> rangeCallers;
   unsigned rangeVisits=0;
   bool incompatibleIncoming(PHINode *phi,BasicBlock *incoming,Instruction *use,RangeContext &context) {
     if(context.cyclic.count(phi->getParent()))return false;
@@ -133,7 +134,12 @@ struct IndirectAnalysis {
     }
     if(auto *argument=dyn_cast<Argument>(value);argument && a.closedInputs(argument->getParent())) {
       auto incoming=ConstantRange::getEmpty(value->getType()->getIntegerBitWidth());bool complete=true;
-      for(auto *call:a.effectCallers[argument->getParent()]) {
+      SmallVector<CallBase *,8> callers;
+      for(auto it=rangeCallers.rbegin();it!=rangeCallers.rend();++it)
+        if(it->first==argument->getParent()){callers.push_back(it->second);break;}
+      if(callers.empty())callers.append(a.effectCallers[argument->getParent()].begin(),
+                                       a.effectCallers[argument->getParent()].end());
+      for(auto *call:callers) {
         auto *actual=a.actualArgument(call,argument);
         if(!actual || actual->getType()!=value->getType()){complete=false;break;}
         incoming=incoming.unionWith(sourceRange(actual,call,depth+1));
@@ -202,6 +208,11 @@ struct IndirectAnalysis {
          opcode==Instruction::And || opcode==Instruction::Or || opcode==Instruction::Xor)
         result=result.intersectWith(sourceRange(bits->getOperand(0),use,depth+1).binaryOp(
           opcode,sourceRange(bits->getOperand(1),use,depth+1)));
+      if(opcode==Instruction::LShr || opcode==Instruction::AShr || opcode==Instruction::Shl) {
+        auto shift=sourceRange(bits->getOperand(1),use,depth+1);
+        if(!shift.isEmptySet() && shift.getUnsignedMax().ult(APInt(shift.getBitWidth(),value->getType()->getIntegerBitWidth())))
+          result=result.intersectWith(sourceRange(bits->getOperand(0),use,depth+1).binaryOp(opcode,shift));
+      }
     }
     if(auto *call=dyn_cast<IntrinsicInst>(value);
        call && ConstantRange::isIntrinsicSupported(call->getIntrinsicID())) {
@@ -1231,6 +1242,39 @@ struct IndirectAnalysis {
     }
     return true;
   }
+  bool callerPathImpossible(Function *callee,CallBase *call,Instruction *use) {
+    // Correlate a private source input with the CFG edge of this access.
+    // Public/escaped inputs and cyclic conditions retain every caller.
+    if(!use || use->getFunction()!=callee || !a.closedInputs(callee) ||
+       rangeCallers.size()>=24)return false;
+    auto &context=ranges[callee];
+    if(!context)context=std::make_unique<RangeContext>(*callee);
+    if(context->cyclic.count(use->getParent()))return false;
+    rangeCallers.push_back({callee,call});
+    auto leave=make_scope_exit([&]{rangeCallers.pop_back();});
+    for(auto *node=context->dominators.getNode(use->getParent());node;node=node->getIDom()) {
+      auto *branch=dyn_cast<BranchInst>(node->getBlock()->getTerminator());
+      if(!branch || !branch->isConditional() || context->cyclic.count(branch->getParent()) ||
+         branch->getSuccessor(0)==branch->getSuccessor(1))continue;
+      auto *condition=branch->getCondition();
+      if(auto *defined=dyn_cast<Instruction>(condition);defined && context->cyclic.count(defined->getParent()))continue;
+      for(unsigned edge=0;edge<2;++edge) {
+        if(!context->dominators.dominates(BasicBlockEdge(branch->getParent(),branch->getSuccessor(edge)),use->getParent()))continue;
+        if(auto *compare=dyn_cast<ICmpInst>(condition)) {
+          if(!compare->getOperand(0)->getType()->isIntegerTy())continue;
+          auto left=integerRange(compare->getOperand(0),false,branch);
+          auto right=integerRange(compare->getOperand(1),false,branch);
+          auto required=edge ? ICmpInst::getInversePredicate(compare->getPredicate()) : compare->getPredicate();
+          if(!left.isEmptySet() && !right.isEmptySet() &&
+             left.icmp(ICmpInst::getInversePredicate(required),right))return true;
+        } else {
+          auto fact=integerRange(condition,false,branch);
+          if(auto *exact=fact.getSingleElement();exact && exact->getBoolValue()==bool(edge))return true;
+        }
+      }
+    }
+    return false;
+  }
   bool argumentSpanDomains(Argument *argument,uint64_t bytes,int64_t offset,
                            Instruction *use,const SpanVisitor &visit) {
     unsigned root=a.objectType(argument);auto *native=a.btf.type(a.btf.strip(root));
@@ -1242,6 +1286,11 @@ struct IndirectAnalysis {
     if(spanArguments.size()>=24 || !spanArguments.insert(argument).second)return false;
     bool valid=true;
     for(auto *call:a.effectCallers[argument->getParent()]) {
+      if(callerPathImpossible(argument->getParent(),call,use) ||
+         llvm::any_of(spanSourceUses,[&](auto *incoming) {
+           return incoming->getFunction()==argument->getParent() &&
+             callerPathImpossible(argument->getParent(),call,incoming);
+         }))continue;
       auto *actual=a.actualArgument(call,argument);
       if(!actual || (!nonCodeSpan(actual,bytes,offset,call) &&
           !visitSpanDomains(actual,bytes,offset,call,visit))){valid=false;break;}

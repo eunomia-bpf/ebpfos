@@ -1,0 +1,87 @@
+scope,function,kind,instruction,offset,bytes,before,after,status,raw_source
+six-body source query,put_dec_trunc8,store,15,0,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,put_dec_trunc8,store,29,0,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,put_dec_trunc8,store,42,0,2,0,1,recovered,frozen-before.csv;frozen-after.csv
+six-body source query,put_dec_trunc8,store,54,0,2,0,1,recovered,frozen-before.csv;frozen-after.csv
+six-body source query,put_dec_full8,store,13,0,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,put_dec_full8,store,25,0,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,put_dec_full8,store,36,0,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,put_dec_full8,store,42,0,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,put_dec,incoming_buffer,11,0,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,put_dec,incoming_buffer,11,2,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,put_dec,incoming_buffer,11,4,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,put_dec,incoming_buffer,11,6,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,put_dec,incoming_buffer,11,8,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,put_dec,incoming_buffer,11,10,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,put_dec,incoming_buffer,11,12,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,put_dec,incoming_buffer,11,14,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,put_dec,incoming_buffer,22,0,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,put_dec,incoming_buffer,22,2,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,put_dec,incoming_buffer,22,4,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,put_dec,incoming_buffer,22,6,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,put_dec,incoming_buffer,22,8,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,put_dec,incoming_buffer,22,10,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,put_dec,incoming_buffer,22,12,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,put_dec,incoming_buffer,22,14,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,ip4_string,local_array,0,0,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,ip4_string,local_array,0,8,2,0,0,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,ip4_string,local_array,0,16,2,0,0,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,ip4_string,local_array,0,22,2,0,0,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,ip4_string,local_array,0,24,2,0,0,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,ip4_string,store,35,0,4,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,ip4_string,store,50,0,1,0,0,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,ip4_string,store,55,0,1,0,0,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,ip4_string,store,75,0,1,0,0,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,ip4_string,store,84,0,1,0,0,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,ip4_string,store,96,0,1,0,0,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,number,local_array,0,0,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,number,local_array,0,8,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,number,local_array,0,16,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,number,local_array,0,22,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,number,local_array,0,24,2,0,0,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,number,store,94,0,1,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,number,store,119,0,1,0,0,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,number,store,151,0,1,0,0,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,number,store,167,0,1,0,0,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,number,store,180,0,1,0,0,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,number,store,191,0,1,0,0,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,number,store,217,0,1,0,0,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,number,store,250,0,1,0,0,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,number,store,273,0,1,0,0,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,number,store,287,0,1,0,0,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,num_to_str,local_array,0,0,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,num_to_str,local_array,0,8,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,num_to_str,local_array,0,16,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,num_to_str,local_array,0,22,2,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,num_to_str,local_array,0,24,2,0,0,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,num_to_str,store,14,0,1,1,1,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,num_to_str,store,41,0,1,0,0,unchanged,frozen-before.csv;frozen-after.csv
+six-body source query,num_to_str,store,63,0,1,0,0,unchanged,frozen-before.csv;frozen-after.csv
+compiler assertion,conditional_span,bounded small input,,,,,1,pass,controls-final.log;snapshot/tools/componentizer/static_calls/test_object_types.cpp
+compiler assertion,conditional_span,unknown small input,,,,,0,pass,controls-final.log;snapshot/tools/componentizer/static_calls/test_object_types.cpp
+compiler assertion,conditional_span,feasible callback storage,,,,,0,pass,controls-final.log;snapshot/tools/componentizer/static_calls/test_object_types.cpp
+compiler assertion,conditional_span,callback effect alternative,,,,,0,pass,controls-final.log;snapshot/tools/componentizer/static_calls/test_object_types.cpp
+compiler assertion,conditional_span,public input,,,,,0,pass,controls-final.log;snapshot/tools/componentizer/static_calls/test_object_types.cpp
+compiler assertion,conditional_span,escaped input,,,,,0,pass,controls-final.log;snapshot/tools/componentizer/static_calls/test_object_types.cpp
+compiler assertion,conditional_span,frozen selector,,,,,0,pass,controls-final.log;snapshot/tools/componentizer/static_calls/test_object_types.cpp
+compiler assertion,conditional_span,pointer comparison,,,,,0,pass,controls-final.log;snapshot/tools/componentizer/static_calls/test_object_types.cpp
+compiler assertion,conditional_span,restored private source,,,,,1,pass,controls-final.log;snapshot/tools/componentizer/static_calls/test_object_types.cpp
+compiler assertion,changing_selector,cyclic scalar condition,,,,,0,pass,controls-final.log;snapshot/tools/componentizer/static_calls/test_object_types.cpp
+compiler assertion,conditional_span,native callback field retained,,,,,guard_callback_overlay.run (ordinal 1),pass,controls-final.log;snapshot/tools/componentizer/static_calls/test_object_types.cpp
+summary,,new source store classifications,,,,0,2,scoped,frozen-before.csv;frozen-after.csv
+summary,,unchanged source rows,,,,56,56,scoped,frozen-before.csv;frozen-after.csv
+summary,,lost data proofs,,,,0,0,scoped,frozen-before.csv;frozen-after.csv
+summary,,baseline positive assertion exit,,,,,1,expected failure,frozen-controls-before.log
+summary,,final candidate assertion exit,,,,,0,pass,controls-final.log
+summary,,static binding suite exit,,,,,0,pass,frozen-static-tests.log
+summary,,indirect binding suite exit,,,,,0,pass,frozen-indirect-tests.log
+summary,,initial CreateFreeze build exit,,,,,1,repaired control,controls-build-failed.cpp;controls-build-failed.log
+summary,,stale source-input assertion exit,,,,,1,repaired control,controls-stale-input-failed.cpp;controls-stale-input-failed.log
+summary,,unrelated cast-view assertion exit,,,,,1,repaired control,controls-unrelated-view-failed.cpp;controls-unrelated-view-failed.log
+summary,,call self-definition assertion exit,,,,,1,repaired control,controls-call-definition-failed.cpp;controls-call-definition-failed.log
+summary,,stock own-body admission gain,,,,,,pending WK containing run,no new guest
+summary,,closure-complete gain,,,,,,pending WK containing run,no new guest
+summary,,native/eBPF differential,,,,,,pending KVM,no new guest
+published WK baseline,,closure-complete,,,,,2784,wk-20261011T175901Z; not isolated SC credit,../../docs/history/wk-runs/wk-20261011T175901Z.md
+writer priority,put_dec_trunc8,CORE reach,,,,,1615,overlapping source roots; not predicted admissions,PRIORITY.md
+writer priority,put_dec_trunc8,image reach,,,,,14931,historical source denominator 21462,PRIORITY.md

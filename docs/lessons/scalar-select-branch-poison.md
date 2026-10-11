@@ -22,6 +22,16 @@ Keeping selections preserves their existing IR semantics but retains the measure
 
 ## Notice it early
 
+The [SC caller-path control/CSV](../../experiments/sc-static-calls/CALLER-PATH-SPANS-20261011.md)
+keeps a frozen selector unconstrained while checking private input/edge
+correlations. Its initial C++ control build fails because LLVM 18's
+`IRBuilder::CreateFreeze` returns `Value *`, whose API has no
+`eraseFromParent`. Casting the known nonconstant result to `Instruction`
+repairs that test mutation; the failed build/source remain in
+`results/sc-caller-guards-20261011.tar.gz`. A builder-produced value is not
+automatically an instruction, and a freeze's defined result still does not
+inherit a possibly poison operand's finite alternatives.
+
 When moving computations into control flow, compare the source IR's poison/undefined behavior, not only defined numeric outputs. Inspect whether one frozen selector is shared by the new branches; retain default, full-width and duplicate-key priority. Report defined differential coverage separately from the semantic argument.
 
 ## Related lessons

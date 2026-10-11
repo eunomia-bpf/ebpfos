@@ -49,6 +49,23 @@ This is test interpretation, not permission to discard a source path.
 
 ## Notice it early
 
+The [SC caller-path comparison/CSV](../../experiments/sc-static-calls/CALLER-PATH-SPANS-20261011.md)
+repeats the need to test the analyzed source facts. Its first unknown-input
+negative changes a live call operand but leaves `Analysis::sourceInputs` with
+the original bounded argument. That map intentionally retains pre-lowering
+actuals, including calls redirected to specializations. The control therefore
+still checks the bounded source call and fails its expected refusal. Updating
+both records repairs the deliberate source mutation; unknown, escaped,
+public, frozen, cyclic and callback alternatives remain negative boundaries.
+Raw failed source/log and corrected controls:
+`results/sc-caller-guards-20261011.tar.gz`. This is a test-state correction,
+not evidence of a missing producer in product discovery.
+
+The callback control also needs a native storage declaration: an unrelated
+cast of a byte array does not make the array a callback object. The corrected
+control separately tests native callback storage and a dominating alternative
+effect view; both refuse the feasible callback write in the same raw record.
+
 Trace the condition to the exact write block before labeling a select arm
 unsafe. Compare the unchanged pass and new pass on the same fixture, then
 retain independent unsafe and proved-safe controls rather than weakening

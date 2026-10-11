@@ -4135,6 +4135,109 @@ int main(int argc,char **argv) {
     outs()<<"Finite native pointer fields retain only common pointees; possibly poison frozen selectors, mixed/unaligned/scalar/unknown/overrun fields and seedless cycles refuse: pass\n";
   }
 
+  // A private caller's scalar input can make one destination path infeasible.
+  // Retain the caller on every other path and every feasible callback overlay.
+  {
+    Module guards("private_caller_span_guards",context);guards.setDataLayout(module->getDataLayout());
+    IRBuilder<> build(context);
+    auto buffer=[&](StringRef name,unsigned bytes) {
+      auto *physical=ArrayType::get(build.getInt8Ty(),bytes);
+      return new GlobalVariable(guards,physical,false,GlobalValue::InternalLinkage,
+        ConstantAggregateZero::get(physical),name);
+    };
+    auto *small=buffer("small_buffer",8),*large=buffer("large_buffer",16);
+    auto *helper=Function::Create(FunctionType::get(build.getVoidTy(),{build.getPtrTy(),build.getInt32Ty()},false),
+      GlobalValue::InternalLinkage,"conditional_span",guards);
+    auto *entry=BasicBlock::Create(context,"entry",helper),*near=BasicBlock::Create(context,"near",helper),
+         *far=BasicBlock::Create(context,"far",helper),*join=BasicBlock::Create(context,"join",helper);
+    build.SetInsertPoint(entry);
+    auto *shift=cast<BinaryOperator>(build.CreateLShr(helper->getArg(1),build.getInt32(8)));
+    auto *condition=build.CreateICmpULT(shift,build.getInt32(1));
+    auto *branch=build.CreateCondBr(condition,near,far);
+    build.SetInsertPoint(near);build.CreateBr(join);
+    build.SetInsertPoint(far);
+    auto *advanced=build.CreateGEP(build.getInt8Ty(),helper->getArg(0),build.getInt64(8));
+    auto *farStore=build.CreateStore(build.getInt64(0),advanced);build.CreateBr(join);
+    build.SetInsertPoint(join);
+    auto *merged=build.CreatePHI(build.getPtrTy(),2);
+    merged->addIncoming(helper->getArg(0),near);merged->addIncoming(advanced,far);
+    auto *joinStore=build.CreateStore(build.getInt64(0),merged);build.CreateRetVoid();
+    auto *cyclic=Function::Create(helper->getFunctionType(),GlobalValue::InternalLinkage,"changing_selector",guards);
+    auto *seed=BasicBlock::Create(context,"seed",cyclic),*loop=BasicBlock::Create(context,"loop",cyclic),
+         *next=BasicBlock::Create(context,"next",cyclic),*exit=BasicBlock::Create(context,"exit",cyclic);
+    build.SetInsertPoint(seed);build.CreateBr(loop);
+    build.SetInsertPoint(loop);auto *counter=build.CreatePHI(build.getInt32Ty(),2);
+    counter->addIncoming(cyclic->getArg(1),seed);
+    build.CreateCondBr(build.CreateICmpULT(counter,build.getInt32(256)),next,exit);
+    build.SetInsertPoint(next);auto *step=build.CreateAdd(counter,build.getInt32(256));
+    counter->addIncoming(step,next);build.CreateBr(loop);
+    build.SetInsertPoint(exit);auto *cyclicAddress=build.CreateGEP(build.getInt8Ty(),cyclic->getArg(0),build.getInt64(8));
+    auto *cyclicStore=build.CreateStore(build.getInt64(0),cyclicAddress);build.CreateRetVoid();
+    auto *caller=Function::Create(FunctionType::get(build.getVoidTy(),{build.getInt8Ty(),build.getInt32Ty()},false),
+      GlobalValue::ExternalLinkage,"conditional_span_inputs",guards);
+    build.SetInsertPoint(BasicBlock::Create(context,"entry",caller));
+    auto *bounded=build.CreateZExt(caller->getArg(0),build.getInt32Ty());
+    auto *smallCall=build.CreateCall(helper,{small,bounded});
+    auto *largeCall=build.CreateCall(helper,{large,caller->getArg(1)});
+    build.CreateCall(cyclic,{small,bounded});build.CreateRetVoid();
+    Analysis native(guards,argv[2],false);
+    int byte=btf__add_int(native.btf.data,"guard_byte",1,0),word=btf__add_int(native.btf.data,"guard_word",8,0);
+    int smallType=btf__add_array(native.btf.data,byte,byte,8),largeType=btf__add_array(native.btf.data,byte,byte,16);
+    int code=btf__add_ptr(native.btf.data,native.prototype(module->getFunction("target_add")));
+    int overlay=btf__add_struct(native.btf.data,"guard_callback_overlay",16);
+    if(byte<0 || word<0 || smallType<0 || largeType<0 || code<0 || overlay<0 ||
+       btf__add_field(native.btf.data,"data",word,0,0)<0 ||
+       btf__add_field(native.btf.data,"run",code,64,0)<0)return 2;
+    native.sourceStorage[small]={unsigned(smallType),0};native.sourceStorage[large]={unsigned(largeType),0};
+    auto check=[&](StringRef label,bool expected) {
+      IndirectAnalysis effects(native);
+      bool direct=effects.nonCodeSpan(advanced,8,0,farStore),joined=effects.nonCodeSpan(merged,8,0,joinStore);
+      if(direct!=expected || joined!=expected) {
+        errs()<<"Private caller path control failed: "<<label<<" direct="<<direct<<" joined="<<joined<<"\n";return false;
+      }
+      return true;
+    };
+    if(!check("bounded small input",true))return 1;
+    // Analysis retains the pre-lowering actuals, including redirected calls.
+    // Keep this deliberate source mutation consistent with that snapshot.
+    smallCall->setArgOperand(1,caller->getArg(1));
+    native.sourceInputs[{smallCall,helper}][1]=caller->getArg(1);
+    if(!check("unknown small input",false))return 1;
+    smallCall->setArgOperand(1,bounded);
+    native.sourceInputs[{smallCall,helper}][1]=bounded;
+    // Use an actual native callback object, then an alternative native effect
+    // domain. An unrelated cast view of a byte array is not its storage type.
+    native.sourceStorage[large]={unsigned(overlay),0};
+    if(!check("feasible callback storage",false))return 1;
+    {
+      IndirectAnalysis effects(native);std::set<IndirectAnalysis::Field> affected;
+      if(!effects.writeSpanFields(advanced,8,0,farStore,affected) ||
+         affected!=std::set<IndirectAnalysis::Field>{{unsigned(overlay),1}})return 1;
+    }
+    native.sourceStorage[large]={unsigned(largeType),0};
+    native.effectSourceViews[large].push_back({large,0,unsigned(overlay),{cast<Instruction>(bounded)}});
+    if(!check("callback effect alternative",false))return 1;
+    native.effectSourceViews[large].clear();
+    helper->setLinkage(GlobalValue::ExternalLinkage);
+    if(!check("public input",false))return 1;
+    helper->setLinkage(GlobalValue::InternalLinkage);
+    auto *escaped=new GlobalVariable(guards,build.getPtrTy(),false,GlobalValue::ExternalLinkage,helper,"escaped_guarded_helper");
+    if(!check("escaped input",false))return 1;
+    escaped->eraseFromParent();
+    build.SetInsertPoint(shift);auto *frozen=build.CreateFreeze(helper->getArg(1));shift->setOperand(0,frozen);
+    if(!check("frozen selector",false))return 1;
+    shift->setOperand(0,helper->getArg(1));cast<Instruction>(frozen)->eraseFromParent();
+    build.SetInsertPoint(branch);
+    auto *pointerCondition=build.CreateICmpNE(helper->getArg(0),ConstantPointerNull::get(build.getPtrTy()));
+    branch->setCondition(pointerCondition);
+    if(!check("pointer comparison",false))return 1;
+    branch->setCondition(condition);cast<Instruction>(pointerCondition)->eraseFromParent();
+    IndirectAnalysis cyclicEffects(native);
+    if(!check("restored private source",true) ||
+       cyclicEffects.nonCodeSpan(cyclicAddress,8,0,cyclicStore) || verifyModule(guards,&errs()))return 1;
+    outs()<<"Private caller paths retain bounded scalar/CFG correlations for direct and PHI spans; unknown, public, escaped, frozen, pointer and feasible callback inputs refuse: pass\n";
+  }
+
   // An available private helper can return an exact projection of a passed
   // object. The projection retains the actual object's full storage domain.
   {

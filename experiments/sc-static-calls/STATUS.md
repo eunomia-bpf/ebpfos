@@ -1,10 +1,15 @@
 # SC: whole-image call target sets
 
+[Private caller paths and CSV](CALLER-PATH-SPANS-20261011.md) recover the two
+remaining decimal-formatter stores in the same six-body source query. The
+rule preserves scalar/access-edge correlations and all feasible storage
+views; whole-image target closure, admission and differential remain pending.
+
 [Exact returned-buffer spans and CSV](RETURNED-BUFFER-SPANS-20261011.md)
 recover six scoped store classifications in the leading printk writers by
 following private argument-plus-constant returns. All actual storage views,
-code markers and other callee writes remain; two conditional stores stay
-unresolved. WK admission/closure delta and KVM differential remain pending.
+code markers and other callee writes remain; two conditional stores were
+unresolved at that step. WK admission/closure delta and KVM differential remain pending.
 
 Latest completed WK `175901`: **17,638 compiled / 3,012 own-body / 2,784
 closure-complete** out of 20,965. Its mixed compiler/image-context delta is
