@@ -1,0 +1,14 @@
+key,value,raw_evidence
+scope,"""host layout control; prior measured clock reused only to format the page; active replay has no completed clock yet""",report-layout-control/control.json.gz
+before_lines,39,report-layout-control/control.json.gz
+before_formatted_lines,41,report-layout-control/control.json.gz
+after_lines,39,report-layout-control/control.json.gz
+after_formatted_lines,39,report-layout-control/control.json.gz
+after_formatted_words,710,report-layout-control/control.json.gz
+cause_table_lines_preserved,23,report-layout-control/control.json.gz
+headline_preserved,true,report-layout-control/control.json.gz
+formatter_idempotent,true,report-layout-control/control.json.gz
+new_compiler_calls,0,report-layout-control/control.json.gz
+new_KVM_loads,0,report-layout-control/control.json.gz
+prior_timing_run,"""results/wk-20261011T045218Z""",report-layout-control/control.json.gz
+prior_timing_seconds,2062.2229784838855,report-layout-control/control.json.gz

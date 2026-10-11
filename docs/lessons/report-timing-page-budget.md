@@ -8,6 +8,17 @@ On 2026-10-10 [d441662f](https://github.com/eunomia-bpf/ebpfos/commit/d441662f) 
 
 The control anticipates a publication failure; it is not evidence that the queued replay finished. This lane did not rerun it.
 
+The October 11 [saved-page control/CSV](../history/wk-runs/wk-20261011T111520Z-timing-page.md)
+recurs after a manual report rewrite: the 39-line page's cold-context paragraph
+no longer matches the existing timing insertion point, so formatting produces
+41 lines and would stop the pending guest handoff. Restoring the established
+cache-paragraph prefix yields 39 lines, preserves all 23 cause-table lines and
+the completed headline, and is idempotent. Raw
+`results/wk-20261011T111520Z/report-layout-control/` retains both pages and
+the actual prior completed clock reused only for this host layout check.
+There is no new replay time, compilation or KVM admission from this repair;
+the already running formatter consumes the repaired live page at publication.
+
 A second format control on 2026-10-10 found that the independently condensed WK page had 453 words but 62 physical lines because its prose was soft-wrapped. The checkpoint format check stopped before writing any change. Joining report prose while preserving heading/table lines restores the existing publication format and keeps every cause and blocker; the timing helper now performs the same normalization before adding timing. `results/wk-20261010T001808Z/report-soft-wrap-control.json.gz` retains the source page and explicitly synthetic timing control. No whole-image timing or new admission was measured by this control.
 
 ## Root cause
