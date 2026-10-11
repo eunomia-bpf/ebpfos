@@ -10,6 +10,7 @@ Rule ledger (rule → functions newly admitted → differential test):
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Partially evaluate literal absent callbacks before ordinary helper inlining | Pending WK; [scheduler caller loses one unresolved helper edge](ABSENT-CALLBACKS-20261011.md); public helper stays open | Twelve compiler controls and both suites pass; 118 BPF instructions, no CALLX; KVM differential pending |
 | Rank unavailable assembly dependencies by their recorded preparation failure | 0; [reporting correction](CORE-FIELD-PREREQUISITES-20261011.md), no compiler change | Three saved roots retain all 2,411 dependency counts/examples/order; 58 report controls pass; no new KVM |
 | Preserve actual global source contracts through extraction and dead-global cleanup | Pending WK; [three CORE bodies retain instruction structure and two CPU-selection identities return](GLOBAL-CONTRACTS-20261011.md) | Existing metadata and eight lazy/eager compiler controls pass; KVM pending |
 | Expose private callback helpers lacking native prototypes, then simplify switches over complete literal source flows | Pending WK; [two existing sorting specializations lose `do_swap` and contain no indirect calls](PRIVATE-CALLBACK-HELPERS-20261010.md) | Ten helper and eight switch compiler controls, prior seven local-record controls and both suites pass; KVM pending |

@@ -172,3 +172,20 @@ bodies keep their instruction/call counts. Callback overlaps, erased code,
 missing source values and overruns retain their effects. Other writers keep
 APIC/clock open; no admission or execution gain is inferred. Paired JSON and
 compiler controls: `results/sc-cpu-domains-20261011.tar.gz`, adjacent CSV.
+
+### Reachable NULL calls are not absent source paths, 2026-10-11
+
+The [absent-callback rule and CSV](../../experiments/sc-static-calls/ABSENT-CALLBACKS-20261011.md)
+partially evaluate the actual scheduler helper at its literal NULL input.
+LLVM's `removeUnreachableBlocks` also folds a reachable NULL function call
+to undefined behavior and unreachable: the first unguarded control was
+incorrectly accepted. Before that cleanup, require constant source guards to
+make every indirect call block unreachable. The final twelve controls include
+that refusal, open inputs, another callback, writers and incomplete MC decoding;
+both compiler suites pass. The two selected Linux bodies retain the original
+public helper and remove one caller dependency without inventing its missing
+BTF prototype. The caller emits 118 BPF instructions with no CALLX; WK
+admission and separate KVM differential remain pending. Raw
+`results/sc-absent-callbacks-20261011.tar.gz` retains the initial failing control
+and final checks. Inspect source reachability before UB-oriented cleanup when
+claiming a callback path disappeared through constant specialization.

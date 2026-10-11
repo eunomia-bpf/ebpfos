@@ -12,7 +12,7 @@ struct CallbackSpecialize {
   unsigned recordRewritten=0,recordClones=0;
   unsigned finiteRewritten=0,finiteClones=0;
   unsigned localRecordInlined=0;
-  unsigned privateCallbackInlined=0;
+  unsigned privateCallbackInlined=0,absentCallbackInlined=0;
   unsigned literalCasesRemoved=0;
   std::set<std::pair<Function *,Function *>> inlinedHelpers;
   bool literalInputs(Value *value,std::set<Constant *> &values,std::set<Value *> &active,const DataLayout &layout) {
@@ -119,6 +119,58 @@ struct CallbackSpecialize {
     }
     return found;
   }
+  bool callsAbsentParameter(CallInst *call,Function *callee,Analysis &source) {
+    auto *scope=callee->getSubprogram();auto *signature=scope ? scope->getType() : nullptr;
+    if(!signature || signature->getTypeArray().size()!=callee->arg_size()+1)return false;
+    std::set<Argument *> absent;
+    for(auto &argument:callee->args()) {
+      if(!isa<ConstantPointerNull>(call->getArgOperand(argument.getArgNo())))continue;
+      bool copied=false;
+      for(auto kind:{Attribute::ByVal,Attribute::ByRef,Attribute::InAlloca,Attribute::Preallocated,Attribute::StructRet})
+        copied |= call->getAttributes().getParamAttrs(argument.getArgNo()).hasAttribute(kind) ||
+          callee->getAttributes().getParamAttrs(argument.getArgNo()).hasAttribute(kind);
+      if(copied)continue;
+      auto *type=dyn_cast_or_null<DIType>(signature->getTypeArray()[argument.getArgNo()+1]);
+      while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
+        auto tag=derived->getTag();
+        if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+           tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+        type=derived->getBaseType();
+      }
+      auto *pointer=dyn_cast_or_null<DIDerivedType>(type);
+      if(pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type &&
+         isa_and_nonnull<DISubroutineType>(pointer->getBaseType()))absent.insert(&argument);
+    }
+    for(auto &operation:instructions(callee))if(auto *invoke=dyn_cast<CallBase>(&operation)) {
+      SmallVector<Value *,16> inputs;
+      if(!source.mergeInputs(invoke->getCalledOperand(),nullptr,inputs))continue;
+      for(auto *input:inputs)if(auto *argument=dyn_cast<Argument>(input);absent.count(argument))return true;
+    }
+    return false;
+  }
+  bool inlineAbsentHelper(CallInst *call,Function *callee) {
+    // Partial evaluation is ordinary inlining, not a replacement callable
+    // contract. The temporary copy keeps the exact IR ABI and disappears.
+    ValueToValueMapTy mapping;auto *copy=CloneFunction(callee,mapping);
+    copy->setLinkage(GlobalValue::InternalLinkage);copy->setComdat(nullptr);
+    auto erase=make_scope_exit([&]{copy->dropAllReferences();copy->eraseFromParent();});
+    for(auto &argument:callee->args())
+      if(auto *null=dyn_cast<ConstantPointerNull>(call->getArgOperand(argument.getArgNo())))
+        cast<Argument>(mapping[&argument])->replaceAllUsesWith(null);
+    if(!foldSpecializedControl(*copy,true))return false;
+    // An absent input is not permission to import another unresolved call
+    // or a machine-memory writer. Preserve every remaining instruction;
+    // the normal compiler/verifier still checks it in the caller.
+    for(auto &operation:instructions(copy))if(auto *invoke=dyn_cast<CallBase>(&operation)) {
+      if(invoke->isInlineAsm()) {
+        auto effects=ebpfos::assemblyMemoryEffects(*invoke);
+        if(!effects || effects->writes)return false;
+      } else if(!function(invoke->getCalledOperand()))return false;
+    }
+    call->setCalledFunction(copy);InlineFunctionInfo information;
+    if(!InlineFunction(*call,information).isSuccess()) {call->setCalledFunction(callee);return false;}
+    return true;
+  }
   void inlineLocalRecords(Module &module,const char *btf) {
     PassBuilder builder;LoopAnalysisManager loops;FunctionAnalysisManager functions;
     CGSCCAnalysisManager scc;ModuleAnalysisManager modules;
@@ -127,6 +179,7 @@ struct CallbackSpecialize {
     builder.crossRegisterProxies(loops,functions,scc,modules);
     for(;;) {
       SmallVector<std::pair<CallInst *,bool>,16> calls;
+      std::set<CallInst *> absent;
       {
         Analysis source(module,btf,false);
         for(auto &caller:module)for(auto &instruction:instructions(caller)) {
@@ -134,12 +187,16 @@ struct CallbackSpecialize {
           auto *callee=call ? function(call->getCalledOperand()) : nullptr;
           if(!callee || callee==&caller || caller.hasFnAttribute(Attribute::OptimizeNone) ||
              // A lazy definition is not a declaration, but has no body to inline.
-             callee->isDeclaration() || callee->empty() || !callee->hasLocalLinkage() ||
+             callee->isDeclaration() || callee->empty() ||
              callee->isVarArg() || callee->hasFnAttribute(Attribute::OptimizeNone) ||
              callee->getMetadata("ebpfos.source.write.fields") ||
              call->isMustTailCall() || call->hasOperandBundles() ||
              call->getFunctionType()!=callee->getFunctionType() || call->getCallingConv()!=callee->getCallingConv() ||
              inlinedHelpers.count({&caller,callee}) || !isInlineViable(*callee).isSuccess())continue;
+          if(!source.prototype(callee) && callsAbsentParameter(call,callee,source)) {
+            calls.emplace_back(call,false);absent.insert(call);continue;
+          }
+          if(!callee->hasLocalLinkage())continue;
           // A callback record is not a reason to import machine effects
           // into this caller. Preserve the typed direct helper dependency;
           // its actual assembly remains a separate compilation obligation.
@@ -164,8 +221,11 @@ struct CallbackSpecialize {
       for(auto [call,record]:calls) {
         auto *caller=call->getFunction(),*callee=function(call->getCalledOperand());
         inlinedHelpers.emplace(caller,callee);InlineFunctionInfo information;
-        if(InlineFunction(*call,information).isSuccess()) {
-          changed.insert(caller);if(record)++localRecordInlined;
+        bool missing=absent.count(call);
+        bool inlined=missing ? inlineAbsentHelper(call,callee) : InlineFunction(*call,information).isSuccess();
+        if(inlined) {
+          changed.insert(caller);if(missing)++absentCallbackInlined;
+          else if(record)++localRecordInlined;
           else {++privateCallbackInlined;callbacks.insert(caller);}
         }
       }
@@ -398,7 +458,7 @@ struct CallbackSpecialize {
     bool called=false;std::set<Value *> seen;
     return constantCallableUses(argument,target,source,seen,called) && called;
   }
-  void foldSpecializedControl(Function &function) {
+  bool foldSpecializedControl(Function &function,bool requireDirect=false) {
     // Cloning substitutes operands, but does not propagate constants through
     // their guards. Remove only control paths made unreachable by ordinary
     // LLVM constant folding, before collecting callback dependencies.
@@ -416,8 +476,20 @@ struct CallbackSpecialize {
         }
         changed |= ConstantFoldTerminator(&block);
       }
+      if(requireDirect) {
+        // removeUnreachableBlocks also folds a reachable NULL call to UB.
+        // Require source guards to make each indirect call unreachable first.
+        SmallVector<BasicBlock *,16> pending{&function.getEntryBlock()};std::set<BasicBlock *> reached;
+        while(!pending.empty()) {
+          auto *block=pending.pop_back_val();if(!reached.insert(block).second)continue;
+          for(auto &operation:*block)if(auto *call=dyn_cast<CallBase>(&operation))
+            if(!call->isInlineAsm() && !::function(call->getCalledOperand()))return false;
+          for(auto *successor:successors(block))pending.push_back(successor);
+        }
+      }
       changed |= removeUnreachableBlocks(function);
     }
+    return true;
   }
   void run(Module &module,const char *btf) {
     inlineLocalRecords(module,btf);

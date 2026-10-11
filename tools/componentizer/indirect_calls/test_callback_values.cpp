@@ -118,6 +118,69 @@ static void checkPrivateCallbackControls(const char *path,const char *btf) {
     assert(!verifyModule(*module,&errs()));
   }
 }
+static void checkAbsentCallbackControls(const char *btf) {
+  for(StringRef mode:{"direct","phi","read-assembly","open","unguarded","other-call","write-assembly","bad-assembly","contract","bundle","optnone","erased"}) {
+    LLVMContext context;Module module("absent-callback",context);
+    module.setDataLayout("e-p:64:64");module.setTargetTriple("x86_64-pc-linux-gnu");
+    DIBuilder debug(module);auto *file=debug.createFile("absent-control.c",".");
+    debug.createCompileUnit(dwarf::DW_LANG_C,file,"compiler control",true,"",0);
+    auto *word=debug.createBasicType("long",64,dwarf::DW_ATE_signed);
+    auto *opaque=debug.createForwardDecl(dwarf::DW_TAG_structure_type,"unrepresented_absent_storage",file,file,1);
+    auto *pointer=debug.createPointerType(opaque,64);
+    auto *callback=debug.createPointerType(debug.createSubroutineType(debug.getOrCreateTypeArray({word,word})),64);
+    auto *signature=debug.createSubroutineType(debug.getOrCreateTypeArray({word,mode=="erased" ? pointer : callback,word,pointer}));
+    IRBuilder<> builder(context);auto *integer=builder.getInt64Ty();auto *address=builder.getPtrTy();
+    auto *helper=Function::Create(FunctionType::get(integer,{address,integer,address},false),
+      GlobalValue::ExternalLinkage,"unrepresented_absent_helper",module);
+    helper->setSubprogram(debug.createFunction(file,helper->getName(),helper->getName(),file,1,signature,1,
+      DINode::FlagZero,DISubprogram::SPFlagDefinition));
+    auto *entry=BasicBlock::Create(context,"entry",helper),*loop=BasicBlock::Create(context,"loop",helper);
+    auto *invoke=BasicBlock::Create(context,"invoke",helper),*exit=BasicBlock::Create(context,"exit",helper);
+    builder.SetInsertPoint(entry);
+    if(mode=="read-assembly" || mode=="write-assembly" || mode=="bad-assembly") {
+      bool writes=mode=="write-assembly";
+      auto *assembly=InlineAsm::get(FunctionType::get(builder.getVoidTy(),writes ? ArrayRef<Type *>{address} : ArrayRef<Type *>{},false),
+        writes ? "movq $$1, $0" : mode=="bad-assembly" ? ".byte 0xff" : "nop",writes ? "=*m,~{memory}" : "~{memory}",true);
+      auto *effect=builder.CreateCall(assembly,writes ? ArrayRef<Value *>{helper->getArg(2)} : ArrayRef<Value *>{});
+      if(writes)effect->addParamAttr(0,Attribute::get(context,Attribute::ElementType,integer));
+    }
+    builder.CreateBr(loop);builder.SetInsertPoint(loop);Value *value=helper->getArg(0);
+    if(mode=="phi") {
+      auto *merge=builder.CreatePHI(address,2);merge->addIncoming(value,entry);merge->addIncoming(ConstantPointerNull::get(address),invoke);value=merge;
+    }
+    if(mode=="unguarded")builder.CreateBr(invoke);
+    else builder.CreateCondBr(builder.CreateICmpEQ(value,ConstantPointerNull::get(address)),exit,invoke);
+    builder.SetInsertPoint(invoke);builder.CreateCall(FunctionType::get(integer,{integer},false),value,{helper->getArg(1)});
+    builder.CreateBr(mode=="phi" ? loop : exit);builder.SetInsertPoint(exit);
+    if(mode=="other-call")builder.CreateCall(FunctionType::get(integer,{integer},false),helper->getArg(2),{helper->getArg(1)});
+    builder.CreateRet(helper->getArg(1));
+    auto *caller=Function::Create(FunctionType::get(integer,{address,integer,address},false),
+      GlobalValue::ExternalLinkage,"absent_caller",module);
+    builder.SetInsertPoint(BasicBlock::Create(context,"entry",caller));
+    Value *actual=caller->getArg(0);if(mode!="open")actual=ConstantPointerNull::get(address);
+    SmallVector<Value *> actuals{actual,caller->getArg(1),caller->getArg(2)};
+    CallInst *call=nullptr;
+    if(mode=="bundle") {
+      OperandBundleDef bundle("deopt",std::vector<Value *>{builder.getInt32(1)});
+      call=builder.CreateCall(helper,actuals,{bundle});
+    } else call=builder.CreateCall(helper,actuals);
+    builder.CreateRet(call);debug.finalize();
+    if(mode=="contract")helper->setMetadata("ebpfos.source.write.fields",MDNode::get(context,{}));
+    if(mode=="optnone"){caller->addFnAttr(Attribute::OptimizeNone);caller->addFnAttr(Attribute::NoInline);}
+    assert(!verifyModule(module,&errs()));
+    CallbackSpecialize pass;pass.inlineLocalRecords(module,btf);
+    bool expected=mode=="direct" || mode=="phi" || mode=="read-assembly";
+    assert(bool(pass.absentCallbackInlined)==expected);
+    bool dependency=false,indirect=false;
+    for(auto &operation:instructions(caller))if(auto *invoke=dyn_cast<CallBase>(&operation)) {
+      dependency |= function(invoke->getCalledOperand())==helper;
+      indirect |= !invoke->isInlineAsm() && !function(invoke->getCalledOperand());
+    }
+    assert(dependency==!expected && !indirect);
+    assert(!verifyModule(module,&errs()));
+    errs()<<"absent_callback_control "<<mode<<" inlined="<<expected<<"\n";
+  }
+}
 static void checkPrivateSelectorControls(const char *btf) {
   for(bool known:{false,true}) {
     LLVMContext context;Module module("private-selector",context);
@@ -659,6 +722,7 @@ int main(int argc,char **argv) {
   checkLocalRecordControls(argv[2],argv[3]);
   checkPrivateCallbackControls(argv[2],argv[3]);
   checkPrivateSelectorControls(argv[3]);
+  checkAbsentCallbackControls(argv[3]);
   checkLiteralSwitchControls();
   checkLoweredMemoryControls(argv[6],argv[7]);
   checkReadOnlyKoperationControls(argv[6],argv[7]);
