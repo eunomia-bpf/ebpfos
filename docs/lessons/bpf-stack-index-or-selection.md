@@ -38,6 +38,19 @@ storage shape. Scalar word selection isolates the ABI test and passes the
 separate native/eBPF comparison; it supplies no nested-array compiler fix.
 Both attempts remain in `results/v-record-fragments-20261010.tar.gz`.
 
+The [2026-10-11 static-record trial/CSVs](../../experiments/v-verifier/STACK-ROW-LIMIT-20261011.md)
+recurs in actual `alps_process_bitmap`: a four-row bound first replaces its
+unbounded frame offset with this prohibited pointer OR. A candidate lowering
+retains ABI alignment only when every array address feeds scalar memory,
+memset or lifetime operations; it also weakens affected access promises.
+Address observations, escapes and atomics refuse the alignment change.
+Addition then emits, but the same body reaches 1,000,001 processed
+instructions. The candidate is withdrawn with zero Linux admissions;
+8,192 separate generic native/eBPF KVM pairs agree. Raw
+`results/v-stack-row-bounds-20261011.tar.gz` retains both failures and the
+unshipped implementation. Solving the address operation does not solve
+the remaining verifier work, and fixture agreement cannot substitute for it.
+
 ## Root cause
 
 Inference: the backend's address optimization used the aligned stack base's

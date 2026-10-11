@@ -1,0 +1,47 @@
+section,metric,value,evidence
+first-bound,baseline_slots,347,first-bound/compile-summary.json
+first-bound,baseline_load_rc,-22,first-bound/verdicts.json
+first-bound,baseline_processed,320,first-bound/verdicts.json
+first-bound,baseline_named_successes,0,first-bound/verdicts.json
+first-bound,baseline_failure,unbounded fp offset,first-bound/verdicts.json
+first-bound,candidate_slots,346,first-bound/compile-summary.json
+first-bound,candidate_load_rc,-13,first-bound/verdicts.json
+first-bound,candidate_processed,319,first-bound/verdicts.json
+first-bound,candidate_named_successes,0,first-bound/verdicts.json
+first-bound,candidate_failure,pointer OR,first-bound/verdicts.json
+alignment,baseline_slots,347,alignment/compile-summary.json
+alignment,baseline_load_rc,-22,alignment/verdicts.json
+alignment,baseline_processed,320,alignment/verdicts.json
+alignment,baseline_named_successes,0,alignment/verdicts.json
+alignment,baseline_failure,unbounded fp offset,alignment/verdicts.json
+alignment,candidate_slots,349,alignment/compile-summary.json
+alignment,candidate_load_rc,-28,alignment/verdicts.json
+alignment,candidate_processed,1000001,alignment/verdicts.json
+alignment,candidate_named_successes,0,alignment/verdicts.json
+alignment,candidate_failure,verifier work limit,alignment/verdicts.json
+identity,baseline.so_sha256,e822c249e275e2fa914fac375fe428241c54230cb9329a9f2a826f047fce4aae,baseline.so
+identity,candidate.so_sha256,a0af524e79c9854220b83d8050bd201eb6b7b3068e4af58df394a501c716e07d,candidate.so
+differential,paired_cases,8192,differential/comparison.json
+differential,differences,0,differential/comparison.json
+differential,vcpus,4,differential/comparison.json
+differential,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,differential/comparison.json
+differential,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential/comparison.json
+differential,plugin_sha256,9a83140330cf68253d63a56b8612d8828c7305159e0c29f3d0612e111aed2db0,differential/comparison.json
+differential,distinct_results,512,differential/comparison.json
+differential,named_exports,2,differential/stock-verifier.log
+differential,processed,80,differential/stock-verifier.log
+host,positive_functions,48,host-controls-final/summary.json
+host,bounded_geps,50,host-controls-final/summary.json
+host,bounded_loop_counts,6,host-controls-final/summary.json
+host,implicit_and_early_exit_counts_unchanged,True,host-controls-final/summary.json
+host,excluded_functions,68,host-controls-final/summary.json
+host,idempotent,True,host-controls-final/summary.json
+host,native_no_change,True,host-controls-final/summary.json
+host,wrapping_pointer_identity_controls,2,host-controls-final/summary.json
+host,host_pairs,1514,host-controls-final/summary.json
+host,host_differences,0,host-controls-final/summary.json
+decision,product_rule,withdrawn,candidate-source/candidate.patch
+decision,linux_admissions,0,alignment/verdicts.json
+wk,latest_completed,20261011T002309Z,../wk-20261011T002309Z/per-function.jsonl.gz
+raw,archive_sha256,a1f4b8c514dc2667a798fa776f840d1efdd0d0dd8f1f5a34fad8564b8b067723,results/v-stack-row-bounds-20261011.tar.gz
+raw,archive_bytes,10772885,results/v-stack-row-bounds-20261011.tar.gz
