@@ -4,6 +4,8 @@ A shared main checkout can have another lane’s paths staged or its push in fli
 
 ## What happened
 
+WK's [October 11 preparation-cache repair/CSV](../history/wk-runs/wk-20261011T210138Z-preparation-context.md) shares `run.py` with an uncommitted SC binding hunk. A retained dry run confirms Git rejects combining `--only` and `--patch`; neither index nor commit changes. The repair tests the exact owned runner source separately, stages its selected hunk, and uses a patch commit with explicit paths while declining the foreign hunk. Before publication, the staged runner bytes must match that tested source and the other staged paths must be the selected repair. Raw diagnostic and publication output are under `results/wk-20261011T210138Z/preparation-context/`. Explicit file paths alone cannot isolate ownership within a shared source file.
+
 On October 11, PX2's [PTE-store publication](../../experiments/proto/pte-preserve-jit/analysis.md)
 in `deb34ca88` captured a concurrent V status-row edit alongside its intended
 PX2 row in `docs/implementation.md`. An earlier inspection showed only PX2;

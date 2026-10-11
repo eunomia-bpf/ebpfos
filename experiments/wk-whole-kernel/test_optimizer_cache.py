@@ -34,13 +34,13 @@ class OptimizerDependencies(unittest.TestCase):
                                      environment=lambda: {})
             with patch('compile_results.shutil.which', side_effect=lambda name: str(root/name)):
                 original = CompileResults(runner, root).prefixes
-                refine = next(i for i, (stage, _, _) in enumerate(stages) if stage == 'refine')
                 for name in ['loop-counts', 'tables', 'identities']:
                     path = root/(name+'.so'); before = path.read_bytes()
                     path.write_bytes(before+b' changed actual artifact')
                     changed = CompileResults(runner, root).prefixes
-                    self.assertEqual(changed[:refine], original[:refine])
-                    self.assertTrue(all(a != b for a, b in zip(changed[refine:], original[refine:])))
+                    first = next(i for i, (_, plugins, _) in enumerate(stages) if name in plugins)
+                    self.assertEqual(changed[:first], original[:first])
+                    self.assertTrue(all(a != b for a, b in zip(changed[first:], original[first:])))
                     path.write_bytes(before)
                 optimizer = next(i for i, (stage, _, _) in enumerate(stages) if stage == 'optimize')
                 for name in ['returns', 'memory', 'cttz']:

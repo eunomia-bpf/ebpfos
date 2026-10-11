@@ -1,0 +1,54 @@
+scope,metric,value,detail
+before,recorded real preparation,True,5e6c332a8a0d0eb3dc8e9b5fce2b7e6ae3001778dc8283c4fed9f2c8e50bdce3
+before,image only,False,f927eac76f85684f2a35d9f9bb262e327edafae782ba0b3259c014a73c361a23
+before,libbpf only,False,c8591e3c64133c7a5184009d58243970a011368939601d5aa1702ca90d589aff
+after,exact-current legacy migration,True,6023f9660195995b8083f8301b950b8a7e9251fb473447030faddc3bf8915d54
+after,image only,True,6023f9660195995b8083f8301b950b8a7e9251fb473447030faddc3bf8915d54
+after,libbpf only,True,6023f9660195995b8083f8301b950b8a7e9251fb473447030faddc3bf8915d54
+after,image+libbpf only,True,6023f9660195995b8083f8301b950b8a7e9251fb473447030faddc3bf8915d54
+after,btf changed,False,41dfa86b8d2c662492718e4c699b990605cc2d55ff206d09add4d6a00f73f43f
+after,llvm changed,False,7d78799968099d3b061b7957de2c70551eacc0af8c091e324e61a408742d5c55
+after,source changed,False,25f43ecfc839aa826855dbacb5ddc525731dd3fc963a0ef6a5e719197d2471c7
+after,members changed,False,2d6f9f267209982fa32c88bc3fc3f9822ea528b0c1e84103a8cf4c1923f01913
+verdict key,image changed,False,9c7c38204eaff899955069ac6a02c2bb8e96feec40a13c7ea36d3e6b7f94efd3
+verdict key,full BTF changed,False,3053adb34a09d9c8dd8a5a7b2e2fc8bff26744d694f3406468a305ab2c638b0f
+verdict key,actual loader changed,False,931d7b343a0abbcf2845abe5ad9cafe53574bcdc5c4d34ee9f02750d7a8650f4
+verdict key,CPUs changed,False,4a19e70207bf2dc7e11b1276281dd6e3681224f13e6abfb7359340d9cd32d1bf
+verdict key,RAM changed,False,2b2d4ea20265a44da3016e35e132823471507d3dc685b3782f13f1a6a6fdaf0b
+verdict key,protocol changed,False,424510670d5e8d6a936479796f5770223cc77f6d12164553369ab103652251f7
+real host preparation control,function,account_system_time,
+real host preparation control,object_sha256,1ab586f7d633075b2869d7d07a36e1f16c1184adf927682ba12f9a9d48c590d7,
+real host preparation control,object_bytes,246296,
+real host preparation control,logs,10,
+real host preparation control,seconds,0.22923609521239996,
+real host preparation control,compiler_calls,0,
+real host preparation control,kvm_calls,0,
+real host preparation control,canonical_copies,0,
+real host preparation control,all_restored_objects_and_original_logs_match,True,
+real host preparation control,legacy_key,5e6c332a8a0d0eb3dc8e9b5fce2b7e6ae3001778dc8283c4fed9f2c8e50bdce3,
+real host preparation control,normalized_key,6023f9660195995b8083f8301b950b8a7e9251fb473447030faddc3bf8915d54,
+real host preparation control,verdict_key,d379c2bd6c1ba78743d872fe6b4a0ef9073696d05c832ab7777d482a1064d3a1,
+observer operations,blob_decode_executed,1,
+observer operations,blob_decode_reused,4,
+observer operations,preparation_recipe_migration_reused,1,
+observer operations,preparation_result_executed,4,
+observer operations,preparation_result_reused,4,
+host validation,tests rc,1,
+host validation,tests seconds,3.850958271883428,
+host validation,tests-final rc,0,
+host validation,tests-final seconds,3.4411674281582236,
+host validation,publication-tests rc,0,
+host validation,publication-tests seconds,3.4420679407194257,
+host validation,test count,236,
+initial stale expectations,failures,2,stock label; loop-counts first reached during optimize
+original successful preparation log,assembly-requirements.gz,a32f4a19c7ea3cfcd787d8a28756e9eeadfa51f4d761d842f0c94d18bcea3cd9,restored bytes match original in all four arms
+original successful preparation log,assembly.gz,002d6709753ca1bcb871b158b8e1ef677a66e26bc9e7788c433c4f5475db10b2,restored bytes match original in all four arms
+original successful preparation log,codegen.gz,7dc5b206b0de176da23cc202a30f1e0a9a250c379d6397e9e7b85e01afbd8313,restored bytes match original in all four arms
+original successful preparation log,driver.gz,22ff018bed5f653c3504690264b7ae1045bfb3a4e6588a13018bffa47254126d,restored bytes match original in all four arms
+original successful preparation log,idioms.gz,f3f1bf7c48438450d30ebd6eaf9513d6a702c5de0b99f8a1f327eb9252f84eef,restored bytes match original in all four arms
+original successful preparation log,memory-lowering.gz,1434b3a6511bea39944df8843c2621ff439388d336dff9f862a80de1e079f42a,restored bytes match original in all four arms
+original successful preparation log,optimize.gz,3302c5dd4a26d7ea11594f962c239d6461dde4860486ecf9f8687fe6a9e7335a,restored bytes match original in all four arms
+original successful preparation log,refine.gz,a34dfd3760c6a797f179c0f53ae332e3924124c52a44961dacda70c1ed0e1bc4,restored bytes match original in all four arms
+original successful preparation log,source.gz,1aeaeed84349252f927a005ee39ae4a754e304ff2e0c9bde4f9131a1575c3331,restored bytes match original in all four arms
+original successful preparation log,types.gz,1d947648a6b959f948aaec4a06ca9fc4e7e664c39998ab7d74ba66286c6563a2,restored bytes match original in all four arms
+publication diagnostic,incompatible only/patch dry-run rc,128,no mutation; selected-hunk publication uses patch with explicit paths

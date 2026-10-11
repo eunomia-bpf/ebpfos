@@ -137,7 +137,7 @@ class Evidence(unittest.TestCase):
         self.assertEqual(next(r for r in rows if r['scope']=='compiler delta lost')['metric'],'sha256_blocks_generic')
         self.assertEqual(next(r for r in rows if r['metric']=='cache_elapsed')['scope'],'compile phase before preparation')
         self.assertNotIn('completed single-plugin comparison',[r['scope'] for r in rows])
-        self.assertIn('stock loads and closure results remain pending',text)
+        self.assertIn('KVM loads and closure results remain pending',text)
 
 
 if __name__=='__main__':unittest.main()

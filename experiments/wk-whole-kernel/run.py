@@ -193,7 +193,7 @@ def cached_command(kind, argv, log, inputs, outputs, env=None, timeout=180, inpu
                   binaries={str(p) if p not in dependencies else p.name:CACHE.file(p) for p in binaries},
                   context=({name:value for name, value in CACHE.context.items()
                             if name not in ('image', 'libbpf')}
-                           if kind.startswith('lower/') or kind == 'link/codegen'
+                           if kind.startswith('lower/') or kind in {'link/source', 'link/driver', 'link/codegen'}
                            else CACHE.context), environment=settings,
                   stdin=content(input_bytes) if input_bytes is not None else None)
     recipe['argv'][0] = Path(argv[0]).name

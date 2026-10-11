@@ -110,6 +110,55 @@ class TerminalPreparation(unittest.TestCase):
         new = self.plan()
         self.assertFalse(new.restore(self.identity(new), 0, self.root/'miss'))
 
+    def test_image_preparation_migrates_legacy_receipt_then_ignores_unused_guest_fields(self):
+        self.cache.context = dict(llvm='fixed', btf='descriptor', image='before', libbpf='before')
+        plan = self.plan()
+        with patch.object(plan, 'context', return_value=self.cache.context):
+            legacy = self.identity(plan)
+        self.assertTrue(plan.save(legacy, b'actual callee ELF', self.logs()))
+        fresh = self.plan(); identity = self.identity(fresh)
+        self.assertNotEqual(identity, legacy)
+        self.assertTrue(fresh.restore(identity, 0, self.root/'migrated'))
+        self.assertIsNotNone(self.cache.read(identity))
+        for field in ('image', 'libbpf'):
+            self.cache.context[field] = 'after'
+            changed = self.plan()
+            self.assertEqual(self.identity(changed), identity)
+            self.assertTrue(changed.restore(identity, 0, self.root/field))
+            self.assertEqual(gzip.decompress((self.root/field/'load-objects/0.o.gz').read_bytes()), b'actual callee ELF')
+        self.cache.context['btf'] = 'changed consumed descriptor'
+        changed = self.plan()
+        self.assertFalse(changed.restore(self.identity(changed), 0, self.root/'descriptor-miss'))
+
+    def test_legacy_preparation_corrupt_object_is_not_migrated(self):
+        self.cache.context = dict(image='before', libbpf='before', btf='fixed')
+        plan = self.plan()
+        with patch.object(plan, 'context', return_value=self.cache.context):
+            legacy = self.identity(plan)
+        self.assertTrue(plan.save(legacy, b'legacy ELF', self.logs()))
+        self.cache.path('blobs', content(b'legacy ELF'), '.gz').write_bytes(b'')
+        fresh = self.plan(); identity = self.identity(fresh)
+        self.assertFalse(fresh.restore(identity, 0, self.root/'corrupt'))
+        self.assertIsNone(self.cache.read(identity))
+        self.assertFalse((self.root/'corrupt/load-objects').exists())
+
+    def test_image_preparation_failure_migrates_without_inventing_body_verdict(self):
+        self.cache.context = dict(image='before', libbpf='before', btf='fixed')
+        plan = self.plan()
+        with patch.object(plan, 'context', return_value=self.cache.context):
+            legacy = plan.failure_identities('input', 'root', ['root','callee'], False)
+        self.assertTrue(plan.save_failure(legacy, 'driver', self.failure(), self.failed_logs(standalone=False)))
+        fresh = self.plan(); ids = fresh.failure_identities('input', 'root', ['root','callee'], False)
+        row = dict(self.failure(), verification='pending')
+        self.assertTrue(fresh.restore_failure(ids, 0, self.root/'migrated-failure', row))
+        self.cache.context.update(image='after', libbpf='after')
+        changed = self.plan(); row = dict(self.failure(), verification='pending')
+        self.assertTrue(changed.restore_failure(changed.failure_identities('input','root',['root','callee'],False),
+                                               0, self.root/'changed-failure', row))
+        self.assertFalse(row['admitted'])
+        self.assertEqual(row['own_body_verdict'], 'not_checked')
+        self.assertFalse((self.root/'changed-failure/load-objects').exists())
+
     def test_transient_failed_missing_and_damaged_outputs_fall_back(self):
         plan = self.plan(); identity = self.identity(plan)
         for rc in [-9, 124, 1]:

@@ -151,6 +151,36 @@ class Caching(unittest.TestCase):
         self.assertEqual(output.read_bytes(), source.read_bytes())
         self.assertEqual((self.root/'log.gz').read_bytes(), original_log)
 
+    def test_link_source_and_driver_migrate_then_reuse_only_unconsumed_context(self):
+        source = self.root/'input'; source.write_bytes(b'actual linked input fixture')
+        compiler = self.root/'linker'; compiler.write_bytes(b'actual reached tool fixture')
+        output = self.root/'output'
+        command = self.cache.command
+        for kind in ('link/source', 'link/driver'):
+            with self.subTest(kind=kind):
+                calls = []
+                self.cache.context.update(image='current', libbpf='current', btf='fixed', llvm='fixed')
+                def invoke(argv, log, *args):
+                    calls.append(1); output.write_bytes(source.read_bytes())
+                    log.write_bytes(gzip.compress(b'{"rc":0}\nactual link fixture log'))
+                    return 0, 'actual link fixture log'
+                def old_recipe(recipe, *args, **kwargs):
+                    return command(dict(recipe, context=self.cache.context), *args, **kwargs)
+                def link():
+                    return run.cached_command(kind, [compiler, source, output],
+                        self.root/'log.gz', {'unit':source}, {'unit':output})
+                with patch.object(run, 'CACHE', self.cache), patch.object(run, 'invoke', invoke):
+                    with patch.object(self.cache, 'command', old_recipe): link()
+                    saved_log = (self.root/'log.gz').read_bytes()
+                    link()
+                    self.cache.context.update(image='changed', libbpf='changed')
+                    output.unlink(); link()
+                    self.assertEqual(calls, [1])
+                    self.assertEqual(output.read_bytes(), source.read_bytes())
+                    self.assertEqual((self.root/'log.gz').read_bytes(), saved_log)
+                    self.cache.context['btf'] = 'changed consumed descriptor'; link()
+                    self.assertEqual(len(calls), 2)
+
     def test_failed_and_killed_compilation_are_distinct(self):
         calls=[]
         def invoke(argv,log,env,timeout,input_bytes):

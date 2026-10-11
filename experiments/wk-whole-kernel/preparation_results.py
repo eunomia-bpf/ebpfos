@@ -13,6 +13,7 @@ class PreparationResults:
         self.runner, self.cache = runner, runner.CACHE
         self.lowering = CompileResults(runner, build)
         self.dependencies = dict(self.lowering.dependencies)
+        self.legacy = {}
 
         def binary(path):
             path = Path(path)
@@ -32,14 +33,34 @@ class PreparationResults:
     def context(self, standalone):
         # Direct preparation consumes an already lowered unit, source BTF,
         # driver and llc. Guest bindings are in those unit bytes; descriptor
-        # and image-dependent lowering belongs to the image route/load key.
+        # lowering belongs to the image route, image/library to verdict keys.
         if standalone:
             return {name:self.cache.context[name] for name in ('llvm',)
                     if name in self.cache.context}
-        return self.cache.context
+        return {name:value for name,value in self.cache.context.items()
+                if name not in ('image', 'libbpf')}
+
+    def recipe_key(self, recipe):
+        identity = key(recipe)
+        if recipe['route'] == 'image' and recipe['context'] != self.cache.context:
+            self.legacy[identity] = key(dict(recipe, context=self.cache.context))
+        return identity
+
+    def receipt(self, identity):
+        saved = self.cache.read(identity)
+        legacy = self.legacy.get(identity)
+        if saved is None and legacy:
+            return self.cache.read(legacy), legacy
+        return saved, None
+
+    def migrate(self, identity, saved, legacy):
+        if legacy:
+            record, logs = saved
+            self.cache.put(identity, record, logs)
+            self.cache.count('preparation_recipe_migration', True)
 
     def identity(self, input_hash, function, members, standalone):
-        return key(dict(kind='load-preparation', input=input_hash, entry=function,
+        return self.recipe_key(dict(kind='load-preparation', input=input_hash, entry=function,
                         driver=self.driver, source_btf=self.btf,
                         context=self.context(standalone),
                         route='unit' if standalone else 'image',
@@ -51,7 +72,7 @@ class PreparationResults:
         if not self.unchanged():
             self.cache.count('preparation_result', False)
             return False
-        saved = self.cache.read(identity)
+        saved, legacy = self.receipt(identity)
         if saved:
             record, logs = saved
             try:
@@ -66,6 +87,7 @@ class PreparationResults:
                     target = result/'link'/str(index)/name
                     target.parent.mkdir(parents=True, exist_ok=True)
                     target.write_bytes(data)
+                self.migrate(identity, saved, legacy)
                 self.cache.count('preparation_result', True)
                 return True
         self.cache.count('preparation_result', False)
@@ -81,21 +103,21 @@ class PreparationResults:
         identities = {}
         if not standalone:
             reached['linker'] = self.linker
-            identities['source'] = key(dict(reached, terminal='source'))
+            identities['source'] = self.recipe_key(dict(reached, terminal='source'))
         reached['driver'] = self.driver
-        identities['driver'] = key(dict(reached, terminal='driver'))
+        identities['driver'] = self.recipe_key(dict(reached, terminal='driver'))
         if standalone:
-            identities['codegen'] = key(dict(reached, terminal='codegen', pipeline=self.codegen))
+            identities['codegen'] = self.recipe_key(dict(reached, terminal='codegen', pipeline=self.codegen))
         else:
             names = [stage for stage, _, _ in self.lowering.stages] + ['codegen']
-            identities.update((stage, key(dict(reached, terminal=stage, pipeline=prefix)))
+            identities.update((stage, self.recipe_key(dict(reached, terminal=stage, pipeline=prefix)))
                               for stage, prefix in zip(names, self.lowering.prefixes))
         return identities
 
     def restore_failure(self, identities, index, result, row):
         if self.unchanged():
             for identity in reversed(list(identities.values())):
-                saved = self.cache.read(identity)
+                saved, legacy = self.receipt(identity)
                 if saved is None:
                     continue
                 record, logs = saved
@@ -105,6 +127,7 @@ class PreparationResults:
                     target.write_bytes(data)
                 row.update(record['failure'], preparation_cached=True,
                            preparation_cache_key=identity)
+                self.migrate(identity, saved, legacy)
                 self.cache.count('preparation_failure', True)
                 return True
         self.cache.count('preparation_failure', False)
