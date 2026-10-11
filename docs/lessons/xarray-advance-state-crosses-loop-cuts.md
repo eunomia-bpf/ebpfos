@@ -90,3 +90,35 @@ control position and live values. Typed transport, generic LLVM lowering
 and unchanged-limit verifier admission remain obligations for the compiler
 and U. This extends the existing continuation-state lesson, adding no
 annotation, source guard, loop cap or verifier exception.
+
+
+## Nested sentinel scans need both reset boundaries, 2026-10-11
+
+The [strcspn prototype](../../experiments/proto/strcspn-nested-steps/analysis.md)
+recurs on the same control-position problem. In two completed stock KVM
+guests, the selected real Linux function rejects as global and static with
+`infinite loop detected at insn 29`, while private map-backed steps of one,
+four and sixteen actions admit under unchanged limits. Native compilation
+of the saved Linux IR, an independent byte-set oracle and relocated native
+step state agree in all 6,348 comparisons on immutable strings, across
+318,835 pending returns. Raw: `results/proto-strcspn-nested-steps-20261011/`;
+the analysis has adjacent cases, inputs, admission and summary CSVs.
+
+Resetting the reject cursor on every pending INNER return produces 1,864
+observed scalar-state cycles. Carrying that cursor into the next input
+character changes 1,341 completed answers. Preserve the inner cursor
+within one reject scan, but reset it at the source's next outer iteration.
+The sampled input byte and OUTER/INNER/DONE position belong in the tested
+16-byte scalar cursor alongside both offsets. Source reset edges, rather
+than a general rule to retain or clear every cursor, define continuation
+state. The largest tested call takes 17,220 actions; a quantum is pending
+work, never a completed prefix.
+
+This does not establish mutable-string observation equivalence: the native
+step reloads the first reject byte between input bytes, whereas the saved
+optimized IR caches it. Inputs remain live and unchanged. BPF entries are
+loaded only; their private 512-byte buffer checks supply no kernel string
+extent, typed pointer lifetime or generic LLVM transformation. Verifier work
+rises from 58 to 23,762 processed instructions at one versus sixteen actions
+although the latter fixture is still only 60 translated slots. No timing,
+maximum safe quantum, WK gain or new verifier exception is claimed.

@@ -1,0 +1,15 @@
+metric,value,raw
+rows,6348,results/proto-strcspn-nested-steps-20261011/native/0.libbpf.gz
+bad,0,results/proto-strcspn-nested-steps-20261011/native/0.libbpf.gz
+reset_bad,1864,results/proto-strcspn-nested-steps-20261011/native/0.libbpf.gz
+retain_inner_bad,1341,results/proto-strcspn-nested-steps-20261011/native/0.libbpf.gz
+pending,318835,results/proto-strcspn-nested-steps-20261011/native/0.libbpf.gz
+cursor_bytes,16,results/proto-strcspn-nested-steps-20261011/native/0.libbpf.gz
+strings,46,results/proto-strcspn-nested-steps-20261011/native/0.libbpf.gz
+max_calls,17220,results/proto-strcspn-nested-steps-20261011/native/0.csv.gz
+max_actions,17220,results/proto-strcspn-nested-steps-20261011/native/0.csv.gz
+max_input_length,257,results/proto-strcspn-nested-steps-20261011/native/0.csv.gz
+max_reject_length,257,results/proto-strcspn-nested-steps-20261011/native/0.csv.gz
+reset_cycles,1864,results/proto-strcspn-nested-steps-20261011/native/0.csv.gz
+inner_pending_returns,241633,results/proto-strcspn-nested-steps-20261011/native/0.csv.gz
+reset_watchdogs,0,results/proto-strcspn-nested-steps-20261011/native/0.csv.gz

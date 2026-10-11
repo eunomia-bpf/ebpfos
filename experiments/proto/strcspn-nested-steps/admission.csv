@@ -1,0 +1,6 @@
+object,kind,linkage,budget,body_slots,body_identical_to_original,rc,errno,stage,load_instructions,global_functions,processed,max_states_per_insn,total_states,peak_states,mark_read,verdict,message,real_root_independent_check,raw
+0,real strcspn,global,none,63,1,-22,22,load,69,0,143,1,11,11,0,infinite_loop,infinite loop detected at insn 29,1,results/proto-strcspn-nested-steps-20261011/loads/0.verifier.gz
+1,real strcspn,static,none,63,1,-22,22,load,69,0,143,1,12,12,0,infinite_loop,infinite loop detected at insn 29,0,results/proto-strcspn-nested-steps-20261011/loads/1.verifier.gz
+2,private string step,entry,1,57,not applicable,0,22,load,57,1,58,0,4,4,0,admitted,,0,results/proto-strcspn-nested-steps-20261011/loads/2.verifier.gz
+3,private string step,entry,4,60,not applicable,0,22,load,60,1,550,5,47,43,0,admitted,,0,results/proto-strcspn-nested-steps-20261011/loads/3.verifier.gz
+4,private string step,entry,16,60,not applicable,0,22,load,60,1,23762,10,619,82,0,admitted,,0,results/proto-strcspn-nested-steps-20261011/loads/4.verifier.gz
