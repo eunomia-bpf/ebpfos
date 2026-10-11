@@ -71,3 +71,11 @@ cache operation,stock_load_reused,15112,operations,summary.json.gz
 cache operation,stock_load_executed,536,operations,summary.json.gz
 cache operation,stock_load_limited_reused,170,operations,summary.json.gz
 before report/audit,elapsed,1553.6094174291939,seconds,summary.json.gz
+completed batch cache clock,elapsed,2045.0206625284627,seconds,completed-clock.json.gz
+completed batch cache clock,scope,through first report/audit/publication and payload retention; before cache pruning,scope,completed-clock.json.gz
+completed single-plugin comparison,changed_plugin,loop-counts.so,artifact,single-pass-timing.json.gz
+completed single-plugin comparison,elapsed,2062.2229784838855,seconds,single-pass-timing.json.gz
+single-plugin phase,compilation,790.0340095069259,seconds,single-pass-timing.json.gz
+single-plugin phase,load_preparation,405.2390183545649,seconds,single-pass-timing.json.gz
+single-plugin phase,stock_verdicts,271.35430052597076,seconds,single-pass-timing.json.gz
+single-plugin phase,audit,130.77928107138723,seconds,single-pass-timing.json.gz
