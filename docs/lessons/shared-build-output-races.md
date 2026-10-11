@@ -57,3 +57,10 @@ Protecting both writers and readers of generated artifacts addresses the report'
 ## Notice it early
 
 After interrupting a build, account for its remaining child builders before allowing another mutation of the same outputs. Ensure cache overrides and cleanup use the same actual lock, with its protected shell alive through the final mutation. For `headers_install`, inspect both `O=`/`KBUILD_OUTPUT` and `INSTALL_HDR_PATH`; the final copy destination does not select the intermediate build directory. [pinned kernel Makefile](https://github.com/eunomia-bpf/ebpfos-linux/blob/0ee3a646d2b4aa13153637f05dfffe5477ace451/Makefile). Check the loaded compiler and guest artifacts, not only checkout HEAD. Retain the first failed log before resume, and build a required module against the exact image it will run with. For a BTF or version-magic rejection, compare the module and image build before blaming the BTF producer; preserve the original rejection and distinguish any metadata-stripped diagnostic. [October 1 repair](https://github.com/eunomia-bpf/ebpfos/commit/b56a964584).
+
+The [type-9 RDMSR step/CSV](../../experiments/p-asm-files/rdmsr-unchecked-20261011.md)
+repeats the completed-build boundary: BTF had finished while bzImage still
+named image #3. The prematurely started native guest booted #3 and produced
+no family cases; its raw failure remains in `family/native-kvm.log` under
+`results/p-rdmsr-unchecked-20261011/`. The retry starts only after make's exit
+zero and image #4 completion. It is the sole reported family differential.

@@ -359,10 +359,12 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
           record.replacement.offset==record.original.offset+instruction->size;
       // The default handler changes only IP; its fixup remains decoded code.
       // Safe MSR types pack the error register in bits 8..11. Linux writes
-      // -EIO to it on fault; only safe RDMSR also zeros full AX/DX.
+      // -EIO to it on fault. Both RDMSR types zero full AX/DX; type 9
+      // additionally retains Linux's shared once-warning and stack handler.
       // Flags/immediates and execution-stack outputs need separate semantics.
       bool recoverableMsr=(opcode=="RDMSR" || opcode=="WRMSR") && !instruction->inst.getFlags() &&
-          (record.data==1 || ((record.data&255)==(opcode=="RDMSR"?11:10) &&
+          (record.data==1 || (opcode=="RDMSR" && record.data==9) ||
+          ((record.data&255)==(opcode=="RDMSR"?11:10) &&
           !(record.data&0xfffff000U) && ((record.data>>8)&15)!=4 && ((record.data>>8)&15)!=5));
       bool scalarStore=false,scalarLoad=false;
       for (unsigned width:{8U,16U,32U,64U}) {
@@ -381,7 +383,7 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
       if (load.memoryBits && record.data==3 &&
           (!instruction->inst.getFlags() || (load.registerBits==16 &&
            instruction->inst.getFlags()==decoder.operandSizePrefix))) scalarLoad=true;
-      // MOV/prefetch handlers preserve registers and flags; safe RDMSR has
+      // MOV/prefetch handlers preserve registers and flags; RDMSR has
       // the explicit register transfer above. All other faulting
       // opcodes and handler data retain their explicit requirements.
       if (instruction==instructions.end() || instruction->recovery ||
@@ -933,9 +935,11 @@ public:
         if (item.recovery && (opcode=="RDMSR" || opcode=="WRMSR")) {
           bool writing=opcode=="WRMSR";
           bool defaultRecovery=item.exceptionData==1;
-          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),writing?"wrmsr":"rdmsr");
-          if (!descriptor) return fail(Twine("safe ")+opcode+" requires its image descriptor");
-          if (inst.getNumOperands() || (!defaultRecovery &&
+          bool uncheckedRecovery=!writing && item.exceptionData==9;
+          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
+              writing?"wrmsr":uncheckedRecovery?"rdmsr_unchecked":"rdmsr");
+          if (!descriptor) return fail(Twine(uncheckedRecovery?"unchecked ":"safe ")+opcode+" requires its image descriptor");
+          if (inst.getNumOperands() || (!defaultRecovery && !uncheckedRecovery &&
               ((item.exceptionData&255)!=(writing?10:11) || (item.exceptionData&0xfffff000U) ||
               ((item.exceptionData>>8)&15)==4 || ((item.exceptionData>>8)&15)==5)))
             return fail("unsupported MSR exception register state");
@@ -967,13 +971,17 @@ public:
           builder.SetInsertPoint(recovery);
           static const char *fullRegisters[]={"RAX","RCX","RDX","RBX","RSP","RBP","RSI","RDI",
               "R8","R9","R10","R11","R12","R13","R14","R15"};
-          if (!defaultRecovery && ((!writing && (!write(registerNumber("RAX"),builder.getInt64(0)) ||
-              !write(registerNumber("RDX"),builder.getInt64(0)))) ||
+          if (!defaultRecovery && !writing &&
+              (!write(registerNumber("RAX"),builder.getInt64(0)) ||
+               !write(registerNumber("RDX"),builder.getInt64(0)))) return fail(error);
+          if (!defaultRecovery && !uncheckedRecovery &&
               !write(registerNumber(fullRegisters[(item.exceptionData>>8)&15]),
-                  builder.CreateSExt(fault,builder.getInt64Ty())))) return fail(error);
+                  builder.CreateSExt(fault,builder.getInt64Ty()))) return fail(error);
           // EX_TYPE_DEFAULT changes only IP. The faulting opcode has not
           // written any source register; the original fixup supplies its
           // own error assignment, including that instruction's width.
+          // Type 9 has no source error-register assignment. Its descriptor
+          // preserves the original unchecked handler, including its logging.
           // The exception handler preserves source arithmetic flags. The
           // success path still executes the original XOR/error-clear code.
           builder.CreateBr(blocks[*item.recovery]);break;

@@ -1,0 +1,9 @@
+# Original unchecked RDMSR recovery
+
+| Rule | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| MC type-9 RDMSR → distinct typed single-instruction KOperation, original handler/fixup and full AX/DX clearing; private status never assigns a source error register | **0 measured; WK pending.** Scoped `native_read_msr` and `x86_fsbase_read_task` now emit BPF | **1,024/1,024 native/eBPF KVM pairs**, 256 faults per guest, unchanged error sentinel and source CF/ZF; one shared warning/stack per guest across two source sites; five new and existing type-1/11 host controls |
+
+[Key CSV](rdmsr-unchecked-20261011.csv); raw `results/p-rdmsr-unchecked-20261011/`, compressed as `results/p-rdmsr-unchecked-20261011.tar.gz`. Clang/LLVM/LLD 18.1.3; separate four-vCPU Linux L1 `7.1.8` #4 guests, a private fresh build based on `3fde97bea` plus the tested window/type-9 patches and native oracles. The family admits at 328 processed instructions / 320 JIT bytes, limits unchanged. Native/JIT fault IPs, physical registers and unwound addresses are not equal-source observations; the complete compiled exception-handler closure remains open.
+
+Raw preserves the duplicate native-symbol link and premature image-#3 guest, which produced no cases. Final rebind against the publication's exact ABI source emits the guest-tested object byte for byte. Only two affected original bodies were checked; canonical assets were read in place and no whole-image batch ran. This descriptor retains Linux's shared type-9 handler rather than substituting safe type 11. SC's current configured APIC registry has no MSR driver; this is generic recovery, not an APIC dispatch or closure admission claim. `_copy_from_user` still needs its protected CALL/REP ABI and a sound user-address consumer, as recorded in the [shared interface](../../docs/idioms/user-copies.md#shared-exception-interface-pv-2026-10-11).

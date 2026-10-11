@@ -875,3 +875,7 @@ limits unchanged, boot/BusyBox untested.
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
 | [Typed configured STAC/CLAC window](user-window-20261011.md); separate bounded descriptor registry | 0 measured; `_copy_from_user` advances to protected CALL; WK pending | 1,024 native/eBPF KVM pairs, zero differences; 11 host and seven guest load controls |
+
+| Rule | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| [Original type-9 RDMSR recovery](rdmsr-unchecked-20261011.md); retain once-warning/stack and full AX/DX zeros | 0 measured; two scoped real bodies emit; WK pending | 1,024 native/eBPF KVM pairs, 256 faults, one warning/stack per guest; type-1/11 controls retained |

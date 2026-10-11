@@ -25,3 +25,9 @@ Read the conflicting declaration and include path before treating a build exit a
 ## Related lessons
 
 [Completion token consumption](px1-completion-token-second-wait.md), [sleeping notifier](px1-notifier-sleeping-unregister.md), [removed native initializer](removed-no-llseek-fixture.md).
+
+The [type-9 RDMSR step/CSV](../../experiments/p-asm-files/rdmsr-unchecked-20261011.md)
+repeats the private-name problem at link time: two built-in family oracles
+both define `write_closure_driver` and `closure_answer`. The failed link is
+retained in `results/p-rdmsr-unchecked-20261011/kernel-build.log`; native-only
+symbol renaming fixes it without changing either tested source operation.

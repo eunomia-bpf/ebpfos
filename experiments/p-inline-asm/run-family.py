@@ -51,14 +51,14 @@ parser.add_argument('--late-memory',action='store_true',help='retry MC memory ru
 parser.add_argument('--offset-fixture-plugin',type=Path,help='narrow-bits or following-paths: test the same source addresses with GEP inbounds promises removed')
 parser.add_argument('--atomic-witness',action='store_true',help='narrow-bits: original full-word atomic accesses establish the storage proof')
 parser.add_argument('--following-alignment',action='store_true',help='exchange or narrow-bits family: use following source accesses for alignment/span facts')
-parser.add_argument('--family',choices=('user-windows','unsigned-multiply','selector-read','fsbase-read','cache-control','combined-cr3','rep-words','ntstores','c-caller-registers','port-io','random','memory-logical','fault-prefetch','fault-movzx','constant-calls','caller-registers','configured-cfg','shared-fixups','local-bits','locked-addsub','locked-incdec','locked-compare','xadd','following-paths','pointer-compare','conditional-moves','merged-exchanges','memory-exchange','late-arithmetic','private-bit-updates','indexed-gs','module-writes','locked-logical','narrow-bits','narrow-arrays','memory-choices','sha256','avx2','indexed-frames','local-exchanges','local-arithmetic','arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','cache','population','calls','branches','memory-writes','memory-compare','strings'),default='arithmetic')
+parser.add_argument('--family',choices=('rdmsr-unchecked','user-windows','unsigned-multiply','selector-read','fsbase-read','cache-control','combined-cr3','rep-words','ntstores','c-caller-registers','port-io','random','memory-logical','fault-prefetch','fault-movzx','constant-calls','caller-registers','configured-cfg','shared-fixups','local-bits','locked-addsub','locked-incdec','locked-compare','xadd','following-paths','pointer-compare','conditional-moves','merged-exchanges','memory-exchange','late-arithmetic','private-bit-updates','indexed-gs','module-writes','locked-logical','narrow-bits','narrow-arrays','memory-choices','sha256','avx2','indexed-frames','local-exchanges','local-arithmetic','arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','cache','population','calls','branches','memory-writes','memory-compare','strings'),default='arithmetic')
 args=parser.parse_args()
 if args.narrow_exchanges and (args.family!='memory-exchange' or args.exchange_descriptor):
     parser.error('--narrow-exchanges requires memory-exchange without wide-word alignment controls')
-if args.family in ('cache-control','selector-read','user-windows') and not args.native_image:
+if args.family in ('cache-control','selector-read','user-windows','rdmsr-unchecked') and not args.native_image:
     parser.error('this family requires --native-image')
-if args.family=='user-windows' and not args.kop_bindings_plugin:
-    parser.error('user-windows requires --kop-bindings-plugin and matching image BTF')
+if args.family in ('user-windows','rdmsr-unchecked') and not args.kop_bindings_plugin:
+    parser.error('this family requires --kop-bindings-plugin and matching image BTF')
 if args.phase_frames and args.family!='indexed-frames':
     parser.error('--phase-frames requires indexed-frames')
 if args.linked_entry_tails and args.family!='configured-cfg':
@@ -78,7 +78,7 @@ def command(label,argv,**kwargs):
 
 def guest(mode,image,object_path=None,expect_rejected=False,rejection_fragment="misaligned"):
     native=mode=='native';kernel_oracle=native and args.family=='combined-cr3'
-    native_builtin=native and args.family in ('cache-control','selector-read','user-windows');fs=build/('rootfs-'+mode)
+    native_builtin=native and args.family in ('cache-control','selector-read','user-windows','rdmsr-unchecked');fs=build/('rootfs-'+mode)
     for directory in ('bin','dev','proc','sys'): (fs/directory).mkdir(parents=True,exist_ok=True)
     shutil.copy2('/bin/busybox',fs/'bin/busybox')
     shutil.copy2(build/('oracle' if native and not kernel_oracle and not native_builtin else 'runner'),fs/'run')
@@ -105,6 +105,9 @@ while true; do /bin/busybox sleep 60; done
         '/run  > /execution.log 2>&1',
         "/bin/busybox dmesg | /bin/busybox sed -n 's/^.*CASE /CASE /p' > /execution.log\n/bin/busybox dmesg | /bin/busybox grep -q NATIVE_DONE"
         if native_builtin else '/run  > /execution.log 2>&1'))
+    if args.family=='rdmsr-unchecked':
+        script=(fs/'init').read_text().replace('echo ASM_RC=$status','echo KERNEL_BEGIN\n/bin/busybox dmesg | /bin/busybox gzip -c | /bin/busybox base64\necho KERNEL_END\necho ASM_RC=$status')
+        (fs/'init').write_text(script)
     (fs/'init').chmod(0o755)
     listing=subprocess.check_output(['find','.','-print0'],cwd=fs)
     archive=subprocess.run(['cpio','--null','-o','-H','newc','--quiet'],input=listing,cwd=fs,capture_output=True,check=True).stdout
@@ -114,7 +117,7 @@ while true; do /bin/busybox sleep 60; done
     if args.family=='fsbase-read' and not native:argv[argv.index('-append')+1]+=' earlyprintk=serial,ttyS0,115200'
     if native_builtin:argv[argv.index('-append')+1]+={
         'selector-read':' p_selector_native','cache-control':' p_cache_native',
-        'user-windows':' p_user_window_native'}[args.family]
+        'user-windows':' p_user_window_native','rdmsr-unchecked':' p_rdmsr_unchecked_native'}[args.family]
     if args.family=='port-io':argv+=['-device','pc-testdev']
     commands.append(dict(label=mode+'-kvm',argv=argv));(out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
     path=out/(mode+'-kvm.log')
@@ -130,7 +133,7 @@ while true; do /bin/busybox sleep 60; done
             try:process.wait(timeout=10)
             except subprocess.TimeoutExpired:process.kill();process.wait()
     text=path.read_text()
-    for kind in ('EXECUTION','VERIFIER'):
+    for kind in ('EXECUTION','VERIFIER','KERNEL'):
         if kind+'_END' in text:
             data=gzip.decompress(base64.b64decode(text.split(kind+'_BEGIN',1)[1].split(kind+'_END',1)[0]))
             (out/(mode+'-'+kind.lower()+'.log')).write_bytes(data)
@@ -171,6 +174,7 @@ def inline_control(name,define,rejection_fragment,plugin=None,expect_rejected=Tr
 try:
     source=HERE/('selector_read_driver.c' if args.family=='selector-read' else 'fsbase_read_driver.c' if args.family=='fsbase-read' else 'cache_control_driver.c' if args.family=='cache-control' else 'combined_cr3_driver.c' if args.family=='combined-cr3' else 'rep_word_driver.c' if args.family=='rep-words' else 'ntstore_driver.c' if args.family=='ntstores' else 'c_caller_register_driver.c' if args.family=='c-caller-registers' else 'port_io_driver.c' if args.family=='port-io' else 'random_driver.c' if args.family=='random' else 'memory_logical_driver.c' if args.family=='memory-logical' else 'fault_prefetch_driver.c' if args.family=='fault-prefetch' else 'fault_movzx_driver.c' if args.family=='fault-movzx' else 'constant_call_driver.c' if args.family=='constant-calls' else 'caller_register_driver.c' if args.family=='caller-registers' else 'cfg_driver.c' if args.family=='configured-cfg' else 'shared_fixup_driver.c' if args.family=='shared-fixups' else 'local_bit_driver.c' if args.family=='local-bits' else 'addsub_driver.c' if args.family=='locked-addsub' else 'incdec_driver.c' if args.family=='locked-incdec' else 'locked_compare_driver.c' if args.family=='locked-compare' else 'xadd_driver.c' if args.family=='xadd' else 'following_paths_driver.c' if args.family=='following-paths' else 'pointer_cmp_driver.c' if args.family=='pointer-compare' else 'cmov_driver.c' if args.family=='conditional-moves' else 'merged_exchange_driver.c' if args.family=='merged-exchanges' else 'exchange_driver.c' if args.family=='memory-exchange' else 'late_arithmetic_driver.c' if args.family=='late-arithmetic' else 'private_bits_driver.c' if args.family=='private-bit-updates' else 'indexed_gs_driver.c' if args.family=='indexed-gs' else 'module_writes_driver.c' if args.family=='module-writes' else 'logical_driver.c' if args.family=='locked-logical' else 'narrow_array_driver.c' if args.family=='narrow-arrays' else 'narrow_bits_driver.c' if args.family=='narrow-bits' else 'move_choices_driver.c' if args.family=='memory-choices' else 'sha256_driver.c' if args.family=='sha256' else 'memory_compare_driver.c' if args.family=='memory-compare' else 'vector_driver.c' if args.family=='avx2' else 'frame_driver.c' if args.family=='indexed-frames' else 'cache_driver.c' if args.family=='cache' else 'fence_driver.c' if args.family=='fences' else 'string_driver.c' if args.family=='strings' else 'memory_driver.c' if args.family=='memory-writes' else 'branch_driver.c' if args.family=='branches' else 'query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family in ('atomics','local-arithmetic','local-exchanges') else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
     if args.family=='user-windows':source=HERE/'user_window_driver.c'
+    if args.family=='rdmsr-unchecked':source=HERE/'rdmsr_unchecked_driver.c'
     if args.family=='unsigned-multiply':source=HERE/'unsigned_multiply_driver.c'
     if args.narrow_exchanges:source=HERE/'narrow_exchange_driver.c'
     if args.register_progress:
@@ -237,7 +241,7 @@ try:
         command('plain-offsets',['opt-18','-load-pass-plugin='+str(args.offset_fixture_plugin.resolve()),'-passes=p-narrow-offset-fixture,verify',build/'driver.bc','-o',build/'plain-offsets.bc'])
         (build/'plain-offsets.bc').replace(build/'driver.bc')
     native_objects=[]
-    native_built=args.family in ('cache-control','selector-read','user-windows')
+    native_built=args.family in ('cache-control','selector-read','user-windows','rdmsr-unchecked')
     caller_image='none'
     if args.family in ('fault-prefetch','fault-movzx','constant-calls','caller-registers','c-caller-registers','configured-cfg','shared-fixups','sha256','avx2','indexed-frames','calls','machine-queries','fences','cache'):
         if not args.asm_file_plugin:raise ValueError('--asm-file-plugin is required for '+args.family)
@@ -361,7 +365,7 @@ try:
     runner_defines=['-fno-stack-protector'] if args.family=='fsbase-read' else ['-DWRITE_VALUE_WORDS=64'] if args.family=='avx2' else ['-DWRITE_VALUE_WORDS=16'] if args.family=='indexed-frames' else []
     command('runner',['clang-18','-O2','-static',*runner_defines,'-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',
         runner_source,args.libbpf or args.canonical/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',build/'runner'])
-    native=guest('native',args.native_image if args.family in ('cache-control','selector-read','user-windows') else admission_image if args.family in ('port-io','combined-cr3') else args.canonical/'image.bzImage')
+    native=guest('native',args.native_image if args.family in ('cache-control','selector-read','user-windows','rdmsr-unchecked') else admission_image if args.family in ('port-io','combined-cr3') else args.canonical/'image.bzImage')
     bpf=guest('bpf',args.test_image)
     # The execution guest already loaded and verified this same object when
     # both images match and no alternate execution-BTF compilation was used.
@@ -431,7 +435,7 @@ try:
             return normalized
         native=window_transitions(native);bpf=window_transitions(bpf)
     if len(native)!=1024 or native!=bpf:raise RuntimeError('instruction-family mismatch; raw cases retained')
-    if args.string_ports or args.family in ('user-windows','selector-read','fsbase-read','cache-control','rep-words','ntstores','local-bits','locked-addsub','locked-incdec','locked-compare','memory-exchange','merged-exchanges','conditional-moves','pointer-compare','following-paths'):
+    if args.string_ports or args.family in ('rdmsr-unchecked','user-windows','selector-read','fsbase-read','cache-control','rep-words','ntstores','local-bits','locked-addsub','locked-incdec','locked-compare','memory-exchange','merged-exchanges','conditional-moves','pointer-compare','following-paths'):
         if any(line.split()[4]!='0' for line in native+bpf):
             raise RuntimeError('instruction-family invariant failed; raw cases retained')
     if args.family=='user-windows':
@@ -452,6 +456,17 @@ try:
                 seen.add((function,seed))
             if len(seen)!=1024:
                 raise RuntimeError('user-window cases incomplete; raw cases retained')
+    if args.family=='rdmsr-unchecked':
+        for line in native+bpf:
+            _,function,seed,carry,bad,low,high,error,index=line.split()
+            seed,carry,bad,low,high,error,index=map(int,(seed,carry,bad,low,high,error,index))
+            if carry!=1 or bad or error!=(0xa5a5ffff00000000^seed) or (seed&3)==3 and (low or high):
+                raise RuntimeError('unchecked RDMSR source invariant failed; raw retained')
+        for mode in ('native','bpf'):
+            kernel_log=(out/(mode+'-kernel.log')).read_text()
+            if kernel_log.count('unchecked MSR access error: RDMSR')!=1 or
+                    'unchecked MSR access error: RDMSR from 0xdeadbeef ' not in kernel_log or 'Call Trace:' not in kernel_log:
+                raise RuntimeError('unchecked RDMSR shared warning/stack observation failed; raw retained')
     if args.family=='memory-compare':
         for line in native:
             _,function,seed,flags,untouched,left,right,low,high=line.split()
@@ -479,7 +494,7 @@ try:
             assert (low,high,flags,untouched)==(expected_low,expected_high,3*bool(upper),0)
     (out/'summary.json').write_text(json.dumps(dict(paired_cases=1024,differences=0,
         family=args.family,comparison=('defined flags and per-invocation relationships; hardware random words and availability differ between guests' if args.family=='random' else 'paired output values'),inline_call_alternatives=args.inline_call_alternatives,late_memory=args.late_memory,following_alignment=args.following_alignment,atomic_witness=args.atomic_witness,plain_offsets=bool(args.offset_fixture_plugin),
-        instructions={'user-windows':['STAC','CLAC','PUSHF64','POP64r','CLC','STC'],'unsigned-multiply':['MUL'+str(bits)+form for bits in (8,16,32,64) for form in ('r','m')],'selector-read':['MOV32rs','CMP64rr'],'fsbase-read':['RDFSBASE','RDFSBASE64','CMP64rr'],'rep-words':['MOVSQ','SHR64ri','CMP64rr','STC'],'ntstores':['MOVNTImr','MOVNTI_64mr','SFENCE'],'c-caller-registers':['MOV32rr','MOV64rr','JMP_4','CALL64pcrel32','ADD64rr','XOR64rr','ROR64ri','RET64'],'port-io':[operation+str(bits)+'rr' for operation in ('IN','OUT') for bits in (8,16,32)],'random':['RDSEED64r','RDRAND64r','SETCCr','SETCCm','TEST32rr'],'memory-logical':[op+str(width)+form for op in ('AND','OR') for width in (8,16,32,64) for form in ('mr','mi' if width<64 else 'mi32')]+[op+str(width)+'mi8' for op in ('AND','OR') for width in (16,32,64)],'fault-prefetch':['PREFETCHT0','CMOV64rr','ADC64rr'], 'fault-movzx':['MOVZX16rm8','MOVZX32rm8','MOVZX32rm16','MOVZX64rm8','MOVZX64rm16'], 'constant-calls':['CALL64pcrel32','LEA64r','RET64'], 'caller-registers':['MOV32rr','CALL64pcrel32','ADD64ri8','ROR64ri','XOR64ri8','RET64'], 'configured-cfg':['JMP_1','JCC_1','ADD32rr','ADD64rr','RET64'],'shared-fixups':['MOV'+str(bits)+'rm' for bits in (8,16,32,64)]+['JCC_4','STC','ADC64rr'], 'local-bits':[op+'64'+form for op in ('BTS','BTR') for form in ('mr','mi8')],'locked-addsub':[op+str(width)+form for op in ('ADD','SUB') for width in (32,64) for form in ('mr','mi8','mi' if width==32 else 'mi32')],'locked-incdec':[op+str(width)+'m' for op in ('INC','DEC') for width in (32,64)],'locked-compare':['CMPXCHG32rm','CMPXCHG64rm'],'xadd':['XADD32rm','XADD64rm'],'following-paths':['XCHG32rm','XCHG64rm'],'pointer-compare':['CMPXCHG64rm'],'conditional-moves':['CMOV'+str(bits)+form for bits in (16,32,64) for form in ('rr','rm')],'merged-exchanges':['XCHG32rm','XCHG64rm'],'memory-exchange':['XCHG32rm','XCHG64rm'],'late-arithmetic':[op+str(width)+form for op,form in (('INC','m'),('DEC','m'),('ADD','mr'),('SUB','mr')) for width in (32,64)],'private-bit-updates':[op+str(width)+'mr' for op in ('BTS','BTR','BTC') for width in (32,64)]+[op+str(width)+'mi8' for op in ('BTS','BTR') for width in (32,64)],'indexed-gs':['MOV32rm','MOV32mr','MOV64rm','MOV64mr'],'module-writes':['MOV32mr','MOV32mi','MOV64mr','MOV64mi32','ENDBR64','RET64'],'locked-logical':[op+str(width)+form for op in ('AND','OR','XOR') for width in (32,64) for form in ('mr','mi8', 'mi' if width==32 else 'mi32')],'narrow-arrays':[op+'8'+form for op in ('OR','AND','XOR') for form in ('mi','mr')],'narrow-bits':['OR8mi','OR8mr','AND8mi','AND8mr','XOR8mi','XOR8mr'],'memory-choices':['MOV64mr','MOV64mi32','MOV64rm'],'sha256':['SHA256MSG1rr','SHA256MSG2rr','SHA256RNDS2rr','VMOVDQUrm','VMOVDQUmr'],'avx2':['VPSHUFBYrr','VPALIGNRYrri','VPERM2I128rr','VPSHUFDYri','VPSLLDYri','VPSRLDYri','VPSLLQYri','VPSRLQYri','VPADDDYrr','VPADDDYrm','VPORYrr','VPXORYrr','RORX32ri','RORX64ri'],'indexed-frames':['MOV32mr','MOV64rm','MOV64mr','MOV64toPQIrr','PSLLDQri','MOVDQAmr','BSWAP32r','BSWAP64r'],'local-exchanges':['XADD32rm','XADD64rm','CMPXCHG32rm','CMPXCHG64rm'],'local-arithmetic':[op+str(width)+form for op,form in [('INC','m'),('DEC','m'),('ADD','mr'),('SUB','mr'),('ADD','mi8'),('SUB','mi8')] for width in (32,64)],'atomics':['CMPXCHG64rm','XADD64rm'],'arithmetic':[op+str(width)+'rr' for op in ('ADD','SUB') for width in (8,16,32,64)]+['MOV64rr'],
+        instructions={'rdmsr-unchecked':['RDMSR','CMP32ri8','STC'],'user-windows':['STAC','CLAC','PUSHF64','POP64r','CLC','STC'],'unsigned-multiply':['MUL'+str(bits)+form for bits in (8,16,32,64) for form in ('r','m')],'selector-read':['MOV32rs','CMP64rr'],'fsbase-read':['RDFSBASE','RDFSBASE64','CMP64rr'],'rep-words':['MOVSQ','SHR64ri','CMP64rr','STC'],'ntstores':['MOVNTImr','MOVNTI_64mr','SFENCE'],'c-caller-registers':['MOV32rr','MOV64rr','JMP_4','CALL64pcrel32','ADD64rr','XOR64rr','ROR64ri','RET64'],'port-io':[operation+str(bits)+'rr' for operation in ('IN','OUT') for bits in (8,16,32)],'random':['RDSEED64r','RDRAND64r','SETCCr','SETCCm','TEST32rr'],'memory-logical':[op+str(width)+form for op in ('AND','OR') for width in (8,16,32,64) for form in ('mr','mi' if width<64 else 'mi32')]+[op+str(width)+'mi8' for op in ('AND','OR') for width in (16,32,64)],'fault-prefetch':['PREFETCHT0','CMOV64rr','ADC64rr'], 'fault-movzx':['MOVZX16rm8','MOVZX32rm8','MOVZX32rm16','MOVZX64rm8','MOVZX64rm16'], 'constant-calls':['CALL64pcrel32','LEA64r','RET64'], 'caller-registers':['MOV32rr','CALL64pcrel32','ADD64ri8','ROR64ri','XOR64ri8','RET64'], 'configured-cfg':['JMP_1','JCC_1','ADD32rr','ADD64rr','RET64'],'shared-fixups':['MOV'+str(bits)+'rm' for bits in (8,16,32,64)]+['JCC_4','STC','ADC64rr'], 'local-bits':[op+'64'+form for op in ('BTS','BTR') for form in ('mr','mi8')],'locked-addsub':[op+str(width)+form for op in ('ADD','SUB') for width in (32,64) for form in ('mr','mi8','mi' if width==32 else 'mi32')],'locked-incdec':[op+str(width)+'m' for op in ('INC','DEC') for width in (32,64)],'locked-compare':['CMPXCHG32rm','CMPXCHG64rm'],'xadd':['XADD32rm','XADD64rm'],'following-paths':['XCHG32rm','XCHG64rm'],'pointer-compare':['CMPXCHG64rm'],'conditional-moves':['CMOV'+str(bits)+form for bits in (16,32,64) for form in ('rr','rm')],'merged-exchanges':['XCHG32rm','XCHG64rm'],'memory-exchange':['XCHG32rm','XCHG64rm'],'late-arithmetic':[op+str(width)+form for op,form in (('INC','m'),('DEC','m'),('ADD','mr'),('SUB','mr')) for width in (32,64)],'private-bit-updates':[op+str(width)+'mr' for op in ('BTS','BTR','BTC') for width in (32,64)]+[op+str(width)+'mi8' for op in ('BTS','BTR') for width in (32,64)],'indexed-gs':['MOV32rm','MOV32mr','MOV64rm','MOV64mr'],'module-writes':['MOV32mr','MOV32mi','MOV64mr','MOV64mi32','ENDBR64','RET64'],'locked-logical':[op+str(width)+form for op in ('AND','OR','XOR') for width in (32,64) for form in ('mr','mi8', 'mi' if width==32 else 'mi32')],'narrow-arrays':[op+'8'+form for op in ('OR','AND','XOR') for form in ('mi','mr')],'narrow-bits':['OR8mi','OR8mr','AND8mi','AND8mr','XOR8mi','XOR8mr'],'memory-choices':['MOV64mr','MOV64mi32','MOV64rm'],'sha256':['SHA256MSG1rr','SHA256MSG2rr','SHA256RNDS2rr','VMOVDQUrm','VMOVDQUmr'],'avx2':['VPSHUFBYrr','VPALIGNRYrri','VPERM2I128rr','VPSHUFDYri','VPSLLDYri','VPSRLDYri','VPSLLQYri','VPSRLQYri','VPADDDYrr','VPADDDYrm','VPORYrr','VPXORYrr','RORX32ri','RORX64ri'],'indexed-frames':['MOV32mr','MOV64rm','MOV64mr','MOV64toPQIrr','PSLLDQri','MOVDQAmr','BSWAP32r','BSWAP64r'],'local-exchanges':['XADD32rm','XADD64rm','CMPXCHG32rm','CMPXCHG64rm'],'local-arithmetic':[op+str(width)+form for op,form in [('INC','m'),('DEC','m'),('ADD','mr'),('SUB','mr'),('ADD','mi8'),('SUB','mi8')] for width in (32,64)],'atomics':['CMPXCHG64rm','XADD64rm'],'arithmetic':[op+str(width)+'rr' for op in ('ADD','SUB') for width in (8,16,32,64)]+['MOV64rr'],
             'bit-tests':['BT32rr','BT64rr','BTS32rr','BTS64rr','BTR32rr','BTR64rr','BTC32rr','BTC64rr'],
             'locked-bits':['BTS32mr','BTS64mr','BTR32mr','BTR64mr','BTC32mr','BTC64mr','BTS32mi8','BTS64mi8'],
             'carry':[operation+str(width)+form for operation in ('ADD','SUB','ADC','SBB') for width in (8,16,32,64) for form in ('rm',)] + ['CLC','STC','CMC','ADC8ri','SBB8ri'] + [operation+str(width)+'ri8' for operation in ('ADC','SBB') for width in (16,32,64)],
@@ -522,6 +537,11 @@ try:
             summary['register_alignment']=True
             summary['instructions']=['CMP64ri8','MOV64rm','MOV64mr','LEA64r','AND64ri8','ADD64rr','SUB64rr','SHR64ri','TEST64rr','MOVSQ','SUB64ri8','SHL64ri','JCC_1','RET64']
             summary['observables']='counts zero through 95, eight destination and source alignments; both final pointers, remaining byte count and complete source/destination hashes; straight-line word copies with scalar alignment offsets and unchanged small-count exits; no fault is provoked'
+        (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    if args.family=='rdmsr-unchecked':
+        summary=json.loads((out/'summary.json').read_text())
+        summary['verifier']='Linux L1';summary['native_oracle']='source RDMSR type-9 family built into native Linux, enabled only in its separate KVM guest'
+        summary['observables']='full AX/DX, unchanged error sentinel, virtual source CF/ZF; 256 faults across two source sites; one shared Linux warning/stack per guest; native/JIT addresses differ'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='user-windows':
         summary=json.loads((out/'summary.json').read_text())

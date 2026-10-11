@@ -48,3 +48,11 @@ Read the exact configured exception type and handler before lowering. Include bo
 ## Related lessons
 
 [inert exception records](inert-exception-records.md), [linked MC branch PCs](linked-mc-pcs.md), [fault semantics](fault-semantics.md), [nontext sections](nontext-sections.md), [explicit relocations](explicit-relocations.md), [REP word versus byte extent](rep-word-count-versus-byte-footprint.md).
+
+The [type-9 RDMSR step/CSV](../../experiments/p-asm-files/rdmsr-unchecked-20261011.md)
+retains `EX_TYPE_RDMSR=9`, whose handler clears full AX/DX and shares its
+once-warning/stack state. Substituting safe type 11 loses observable logging.
+A private typed status selects compiled recovery without assigning a source
+error register; balanced native stack packing avoids SHL/OR flag clobbers.
+Five type-9 and the existing type-1/11 compiler methods pass. Native/JIT
+fault-frame addresses remain distinct; a compiled handler closure is open.
