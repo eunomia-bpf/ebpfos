@@ -10,6 +10,18 @@ The [analysis and CSV](../../experiments/v-verifier/FIXED-ARRAY-BOUNDS-20261010.
 
 ## Root cause
 
+The [2026-10-11 enclosing-record check and CSVs](../../experiments/v-verifier/GLOBAL-RECORD-ALLOCATION-20261011.md)
+expose another distinction: `has_managed_zone` addresses a three-row array
+view at the start of a larger global record. The actual allocation allows
+four complete reads at the measured stride/displacement. Masking to the
+declared three rows would redirect a valid LLVM tail read. The first
+leaf-only candidate also missed an `atomic64_t` wrapper even though the
+executed operation is a non-atomic volatile integer load. Use the actual
+allocation and complete load width, accepting wrappers only with that exact
+size. Scoped stock admission succeeds; 8,192 separate generic native/eBPF
+KVM pairs match. Tail and modular-address host controls pass; WK whole-image
+credit remains pending.
+
 The same obstruction remained for exact integer fields of larger records.
 The [record-array extension/CSV](../../experiments/v-verifier/RECORD-ARRAY-BOUNDS-20261010.md)
 retains a 128-row, 72-byte-stride source allocation: both IO-APIC readers

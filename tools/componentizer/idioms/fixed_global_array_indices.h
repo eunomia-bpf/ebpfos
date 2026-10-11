@@ -170,6 +170,91 @@ inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
   }
   return plans.size();
 }
+// A record's prefix array can retain an array-typed GEP after LLVM removes
+// the enclosing record address. Its declared row count is not the allocation
+// extent: later rows may still reach bytes in the real global. Refine only
+// the complete scalar read's effective offset against that actual allocation.
+inline unsigned boundGlobalRecordFieldReads(llvm::Function &function,
+                                            llvm::ScalarEvolution &evolution) {
+  using namespace llvm;
+  const auto &layout = function.getParent()->getDataLayout();
+  if (!Triple(function.getParent()->getTargetTriple()).isBPF() ||
+      layout.getIndexSizeInBits(0) != 64 || layout.getPointerSizeInBits(0) != 64 ||
+      layout.isNonIntegralAddressSpace(0)) return 0;
+  struct Plan { GetElementPtrInst *address; Value *index; uint64_t count; };
+  SmallVector<Plan, 8> plans;
+  for (Instruction &instruction : instructions(function)) {
+    auto *address = dyn_cast<GetElementPtrInst>(&instruction);
+    auto *global = address ? dyn_cast<GlobalVariable>(address->getPointerOperand()) : nullptr;
+    if (!global || !global->hasDefinitiveInitializer() ||
+        !global->getValueType()->isStructTy() || !global->getValueType()->isSized() ||
+        global->isThreadLocal() || global->getAddressSpace() ||
+        global->getSection().contains("percpu") || address->getNumIndices() < 3) continue;
+    Type *storage = address->getResultElementType();
+    Type *field = storage;
+    unsigned depth = 0;
+    while (field && !field->isIntegerTy() && depth++ < 32) {
+      if (auto *record = dyn_cast<StructType>(field);
+          record && !record->isOpaque() && record->getNumElements() == 1)
+        field = record->getElementType(0);
+      else if (auto *array = dyn_cast<ArrayType>(field); array && array->getNumElements() == 1)
+        field = array->getElementType();
+      else field = nullptr;
+    }
+    if (!field || !field->isIntegerTy() || field->getIntegerBitWidth() < 8 ||
+        field->getIntegerBitWidth() > 64 || !isPowerOf2_32(field->getIntegerBitWidth())) continue;
+    if (layout.getTypeAllocSize(storage) != layout.getTypeStoreSize(field)) continue;
+    MapVector<Value *, APInt> terms;
+    APInt displacement(64, 0);
+    if (!address->collectOffset(layout, 64, terms, displacement) || terms.size() != 1 ||
+        terms.begin()->second.isNegative() || terms.begin()->second.isZero() ||
+        displacement.isNegative()) continue;
+    Value *index = terms.begin()->first;
+    auto *integer = dyn_cast<IntegerType>(index->getType());
+    if (!integer || integer->getBitWidth() > 64 || isa<Constant>(index)) continue;
+    uint64_t stride = terms.begin()->second.getZExtValue();
+    uint64_t offset = displacement.getZExtValue();
+    uint64_t bytes = layout.getTypeStoreSize(field).getFixedValue();
+    auto allocation = layout.getTypeAllocSize(global->getValueType());
+    if (allocation.isScalable() || offset >= stride || bytes > stride - offset ||
+        allocation.getFixedValue() < offset + bytes) continue;
+    uint64_t count = (allocation.getFixedValue() - offset - bytes) / stride + 1;
+    unsigned width = integer->getBitWidth();
+    if (APInt(width, count).getZExtValue() != count || APInt(width, count).isNegative()) continue;
+    if (computeKnownBits(index, layout, 0, nullptr, address).getMaxValue().ult(APInt(width, count))) continue;
+    if (auto *remainder = dyn_cast<BinaryOperator>(index); remainder && remainder->getOpcode() == Instruction::URem)
+      if (auto *divisor = dyn_cast<ConstantInt>(remainder->getOperand(1)); divisor && divisor->getZExtValue() <= count) continue;
+    if (!address->isInBounds()) {
+      ConstantRange range = evolution.getSignedRange(evolution.getSCEV(index));
+      bool overflow = false;
+      APInt scale(64, stride);
+      APInt low = range.getSignedMin().sextOrTrunc(64).smul_ov(scale, overflow);
+      if (overflow) continue;
+      APInt high = range.getSignedMax().sextOrTrunc(64).smul_ov(scale, overflow);
+      if (overflow) continue;
+      low.sadd_ov(displacement, overflow);
+      if (overflow) continue;
+      high = high.sadd_ov(APInt(64, offset + bytes - 1), overflow);
+      if (overflow) continue;
+    }
+    bool accessed = false, supported = true;
+    for (User *user : address->users()) {
+      auto *load = dyn_cast<LoadInst>(user);
+      if (!load || load->isAtomic() || load->getPointerOperand() != address || load->getType() != field) {
+        supported = false; break;
+      }
+      accessed = true;
+    }
+    if (supported && accessed) plans.push_back({address, index, count});
+  }
+  for (auto [address, index, count] : plans) {
+    IRBuilder<> builder(address); builder.SetCurrentDebugLocation(address->getDebugLoc());
+    Value *bounded = builder.CreateURem(index, ConstantInt::get(index->getType(), count), "record.allocation.index");
+    address->replaceUsesOfWith(index, bounded);
+    errs() << "GLOBAL_RECORD_FIELD_INDEX " << function.getName() << " positions=" << count << '\n';
+  }
+  return plans.size();
+}
 // A direct access based on this allocated array is defined only inside it.
 // Refine the otherwise undefined index with an unsigned remainder of the
 // actual extent, leaving every defined access and its ordering unchanged.

@@ -1,7 +1,34 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Generic controls: immutable integer cells and pointers to real mutable data.
 typedef unsigned long word;
-#ifdef COMBINED_RECORD_INDICES
+#ifdef GLOBAL_RECORD_ALLOCATION
+struct integer_cell { word tag; struct { word value; } counter; };
+static volatile struct {
+  struct integer_cell rows[3];
+  word tail_tag, tail_value;
+} record_storage;
+__attribute__((noinline)) void allocation_configure(word bits, word salt) {
+  record_storage.rows[0].counter.value = bits ^ (salt * 1009 + 17);
+  record_storage.rows[1].counter.value = bits + salt * 31 + 47;
+  record_storage.rows[2].counter.value = bits * 67 ^ (salt + 79);
+  record_storage.tail_value = bits + salt * 109;
+}
+__attribute__((noinline)) word allocation_read(unsigned index) {
+  return record_storage.rows[index].counter.value;
+}
+struct input { word argument[5]; word result; };
+__attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input *input) {
+  unsigned index = (unsigned)(input->argument[0] % 3);
+  allocation_configure(input->argument[1], input->argument[2]);
+  word a = allocation_read(index);
+  allocation_configure(input->argument[3], input->argument[4]);
+  word b = allocation_read((index + 1) % 3);
+  input->argument[3] = a;
+  input->argument[4] = b;
+  input->result = a ^ (b * 67);
+  return 0;
+}
+#elif defined(COMBINED_RECORD_INDICES)
 struct scalar_record { unsigned short low, high; unsigned flags; word value; };
 static volatile struct scalar_record mutable_records[3];
 __attribute__((noinline)) void record_configure(unsigned index, word bits, word salt) {

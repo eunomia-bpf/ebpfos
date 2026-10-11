@@ -64,6 +64,17 @@ admission credit remains pending.
 [Combined member indices/CSVs](../../experiments/v-verifier/COMBINED-RECORD-INDICES-20261010.md)
 records the NTP array repair, containing WK gains and separate KVM comparison.
 
+An array-typed GEP can also address the prefix of an initialized global
+record. For direct complete integer reads, derive the valid index count from
+the entire actual allocation, the positive index stride, fixed displacement
+and load width. A later index may reach a valid scalar in the record's tail;
+the declared prefix-array length must not redirect that read. Single-element
+integer wrappers qualify only when their allocation size equals the read
+width. Require an `inbounds` address or a nonwrapping signed scale and offset;
+exclude stores, pointer reads, atomic or partial accesses, escapes and per-CPU
+storage. Preserve the original load. [Allocation bounds and CSVs](../../experiments/v-verifier/GLOBAL-RECORD-ALLOCATION-20261011.md)
+retain the scoped `has_managed_zone` check; WK credit remains pending.
+
 For a fixed stack array, even a bounded variable index can become a prohibited
 pointer OR during BPF instruction selection. The late ABI pass reuses finite
 array dispatch for nonvolatile integer reads: each branch executes the
