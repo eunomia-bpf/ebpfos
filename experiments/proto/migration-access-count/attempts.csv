@@ -1,0 +1,3 @@
+run,mode,status,controller_rc,trials,shared_snapshots,actor_reports,source_entries,successful_loads,writes,reads,migration_claims,migrations,access_claims,access_releases,held_writers,wrong_final_counters,timeouts,recursion_misses,errors
+proto-migration-access-count-20261011-01,native,completed_and_extracted,0,64,704,128,496,0,192,128,64,48,192,192,64,16,0,0,0
+proto-migration-access-count-20261011-01,compiled,completed_and_extracted,0,64,704,128,496,64,192,128,64,48,192,192,64,16,0,0,0

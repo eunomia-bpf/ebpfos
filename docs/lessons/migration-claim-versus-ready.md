@@ -87,3 +87,34 @@ Multiple readers/writers, repeated failures, version reuse, source locks/RCU,
 automatic lowering and general retirement remain open. This extends the
 existing migration lesson; design replacement safety and AGENTS.md retain
 the requirements, with no new product or verifier rule.
+
+## Releasing one writer erased another active reservation
+
+[Migration access count](../../experiments/proto/migration-access-count/README.md)
+measures two successful overlapping reservations. CPU 2 reserves access and
+holds before its field increment. CPU 1 reserves a second access, updates the
+counter and returns. All 16 releases clearing the shared count per separate
+native/stock-JIT KVM guest erase CPU 2's reservation and permit migration.
+The held writer later increments the migrated marker through its original
+field offset. Its return, subsequent reads, final counter, marker and sum
+are wrong, despite completed releases and ready=2 at completion.
+
+All 16 controls subtract only CPU 1's reservation, leaving CPU 2 counted.
+The first migration claim observes the remaining reservation and fails;
+retry after the held writer returns preserves every original value and return.
+All 16 return-before-claim controls also preserve the history, despite using
+the clearing policy. Waiting for both actual invocations protects that control;
+it does not repair the incorrect count. Native and JIT match 128 trials,
+1,408 shared snapshots and 256 actor reports; all 64 stock loads admit.
+Each guest executes 496 entries, 192 successful writer reservations/releases
+and 64 held writers, with zero diagnostic timeouts or unexpected execution
+errors. Builds and guests succeed first time. An inherited host extraction
+field-count error is corrected and retained with compressed primary evidence.
+
+Migration can use a shared access count only if one release preserves other
+admitted accesses. Subtracting one reservation protects the measured boundary
+with the same shared record. Only two writers and one migration are measured;
+count overflow, owner death, arbitrary readers/writers, source locks/RCU,
+automatic lowering, relative performance, general access quiescence and code
+retirement remain open. Design replacement safety and AGENTS.md retain the
+requirements; no new product or verifier rule is added.

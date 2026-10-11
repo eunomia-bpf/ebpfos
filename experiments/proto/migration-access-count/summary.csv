@@ -1,0 +1,9 @@
+run,mode,policy,trials,source_entries,writes,reads,migration_claims,migrations,held_writers,access_claims,access_releases,releases_erasing_other_accesses,migrations_while_writer_held,claims_blocked_by_remaining_access,wrong_held_write_returns,wrong_following_reads,wrong_final_counters,wrong_final_markers,wrong_sums,final_states_matching_baseline,timeouts,errors
+proto-migration-access-count-20261011-01,native,no_migration,16,96,48,32,0,0,16,48,48,0,0,0,0,0,0,0,0,16,0,0
+proto-migration-access-count-20261011-01,native,clear_shared_count,16,128,48,32,16,16,16,48,48,16,16,0,16,16,16,16,16,0,0,0
+proto-migration-access-count-20261011-01,native,decrement_own_count,16,144,48,32,32,16,16,48,48,0,0,16,0,0,0,0,0,16,0,0
+proto-migration-access-count-20261011-01,native,return_before_claim,16,128,48,32,16,16,16,48,48,16,0,0,0,0,0,0,0,16,0,0
+proto-migration-access-count-20261011-01,compiled,no_migration,16,96,48,32,0,0,16,48,48,0,0,0,0,0,0,0,0,16,0,0
+proto-migration-access-count-20261011-01,compiled,clear_shared_count,16,128,48,32,16,16,16,48,48,16,16,0,16,16,16,16,16,0,0,0
+proto-migration-access-count-20261011-01,compiled,decrement_own_count,16,144,48,32,32,16,16,48,48,0,0,16,0,0,0,0,0,16,0,0
+proto-migration-access-count-20261011-01,compiled,return_before_claim,16,128,48,32,16,16,16,48,48,16,0,0,0,0,0,0,0,16,0,0
