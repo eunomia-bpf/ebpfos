@@ -991,3 +991,45 @@ lock/RCU discipline, generated continuations, Linux workqueue drain, whole-call
 quiescence and retirement remain open. Counts are diagnostic, not a product
 per-call charge. This extends the existing publication/access trap; no compiler,
 kernel or verifier rule changes. Safety remains in design.md.
+
+## Refused insertion cleanup deleted another producer's pending record
+
+[Migration access collision cleanup](../../experiments/proto/migration-access-collision-cleanup/README.md)
+extends the occupied-key publication result with actual record deletion after
+insert-only refusal. A returned parent owns one access reservation and publishes
+key 0. CPU 2 reserves pending 1→2 and holds before inserting key 1. CPU 1 reserves
+2→3 and publishes at key 1. CPU 2 resumes using BPF_NOEXIST; the actual kernel
+helper/API returns -EEXIST=-17. Map capacity is three and key 2 is unused.
+
+All sixteen bad cleanup cases per separate native/stock-JIT KVM guest then
+really delete key 1 successfully. The held producer correctly removes its own
+count contribution 3→2, but deletion removes the competitor's active record
+without removing its contribution. Key 0 completes 2→1; both later key 1 calls
+refuse 125 because the record is absent. The competitor's accepted update is
+missing, pending one and access remain held at version five, and copying/final
+reading refuse 16. These are finite refusals, not an executed infinite hang.
+No marker changes or count underflows occur. Actual delete status zero is
+paired with a deletion-attempt flag, distinguishing it from skipped deletion.
+
+All sixteen count-only cleanup cases encounter the same actual -EEXIST and
+remove their own contribution 3→2 without deleting the record. Both accepted
+continuations complete 2→1→0 before access releases and copying succeeds. All
+sixteen distinct-key controls place the competitor at key 2, insert held key 1
+successfully and complete all three records 3→2→1→0. Native/JIT match 96 cases /
+1,440 snapshots / 192 reports / 1,344 entries. Each guest has 96 successful
+count reservations, 112 successful publications, 32 actual insert-only failures,
+sixteen successful unowned deletions and 32 own failed contributions removed.
+Forty-eight group reservations are taken, 32 released and sixteen retained.
+All 48 stock loads admit at unchanged budgets. First builds, guests and extraction
+pass; timeouts, recursion misses and unexpected execution errors are zero.
+Both guests report unstable TSC; no timing claim. Compressed raw remains.
+
+Failed insertion grants no ownership of the occupied record. Removing an
+attempt's own count contribution does not justify deleting another producer's
+pending item. Cleanup must follow which resources the attempt acquired. The
+finite controls preserve accepted work here; concurrent completion/deletion,
+intentional cancellation/coalescing, general key reuse, other allocation errors,
+owner death, source lock/RCU discipline, generated continuations, Linux workqueue
+drain, whole-call quiescence and retirement remain open. Counts are diagnostic,
+not a product per-call charge. This extends the existing publication/access
+trap; no compiler, kernel or verifier rule changes. Safety remains in design.md.
