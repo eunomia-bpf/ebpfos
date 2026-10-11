@@ -1,0 +1,384 @@
+member,line_in_preview,record,key,value
+proto-strcspn-nested-steps-20261011/2-btf.csv.gz,0,json,rows,2
+proto-strcspn-nested-steps-20261011/2-btf.csv.gz,0,json,columns.length,3
+proto-strcspn-nested-steps-20261011/2-btf.csv.gz,0,json,columns[0],column_1
+proto-strcspn-nested-steps-20261011/2-btf.csv.gz,0,json,columns[1],column_2
+proto-strcspn-nested-steps-20261011/2-btf.csv.gz,0,json,columns[2],column_3
+proto-strcspn-nested-steps-20261011/2-btf.csv.gz,0,json,malformed_rows,0
+proto-strcspn-nested-steps-20261011/2-btf.csv.gz,0,json,header_recognized,false
+proto-strcspn-nested-steps-20261011/2-btf.csv.gz,0,json,preface.length,0
+proto-strcspn-nested-steps-20261011/2-btf.csv.gz,0,json,schema_known,false
+proto-strcspn-nested-steps-20261011/2-btf.csv.gz,0,json,schema_source,unknown
+proto-strcspn-nested-steps-20261011/2-btf.csv.gz,0,json,outcomes.length,0
+proto-strcspn-nested-steps-20261011/2-btf.csv.gz,0,json,small_rows.length,2
+proto-strcspn-nested-steps-20261011/2-btf.csv.gz,0,json,small_rows[0].length,3
+proto-strcspn-nested-steps-20261011/2-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-strcspn-nested-steps-20261011/2-btf.csv.gz,0,json,small_rows[0][1],name
+proto-strcspn-nested-steps-20261011/2-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-strcspn-nested-steps-20261011/2-btf.csv.gz,0,json,small_rows[1].length,3
+proto-strcspn-nested-steps-20261011/2-btf.csv.gz,0,json,small_rows[1][0],4
+proto-strcspn-nested-steps-20261011/2-btf.csv.gz,0,json,small_rows[1][1],entry
+proto-strcspn-nested-steps-20261011/2-btf.csv.gz,0,json,small_rows[1][2],1
+proto-strcspn-nested-steps-20261011/2-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/2.o""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/2-disassembly.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/3-codegen.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-mcpu=v3"", ""-O2"", ""-g"", ""-DBUDGET=4"", ""-I"", ""/workspaces/repository/experiments/proto/strcspn-nested-steps"", ""-c"", ""/workspaces/repository/experiments/proto/strcspn-nested-steps/progress.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/3.o""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/3-codegen.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/3-codegen.log.gz,1,field,mcpu,"v3"","
+proto-strcspn-nested-steps-20261011/3-codegen.log.gz,1,field,DBUDGET,"4"","
+proto-strcspn-nested-steps-20261011/1-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/shape"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/driver.bc"", ""static"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/1.bc""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/1-shape.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/completion.json.gz,0,json,native_cases,6348
+proto-strcspn-nested-steps-20261011/completion.json.gz,0,json,completed_loads,5
+proto-strcspn-nested-steps-20261011/completion.json.gz,0,json,bpf_entry_executions,0
+proto-strcspn-nested-steps-20261011/native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""/workspaces/repository/experiments/proto/strcspn-nested-steps/native.cpp"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/native.o"", ""-o"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/executor""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/native-build.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/btf-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/memcmp-length-proof/btf.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/btf""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/btf-build.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/4-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/4.o""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/4-disassembly.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/1-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/btf"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/1.o""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/1-btf.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/compiler.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,rows,4
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,columns.length,3
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,columns[0],column_1
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,columns[1],column_2
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,columns[2],column_3
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,malformed_rows,0
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,header_recognized,false
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,preface.length,0
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,schema_known,false
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,schema_source,unknown
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,outcomes.length,0
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,small_rows.length,4
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,small_rows[0].length,3
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,small_rows[0][1],name
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,small_rows[1].length,3
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,small_rows[1][0],8
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_7374726373706e
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,small_rows[1][2],1
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,small_rows[2].length,3
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,small_rows[2][0],11
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f385f6131
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,small_rows[2][2],1
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,small_rows[3].length,3
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,small_rows[3][0],15
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-strcspn-nested-steps-20261011/0-btf.csv.gz,0,json,small_rows[3][2],1
+proto-strcspn-nested-steps-20261011/4-codegen.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-mcpu=v3"", ""-O2"", ""-g"", ""-DBUDGET=16"", ""-I"", ""/workspaces/repository/experiments/proto/strcspn-nested-steps"", ""-c"", ""/workspaces/repository/experiments/proto/strcspn-nested-steps/progress.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/4.o""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/4-codegen.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/4-codegen.log.gz,1,field,mcpu,"v3"","
+proto-strcspn-nested-steps-20261011/4-codegen.log.gz,1,field,DBUDGET,"16"","
+proto-strcspn-nested-steps-20261011/stock-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-strcspn-nested-steps-20261011/stock-serial.log.gz,7144,observation,text,PROTO_RESULTS_END
+proto-strcspn-nested-steps-20261011/variants.json.gz,0,json,.length,5
+proto-strcspn-nested-steps-20261011/variants.json.gz,0,json,[0].object,0
+proto-strcspn-nested-steps-20261011/variants.json.gz,0,json,[0].kind,real strcspn
+proto-strcspn-nested-steps-20261011/variants.json.gz,0,json,[0].linkage,global
+proto-strcspn-nested-steps-20261011/variants.json.gz,0,json,[0].budget,none
+proto-strcspn-nested-steps-20261011/variants.json.gz,0,json,[1].object,1
+proto-strcspn-nested-steps-20261011/variants.json.gz,0,json,[1].kind,real strcspn
+proto-strcspn-nested-steps-20261011/variants.json.gz,0,json,[1].linkage,static
+proto-strcspn-nested-steps-20261011/variants.json.gz,0,json,[1].budget,none
+proto-strcspn-nested-steps-20261011/variants.json.gz,0,json,[2].object,2
+proto-strcspn-nested-steps-20261011/variants.json.gz,0,json,[2].kind,private string step
+proto-strcspn-nested-steps-20261011/variants.json.gz,0,json,[2].linkage,entry
+proto-strcspn-nested-steps-20261011/variants.json.gz,0,json,[2].budget,1
+proto-strcspn-nested-steps-20261011/variants.json.gz,0,json,[3].object,3
+proto-strcspn-nested-steps-20261011/variants.json.gz,0,json,[3].kind,private string step
+proto-strcspn-nested-steps-20261011/variants.json.gz,0,json,[3].linkage,entry
+proto-strcspn-nested-steps-20261011/variants.json.gz,0,json,[3].budget,4
+proto-strcspn-nested-steps-20261011/variants.json.gz,0,json,[4].object,4
+proto-strcspn-nested-steps-20261011/variants.json.gz,0,json,[4].kind,private string step
+proto-strcspn-nested-steps-20261011/variants.json.gz,0,json,[4].linkage,entry
+proto-strcspn-nested-steps-20261011/variants.json.gz,0,json,[4].budget,16
+proto-strcspn-nested-steps-20261011/0-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/btf"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/0.o""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/0-btf.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/2-codegen.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-mcpu=v3"", ""-O2"", ""-g"", ""-DBUDGET=1"", ""-I"", ""/workspaces/repository/experiments/proto/strcspn-nested-steps"", ""-c"", ""/workspaces/repository/experiments/proto/strcspn-nested-steps/progress.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/2.o""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/2-codegen.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/2-codegen.log.gz,1,field,mcpu,"v3"","
+proto-strcspn-nested-steps-20261011/2-codegen.log.gz,1,field,DBUDGET,"1"","
+proto-strcspn-nested-steps-20261011/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/native.o""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/native-codegen.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-strcspn-nested-steps-20261011/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-strcspn-nested-steps-20261011/native-qemu-command.json.gz,0,json,.length,16
+proto-strcspn-nested-steps-20261011/native-qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-strcspn-nested-steps-20261011/native-qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-strcspn-nested-steps-20261011/native-qemu-command.json.gz,0,json,[2],-cpu
+proto-strcspn-nested-steps-20261011/native-qemu-command.json.gz,0,json,[3],host
+proto-strcspn-nested-steps-20261011/native-qemu-command.json.gz,0,json,[4],-smp
+proto-strcspn-nested-steps-20261011/native-qemu-command.json.gz,0,json,[5],4
+proto-strcspn-nested-steps-20261011/native-qemu-command.json.gz,0,json,[6],-m
+proto-strcspn-nested-steps-20261011/native-qemu-command.json.gz,0,json,[7],4096
+proto-strcspn-nested-steps-20261011/native-qemu-command.json.gz,0,json,[8],-kernel
+proto-strcspn-nested-steps-20261011/native-qemu-command.json.gz,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-strcspn-nested-steps-20261011/native-qemu-command.json.gz,0,json,[10],-initrd
+proto-strcspn-nested-steps-20261011/native-qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/nativeguest/initramfs.gz
+proto-strcspn-nested-steps-20261011/native-qemu-command.json.gz,0,json,[12],-append
+proto-strcspn-nested-steps-20261011/native-qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-strcspn-nested-steps-20261011/native-qemu-command.json.gz,0,json,[14],-nographic
+proto-strcspn-nested-steps-20261011/native-qemu-command.json.gz,0,json,[15],-no-reboot
+proto-strcspn-nested-steps-20261011/3-btf.csv.gz,0,json,rows,2
+proto-strcspn-nested-steps-20261011/3-btf.csv.gz,0,json,columns.length,3
+proto-strcspn-nested-steps-20261011/3-btf.csv.gz,0,json,columns[0],column_1
+proto-strcspn-nested-steps-20261011/3-btf.csv.gz,0,json,columns[1],column_2
+proto-strcspn-nested-steps-20261011/3-btf.csv.gz,0,json,columns[2],column_3
+proto-strcspn-nested-steps-20261011/3-btf.csv.gz,0,json,malformed_rows,0
+proto-strcspn-nested-steps-20261011/3-btf.csv.gz,0,json,header_recognized,false
+proto-strcspn-nested-steps-20261011/3-btf.csv.gz,0,json,preface.length,0
+proto-strcspn-nested-steps-20261011/3-btf.csv.gz,0,json,schema_known,false
+proto-strcspn-nested-steps-20261011/3-btf.csv.gz,0,json,schema_source,unknown
+proto-strcspn-nested-steps-20261011/3-btf.csv.gz,0,json,outcomes.length,0
+proto-strcspn-nested-steps-20261011/3-btf.csv.gz,0,json,small_rows.length,2
+proto-strcspn-nested-steps-20261011/3-btf.csv.gz,0,json,small_rows[0].length,3
+proto-strcspn-nested-steps-20261011/3-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-strcspn-nested-steps-20261011/3-btf.csv.gz,0,json,small_rows[0][1],name
+proto-strcspn-nested-steps-20261011/3-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-strcspn-nested-steps-20261011/3-btf.csv.gz,0,json,small_rows[1].length,3
+proto-strcspn-nested-steps-20261011/3-btf.csv.gz,0,json,small_rows[1][0],4
+proto-strcspn-nested-steps-20261011/3-btf.csv.gz,0,json,small_rows[1][1],entry
+proto-strcspn-nested-steps-20261011/3-btf.csv.gz,0,json,small_rows[1][2],1
+proto-strcspn-nested-steps-20261011/cache-record.json.gz,0,json,kind,function-compilation
+proto-strcspn-nested-steps-20261011/cache-record.json.gz,0,json,origin,/workspaces/repository/results/wk-20261010T222602Z
+proto-strcspn-nested-steps-20261011/cache-record.json.gz,0,json,outputs.object,4dab9d8639ff760500f461f3a191613e2b9c656034250e4b36923c49328d0367
+proto-strcspn-nested-steps-20261011/cache-record.json.gz,0,json,outputs.unit,52c9403a81771f2507f34cd171040135ac667f7f290d88634687ad265df0b4ab
+proto-strcspn-nested-steps-20261011/cache-record.json.gz,0,json,row.admitted,false
+proto-strcspn-nested-steps-20261011/cache-record.json.gz,0,json,row.compiled,true
+proto-strcspn-nested-steps-20261011/cache-record.json.gz,0,json,row.compiler_message,
+proto-strcspn-nested-steps-20261011/cache-record.json.gz,0,json,row.compiler_stage,compiled
+proto-strcspn-nested-steps-20261011/cache-record.json.gz,0,json,row.function,strcspn
+proto-strcspn-nested-steps-20261011/cache-record.json.gz,0,json,row.id,20773
+proto-strcspn-nested-steps-20261011/cache-record.json.gz,0,json,row.input_ir_hash,b31687fa33a125385e7cf040dceb0414f4bc50e8b986e42e90d4229638b44dc9
+proto-strcspn-nested-steps-20261011/cache-record.json.gz,0,json,row.instructions,63
+proto-strcspn-nested-steps-20261011/cache-record.json.gz,0,json,row.shared_state_external,true
+proto-strcspn-nested-steps-20261011/cache-record.json.gz,0,json,row.verification,pending
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,admitted,false
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,blocking_callees.length,0
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,blocking_dependencies.length,0
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,closure_complete,false
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,compilation_cache_key,18c1ceb62c03508282aa2d71cb741edd61a3d9ea10a3af09122c9d483d9390b0
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,compilation_cache_origin,/workspaces/repository/results/wk-20261010T222602Z
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,compilation_cached,true
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,compiled,true
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,compiler_message,
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,compiler_stage,compiled
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,errno,22
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,failed_subprogram,strcspn
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,function,strcspn
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,global_functions,0
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,global_root_verified,false
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,id,20773
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,idiom_candidates.length,1
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,idiom_candidates[0],loop_no_static_bound
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,input_ir_hash,b31687fa33a125385e7cf040dceb0414f4bc50e8b986e42e90d4229638b44dc9
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,instructions,63
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,load_instructions,69
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,load_verification,verifier_failure
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,load_verifier_class,loop_bound
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,load_verifier_instruction,66
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,load_verifier_message,infinite loop detected at insn 29
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,own_body_admitted,false
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,own_body_evidence.function,strcspn
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,own_body_evidence.instruction,66
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,own_body_evidence.load_id,20773
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,own_body_evidence.message,infinite loop detected at insn 29
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,own_body_evidence.raw_function,__wk_btf_7374726373706e
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,own_body_evidence.subprogram,1
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,own_body_evidence.verdict,rejected
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,own_body_verdict,rejected
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,preparation_cache_key,2bc87d1e08e6b88fa59bbe2386ec196e6faf5837f61514018900f91d13c85ac5
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,preparation_cached,true
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,rc,-22
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,shared_state_external,true
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,stage,load
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,stock_verifier_attempted,true
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,subprogram_verdicts.length,1
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].function,strcspn
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].instruction,66
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].message,infinite loop detected at insn 29
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].raw_function,__wk_btf_7374726373706e
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].subprogram,1
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].verdict,rejected
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,unresolved_compiled_callees.length,0
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,unresolved_load_symbols.length,0
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,verdict_cache_key,0485ddab4957389dfad234f15f2c56345c1afb774bc1991d249e80c95e98cd3a
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,verdict_cache_origin.archive,108.tar.gz
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,verdict_cache_origin.load_id,20773
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,verdict_cache_origin.run,/workspaces/repository/results/wk-20261010T201109Z
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,verdict_cached,true
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,verification,verifier_failure
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,verifier_class,loop_bound
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,verifier_instruction,66
+proto-strcspn-nested-steps-20261011/wk-row.json.gz,0,json,verifier_message,infinite loop detected at insn 29
+proto-strcspn-nested-steps-20261011/4-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/btf"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/4.o""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/4-btf.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/3-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/btf"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/3.o""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/3-btf.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/lesson-base.md.gz,12,observation,text,"separate bounded function agree on every traversal-event array, result and"
+proto-strcspn-nested-steps-20261011/lesson-base.md.gz,25,observation,text,`advance` distinguishes advancing beyond an already processed slot from
+proto-strcspn-nested-steps-20261011/lesson-base.md.gz,77,observation,text,changes 934 sequences: 485 mismatch and 449 reach a diagnostic watchdog.
+proto-strcspn-nested-steps-20261011/stock-qemu-command.json.gz,0,json,.length,16
+proto-strcspn-nested-steps-20261011/stock-qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-strcspn-nested-steps-20261011/stock-qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-strcspn-nested-steps-20261011/stock-qemu-command.json.gz,0,json,[2],-cpu
+proto-strcspn-nested-steps-20261011/stock-qemu-command.json.gz,0,json,[3],host
+proto-strcspn-nested-steps-20261011/stock-qemu-command.json.gz,0,json,[4],-smp
+proto-strcspn-nested-steps-20261011/stock-qemu-command.json.gz,0,json,[5],4
+proto-strcspn-nested-steps-20261011/stock-qemu-command.json.gz,0,json,[6],-m
+proto-strcspn-nested-steps-20261011/stock-qemu-command.json.gz,0,json,[7],4096
+proto-strcspn-nested-steps-20261011/stock-qemu-command.json.gz,0,json,[8],-kernel
+proto-strcspn-nested-steps-20261011/stock-qemu-command.json.gz,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-strcspn-nested-steps-20261011/stock-qemu-command.json.gz,0,json,[10],-initrd
+proto-strcspn-nested-steps-20261011/stock-qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/stockguest/initramfs.gz
+proto-strcspn-nested-steps-20261011/stock-qemu-command.json.gz,0,json,[12],-append
+proto-strcspn-nested-steps-20261011/stock-qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-strcspn-nested-steps-20261011/stock-qemu-command.json.gz,0,json,[14],-nographic
+proto-strcspn-nested-steps-20261011/stock-qemu-command.json.gz,0,json,[15],-no-reboot
+proto-strcspn-nested-steps-20261011/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/strcspn-nested-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/shape""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/shape-build.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/shape-build.log.gz,1,field,std,"c++17"","
+proto-strcspn-nested-steps-20261011/shape-build.log.gz,1,field,std,"c++17"","
+proto-strcspn-nested-steps-20261011/load-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/memcmp-length-proof/load.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/loader""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/load-build.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-strcspn-nested-steps-20261011/native-serial.log.gz,465,observation,text,PROTO_RESULTS_END
+proto-strcspn-nested-steps-20261011/2-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/btf"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/2.o""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/2-btf.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/native-symbol.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/shape"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/unit.bc"", ""native"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/native.bc""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/native-symbol.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/3-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/3.o""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/3-disassembly.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/0-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/0.o""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/0-disassembly.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/driver"", ""--input"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/unit.bc"", ""--entry"", ""strcspn"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/driver.bc""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/driver.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,rows,4
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,columns.length,3
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,columns[0],column_1
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,columns[1],column_2
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,columns[2],column_3
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,malformed_rows,0
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,header_recognized,false
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,preface.length,0
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,schema_known,false
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,schema_source,unknown
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,outcomes.length,0
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,small_rows.length,4
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,small_rows[0].length,3
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,small_rows[0][1],name
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,small_rows[1].length,3
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,small_rows[1][0],8
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_7374726373706e
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,small_rows[1][2],0
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,small_rows[2].length,3
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,small_rows[2][0],11
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f385f6131
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,small_rows[2][2],1
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,small_rows[3].length,3
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,small_rows[3][0],15
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-strcspn-nested-steps-20261011/1-btf.csv.gz,0,json,small_rows[3][2],1
+proto-strcspn-nested-steps-20261011/1-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/1.o""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/1-disassembly.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/4-btf.csv.gz,0,json,rows,2
+proto-strcspn-nested-steps-20261011/4-btf.csv.gz,0,json,columns.length,3
+proto-strcspn-nested-steps-20261011/4-btf.csv.gz,0,json,columns[0],column_1
+proto-strcspn-nested-steps-20261011/4-btf.csv.gz,0,json,columns[1],column_2
+proto-strcspn-nested-steps-20261011/4-btf.csv.gz,0,json,columns[2],column_3
+proto-strcspn-nested-steps-20261011/4-btf.csv.gz,0,json,malformed_rows,0
+proto-strcspn-nested-steps-20261011/4-btf.csv.gz,0,json,header_recognized,false
+proto-strcspn-nested-steps-20261011/4-btf.csv.gz,0,json,preface.length,0
+proto-strcspn-nested-steps-20261011/4-btf.csv.gz,0,json,schema_known,false
+proto-strcspn-nested-steps-20261011/4-btf.csv.gz,0,json,schema_source,unknown
+proto-strcspn-nested-steps-20261011/4-btf.csv.gz,0,json,outcomes.length,0
+proto-strcspn-nested-steps-20261011/4-btf.csv.gz,0,json,small_rows.length,2
+proto-strcspn-nested-steps-20261011/4-btf.csv.gz,0,json,small_rows[0].length,3
+proto-strcspn-nested-steps-20261011/4-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-strcspn-nested-steps-20261011/4-btf.csv.gz,0,json,small_rows[0][1],name
+proto-strcspn-nested-steps-20261011/4-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-strcspn-nested-steps-20261011/4-btf.csv.gz,0,json,small_rows[1].length,3
+proto-strcspn-nested-steps-20261011/4-btf.csv.gz,0,json,small_rows[1][0],4
+proto-strcspn-nested-steps-20261011/4-btf.csv.gz,0,json,small_rows[1][1],entry
+proto-strcspn-nested-steps-20261011/4-btf.csv.gz,0,json,small_rows[1][2],1
+proto-strcspn-nested-steps-20261011/0-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/shape"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/driver.bc"", ""global"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/0.bc""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/0-shape.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/0-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/0.o""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/0-codegen.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/0-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-strcspn-nested-steps-20261011/0-codegen.log.gz,1,field,mcpu,"v3"","
+proto-strcspn-nested-steps-20261011/0-codegen.log.gz,1,field,filetype,"obj"","
+proto-strcspn-nested-steps-20261011/1-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-strcspn-nested-steps-20261011/work/1.o""], ""rc"": 0}"
+proto-strcspn-nested-steps-20261011/1-codegen.log.gz,1,json_log_field,rc,0
+proto-strcspn-nested-steps-20261011/1-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-strcspn-nested-steps-20261011/1-codegen.log.gz,1,field,mcpu,"v3"","
+proto-strcspn-nested-steps-20261011/1-codegen.log.gz,1,field,filetype,"obj"","
+proto-strcspn-nested-steps-20261011/work/stockguest/serial.log,10,observation,text,PROTO_RESULTS_BEGIN
+proto-strcspn-nested-steps-20261011/work/stockguest/serial.log,7144,observation,text,PROTO_RESULTS_END
+proto-strcspn-nested-steps-20261011/work/nativeguest/serial.log,10,observation,text,PROTO_RESULTS_BEGIN
+proto-strcspn-nested-steps-20261011/work/nativeguest/serial.log,465,observation,text,PROTO_RESULTS_END
+proto-strcspn-nested-steps-20261011/loads/0.json.gz,0,json,rc,-22
+proto-strcspn-nested-steps-20261011/loads/0.json.gz,0,json,errno,22
+proto-strcspn-nested-steps-20261011/loads/0.json.gz,0,json,stage,load
+proto-strcspn-nested-steps-20261011/loads/0.json.gz,0,json,load_instructions,69
+proto-strcspn-nested-steps-20261011/loads/0.json.gz,0,json,global_functions,0
+proto-strcspn-nested-steps-20261011/loads/1.json.gz,0,json,rc,-22
+proto-strcspn-nested-steps-20261011/loads/1.json.gz,0,json,errno,22
+proto-strcspn-nested-steps-20261011/loads/1.json.gz,0,json,stage,load
+proto-strcspn-nested-steps-20261011/loads/1.json.gz,0,json,load_instructions,69
+proto-strcspn-nested-steps-20261011/loads/1.json.gz,0,json,global_functions,0
+proto-strcspn-nested-steps-20261011/loads/4.json.gz,0,json,rc,0
+proto-strcspn-nested-steps-20261011/loads/4.json.gz,0,json,errno,22
+proto-strcspn-nested-steps-20261011/loads/4.json.gz,0,json,stage,load
+proto-strcspn-nested-steps-20261011/loads/4.json.gz,0,json,load_instructions,60
+proto-strcspn-nested-steps-20261011/loads/4.json.gz,0,json,global_functions,1
+proto-strcspn-nested-steps-20261011/loads/3.json.gz,0,json,rc,0
+proto-strcspn-nested-steps-20261011/loads/3.json.gz,0,json,errno,22
+proto-strcspn-nested-steps-20261011/loads/3.json.gz,0,json,stage,load
+proto-strcspn-nested-steps-20261011/loads/3.json.gz,0,json,load_instructions,60
+proto-strcspn-nested-steps-20261011/loads/3.json.gz,0,json,global_functions,1
+proto-strcspn-nested-steps-20261011/loads/2.json.gz,0,json,rc,0
+proto-strcspn-nested-steps-20261011/loads/2.json.gz,0,json,errno,22
+proto-strcspn-nested-steps-20261011/loads/2.json.gz,0,json,stage,load
+proto-strcspn-nested-steps-20261011/loads/2.json.gz,0,json,load_instructions,57
+proto-strcspn-nested-steps-20261011/loads/2.json.gz,0,json,global_functions,1
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,rows,6349
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,columns.length,16
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,columns[0],column_1
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,columns[1],column_2
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,columns[2],column_3
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,columns[3],column_4
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,columns[4],column_5
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,columns[5],column_6
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,columns[6],column_7
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,columns[7],column_8
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,columns[8],column_9
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,columns[9],column_10
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,columns[10],column_11
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,columns[11],column_12
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,columns[12],column_13
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,columns[13],column_14
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,columns[14],column_15
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,columns[15],column_16
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,malformed_rows,0
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,header_recognized,false
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,preface.length,0
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,schema_known,false
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,schema_source,unknown
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,outcomes.length,0
+proto-strcspn-nested-steps-20261011/native/0.csv.gz,0,json,small_rows.length,0
+proto-strcspn-nested-steps-20261011:artifact-counts,0,json,regular_files,118
+proto-strcspn-nested-steps-20261011:artifact-counts,0,json,member_bytes,41548116
+proto-strcspn-nested-steps-20261011:artifact-counts,0,json,extensions..gz,85
+proto-strcspn-nested-steps-20261011:artifact-counts,0,json,extensions..log,3
+proto-strcspn-nested-steps-20261011:artifact-counts,0,json,extensions..bc,5
+proto-strcspn-nested-steps-20261011:artifact-counts,0,json,extensions..o,12
+proto-strcspn-nested-steps-20261011:artifact-counts,0,json,extensions.[no suffix],13
+proto-strcspn-nested-steps-20261011:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,11
+proto-strcspn-nested-steps-20261011:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,1
