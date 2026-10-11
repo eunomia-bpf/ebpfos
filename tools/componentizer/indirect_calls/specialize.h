@@ -14,6 +14,7 @@ struct CallbackSpecialize {
   unsigned localRecordInlined=0;
   unsigned privateCallbackInlined=0;
   unsigned literalCasesRemoved=0;
+  std::set<std::pair<Function *,Function *>> inlinedHelpers;
   bool literalInputs(Value *value,std::set<Constant *> &values,std::set<Value *> &active,const DataLayout &layout) {
     if(isa<ConstantInt>(value) || isa<ConstantPointerNull>(value)) {
       values.insert(cast<Constant>(value));return true;
@@ -84,6 +85,15 @@ struct CallbackSpecialize {
       } else if(isa<ConstantPointerNull>(value))continue;
       std::set<std::pair<unsigned,unsigned>> checked;
       if(!actual || !sameType(source.btf,pointer->type,actual,checked))return false;
+      // A compatible formal type does not close the supplied value set.
+      // Keep open record consumers separate; a constant-input clone can
+      // expose the same stores after actual callback substitution.
+      auto values=source.effectFlow(store->getValueOperand(),nullptr);
+      if(!values.unknown.empty() || (values.targets.empty() && !values.null))return false;
+      for(auto *target:values.targets) {
+        std::set<std::pair<unsigned,unsigned>> seen;
+        if(!sameType(source.btf,pointer->type,source.prototype(target),seen))return false;
+      }
       stored=true;
     }
     return stored;
@@ -115,7 +125,6 @@ struct CallbackSpecialize {
     builder.registerModuleAnalyses(modules);builder.registerCGSCCAnalyses(scc);
     builder.registerFunctionAnalyses(functions);builder.registerLoopAnalyses(loops);
     builder.crossRegisterProxies(loops,functions,scc,modules);
-    std::set<std::pair<Function *,Function *>> processed;
     for(;;) {
       SmallVector<std::pair<CallInst *,bool>,16> calls;
       {
@@ -130,7 +139,7 @@ struct CallbackSpecialize {
              callee->getMetadata("ebpfos.source.write.fields") ||
              call->isMustTailCall() || call->hasOperandBundles() ||
              call->getFunctionType()!=callee->getFunctionType() || call->getCallingConv()!=callee->getCallingConv() ||
-             processed.count({&caller,callee}) || !isInlineViable(*callee).isSuccess())continue;
+             inlinedHelpers.count({&caller,callee}) || !isInlineViable(*callee).isSuccess())continue;
           // A callback record is not a reason to import machine effects
           // into this caller. Preserve the typed direct helper dependency;
           // its actual assembly remains a separate compilation obligation.
@@ -154,7 +163,7 @@ struct CallbackSpecialize {
       std::set<Function *> changed,callbacks;
       for(auto [call,record]:calls) {
         auto *caller=call->getFunction(),*callee=function(call->getCalledOperand());
-        processed.emplace(caller,callee);InlineFunctionInfo information;
+        inlinedHelpers.emplace(caller,callee);InlineFunctionInfo information;
         if(InlineFunction(*call,information).isSuccess()) {
           changed.insert(caller);if(record)++localRecordInlined;
           else {++privateCallbackInlined;callbacks.insert(caller);}
@@ -361,6 +370,20 @@ struct CallbackSpecialize {
                !constantCallableUses(*formal,target,source,seen,called))return false;
           }
         }
+      } else if(auto *store=dyn_cast<StoreInst>(user);store && store->getValueOperand()==&value) {
+        auto *local=dyn_cast<AllocaInst>(getUnderlyingObject(store->getPointerOperand()));
+        if(!local || !local->isStaticAlloca() || local->getAddressSpace())continue;
+        unsigned record=source.objectType(local);std::set<unsigned> records;
+        if(!record || !callbackRecord(source,record,records))continue;
+        auto *pointer=source.btf.type(source.btf.strip(source.addressType(store->getPointerOperand())));
+        auto *prototype=pointer && btf_is_ptr(pointer) ? source.btf.type(source.btf.strip(pointer->type)) : nullptr;
+        if(!prototype || !btf_is_func_proto(prototype))continue;
+        std::set<std::pair<unsigned,unsigned>> checked;
+        if(!sameType(source.btf,pointer->type,source.prototype(target),checked))return false;
+        // Constant substitution also supports typed local record transport.
+        // It preserves the pointer and every observation; it grants neither
+        // a closed field effect nor permission to call the stored value.
+        called=true;
       } else if(isa<PHINode>(user) || isa<SelectInst>(user) || isa<FreezeInst>(user) ||
                 isa<CastInst>(user) || isa<GetElementPtrInst>(user) || isa<BinaryOperator>(user)) {
         if(!constantCallableUses(*user,target,source,seen,called))return false;
@@ -418,7 +441,7 @@ struct CallbackSpecialize {
         for(auto &caller:module)for(auto &instruction:instructions(caller)) {
           auto *call=dyn_cast<CallInst>(&instruction);
           auto *callee=call ? function(call->getCalledOperand()) : nullptr;
-          if(!callee || callee->isDeclaration() || callee->isIntrinsic() || callee->isVarArg() ||
+          if(!callee || callee->isDeclaration() || callee->empty() || callee->isIntrinsic() || callee->isVarArg() ||
              callee->hasFnAttribute("ebpfos.generated") || call->isMustTailCall() || call->hasOperandBundles() ||
              call->getFunctionType()!=callee->getFunctionType() || call->getCallingConv()!=callee->getCallingConv() ||
              callee->hasFnAttribute(Attribute::AllocSize)) {
@@ -617,6 +640,9 @@ struct CallbackSpecialize {
         recordRewritten+=llvm::any_of(plan.arguments,[](auto &argument){return isa<GlobalVariable>(argument.second);});
         finiteRewritten+=!plan.finite.empty();
       }
+      // Revisit only after Analysis and the call plans are retired. Newly
+      // substituted record stores can now expose their actual closed inputs.
+      if(changed)inlineLocalRecords(module,btf);
     }
   }
   json::Array refusalReport() {

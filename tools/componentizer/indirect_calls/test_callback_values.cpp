@@ -146,7 +146,7 @@ static void checkPrivateSelectorControls(const char *btf) {
   }
 }
 static void checkLocalRecordControls(const char *path,const char *btf) {
-  for(StringRef mode:{"control","mismatch","caller-optnone","contract","bundle","external","unmaterialized","assembly","mutation"}) {
+  for(StringRef mode:{"control","constant","mismatch","caller-optnone","contract","bundle","external","unmaterialized","assembly","mutation"}) {
     LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(path,diagnostic,context);
     assert(module);auto *carrier=module->getFunction("local_carrier");
     auto *middle=module->getFunction("local_middle");assert(carrier && middle);
@@ -156,6 +156,7 @@ static void checkLocalRecordControls(const char *path,const char *btf) {
       if(auto *write=dyn_cast<StoreInst>(&instruction))store=write;
     }
     assert(forward && store);
+    if(mode=="constant")store->setOperand(0,module->getFunction("target"));
     if(mode=="mismatch")store->setOperand(0,module->getFunction("nominal_other"));
     if(mode=="caller-optnone")carrier->addFnAttr(Attribute::OptimizeNone);
     if(mode=="contract")middle->setMetadata("ebpfos.source.write.fields",MDNode::get(context,{}));
@@ -183,15 +184,18 @@ static void checkLocalRecordControls(const char *path,const char *btf) {
         FunctionType::get(builder.getVoidTy(),{builder.getPtrTy()},false)),{middle->getArg(0)});
     }
     CallbackSpecialize specialization;specialization.inlineLocalRecords(*module,btf);
-    bool exposed=mode=="control" || mode=="mutation";
+    bool exposed=mode=="constant";
     assert(bool(specialization.localRecordInlined)==exposed);
     if(mode=="control") {
-      unsigned calls=0,loads=0;
+      unsigned calls=0;
       for(auto &instruction:instructions(carrier)) {
-        loads+=isa<LoadInst>(instruction);
         if(auto *call=dyn_cast<CallBase>(&instruction))calls+=call->getCalledOperand()==carrier->getArg(0);
       }
-      assert(calls==1 && !loads);
+      assert(!calls);
+      bool dependency=false;
+      for(auto &instruction:instructions(carrier))if(auto *call=dyn_cast<CallBase>(&instruction))
+        dependency |= function(call->getCalledOperand())==middle;
+      assert(dependency);
       specialization.run(*module,btf);
       auto *known=module->getFunction("local_known"),*open=module->getFunction("local_open");
       bool targetCalled=false,openPreserved=false;
@@ -210,13 +214,15 @@ static void checkLocalRecordControls(const char *path,const char *btf) {
       }
       assert(dependency && !assembly);
     } else if(mode=="mutation") {
-      bool writer=false,load=false;
-      for(auto &instruction:instructions(carrier)) {
-        load |= isa<LoadInst>(instruction);
-        if(auto *call=dyn_cast<CallBase>(&instruction))
-          writer |= function(call->getCalledOperand())==module->getFunction("unknown_local_writer");
-      }
-      assert(writer && load);
+      bool writer=false,dependency=false;
+      for(auto &instruction:instructions(middle))if(auto *call=dyn_cast<CallBase>(&instruction))
+        writer |= function(call->getCalledOperand())==module->getFunction("unknown_local_writer");
+      for(auto &instruction:instructions(carrier))if(auto *call=dyn_cast<CallBase>(&instruction))
+        dependency |= function(call->getCalledOperand())==middle;
+      assert(writer && dependency);
+    } else if(mode=="unmaterialized") {
+      specialization.run(*module,btf);
+      for(auto &function:*module)if(function.hasFnAttribute("ebpfos.generated"))assert(!function.empty());
     }
     assert(!verifyModule(*module,&errs()));
   }
@@ -327,6 +333,6 @@ int main(int argc,char **argv) {
   }
   outs()<<json::Value(json::Object{{"code_pointer_stores",stores},{"null_pointer_stores",nullStores},
     {"code_address_observations",observations},{"source_loaded_callback",sourceLoads},
-    {"local_record_controls",9},{"private_callback_controls",12},{"private_selector_controls",2},{"literal_switch_controls",8}})<<'\n';
+    {"local_record_controls",10},{"private_callback_controls",12},{"private_selector_controls",2},{"literal_switch_controls",8}})<<'\n';
   return stores && nullStores && observations && sourceLoads ? 0 : 1;
 }

@@ -1,0 +1,116 @@
+scope,metric,baseline_or_value,candidate_or_status,evidence
+inline:bpf_seq_printf_btf,indirect,1,1,before.jsonl / after.jsonl
+inline:bpf_seq_printf_btf,assembly,0,0,before.jsonl / after.jsonl
+inline:bpf_seq_printf_btf,callees,bpf_btf_printf_prepare,bpf_btf_printf_prepare,before.jsonl / after.jsonl
+inline:bpf_snprintf_btf,indirect,1,1,before.jsonl / after.jsonl
+inline:bpf_snprintf_btf,assembly,0,0,before.jsonl / after.jsonl
+inline:bpf_snprintf_btf,callees,bpf_btf_printf_prepare,bpf_btf_printf_prepare,before.jsonl / after.jsonl
+inline:bpf_struct_ops_map_seq_show_elem,indirect,1,1,before.jsonl / after.jsonl
+inline:bpf_struct_ops_map_seq_show_elem,assembly,1,1,before.jsonl / after.jsonl
+inline:bpf_struct_ops_map_seq_show_elem,callees,__kmalloc_noprof|kfree,__kmalloc_noprof|kfree,before.jsonl / after.jsonl
+inline:btf_type_seq_show,indirect,1,1,before.jsonl / after.jsonl
+inline:btf_type_seq_show,assembly,0,0,before.jsonl / after.jsonl
+inline:btf_type_seq_show,callees,,,before.jsonl / after.jsonl
+inline:btf_type_seq_show_flags,indirect,1,1,before.jsonl / after.jsonl
+inline:btf_type_seq_show_flags,assembly,0,0,before.jsonl / after.jsonl
+inline:btf_type_seq_show_flags,callees,,,before.jsonl / after.jsonl
+inline:btf_type_snprintf_show,indirect,1,1,before.jsonl / after.jsonl
+inline:btf_type_snprintf_show,assembly,0,0,before.jsonl / after.jsonl
+inline:btf_type_snprintf_show,callees,,,before.jsonl / after.jsonl
+inline:sort,indirect,4,0,before.jsonl / after.jsonl
+inline:sort,assembly,0,0,before.jsonl / after.jsonl
+inline:sort,callees,do_swap,__sort_r,before.jsonl / after.jsonl
+inline:sort_nonatomic,indirect,4,0,before.jsonl / after.jsonl
+inline:sort_nonatomic,assembly,0,0,before.jsonl / after.jsonl
+inline:sort_nonatomic,callees,do_swap,__sort_r,before.jsonl / after.jsonl
+inline:walk_zones_in_node,indirect,1,1,before.jsonl / after.jsonl
+inline:walk_zones_in_node,assembly,0,0,before.jsonl / after.jsonl
+inline:walk_zones_in_node,callees,_raw_spin_lock_irqsave|_raw_spin_unlock_irqrestore,_raw_spin_lock_irqsave|_raw_spin_unlock_irqrestore,before.jsonl / after.jsonl
+specialization:groups_sort,indirect,0,0,known-before.jsonl / known-after.jsonl
+specialization:groups_sort,assembly,0,0,known-before.jsonl / known-after.jsonl
+specialization:groups_sort,callees,gid_cmp,gid_cmp,known-before.jsonl / known-after.jsonl
+specialization:sort_extable,indirect,0,0,known-before.jsonl / known-after.jsonl
+specialization:sort_extable,assembly,0,0,known-before.jsonl / known-after.jsonl
+specialization:sort_extable,callees,cmp_ex_sort|swap_ex,cmp_ex_sort|swap_ex,known-before.jsonl / known-after.jsonl
+specialization:sort,indirect,12,0,known-before.jsonl / known-after.jsonl
+specialization:sort,assembly,0,0,known-before.jsonl / known-after.jsonl
+specialization:sort,callees,,__sort_r,known-before.jsonl / known-after.jsonl
+specialization:sort_nonatomic,indirect,12,0,known-before.jsonl / known-after.jsonl
+specialization:sort_nonatomic,assembly,0,0,known-before.jsonl / known-after.jsonl
+specialization:sort_nonatomic,callees,,__sort_r,known-before.jsonl / known-after.jsonl
+WK222602:groups_sort,compiled,1,saved run,wk-selected.json
+WK222602:groups_sort,admitted,0,saved run,wk-selected.json
+WK222602:groups_sort,closure_complete,0,saved run,wk-selected.json
+WK222602:groups_sort,frozen_CORE_member,0,saved membership,CORE-132432.csv
+WK222602:ktime_get_with_offset,compiled,0,saved run,wk-selected.json
+WK222602:ktime_get_with_offset,admitted,0,saved run,wk-selected.json
+WK222602:ktime_get_with_offset,closure_complete,0,saved run,wk-selected.json
+WK222602:ktime_get_with_offset,frozen_CORE_member,1,saved membership,CORE-132432.csv
+WK222602:bpf_seq_printf_btf,compiled,0,saved run,wk-selected.json
+WK222602:bpf_seq_printf_btf,admitted,0,saved run,wk-selected.json
+WK222602:bpf_seq_printf_btf,closure_complete,0,saved run,wk-selected.json
+WK222602:bpf_seq_printf_btf,frozen_CORE_member,0,saved membership,CORE-132432.csv
+WK222602:bpf_snprintf_btf,compiled,0,saved run,wk-selected.json
+WK222602:bpf_snprintf_btf,admitted,0,saved run,wk-selected.json
+WK222602:bpf_snprintf_btf,closure_complete,0,saved run,wk-selected.json
+WK222602:bpf_snprintf_btf,frozen_CORE_member,0,saved membership,CORE-132432.csv
+WK222602:btf_type_seq_show_flags,compiled,0,saved run,wk-selected.json
+WK222602:btf_type_seq_show_flags,admitted,0,saved run,wk-selected.json
+WK222602:btf_type_seq_show_flags,closure_complete,0,saved run,wk-selected.json
+WK222602:btf_type_seq_show_flags,frozen_CORE_member,0,saved membership,CORE-132432.csv
+WK222602:btf_type_seq_show,compiled,0,saved run,wk-selected.json
+WK222602:btf_type_seq_show,admitted,0,saved run,wk-selected.json
+WK222602:btf_type_seq_show,closure_complete,0,saved run,wk-selected.json
+WK222602:btf_type_seq_show,frozen_CORE_member,0,saved membership,CORE-132432.csv
+WK222602:btf_type_snprintf_show,compiled,0,saved run,wk-selected.json
+WK222602:btf_type_snprintf_show,admitted,0,saved run,wk-selected.json
+WK222602:btf_type_snprintf_show,closure_complete,0,saved run,wk-selected.json
+WK222602:btf_type_snprintf_show,frozen_CORE_member,0,saved membership,CORE-132432.csv
+WK222602:bpf_struct_ops_map_seq_show_elem,compiled,0,saved run,wk-selected.json
+WK222602:bpf_struct_ops_map_seq_show_elem,admitted,0,saved run,wk-selected.json
+WK222602:bpf_struct_ops_map_seq_show_elem,closure_complete,0,saved run,wk-selected.json
+WK222602:bpf_struct_ops_map_seq_show_elem,frozen_CORE_member,0,saved membership,CORE-132432.csv
+WK222602:walk_zones_in_node,compiled,0,saved run,wk-selected.json
+WK222602:walk_zones_in_node,admitted,0,saved run,wk-selected.json
+WK222602:walk_zones_in_node,closure_complete,0,saved run,wk-selected.json
+WK222602:walk_zones_in_node,frozen_CORE_member,0,saved membership,CORE-132432.csv
+WK222602:sort_nonatomic,compiled,0,saved run,wk-selected.json
+WK222602:sort_nonatomic,admitted,0,saved run,wk-selected.json
+WK222602:sort_nonatomic,closure_complete,0,saved run,wk-selected.json
+WK222602:sort_nonatomic,frozen_CORE_member,0,saved membership,CORE-132432.csv
+WK222602:sort,compiled,0,saved run,wk-selected.json
+WK222602:sort,admitted,0,saved run,wk-selected.json
+WK222602:sort,closure_complete,0,saved run,wk-selected.json
+WK222602:sort,frozen_CORE_member,0,saved membership,CORE-132432.csv
+WK222602:sort_extable,compiled,1,saved run,wk-selected.json
+WK222602:sort_extable,admitted,0,saved run,wk-selected.json
+WK222602:sort_extable,closure_complete,0,saved run,wk-selected.json
+WK222602:sort_extable,frozen_CORE_member,0,saved membership,CORE-132432.csv
+APIC,known_targets,native_apic_mem_read|noop_apic_read,set remains open,hub-state.json
+APIC,unknown,unassociated_update_sites|unattributed_memory_writes,retained,hub-state.json
+clock,known_targets,acpi_pm_read|dummy_clock_read|jiffies_read|read_hpet|read_tsc,set remains open,hub-state.json
+clock,unknown,unattributed_memory_writes,retained,hub-state.json
+static-update:tracepoint_probe_unregister:302,known_key_count,310,open: key_memory_flow,hub-state.json
+static-update:tracepoint_update_call:26,known_key_count,310,open: key_memory_flow,hub-state.json
+static-update:tracepoint_update_call:26,known_key_count,310,open: key_memory_flow,hub-state.json
+static-update:tracepoint_update_call:26,known_key_count,310,open: key_memory_flow,hub-state.json
+static-update:tracepoint_update_call:26,known_key_count,310,open: key_memory_flow,hub-state.json
+static-update:tracepoint_update_call:26,known_key_count,310,open: key_memory_flow,hub-state.json
+static-update:bpf_dispatcher_change_prog:315,known_key_count,0,open: key_memory_flow,hub-state.json
+static-update:bpf_dispatcher_change_prog:324,known_key_count,0,open: key_memory_flow,hub-state.json
+APIC,blocked_compiled_closures,9314,overlapping saved rank,WK222602 summary.json.gz
+clock,blocked_compiled_closures,9310,overlapping saved rank,WK222602 summary.json.gz
+APIC,saved_CORE_roots,1485,WK132432 scope,PRIORITY.md / priority-132432.csv
+clock,saved_CORE_roots,1491,WK132432 scope,PRIORITY.md / priority-132432.csv
+WK222602,compiled,14198,saved run,hub-state.json
+WK222602,admitted,2958,saved run,hub-state.json
+WK222602,closure_complete,2737,saved run,hub-state.json
+host,local_record_controls,10,pass,checks.json / frozen-indirect-controls.log
+host,private_callback_controls,12,pass,checks.json / frozen-indirect-controls.log
+host,private_selector_controls,2,pass,checks.json / frozen-indirect-controls.log
+host,literal_switch_controls,8,pass,checks.json / frozen-indirect-controls.log
+host,frozen_plugin_build,captured relative source tree,pass,checks.json
+host,frozen_static_suite,captured relative source tree,pass,checks.json
+host,frozen_indirect_suite,captured relative source tree,pass,checks.json
+acceptance,WK,not run by SC,pending,checks.json
+acceptance,KVM_differential,not executed,pending,checks.json

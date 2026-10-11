@@ -271,9 +271,13 @@ every matching storage alternative constrains the span. Exact code slots and
 unknown callback writes retain those alternatives. Call discovery still
 requires the complete source graph and actual BTF prototype.
 
-Private helpers receiving a fixed local callback record are inlined before
-actual-callback specialization. Every identified callback store must match its
-slot's BTF prototype. LLVM store forwarding, scalar promotion and constant
+Private helpers receiving a fixed local callback record are inlined only when
+its identified callback stores have complete actual value flows and match
+their slots' BTF prototypes. A formal callback type alone does not close its
+values. Constant callback specialization also follows typed stores into local
+records, preserving actual pointers. After substitution, record consumers are
+revisited with fresh source analysis; a caller/helper pair is expanded once
+across those rounds. LLVM store forwarding, scalar promotion and constant
 control folding expose the supplied callbacks; only affected callers receive
 that cleanup. The original interfaces and open inputs remain available, and
 captures or writing callees keep their memory effects. This is ordinary source

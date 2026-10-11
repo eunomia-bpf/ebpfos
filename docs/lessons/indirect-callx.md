@@ -48,6 +48,17 @@ graphs. Callback record identity does not justify importing unrelated machine
 effects. Source assembly and callee obligations remain; compilation recovery,
 WK admission and KVM differential acceptance are pending.
 
+The [record-input repair](../../experiments/sc-static-calls/RECORD-INPUTS-20261011.md)
+retains `__sort_r` in open sorting wrappers. In the scoped full specialization
+comparison, each wrapper avoids twelve imported indirect calls while the
+known `groups_sort`/`sort_extable` source inputs retain their actual targets.
+A BTF-compatible formal stored into a callback record is still an open value;
+substitute a known actual first, then reconsider ordinary helper inlining.
+The first mutation control expected the old imported writer and failed; the
+corrected control checks the retained helper edge and its actual writer.
+The seven other selected failure graphs are unchanged. This repairs caller
+scope, not the helper's unresolved set; WK and KVM acceptance remain pending.
+
 The [local-record continuation](../../experiments/sc-static-calls/LOCAL-CALLBACK-RECORDS-20261010.md)
 found closed callback values hidden behind private helpers receiving a stack
 record. Inlining alone left eight indirect calls in `sort_extable`; forwarding
