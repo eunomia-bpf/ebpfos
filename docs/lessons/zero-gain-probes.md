@@ -19,6 +19,18 @@ objects; the report's initial count of 32 was corrected. Only
 
 ## What happened
 
+SC's [October 11 leading-array screen/CSV](../../experiments/sc-static-calls/CORE-RING-EFFECTS-20261011.md)
+mistook failed secondary write-span classification for a callback barrier.
+The real writer walk first excludes complete data spans. In the paired
+`decay_va_pool_node` query, the candidate repairs two secondary results but
+both stores already pass that earlier data test; all 36 data classifications
+agree. The candidate and its passing compiler boundaries are withdrawn.
+Four selected source bodies supply 121 diagnostic rows, not the complete
+image's producer/erased-storage ledger. Check the actual consumer's decision
+order before predicting a writer or admission delta. Raw
+`results/sc-core-ring-effects-20261011.tar.gz` retains the paired queries,
+withdrawn patch, failed baseline and passing candidate; no KVM or gain.
+
 V's [address-value ABI screen/CSV](../../experiments/v-verifier/ADDRESS-JOIN-ABI-20261011.md)
 finds no added PHI/select matches in 211 pointer formals from the 40 current
 original ABI failures. `init_header` retains three prepared numeric descriptors,

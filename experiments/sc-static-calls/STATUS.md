@@ -1,22 +1,24 @@
 # SC: whole-image call target sets
 
-Latest completed WK `115921`: **17,248 compiled / 2,975 own-body / 2,753
+Latest completed WK `145603`: **17,625 compiled / 2,978 own-body / 2,753
 closure-complete** out of 20,965. Its mixed compiler/image-context delta is
-+31 / +18 / +18 with no losses; no isolated SC credit. APIC read/write remain
-open, blocking **12,208 / 12,207** overlapping compiled closures; unresolved
-indirect target sets stop **2,189** bodies. The image has known unsafe
-qualified-global admissions; these are WK's named admission counts, with its
-[contract boundary limitations](../../docs/history/wk-runs/wk-20261011T115921Z-contract-boundary-readback.md).
-[WK analysis and CSV](../../docs/history/wk-runs/wk-20261011T115921Z.md).
++377 / +3 / +0 with no losses; no isolated SC credit. APIC read/write remain
+open, blocking **12,617 / 12,616** overlapping compiled closures; unresolved
+indirect target sets stop **2,189** bodies. The frozen loader lacks L1 field
+authority transport; the matching-library run is pending. These are WK's
+named admission counts, with its [library readback limitations](../../docs/history/wk-runs/wk-20261011T145603Z-loader-library-readback.md).
+[WK analysis and CSV](../../docs/history/wk-runs/wk-20261011T145603Z.md).
 
-The selected-area, selected-container, source-merge, finite-field pointee and frozen offset/callable-value changes postdate that compiler snapshot.
-Its own-body and closure delta, and separate KVM differential, remain pending.
+The selected-area, selected-container, source-merge, finite-field pointee and
+frozen offset/callable-value rules have no isolated admission or closure delta
+established by this mixed run. Separate KVM differentials remain pending.
 The latest completed table has no SC-owned admission regression.
 
 Rule ledger (rule → functions newly admitted → differential test):
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Bounded leading-array effect candidate withheld after paired applicability check | 0 claimed; [two secondary span repairs leave all 36 data classifications unchanged](CORE-RING-EFFECTS-20261011.md); no product change | Failed baseline/passing candidate compiler controls; four core source diagnostics; no KVM |
 | Retain uncertainty when possibly poison integer callback address bits are frozen | 0 claimed; [compiler correctness repair](FROZEN-CALL-VALUES-20261011.md), WK pending | Failed baseline and five repaired boundaries; static/indirect compiler suites; 41 scoped core store classifications unchanged; no KVM |
 | Require complete incoming storage effects on cyclic tree-pointer merges | 0; [scoped core readback](TREE-NATIVE-EFFECTS-20261011.md): `rb_erase` retains twelve unresolved stores, `rb_insert_color` none; no relaxation | All 75 canonical/prepared store classifications agree; LLVM verified, query leaves both bodies unchanged; no KVM |
 | Follow frozen finite offsets only when LLVM proves their operands defined | 0 claimed; [compiler correctness repair](FROZEN-FIELD-OFFSETS-20261011.md), earlier allocator recovery retained | Failed baseline and repaired compiler boundaries; canonical/prepared checks; no KVM |
