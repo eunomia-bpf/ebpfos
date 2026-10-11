@@ -46,3 +46,14 @@ startup/main_watcher_pid,2549854,startup-observation.json.gz
 startup/scope,"""detached host-build startup readback only, no completion or KVM claim""",startup-observation.json.gz
 startup/state,"""building""",startup-observation.json.gz
 startup/unchanged_current_guest_refresh,"{""kernel_build"": ""/workspaces/repository/.build/wk-typed-store-675d31bd1/image"", ""pin"": ""675d31bd142f281315f74a6dde133548b4b98e2c""}",startup-observation.json.gz
+retirement/scope,"""retired published committed source and Kbuild intermediates only; final queued image/configuration retained""",retirement.json.gz
+retirement/publication_commit,"""796e29b3a""",retirement.json.gz
+retirement/source_regular_files,93674,retirement.json.gz
+retirement/source_bytes,1586504001,retirement.json.gz
+retirement/image_intermediate_regular_files,4244,retirement.json.gz
+retirement/image_intermediate_bytes,589472479,retirement.json.gz
+retirement/image_intermediate_symlinks,2,retirement.json.gz
+retirement/retained_hashes,"{""/workspaces/repository/.build/wk-typed-store-600dcfda3/image/.config"": ""758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906"", ""/workspaces/repository/.build/wk-typed-store-600dcfda3/image/arch/x86/boot/bzImage"": ""3e7106b87a0341e82b5eaf130da02289e6e0d8d5d90fd382bc49da72617881b9"", ""/workspaces/repository/.build/wk-typed-store-600dcfda3/image/vmlinux"": ""4b11499dd8bc49aa095f942f3b05398016a89a26cdd09c4981c1e2b32425b64e""}",retirement.json.gz
+retirement/canonical_assets_copied,false,retirement.json.gz
+retirement/active_baseline_build_untouched,true,retirement.json.gz
+retirement/observed_unix,1791690990.851694,retirement.json.gz
