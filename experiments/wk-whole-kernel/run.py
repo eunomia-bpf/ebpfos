@@ -126,6 +126,14 @@ def packed(path, data):
     with gzip.open(path, 'wb', compresslevel=6) as stream: stream.write(data)
 
 
+def packed_rows(path, rows):
+    """Publish large per-function rows without retaining the encoded table."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(path, 'wb', compresslevel=6) as stream:
+        for row in rows:
+            stream.write((json.dumps(row, sort_keys=True)+'\n').encode())
+
+
 def invoke(argv, log, env=None, timeout=180, input_bytes=None):
     argv = list(map(str, argv))
     try:
@@ -1072,7 +1080,7 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
     verify_all(build, run, indices, rows, args.jobs, args.batch_size)
     original_names = {r['function'] for r in original}
     final = [r for r in rows.values() if r['function'] in original_names]
-    packed(run/'per-function.jsonl.gz', ''.join(json.dumps(r, sort_keys=True)+'\n' for r in sorted(final, key=lambda r:r['id'])).encode())
+    packed_rows(run/'per-function.jsonl.gz', sorted(final, key=lambda r:r['id']))
     from report import publish
     auxiliary = [r for r in rows.values() if r['function'] not in original_names]
     publish(run, final, inventory, args.limit, auxiliary)

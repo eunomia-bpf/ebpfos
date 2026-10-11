@@ -1,0 +1,19 @@
+scope,metric,value,unit,raw_source
+published table readback,admitted,2958,functions,result.json.gz
+published table readback,closure_complete,2737,functions,result.json.gz
+published table readback,compiled,14198,functions,result.json.gz
+published table readback,decoded_bytes,1471593930,bytes,result.json.gz
+published table readback,max_record_bytes,202171,bytes,result.json.gz
+published table readback,rows,20965,functions,result.json.gz
+streamed host publication control,rewrite_seconds,59.012930780649185,seconds,result.json.gz
+streamed host publication control,audit_seconds,5.446612521074712,seconds,result.json.gz
+streamed host publication control,peak_rss_kib,23932,KiB,result.json.gz
+streamed host publication control,source_compressed_bytes,307873123,bytes,result.json.gz
+streamed host publication control,output_compressed_bytes,308857012,bytes,result.json.gz
+streamed host publication control,source_decoded_sha256,d8648ef80ee2e8f007fb3568df72fbba99001b088e3f0d1b96b924fbcc288b78,observations,result.json.gz
+streamed host publication control,output_decoded_sha256,d8648ef80ee2e8f007fb3568df72fbba99001b088e3f0d1b96b924fbcc288b78,observations,result.json.gz
+streamed host publication control,byte_identical_decoded_table,True,observations,result.json.gz
+streamed host publication control,host_tests_passed,154,observations,result.json.gz
+streamed host publication control,independent_compile_calls,0,observations,result.json.gz
+streamed host publication control,preparation_calls,0,observations,result.json.gz
+streamed host publication control,kvm_calls,0,observations,result.json.gz
