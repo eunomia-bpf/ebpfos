@@ -1,0 +1,9 @@
+family,operation,policy,cases,held_chain,published_chain,retained_tail,back_poison,back_null,back_self,callback_while_held,callback_after_release,failures
+list,delete,retain_until_grace,8,1/2/-2,0/2/-2/-9,8,8,0,0,0,8,0
+list,delete,early_reset,8,1/1/1,0/2/-2/-9,0,0,0,8,0,8,0
+list,replace,retain_until_grace,8,1/2/-2,0/3/2/-2,8,8,0,0,0,8,0
+list,replace,early_reset,8,1/1/1,0/3/2/-2,0,0,0,8,0,8,0
+hlist,delete,retain_until_grace,8,1/2/-1,0/2/-1/-9,8,8,0,0,0,8,0
+hlist,delete,early_reset,8,1/-1/-1,0/2/-1/-9,0,0,8,0,0,8,0
+hlist,replace,retain_until_grace,8,1/2/-1,0/3/2/-1,8,8,0,0,0,8,0
+hlist,replace,early_reset,8,1/-1/-1,0/3/2/-1,0,0,8,0,0,8,0
