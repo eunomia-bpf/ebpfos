@@ -46,6 +46,11 @@ predicted from that overlapping rank. The frozen CORE list does not contain
 the two original callers or sorting helpers. APIC/clock remain first among
 the saved CORE fields, and retain their unresolved source effects.
 
+The [core registration span check](CORE-REGISTRATION-SPANS-20261010.md)
+retains unregistration's copy and terminator as unknown writes in canonical
+and prepared IR. Its allocation/index relation and the unavailable scheduler
+effects remain prerequisites; no compiler change or admission gain is claimed.
+
 Raw: `results/sc-code-dependencies-20261010.tar.gz` (`priority.json`,
 `rank_saved.py`), reading WK `132432` in place and
 [CORE-132432.csv](../m2-busybox-set/CORE-132432.csv). Earlier

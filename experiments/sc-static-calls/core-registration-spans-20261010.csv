@@ -1,0 +1,89 @@
+scope,function_or_field,instruction,width_or_count,scoped,data,source,detail
+spans,tracepoint_probe_unregister,183,24,False,False,tracepoint_probe_unregister:instruction:182,[]
+spans,tracepoint_probe_unregister,196,8,False,False,tracepoint_probe_unregister:instruction:195,[]
+spans,tracepoint_probe_unregister,209,8,True,False,tracepoint_probe_unregister:instruction:199,"[{""member"":0,""record"":56706}]"
+spans,tracepoint_probe_unregister,241,8,True,True,tracepoint_probe_unregister:instruction:55,[]
+spans,tracepoint_probe_unregister,286,4,True,True,tracepoint_probe_unregister:instruction:265,[]
+spans,tracepoint_probe_unregister,305,8,True,True,tracepoint_probe_unregister:instruction:55,[]
+spans,tracepoint_probe_unregister,316,8,True,True,@tp_transition_snapshot,[]
+spans,tracepoint_probe_unregister,319,8,True,True,"getelementptr inbounds ([2 x %struct.tp_transition_snapshot], ptr @tp_transition_snapshot, i64 0, i64 0, i32 1)",[]
+spans,tracepoint_probe_unregister,320,1,True,True,"getelementptr inbounds ([2 x %struct.tp_transition_snapshot], ptr @tp_transition_snapshot, i64 0, i64 0, i32 2)",[]
+spans,tracepoint_probe_unregister,333,8,True,True,"getelementptr inbounds ([2 x %struct.tp_transition_snapshot], ptr @tp_transition_snapshot, i64 0, i64 1)",[]
+spans,tracepoint_probe_unregister,336,8,True,True,"getelementptr inbounds ([2 x %struct.tp_transition_snapshot], ptr @tp_transition_snapshot, i64 0, i64 1, i32 1)",[]
+spans,tracepoint_probe_unregister,337,1,True,True,"getelementptr inbounds ([2 x %struct.tp_transition_snapshot], ptr @tp_transition_snapshot, i64 0, i64 1, i32 2)",[]
+spans,tracepoint_probe_unregister,354,8,True,True,"getelementptr inbounds ([2 x %struct.tp_transition_snapshot], ptr @tp_transition_snapshot, i64 0, i64 1)",[]
+spans,tracepoint_probe_unregister,357,8,True,True,"getelementptr inbounds ([2 x %struct.tp_transition_snapshot], ptr @tp_transition_snapshot, i64 0, i64 1, i32 1)",[]
+spans,tracepoint_probe_unregister,358,1,True,True,"getelementptr inbounds ([2 x %struct.tp_transition_snapshot], ptr @tp_transition_snapshot, i64 0, i64 1, i32 2)",[]
+spans,tracepoint_probe_unregister,384,8,True,False,tracepoint_probe_unregister:instruction:383,"[{""member"":1,""record"":35487}]"
+spans,tracepoint_probe_unregister,395,8,True,False,tracepoint_probe_unregister:instruction:394,"[{""member"":1,""record"":35487}]"
+spans,tracepoint_add_func,122,24,True,False,tracepoint_add_func:instruction:116,"[{""member"":0,""record"":56706}]"
+spans,tracepoint_add_func,124,8,True,False,tracepoint_add_func:instruction:123,"[{""member"":0,""record"":56706}]"
+spans,tracepoint_add_func,164,24,False,False,tracepoint_add_func:instruction:163,[]
+spans,tracepoint_add_func,192,24,False,False,tracepoint_add_func:instruction:191,[]
+spans,tracepoint_add_func,194,8,False,False,tracepoint_add_func:instruction:193,[]
+spans,tracepoint_add_func,235,8,True,True,tracepoint_add_func:instruction:26,[]
+spans,tracepoint_add_func,257,4,True,True,tracepoint_add_func:instruction:236,[]
+spans,tracepoint_add_func,265,8,True,True,tracepoint_add_func:instruction:26,[]
+spans,tracepoint_add_func,282,8,True,True,"getelementptr inbounds ([2 x %struct.tp_transition_snapshot], ptr @tp_transition_snapshot, i64 0, i64 1)",[]
+spans,tracepoint_add_func,285,8,True,True,"getelementptr inbounds ([2 x %struct.tp_transition_snapshot], ptr @tp_transition_snapshot, i64 0, i64 1, i32 1)",[]
+spans,tracepoint_add_func,286,1,True,True,"getelementptr inbounds ([2 x %struct.tp_transition_snapshot], ptr @tp_transition_snapshot, i64 0, i64 1, i32 2)",[]
+spans,tracepoint_add_func,312,8,True,False,tracepoint_add_func:instruction:311,"[{""member"":1,""record"":35487}]"
+spans,tracepoint_add_func,323,8,True,False,tracepoint_add_func:instruction:322,"[{""member"":1,""record"":35487}]"
+prepared-spans,tracepoint_probe_unregister,183,24,False,False,tracepoint_probe_unregister:instruction:182,[]
+prepared-spans,tracepoint_probe_unregister,196,8,False,False,tracepoint_probe_unregister:instruction:195,[]
+prepared-spans,tracepoint_probe_unregister,209,8,True,False,tracepoint_probe_unregister:instruction:199,"[{""member"":0,""record"":56706}]"
+prepared-spans,tracepoint_probe_unregister,241,8,True,True,tracepoint_probe_unregister:instruction:55,[]
+prepared-spans,tracepoint_probe_unregister,286,4,True,True,tracepoint_probe_unregister:instruction:265,[]
+prepared-spans,tracepoint_probe_unregister,305,8,True,True,tracepoint_probe_unregister:instruction:55,[]
+prepared-spans,tracepoint_probe_unregister,316,8,True,True,@tp_transition_snapshot,[]
+prepared-spans,tracepoint_probe_unregister,319,8,True,True,"getelementptr inbounds ([2 x %struct.tp_transition_snapshot], ptr @tp_transition_snapshot, i64 0, i64 0, i32 1)",[]
+prepared-spans,tracepoint_probe_unregister,320,1,True,True,"getelementptr inbounds ([2 x %struct.tp_transition_snapshot], ptr @tp_transition_snapshot, i64 0, i64 0, i32 2)",[]
+prepared-spans,tracepoint_probe_unregister,333,8,True,True,"getelementptr inbounds ([2 x %struct.tp_transition_snapshot], ptr @tp_transition_snapshot, i64 0, i64 1)",[]
+prepared-spans,tracepoint_probe_unregister,336,8,True,True,"getelementptr inbounds ([2 x %struct.tp_transition_snapshot], ptr @tp_transition_snapshot, i64 0, i64 1, i32 1)",[]
+prepared-spans,tracepoint_probe_unregister,337,1,True,True,"getelementptr inbounds ([2 x %struct.tp_transition_snapshot], ptr @tp_transition_snapshot, i64 0, i64 1, i32 2)",[]
+prepared-spans,tracepoint_probe_unregister,354,8,True,True,"getelementptr inbounds ([2 x %struct.tp_transition_snapshot], ptr @tp_transition_snapshot, i64 0, i64 1)",[]
+prepared-spans,tracepoint_probe_unregister,357,8,True,True,"getelementptr inbounds ([2 x %struct.tp_transition_snapshot], ptr @tp_transition_snapshot, i64 0, i64 1, i32 1)",[]
+prepared-spans,tracepoint_probe_unregister,358,1,True,True,"getelementptr inbounds ([2 x %struct.tp_transition_snapshot], ptr @tp_transition_snapshot, i64 0, i64 1, i32 2)",[]
+prepared-spans,tracepoint_probe_unregister,384,8,True,False,tracepoint_probe_unregister:instruction:383,"[{""member"":1,""record"":35487}]"
+prepared-spans,tracepoint_probe_unregister,395,8,True,False,tracepoint_probe_unregister:instruction:394,"[{""member"":1,""record"":35487}]"
+prepared-spans,tracepoint_add_func,127,1,False,False,tracepoint_add_func:instruction:126,[]
+prepared-spans,tracepoint_add_func,132,8,True,False,tracepoint_add_func:instruction:131,"[{""member"":0,""record"":56706}]"
+prepared-spans,tracepoint_add_func,172,24,False,False,tracepoint_add_func:instruction:171,[]
+prepared-spans,tracepoint_add_func,205,1,False,False,tracepoint_add_func:instruction:204,[]
+prepared-spans,tracepoint_add_func,210,8,False,False,tracepoint_add_func:instruction:209,[]
+prepared-spans,tracepoint_add_func,251,8,True,True,tracepoint_add_func:instruction:26,[]
+prepared-spans,tracepoint_add_func,273,4,True,True,tracepoint_add_func:instruction:252,[]
+prepared-spans,tracepoint_add_func,281,8,True,True,tracepoint_add_func:instruction:26,[]
+prepared-spans,tracepoint_add_func,298,8,True,True,"getelementptr inbounds ([2 x %struct.tp_transition_snapshot], ptr @tp_transition_snapshot, i64 0, i64 1)",[]
+prepared-spans,tracepoint_add_func,301,8,True,True,"getelementptr inbounds ([2 x %struct.tp_transition_snapshot], ptr @tp_transition_snapshot, i64 0, i64 1, i32 1)",[]
+prepared-spans,tracepoint_add_func,302,1,True,True,"getelementptr inbounds ([2 x %struct.tp_transition_snapshot], ptr @tp_transition_snapshot, i64 0, i64 1, i32 2)",[]
+prepared-spans,tracepoint_add_func,328,8,True,False,tracepoint_add_func:instruction:327,"[{""member"":1,""record"":35487}]"
+prepared-spans,tracepoint_add_func,339,8,True,False,tracepoint_add_func:instruction:338,"[{""member"":1,""record"":35487}]"
+WK162136,__schedule,251,,False,,__schedule:instruction:186,unmapped_code_residence
+WK162136,__schedule,271,,False,,__schedule:instruction:270,unmapped_code_residence
+WK162136,__schedule,497,,False,,__schedule:instruction:463,unmapped_code_residence
+WK162136,__schedule,570,,False,,__schedule:instruction:569,unmapped_code_residence
+WK162136,__schedule,591,,False,,__schedule:instruction:590,unmapped_code_residence
+WK162136,__schedule,603,,False,,__schedule:instruction:574,unmapped_code_residence
+WK162136,__schedule,613,,False,,__schedule:instruction:574,unmapped_code_residence
+WK162136,__schedule,625,,False,,@__switch_to_asm,opaque_call_memory_effect
+WK162136,tracepoint_probe_unregister,183,,False,,tracepoint_probe_unregister:instruction:182,memory_intrinsic
+WK162136,tracepoint_probe_unregister,196,,False,,tracepoint_probe_unregister:instruction:195,unmapped_code_residence
+WK162136,__schedule,304,,False,,__schedule:instruction:303,opaque_indirect_memory_effect
+WK162136,__schedule,386,,False,,__schedule:instruction:385,opaque_indirect_memory_effect
+WK162136,struct clocksource.read,,5,False,,acpi_pm_read;dummy_clock_read;jiffies_read;read_hpet;read_tsc,unattributed_memory_writes
+WK162136,__SCK__apic_call_read,,2,False,,native_apic_mem_read;noop_apic_read,unassociated_update_sites;unattributed_memory_writes
+WK162136 compiled graph,APIC compiled closures,,9146,,,,overlapping sets; not expected admissions
+WK162136 compiled graph,clock compiled closures,,9142,,,,overlapping sets; not expected admissions
+M2 saved WK132432 source graph,clock CORE roots,,1491,,,,overlapping sets; not expected admissions
+M2 saved WK132432 source graph,clock image roots,,14389,,,,overlapping sets; not expected admissions
+M2 saved WK132432 source graph,APIC CORE roots,,1485,,,,overlapping sets; not expected admissions
+M2 saved WK132432 source graph,APIC image roots,,14368,,,,overlapping sets; not expected admissions
+WK162136 unassociated updates,tracepoint_probe_unregister,302,310,False,,tracepoint_probe_unregister:instruction:293,key_memory_flow
+WK162136 unassociated updates,tracepoint_update_call,26,310,False,,tracepoint_update_call:instruction:6,key_memory_flow
+WK162136 unassociated updates,tracepoint_update_call,26,310,False,,tracepoint_update_call:instruction:6,key_memory_flow
+WK162136 unassociated updates,tracepoint_update_call,26,310,False,,tracepoint_update_call:instruction:6,key_memory_flow
+WK162136 unassociated updates,tracepoint_update_call,26,310,False,,tracepoint_update_call:instruction:6,key_memory_flow
+WK162136 unassociated updates,tracepoint_update_call,26,310,False,,tracepoint_update_call:instruction:6,key_memory_flow
+WK162136 unassociated updates,bpf_dispatcher_change_prog,315,0,False,,bpf_dispatcher_change_prog:instruction:312,key_memory_flow
+WK162136 unassociated updates,bpf_dispatcher_change_prog,324,0,False,,bpf_dispatcher_change_prog:instruction:321,key_memory_flow

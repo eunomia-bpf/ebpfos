@@ -16,6 +16,15 @@ The earlier [2026-10-03–04 I archive](../history/toolchain-before-end-state/or
 
 Inference: source-byte availability was conflated with target-set closure. A trampoline’s initial jump cannot encode future registered callbacks.
 
+The [core registration span check](../../experiments/sc-static-calls/CORE-REGISTRATION-SPANS-20261010.md)
+retains the 24-byte probe copy and eight-byte terminator in unregistration as
+unresolved writes. Allocation size uses one counting loop; the output index
+uses a separate filtering loop. An allocator attribute or NULL guard alone
+does not prove their relation. Two scoped LLVM queries agree with completed
+WK's two source-writer rows; they reconstruct neither other private callers
+nor the whole-image effect graph. APIC/clock still require the unavailable
+scheduler effects and unresolved updates. No compiler or KVM gain is claimed.
+
 ## Options and trade-offs
 
 Compiling eight-byte stubs is cheap but preserves only the current target and obscures type/update semantics. Treating every prototype-compatible function as a target is conservative but can explode closure size and include impossible edges. Binding analysis over definitions, updates and registrations takes effort, preserves Linux’s mutable-call behavior, and allows direct calls for single targets. It fits P5/P6 and still requires every actual target to be stock-verified.
