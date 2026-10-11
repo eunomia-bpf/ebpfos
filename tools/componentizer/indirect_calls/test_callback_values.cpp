@@ -396,6 +396,81 @@ static void checkKoperationLookupControls() {
       {"function",function},{"memory",memory},{"readonly",readonly},{"pass",true}})<<'\n';
   }
 }
+static void checkCpuSelectionControls(const char *path,const char *btf) {
+  for(StringRef mode:{"record","scalar","data-store","callback-store","callback-load","wrong-layout",
+      "missing-tag","malformed-tag","wrong-helper","bundle","argument","wrong-section","extra-input"}) {
+    LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(path,diagnostic,context);
+    assert(module);auto *symbol=module->getNamedGlobal(mode=="scalar" ? "cpu_scalar" : "cpu_methods");
+    assert(symbol);symbol->setInitializer(nullptr);symbol->setLinkage(GlobalValue::ExternalLinkage);
+    symbol->setSection(mode=="wrong-section" ? ".data" : ".ksyms");
+    if(mode!="missing-tag")symbol->setMetadata("ebpfos.percpu.symbol",MDNode::get(context,
+      mode=="malformed-tag" ? ArrayRef<Metadata *>{} : ArrayRef<Metadata *>{
+        ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),123)),
+        ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),456))}));
+    if(mode=="wrong-layout") {
+      auto *bad=new GlobalVariable(*module,Type::getInt64Ty(context),false,GlobalValue::ExternalLinkage,
+        nullptr,"changed_layout");bad->setSection(".ksyms");bad->copyMetadata(symbol,0);
+      symbol->setName("original_cpu_methods");bad->setName("cpu_methods");symbol=bad;
+    }
+    auto *owner=Function::Create(FunctionType::get(Type::getVoidTy(context),
+      {PointerType::getUnqual(context)},false),GlobalValue::ExternalLinkage,"cpu_selection_control",*module);
+    IRBuilder<> builder(BasicBlock::Create(context,"entry",owner));
+    SmallVector<Value *,2> arguments{mode=="argument" ? owner->getArg(0) : static_cast<Value *>(symbol)};
+    if(mode=="extra-input")arguments.push_back(owner->getArg(0));
+    SmallVector<Type *,2> parameters(arguments.size(),builder.getPtrTy());
+    auto *number=ConstantExpr::getIntToPtr(builder.getInt64(mode=="wrong-helper" ? 153 : 154),builder.getPtrTy());
+    SmallVector<OperandBundleDef,1> bundles;
+    if(mode=="bundle")bundles.emplace_back("deopt",std::vector<Value *>{builder.getInt32(0)});
+    auto *call=builder.CreateCall(FunctionType::get(builder.getPtrTy(),parameters,false),number,arguments,bundles);
+    StoreInst *store=nullptr;CallInst *callback=nullptr;
+    if(mode=="data-store")store=builder.CreateStore(builder.getInt64(7),call);
+    if(mode=="callback-store")store=builder.CreateStore(module->getFunction("target_xor"),
+      builder.CreateGEP(builder.getInt8Ty(),call,builder.getInt64(8)));
+    if(mode=="callback-load")callback=builder.CreateCall(module->getFunction("target_add")->getFunctionType(),
+      builder.CreateLoad(builder.getPtrTy(),builder.CreateGEP(builder.getInt8Ty(),call,builder.getInt64(8))),
+      {builder.getInt64(0)});
+    builder.CreateRetVoid();assert(!verifyModule(*module,&errs()));
+    bool selected=mode=="record" || mode=="scalar" || mode=="data-store" ||
+      mode=="callback-store" || mode=="callback-load" || mode=="wrong-layout";
+    assert(bool(ebpfos::cpuSelectionSource(*call))==selected);
+    Analysis source(*module,btf,false);
+    // A symbol metadata ID belongs to the descriptor image. Only the actual
+    // source VAR/physical layout supplies the source object identity.
+    unsigned native=source.objectType(symbol);assert(native);
+    assert(source.objectType(call)==(selected && mode!="wrong-layout" ? native : 0));
+    auto attributes=call->getAttributes();auto originalEffects=call->getMemoryEffects();
+    SmallVector<StringRef,64> before,after;context.getMDKindNames(before);
+    IndirectAnalysis effects(source);effects.discover();auto memory=effects.callEffects(call);
+    assert(memory.reads==!selected && memory.writes==!selected);
+    bool found=false;for(auto &site:effects.sites)found |= site.call==call;
+    assert(found==!selected);
+    bool writer=false;for(auto &row:effects.unattributedWrites)if(auto *object=row.getAsObject())
+      writer |= object->getString("function")=="cpu_selection_control" &&
+        object->getInteger("instruction")==int64_t(source.positions[call]);
+    assert(writer==!selected);
+    if(callback) {
+      bool retained=false;for(auto &site:effects.sites)if(site.call==callback)
+        retained=!site.closed && site.unknown.count("unmapped_object_initializer");
+      assert(retained);
+      auto field=*effects.sites.back().fields.begin();
+      assert(!effects.effects.at({field,module->getNamedGlobal("cpu_methods_known")}).unknown.count("unmapped_object_initializer"));
+    }
+    if(mode=="callback-store") {
+      auto field=source.addressField(store->getPointerOperand());
+      auto *record=source.btf.type(field.first);assert(record);
+      bool recorded=false;for(unsigned index=0;index<btf_vlen(record);++index)
+        if(btf_member_bit_offset(record,index)/8==unsigned(field.second))
+          recorded=effects.info({field.first,index}).targets.count(module->getFunction("target_xor"));
+      assert(recorded);
+    }
+    context.getMDKindNames(after);assert(before==after);
+    assert(call->getAttributes()==attributes && call->getMemoryEffects()==originalEffects);
+    assert(!verifyModule(*module,&errs()));
+    outs()<<json::Value(json::Object{{"kind","cpu_selection_control"},{"mode",mode},
+      {"selected",selected},{"source_type",source.objectType(call)},{"unresolved_call",found},
+      {"unknown_writer",writer},{"pass",true}})<<'\n';
+  }
+}
 int main(int argc,char **argv) {
   if(argc!=8)return 2;
   LLVMContext context;SMDiagnostic diagnostic;
@@ -410,6 +485,7 @@ int main(int argc,char **argv) {
   checkLoweredMemoryControls(argv[6],argv[7]);
   checkReadOnlyKoperationControls(argv[6],argv[7]);
   checkKoperationLookupControls();
+  checkCpuSelectionControls(argv[6],argv[7]);
   auto *flow=source->getFunction("singleton_flow");if(!flow)return 2;
   unsigned sourceLoads=0;
   for(auto &instruction:instructions(flow))if(auto *call=dyn_cast<CallBase>(&instruction))

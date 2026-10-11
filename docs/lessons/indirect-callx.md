@@ -142,3 +142,23 @@ false callback writes. These operations still return raw bits and grant no
 memory capability. Other effects keep APIC/clock open; admission and KVM
 differential acceptance remain pending. The first metadata lookup failure is
 retained in the existing [metadata-kind lesson](binding-lookup-interned-metadata-kind.md).
+
+### A per-CPU selector is an immediate helper, 2026-10-11
+
+The [scheduler source pair](../../experiments/sc-static-calls/CPU-SELECTION-20261011.md)
+finds three newly lowered `this_cpu_ptr` calls classified as callback calls
+and unknown writers. The call-target analysis and WK inventory now share the
+producer's exact helper/symbol recognition. Source BTF VAR membership and
+physical layout recover the original object; the producer's descriptor-image
+IDs cannot be used to index canonical source BTF. Callback stores through that
+object remain producers, while mismatched layouts give no source type. The
+producer exposes the template as a declaration: missing callback initializer
+values must remain unknown source records. They keep the whole field set open
+without contaminating the summaries of separately initialized objects. The
+actual helper and its stock pointer checks remain. Thirteen added compiler
+controls pass; other writers keep APIC/clock open, and WK/KVM acceptance is
+pending. Raw: `results/sc-percpu-selection-20261011.tar.gz`.
+The first control added an initializer to an existing nominal callback type;
+its existing target-set assertion correctly detected the additional stored
+function. A separate nominal control type preserves those earlier inputs and
+their assertions. The failed suite and both fixture versions are retained.

@@ -54,3 +54,14 @@ Complete encoded lines recover both verifier members in
 `authority-fix-verifier-jit-clean.tar.gz`; original serial/corrupt decoding
 remain. [Analysis and verdict CSV](../../experiments/u-imports/percpu-symbols-20261011.md).
 No store or extra guest is executed to repair transport.
+
+## Host compiler-control recurrence, 2026-10-11
+
+SC's combined suite log splits the buffered JSON `callback-store` record
+with an LLVM lowering diagnostic (`initial-indirect_calls-suite.log`, lines 239–240).
+The same compiled host control is rerun with separate stdout/stderr, yielding
+all twelve intact selector records and success. The original mixed log stays
+retained; no guest is run and no missing record is synthesized.
+[Analysis/CSV](../../experiments/sc-static-calls/CPU-SELECTION-20261011.md), raw
+`results/sc-percpu-selection-20261011.tar.gz` (`callback-controls.jsonl`,
+`callback-controls.log`, exact command).

@@ -8,6 +8,7 @@
 #include "../component_link/register_results.h"
 #include "../static_calls/binding.h"
 #include "../idioms/percpu_sources.h"
+#include "../idioms/percpu_selection.h"
 #include "../idioms/address_value_arguments.h"
 #include "../idioms/scalar_index_arguments.h"
 #include "../idioms/scalar_source_bits.h"
@@ -273,7 +274,7 @@ int main(int argc, char **argv) {
       if (c->isInlineAsm()) { ++assembly; continue; }
       auto *f = dyn_cast<Function>(c->getCalledOperand()->stripPointerCastsAndAliases());
       if (f && !f->isIntrinsic()) calls.insert(f->getName().str());
-      else if (!f) ++indirect;
+      else if (!f && !ebpfos::cpuSelectionSource(*c)) ++indirect;
       if (auto *binding = c->getMetadata("ebpfos.binding")) {
         for (auto *target : ebpfos::bindingTargets(*binding)) calls.insert(target->getName().str());
         if (!ebpfos::bindingComplete(*binding)) ++indirect;

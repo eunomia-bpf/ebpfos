@@ -320,3 +320,15 @@ Instruction fact readers inspect only metadata attached to the instruction.
 Absent function-ID, memory or read-only tags do not register new LLVM metadata
 kinds, even when unrelated source tags are present. Discovery preserves those
 module bytes as well as the instruction effects.
+
+The original-symbol per-CPU producer's immediate `this_cpu_ptr` call selects
+an instance; it does not read or write callback fields. Discovery and WK's
+call inventory recognize that same helper form. Source object recovery checks
+the actual source BTF VAR, per-CPU storage membership and complete physical
+layout; descriptor-image metadata IDs are not source-image type IDs. Field
+accesses through the selected pointer retain their normal span and callback
+producer checks. This changes neither the helper invocation nor its verifier
+contract, LLVM memory attributes or pointer permissions.
+Exposed templates with unavailable callback initializers retain unknown
+initializer source records. The whole field set remains open; object summaries
+continue to filter records by the actual source object.

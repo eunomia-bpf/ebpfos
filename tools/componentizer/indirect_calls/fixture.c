@@ -125,6 +125,11 @@ struct changing_links { struct method_links *next; struct changing_links *previo
 struct method_links link_seed;
 struct changing_links changing_seed;
 struct linked_methods linked_object={0,target_add,{0,0}};
+/* Source identities for the compiler's per-CPU selection controls. */
+struct cpu_method_storage { long flags; long (*run)(long); struct method_links links; };
+struct cpu_method_storage cpu_methods __attribute__((section(".data..percpu"),used))={0,target_xor,{0,0}};
+struct cpu_method_storage cpu_methods_known={0,target_add,{0,0}};
+long cpu_scalar __attribute__((section(".data..percpu"),used));
 struct linked_methods *linked_pointer=&linked_object;
 struct other_linked_methods { long flags; long (*run)(long); struct method_links links; };
 struct other_linked_methods other_linked_object={0,target_xor,{0,0}};

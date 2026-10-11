@@ -85,6 +85,12 @@ preserves all 629 call effects and adds no unused metadata kind; 61 callback
 controls pass. No target set closes or admission gain is predicted. APIC
 read/write and clock retain their leading WK ranks and unresolved producers.
 
+The [per-CPU selector repair](CPU-SELECTION-20261011.md) preserves original
+storage identity and excludes three immediate helper selections from callback
+calls/writes in two CORE scheduler functions. Other callback calls and writers
+remain unresolved; APIC/clock stay open. WK's next matching-image run owns the
+admission and closure delta; no gain is claimed from host checks.
+
 Raw: `results/sc-code-dependencies-20261010.tar.gz` (`priority.json`,
 `rank_saved.py`), reading WK `132432` in place and
 [CORE-132432.csv](../m2-busybox-set/CORE-132432.csv). Earlier

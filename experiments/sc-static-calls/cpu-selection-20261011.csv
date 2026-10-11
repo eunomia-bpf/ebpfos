@@ -1,0 +1,48 @@
+kind,subject,before,after,detail
+pair,unknown writer records,13,10,two CORE scheduler bodies; queued descriptor image; host LLVM only
+pair,scoped writes,0,0,other writers unchanged; opaque writes retained
+pair,remaining callback calls,9,9,selectors excluded; other calls remain unresolved
+source_type,__schedule:538,before,0,callback_reads=True;callback_writes=True
+body,__schedule,before,682,assembly=22;raw LLVM indirect=8; unchanged body
+source_type,finish_task_switch:5,before,0,callback_reads=True;callback_writes=True
+source_type,finish_task_switch:100,before,0,callback_reads=True;callback_writes=True
+body,finish_task_switch,before,199,assembly=9;raw LLVM indirect=4; unchanged body
+source_type,__schedule:538,after,8694,callback_reads=False;callback_writes=False
+body,__schedule,after,682,assembly=22;raw LLVM indirect=8; unchanged body
+source_type,finish_task_switch:5,after,51782,callback_reads=False;callback_writes=False
+source_type,finish_task_switch:100,after,8694,callback_reads=False;callback_writes=False
+body,finish_task_switch,after,199,assembly=9;raw LLVM indirect=4; unchanged body
+removed_writer,__schedule:538,opaque_indirect_memory_effect,excluded,immediate this_cpu_ptr selection
+removed_writer,finish_task_switch:5,opaque_indirect_memory_effect,excluded,immediate this_cpu_ptr selection
+removed_writer,finish_task_switch:100,opaque_indirect_memory_effect,excluded,immediate this_cpu_ptr selection
+control,record,,True,"{""selected"": true, ""source_type"": 116, ""unknown_writer"": false, ""unresolved_call"": false}"
+control,scalar,,True,"{""selected"": true, ""source_type"": 1, ""unknown_writer"": false, ""unresolved_call"": false}"
+control,data-store,,True,"{""selected"": true, ""source_type"": 116, ""unknown_writer"": false, ""unresolved_call"": false}"
+control,callback-store,,True,"{""selected"": true, ""source_type"": 116, ""unknown_writer"": false, ""unresolved_call"": false}"
+control,callback-load,,True,"{""selected"": true, ""source_type"": 116, ""unknown_writer"": false, ""unresolved_call"": false}"
+control,wrong-layout,,True,"{""selected"": true, ""source_type"": 0, ""unknown_writer"": false, ""unresolved_call"": false}"
+control,missing-tag,,True,"{""selected"": false, ""source_type"": 0, ""unknown_writer"": true, ""unresolved_call"": true}"
+control,malformed-tag,,True,"{""selected"": false, ""source_type"": 0, ""unknown_writer"": true, ""unresolved_call"": true}"
+control,wrong-helper,,True,"{""selected"": false, ""source_type"": 0, ""unknown_writer"": true, ""unresolved_call"": true}"
+control,bundle,,True,"{""selected"": false, ""source_type"": 0, ""unknown_writer"": true, ""unresolved_call"": true}"
+control,argument,,True,"{""selected"": false, ""source_type"": 0, ""unknown_writer"": true, ""unresolved_call"": true}"
+control,wrong-section,,True,"{""selected"": false, ""source_type"": 0, ""unknown_writer"": true, ""unresolved_call"": true}"
+control,extra-input,,True,"{""selected"": false, ""source_type"": 0, ""unknown_writer"": true, ""unresolved_call"": true}"
+control,all callback controls,,74,all existing and added assertions pass
+suite,static_calls,,pass,static_calls-suite.log; final frozen sources
+suite,indirect_calls,,pass,indirect_calls-suite.log; final frozen sources
+compile,WK inventory compiler,,pass,inventory-build.log; compile check only
+verification,two scoped modules,,pass,before.jsonl and after.jsonl; no whole-image compilation
+WK002309,__schedule,False,False,closure_complete=False; types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+WK002309,finish_task_switch,False,False,closure_complete=False; types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+WK002309_rank,__ebpfos_bound_apic_call_read,,9314,overlapping compiled-closure roots; unavailable body or binding
+WK002309_rank,__ebpfos_bound_apic_call_write,,9313,overlapping compiled-closure roots; unavailable body or binding
+WK002309_rank,ktime_get_with_offset,,9310,overlapping compiled-closure roots; not compiled
+WK002309_headline,compiled,,14198,last completed WK; no SC rule attribution
+WK002309_headline,own-body admitted,,2958,last completed WK; no SC rule attribution
+WK002309_headline,closure-complete,,2737,last completed WK; no SC rule attribution
+WK002309_headline,original image functions,,20965,last completed WK; no SC rule attribution
+input,/workspaces/repository/.build/wk-typed-store-675d31bd1/image/vmlinux,67388672,42b287d3c709204e098917ee9e44307d306a5de7782aad97e92ab68245f5f99b,referenced in place; never copied
+input,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2573062,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,referenced in place; never copied
+source_pair,frozen paths,646,6,six owned C++/test input differences; all other captured dependencies identical
+scope,KVM differential and next WK delta,,pending,no guest load or execution in this SC step

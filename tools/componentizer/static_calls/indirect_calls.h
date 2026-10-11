@@ -610,6 +610,9 @@ struct IndirectAnalysis {
     return result;
   }
   ebpfos::AssemblyMemoryEffects callEffects(CallBase *call) {
+    // This helper selects a per-CPU instance; it does not load or store its
+    // fields. Keep the invocation and ordinary LLVM effects unchanged.
+    if(ebpfos::cpuSelectionSource(*call))return {false,false,{}};
     // These intrinsics operate on named registers, not addressable callback
     // storage. LLVM's conservative memory attributes also keep their order
     // relative to other state changes. Retain those attributes and the call;
@@ -2026,6 +2029,7 @@ struct IndirectAnalysis {
         if(auto exact=a.constantAddress(address,context);exact.first)return exact.first;
     address=address->stripPointerCastsAndAliases();
     if(auto *global=dyn_cast<GlobalVariable>(address))return global;
+    if(auto cpu=a.currentCpuSource(address))return cpu->object;
     if(auto *arg=dyn_cast<Argument>(address)) {
       if(auto *actual=context ? a.actualArgument(context->call,arg) : nullptr)
         return sourceObject(actual,context->parent,depth+1);
@@ -2083,7 +2087,7 @@ struct IndirectAnalysis {
     return a.effectFlow(v,context,&loads);
   }
   Flow sourceEffects(Source &source) {
-    if(!source.instruction)return sourceFlow(source.value);
+    if(!source.instruction)return sourceValues(source,nullptr,nullptr);
     Flow out;std::set<Function *> path;unsigned count=0;
     a.contexts(source.instruction->getFunction(),path,count,[&](const Analysis::CallContext *context) {
       auto values=sourceValues(source,nullptr,context);
@@ -2103,6 +2107,9 @@ struct IndirectAnalysis {
       row["kind"]=source.copied.first ? "memory_transfer" :
         isa_and_nonnull<MemSetInst>(source.instruction) ? "memory_clear" :
         source.instruction ? "store" : "initializer";
+      if(!source.instruction && !source.value && !source.copied.first) {
+        row["kind"]="unavailable_initializer";row.erase("byte_offset");
+      }
       if(source.copied.first)row["source_field"]=json::Object{
         {"record",source.copied.first},{"member",source.copied.second},{"field",name(source.copied)}};
       if(source.destinationAddress)row["destination_address"]=a.operand(source.destinationAddress);
@@ -2123,6 +2130,9 @@ struct IndirectAnalysis {
   }
   Flow sourceValues(Source &source,std::set<Residence> *dependencies,
                     const Analysis::CallContext *context) {
+    if(!source.value && !source.copied.first) {
+      Flow out;out.unknown.insert("unmapped_object_initializer");return out;
+    }
     if(!source.copied.first)return sourceFlow(source.value,dependencies,context);
     Flow out;Residence input{source.copied,sourceObject(source.copyAddress,context)};
     if(dependencies)dependencies->insert(input);
@@ -2185,7 +2195,7 @@ struct IndirectAnalysis {
       auto &out=effects[node];auto &r=info(node.first);out.unknown=r.unknown;
       if(node.second) {
         bool initialized=false;
-        for(auto &source:r.sources)initialized |= !source.instruction && source.global==node.second;
+        for(auto &source:r.sources)initialized |= !source.instruction && source.value && source.global==node.second;
         if(!initialized)out.unknown.insert("unmapped_object_initializer");
       }
       for(auto &source:r.sources) {
@@ -2236,6 +2246,14 @@ struct IndirectAnalysis {
     }
   }
   void discover() {
+    for(auto &g:a.m.globals())if(ebpfos::cpuSelectionSymbol(g)) {
+      // The producer exposes this template as a symbol declaration. Its
+      // missing source initializer cannot disappear from a closed field set.
+      unsigned root=a.objectType(&g);auto bytes=root ? btf__resolve_size(a.btf.data,root) : -1;
+      std::set<Field> affected;
+      if(bytes>0 && codeSpanFields(root,0,bytes,affected))
+        for(auto field:affected)info(field).sources.push_back({nullptr,nullptr,&g,0});
+    }
     for(auto &g:a.m.globals())if(g.hasInitializer() && !g.getName().starts_with("llvm.")) {
       auto root=a.objectType(&g);
       if(root)initializer(g,g.getInitializer(),g.getValueType(),0,root);
@@ -2317,7 +2335,7 @@ struct IndirectAnalysis {
             unattributedWrites.push_back(std::move(r));opaqueWrites=true;
           }
         }
-        if(!c->isInlineAsm() && !function(c->getCalledOperand())) {
+        if(!c->isInlineAsm() && !function(c->getCalledOperand()) && !ebpfos::cpuSelectionSource(*c)) {
           Site s{c,{},{},0,{},false};std::set<Value *> active;locate(c->getCalledOperand(),s.fields,active);
           for(auto field:s.fields)info(field);
           sites.push_back(std::move(s));
