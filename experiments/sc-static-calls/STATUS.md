@@ -5,6 +5,8 @@ the selected driver at four boot probe/installer loads using exact linker
 sections and source initializers. APIC read/write are the current priority;
 their known two-member sets remain open for writer/key and NULL-phase work.
 WK admission and separate differential remain pending; clock read follows.
+[Assembly closure repair/CSV](APIC-REGISTRY-ASSEMBLY-20261011.md) keeps
+symbolic writes outside LLVM use graphs as explicit registry obligations.
 
 [Private caller paths and CSV](CALLER-PATH-SPANS-20261011.md) recover the two
 remaining decimal-formatter stores in the same six-body source query. The
@@ -60,11 +62,6 @@ Rule ledger (rule → functions newly admitted → differential test):
 | Retain NULL and adjusted tree-node inputs while checking every incoming storage domain | 0; [remaining scheduler input obligations](CORE-MERGED-INPUTS-20261011.md); no product relaxation | Actual call lacks a known-nonzero proof and nonnull contract; unchanged-body LLVM checks; no KVM |
 | Retain known callers' storage domains after export or address escape, independently of callable value closure | 0 claimed; [21 dropped checks restored in a CORE scheduler body](CALLER-STORAGE-EFFECTS-20261011.md); APIC/clock stay open, WK pending | Old compiler fails new export control; repaired compiler suites and paired actual-body checks; no KVM |
 | Bounded leading-array effect candidate withheld after paired applicability check | 0 claimed; [two secondary span repairs leave all 36 data classifications unchanged](CORE-RING-EFFECTS-20261011.md); no product change | Failed baseline/passing candidate compiler controls; four core source diagnostics; no KVM |
-| Retain uncertainty when possibly poison integer callback address bits are frozen | 0 claimed; [compiler correctness repair](FROZEN-CALL-VALUES-20261011.md), WK pending | Failed baseline and five repaired boundaries; static/indirect compiler suites; 41 scoped core store classifications unchanged; no KVM |
-| Require complete incoming storage effects on cyclic tree-pointer merges | 0; [scoped core readback](TREE-NATIVE-EFFECTS-20261011.md): `rb_erase` retains twelve unresolved stores, `rb_insert_color` none; no relaxation | All 75 canonical/prepared store classifications agree; LLVM verified, query leaves both bodies unchanged; no KVM |
-| Follow frozen finite offsets only when LLVM proves their operands defined | 0 claimed; [compiler correctness repair](FROZEN-FIELD-OFFSETS-20261011.md), earlier allocator recovery retained | Failed baseline and repaired compiler boundaries; canonical/prepared checks; no KVM |
-| Retain common native pointees across finite selections of pointer fields | Pending WK; [one CORE allocator write recovered](FINITE-FIELD-POINTEES-20261011.md), APIC/clock remain open | Paired actual-body compiler checks and both suites; no KVM differential |
-| Retain exact source containers and incoming declarations on erased pointer merges for write effects | Pending WK; [27 two-body diagnostic recoveries](SOURCE-MERGE-EFFECTS-20261011.md), later caller-complete scoped check retains 23 scheduler stores; APIC/clock remain open | Two actual bodies LLVM-verified with identical instructions; compiler boundary suites; no KVM |
 
 ## Open problems
 
