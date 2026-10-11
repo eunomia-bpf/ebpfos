@@ -1,0 +1,15 @@
+run,programs,record,member,record_bytes,offset,member_bytes
+proto-migration-access-capacity-20261011-01,16,continuation,active,24,16,8
+proto-migration-access-capacity-20261011-01,16,continuation,delta,24,8,8
+proto-migration-access-capacity-20261011-01,16,continuation,offset,24,0,8
+proto-migration-access-capacity-20261011-01,16,observations,acquired,64,32,8
+proto-migration-access-capacity-20261011-01,16,observations,deferred,64,48,8
+proto-migration-access-capacity-20261011-01,16,observations,execution_cpu,64,8,8
+proto-migration-access-capacity-20261011-01,16,observations,operation,64,0,8
+proto-migration-access-capacity-20261011-01,16,observations,previous,64,24,8
+proto-migration-access-capacity-20261011-01,16,observations,released,64,40,8
+proto-migration-access-capacity-20261011-01,16,observations,returned,64,16,8
+proto-migration-access-capacity-20261011-01,16,observations,writes,64,56,8
+proto-migration-access-capacity-20261011-01,16,shared_state,version,24,16,8
+proto-migration-access-capacity-20261011-01,16,shared_state,word0,24,0,8
+proto-migration-access-capacity-20261011-01,16,shared_state,word1,24,8,8

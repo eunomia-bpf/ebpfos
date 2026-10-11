@@ -312,3 +312,39 @@ Only two attempts and stable operand sampling are measured; wrap, arbitrary
 record writers, owner death, source lock/RCU discipline, real workqueues,
 generated continuations, general quiescence and retirement remain open.
 Replacement safety remains in design.md; no product or verifier rule changes.
+
+## Packed count overflow admitted copying with pending work
+
+[Migration access capacity](../../experiments/proto/migration-access-capacity/README.md)
+measures a previously untested count boundary. The fixture deliberately assigns
+eight bits to two phase bits and six reservation-count bits. Sixty-four actual
+parent entries retain reservations in distinct continuation records; no count
+is seeded to represent fictitious calls. The final reservation wraps the packed
+word 252→0 despite all 64 records remaining active. All four early-copy trials
+per separate native/stock-JIT KVM guest close and copy at that false zero.
+Every one of their 256 subsequent continuation increments changes the marker
+through its saved counter address, leaving the counter updates missing.
+Releases still balance modulo 256 and final active flags clear.
+
+All four capacity-guard controls reject reservation 64 with 75 before writing,
+retain 63 active records at word 252, reject copying at closed word 253, then
+complete all admitted work and copy correctly. All four drain-first controls
+complete all 64 updates before copying and preserve them too. The no-copy
+controls demonstrate that wrapping arithmetic can balance after completion
+without changing field meaning. Native/JIT match 32 trials and 4,176 actual
+source entries; all sixteen loads admit with unchanged budgets. Each guest
+executes 2,088 entries, 1,020 reservations/releases, four explicit capacity
+rejections and twelve migrations. First builds, guests and independent
+extraction succeed; unexpected errors and recursion misses are zero.
+Compressed evidence remains retained.
+
+A count used to permit field movement must distinguish representational wrap
+from completion. Subtracting only one's own reservation, as in the earlier
+count-release control, does not prevent this separate boundary. Rejecting at
+capacity protects the measured case but changes admission by returning an
+explicit error; it does not silently discard admitted work. Draining first is
+the other control. The deliberately small representation makes the boundary
+measurable with real records and is not the product's width. Production count
+bounds, concurrent writers, owner death, retry, general quiescence and retirement
+remain open. No per-call product charge, compiler or verifier rule is added;
+replacement safety remains in design.md.

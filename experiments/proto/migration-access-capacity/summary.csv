@@ -1,0 +1,9 @@
+run,mode,policy,trials,parent_attempts,parents_admitted,overflow_rejections,zero_count_with_pending_records,early_copies_with_pending_records,copy_rejections,continuations_completed,reservations,releases,wrong_markers,missing_counter_updates,source_entries,unexpected_errors
+proto-migration-access-capacity-20261011-01,native,no_copy,4,256,256,0,4,0,0,256,256,256,0,0,516,0
+proto-migration-access-capacity-20261011-01,native,wrap_copy,4,256,256,0,4,4,0,256,256,256,4,256,524,0
+proto-migration-access-capacity-20261011-01,native,reject_full,4,256,252,4,0,0,4,252,252,252,0,0,524,0
+proto-migration-access-capacity-20261011-01,native,drain_first,4,256,256,0,4,0,0,256,256,256,0,0,524,0
+proto-migration-access-capacity-20261011-01,compiled,no_copy,4,256,256,0,4,0,0,256,256,256,0,0,516,0
+proto-migration-access-capacity-20261011-01,compiled,wrap_copy,4,256,256,0,4,4,0,256,256,256,4,256,524,0
+proto-migration-access-capacity-20261011-01,compiled,reject_full,4,256,252,4,0,0,4,252,252,252,0,0,524,0
+proto-migration-access-capacity-20261011-01,compiled,drain_first,4,256,256,0,4,0,0,256,256,256,0,0,524,0
