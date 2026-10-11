@@ -85,6 +85,19 @@ Reparsing after cache completion also read the later publication/retention
 clock into the before-report field. Keeping the original phase snapshot fixes
 that scope error; raw `timing-scope-correction.json.gz` records both clocks.
 
+The [completed frozen replay readback/CSV](../history/wk-runs/wk-20261011T111520Z-readback.md)
+recurs because the controller began before that parser repair: reloading the
+reporter retained its already imported older run parser. Fresh-process saved
+logs correct the same 19 registration diagnostics. The first comparison helper
+inspected own-body `verifier_class` (`load_entry`) instead of
+`load_verifier_class` and stopped after report writes. Its retained-table
+continuation verifies exactly 19 load-diagnostic changes, all 20,965 original
+and 431 auxiliary admission/closure flags unchanged, and unchanged blocking
+ranks and phase clock. The full independent raw audit passes. Raw
+`results/wk-20261011T111520Z/registration-reparse/` retains both reports,
+the failed recipe/traceback and completed readback. This correction adds no
+compiler/KVM call and is outside the original 31.40-minute replay clock.
+
 The October 11 [SC ranked-source check and CSV](../../experiments/sc-static-calls/CORE-FIELD-PREREQUISITES-20261011.md)
 found every absent body attributed to SC even when WK retained its assembly
 failure. `__switch_to_asm` blocked 10,588 compiled closures with an unbound

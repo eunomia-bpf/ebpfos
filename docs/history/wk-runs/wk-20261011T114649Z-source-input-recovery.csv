@@ -20,7 +20,7 @@ recovery,before_prepare_failures,1,source-input-recovery/recovery.json.gz
 recovery,old_watcher_regression_failures,1,source-input-recovery/recovery.json.gz
 recovery,fixed_watcher_regression_passes,1,source-input-recovery/recovery.json.gz
 recovery,new_KVM_loads,0,source-input-recovery/recovery.json.gz
-recovery,restart_state,"""stopped; restart follows verified publication""",source-input-recovery/recovery.json.gz
+recovery,restart_state,"""running; restored source-object preparation passed""",source-input-recovery/recovery.json.gz
 assembled object,arch/x86/boot/compressed/head_64.o,"{""relative"": ""arch/x86/boot/compressed/head_64.o"", ""bytes"": 6304, ""sha256"": ""0fd39b63f980662a2ca7e1566620a107307f2fa62c9ac56fdb243a7a2d14796f""}",source-input-recovery/objects.json.gz
 assembled object,arch/x86/entry/entry.o,"{""relative"": ""arch/x86/entry/entry.o"", ""bytes"": 4792, ""sha256"": ""29e25a0c5e893f4444c49121906b586ba8d46c1bbcceabb6e55d6da861fdf1e4""}",source-input-recovery/objects.json.gz
 assembled object,arch/x86/entry/entry_64.o,"{""relative"": ""arch/x86/entry/entry_64.o"", ""bytes"": 59368, ""sha256"": ""81469900a6b1ea6c9f3457f8fc90cb33c233be02da352acc0652c848d582319a""}",source-input-recovery/objects.json.gz
@@ -67,3 +67,7 @@ incomplete setup attempt,results/wk-20261011T114947Z,RuntimeError,source-input-r
 incomplete setup attempt,results/wk-20261011T114953Z,RuntimeError,source-input-recovery/attempts.json.gz
 incomplete setup attempt,results/wk-20261011T114959Z,RuntimeError,source-input-recovery/attempts.json.gz
 incomplete setup attempt,results/wk-20261011T115005Z,ControllerRestart,source-input-recovery/attempts.json.gz
+recovery,restarted_pid,4042110,source-input-recovery/recovery.json.gz
+recovery,restarted_run,"""results/wk-20261011T115921Z""",source-input-recovery/recovery.json.gz
+recovery,restart_after_pushed_fix,"""b465817a4""",source-input-recovery/recovery.json.gz
+recovery,restored_preparation_rc,0,source-input-recovery/recovery.json.gz
