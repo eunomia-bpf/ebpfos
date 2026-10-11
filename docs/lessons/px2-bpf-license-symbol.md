@@ -36,3 +36,12 @@ Compile a minimal fixture and inspect the first assembler error before blaming t
 
 
 The earlier [October 5 preemption-binding setup](../history/data/lk-preempt-binding-20261005.tar.gz.md) retained the same section/global-name collision: host assembly reports `license changed binding to STB_GLOBAL` and `symbol 'license' is already defined`. The saved corrected fixture names its variable `lk_license` while retaining the `license` section and GPL contents. Its failed-attempt extract keeps this initial preparation failure separate from expected assembly-refusal controls and later stock fixture execution. This is the same assembler namespace problem, not a verifier rejection or a new product transformation.
+
+The [October 11 inode retry prototype](../../experiments/proto/inode-version-retry-steps/analysis.md)
+repeated this fixture error with Clang 18.1.3 before either BPF object loaded.
+`results/proto-inode-version-retry-steps-20261011/0-bpf-build.failed.log.gz`
+retains the already-defined-symbol and changed-binding messages. Renaming
+only the variable to `_license` allowed both objects to compile; the following
+stock guest rejected the unbounded retry and admitted one phase. The native
+guest had already completed and was not repeated. Its adjacent `attempts.csv`
+keeps preparation failure separate from verifier rejection and native execution.

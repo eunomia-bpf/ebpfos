@@ -1,0 +1,2 @@
+function,id,instructions,load_instructions,own_body_verdict,verifier_message,compilation_cache_key,verdict_cache_key
+inode_maybe_inc_iversion,13952,38,45,rejected,infinite loop detected at insn 32,eda68da7add86f24945341ac9bde89ea779a1fdf366adbaab0501815f10c75df,c8637779ba3f1da5046cb723321f5f1f85fd91b758e70ebfe185333304ee33b0

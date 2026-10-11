@@ -1,0 +1,4 @@
+item,bytes,scope
+native cursor,16,"expected value, phase, answer; original inode and force retained separately"
+native reader harness,33384,private inode and 1024-event array; not runtime transport cost
+BPF scalar map record,32,"word, expected value, force, phase, answer and padding; fixed private fixture"

@@ -110,3 +110,32 @@ not prove a general recognizer or authorize MMIO substitution, a loop cap,
 new verifier semantics or product adoption. Its global checks use WK's fixed
 writable memory-extent ABI; typed kernel-object lifetime and whole-image gain
 are separate. The compiler and U own integration under Design P1/P3/P4.
+
+## Conditional inode retries are not atomic add, 2026-10-11
+
+The [inode-version retry prototype](../../experiments/proto/inode-version-retry-steps/analysis.md)
+tests the contrasting `inode_maybe_inc_iversion` shape. A failed CAS updates
+its expected word; the next source decision can return false when that word
+has lost the queried bit. The initial no-query path has one full barrier and
+re-read, and a successful update clears the flag while adding two.
+
+Native KVM compares source-style and phase readers on identical staged
+private-inode writes: all 1,152 answers, final words and complete instrumented
+event arrays match. In 72 cases a failed CAS leads to false. A prechecked
+atomic add instead gives the wrong answer in those 72 cases and differs in
+answer or memory in 744 overall. Resetting expected before every retry differs
+in 684 cases, including 612 diagnostic watchdog expirations. The watchdog is
+not a source exit. The 16-byte scalar cursor excludes the original inode and
+immutable force argument retained by the harness. Linux's exported function
+also matches all separate stable-input controls, not the staged mutations.
+
+The unchanged canonical stock verifier rejects a small unbounded scalar CAS
+fixture after 196 processed instructions; a one-phase fixture admits at 67
+BPF slots and 76 processed instructions. This is fixed private-map admission,
+not transformation/admission of the saved WK inode body or BPF execution.
+The BPF fixture's compiler barrier does not supply the source's full SMP
+barrier; the native test executes that barrier. Raw:
+`results/proto-inode-version-retry-steps-20261011/`, with adjacent prototype
+CSV extracts. There is no concurrent writer, ordering or general continuation
+proof. Preserving expected value, phase, original arguments, legal context
+and full ordering remains the compiler/runtime obligation under Design P4/P7.

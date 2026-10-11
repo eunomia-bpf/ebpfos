@@ -1,0 +1,5 @@
+attempt,stage,result,kvm_runs
+0,host headers,archive lacks fs/libfs.c; selected function recovered by git show b809cfaaf37b,0
+1,host native build,CSV printk format lacks one conversion; corrected before execution,0
+2,native guest then host BPF build,native 1152 cases pass; BPF symbol license collides with section name,1
+3,stock load correction,renamed symbol _license; original rejects and one-phase admits,1
