@@ -68,6 +68,8 @@ authority. This improves diagnosis, not admission policy.
 
 ## Notice it early
 
+WK's October 11 [register-store image readback and CSV](../history/wk-runs/wk-typed-store-image-9aa2fda47.md), raw `results/wk-typed-store-image-9aa2fda47/`, extends this recurrence. U's register-valued GS stores require four distinct `percpu_regstore` descriptors absent from the earlier immediate-store image. The clean committed `9aa2fda47` build contains all 16 expected operation symbols, excludes the private store fixture, and retains the canonical configuration and the three stock budget constants. Its actual host build took 19.77 minutes alongside the full KVM batch; this is neither an isolated timing comparison nor a new guest admission. The sole controller queues that matching BTF/image after baseline and single-plugin timing publication instead of applying the new compiler bindings to the older image.
+
 Check the image's actual descriptor name/type, the applicable MC rule and
 source operand contract independently. Compare paired emitted objects when
 a claimed repair only changes messages. Keep driver failures unmeasured
