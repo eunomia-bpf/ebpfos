@@ -1,0 +1,4 @@
+stage,execution,rc,result,raw
+attempt-1,host_build,1,LLVM 18 enum NoModuleLevelChanges does not exist; use LocalChangesOnly for local argument mapping,results/proto-hrtimer-compiled-steps-20261011/attempt-1/shape-build.log.gz
+attempt-2,KVM,0,120 native matches; three permanent-odd controls; original rejects; three step loads admitted,results/proto-hrtimer-compiled-steps-20261011/attempt-2/completion.json.gz
+attempt-3,KVM,0,report negative-control status and calls; native result unchanged; BPF objects identical,results/proto-hrtimer-compiled-steps-20261011/attempt-3/completion.json.gz

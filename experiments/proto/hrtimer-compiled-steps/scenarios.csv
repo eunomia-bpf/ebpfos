@@ -1,0 +1,11 @@
+kind,initial,writer_schedule,expected,holds,quanta,raw
+0,inactive,none,0,1;17;65;257,1;4;16,results/proto-hrtimer-compiled-steps-20261011/attempt-3/native.cpp.gz
+1,queued,none,1,1;17;65;257,1;4;16,results/proto-hrtimer-compiled-steps-20261011/attempt-3/native.cpp.gz
+2,running,none,1,1;17;65;257,1;4;16,results/proto-hrtimer-compiled-steps-20261011/attempt-3/native.cpp.gz
+3,odd inactive,old sequence becomes 2 on sequence read hold+1,0,1;17;65;257,1;4;16,results/proto-hrtimer-compiled-steps-20261011/attempt-3/native.cpp.gz
+4,odd queued,old sequence becomes 2 on sequence read hold+1,1,1;17;65;257,1;4;16,results/proto-hrtimer-compiled-steps-20261011/attempt-3/native.cpp.gz
+5,odd running,old sequence becomes 2 on sequence read hold+1,1,1;17;65;257,1;4;16,results/proto-hrtimer-compiled-steps-20261011/attempt-3/native.cpp.gz
+6,base changes during odd wait,first old-sequence read changes timer.base; old base remains running; old sequence becomes 2 on read hold+1,1,1;17;65;257,1;4;16,results/proto-hrtimer-compiled-steps-20261011/attempt-3/native.cpp.gz
+7,sequence validation retries,second old-sequence read makes sequence 2 and old base running,1,1;17;65;257,1;4;16,results/proto-hrtimer-compiled-steps-20261011/attempt-3/native.cpp.gz
+8,base validation retries,second timer.base read selects new running base,1,1;17;65;257,1;4;16,results/proto-hrtimer-compiled-steps-20261011/attempt-3/native.cpp.gz
+9,queued exit skips validation,first queued-byte read sets queued and changes sequence,1,1;17;65;257,1;4;16,results/proto-hrtimer-compiled-steps-20261011/attempt-3/native.cpp.gz

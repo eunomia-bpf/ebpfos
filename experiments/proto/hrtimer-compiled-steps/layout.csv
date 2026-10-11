@@ -1,0 +1,5 @@
+type,field,offset,size
+struct.hrtimer,1,48,80
+struct.hrtimer,2,56,80
+struct.hrtimer_clock_base,3,16,64
+struct.hrtimer_clock_base,5,32,64

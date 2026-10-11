@@ -1,0 +1,16 @@
+slot,offset,bytes,value,raw
+0,0,8,input timer address,results/proto-hrtimer-compiled-steps-20261011/attempt-2/1.ll.gz
+1,8,8,unused reserved cell,results/proto-hrtimer-compiled-steps-20261011/attempt-2/1.ll.gz
+2,16,8,phase: 0 fresh;1 outer retry;2 odd wait;3 complete,results/proto-hrtimer-compiled-steps-20261011/attempt-2/1.ll.gz
+3,24,8,answer valid only with status 1,results/proto-hrtimer-compiled-steps-20261011/attempt-2/1.ll.gz
+4,32,8,captured input timer address,results/proto-hrtimer-compiled-steps-20261011/attempt-2/1.ll.gz
+5,40,8,timer pointer,results/proto-hrtimer-compiled-steps-20261011/attempt-2/1.ll.gz
+6,48,8,timer queued-byte address,results/proto-hrtimer-compiled-steps-20261011/attempt-2/1.ll.gz
+7,56,8,timer base-field address,results/proto-hrtimer-compiled-steps-20261011/attempt-2/1.ll.gz
+8,64,8,selected base pointer,results/proto-hrtimer-compiled-steps-20261011/attempt-2/1.ll.gz
+9,72,8,selected sequence-field address,results/proto-hrtimer-compiled-steps-20261011/attempt-2/1.ll.gz
+10,80,8,outer sequence sample (i32),results/proto-hrtimer-compiled-steps-20261011/attempt-2/1.ll.gz
+11,88,8,inner sequence sample (i32),results/proto-hrtimer-compiled-steps-20261011/attempt-2/1.ll.gz
+12,96,8,sequence PHI (i32),results/proto-hrtimer-compiled-steps-20261011/attempt-2/1.ll.gz
+13,104,8,answer PHI (i1),results/proto-hrtimer-compiled-steps-20261011/attempt-2/1.ll.gz
+14,112,8,sequence PHI reload carried across blocks (i32),results/proto-hrtimer-compiled-steps-20261011/attempt-2/1.ll.gz

@@ -94,3 +94,36 @@ but proves no arbitrary scheduling boundary. Faithful C++ lowering still
 needs typed references, ordering, context and a compiled re-entry runtime
 under the unchanged verifier. The design's Execution/P4/P7 requirements
 remain the rule; a quantum is a work partition, never a source return value.
+
+### The saved timer LLVM body now supplies the compiled control
+
+The [compiled timer-step prototype](../../experiments/proto/hrtimer-compiled-steps/analysis.md),
+raw `results/proto-hrtimer-compiled-steps-20261011/`, closes the earlier
+hand-written model's compiler gap for one saved body. C++ LLVM lowering
+cuts both actual backedges and carries eleven conservative spills in a
+120-byte record. Stock Linux 7.1.8 #10 rejects the original at instruction
+14 after 78 processed instructions, then independently admits the step
+and its four/sixteen-call groups at 173/188/236 processed instructions.
+The step grows from the original's 74 instruction slots to 120, with zero
+stack bytes rather than 24. These are admission and static costs; no BPF
+entry executes or re-entry timing is measured.
+
+Two native KVM runs of the saved source and actual transformed LLVM bodies
+match all 120 final answers and exact address/value/width read traces. The
+final run resumes from a distinct record allocation after each of 1,772
+pending returns. Restarting at the source entry instead finishes with nine
+wrong answers: the selected old base still runs the timer, but a fresh call
+selects its new inactive base. Thirty-five cases are initially pending and
+eventually true. The adjacent case, summary and admission CSVs preserve
+these measurements and the earlier run; no general concurrent equivalence
+proof is claimed.
+
+Three permanently odd private-sequence controls remain pending after 64
+groups, leaving the answer sentinel untouched. The source's infinite reader
+is not executed for those controls. The finite observation supplies no
+writer-progress bound. Actual typed reference lifetime, writer ordering,
+CPU/IRQ/preempt retention and a legal kernel re-entry runtime remain open;
+encoded pointer cells and admitted inherited untrusted-address read helpers
+do not establish them. The [design's Execution/P4/P7](../design.md) still
+owns these obligations. Pending must retain the source-selected state until
+completion, rather than becoming a source Boolean or a fresh call.

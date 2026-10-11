@@ -1,0 +1,4 @@
+stage,guest,uname,vcpus,memory_mib,kvm,image,loads,native_cases,permanent_odd_cases,bpf_entry_executions,raw
+attempt-2,native,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,4096,1,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,0,120,3,0,results/proto-hrtimer-compiled-steps-20261011/attempt-2/native-serial.log.gz
+attempt-2,stock,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,4096,1,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,4,0,0,0,results/proto-hrtimer-compiled-steps-20261011/attempt-2/stock-serial.log.gz
+attempt-3,native,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,4096,1,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,0,120,3,0,results/proto-hrtimer-compiled-steps-20261011/attempt-3/native-serial.log.gz

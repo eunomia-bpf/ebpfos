@@ -1,0 +1,5 @@
+object,message,raw
+0,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-hrtimer-compiled-steps-20261011/attempt-2/loads/0.verifier.gz
+1,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-hrtimer-compiled-steps-20261011/attempt-2/loads/1.verifier.gz
+2,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-hrtimer-compiled-steps-20261011/attempt-2/loads/2.verifier.gz
+3,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-hrtimer-compiled-steps-20261011/attempt-2/loads/3.verifier.gz

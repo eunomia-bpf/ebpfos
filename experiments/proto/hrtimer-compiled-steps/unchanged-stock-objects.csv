@@ -1,0 +1,5 @@
+object,identical,left,right
+0,1,results/proto-hrtimer-compiled-steps-20261011/attempt-2/0.o.gz,results/proto-hrtimer-compiled-steps-20261011/attempt-3/0.o.gz
+1,1,results/proto-hrtimer-compiled-steps-20261011/attempt-2/1.o.gz,results/proto-hrtimer-compiled-steps-20261011/attempt-3/1.o.gz
+2,1,results/proto-hrtimer-compiled-steps-20261011/attempt-2/2.o.gz,results/proto-hrtimer-compiled-steps-20261011/attempt-3/2.o.gz
+3,1,results/proto-hrtimer-compiled-steps-20261011/attempt-2/3.o.gz,results/proto-hrtimer-compiled-steps-20261011/attempt-3/3.o.gz
