@@ -1,0 +1,9 @@
+shape,name,levels,contents
+0,empty,0,no head
+1,marked head,0,value at zero; marks 0 and 1
+2,unmarked head,0,value at zero; no marks
+3,single leaf,1,value at slot zero
+4,dense leaf,1,all 64 slots contain values
+5,sparse two-level,2,leaves at root slots 0 1 63; values at leaf slots 1 7 31 63
+6,boundary two-level,2,leaves at root slots 0 1 63; values at leaf slots 0 63
+7,track free,2,sparse two-level; free mark 0 for every empty slot

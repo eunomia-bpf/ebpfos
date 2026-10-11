@@ -1,0 +1,5 @@
+attempt,result,raw
+1,4320 answers and cursors match; cursor-copy addresses cause 4320 trace errors; no loads,results/proto-xarray-compiled-steps-20261011/attempt-1/native/0.csv.gz
+2,4320 matches after field-relative observation and stores; five stock verdicts; positioned out-of-range fixture corrected next,results/proto-xarray-compiled-steps-20261011/attempt-2/completion.json.gz
+3,4320 corrected-position native matches; function bytes unchanged; single-step BTF differs; final object loaded separately,results/proto-xarray-compiled-steps-20261011/attempt-3/completion.json.gz
+initial extraction,whole-object equality assertion failed: single-step BTF differed; retain and load final single-step object,results/proto-xarray-compiled-steps-20261011/extract-initial.log.gz

@@ -107,3 +107,29 @@ unproved. Inspect both source fidelity and the register kind at each generated
 reload. Native equality supplies the former tested observation and cannot
 predict the latter stock verdict. The [design's typed memory and Execution
 requirements](../design.md) own the general transport obligation.
+
+## Cursor field addresses across actual XArray cuts, 2026-10-11
+
+The [compiled XArray-step prototype](../../experiments/proto/xarray-compiled-steps/analysis.md),
+raw `results/proto-xarray-compiled-steps-20261011/`, extends the same trap to
+source cursor writes. A naive 472-byte continuation spills constant field
+addresses from a separate bounded `xa_state` argument into integer cells.
+Stock KVM rejects a byte store after the reload from record offset 120 becomes
+`scalar()`: 112 processed instructions, six explored states. The original
+uncut function instead rejects for an infinite loop after 130 instructions.
+
+Keeping pure constant cursor GEPs out of spill selection and deriving them
+from the checked incoming cursor reduces the record to 448 bytes. The actual
+compiled step and four/sixteen-call groups admit after 729/748/808 instructions
+with 42/44/51 states. The step has 487 BPF slots and zero stack; its separate
+cursor is 56 bytes. All 4,320 final native KVM cases match saved-source results,
+full cursors and source read/write observations; 383 pending returns relocate
+the record into distinct allocations. The final single-step object is loaded
+again after differing BTF bytes prevent a whole-object identity claim.
+
+This is bounded synthetic cursor storage with inherited memory-read contracts,
+not a general grant of typed kernel-pointer lifetime or field write authority.
+Only current cursor-relative addresses are rebuilt. Mutable source values and
+encoded node addresses remain captured as actual source state; scalar storage
+does not confer pointer rights. The approved memory model and production
+re-entry/context proof remain open. No BPF entry executes or WK gain follows.

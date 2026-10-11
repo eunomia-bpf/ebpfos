@@ -1,0 +1,6 @@
+attempt,object,message,raw
+2,1,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-xarray-compiled-steps-20261011/attempt-2/loads/1.verifier.gz
+2,2,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-xarray-compiled-steps-20261011/attempt-2/loads/2.verifier.gz
+2,3,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-xarray-compiled-steps-20261011/attempt-2/loads/3.verifier.gz
+2,4,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-xarray-compiled-steps-20261011/attempt-2/loads/4.verifier.gz
+3,2,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-xarray-compiled-steps-20261011/attempt-3/final-loads/2.verifier.gz

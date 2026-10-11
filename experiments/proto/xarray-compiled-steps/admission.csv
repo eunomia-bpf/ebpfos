@@ -1,0 +1,7 @@
+attempt,object,kind,quantum,log_level,rc,errno,stage,load_instructions,global_functions,processed,max_states_per_insn,total_states,peak_states,mark_read,verdict,message,raw
+2,0,saved xas_find_marked,0,4,-22,22,load,348,0,130,1,10,10,0,infinite_loop,infinite loop detected at insn 69,results/proto-xarray-compiled-steps-20261011/attempt-2/loads/0.verifier.gz
+2,1,bpf-naive,1,2,-13,13,load,526,0,112,0,6,6,0,scalar_cursor_address,R1 invalid mem access 'scalar',results/proto-xarray-compiled-steps-20261011/attempt-2/loads/1.verifier.gz
+2,2,bpf,1,2,0,22,load,513,7,729,0,42,42,0,admitted,,results/proto-xarray-compiled-steps-20261011/attempt-2/loads/2.verifier.gz
+2,3,bpf,4,2,0,22,load,532,8,748,0,44,44,0,admitted,,results/proto-xarray-compiled-steps-20261011/attempt-2/loads/3.verifier.gz
+2,4,bpf,16,2,0,22,load,592,8,808,0,51,51,0,admitted,,results/proto-xarray-compiled-steps-20261011/attempt-2/loads/4.verifier.gz
+3,2,bpf,1,2,0,22,load,513,7,729,0,42,42,0,admitted,,results/proto-xarray-compiled-steps-20261011/attempt-3/final-loads/2.verifier.gz

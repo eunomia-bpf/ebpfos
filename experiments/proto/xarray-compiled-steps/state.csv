@@ -1,0 +1,5 @@
+object,slots,bytes,source_loops,step_loops,cuts,spill_values,raw
+1,59,472,1,0,1,55,results/proto-xarray-compiled-steps-20261011/attempt-2/1-shape.log.gz
+2,56,448,1,0,1,52,results/proto-xarray-compiled-steps-20261011/attempt-2/2-shape.log.gz
+3,56,448,1,0,1,52,results/proto-xarray-compiled-steps-20261011/attempt-2/3-shape.log.gz
+4,56,448,1,0,1,52,results/proto-xarray-compiled-steps-20261011/attempt-2/4-shape.log.gz

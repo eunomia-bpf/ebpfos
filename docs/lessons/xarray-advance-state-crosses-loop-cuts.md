@@ -153,3 +153,32 @@ controls fail earlier on pointer-contract loss, recorded in the
 [verification-boundary lesson](px2-global-loop-caller-bounds.md).
 Source retries and exact reset/publication edges remain obligations for
 Design Execution/P3/P4/P7, with no source cap or verifier exception.
+
+## The saved LLVM walk also needs its live state, 2026-10-11
+
+The [actual compiled XArray cuts](../../experiments/proto/xarray-compiled-steps/analysis.md),
+raw `results/proto-xarray-compiled-steps-20261011/`, transform the retained
+prepared `xas_find_marked` rather than the earlier handwritten walk. A C++
+LLVM pass spills cross-block SSA/PHIs, cuts the one latch edge, and dispatches
+re-entry to the actual header. The continuation has 56 u64 cells (448 bytes)
+beside a separate 56-byte cursor. It carries phase and original live values,
+including `advance`, instead of inferring progress from the public cursor.
+
+In the final native KVM matrix, all 4,320 result/full-cursor/source-event
+comparisons match across eight private ordinary XArray layouts and call groups
+1/4/16. There are 383 pending returns and at most five calls. Resetting phase
+to initial on pending changes 115 completed cases despite retaining the cursor;
+33 cases per group complete with NULL and an actual node cursor. Relocating
+the record at every pending return preserves the observations. The earlier
+native Linux prototype remains the evidence for multi-index rewinds and deeper
+trees; those cases are not repeated in this saved-unit fixture.
+
+The original rejects under stock KVM for an infinite loop after 130 processed
+instructions. Correctly deriving cursor field addresses from the checked
+cursor permits step/group admission at 729/748/808 instructions. Naive integer
+spills of those addresses reject at a cursor store; that recurrence is retained
+in [the scalar-pointer lesson](loaded-pointer-is-scalar.md). A 487-slot admitted
+step is larger than the 328-slot original, so smaller code and verifier progress
+are separate observations. Private unchanged trees and bounded cursor storage
+leave typed-node lifetime/authority, concurrent source behavior and arbitrary
+execution-context re-entry unproved. No BPF entry executes or WK gain is counted.

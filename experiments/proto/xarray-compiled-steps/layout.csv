@@ -1,0 +1,12 @@
+type,field,offset,size
+struct.xa_state,0,0,56
+struct.xa_state,1,8,56
+struct.xa_state,4,18,56
+struct.xa_state,6,24,56
+struct.xarray,1,4,16
+struct.xarray,2,8,16
+struct.xa_node,0,0,576
+struct.xa_node,1,1,576
+struct.xa_node,4,8,576
+struct.xa_node,7,40,576
+struct.xa_node,8,552,576

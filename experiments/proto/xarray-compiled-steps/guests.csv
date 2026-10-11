@@ -1,0 +1,7 @@
+attempt,guest,uname,vcpus,memory_mib,kvm,image,native_cases,loads,bpf_entry_executions,raw
+1,native,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,4096,1,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,4320,0,0,results/proto-xarray-compiled-steps-20261011/attempt-1/native-serial.log.gz
+2,native,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,4096,1,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,4320,0,0,results/proto-xarray-compiled-steps-20261011/attempt-2/native-serial.log.gz
+2,original,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,4096,1,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,0,1,0,results/proto-xarray-compiled-steps-20261011/attempt-2/original-serial.log.gz
+2,stock,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,4096,1,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,0,4,0,results/proto-xarray-compiled-steps-20261011/attempt-2/stock-serial.log.gz
+3,native,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,4096,1,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,4320,0,0,results/proto-xarray-compiled-steps-20261011/attempt-3/native-serial.log.gz
+3,stock-final,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,4096,1,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,0,1,0,results/proto-xarray-compiled-steps-20261011/attempt-3/stock-final-serial.log.gz

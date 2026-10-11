@@ -1,0 +1,6 @@
+object,whole_object_equal,function_bytes_equal,left,right
+0,1,1,results/proto-xarray-compiled-steps-20261011/attempt-2/0.o.gz,results/proto-xarray-compiled-steps-20261011/attempt-3/0.o.gz
+1,1,1,results/proto-xarray-compiled-steps-20261011/attempt-2/1.o.gz,results/proto-xarray-compiled-steps-20261011/attempt-3/1.o.gz
+2,0,1,results/proto-xarray-compiled-steps-20261011/attempt-2/2.o.gz,results/proto-xarray-compiled-steps-20261011/attempt-3/2.o.gz
+3,1,1,results/proto-xarray-compiled-steps-20261011/attempt-2/3.o.gz,results/proto-xarray-compiled-steps-20261011/attempt-3/3.o.gz
+4,1,1,results/proto-xarray-compiled-steps-20261011/attempt-2/4.o.gz,results/proto-xarray-compiled-steps-20261011/attempt-3/4.o.gz

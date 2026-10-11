@@ -1,0 +1,10 @@
+attempt,quantum,cases,answer_cursor_errors,reference_errors,trace_errors,pending,max_calls,max_events,source_events,pending_eventual_value,completed_null_valid_node,wrong_answers_cursors,wrong_unfinished,control_errors,relocation_errors,guest_rc,raw
+1,1,1440,0,0,1440,425,5,24,5912,170,33,111,0,0,0,1,results/proto-xarray-compiled-steps-20261011/attempt-1/native/0.csv.gz
+1,4,1440,0,0,1440,3,2,24,5912,0,33,3,0,0,0,1,results/proto-xarray-compiled-steps-20261011/attempt-1/native/0.csv.gz
+1,16,1440,0,0,1440,0,1,24,5912,0,33,0,0,0,0,1,results/proto-xarray-compiled-steps-20261011/attempt-1/native/0.csv.gz
+2,1,1440,0,0,0,423,5,35,11559,170,35,113,0,0,0,0,results/proto-xarray-compiled-steps-20261011/attempt-2/native/0.csv.gz
+2,4,1440,0,0,0,2,2,35,11559,0,35,2,0,0,0,0,results/proto-xarray-compiled-steps-20261011/attempt-2/native/0.csv.gz
+2,16,1440,0,0,0,0,1,35,11559,0,35,0,0,0,0,0,results/proto-xarray-compiled-steps-20261011/attempt-2/native/0.csv.gz
+3,1,1440,0,0,0,381,5,35,11657,170,33,113,0,0,0,0,results/proto-xarray-compiled-steps-20261011/attempt-3/native/0.csv.gz
+3,4,1440,0,0,0,2,2,35,11657,0,33,2,0,0,0,0,results/proto-xarray-compiled-steps-20261011/attempt-3/native/0.csv.gz
+3,16,1440,0,0,0,0,1,35,11657,0,33,0,0,0,0,0,results/proto-xarray-compiled-steps-20261011/attempt-3/native/0.csv.gz
