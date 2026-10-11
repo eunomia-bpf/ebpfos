@@ -1,0 +1,227 @@
+member,line_in_preview,record,key,value
+sc-call-priority-145603-20261011/build.log,2,observation,text,In file included from /workspaces/repository/tools/componentizer/static_calls/pass.cpp:3:
+sc-call-priority-145603-20261011/build.log,3,observation,text,/workspaces/repository/tools/componentizer/static_calls/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
+sc-call-priority-145603-20261011/build.log,6,observation,text,1 error generated.
+sc-call-priority-145603-20261011/checks.json,0,json,.length,8
+sc-call-priority-145603-20261011/checks.json,0,json,[0].binding,__SCK__apic_call_read
+sc-call-priority-145603-20261011/checks.json,0,json,[0].core_roots,1586
+sc-call-priority-145603-20261011/checks.json,0,json,[0].image_roots,14909
+sc-call-priority-145603-20261011/checks.json,0,json,[0].check,independent_reverse_traversal_agrees
+sc-call-priority-145603-20261011/checks.json,0,json,[1].binding,__SCK__apic_call_write
+sc-call-priority-145603-20261011/checks.json,0,json,[1].core_roots,1586
+sc-call-priority-145603-20261011/checks.json,0,json,[1].image_roots,14908
+sc-call-priority-145603-20261011/checks.json,0,json,[1].check,independent_reverse_traversal_agrees
+sc-call-priority-145603-20261011/checks.json,0,json,[2].binding,struct bpf_prog.bpf_func
+sc-call-priority-145603-20261011/checks.json,0,json,[2].core_roots,1586
+sc-call-priority-145603-20261011/checks.json,0,json,[2].image_roots,14894
+sc-call-priority-145603-20261011/checks.json,0,json,[2].check,independent_reverse_traversal_agrees
+sc-call-priority-145603-20261011/checks.json,0,json,[3].binding,struct clocksource.read
+sc-call-priority-145603-20261011/checks.json,0,json,[3].core_roots,1592
+sc-call-priority-145603-20261011/checks.json,0,json,[3].image_roots,14927
+sc-call-priority-145603-20261011/checks.json,0,json,[3].check,independent_reverse_traversal_agrees
+sc-call-priority-145603-20261011/checks.json,0,json,[4].binding,struct fwnode_operations.get_parent
+sc-call-priority-145603-20261011/checks.json,0,json,[4].core_roots,1591
+sc-call-priority-145603-20261011/checks.json,0,json,[4].image_roots,14914
+sc-call-priority-145603-20261011/checks.json,0,json,[4].check,independent_reverse_traversal_agrees
+sc-call-priority-145603-20261011/checks.json,0,json,[5].binding,struct fwnode_operations.property_read_int_array
+sc-call-priority-145603-20261011/checks.json,0,json,[5].core_roots,1586
+sc-call-priority-145603-20261011/checks.json,0,json,[5].image_roots,14905
+sc-call-priority-145603-20261011/checks.json,0,json,[5].check,independent_reverse_traversal_agrees
+sc-call-priority-145603-20261011/checks.json,0,json,[6].binding,struct fwnode_operations.put
+sc-call-priority-145603-20261011/checks.json,0,json,[6].core_roots,1591
+sc-call-priority-145603-20261011/checks.json,0,json,[6].image_roots,14907
+sc-call-priority-145603-20261011/checks.json,0,json,[6].check,independent_reverse_traversal_agrees
+sc-call-priority-145603-20261011/checks.json,0,json,[7].binding,struct pmu.pmu_enable
+sc-call-priority-145603-20261011/checks.json,0,json,[7].core_roots,1590
+sc-call-priority-145603-20261011/checks.json,0,json,[7].image_roots,14902
+sc-call-priority-145603-20261011/checks.json,0,json,[7].check,independent_reverse_traversal_agrees
+sc-call-priority-145603-20261011/commands.json,0,json,canonical_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+sc-call-priority-145603-20261011/commands.json,0,json,source_btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-call-priority-145603-20261011/commands.json,0,json,query_build,clang++-18 -O1 -Ikernel/tools/lib query.cpp $(llvm-config-18 --cxxflags --ldflags --libs core irreader analysis passes transformutils mc mcparser x86) -l:libbpf.so.1 -lelf -lz -o query
+sc-call-priority-145603-20261011/commands.json,0,json,query_argv.length,4
+sc-call-priority-145603-20261011/commands.json,0,json,query_argv[0],query
+sc-call-priority-145603-20261011/commands.json,0,json,query_argv[1],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+sc-call-priority-145603-20261011/commands.json,0,json,query_argv[2],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-call-priority-145603-20261011/commands.json,0,json,query_argv[3],trace_event_buffer_lock_reserve
+sc-call-priority-145603-20261011/commands.json,0,json,query_rc,0
+sc-call-priority-145603-20261011/commands.json,0,json,rank_before_rc,1
+sc-call-priority-145603-20261011/commands.json,0,json,rank_after_rc,0
+sc-call-priority-145603-20261011/commands.json,0,json,check_rc,0
+sc-call-priority-145603-20261011/commands.json,0,json,scope,Reports from completed WK; one canonical source body only; no full compile/verification run
+sc-call-priority-145603-20261011/manifest.json,0,json,commands.json.size,735
+sc-call-priority-145603-20261011/manifest.json,0,json,commands.json.sha256,f1e64ad8b632b2c4d440094af729444b066013a157c262eb1614cc428ffe60ec
+sc-call-priority-145603-20261011/manifest.json,0,json,build-retry.log.size,0
+sc-call-priority-145603-20261011/manifest.json,0,json,build-retry.log.sha256,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-call-priority-145603-20261011/manifest.json,0,json,query.log.size,18261
+sc-call-priority-145603-20261011/manifest.json,0,json,query.log.sha256,e26a49d71e2fe1bc8eeb27f44376d7c0e1b414b4b1bd49602260497addee8c2d
+sc-call-priority-145603-20261011/manifest.json,0,json,m2-core.py.size,9940
+sc-call-priority-145603-20261011/manifest.json,0,json,m2-core.py.sha256,1de00699a4ce4f1bace17ed4f86ff1ca8b99311a0ee815adda3aba5d995e4901
+sc-call-priority-145603-20261011/manifest.json,0,json,rank-after.log.size,3915
+sc-call-priority-145603-20261011/manifest.json,0,json,rank-after.log.sha256,7713846e5e74f2721012f1351e845373d7e316c36e18b99436c4c8eff6581eeb
+sc-call-priority-145603-20261011/manifest.json,0,json,pahole.log.size,7644
+sc-call-priority-145603-20261011/manifest.json,0,json,pahole.log.sha256,79e818fcd751e29f3ded1942e03597306144dd0361fa1aeb7d97a345db2d5064
+sc-call-priority-145603-20261011/manifest.json,0,json,rank-call-barriers.py.size,5138
+sc-call-priority-145603-20261011/manifest.json,0,json,rank-call-barriers.py.sha256,6546da70fa4d0ec656afe450866f2a064234262c2bee61aca0233986de29ef46
+sc-call-priority-145603-20261011/manifest.json,0,json,source-pass.cpp.size,142488
+sc-call-priority-145603-20261011/manifest.json,0,json,source-pass.cpp.sha256,d97db74bb452c2d93d7ae58d5b48e141956be21e703402346eea915b645a3fae
+sc-call-priority-145603-20261011/manifest.json,0,json,build.log.size,354
+sc-call-priority-145603-20261011/manifest.json,0,json,build.log.sha256,721c81e4004bdffb553f2eddb687e1cc6cb8dab7ec178e12bd6798aad79657e4
+sc-call-priority-145603-20261011/manifest.json,0,json,query.cpp.size,1618
+sc-call-priority-145603-20261011/manifest.json,0,json,query.cpp.sha256,08660cb728574b7c4b87dc50ffc5011515270c5025b7a9d9f0f7035db3425f8b
+sc-call-priority-145603-20261011/manifest.json,0,json,checks.json.size,1265
+sc-call-priority-145603-20261011/manifest.json,0,json,checks.json.sha256,6c21d2ae459d198816ed8f6403dc63c59914ff6e75248f26a0f4a2a296e74400
+sc-call-priority-145603-20261011/manifest.json,0,json,types.cpp.size,480
+sc-call-priority-145603-20261011/manifest.json,0,json,types.cpp.sha256,2594d60ca62c2227c8e154db44f37ef7624e47a40dbeb062e25f3529e8b76351
+sc-call-priority-145603-20261011/manifest.json,0,json,query.out.size,0
+sc-call-priority-145603-20261011/manifest.json,0,json,query.out.sha256,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-call-priority-145603-20261011/manifest.json,0,json,query.size,1377688
+sc-call-priority-145603-20261011/manifest.json,0,json,query.sha256,47d96e8b64a1043389162abb7ea276135f8b959482e1047d88d30b7c5a1d976a
+sc-call-priority-145603-20261011/manifest.json,0,json,types.log.size,955
+sc-call-priority-145603-20261011/manifest.json,0,json,types.log.sha256,9961507e4ef41d7fdd2b97f0b0ead07b43b6ccdc5c3e428a0d655f3ce1ee744c
+sc-call-priority-145603-20261011/manifest.json,0,json,check.py.size,2067
+sc-call-priority-145603-20261011/manifest.json,0,json,check.py.sha256,b91536782d7267d5aeed2d407c997c1f9960bf7c29a0f02c7fd708e3c840ab85
+sc-call-priority-145603-20261011/manifest.json,0,json,rank-before.log.size,465
+sc-call-priority-145603-20261011/manifest.json,0,json,rank-before.log.sha256,dd5e8423df31b80d4eb13e9fedc16912fc2676af8e20bc8d992ebf28edda3b9b
+sc-call-priority-145603-20261011/manifest.json,0,json,source-indirect_calls.h.size,166827
+sc-call-priority-145603-20261011/manifest.json,0,json,source-indirect_calls.h.sha256,d0f52d4912d9bd67b9c9bd4f35a3c24a9e786d5be22eb412b2db5692c1bb888a
+sc-call-priority-145603-20261011/manifest.json,0,json,summary.json.size,3915
+sc-call-priority-145603-20261011/manifest.json,0,json,summary.json.sha256,7713846e5e74f2721012f1351e845373d7e316c36e18b99436c4c8eff6581eeb
+sc-call-priority-145603-20261011/manifest.json,0,json,rank-call-barriers-before.py.size,5005
+sc-call-priority-145603-20261011/manifest.json,0,json,rank-call-barriers-before.py.sha256,e3b371f1167420233456a05db0336d9cd5f45bfc184ef413b3bce467711a0c8c
+sc-call-priority-145603-20261011/manifest.json,0,json,types.size,16744
+sc-call-priority-145603-20261011/manifest.json,0,json,types.sha256,ebe87faaa8d42130be52d15f451043e0798e7afe1c13f06d2b42dea3edde06f0
+sc-call-priority-145603-20261011/manifest.json,0,json,m2-join_wk.py.size,22101
+sc-call-priority-145603-20261011/manifest.json,0,json,m2-join_wk.py.sha256,e7d3c88ec3fff9f692d4e0750ff4f7c87a281fe8ff88151a72e05268f5a4aedc
+sc-call-priority-145603-20261011/manifest.json,0,json,check.log.size,1265
+sc-call-priority-145603-20261011/manifest.json,0,json,check.log.sha256,6c21d2ae459d198816ed8f6403dc63c59914ff6e75248f26a0f4a2a296e74400
+sc-call-priority-145603-20261011/summary.json,0,json,wk_run,results/wk-20261011T145603Z
+sc-call-priority-145603-20261011/summary.json,0,json,m2_ranking,results/m2-core-20261007.tar.gz
+sc-call-priority-145603-20261011/summary.json,0,json,core_csv,experiments/m2-busybox-set/CORE-132432.csv
+sc-call-priority-145603-20261011/summary.json,0,json,source_graph,functions.tsv.gz
+sc-call-priority-145603-20261011/summary.json,0,json,graph_records,21481
+sc-call-priority-145603-20261011/summary.json,0,json,image_roots,21462
+sc-call-priority-145603-20261011/summary.json,0,json,core_roots,1928
+sc-call-priority-145603-20261011/summary.json,0,json,open_groups,2205
+sc-call-priority-145603-20261011/summary.json,0,json,unresolved_sites,3529
+sc-call-priority-145603-20261011/summary.json,0,json,incomplete_static_bindings,374
+sc-call-priority-145603-20261011/summary.json,0,json,traversal_check_roots.length,4
+sc-call-priority-145603-20261011/summary.json,0,json,traversal_check_roots[0],_raw_spin_lock
+sc-call-priority-145603-20261011/summary.json,0,json,traversal_check_roots[1],schedule
+sc-call-priority-145603-20261011/summary.json,0,json,traversal_check_roots[2],_printk
+sc-call-priority-145603-20261011/summary.json,0,json,traversal_check_roots[3],__kmalloc_noprof
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups.length,15
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[0].kind,field
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[0].binding,struct clocksource.read
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[0].core_roots,1592
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[0].image_roots,14927
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[0].sites,28
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[0].owners,24
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[0].unknown,unattributed_memory_writes
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[1].kind,field
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[1].binding,struct fwnode_operations.get_parent
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[1].core_roots,1591
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[1].image_roots,14914
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[1].sites,13
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[1].owners,13
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[1].unknown,unattributed_memory_writes
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[2].kind,field
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[2].binding,struct fwnode_operations.put
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[2].core_roots,1591
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[2].image_roots,14907
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[2].sites,16
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[2].owners,13
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[2].unknown,unattributed_memory_writes
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[3].kind,field
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[3].binding,struct pmu.pmu_enable
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[3].core_roots,1590
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[3].image_roots,14902
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[3].sites,16
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[3].owners,15
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[3].unknown,unattributed_memory_writes
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[4].kind,field
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[4].binding,struct pmu.pmu_disable
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[4].core_roots,1590
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[4].image_roots,14901
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[4].sites,14
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[4].owners,13
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[4].unknown,unattributed_memory_writes
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[5].kind,field
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[5].binding,struct regex.match
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[5].core_roots,1590
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[5].image_roots,14898
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[5].sites,6
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[5].owners,1
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[5].unknown,unattributed_memory_writes
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[6].kind,field
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[6].binding,struct fwnode_operations.get
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[6].core_roots,1589
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[6].image_roots,14899
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[6].sites,7
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[6].owners,7
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[6].unknown,unattributed_memory_writes
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[7].kind,field
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[7].binding,struct event_command.count_func
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[7].core_roots,1589
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[7].image_roots,14897
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[7].sites,3
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[7].owners,2
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[7].unknown,unattributed_memory_writes
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[8].kind,field
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[8].binding,struct event_command.trigger
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[8].core_roots,1589
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[8].image_roots,14897
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[8].sites,3
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[8].owners,2
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[8].unknown,unattributed_memory_writes
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[9].kind,field
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[9].binding,struct pmu.del
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[9].core_roots,1589
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[9].image_roots,14897
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[9].sites,1
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[9].owners,1
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[9].unknown,unattributed_memory_writes
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[10].kind,field
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[10].binding,struct fwnode_operations.get_name
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[10].core_roots,1588
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[10].image_roots,14899
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[10].sites,4
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[10].owners,4
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[10].unknown,unattributed_memory_writes
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[11].kind,field
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[11].binding,struct fwnode_operations.get_name_prefix
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[11].core_roots,1588
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[11].image_roots,14897
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[11].sites,2
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[11].owners,2
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[11].unknown,unattributed_memory_writes
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[12].kind,field
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[12].binding,struct wait_queue_entry.func
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[12].core_roots,1587
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[12].image_roots,14898
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[12].sites,1
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[12].owners,1
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[12].unknown,unattributed_memory_writes
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[13].kind,field
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[13].binding,struct address_space_operations.dirty_folio
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[13].core_roots,1587
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[13].image_roots,14897
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[13].sites,1
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[13].owners,1
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[13].unknown,unattributed_memory_writes
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[14].kind,field
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[14].binding,struct pmu.start
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[14].core_roots,1587
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[14].image_roots,14897
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[14].sites,5
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[14].owners,5
+sc-call-priority-145603-20261011/summary.json,0,json,top_groups[14].unknown,unattributed_memory_writes
+sc-call-priority-145603-20261011/summary.json,0,json,scope,"Overlapping source dependencies, not new admissions or exclusive failure attribution."
+sc-call-priority-145603-20261011.tar.gz:artifact-counts,0,json,regular_files,24
+sc-call-priority-145603-20261011.tar.gz:artifact-counts,0,json,member_bytes,1791729
+sc-call-priority-145603-20261011.tar.gz:artifact-counts,0,json,extensions..log,8
+sc-call-priority-145603-20261011.tar.gz:artifact-counts,0,json,extensions..py,5
+sc-call-priority-145603-20261011.tar.gz:artifact-counts,0,json,extensions..json,4
+sc-call-priority-145603-20261011.tar.gz:artifact-counts,0,json,extensions.[no suffix],2
+sc-call-priority-145603-20261011.tar.gz:artifact-counts,0,json,extensions..cpp,3
+sc-call-priority-145603-20261011.tar.gz:artifact-counts,0,json,extensions..out,1
+sc-call-priority-145603-20261011.tar.gz:artifact-counts,0,json,extensions..h,1
