@@ -18,3 +18,55 @@ elapsed_seconds,474.4729349138215,state.json.gz
 command_0,"[""git"", ""-C"", ""/workspaces/repository/kernel"", ""archive"", ""7b676bf601dcac41b5b49c3018b1c9962e690e64""]",commands.json.gz
 command_1,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-7b676bf60/source"", ""O=/workspaces/repository/.build/wk-typed-store-7b676bf60/image"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-j4"", ""olddefconfig""]",commands.json.gz
 command_2,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-7b676bf60/source"", ""O=/workspaces/repository/.build/wk-typed-store-7b676bf60/image"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-j4"", ""bzImage""]",commands.json.gz
+readback/scope,"""host image/configuration readback only; zero KVM calls""",image-readback.json.gz
+readback/state,"""built""",image-readback.json.gz
+readback/kernel_pin,"""7b676bf601dcac41b5b49c3018b1c9962e690e64""",image-readback.json.gz
+readback/image_sha256,"""8f7a6e4f67204b58de326bda7b75034aa48e2d27c75f14d30dd80b9152be1167""",image-readback.json.gz
+readback/btf_sha256,"""92b060028dd92a4790bc7b4bb7f066874d9a6372587777ba033843d3cc70e742""",image-readback.json.gz
+readback/configuration_delta,{},image-readback.json.gz
+readback/limits,"[{""l1"": 1000000, ""macro"": ""BPF_COMPLEXITY_LIMIT_INSNS"", ""source"": ""include/linux/bpf.h"", ""stock"": 1000000}, {""l1"": 512, ""macro"": ""MAX_BPF_STACK"", ""source"": ""include/linux/filter.h"", ""stock"": 512}, {""l1"": 4096, ""macro"": ""BPF_MAXINSNS"", ""source"": ""include/uapi/linux/bpf_common.h"", ""stock"": 4096}]",image-readback.json.gz
+readback/private_fixture_symbols,[],image-readback.json.gz
+readback/completed_build_log_decoded_bytes,126019923,image-readback.json.gz
+readback/build_log_footer_complete,true,image-readback.json.gz
+readback/queued_same_completed_image,true,image-readback.json.gz
+readback/host_build_seconds,474.4729349138215,image-readback.json.gz
+readback/clock_excludes_startup_observer,true,image-readback.json.gz
+readback/actual_committed_register_store_source,true,image-readback.json.gz
+readback/private_store_fixture_source,false,image-readback.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_percpu_read8,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_percpu_read16,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_percpu_read32,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_percpu_read64,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_wbinvd,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_wbnoinvd,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_rdfsbase32,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_rdfsbase64,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_percpu_store8,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_percpu_store16,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_percpu_store32,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_percpu_store64,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_percpu_regstore8,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_percpu_regstore16,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_percpu_regstore32,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_percpu_regstore64,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_locked_and8,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_locked_and16,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_locked_or8,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_locked_or16,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_read_selector_cs,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_read_selector_ss,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_read_selector_ds,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_read_selector_es,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_read_selector_fs,True,descriptor-symbols.json.gz
+new_descriptor_symbol/bpf_ebpfos_kop_read_selector_gs,True,descriptor-symbols.json.gz
+startup/builder_pid,3103738,startup-observation.json.gz
+startup/committed_locked_bits_source,true,startup-observation.json.gz
+startup/committed_selector_source,true,startup-observation.json.gz
+startup/configuration_delta_observed,{},startup-observation.json.gz
+startup/initial_zero_elapsed_is_unfinished,true,startup-observation.json.gz
+startup/main_controller_pid,2549854,startup-observation.json.gz
+startup/observed_unix,1791696928.9595542,startup-observation.json.gz
+startup/pin,"""7b676bf601dcac41b5b49c3018b1c9962e690e64""",startup-observation.json.gz
+startup/private_fixture_source,false,startup-observation.json.gz
+startup/queue_installed,false,startup-observation.json.gz
+startup/scope,"""live host image build startup, not completion or KVM""",startup-observation.json.gz

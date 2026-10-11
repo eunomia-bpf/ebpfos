@@ -4,6 +4,12 @@ Raw: `results/wk-typed-store-image-7b676bf60/`; [host build/configuration/queue 
 
 State: **built**; queue installed: **True**. Elapsed current host attempt: 474.473s (excluding interruption and any earlier attempt). Actual configuration difference: `{}`. Failure, if any: `none`.
 
-On successful build with unchanged configuration, a request refreshes the sole WK guest after its current baseline and queued single-plugin timing finish. The new source compiler consumes matching descriptor BTF; old numeric bindings, source field tables and verdicts are not replayed across images. The previously published stock/L1 comparison remains distinct; this new image has no KVM verdict yet.
+On successful build with unchanged configuration, a request refreshes the sole WK guest after the current whole-image run completes and passes its audit. The new source compiler consumes matching descriptor BTF; old numeric bindings, source field tables and verdicts are not replayed across images. The previously published stock/L1 comparison remains distinct; this new image has no KVM verdict yet.
 
 Resumes: 0. Any interrupted attempt's exact partial log and prior state remain under `interrupted-N/`; absence of an exit record establishes neither a compiler refusal nor an OOM cause. The resumed controller runs detached from tool transport, reusing the same committed source/configuration and finished Kbuild objects.
+
+Independent host readback confirms both actual final image/BTF hashes match the queued build, canonical configuration is unchanged, and the completed build log has a valid gzip footer. Three source budget constants match stock: 1,000,000 processed instructions, 512-byte BPF stack, and 4,096 base instructions. No private memory-control fixture symbols occur in the generated ELF. `image-readback.json.gz`, compressed actual symbols/configuration, the build console and readback recipe retain these checks. This is no guest boot or L1 verifier verdict; the sole controller refreshes after the current whole-image run completes and passes its audit.
+
+The actual completed ELF contains the sixteen previously registered operations, four new locked AND/OR byte/word operations and six visible selector-read operations (CS/SS/DS/ES/FS/GS). `descriptor-symbols.json.gz` and compressed full symbols retain this host observation; no guest boot or verifier admission is claimed.
+
+The retained initial startup record predates completion: its zero elapsed state is not the completed build clock above. The detached launch and actual committed-source observation remain compressed alongside the completed build. The private store fixture is absent from the archived source.
