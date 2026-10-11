@@ -1,0 +1,9 @@
+run,mode,policy,trials,source_entries,writes,reads,claims,prefixes,prefix_failures,abort_calls,aborts_rejected,aborts_without_effect,valid_undos,old_values_applied_to_second_attempt,held_undos,journals_reused_before_delayed_return,release_calls,wrong_final_reads,final_states_matching_baseline,unchanged_sum_and_call_count,timeouts,errors
+proto-migration-undo-attempt-20261011-01,native,no_migration,16,64,32,32,0,0,0,0,0,0,0,0,0,0,0,0,16,16,0,0
+proto-migration-undo-attempt-20261011-01,native,current_phase_claim,16,192,32,32,32,32,32,48,0,16,32,16,16,16,16,16,0,16,0,0
+proto-migration-undo-attempt-20261011-01,native,saved_attempt_claim,16,192,32,32,32,32,32,48,16,0,32,0,16,16,16,0,16,16,0,0
+proto-migration-undo-attempt-20261011-01,native,return_before_reuse,16,192,32,32,32,32,32,48,0,16,32,0,16,0,16,0,16,16,0,0
+proto-migration-undo-attempt-20261011-01,compiled,no_migration,16,64,32,32,0,0,0,0,0,0,0,0,0,0,0,0,16,16,0,0
+proto-migration-undo-attempt-20261011-01,compiled,current_phase_claim,16,192,32,32,32,32,32,48,0,16,32,16,16,16,16,16,0,16,0,0
+proto-migration-undo-attempt-20261011-01,compiled,saved_attempt_claim,16,192,32,32,32,32,32,48,16,0,32,0,16,16,16,0,16,16,0,0
+proto-migration-undo-attempt-20261011-01,compiled,return_before_reuse,16,192,32,32,32,32,32,48,0,16,32,0,16,0,16,0,16,16,0,0

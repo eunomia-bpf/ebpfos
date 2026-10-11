@@ -180,3 +180,33 @@ works. This measures two migrations on one unchanged object, not arbitrary
 epoch reuse, owner-death recovery or code retirement. No performance or
 production wait bound is established. This extends the same recovery lesson;
 design replacement safety and AGENTS.md retain the rules.
+
+## A current recovery claim applied an earlier attempt's data
+
+[Migration undo attempt](../../experiments/proto/migration-undo-attempt/README.md)
+holds an undo after recording the first attempt's valid counter but before
+its atomic ownership claim. Another recovery finishes that attempt, a normal
+write completes, and a second migration saves the updated counter in the same
+journal. The ownership word packs attempt number and phase together. Both
+attempts reach phase 6, with distinct full words 22 and 38.
+
+All 16 current-phase claims per separate native/stock-JIT KVM guest reserve
+word 38 but apply the old counter associated with word 22. Final reads lose
+the intervening update although the latest ownership, validity, tag, sum and
+call count match completed recovery. All 16 saved-attempt controls compare 22
+against actual 38, return ECANCELED=125 without an inverse store, and leave
+fresh recovery to restore the updated counter. All 16 return-before-reuse
+controls also preserve original-access history. Native and JIT match 128 trials,
+1,536 shared snapshots and 256 actor reports; all 64 stock loads admit. Each
+guest completes 640 entries and 48 held undos with zero diagnostic timeouts,
+unexpected errors or recursion misses. First builds, guests and extraction
+succeed; compressed raw is retained.
+
+Exclusive ownership of the current phase cannot establish that previously
+saved inputs belong to it. The measured claim retains the expected attempt
+and phase in one atomic comparison, using the existing journal word rather
+than another field. This protects the demonstrated association across ordered
+reuse; it does not establish concurrent journal snapshots, attempt wrap,
+owner-death recovery or general retirement. No performance or production wait
+bound is measured. This extends the existing recovery lesson; design replacement
+safety and AGENTS.md retain the requirements.
