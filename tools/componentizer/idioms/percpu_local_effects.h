@@ -122,7 +122,9 @@ inline bool lowerGsLocalArithmetic(CallBase &call) {
     else if (!encoded.isImm() || !isa<ConstantInt>(amount) ||
         APInt(bits,encoded.getImm()) != cast<ConstantInt>(amount)->getValue().sextOrTrunc(bits)) return false;
   }
-  if (getKnownAlignment(memory,call.getModule()->getDataLayout(),&call).value() < bits/8) return false;
+  // The descriptor emits the same unlocked GS instruction, including an
+  // unaligned source address. Its ordinary proof accesses retain the actual
+  // verifier alignment checks; this is never lowered to a BPF atomic RMW.
   IRBuilder<> builder(&call); builder.SetCurrentDebugLocation(call.getDebugLoc());
   auto *result=cpuNativeArithmetic(cast<CallInst>(call),memory,bits,
       amount ? amount : builder.getIntN(bits,1),inc ? "inc" : dec ? "dec" : add ? "add" :

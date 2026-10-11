@@ -1,0 +1,4 @@
+arm,cases,matching,candidate_rc,native_rc,scope,raw
+initial,0,False,9,4,read-only GS instruction family; static typed subprogram,results/u-cpu-bindings-20261011/initial
+static-first,1024,True,0,0,read-only GS instruction family; static typed subprogram,results/u-cpu-bindings-20261011
+final,1024,True,0,0,read-only GS instruction family; static typed subprogram,results/u-cpu-bindings-20261011/final

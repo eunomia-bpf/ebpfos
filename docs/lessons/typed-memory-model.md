@@ -311,3 +311,17 @@ requires that config and the compiler's `btf_type_tag` support. Thus the earlier
 GCC image's missing source tags cannot establish canonical tag availability.
 This follow-up does establish those native tags, without proving compiler
 qualified-global emission or general destination phases. Annotation delta 0.
+
+### Trusted per-CPU global argument classification, 2026-10-11
+
+The [loaded-operand control and CSVs](../../experiments/u-imports/percpu-operands-20261011.md)
+uses correct program BTF and the production canonical Clang image. Two required
+trusted per-CPU global positives still reject at two instructions:
+`R1 type=percpu_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_`. Matching address
+space is necessary but the stock BTF-argument type class still excludes it.
+Untrusted globals pass the call boundary but reject CPU selection; a selected
+ordinary pointer rejects the qualified call. Static read/update cases admit
+with caller-derived types and the required field authority. Their 1,024-read
+native comparison does not establish independent global admission. No verifier
+check is weakened to bypass this remaining ABI obligation. Raw:
+`results/u-cpu-bindings-20261011/final/`.

@@ -3,12 +3,17 @@
 #include "../plan/koperation_result.h"
 #include "../btf_image.h"
 #include "percpu_area_types.h"
+#include <memory>
 
 namespace ebpfos {
 // The original template is argument zero; the selected field is encoded in
 // the descriptor payload. This recovers source writes for the loading table,
 // never selected-pointer provenance or a nullability/lifetime assumption.
-struct PerCpuStoreFootprint { llvm::Value *first,*second; unsigned bytes; };
+struct PerCpuStoreFootprint {
+  llvm::Value *first,*second; unsigned bytes;
+  // A diagnostic GEP for a loaded/formal root; never inserted into the module.
+  std::shared_ptr<llvm::GetElementPtrInst> address;
+};
 inline std::optional<PerCpuStoreFootprint>
 percpuStoreFootprint(llvm::Instruction &instruction,const BTF &image) {
   using namespace llvm;
@@ -44,6 +49,15 @@ percpuStoreFootprint(llvm::Instruction &instruction,const BTF &image) {
     if (!matched)return {};
   } else if (image.name(function)!=std::string(area?"bpf_ebpfos_kop_percpu_area_":"bpf_ebpfos_kop_percpu_")+(reg?"regstore":"store")+std::to_string(bits))return {};
   auto *root=dyn_cast<GlobalVariable>(call->getArgOperand(0));
+  if (!root) {
+    auto *base=call->getArgOperand(0);
+    if (!area || !rmw || !base->getType()->isPointerTy() ||
+        base->getType()->getPointerAddressSpace())return {};
+    auto address=std::shared_ptr<GetElementPtrInst>(GetElementPtrInst::Create(
+        Type::getInt8Ty(call->getContext()),base,
+        ConstantInt::get(Type::getInt64Ty(call->getContext()),offset)));
+    return PerCpuStoreFootprint{address.get(),nullptr,bits/8,std::move(address)};
+  }
   if (!root || !root->getMetadata("ebpfos.percpu.symbol") ||
       root->getAddressSpace() || root->isConstant() || root->isThreadLocal())return {};
   auto &layout=call->getModule()->getDataLayout();

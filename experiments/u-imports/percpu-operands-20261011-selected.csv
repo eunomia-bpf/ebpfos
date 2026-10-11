@@ -1,0 +1,45 @@
+kind,arm,case,status,count,message,source_sha256,raw
+compiler,frozen-WK-before,__do_trace_initcall_level,assembly-requirements,,typed CPU/context storage binding required,59d2bfbaacafdaf4fd4827c83d77de5d6d908b3a9ccf6a059e9a818238a75a40,results/u-cpu-bindings-20261011/diagnose.log.gz
+compiler,frozen-WK-before,__mod_zone_page_state,assembly-requirements,,typed CPU/context storage binding required,3dadfa74e4cf3faf04b4b17584eb5d354f6049adfbb505df38a49eed1b6acd2a,results/u-cpu-bindings-20261011/diagnose.log.gz
+compiler,frozen-WK-before,init_cea_offsets,compiled,,,0328620339d453352680ae212669c83212dd06eeaa7357231ca0351fd42b90e2,results/u-cpu-bindings-20261011/diagnose.log.gz
+compiler,frozen-WK-before,nr_processes,compiled,,,5fa9c3710e7bc671a814764a8ddb8ab9367d68939fc1ef2d9b854a858749e00b,results/u-cpu-bindings-20261011/diagnose.log.gz
+compiler,frozen-source-after,__do_trace_initcall_level,compiled,,,59d2bfbaacafdaf4fd4827c83d77de5d6d908b3a9ccf6a059e9a818238a75a40,results/u-cpu-bindings-20261011/verified-compile/54
+compiler,frozen-source-after,__mod_zone_page_state,assembly-requirements,,error: unlowered x86 assembly: segmented opcode=MOV8rm; typed CPU/context storage binding required in __mod_zone_page_state,3dadfa74e4cf3faf04b4b17584eb5d354f6049adfbb505df38a49eed1b6acd2a,results/u-cpu-bindings-20261011/verified-compile/11528
+field-table,frozen-source-after,__do_trace_initcall_level,unresolved,2,global_indirect: missing_or_external_global; offsets 0 and 8; grants 0,,results/u-cpu-bindings-20261011/54-sites.tsv.gz
+host-diagnostic,final,inc32,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,dec32,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,add32,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,sub32,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,and32,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,or32,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,xor32,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,inc64,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,dec64,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,add64,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,sub64,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,and64,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,or64,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,xor64,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,and8,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,or8,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,xor8,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,and16,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,or16,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,xor16,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,zero,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,sign,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,wide_re,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,wide_e,pass,0,source_sites=0; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,lock,pass,0,source_sites=0; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,fs,pass,0,source_sites=0; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,two_instructions,pass,0,source_sites=0; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,carry,pass,0,source_sites=0; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,boolean_index,pass,2,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,source_select,pass,2,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,unchecked_index,pass,0,source_sites=0; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,logical_zero,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,logical_sign,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,logical_immediate,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,logical_carry,pass,0,source_sites=0; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,literal_and8,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz
+host-diagnostic,final,literal_and16,pass,1,source_sites=1; LLVM verified,,results/u-cpu-bindings-20261011/host-controls.tar.gz

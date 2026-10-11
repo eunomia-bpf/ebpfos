@@ -505,6 +505,7 @@ int main(int argc,char **argv) {
     std::set<std::tuple<unsigned,uint64_t,unsigned>> loadDeclarations;
     for (Instruction &instruction:instructions(function)) {
       Value *destination=nullptr,*value=nullptr;
+      std::shared_ptr<GetElementPtrInst> cpuAddress;
       bool atomic=false,isVolatile=false;unsigned sourceBytes=0;
       if (auto *store=dyn_cast<StoreInst>(&instruction)) {
         destination=store->getPointerOperand();value=store->getValueOperand();
@@ -516,6 +517,7 @@ int main(int argc,char **argv) {
       } else if (auto *transfer=dyn_cast<MemIntrinsic>(&instruction)) destination=transfer->getRawDest();
       else if (auto store=ebpfos::percpuStoreFootprint(instruction,image)) {
         destination=store->first;value=store->second;sourceBytes=store->bytes;isVolatile=true;
+        cpuAddress=store->address;
       } else if (auto bits=ebpfos::lockedBitsFootprint(instruction,image)) {
         destination=bits->address;value=bits->mask;sourceBytes=bits->bytes;
         atomic=true;isVolatile=true;

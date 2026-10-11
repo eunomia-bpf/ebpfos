@@ -106,6 +106,14 @@ inline Value *cpuNativeRead(IRBuilder<> &builder, Value *address, unsigned bits)
   if (bits!=8 && bits!=16 && bits!=32 && bits!=64)return nullptr;
   auto *module=builder.GetInsertBlock()->getModule();
   auto field=cpuFieldAddress(address,bits/8,module->getDataLayout());
+  if (!field) {
+    auto operand=cpuPointerOperand(address,module->getDataLayout());
+    unsigned id=koperation_data::descriptorId(*module,"percpu_area_read"+std::to_string(bits));
+    if (!operand || !id)return nullptr;
+    auto *read=koperation_data::emitKoperation(builder,id,
+        (uint64_t(id)<<24)|operand->offset,{operand->root},64,true);
+    return builder.CreateTruncOrBitCast(read,builder.getIntNTy(bits));
+  }
   if (!field || field->last+cpuAreaNumber(*field->global,2)>(cpuAreaBound(*field->global)?0xffffff:32767) ||
       !field->global->getMetadata("ebpfos.percpu.symbol"))return nullptr;
   bool area=cpuAreaBound(*field->global);
@@ -245,7 +253,20 @@ inline Value *cpuNativeArithmetic(CallInst &source,Value *address,unsigned bits,
                                   Value *amount,StringRef operation,unsigned flag) {
   auto *module=source.getModule();
   auto field=cpuFieldAddress(address,bits/8,module->getDataLayout());
-  if (!field)return nullptr;
+  if (!field) {
+    auto operand=cpuPointerOperand(address,module->getDataLayout());
+    unsigned id=koperation_data::descriptorId(*module,"percpu_area_"+operation.str()+std::to_string(bits));
+    if (!operand || !id || flag>2)return nullptr;
+    IRBuilder<> builder(&source);builder.SetCurrentDebugLocation(source.getDebugLoc());
+    auto *result=koperation_data::emitKoperation(builder,id,
+        (uint64_t(flag)<<24)|operand->offset,
+        {operand->root,builder.CreateZExtOrBitCast(amount,builder.getInt64Ty())},64,true,0,false,true);
+    auto *call=cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
+    call->setMetadata("ebpfos.koperation.percpu-rmw",MDNode::get(module->getContext(),{
+        ConstantAsMetadata::get(builder.getInt32(bits)),
+        ConstantAsMetadata::get(builder.getInt32(operand->offset))}));
+    return result;
+  }
   bool area=cpuAreaBound(*field->global);
   unsigned id=koperation_data::descriptorId(*module,(area?"percpu_area_":"percpu_")+operation.str()+std::to_string(bits));
   if (!id || field->last+cpuAreaNumber(*field->global,2)>(area?0xffffff:32767) || flag>2 ||

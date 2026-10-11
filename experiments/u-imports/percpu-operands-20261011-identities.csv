@@ -1,0 +1,11 @@
+path,sha256
+/workspaces/repository/.build/wk-typed-store-abcf8e9b6/image/arch/x86/boot/bzImage,771929831cd8cc1fc56c16ba05817365b7571be914a2a869861559c1087a458c
+/workspaces/repository/.build/wk-typed-store-abcf8e9b6/image/vmlinux,775414c5d2998d145009f338ff50cc537cfdb87f547ffa861029e6785a99086a
+/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+/workspaces/repository/.build/u-cpu-bindings-next/tools/kop-bindings.so,53066547592a605e486ba6a305da1c208f686bdee90c70337c3943f8dbd7d976
+/workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so,904869fcf4616d62894c13c60df68b221f301bf758441e7becc1aad93a8fc67d
+/workspaces/repository/.build/u-cpu-bindings-next/tools/field-tool,f52f6f43dc80af6aece719bf6fe9b7f4b5f8c4de26a1a5206400d53019ac2eda
+/workspaces/repository/.build/u-cpu-bindings-next/operand-bpf,c23058bd869a6cc6fd1901978f5af569a59c6c87a9e09e20536cfa6895a8601e
+/workspaces/repository/.build/u-cpu-bindings-next/operand-native,13db886418701b3250ce041ac7198b253871f5c0a43433e2d7d30e6b94692bb1
+/workspaces/repository/.build/u-cpu-bindings-next/operands.bc,40f40f92b87179359bd1e84599ab6c8363368a46b2805955ad6107786d51253c
+/workspaces/repository/.build/u-cpu-bindings-next/operands.o,a3b8dbdd5ad327ff4fa759557da7770912c77d1d59fde188575ce5492432c8ea

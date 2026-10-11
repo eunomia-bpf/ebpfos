@@ -153,8 +153,15 @@ pending. `_prb_read_valid` emits but has unresolved callees;
 `copy_from_kernel_nofault` still stops at an incoming-register barrier.
 Cmpxchg, dynamic/remote/allocation producers and phase proofs remain open. The
 earlier GCC qualifier matrix used a removed metadata fixture; the canonical
-Clang configuration now verifies native tags without it. Qualified global
-argument emission remains open. No annotation or read promotion is added.
+Clang configuration now verifies native tags without it. [Loaded GS operands
+and messages](../../experiments/u-imports/percpu-operands-20261011.md) now emit
+constant source offsets through loaded/formal pointers: static typed read/update
+controls admit, missing/other-function authority reject, and 1,024 reads match
+separate native GS execution. Correct-BTF trusted per-CPU globals still reject
+at argument type classification; untrusted globals cannot select writable CPU
+objects. Canonical SRCU now compiles but its write authority remains unresolved;
+the core zone index and remote scalar-delta regressions remain open. Keep those
+as required proofs, with no inserted source checks, new annotations or promotions.
 
 Typed JIT reads can yield zero where native Linux faults or exception recovery
 retains a sentinel. Valid-object differentials do not resolve that semantic
