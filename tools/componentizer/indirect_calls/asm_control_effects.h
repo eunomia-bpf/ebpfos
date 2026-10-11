@@ -21,9 +21,18 @@ inline bool assemblyAddresslessState(llvm::StringRef opcode) {
 }
 
 inline bool assemblyDescriptorRead(llvm::StringRef opcode) {
-  // In 64-bit mode these load a 10-byte descriptor into CPU state. They
-  // read source storage; the reversed SIDT/SGDT instructions write it.
-  return opcode=="LIDT64m" || opcode=="LGDT64m";
+  // These read source descriptors into CPU state: ten bytes for LGDT/LIDT,
+  // sixteen for INVPCID. Reversed SIDT/SGDT instructions write source bytes.
+  return opcode=="LIDT64m" || opcode=="LGDT64m" || opcode=="INVPCID64";
+}
+
+inline bool assemblyTranslationState(llvm::StringRef opcode) {
+  // A control-register assignment and INVLPG change architectural state,
+  // not the source bytes holding callback values. INVLPG's memory-form
+  // operand supplies a linear address, without dereferencing that address.
+  // Keep reads opaque: changing translation state grants no authority to
+  // encode callable values in storage the CPU may subsequently observe.
+  return opcode=="MOV64cr" || opcode=="INVLPG";
 }
 
 // Instructions and layout directives have different meanings. An executable
@@ -126,11 +135,12 @@ inline bool assemblyControlReadOnly(llvm::StringRef source,unsigned exitLabels,b
         bool safeMsr=fault!=safeMsrSites.end() &&
           opcode==(fault->second==10 ? "WRMSR" : "RDMSR");
         if(fault!=safeMsrSites.end() && !safeMsr)return false;
-        bool state=assemblyAddresslessState(opcode) || opcode=="TRAP" || safeMsr;
+        bool translationState=assemblyTranslationState(opcode);
+        bool state=assemblyAddresslessState(opcode) || translationState || opcode=="TRAP" || safeMsr;
         bool descriptorRead=assemblyDescriptorRead(opcode);
         if(desc.isCall() || desc.isReturn() || desc.isIndirectBranch() ||
            ((desc.hasUnmodeledSideEffects() || desc.isTrap() || desc.mayStore()) && !state && !descriptorRead))return false;
-        reads|=descriptorRead || (!state && desc.mayLoad());
+        reads|=translationState || descriptorRead || (!state && desc.mayLoad());
         boundaries[section].insert(offset);instructions.push_back({section,offset,size,code});offset+=size;
       }
     } else if(*name==".altinstructions") {

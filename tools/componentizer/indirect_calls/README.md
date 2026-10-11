@@ -32,6 +32,14 @@ Unknown parameters, encoded addresses and incomplete registration effects
 also remain open. No set becomes closed merely because its observed members
 are finite. These obligations apply to tracepoint probe storage as well.
 
+Complete MC streams distinguish translation-state changes from source writes:
+control-register assignments and INVLPG retain opaque CPU reads without
+assigning callback storage. INVPCID additionally retains its actual 16-byte
+descriptor read. Neighboring stores, changed address registers, unsupported
+instructions and fault/alternative paths keep their ordinary effects. Source
+calls, attributes and ordering remain unchanged; this supplies no machine
+operation admission or permission to encode CPU-observed callable values.
+
 When template expansion proves that no operand is referenced, a complete MC
 stream with no memory effects can still have backend loads or output spills
 from indirect constraints. The analysis retains each such operand's full

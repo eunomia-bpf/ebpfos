@@ -38,10 +38,44 @@ int main() {
       !value->unknownWrites && !value->pointerRead && value->accesses.size()==1 &&
       value->accesses[0].bytes==10 && value->accesses[0].reads && !value->accesses[0].writes);
   }
-  for(StringRef text:{"movq %rax, %cr4","sidt (%rax)","sgdt (%rax)"}) {
+  for(StringRef text:{"sidt (%rax)","sgdt (%rax)"}) {
     auto value=effects(text);
     assert(!value || value->writes || value->unknownWrites);
   }
+  // Translation-state operands do not dereference or assign callback
+  // storage. Opaque reads retain CPU observers; adjacent stores are still
+  // actual writes, including through a register changed earlier in the stream.
+  for(StringRef text:{"movq %rax, %cr0","movq %rbx, %cr2","movq %rcx, %cr3",
+      "movq %rdx, %cr4","movq %r8, %cr8","invlpg (%rax)",
+      "invlpg 8(%rbx,%rcx,4)"}) {
+    auto value=effects(text);
+    assert(value && !value->writes && !value->unknownWrites && value->unknownReads &&
+      value->accesses.empty() && !value->pointerRead);
+  }
+  for(StringRef text:{"movq %rax, %cr4; movq %rcx, (%rbx)",
+      "invlpg (%rax); movq %rcx, (%rbx)"}) {
+    auto value=effects(text);
+    assert(value && value->writes && !value->unknownWrites && value->unknownReads &&
+      value->accesses.size()==1 && value->accesses[0].bank==3);
+  }
+  auto invalidatedAddress=effects("movq %cr3, %rax; invlpg (%rax); movq %rbx, (%rax)");
+  assert(invalidatedAddress && invalidatedAddress->writes && invalidatedAddress->unknownWrites &&
+    invalidatedAddress->unknownReads && invalidatedAddress->accesses.empty());
+  for(StringRef text:{"lock; invlpg (%rax)","invlpg (%rax); callq target",
+      "movq %rax, %cr4; rdmsr"})assert(!effects(text));
+  auto invalidationDescriptor=effects("invpcid 8(%rbx), %rax");
+  assert(invalidationDescriptor && invalidationDescriptor->reads && !invalidationDescriptor->writes &&
+    invalidationDescriptor->unknownReads && !invalidationDescriptor->unknownWrites &&
+    invalidationDescriptor->accesses.size()==1 && invalidationDescriptor->accesses[0].bytes==16 &&
+    invalidationDescriptor->accesses[0].offset==8 && !invalidationDescriptor->pointerRead);
+  auto changedDescriptor=effects("movq %rcx, %rbx; invpcid (%rbx), %rax");
+  assert(changedDescriptor && changedDescriptor->reads && changedDescriptor->unknownReads &&
+    !changedDescriptor->writes && changedDescriptor->accesses.empty());
+  auto descriptorWriter=effects("invpcid (%rax), %rcx; movq %rdx, (%rbx)");
+  assert(descriptorWriter && descriptorWriter->reads && descriptorWriter->writes &&
+    !descriptorWriter->unknownWrites && descriptorWriter->accesses.size()==2 &&
+    descriptorWriter->accesses[0].bytes==16 && descriptorWriter->accesses[1].bytes==8);
+  assert(!effects("lock; invpcid (%rax), %rcx"));
   for(StringRef text:{"sidt (%rax)","sgdt 8(%rbx)"}) {
     auto value=effects(text);
     assert(value && !value->reads && value->writes && !value->unknownReads &&

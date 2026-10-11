@@ -10,13 +10,30 @@ Sixteen new host controls cover read/write direction, literal instruction decodi
 
 The later report has a separate lesson for [descriptor destination spans](descriptor-store-complete-destination-span.md), retaining actual writes rather than treating reversed SIDT/SGDT operations as addressless. Its host preparation failures have their own [ElementType construction](llvm-elementtype-attribute-construction.md) and [mixed auto declaration](mixed-auto-declarator-types.md) records. The recurring snapshot-include failure remains within the [compiler stage environment lesson](scoped-compiler-stage-environment.md).
 
+The [October 11 translation-state repair and CSV](../../experiments/sc-static-calls/TRANSLATION-EFFECTS-20261011.md)
+extends this same boundary to MC `MOV64cr`, `INVLPG` and `INVPCID64`.
+Five false writers disappear in three actual source bodies, two in CORE;
+all 23 inspected assembly calls and six printed bodies remain unchanged.
+Control-register assignments and INVLPG retain opaque CPU reads. INVPCID
+also retains its complete 16-byte descriptor read, matching the two-word
+descriptor in pinned `arch/x86/include/asm/invpcid.h`. Adjacent stores and
+changed address registers remain visible. Raw
+`results/sc-translation-effects-20261011.tar.gz` retains paired scoped queries
+and the existing compiler controls. Unread source effects and other writers
+keep APIC/clock open; no KVM, admission gain or whole-image run is claimed.
+The first INVPCID candidate used the architectural mnemonic as its MC name.
+The descriptor control failed and the source comparison retained that fifth
+writer. LLVM 18's `llvm-mc --show-inst` names it `INVPCID64`; the corrected
+rule uses that decoded identity. Failed controls, query rows and opcode
+output remain under `failed-invpcid-name/` in the same raw archive.
+
 ## Root cause
 
 The fallback conflated unmodeled machine state with possible source-storage writes. Decoding the actual operand direction supports a narrower write summary while preserving register changes for later address attribution. A control-register result used by a following store still produces an unknown write; suppressing that subsequent store is not part of the repair. [C++ patch and discriminating controls](https://github.com/eunomia-bpf/ebpfos/commit/1dc0f48360f070885455e7f37774fb739d0b451a).
 
 ## Options and trade-offs
 
-Keeping every unknown write is conservative and cheap but hides known source dependencies. Treating all privileged instructions as addressless is also cheap but loses descriptor reads, stores and control-register writes. A `setup_arch` exception would avoid generic analysis without explaining other instruction streams. [Paired source comparison](../../experiments/sc-static-calls/cpu-read-effects.md), [design P1/P2/P4](../design.md).
+Keeping every unknown write is conservative and cheap but hides known source dependencies. Treating all privileged instructions as addressless is also cheap but loses descriptor reads, stores and changes of memory interpretation. A `setup_arch` exception would avoid generic analysis without explaining other instruction streams. [Paired source comparison](../../experiments/sc-static-calls/cpu-read-effects.md), [design P1/P2/P4](../design.md).
 
 The selected per-opcode MC classification costs compiler/control effort and narrows only the proven source-storage effect. It preserves Linux instructions, ordering and attributes and changes no verifier semantics or budget. Changed registers, adjacent accesses, reversed directions and unknown operations stay visible. No runtime cost, stock gain or closed target set was measured; faithful machine execution and remaining source producers are separate obligations. [Implemented controls](../../tools/componentizer/indirect_calls/test_asm_memory_effects.cpp), [measured limits](../../experiments/sc-static-calls/cpu-read-effects-20261010.csv).
 

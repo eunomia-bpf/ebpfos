@@ -91,6 +91,7 @@ inline std::optional<std::string> assemblyMemoryEffectsSource(llvm::CallBase &ca
   return expanded;
 }
 inline unsigned assemblyMemoryWidth(llvm::StringRef opcode) {
+  if(opcode=="INVPCID64")return 16;
   if(assemblyDescriptorRead(opcode) || opcode=="SIDT64m" || opcode=="SGDT64m")return 10;
   // These MC opcode families access exactly one scalar word. Bit-string,
   // vector, string and implicit-stack accesses require their own footprints.
@@ -291,7 +292,8 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
     }
     // These architectural state/order operations have no addressable data
     // access. Keep their source instructions and LLVM ordering attributes.
-    bool stateOnly=assemblyAddresslessState(opcode);
+    bool translationState=assemblyTranslationState(opcode);
+    bool stateOnly=assemblyAddresslessState(opcode) || translationState;
     bool descriptorRead=assemblyDescriptorRead(opcode);
     // SIDT/SGDT store the complete 10-byte long-mode descriptor. They
     // change source storage, so keep the write and resolve its actual span;
@@ -324,7 +326,7 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
     // The descriptor publishes a table address to architectural state.
     // Retain opaque reads: its bounded descriptor footprint cannot authorize
     // encoding function values in storage subsequently observed by the CPU.
-    effects.unknownReads |= descriptorRead;
+    effects.unknownReads |= descriptorRead || translationState;
     bool attributed=temporaryStack;
     unsigned width=assemblyMemoryWidth(opcode);
     unsigned bitWidth=assemblyBitStringWidth(opcode);
