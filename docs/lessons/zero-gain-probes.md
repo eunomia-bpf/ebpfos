@@ -114,4 +114,13 @@ List functions that would become admissible if this rule alone succeeded. If the
 
 ## Related lessons
 
+The [core atomic-result screen](../../experiments/sc-static-calls/CORE-ATOMIC-SOURCES-20261011.md)
+checks twelve highly reached CORE bodies before implementing pointer-result
+recovery. Across 71 decoded read/write sites, neither an actual BTF pointer
+slot nor direct pointer result transport is established. Eight-byte counters,
+tagged owners and page-table words do not supply a source pointer type. The
+candidate is withheld; 48 scoped writers and the APIC/clock barriers remain.
+Raw `results/sc-core-atomic-sources-20261011.tar.gz` retains the completed C++
+query and its corrected diagnostic build failure. No KVM or admission gain.
+
 [failure cause clustering](failure-cause-clustering.md), [barrier dependency closure](barrier-dependency-closure.md), [whole image course correction](whole-image-course-correction.md).

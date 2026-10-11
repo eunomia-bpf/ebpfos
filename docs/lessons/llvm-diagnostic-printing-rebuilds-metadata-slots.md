@@ -42,6 +42,13 @@ owns the independent restriction on turning record layouts into permissions.
 
 ## Notice it early
 
+The [SC atomic-result diagnostic](../../experiments/sc-static-calls/CORE-ATOMIC-SOURCES-20261011.md)
+initially failed to build because `Value.h` only forward-declares
+`ModuleSlotTracker`. Including `llvm/IR/ModuleSlotTracker.h` explicitly and
+incorporating each current function repaired the diagnostic before its
+successful twelve-body query. The raw archive preserves the failed source,
+compiler diagnostic and completed rebuild; this adds no product rule.
+
 When a small query over a large debug-rich module spends time reporting each
 row, inspect the LLVM printing overload and reuse its documented metadata
 storage before blaming source analysis or running a broader image batch.

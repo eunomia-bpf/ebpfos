@@ -1,0 +1,216 @@
+kind,function,instruction,metric,value,detail
+count,,,selected_core_bodies,12,scoped C++ diagnostic
+count,,,instructions_after_existing_image_preparation,5682,scoped C++ diagnostic
+count,,,mc_read_write_sites,71,scoped C++ diagnostic
+count,,,resolved_register_accesses,68,scoped C++ diagnostic
+count,,,full_width_accesses,39,scoped C++ diagnostic
+count,,,proven_pointer_slots,0,scoped C++ diagnostic
+count,,,direct_pointer_result_uses,0,scoped C++ diagnostic
+count,,,remaining_non_data_stores,19,scoped C++ diagnostic
+count,,,store_addresses_without_nonwrapping_proof,7,scoped C++ diagnostic
+count,,,scoped_unknown_writers,48,scoped C++ diagnostic
+count,,,new_admissions_claimed,0,scoped C++ diagnostic
+count,,,new_kvm_runs,0,scoped C++ diagnostic
+count,,,product_changes,0,scoped C++ diagnostic
+body,_prb_commit,,instructions,60,assembly=2;indirect=0
+core,_prb_commit,,historical_image_closures,14350,frozen CORE-132432 membership; not admission
+body,desc_make_final,,instructions,50,assembly=1;indirect=0
+core,desc_make_final,,historical_image_closures,14349,frozen CORE-132432 membership; not admission
+body,data_push_tail,,instructions,186,assembly=3;indirect=0
+core,data_push_tail,,historical_image_closures,14349,frozen CORE-132432 membership; not admission
+body,prb_reserve,,instructions,342,assembly=10;indirect=0
+core,prb_reserve,,historical_image_closures,14347,frozen CORE-132432 membership; not admission
+body,vprintk_store,,instructions,464,assembly=12;indirect=0
+core,vprintk_store,,historical_image_closures,14345,frozen CORE-132432 membership; not admission
+body,prb_reserve_in_last,,instructions,424,assembly=5;indirect=0
+core,prb_reserve_in_last,,historical_image_closures,14345,frozen CORE-132432 membership; not admission
+body,__mutex_unlock_slowpath,,instructions,214,assembly=8;indirect=0
+core,__mutex_unlock_slowpath,,historical_image_closures,14345,frozen CORE-132432 membership; not admission
+body,__set_pfnblock_flags_mask,,instructions,107,assembly=3;indirect=0
+core,__set_pfnblock_flags_mask,,historical_image_closures,14351,frozen CORE-132432 membership; not admission
+body,__vunmap_range_noflush,,instructions,376,assembly=7;indirect=0
+core,__vunmap_range_noflush,,historical_image_closures,14345,frozen CORE-132432 membership; not admission
+body,__zap_vma_range,,instructions,1974,assembly=27;indirect=0
+core,__zap_vma_range,,historical_image_closures,14345,frozen CORE-132432 membership; not admission
+body,__perf_event_overflow,,instructions,347,assembly=16;indirect=4
+core,__perf_event_overflow,,historical_image_closures,14345,frozen CORE-132432 membership; not admission
+body,__mutex_lock,,instructions,1138,assembly=50;indirect=0
+core,__mutex_lock,,historical_image_closures,14345,frozen CORE-132432 membership; not admission
+mc,_prb_commit,45,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,_prb_commit,45,native_slot_type,0,bytes=8;offset=0;pointer=False;address=_prb_commit:instruction:18
+mc,desc_make_final,40,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,desc_make_final,40,native_slot_type,0,bytes=8;offset=0;pointer=False;address=desc_make_final:instruction:16
+mc,data_push_tail,112,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,data_push_tail,112,native_slot_type,0,bytes=8;offset=0;pointer=False;address=data_push_tail:instruction:93
+mc,data_push_tail,162,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,data_push_tail,162,native_slot_type,45583,bytes=8;offset=0;pointer=False;address=data_push_tail:instruction:13
+mc,prb_reserve,31,accesses,0,pointer_slots=0;direct_pointer_uses=0
+mc,prb_reserve,121,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,prb_reserve,121,native_slot_type,0,bytes=8;offset=0;pointer=False;address=prb_reserve:instruction:102
+mc,prb_reserve,150,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,prb_reserve,150,native_slot_type,45583,bytes=8;offset=0;pointer=False;address=prb_reserve:instruction:52
+mc,prb_reserve,196,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,prb_reserve,196,native_slot_type,45583,bytes=8;offset=0;pointer=False;address=prb_reserve:instruction:45
+mc,prb_reserve,252,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,prb_reserve,252,native_slot_type,0,bytes=8;offset=0;pointer=False;address=prb_reserve:instruction:218
+mc,prb_reserve,265,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,prb_reserve,265,native_slot_type,45583,bytes=8;offset=0;pointer=False;address=prb_reserve:instruction:260
+mc,vprintk_store,33,accesses,0,pointer_slots=0;direct_pointer_uses=0
+mc,vprintk_store,272,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,vprintk_store,272,native_slot_type,0,bytes=8;offset=0;pointer=False;address=vprintk_store:instruction:246
+mc,vprintk_store,423,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,vprintk_store,423,native_slot_type,0,bytes=8;offset=0;pointer=False;address=vprintk_store:instruction:397
+mc,prb_reserve_in_last,18,accesses,0,pointer_slots=0;direct_pointer_uses=0
+mc,prb_reserve_in_last,87,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,prb_reserve_in_last,87,native_slot_type,0,bytes=8;offset=0;pointer=False;address=prb_reserve_in_last:instruction:62
+mc,prb_reserve_in_last,351,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,prb_reserve_in_last,351,native_slot_type,45583,bytes=8;offset=0;pointer=False;address=prb_reserve_in_last:instruction:258
+mc,__mutex_unlock_slowpath,47,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_unlock_slowpath,47,native_slot_type,45583,bytes=8;offset=0;pointer=False;address=__mutex_unlock_slowpath:argument:0
+mc,__mutex_unlock_slowpath,143,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_unlock_slowpath,143,native_slot_type,45583,bytes=8;offset=0;pointer=False;address=__mutex_unlock_slowpath:argument:0
+mc,__mutex_unlock_slowpath,176,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_unlock_slowpath,176,native_slot_type,45583,bytes=8;offset=0;pointer=False;address=__mutex_unlock_slowpath:argument:0
+mc,__mutex_unlock_slowpath,192,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_unlock_slowpath,192,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@__preempt_count
+mc,__mutex_unlock_slowpath,203,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_unlock_slowpath,203,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@__preempt_count
+mc,__set_pfnblock_flags_mask,77,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__set_pfnblock_flags_mask,77,native_slot_type,0,bytes=8;offset=0;pointer=False;address=__set_pfnblock_flags_mask:instruction:53
+mc,__set_pfnblock_flags_mask,99,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__set_pfnblock_flags_mask,99,native_slot_type,0,bytes=8;offset=0;pointer=False;address=__set_pfnblock_flags_mask:instruction:53
+mc,__vunmap_range_noflush,326,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__vunmap_range_noflush,326,native_slot_type,57637,bytes=8;offset=0;pointer=False;address=__vunmap_range_noflush:instruction:315
+mc,__zap_vma_range,504,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__zap_vma_range,504,native_slot_type,57637,bytes=8;offset=0;pointer=False;address=__zap_vma_range:instruction:443
+mc,__zap_vma_range,639,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__zap_vma_range,639,native_slot_type,57637,bytes=8;offset=0;pointer=False;address=__zap_vma_range:instruction:443
+mc,__zap_vma_range,691,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__zap_vma_range,691,native_slot_type,57637,bytes=8;offset=0;pointer=False;address=__zap_vma_range:instruction:659
+mc,__zap_vma_range,819,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__zap_vma_range,819,native_slot_type,57637,bytes=8;offset=0;pointer=False;address=__zap_vma_range:instruction:788
+mc,__zap_vma_range,982,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__zap_vma_range,982,native_slot_type,57637,bytes=8;offset=0;pointer=False;address=__zap_vma_range:instruction:443
+mc,__zap_vma_range,1076,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__zap_vma_range,1076,native_slot_type,57637,bytes=8;offset=0;pointer=False;address=__zap_vma_range:instruction:443
+mc,__zap_vma_range,1608,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__zap_vma_range,1608,native_slot_type,45583,bytes=8;offset=0;pointer=False;address=__zap_vma_range:instruction:1605
+mc,__zap_vma_range,1636,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__zap_vma_range,1636,native_slot_type,45583,bytes=8;offset=0;pointer=False;address=__zap_vma_range:instruction:1635
+mc,__zap_vma_range,1733,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__zap_vma_range,1733,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@__preempt_count
+mc,__zap_vma_range,1822,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__zap_vma_range,1822,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@__preempt_count
+mc,__zap_vma_range,1854,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__zap_vma_range,1854,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@__preempt_count
+mc,__zap_vma_range,1937,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__zap_vma_range,1937,native_slot_type,45583,bytes=8;offset=0;pointer=False;address=__zap_vma_range:instruction:1928
+mc,__perf_event_overflow,55,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__perf_event_overflow,55,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@bpf_prog_active
+mc,__perf_event_overflow,63,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__perf_event_overflow,63,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@bpf_prog_active
+mc,__perf_event_overflow,69,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__perf_event_overflow,69,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@__preempt_count
+mc,__perf_event_overflow,123,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__perf_event_overflow,123,native_slot_type,45583,bytes=8;offset=0;pointer=False;address=__perf_event_overflow:instruction:118
+mc,__perf_event_overflow,129,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__perf_event_overflow,129,native_slot_type,45583,bytes=8;offset=0;pointer=False;address=__perf_event_overflow:instruction:124
+mc,__perf_event_overflow,144,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__perf_event_overflow,144,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@__preempt_count
+mc,__perf_event_overflow,157,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__perf_event_overflow,157,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@bpf_prog_active
+mc,__perf_event_overflow,169,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__perf_event_overflow,169,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=__perf_event_overflow:instruction:7
+mc,__perf_event_overflow,255,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__perf_event_overflow,255,native_slot_type,45583,bytes=8;offset=0;pointer=False;address=__perf_event_overflow:instruction:253
+mc,__perf_event_overflow,288,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__perf_event_overflow,288,native_slot_type,45583,bytes=8;offset=0;pointer=False;address=__perf_event_overflow:instruction:257
+mc,__mutex_lock,31,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,31,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@__preempt_count
+mc,__mutex_lock,101,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,101,native_slot_type,45583,bytes=8;offset=0;pointer=False;address=__mutex_lock:argument:0
+mc,__mutex_lock,211,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,211,native_slot_type,45583,bytes=8;offset=0;pointer=False;address=__mutex_lock:argument:0
+mc,__mutex_lock,277,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,277,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@__preempt_count
+mc,__mutex_lock,281,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,281,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@__preempt_count
+mc,__mutex_lock,298,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,298,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@__preempt_count
+mc,__mutex_lock,363,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,363,native_slot_type,45583,bytes=8;offset=0;pointer=False;address=__mutex_lock:argument:0
+mc,__mutex_lock,415,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,415,native_slot_type,45583,bytes=8;offset=0;pointer=False;address=__mutex_lock:argument:0
+mc,__mutex_lock,459,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,459,native_slot_type,57636,bytes=4;offset=0;pointer=False;address=__mutex_lock:instruction:456
+mc,__mutex_lock,534,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,534,native_slot_type,45583,bytes=8;offset=0;pointer=False;address=__mutex_lock:argument:0
+mc,__mutex_lock,601,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,601,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@__preempt_count
+mc,__mutex_lock,612,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,612,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@__preempt_count
+mc,__mutex_lock,625,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,625,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@__preempt_count
+mc,__mutex_lock,629,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,629,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@__preempt_count
+mc,__mutex_lock,672,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,672,native_slot_type,57636,bytes=4;offset=0;pointer=False;address=__mutex_lock:instruction:456
+mc,__mutex_lock,735,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,735,native_slot_type,45583,bytes=8;offset=0;pointer=False;address=__mutex_lock:argument:0
+mc,__mutex_lock,829,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,829,native_slot_type,45583,bytes=8;offset=0;pointer=False;address=__mutex_lock:argument:0
+mc,__mutex_lock,890,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,890,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@__preempt_count
+mc,__mutex_lock,894,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,894,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@__preempt_count
+mc,__mutex_lock,981,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,981,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@__preempt_count
+mc,__mutex_lock,992,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,992,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@__preempt_count
+mc,__mutex_lock,1004,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,1004,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@__preempt_count
+mc,__mutex_lock,1099,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,1099,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@__preempt_count
+mc,__mutex_lock,1110,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,1110,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@__preempt_count
+mc,__mutex_lock,1122,accesses,1,pointer_slots=0;direct_pointer_uses=0
+access,__mutex_lock,1122,native_slot_type,43594,bytes=4;offset=0;pointer=False;address=@__preempt_count
+store,prb_reserve,306,native_type,49685,bytes=8;offset=0;native_data=True;address_safe=False
+store,prb_reserve,310,native_type,49685,bytes=8;offset=0;native_data=True;address_safe=False
+store,prb_reserve_in_last,157,native_type,0,bytes=2;offset=0;native_data=False;address_safe=False
+store,prb_reserve_in_last,175,native_type,0,bytes=8;offset=0;native_data=False;address_safe=False
+store,prb_reserve_in_last,176,native_type,0,bytes=8;offset=0;native_data=False;address_safe=False
+store,prb_reserve_in_last,223,native_type,0,bytes=2;offset=0;native_data=False;address_safe=False
+store,prb_reserve_in_last,383,native_type,35602,bytes=8;offset=0;native_data=False;address_safe=True
+store,prb_reserve_in_last,395,native_type,0,bytes=8;offset=0;native_data=False;address_safe=False
+store,__vunmap_range_noflush,190,native_type,0,bytes=8;offset=0;native_data=False;address_safe=True
+store,__vunmap_range_noflush,208,native_type,0,bytes=8;offset=0;native_data=False;address_safe=True
+store,__vunmap_range_noflush,273,native_type,0,bytes=8;offset=0;native_data=False;address_safe=True
+store,__vunmap_range_noflush,291,native_type,0,bytes=8;offset=0;native_data=False;address_safe=True
+store,__zap_vma_range,245,native_type,0,bytes=8;offset=0;native_data=False;address_safe=True
+store,__zap_vma_range,680,native_type,1258,bytes=8;offset=8;native_data=False;address_safe=True
+store,__zap_vma_range,808,native_type,1258,bytes=8;offset=0;native_data=True;address_safe=True
+store,__zap_vma_range,1406,native_type,1258,bytes=8;offset=0;native_data=True;address_safe=True
+store,__zap_vma_range,1517,native_type,0,bytes=8;offset=0;native_data=False;address_safe=True
+store,__zap_vma_range,1534,native_type,0,bytes=8;offset=0;native_data=False;address_safe=True
+store,__zap_vma_range,1838,native_type,0,bytes=8;offset=0;native_data=False;address_safe=True
+wk_rank,__ebpfos_bound_apic_call_read,,blocked_compiled_closures,9314,WK 002309;owner=SC;state=unavailable body or binding
+wk_rank,__ebpfos_bound_apic_call_write,,blocked_compiled_closures,9313,WK 002309;owner=SC;state=unavailable body or binding
+wk_rank,ktime_get_with_offset,,blocked_compiled_closures,9310,WK 002309;owner=SC;state=not compiled
+wk_rank,_prb_commit,,blocked_compiled_closures,9303,WK 002309;owner=P;state=not compiled
+wk_rank,__mutex_lock,,blocked_compiled_closures,9301,WK 002309;owner=U;state=not compiled
+wk_rank,__mutex_unlock_slowpath,,blocked_compiled_closures,9301,WK 002309;owner=U;state=not compiled
+wk_rank,__perf_event_overflow,,blocked_compiled_closures,9301,WK 002309;owner=SC;state=not compiled
+wk_rank,__vunmap_range_noflush,,blocked_compiled_closures,9301,WK 002309;owner=P;state=not compiled
+wk_rank,__zap_vma_range,,blocked_compiled_closures,9301,WK 002309;owner=U;state=not compiled
+wk_rank,prb_reserve,,blocked_compiled_closures,9301,WK 002309;owner=P;state=not compiled
+wk_rank,prb_reserve_in_last,,blocked_compiled_closures,9301,WK 002309;owner=P;state=not compiled
+wk_rank,vprintk_store,,blocked_compiled_closures,9301,WK 002309;owner=U;state=not compiled
+wk_count,,,compiled,14198,completed WK 002309; no SC attribution
+wk_count,,,own_body_admitted,2958,completed WK 002309; no SC attribution
+wk_count,,,closure_complete,2737,completed WK 002309; no SC attribution
+writer_reason,,,opaque_call_memory_effect,25,scoped source obligations remain
+writer_reason,,,memory_intrinsic,3,scoped source obligations remain
+writer_reason,,,unmapped_code_residence,19,scoped source obligations remain
+writer_reason,,,opaque_indirect_memory_effect,1,scoped source obligations remain
+build_failure,,,missing_ModuleSlotTracker_header,1,first diagnostic build exit 1; explicit header and current-function incorporation corrected
