@@ -1,0 +1,363 @@
+member,line_in_preview,record,key,value
+p-register-width-20261011/differential/commands.json,0,json,.length,8
+p-register-width-20261011/differential/commands.json,0,json,[0].label,driver
+p-register-width-20261011/differential/commands.json,0,json,[0].argv.length,10
+p-register-width-20261011/differential/commands.json,0,json,[0].argv[0],clang-18
+p-register-width-20261011/differential/commands.json,0,json,[0].argv[1],-target
+p-register-width-20261011/differential/commands.json,0,json,[0].argv[2],x86_64-linux-gnu
+p-register-width-20261011/differential/commands.json,0,json,[0].argv[3],-O2
+p-register-width-20261011/differential/commands.json,0,json,[0].argv[4],-g
+p-register-width-20261011/differential/commands.json,0,json,[0].argv[5],-emit-llvm
+p-register-width-20261011/differential/commands.json,0,json,[0].argv[6],-c
+p-register-width-20261011/differential/commands.json,0,json,[0].argv[7],/workspaces/repository/experiments/p-inline-asm/register_width_driver.c
+p-register-width-20261011/differential/commands.json,0,json,[0].argv[8],-o
+p-register-width-20261011/differential/commands.json,0,json,[0].argv[9],/tmp/p-register-width-20261011/family/driver.bc
+p-register-width-20261011/differential/commands.json,0,json,[1].label,lift
+p-register-width-20261011/differential/commands.json,0,json,[1].argv.length,6
+p-register-width-20261011/differential/commands.json,0,json,[1].argv[0],opt-18
+p-register-width-20261011/differential/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/results/p-register-width-20261011/candidate.so
+p-register-width-20261011/differential/commands.json,0,json,[1].argv[2],"-passes=p-x86-lower,default<O2>,verify"
+p-register-width-20261011/differential/commands.json,0,json,[1].argv[3],/tmp/p-register-width-20261011/family/driver.bc
+p-register-width-20261011/differential/commands.json,0,json,[1].argv[4],-o
+p-register-width-20261011/differential/commands.json,0,json,[1].argv[5],/tmp/p-register-width-20261011/family/lifted.bc
+p-register-width-20261011/differential/commands.json,0,json,[2].label,codegen
+p-register-width-20261011/differential/commands.json,0,json,[2].argv.length,7
+p-register-width-20261011/differential/commands.json,0,json,[2].argv[0],llc-18
+p-register-width-20261011/differential/commands.json,0,json,[2].argv[1],-mtriple=bpf
+p-register-width-20261011/differential/commands.json,0,json,[2].argv[2],-mcpu=v3
+p-register-width-20261011/differential/commands.json,0,json,[2].argv[3],-filetype=obj
+p-register-width-20261011/differential/commands.json,0,json,[2].argv[4],/tmp/p-register-width-20261011/family/lifted.bc
+p-register-width-20261011/differential/commands.json,0,json,[2].argv[5],-o
+p-register-width-20261011/differential/commands.json,0,json,[2].argv[6],/tmp/p-register-width-20261011/family/closure.o
+p-register-width-20261011/differential/commands.json,0,json,[3].label,native
+p-register-width-20261011/differential/commands.json,0,json,[3].argv.length,8
+p-register-width-20261011/differential/commands.json,0,json,[3].argv[0],clang-18
+p-register-width-20261011/differential/commands.json,0,json,[3].argv[1],-O2
+p-register-width-20261011/differential/commands.json,0,json,[3].argv[2],-g
+p-register-width-20261011/differential/commands.json,0,json,[3].argv[3],-static
+p-register-width-20261011/differential/commands.json,0,json,[3].argv[4],-DNATIVE_ORACLE
+p-register-width-20261011/differential/commands.json,0,json,[3].argv[5],/workspaces/repository/experiments/p-inline-asm/register_width_driver.c
+p-register-width-20261011/differential/commands.json,0,json,[3].argv[6],-o
+p-register-width-20261011/differential/commands.json,0,json,[3].argv[7],/tmp/p-register-width-20261011/family/oracle
+p-register-width-20261011/differential/commands.json,0,json,[4].label,runner
+p-register-width-20261011/differential/commands.json,0,json,[4].argv.length,14
+p-register-width-20261011/differential/commands.json,0,json,[4].argv[0],clang-18
+p-register-width-20261011/differential/commands.json,0,json,[4].argv[1],-O2
+p-register-width-20261011/differential/commands.json,0,json,[4].argv[2],-static
+p-register-width-20261011/differential/commands.json,0,json,[4].argv[3],-I
+p-register-width-20261011/differential/commands.json,0,json,[4].argv[4],/workspaces/repository/kernel/tools/lib
+p-register-width-20261011/differential/commands.json,0,json,[4].argv[5],-I
+p-register-width-20261011/differential/commands.json,0,json,[4].argv[6],/workspaces/repository/kernel/tools/include
+p-register-width-20261011/differential/commands.json,0,json,[4].argv[7],/workspaces/repository/experiments/u-imports/write_closure_runner.c
+p-register-width-20261011/differential/commands.json,0,json,[4].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+p-register-width-20261011/differential/commands.json,0,json,[4].argv[9],-lelf
+p-register-width-20261011/differential/commands.json,0,json,[4].argv[10],-lz
+p-register-width-20261011/differential/commands.json,0,json,[4].argv[11],-lzstd
+p-register-width-20261011/differential/commands.json,0,json,[4].argv[12],-o
+p-register-width-20261011/differential/commands.json,0,json,[4].argv[13],/tmp/p-register-width-20261011/family/runner
+p-register-width-20261011/differential/commands.json,0,json,[5].label,native-kvm
+p-register-width-20261011/differential/commands.json,0,json,[5].argv.length,16
+p-register-width-20261011/differential/commands.json,0,json,[5].argv[0],qemu-system-x86_64
+p-register-width-20261011/differential/commands.json,0,json,[5].argv[1],-enable-kvm
+p-register-width-20261011/differential/commands.json,0,json,[5].argv[2],-cpu
+p-register-width-20261011/differential/commands.json,0,json,[5].argv[3],host
+p-register-width-20261011/differential/commands.json,0,json,[5].argv[4],-smp
+p-register-width-20261011/differential/commands.json,0,json,[5].argv[5],4
+p-register-width-20261011/differential/commands.json,0,json,[5].argv[6],-m
+p-register-width-20261011/differential/commands.json,0,json,[5].argv[7],2048
+p-register-width-20261011/differential/commands.json,0,json,[5].argv[8],-kernel
+p-register-width-20261011/differential/commands.json,0,json,[5].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+p-register-width-20261011/differential/commands.json,0,json,[5].argv[10],-initrd
+p-register-width-20261011/differential/commands.json,0,json,[5].argv[11],/tmp/p-register-width-20261011/family/native-initramfs.gz
+p-register-width-20261011/differential/commands.json,0,json,[5].argv[12],-append
+p-register-width-20261011/differential/commands.json,0,json,[5].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-register-width-20261011/differential/commands.json,0,json,[5].argv[14],-nographic
+p-register-width-20261011/differential/commands.json,0,json,[5].argv[15],-no-reboot
+p-register-width-20261011/differential/commands.json,0,json,[6].label,bpf-kvm
+p-register-width-20261011/differential/commands.json,0,json,[6].argv.length,16
+p-register-width-20261011/differential/commands.json,0,json,[6].argv[0],qemu-system-x86_64
+p-register-width-20261011/differential/commands.json,0,json,[6].argv[1],-enable-kvm
+p-register-width-20261011/differential/commands.json,0,json,[6].argv[2],-cpu
+p-register-width-20261011/differential/commands.json,0,json,[6].argv[3],host
+p-register-width-20261011/differential/commands.json,0,json,[6].argv[4],-smp
+p-register-width-20261011/differential/commands.json,0,json,[6].argv[5],4
+p-register-width-20261011/differential/commands.json,0,json,[6].argv[6],-m
+p-register-width-20261011/differential/commands.json,0,json,[6].argv[7],2048
+p-register-width-20261011/differential/commands.json,0,json,[6].argv[8],-kernel
+p-register-width-20261011/differential/commands.json,0,json,[6].argv[9],.build/wk-typed-store-094d11884/image/arch/x86/boot/bzImage
+p-register-width-20261011/differential/commands.json,0,json,[6].argv[10],-initrd
+p-register-width-20261011/differential/commands.json,0,json,[6].argv[11],/tmp/p-register-width-20261011/family/bpf-initramfs.gz
+p-register-width-20261011/differential/commands.json,0,json,[6].argv[12],-append
+p-register-width-20261011/differential/commands.json,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-register-width-20261011/differential/commands.json,0,json,[6].argv[14],-nographic
+p-register-width-20261011/differential/commands.json,0,json,[6].argv[15],-no-reboot
+p-register-width-20261011/differential/commands.json,0,json,[7].label,admission-kvm
+p-register-width-20261011/differential/commands.json,0,json,[7].argv.length,16
+p-register-width-20261011/differential/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+p-register-width-20261011/differential/commands.json,0,json,[7].argv[1],-enable-kvm
+p-register-width-20261011/differential/commands.json,0,json,[7].argv[2],-cpu
+p-register-width-20261011/differential/commands.json,0,json,[7].argv[3],host
+p-register-width-20261011/differential/commands.json,0,json,[7].argv[4],-smp
+p-register-width-20261011/differential/commands.json,0,json,[7].argv[5],4
+p-register-width-20261011/differential/commands.json,0,json,[7].argv[6],-m
+p-register-width-20261011/differential/commands.json,0,json,[7].argv[7],2048
+p-register-width-20261011/differential/commands.json,0,json,[7].argv[8],-kernel
+p-register-width-20261011/differential/commands.json,0,json,[7].argv[9],/workspaces/repository/.build/wk-typed-store-094d11884/image/arch/x86/boot/bzImage
+p-register-width-20261011/differential/commands.json,0,json,[7].argv[10],-initrd
+p-register-width-20261011/differential/commands.json,0,json,[7].argv[11],/tmp/p-register-width-20261011/family/admission-initramfs.gz
+p-register-width-20261011/differential/commands.json,0,json,[7].argv[12],-append
+p-register-width-20261011/differential/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-register-width-20261011/differential/commands.json,0,json,[7].argv[14],-nographic
+p-register-width-20261011/differential/commands.json,0,json,[7].argv[15],-no-reboot
+p-register-width-20261011/differential/admission-verifier.log,1,observation,text,processed 57 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+p-register-width-20261011/differential/bpf-verifier.log,1,observation,text,processed 57 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+p-register-width-20261011/differential/summary.json,0,json,paired_cases,1024
+p-register-width-20261011/differential/summary.json,0,json,differences,0
+p-register-width-20261011/differential/summary.json,0,json,family,arithmetic
+p-register-width-20261011/differential/summary.json,0,json,comparison,paired output values
+p-register-width-20261011/differential/summary.json,0,json,inline_call_alternatives,false
+p-register-width-20261011/differential/summary.json,0,json,late_memory,false
+p-register-width-20261011/differential/summary.json,0,json,following_alignment,false
+p-register-width-20261011/differential/summary.json,0,json,atomic_witness,false
+p-register-width-20261011/differential/summary.json,0,json,plain_offsets,false
+p-register-width-20261011/differential/summary.json,0,json,instructions.length,5
+p-register-width-20261011/differential/summary.json,0,json,instructions[0],MOV64rr
+p-register-width-20261011/differential/summary.json,0,json,instructions[1],MOV32rr
+p-register-width-20261011/differential/summary.json,0,json,instructions[2],ADD32rr
+p-register-width-20261011/differential/summary.json,0,json,instructions[3],SHR32ri
+p-register-width-20261011/differential/summary.json,0,json,instructions[4],NOT64r
+p-register-width-20261011/differential/summary.json,0,json,canonical_stock_load,false
+p-register-width-20261011/differential/summary.json,0,json,stock_load,true
+p-register-width-20261011/differential/summary.json,0,json,admission_btf,/workspaces/repository/.build/wk-typed-store-094d11884/image/vmlinux
+p-register-width-20261011/differential/summary.json,0,json,admission_image,/workspaces/repository/.build/wk-typed-store-094d11884/image/arch/x86/boot/bzImage
+p-register-width-20261011/differential/summary.json,0,json,execution_image,/workspaces/repository/.build/wk-typed-store-094d11884/image/arch/x86/boot/bzImage
+p-register-width-20261011/differential/summary.json,0,json,register_widths,true
+p-register-width-20261011/differential/summary.json,0,json,observables,"full 64-bit outputs after MOV32/ADD32/masked-zero SHR32, with nonzero incoming high halves; narrow input widened only after its decoded MOV32; native/BPF run separately"
+p-register-width-20261011/initial-corrected-controls.log,3,observation,text,Ran 4 tests in 0.425s
+p-register-width-20261011/initial-corrected-controls.log,5,observation,text,OK
+p-register-width-20261011/candidate-controls.log,3,observation,text,Ran 4 tests in 0.454s
+p-register-width-20261011/candidate-controls.log,5,observation,text,OK
+p-register-width-20261011/candidate-build.json,0,json,command.length,27
+p-register-width-20261011/candidate-build.json,0,json,command[0],clang++-18
+p-register-width-20261011/candidate-build.json,0,json,command[1],-O2
+p-register-width-20261011/candidate-build.json,0,json,command[2],-I/usr/lib/llvm-18/include
+p-register-width-20261011/candidate-build.json,0,json,command[3],-std=c++17
+p-register-width-20261011/candidate-build.json,0,json,command[4],-fno-exceptions
+p-register-width-20261011/candidate-build.json,0,json,command[5],-funwind-tables
+p-register-width-20261011/candidate-build.json,0,json,command[6],-D_GNU_SOURCE
+p-register-width-20261011/candidate-build.json,0,json,command[7],-D__STDC_CONSTANT_MACROS
+p-register-width-20261011/candidate-build.json,0,json,command[8],-D__STDC_FORMAT_MACROS
+p-register-width-20261011/candidate-build.json,0,json,command[9],-D__STDC_LIMIT_MACROS
+p-register-width-20261011/candidate-build.json,0,json,command[10],-L/usr/lib/llvm-18/lib
+p-register-width-20261011/candidate-build.json,0,json,command[11],-lLLVM-18
+p-register-width-20261011/candidate-build.json,0,json,command[12],-std=c++17
+p-register-width-20261011/candidate-build.json,0,json,command[13],-I
+p-register-width-20261011/candidate-build.json,0,json,command[14],/workspaces/repository/kernel/tools/lib
+p-register-width-20261011/candidate-build.json,0,json,command[15],-I
+p-register-width-20261011/candidate-build.json,0,json,command[16],/workspaces/repository/kernel/tools/include
+p-register-width-20261011/candidate-build.json,0,json,command[17],-shared
+p-register-width-20261011/candidate-build.json,0,json,command[18],-fPIC
+p-register-width-20261011/candidate-build.json,0,json,command[19],"-Wl,-z,defs"
+p-register-width-20261011/candidate-build.json,0,json,command[20],/workspaces/repository/results/p-register-width-20261011/source/tools/componentizer/plan/x86_ir_pass.cpp
+p-register-width-20261011/candidate-build.json,0,json,command[21],-l:libbpf.so.1
+p-register-width-20261011/candidate-build.json,0,json,command[22],-lelf
+p-register-width-20261011/candidate-build.json,0,json,command[23],-lz
+p-register-width-20261011/candidate-build.json,0,json,command[24],-lzstd
+p-register-width-20261011/candidate-build.json,0,json,command[25],-o
+p-register-width-20261011/candidate-build.json,0,json,command[26],/workspaces/repository/results/p-register-width-20261011/candidate.so
+p-register-width-20261011/candidate-build.json,0,json,returncode,0
+p-register-width-20261011/candidate-build.json,0,json,seconds,35.3678402910009
+p-register-width-20261011/dependencies.txt,1,observation,text,x86_ir_pass.o: tools/componentizer/plan/x86_ir_pass.cpp \
+p-register-width-20261011/dependencies.txt,86,observation,text,/usr/lib/llvm-18/include/llvm/Support/Error.h \
+p-register-width-20261011/dependencies.txt,87,observation,text,/usr/lib/llvm-18/include/llvm-c/Error.h \
+p-register-width-20261011/dependencies.txt,152,observation,text,/usr/lib/llvm-18/include/llvm/Pass.h \
+p-register-width-20261011/dependencies.txt,227,observation,text,tools/componentizer/plan/../idioms/../plan/koperation_result.h \
+p-register-width-20261011/dependencies.txt,327,observation,text,/usr/lib/llvm-18/include/llvm/Object/Error.h \
+p-register-width-20261011/dependencies.txt,353,observation,text,tools/componentizer/plan/asm_register_results.h \
+p-register-width-20261011/dependencies.txt,358,observation,text,tools/componentizer/plan/koperation_result.h \
+p-register-width-20261011/baseline-build.json,0,json,command.length,27
+p-register-width-20261011/baseline-build.json,0,json,command[0],clang++-18
+p-register-width-20261011/baseline-build.json,0,json,command[1],-O2
+p-register-width-20261011/baseline-build.json,0,json,command[2],-I/usr/lib/llvm-18/include
+p-register-width-20261011/baseline-build.json,0,json,command[3],-std=c++17
+p-register-width-20261011/baseline-build.json,0,json,command[4],-fno-exceptions
+p-register-width-20261011/baseline-build.json,0,json,command[5],-funwind-tables
+p-register-width-20261011/baseline-build.json,0,json,command[6],-D_GNU_SOURCE
+p-register-width-20261011/baseline-build.json,0,json,command[7],-D__STDC_CONSTANT_MACROS
+p-register-width-20261011/baseline-build.json,0,json,command[8],-D__STDC_FORMAT_MACROS
+p-register-width-20261011/baseline-build.json,0,json,command[9],-D__STDC_LIMIT_MACROS
+p-register-width-20261011/baseline-build.json,0,json,command[10],-L/usr/lib/llvm-18/lib
+p-register-width-20261011/baseline-build.json,0,json,command[11],-lLLVM-18
+p-register-width-20261011/baseline-build.json,0,json,command[12],-std=c++17
+p-register-width-20261011/baseline-build.json,0,json,command[13],-I
+p-register-width-20261011/baseline-build.json,0,json,command[14],/workspaces/repository/kernel/tools/lib
+p-register-width-20261011/baseline-build.json,0,json,command[15],-I
+p-register-width-20261011/baseline-build.json,0,json,command[16],/workspaces/repository/kernel/tools/include
+p-register-width-20261011/baseline-build.json,0,json,command[17],-shared
+p-register-width-20261011/baseline-build.json,0,json,command[18],-fPIC
+p-register-width-20261011/baseline-build.json,0,json,command[19],"-Wl,-z,defs"
+p-register-width-20261011/baseline-build.json,0,json,command[20],/workspaces/repository/results/p-register-width-20261011/baseline-source/tools/componentizer/plan/x86_ir_pass.cpp
+p-register-width-20261011/baseline-build.json,0,json,command[21],-l:libbpf.so.1
+p-register-width-20261011/baseline-build.json,0,json,command[22],-lelf
+p-register-width-20261011/baseline-build.json,0,json,command[23],-lz
+p-register-width-20261011/baseline-build.json,0,json,command[24],-lzstd
+p-register-width-20261011/baseline-build.json,0,json,command[25],-o
+p-register-width-20261011/baseline-build.json,0,json,command[26],/workspaces/repository/results/p-register-width-20261011/baseline.so
+p-register-width-20261011/baseline-build.json,0,json,returncode,0
+p-register-width-20261011/baseline-build.json,0,json,seconds,36.915535017848015
+p-register-width-20261011/controls.json,0,json,.length,2
+p-register-width-20261011/controls.json,0,json,[0].arm,baseline
+p-register-width-20261011/controls.json,0,json,[0].rc,1
+p-register-width-20261011/controls.json,0,json,[1].arm,candidate
+p-register-width-20261011/controls.json,0,json,[1].rc,0
+p-register-width-20261011/source-delta.json,0,json,.length,1
+p-register-width-20261011/source-delta.json,0,json,[0],tools/componentizer/plan/asm_lifter.h
+p-register-width-20261011/build-settings.json,0,json,flags.length,10
+p-register-width-20261011/build-settings.json,0,json,flags[0],-I/usr/lib/llvm-18/include
+p-register-width-20261011/build-settings.json,0,json,flags[1],-std=c++17
+p-register-width-20261011/build-settings.json,0,json,flags[2],-fno-exceptions
+p-register-width-20261011/build-settings.json,0,json,flags[3],-funwind-tables
+p-register-width-20261011/build-settings.json,0,json,flags[4],-D_GNU_SOURCE
+p-register-width-20261011/build-settings.json,0,json,flags[5],-D__STDC_CONSTANT_MACROS
+p-register-width-20261011/build-settings.json,0,json,flags[6],-D__STDC_FORMAT_MACROS
+p-register-width-20261011/build-settings.json,0,json,flags[7],-D__STDC_LIMIT_MACROS
+p-register-width-20261011/build-settings.json,0,json,flags[8],-L/usr/lib/llvm-18/lib
+p-register-width-20261011/build-settings.json,0,json,flags[9],-lLLVM-18
+p-register-width-20261011/build-settings.json,0,json,dependency_command.length,18
+p-register-width-20261011/build-settings.json,0,json,dependency_command[0],clang++-18
+p-register-width-20261011/build-settings.json,0,json,dependency_command[1],-MM
+p-register-width-20261011/build-settings.json,0,json,dependency_command[2],-I/usr/lib/llvm-18/include
+p-register-width-20261011/build-settings.json,0,json,dependency_command[3],-std=c++17
+p-register-width-20261011/build-settings.json,0,json,dependency_command[4],-fno-exceptions
+p-register-width-20261011/build-settings.json,0,json,dependency_command[5],-funwind-tables
+p-register-width-20261011/build-settings.json,0,json,dependency_command[6],-D_GNU_SOURCE
+p-register-width-20261011/build-settings.json,0,json,dependency_command[7],-D__STDC_CONSTANT_MACROS
+p-register-width-20261011/build-settings.json,0,json,dependency_command[8],-D__STDC_FORMAT_MACROS
+p-register-width-20261011/build-settings.json,0,json,dependency_command[9],-D__STDC_LIMIT_MACROS
+p-register-width-20261011/build-settings.json,0,json,dependency_command[10],-L/usr/lib/llvm-18/lib
+p-register-width-20261011/build-settings.json,0,json,dependency_command[11],-lLLVM-18
+p-register-width-20261011/build-settings.json,0,json,dependency_command[12],-std=c++17
+p-register-width-20261011/build-settings.json,0,json,dependency_command[13],-I
+p-register-width-20261011/build-settings.json,0,json,dependency_command[14],kernel/tools/lib
+p-register-width-20261011/build-settings.json,0,json,dependency_command[15],-I
+p-register-width-20261011/build-settings.json,0,json,dependency_command[16],kernel/tools/include
+p-register-width-20261011/build-settings.json,0,json,dependency_command[17],tools/componentizer/plan/x86_ir_pass.cpp
+p-register-width-20261011/build-settings.json,0,json,snapshot_files,38
+p-register-width-20261011/baseline-controls.log,3,observation,text,"FAIL: test_unbound_input_high_bits_stay_unbound (__main__.RegisterWidths.test_unbound_input_high_bits_stay_unbound) (constraint='r', body='movq ${1:q},$0')"
+p-register-width-20261011/baseline-controls.log,3,field,constraint,"'r',"
+p-register-width-20261011/baseline-controls.log,3,field,body,'movq
+p-register-width-20261011/baseline-controls.log,8,observation,text,"AssertionError: ' asm ' not found in '; ModuleID = \'/tmp/tmpt_3j3pk2/input.ll\'\nsource_filename = ""/tmp/tmpt_3j3pk2/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i64 @probe(i32 %input) {\n  %1 = zext i32 %input to i64\n  ret i64 %1\n}\n'"
+p-register-width-20261011/baseline-controls.log,11,observation,text,"FAIL: test_unbound_input_high_bits_stay_unbound (__main__.RegisterWidths.test_unbound_input_high_bits_stay_unbound) (constraint='r', body='movq ${1:q},$0; notq $0')"
+p-register-width-20261011/baseline-controls.log,11,field,constraint,"'r',"
+p-register-width-20261011/baseline-controls.log,11,field,body,'movq
+p-register-width-20261011/baseline-controls.log,16,observation,text,"AssertionError: ' asm ' not found in '; ModuleID = \'/tmp/tmpp5g15uys/input.ll\'\nsource_filename = ""/tmp/tmpp5g15uys/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i64 @probe(i32 %input) {\n  %1 = zext i32 %input to i64\n  %2 = xor i64 %1, -1\n  ret i64 %2\n}\n'"
+p-register-width-20261011/baseline-controls.log,19,observation,text,"FAIL: test_unbound_input_high_bits_stay_unbound (__main__.RegisterWidths.test_unbound_input_high_bits_stay_unbound) (constraint='r', body='movl $1,${0:k}; xorq ${1:q},$0')"
+p-register-width-20261011/baseline-controls.log,19,field,constraint,"'r',"
+p-register-width-20261011/baseline-controls.log,19,field,body,'movl
+p-register-width-20261011/baseline-controls.log,24,observation,text,"AssertionError: ' asm ' not found in '; ModuleID = \'/tmp/tmpldvn7uvd/input.ll\'\nsource_filename = ""/tmp/tmpldvn7uvd/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i64 @probe(i32 %input) {\n  %1 = zext i32 %input to i64\n  %2 = zext i32 %input to i64\n  %3 = xor i64 %1, %2\n  ret i64 %3\n}\n'"
+p-register-width-20261011/baseline-controls.log,27,observation,text,"FAIL: test_unbound_input_high_bits_stay_unbound (__main__.RegisterWidths.test_unbound_input_high_bits_stay_unbound) (constraint='q', body='movq ${1:q},$0')"
+p-register-width-20261011/baseline-controls.log,27,field,constraint,"'q',"
+p-register-width-20261011/baseline-controls.log,27,field,body,'movq
+p-register-width-20261011/baseline-controls.log,32,observation,text,"AssertionError: ' asm ' not found in '; ModuleID = \'/tmp/tmpt5sk545w/input.ll\'\nsource_filename = ""/tmp/tmpt5sk545w/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i64 @probe(i32 %input) {\n  %1 = zext i32 %input to i64\n  ret i64 %1\n}\n'"
+p-register-width-20261011/baseline-controls.log,35,observation,text,"FAIL: test_unbound_input_high_bits_stay_unbound (__main__.RegisterWidths.test_unbound_input_high_bits_stay_unbound) (constraint='q', body='movq ${1:q},$0; notq $0')"
+p-register-width-20261011/baseline-controls.log,35,field,constraint,"'q',"
+p-register-width-20261011/baseline-controls.log,35,field,body,'movq
+p-register-width-20261011/baseline-controls.log,40,observation,text,"AssertionError: ' asm ' not found in '; ModuleID = \'/tmp/tmpv8rwuy5r/input.ll\'\nsource_filename = ""/tmp/tmpv8rwuy5r/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i64 @probe(i32 %input) {\n  %1 = zext i32 %input to i64\n  %2 = xor i64 %1, -1\n  ret i64 %2\n}\n'"
+p-register-width-20261011/baseline-controls.log,43,observation,text,"FAIL: test_unbound_input_high_bits_stay_unbound (__main__.RegisterWidths.test_unbound_input_high_bits_stay_unbound) (constraint='q', body='movl $1,${0:k}; xorq ${1:q},$0')"
+p-register-width-20261011/baseline-controls.log,43,field,constraint,"'q',"
+p-register-width-20261011/baseline-controls.log,43,field,body,'movl
+p-register-width-20261011/baseline-controls.log,48,observation,text,"AssertionError: ' asm ' not found in '; ModuleID = \'/tmp/tmpobz7iydx/input.ll\'\nsource_filename = ""/tmp/tmpobz7iydx/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i64 @probe(i32 %input) {\n  %1 = zext i32 %input to i64\n  %2 = zext i32 %input to i64\n  %3 = xor i64 %1, %2\n  ret i64 %3\n}\n'"
+p-register-width-20261011/baseline-controls.log,51,observation,text,Ran 4 tests in 0.403s
+p-register-width-20261011/baseline-controls.log,53,observation,text,FAILED (failures=6)
+p-register-width-20261011/baseline-controls.log,53,field,failures,6)
+p-register-width-20261011/family-comparison.json,0,json,lift.length,6
+p-register-width-20261011/family-comparison.json,0,json,lift[0],opt-18
+p-register-width-20261011/family-comparison.json,0,json,lift[1],-load-pass-plugin=/workspaces/repository/results/p-register-width-20261011/baseline.so
+p-register-width-20261011/family-comparison.json,0,json,lift[2],"-passes=p-x86-lower,default<O2>,verify"
+p-register-width-20261011/family-comparison.json,0,json,lift[3],/workspaces/repository/results/p-register-width-20261011/differential/driver.bc
+p-register-width-20261011/family-comparison.json,0,json,lift[4],-o
+p-register-width-20261011/family-comparison.json,0,json,lift[5],/workspaces/repository/results/p-register-width-20261011/baseline-family.bc
+p-register-width-20261011/family-comparison.json,0,json,codegen.length,7
+p-register-width-20261011/family-comparison.json,0,json,codegen[0],llc-18
+p-register-width-20261011/family-comparison.json,0,json,codegen[1],-mtriple=bpf
+p-register-width-20261011/family-comparison.json,0,json,codegen[2],-mcpu=v3
+p-register-width-20261011/family-comparison.json,0,json,codegen[3],-filetype=obj
+p-register-width-20261011/family-comparison.json,0,json,codegen[4],/workspaces/repository/results/p-register-width-20261011/baseline-family.bc
+p-register-width-20261011/family-comparison.json,0,json,codegen[5],-o
+p-register-width-20261011/family-comparison.json,0,json,codegen[6],/workspaces/repository/results/p-register-width-20261011/baseline-family.o
+p-register-width-20261011/family-comparison.json,0,json,identical_objects,true
+p-register-width-20261011/initial-baseline-controls.log,3,observation,text,"FAIL: test_unbound_input_high_bits_stay_unbound (__main__.RegisterWidths.test_unbound_input_high_bits_stay_unbound) (constraint='r', body='movq ${1:q},$0')"
+p-register-width-20261011/initial-baseline-controls.log,3,field,constraint,"'r',"
+p-register-width-20261011/initial-baseline-controls.log,3,field,body,'movq
+p-register-width-20261011/initial-baseline-controls.log,8,observation,text,"AssertionError: ' asm ' not found in '; ModuleID = \'/tmp/tmppr7wslzi/input.ll\'\nsource_filename = ""/tmp/tmppr7wslzi/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i64 @probe(i32 %input) {\n  %1 = zext i32 %input to i64\n  ret i64 %1\n}\n'"
+p-register-width-20261011/initial-baseline-controls.log,11,observation,text,"FAIL: test_unbound_input_high_bits_stay_unbound (__main__.RegisterWidths.test_unbound_input_high_bits_stay_unbound) (constraint='r', body='movq ${1:q},$0; notq $0')"
+p-register-width-20261011/initial-baseline-controls.log,11,field,constraint,"'r',"
+p-register-width-20261011/initial-baseline-controls.log,11,field,body,'movq
+p-register-width-20261011/initial-baseline-controls.log,16,observation,text,"AssertionError: ' asm ' not found in '; ModuleID = \'/tmp/tmpgnph1jc9/input.ll\'\nsource_filename = ""/tmp/tmpgnph1jc9/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i64 @probe(i32 %input) {\n  %1 = zext i32 %input to i64\n  %2 = xor i64 %1, -1\n  ret i64 %2\n}\n'"
+p-register-width-20261011/initial-baseline-controls.log,19,observation,text,"FAIL: test_unbound_input_high_bits_stay_unbound (__main__.RegisterWidths.test_unbound_input_high_bits_stay_unbound) (constraint='r', body='movl $1,${0:k}; xorq ${1:q},$0')"
+p-register-width-20261011/initial-baseline-controls.log,19,field,constraint,"'r',"
+p-register-width-20261011/initial-baseline-controls.log,19,field,body,'movl
+p-register-width-20261011/initial-baseline-controls.log,24,observation,text,"AssertionError: ' asm ' not found in '; ModuleID = \'/tmp/tmpsn1r23hv/input.ll\'\nsource_filename = ""/tmp/tmpsn1r23hv/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i64 @probe(i32 %input) {\n  %1 = zext i32 %input to i64\n  %2 = zext i32 %input to i64\n  %3 = xor i64 %1, %2\n  ret i64 %3\n}\n'"
+p-register-width-20261011/initial-baseline-controls.log,27,observation,text,"FAIL: test_unbound_input_high_bits_stay_unbound (__main__.RegisterWidths.test_unbound_input_high_bits_stay_unbound) (constraint='q', body='movq ${1:q},$0')"
+p-register-width-20261011/initial-baseline-controls.log,27,field,constraint,"'q',"
+p-register-width-20261011/initial-baseline-controls.log,27,field,body,'movq
+p-register-width-20261011/initial-baseline-controls.log,32,observation,text,"AssertionError: ' asm ' not found in '; ModuleID = \'/tmp/tmp9w_5kqeu/input.ll\'\nsource_filename = ""/tmp/tmp9w_5kqeu/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i64 @probe(i32 %input) {\n  %1 = zext i32 %input to i64\n  ret i64 %1\n}\n'"
+p-register-width-20261011/initial-baseline-controls.log,35,observation,text,"FAIL: test_unbound_input_high_bits_stay_unbound (__main__.RegisterWidths.test_unbound_input_high_bits_stay_unbound) (constraint='q', body='movq ${1:q},$0; notq $0')"
+p-register-width-20261011/initial-baseline-controls.log,35,field,constraint,"'q',"
+p-register-width-20261011/initial-baseline-controls.log,35,field,body,'movq
+p-register-width-20261011/initial-baseline-controls.log,40,observation,text,"AssertionError: ' asm ' not found in '; ModuleID = \'/tmp/tmpefwm_rvo/input.ll\'\nsource_filename = ""/tmp/tmpefwm_rvo/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i64 @probe(i32 %input) {\n  %1 = zext i32 %input to i64\n  %2 = xor i64 %1, -1\n  ret i64 %2\n}\n'"
+p-register-width-20261011/initial-baseline-controls.log,43,observation,text,"FAIL: test_unbound_input_high_bits_stay_unbound (__main__.RegisterWidths.test_unbound_input_high_bits_stay_unbound) (constraint='q', body='movl $1,${0:k}; xorq ${1:q},$0')"
+p-register-width-20261011/initial-baseline-controls.log,43,field,constraint,"'q',"
+p-register-width-20261011/initial-baseline-controls.log,43,field,body,'movl
+p-register-width-20261011/initial-baseline-controls.log,48,observation,text,"AssertionError: ' asm ' not found in '; ModuleID = \'/tmp/tmpcbg9ll86/input.ll\'\nsource_filename = ""/tmp/tmpcbg9ll86/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i64 @probe(i32 %input) {\n  %1 = zext i32 %input to i64\n  %2 = zext i32 %input to i64\n  %3 = xor i64 %1, %2\n  ret i64 %3\n}\n'"
+p-register-width-20261011/initial-baseline-controls.log,51,observation,text,Ran 4 tests in 0.434s
+p-register-width-20261011/initial-baseline-controls.log,53,observation,text,FAILED (failures=6)
+p-register-width-20261011/initial-baseline-controls.log,53,field,failures,6)
+p-register-width-20261011/initial-candidate-controls.log,3,observation,text,FAIL: test_proved_native_bits_use_the_common_lifter (__main__.RegisterWidths.test_proved_native_bits_use_the_common_lifter)
+p-register-width-20261011/initial-candidate-controls.log,8,observation,text,"AssertionError: 'zext i32 %input to i64' not found in '; ModuleID = \'/tmp/tmpiucx3uc_/input.ll\'\nsource_filename = ""/tmp/tmpiucx3uc_/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i64 @probe(i32 %input) {\n  %1 = call i64 @p.inline.mc(i32 %input)\n  ret i64 %1\n}\n\n; Function Attrs: alwaysinline\ndefine private i64 @p.inline.mc(i32 %0) #0 {\nmachine.entry:\n  %1 = zext i32 %0 to i64\n  br label %pc.0\n\npc.0:                                             ; preds = %machine.entry\n  ret i64 %1\n}\n\nattributes #0 = { alwaysinline ""ebpfos.asm.register-abi"" }\n'"
+p-register-width-20261011/initial-candidate-controls.log,11,observation,text,Ran 4 tests in 0.436s
+p-register-width-20261011/initial-candidate-controls.log,13,observation,text,FAILED (failures=1)
+p-register-width-20261011/initial-candidate-controls.log,13,field,failures,1)
+p-register-width-20261011/initial-baseline-controls-final.log,3,observation,text,"FAIL: test_unbound_input_high_bits_stay_unbound (__main__.RegisterWidths.test_unbound_input_high_bits_stay_unbound) (constraint='r', body='movq ${1:q},$0')"
+p-register-width-20261011/initial-baseline-controls-final.log,3,field,constraint,"'r',"
+p-register-width-20261011/initial-baseline-controls-final.log,3,field,body,'movq
+p-register-width-20261011/initial-baseline-controls-final.log,8,observation,text,"AssertionError: ' asm ' not found in '; ModuleID = \'/tmp/tmp9dizhhlt/input.ll\'\nsource_filename = ""/tmp/tmp9dizhhlt/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i64 @probe(i32 %input) {\n  %1 = zext i32 %input to i64\n  ret i64 %1\n}\n'"
+p-register-width-20261011/initial-baseline-controls-final.log,11,observation,text,"FAIL: test_unbound_input_high_bits_stay_unbound (__main__.RegisterWidths.test_unbound_input_high_bits_stay_unbound) (constraint='r', body='movq ${1:q},$0; notq $0')"
+p-register-width-20261011/initial-baseline-controls-final.log,11,field,constraint,"'r',"
+p-register-width-20261011/initial-baseline-controls-final.log,11,field,body,'movq
+p-register-width-20261011/initial-baseline-controls-final.log,16,observation,text,"AssertionError: ' asm ' not found in '; ModuleID = \'/tmp/tmp55gt14nf/input.ll\'\nsource_filename = ""/tmp/tmp55gt14nf/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i64 @probe(i32 %input) {\n  %1 = zext i32 %input to i64\n  %2 = xor i64 %1, -1\n  ret i64 %2\n}\n'"
+p-register-width-20261011/initial-baseline-controls-final.log,19,observation,text,"FAIL: test_unbound_input_high_bits_stay_unbound (__main__.RegisterWidths.test_unbound_input_high_bits_stay_unbound) (constraint='r', body='movl $1,${0:k}; xorq ${1:q},$0')"
+p-register-width-20261011/initial-baseline-controls-final.log,19,field,constraint,"'r',"
+p-register-width-20261011/initial-baseline-controls-final.log,19,field,body,'movl
+p-register-width-20261011/initial-baseline-controls-final.log,24,observation,text,"AssertionError: ' asm ' not found in '; ModuleID = \'/tmp/tmppd0i1f0n/input.ll\'\nsource_filename = ""/tmp/tmppd0i1f0n/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i64 @probe(i32 %input) {\n  %1 = zext i32 %input to i64\n  %2 = zext i32 %input to i64\n  %3 = xor i64 %1, %2\n  ret i64 %3\n}\n'"
+p-register-width-20261011/initial-baseline-controls-final.log,27,observation,text,"FAIL: test_unbound_input_high_bits_stay_unbound (__main__.RegisterWidths.test_unbound_input_high_bits_stay_unbound) (constraint='q', body='movq ${1:q},$0')"
+p-register-width-20261011/initial-baseline-controls-final.log,27,field,constraint,"'q',"
+p-register-width-20261011/initial-baseline-controls-final.log,27,field,body,'movq
+p-register-width-20261011/initial-baseline-controls-final.log,32,observation,text,"AssertionError: ' asm ' not found in '; ModuleID = \'/tmp/tmp8r_f7k2q/input.ll\'\nsource_filename = ""/tmp/tmp8r_f7k2q/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i64 @probe(i32 %input) {\n  %1 = zext i32 %input to i64\n  ret i64 %1\n}\n'"
+p-register-width-20261011/initial-baseline-controls-final.log,35,observation,text,"FAIL: test_unbound_input_high_bits_stay_unbound (__main__.RegisterWidths.test_unbound_input_high_bits_stay_unbound) (constraint='q', body='movq ${1:q},$0; notq $0')"
+p-register-width-20261011/initial-baseline-controls-final.log,35,field,constraint,"'q',"
+p-register-width-20261011/initial-baseline-controls-final.log,35,field,body,'movq
+p-register-width-20261011/initial-baseline-controls-final.log,40,observation,text,"AssertionError: ' asm ' not found in '; ModuleID = \'/tmp/tmpig444n_g/input.ll\'\nsource_filename = ""/tmp/tmpig444n_g/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i64 @probe(i32 %input) {\n  %1 = zext i32 %input to i64\n  %2 = xor i64 %1, -1\n  ret i64 %2\n}\n'"
+p-register-width-20261011/initial-baseline-controls-final.log,43,observation,text,"FAIL: test_unbound_input_high_bits_stay_unbound (__main__.RegisterWidths.test_unbound_input_high_bits_stay_unbound) (constraint='q', body='movl $1,${0:k}; xorq ${1:q},$0')"
+p-register-width-20261011/initial-baseline-controls-final.log,43,field,constraint,"'q',"
+p-register-width-20261011/initial-baseline-controls-final.log,43,field,body,'movl
+p-register-width-20261011/initial-baseline-controls-final.log,48,observation,text,"AssertionError: ' asm ' not found in '; ModuleID = \'/tmp/tmp7xuxzxby/input.ll\'\nsource_filename = ""/tmp/tmp7xuxzxby/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i64 @probe(i32 %input) {\n  %1 = zext i32 %input to i64\n  %2 = zext i32 %input to i64\n  %3 = xor i64 %1, %2\n  ret i64 %3\n}\n'"
+p-register-width-20261011/initial-baseline-controls-final.log,51,observation,text,Ran 4 tests in 0.386s
+p-register-width-20261011/initial-baseline-controls-final.log,53,observation,text,FAILED (failures=6)
+p-register-width-20261011/initial-baseline-controls-final.log,53,field,failures,6)
+p-register-width-20261011.tar.gz:artifact-counts,0,json,regular_files,128
+p-register-width-20261011.tar.gz:artifact-counts,0,json,member_bytes,6008220
+p-register-width-20261011.tar.gz:artifact-counts,0,json,extensions..txt,2
+p-register-width-20261011.tar.gz:artifact-counts,0,json,extensions..log,25
+p-register-width-20261011.tar.gz:artifact-counts,0,json,extensions..bc,3
+p-register-width-20261011.tar.gz:artifact-counts,0,json,extensions..json,8
+p-register-width-20261011.tar.gz:artifact-counts,0,json,extensions..o,2
+p-register-width-20261011.tar.gz:artifact-counts,0,json,extensions..h,75
+p-register-width-20261011.tar.gz:artifact-counts,0,json,extensions..gz,1
+p-register-width-20261011.tar.gz:artifact-counts,0,json,extensions..cpp,2
+p-register-width-20261011.tar.gz:artifact-counts,0,json,extensions..ll,3
+p-register-width-20261011.tar.gz:artifact-counts,0,json,extensions..so,3
+p-register-width-20261011.tar.gz:artifact-counts,0,json,extensions..py,2
+p-register-width-20261011.tar.gz:artifact-counts,0,json,extensions..c,2
+p-register-width-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,2
+p-register-width-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,3

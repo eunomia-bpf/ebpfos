@@ -1,0 +1,128 @@
+member,line_in_preview,record,key,value
+proto-xarray-marked-steps-20261011/header-input.json.gz,0,json,path,/workspaces/repository/results/px3-percpu-context-exclusion-20261010-01/headers-and-build-source.tar.gz
+proto-xarray-marked-steps-20261011/header-input.json.gz,0,json,source_revision,b809cfaaf37b
+proto-xarray-marked-steps-20261011/native-command.json.gz,0,json,argv.length,16
+proto-xarray-marked-steps-20261011/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-xarray-marked-steps-20261011/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-xarray-marked-steps-20261011/native-command.json.gz,0,json,argv[2],-cpu
+proto-xarray-marked-steps-20261011/native-command.json.gz,0,json,argv[3],host
+proto-xarray-marked-steps-20261011/native-command.json.gz,0,json,argv[4],-smp
+proto-xarray-marked-steps-20261011/native-command.json.gz,0,json,argv[5],4
+proto-xarray-marked-steps-20261011/native-command.json.gz,0,json,argv[6],-m
+proto-xarray-marked-steps-20261011/native-command.json.gz,0,json,argv[7],1024
+proto-xarray-marked-steps-20261011/native-command.json.gz,0,json,argv[8],-kernel
+proto-xarray-marked-steps-20261011/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-xarray-marked-steps-20261011/native-command.json.gz,0,json,argv[10],-initrd
+proto-xarray-marked-steps-20261011/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-xarray-marked-steps-20261011/work/native-guest/initramfs.gz
+proto-xarray-marked-steps-20261011/native-command.json.gz,0,json,argv[12],-append
+proto-xarray-marked-steps-20261011/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 log_buf_len=4M init=/init
+proto-xarray-marked-steps-20261011/native-command.json.gz,0,json,argv[14],-nographic
+proto-xarray-marked-steps-20261011/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-xarray-marked-steps-20261011/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-xarray-marked-steps-20261011/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-xarray-marked-steps-20261011/native-serial.log.gz,487,observation,text,PROTO_RESULTS_END
+proto-xarray-marked-steps-20261011/module-build.log.gz,1,observation,text,"{""argv"": [""make"", ""-s"", ""-C"", ""/workspaces/repository/results/proto-xarray-marked-steps-20261011/work/source"", ""O=/workspaces/repository/results/proto-xarray-marked-steps-20261011/work/prepared"", ""M=/workspaces/repository/results/proto-xarray-marked-steps-20261011/work/module"", ""-j2"", ""modules""], ""rc"": 0}"
+proto-xarray-marked-steps-20261011/module-build.log.gz,1,json_log_field,rc,0
+proto-xarray-marked-steps-20261011/module-build.log.gz,1,field,O,"/workspaces/repository/results/proto-xarray-marked-steps-20261011/work/prepared"","
+proto-xarray-marked-steps-20261011/module-build.log.gz,1,field,M,"/workspaces/repository/results/proto-xarray-marked-steps-20261011/work/module"","
+proto-xarray-marked-steps-20261011/module-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-xarray-marked-steps-20261011/work/module/probe.o""], ""rc"": 0}"
+proto-xarray-marked-steps-20261011/module-disassembly.log.gz,1,json_log_field,rc,0
+proto-xarray-marked-steps-20261011/module-disassembly.log.gz,68,observation,text,a0: R_X86_64_PLT32	__stack_chk_fail-0x4
+proto-xarray-marked-steps-20261011/module-disassembly.log.gz,717,observation,text,a0b: R_X86_64_PLT32	__stack_chk_fail-0x4
+proto-xarray-marked-steps-20261011/module-disassembly.log.gz,1549,observation,text,b8a: R_X86_64_PLT32	__stack_chk_fail-0x4
+proto-xarray-marked-steps-20261011/native-compiler.log.gz,1,observation,text,"{""argv"": [""gcc"", ""--version""], ""rc"": 0}"
+proto-xarray-marked-steps-20261011/native-compiler.log.gz,1,json_log_field,rc,0
+proto-xarray-marked-steps-20261011/work/native-guest/serial.log,10,observation,text,PROTO_RESULTS_BEGIN
+proto-xarray-marked-steps-20261011/work/native-guest/serial.log,487,observation,text,PROTO_RESULTS_END
+proto-xarray-marked-steps-20261011/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-xarray-marked-steps-20261011/native/kernel.log.gz,350,observation,text,"[    1.713799] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-xarray-marked-steps-20261011/native/kernel.log.gz,357,observation,text,[    1.728441] busybox (68) used greatest stack depth: 13848 bytes left
+proto-xarray-marked-steps-20261011/native/kernel.log.gz,1800,observation,text,[    1.873741] PX_XA_RESULT cases=1440 failures=0 wrong_differences=320 xa_state_bytes=56 retained_logical_bytes=73
+proto-xarray-marked-steps-20261011/native/kernel.log.gz,1800,field,cases,1440
+proto-xarray-marked-steps-20261011/native/kernel.log.gz,1800,field,failures,0
+proto-xarray-marked-steps-20261011/native/kernel.log.gz,1800,field,wrong_differences,320
+proto-xarray-marked-steps-20261011/native/kernel.log.gz,1800,field,xa_state_bytes,56
+proto-xarray-marked-steps-20261011/native/kernel.log.gz,1800,field,retained_logical_bytes,73
+proto-xarray-marked-steps-20261011/native/kernel.log.gz,1801,observation,text,[    1.874234] busybox (73) used greatest stack depth: 13800 bytes left
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,regular_files,10476
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,member_bytes,86683816
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..gz,23
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions.[no suffix],2045
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..conf,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..release,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..cmd,8
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..h,7258
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..mod,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..order,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..c,677
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..o,3
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..ko,2
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..symvers,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..cpu,2
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..debug,2
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..assembler,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..um,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..cpufeatures,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..S,149
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..txt,4
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..dts,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..awk,5
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..in,2
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..ld,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..sh,53
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..include,4
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..tbl,4
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..config,3
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..pl,18
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..py,58
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..modfinal,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..gcc-plugins,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..kmsan,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..userprogs,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..package,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..lib,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..orderFile,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..rs,3
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..warn,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..kstack_erase,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..kcsan,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..dtbs,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..ubsan,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..context-analysis,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..modinst,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..headersinst,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..scl,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..btf,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..defconf,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..vmlinux,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..vmlinux_o,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..compiler,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..host,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..kcov,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..propeller,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..dtbinst,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..kasan,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..randstruct,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..vdsoinst,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..autofdo,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..clean,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..clang,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..build,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..modpost,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..checkpatch,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..asm-headers,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..y,3
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..l,3
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..spec,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..template,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..ui,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..cc,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..xpm,13
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..WARNING,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..ini,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..inc1,2
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..inc2,2
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..inc3,2
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..cocci,76
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,extensions..log,1
+proto-xarray-marked-steps-20261011:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,3
