@@ -1,0 +1,544 @@
+member,line_in_preview,record,key,value
+p-narrow-xchg-20261011/5067-baseline.json,0,json,.length,0
+p-narrow-xchg-20261011/5067-candidate.json,0,json,.length,1
+p-narrow-xchg-20261011/5067-candidate.json,0,json,[0].bits,16
+p-narrow-xchg-20261011/5067-candidate.json,0,json,[0].function,queued_spin_lock_slowpath
+p-narrow-xchg-20261011/5067-candidate.json,0,json,[0].inline_index,10
+p-narrow-xchg-20261011/5067-candidate.json,0,json,[0].requirement,KOperation binding missing: locked_xchg16
+p-narrow-xchg-20261011/9829-baseline.json,0,json,.length,0
+p-narrow-xchg-20261011/9829-candidate.json,0,json,.length,1
+p-narrow-xchg-20261011/9829-candidate.json,0,json,[0].bits,16
+p-narrow-xchg-20261011/9829-candidate.json,0,json,[0].function,resilient_queued_spin_lock_slowpath
+p-narrow-xchg-20261011/9829-candidate.json,0,json,[0].inline_index,11
+p-narrow-xchg-20261011/9829-candidate.json,0,json,[0].requirement,KOperation binding missing: locked_xchg16
+p-narrow-xchg-20261011/analysis-scope.json,0,json,host_methods,19
+p-narrow-xchg-20261011/analysis-scope.json,0,json,new_narrow_cases,22
+p-narrow-xchg-20261011/analysis-scope.json,0,json,btf_type_controls,3
+p-narrow-xchg-20261011/analysis-scope.json,0,json,scoped_originals,2
+p-narrow-xchg-20261011/analysis-scope.json,0,json,new_admissions,0
+p-narrow-xchg-20261011/analysis-scope.json,0,json,KVM_runs,0
+p-narrow-xchg-20261011/analysis-scope.json,0,json,all_assembly_extents,previous all-120 handoff; no file-body rule changed
+p-narrow-xchg-20261011/analysis-scope.json,0,json,whole_image_batches,0
+p-narrow-xchg-20261011/analysis-scope.json,0,json,required_effect_ABI.locked_xchg8,"u32(u8*,u32)"
+p-narrow-xchg-20261011/analysis-scope.json,0,json,required_effect_ABI.locked_xchg16,"u32(u16*,u32)"
+p-narrow-xchg-20261011/analysis-scope.json,0,json,required_effect,one implicitly locked exchange; exact memory width; zero-extended old value; flags and DF unchanged
+p-narrow-xchg-20261011/baseline-controls.log,2,repeated_observation,occurrences,2
+p-narrow-xchg-20261011/baseline-controls.log,2,repeated_observation,last_source_line,4
+p-narrow-xchg-20261011/baseline-controls.log,3,repeated_observation,occurrences,2
+p-narrow-xchg-20261011/baseline-controls.log,3,repeated_observation,last_source_line,5
+p-narrow-xchg-20261011/baseline-controls.log,14,repeated_observation,occurrences,2
+p-narrow-xchg-20261011/baseline-controls.log,14,repeated_observation,last_source_line,32
+p-narrow-xchg-20261011/baseline-controls.log,19,repeated_observation,occurrences,2
+p-narrow-xchg-20261011/baseline-controls.log,19,repeated_observation,last_source_line,37
+p-narrow-xchg-20261011/baseline-controls.log,23,repeated_observation,occurrences,2
+p-narrow-xchg-20261011/baseline-controls.log,23,repeated_observation,last_source_line,41
+p-narrow-xchg-20261011/baseline-controls.log,28,repeated_observation,occurrences,2
+p-narrow-xchg-20261011/baseline-controls.log,28,repeated_observation,last_source_line,46
+p-narrow-xchg-20261011/baseline-controls.log,55,repeated_observation,occurrences,4
+p-narrow-xchg-20261011/baseline-controls.log,55,repeated_observation,last_source_line,82
+p-narrow-xchg-20261011/baseline-controls.log,2,observation,text,"test_bound_exact_width_old_value_and_footprint (__main__.NarrowExchange.test_bound_exact_width_old_value_and_footprint) (bits=8, alignment=1, prefix='') ... FAIL"
+p-narrow-xchg-20261011/baseline-controls.log,2,field,bits,"8,"
+p-narrow-xchg-20261011/baseline-controls.log,2,field,alignment,"1,"
+p-narrow-xchg-20261011/baseline-controls.log,2,field,prefix,'')
+p-narrow-xchg-20261011/baseline-controls.log,3,observation,text,"test_bound_exact_width_old_value_and_footprint (__main__.NarrowExchange.test_bound_exact_width_old_value_and_footprint) (bits=8, alignment=1, prefix='lock ') ... FAIL"
+p-narrow-xchg-20261011/baseline-controls.log,3,field,bits,"8,"
+p-narrow-xchg-20261011/baseline-controls.log,3,field,alignment,"1,"
+p-narrow-xchg-20261011/baseline-controls.log,3,field,prefix,'lock
+p-narrow-xchg-20261011/baseline-controls.log,6,observation,text,"test_bound_exact_width_old_value_and_footprint (__main__.NarrowExchange.test_bound_exact_width_old_value_and_footprint) (bits=16, alignment=1, prefix='') ... FAIL"
+p-narrow-xchg-20261011/baseline-controls.log,6,field,bits,"16,"
+p-narrow-xchg-20261011/baseline-controls.log,6,field,alignment,"1,"
+p-narrow-xchg-20261011/baseline-controls.log,6,field,prefix,'')
+p-narrow-xchg-20261011/baseline-controls.log,7,observation,text,"test_bound_exact_width_old_value_and_footprint (__main__.NarrowExchange.test_bound_exact_width_old_value_and_footprint) (bits=16, alignment=1, prefix='lock ') ... FAIL"
+p-narrow-xchg-20261011/baseline-controls.log,7,field,bits,"16,"
+p-narrow-xchg-20261011/baseline-controls.log,7,field,alignment,"1,"
+p-narrow-xchg-20261011/baseline-controls.log,7,field,prefix,'lock
+p-narrow-xchg-20261011/baseline-controls.log,8,observation,text,"test_bound_exact_width_old_value_and_footprint (__main__.NarrowExchange.test_bound_exact_width_old_value_and_footprint) (bits=16, alignment=2, prefix='') ... FAIL"
+p-narrow-xchg-20261011/baseline-controls.log,8,field,bits,"16,"
+p-narrow-xchg-20261011/baseline-controls.log,8,field,alignment,"2,"
+p-narrow-xchg-20261011/baseline-controls.log,8,field,prefix,'')
+p-narrow-xchg-20261011/baseline-controls.log,9,observation,text,"test_bound_exact_width_old_value_and_footprint (__main__.NarrowExchange.test_bound_exact_width_old_value_and_footprint) (bits=16, alignment=2, prefix='lock ') ... FAIL"
+p-narrow-xchg-20261011/baseline-controls.log,9,field,bits,"16,"
+p-narrow-xchg-20261011/baseline-controls.log,9,field,alignment,"2,"
+p-narrow-xchg-20261011/baseline-controls.log,9,field,prefix,'lock
+p-narrow-xchg-20261011/baseline-controls.log,11,observation,text,test_missing_binding_preserves_source_and_names_required_contract (__main__.NarrowExchange.test_missing_binding_preserves_source_and_names_required_contract) ... FAIL
+p-narrow-xchg-20261011/baseline-controls.log,14,observation,text,"FAIL: test_bound_exact_width_old_value_and_footprint (__main__.NarrowExchange.test_bound_exact_width_old_value_and_footprint) (bits=8, alignment=1, prefix='')"
+p-narrow-xchg-20261011/baseline-controls.log,14,field,bits,"8,"
+p-narrow-xchg-20261011/baseline-controls.log,14,field,alignment,"1,"
+p-narrow-xchg-20261011/baseline-controls.log,14,field,prefix,'')
+p-narrow-xchg-20261011/baseline-controls.log,19,observation,text,AssertionError: 1 != 0 : error: unlowered x86 assembly: opcode=XCHG8rm; memory instruction requires its lowering: XCHG8rm in exchange
+p-narrow-xchg-20261011/baseline-controls.log,19,field,opcode,XCHG8rm;
+p-narrow-xchg-20261011/baseline-controls.log,23,observation,text,"FAIL: test_bound_exact_width_old_value_and_footprint (__main__.NarrowExchange.test_bound_exact_width_old_value_and_footprint) (bits=8, alignment=1, prefix='lock ')"
+p-narrow-xchg-20261011/baseline-controls.log,23,field,bits,"8,"
+p-narrow-xchg-20261011/baseline-controls.log,23,field,alignment,"1,"
+p-narrow-xchg-20261011/baseline-controls.log,23,field,prefix,'lock
+p-narrow-xchg-20261011/baseline-controls.log,28,observation,text,AssertionError: 1 != 0 : error: unlowered x86 assembly: opcode=XCHG8rm; locked instruction requires its atomic effect lowering in exchange
+p-narrow-xchg-20261011/baseline-controls.log,28,field,opcode,XCHG8rm;
+p-narrow-xchg-20261011/baseline-controls.log,50,observation,text,"FAIL: test_bound_exact_width_old_value_and_footprint (__main__.NarrowExchange.test_bound_exact_width_old_value_and_footprint) (bits=16, alignment=1, prefix='')"
+p-narrow-xchg-20261011/baseline-controls.log,50,field,bits,"16,"
+p-narrow-xchg-20261011/baseline-controls.log,50,field,alignment,"1,"
+p-narrow-xchg-20261011/baseline-controls.log,50,field,prefix,'')
+p-narrow-xchg-20261011/baseline-controls.log,55,observation,text,AssertionError: 1 != 0 : error: unlowered x86 assembly: opcode=XCHG16rm; memory instruction requires its lowering: XCHG16rm in exchange
+p-narrow-xchg-20261011/baseline-controls.log,55,field,opcode,XCHG16rm;
+p-narrow-xchg-20261011/baseline-controls.log,59,observation,text,"FAIL: test_bound_exact_width_old_value_and_footprint (__main__.NarrowExchange.test_bound_exact_width_old_value_and_footprint) (bits=16, alignment=1, prefix='lock ')"
+p-narrow-xchg-20261011/baseline-controls.log,59,field,bits,"16,"
+p-narrow-xchg-20261011/baseline-controls.log,59,field,alignment,"1,"
+p-narrow-xchg-20261011/baseline-controls.log,59,field,prefix,'lock
+p-narrow-xchg-20261011/baseline-controls.log,68,observation,text,"FAIL: test_bound_exact_width_old_value_and_footprint (__main__.NarrowExchange.test_bound_exact_width_old_value_and_footprint) (bits=16, alignment=2, prefix='')"
+p-narrow-xchg-20261011/baseline-controls.log,68,field,bits,"16,"
+p-narrow-xchg-20261011/baseline-controls.log,68,field,alignment,"2,"
+p-narrow-xchg-20261011/baseline-controls.log,68,field,prefix,'')
+p-narrow-xchg-20261011/baseline-controls.log,77,observation,text,"FAIL: test_bound_exact_width_old_value_and_footprint (__main__.NarrowExchange.test_bound_exact_width_old_value_and_footprint) (bits=16, alignment=2, prefix='lock ')"
+p-narrow-xchg-20261011/baseline-controls.log,77,field,bits,"16,"
+p-narrow-xchg-20261011/baseline-controls.log,77,field,alignment,"2,"
+p-narrow-xchg-20261011/baseline-controls.log,77,field,prefix,'lock
+p-narrow-xchg-20261011/baseline-controls.log,86,observation,text,FAIL: test_missing_binding_preserves_source_and_names_required_contract (__main__.NarrowExchange.test_missing_binding_preserves_source_and_names_required_contract)
+p-narrow-xchg-20261011/baseline-controls.log,91,observation,text,AssertionError: 'KOperation binding missing: locked_xchg8' not found in 'error: unlowered x86 assembly: opcode=XCHG8rm; memory instruction requires its lowering: XCHG8rm in exchange\n'
+p-narrow-xchg-20261011/baseline-controls.log,91,field,opcode,XCHG8rm;
+p-narrow-xchg-20261011/baseline-controls.log,94,observation,text,Ran 3 tests in 1.055s
+p-narrow-xchg-20261011/baseline-controls.log,96,observation,text,FAILED (failures=9)
+p-narrow-xchg-20261011/baseline-controls.log,96,field,failures,9)
+p-narrow-xchg-20261011/binding-build-command.json,0,json,.length,23
+p-narrow-xchg-20261011/binding-build-command.json,0,json,[0],clang++-18
+p-narrow-xchg-20261011/binding-build-command.json,0,json,[1],-fPIC
+p-narrow-xchg-20261011/binding-build-command.json,0,json,[2],-shared
+p-narrow-xchg-20261011/binding-build-command.json,0,json,[3],-O1
+p-narrow-xchg-20261011/binding-build-command.json,0,json,[4],/workspaces/repository/.build/p-narrow-xchg-20261011/candidate/tools/componentizer/idioms/koperation_bindings.cpp
+p-narrow-xchg-20261011/binding-build-command.json,0,json,[5],-I/usr/lib/llvm-18/include
+p-narrow-xchg-20261011/binding-build-command.json,0,json,[6],-std=c++17
+p-narrow-xchg-20261011/binding-build-command.json,0,json,[7],-fno-exceptions
+p-narrow-xchg-20261011/binding-build-command.json,0,json,[8],-funwind-tables
+p-narrow-xchg-20261011/binding-build-command.json,0,json,[9],-D_GNU_SOURCE
+p-narrow-xchg-20261011/binding-build-command.json,0,json,[10],-D__STDC_CONSTANT_MACROS
+p-narrow-xchg-20261011/binding-build-command.json,0,json,[11],-D__STDC_FORMAT_MACROS
+p-narrow-xchg-20261011/binding-build-command.json,0,json,[12],-D__STDC_LIMIT_MACROS
+p-narrow-xchg-20261011/binding-build-command.json,0,json,[13],-L/usr/lib/llvm-18/lib
+p-narrow-xchg-20261011/binding-build-command.json,0,json,[14],-lLLVM-18
+p-narrow-xchg-20261011/binding-build-command.json,0,json,[15],-I/workspaces/repository/kernel/tools/lib
+p-narrow-xchg-20261011/binding-build-command.json,0,json,[16],"-Wl,-z,defs"
+p-narrow-xchg-20261011/binding-build-command.json,0,json,[17],-l:libbpf.so.1
+p-narrow-xchg-20261011/binding-build-command.json,0,json,[18],-lelf
+p-narrow-xchg-20261011/binding-build-command.json,0,json,[19],-lz
+p-narrow-xchg-20261011/binding-build-command.json,0,json,[20],-lzstd
+p-narrow-xchg-20261011/binding-build-command.json,0,json,[21],-o
+p-narrow-xchg-20261011/binding-build-command.json,0,json,[22],/workspaces/repository/.build/p-narrow-xchg-20261011/candidate/kop-bindings.so
+p-narrow-xchg-20261011/binding-discovery.json,0,json,argv.length,7
+p-narrow-xchg-20261011/binding-discovery.json,0,json,argv[0],opt-18
+p-narrow-xchg-20261011/binding-discovery.json,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/p-narrow-xchg-20261011/candidate/kop-bindings.so
+p-narrow-xchg-20261011/binding-discovery.json,0,json,argv[2],"-passes=ebpfos-koperation-bindings,verify"
+p-narrow-xchg-20261011/binding-discovery.json,0,json,argv[3],-S
+p-narrow-xchg-20261011/binding-discovery.json,0,json,argv[4],-o
+p-narrow-xchg-20261011/binding-discovery.json,0,json,argv[5],/workspaces/repository/results/p-narrow-xchg-20261011/image-bindings.ll
+p-narrow-xchg-20261011/binding-discovery.json,0,json,argv[6],-
+p-narrow-xchg-20261011/binding-discovery.json,0,json,image,/workspaces/repository/.build/wk-typed-store-e87ba7d05/image/vmlinux
+p-narrow-xchg-20261011/binding-discovery.json,0,json,image_sha256,f31092d9fcf8686597939bbd0bced1f86f543eda2913d2debf5df441a9549e84
+p-narrow-xchg-20261011/binding-discovery.json,0,json,locked_xchg8,false
+p-narrow-xchg-20261011/binding-discovery.json,0,json,locked_xchg16,false
+p-narrow-xchg-20261011/binding-discovery.json,0,json,KVM,false
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,.length,9
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[0].length,8
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[0][0],clang-18
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[0][1],-g
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[0][2],-gdwarf-4
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[0][3],-O0
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[0][4],-c
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[0][5],/workspaces/repository/.build/p-narrow-xchg-20261011/correct.c
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[0][6],-o
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[0][7],/workspaces/repository/.build/p-narrow-xchg-20261011/correct.o
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[1].length,3
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[1][0],/workspaces/repository/.build/pahole-globals-upstream/build/pahole
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[1][1],-J
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[1][2],/workspaces/repository/.build/p-narrow-xchg-20261011/correct.o
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[2].length,7
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[2][0],opt-18
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[2][1],-load-pass-plugin=/workspaces/repository/.build/p-narrow-xchg-20261011/candidate/kop-bindings.so
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[2][2],"-passes=ebpfos-koperation-bindings,verify"
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[2][3],-S
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[2][4],-o
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[2][5],/workspaces/repository/results/p-narrow-xchg-20261011/correct-bindings.ll
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[2][6],-
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[3].length,8
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[3][0],clang-18
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[3][1],-g
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[3][2],-gdwarf-4
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[3][3],-O0
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[3][4],-c
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[3][5],/workspaces/repository/.build/p-narrow-xchg-20261011/wrong_pointer.c
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[3][6],-o
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[3][7],/workspaces/repository/.build/p-narrow-xchg-20261011/wrong_pointer.o
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[4].length,3
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[4][0],/workspaces/repository/.build/pahole-globals-upstream/build/pahole
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[4][1],-J
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[4][2],/workspaces/repository/.build/p-narrow-xchg-20261011/wrong_pointer.o
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[5].length,7
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[5][0],opt-18
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[5][1],-load-pass-plugin=/workspaces/repository/.build/p-narrow-xchg-20261011/candidate/kop-bindings.so
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[5][2],"-passes=ebpfos-koperation-bindings,verify"
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[5][3],-S
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[5][4],-o
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[5][5],/workspaces/repository/results/p-narrow-xchg-20261011/wrong_pointer-bindings.ll
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[5][6],-
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[6].length,8
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[6][0],clang-18
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[6][1],-g
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[6][2],-gdwarf-4
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[6][3],-O0
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[6][4],-c
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[6][5],/workspaces/repository/.build/p-narrow-xchg-20261011/signed_value.c
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[6][6],-o
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[6][7],/workspaces/repository/.build/p-narrow-xchg-20261011/signed_value.o
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[7].length,3
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[7][0],/workspaces/repository/.build/pahole-globals-upstream/build/pahole
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[7][1],-J
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[7][2],/workspaces/repository/.build/p-narrow-xchg-20261011/signed_value.o
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[8].length,7
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[8][0],opt-18
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[8][1],-load-pass-plugin=/workspaces/repository/.build/p-narrow-xchg-20261011/candidate/kop-bindings.so
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[8][2],"-passes=ebpfos-koperation-bindings,verify"
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[8][3],-S
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[8][4],-o
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[8][5],/workspaces/repository/results/p-narrow-xchg-20261011/signed_value-bindings.ll
+p-narrow-xchg-20261011/btf-control-commands.json,0,json,[8][6],-
+p-narrow-xchg-20261011/btf-control-verdicts.json,0,json,.length,3
+p-narrow-xchg-20261011/btf-control-verdicts.json,0,json,[0].label,correct
+p-narrow-xchg-20261011/btf-control-verdicts.json,0,json,[0].bindings.8,true
+p-narrow-xchg-20261011/btf-control-verdicts.json,0,json,[0].bindings.16,true
+p-narrow-xchg-20261011/btf-control-verdicts.json,0,json,[0].KVM,false
+p-narrow-xchg-20261011/btf-control-verdicts.json,0,json,[1].label,wrong_pointer
+p-narrow-xchg-20261011/btf-control-verdicts.json,0,json,[1].bindings.8,false
+p-narrow-xchg-20261011/btf-control-verdicts.json,0,json,[1].bindings.16,true
+p-narrow-xchg-20261011/btf-control-verdicts.json,0,json,[1].KVM,false
+p-narrow-xchg-20261011/btf-control-verdicts.json,0,json,[2].label,signed_value
+p-narrow-xchg-20261011/btf-control-verdicts.json,0,json,[2].bindings.8,true
+p-narrow-xchg-20261011/btf-control-verdicts.json,0,json,[2].bindings.16,false
+p-narrow-xchg-20261011/btf-control-verdicts.json,0,json,[2].KVM,false
+p-narrow-xchg-20261011/build-baseline-command.json,0,json,.length,18
+p-narrow-xchg-20261011/build-baseline-command.json,0,json,[0],clang++-18
+p-narrow-xchg-20261011/build-baseline-command.json,0,json,[1],-fPIC
+p-narrow-xchg-20261011/build-baseline-command.json,0,json,[2],-shared
+p-narrow-xchg-20261011/build-baseline-command.json,0,json,[3],-O1
+p-narrow-xchg-20261011/build-baseline-command.json,0,json,[4],/workspaces/repository/.build/p-narrow-xchg-20261011/baseline/tools/componentizer/plan/x86_ir_pass.cpp
+p-narrow-xchg-20261011/build-baseline-command.json,0,json,[5],-I/usr/lib/llvm-18/include
+p-narrow-xchg-20261011/build-baseline-command.json,0,json,[6],-std=c++17
+p-narrow-xchg-20261011/build-baseline-command.json,0,json,[7],-fno-exceptions
+p-narrow-xchg-20261011/build-baseline-command.json,0,json,[8],-funwind-tables
+p-narrow-xchg-20261011/build-baseline-command.json,0,json,[9],-D_GNU_SOURCE
+p-narrow-xchg-20261011/build-baseline-command.json,0,json,[10],-D__STDC_CONSTANT_MACROS
+p-narrow-xchg-20261011/build-baseline-command.json,0,json,[11],-D__STDC_FORMAT_MACROS
+p-narrow-xchg-20261011/build-baseline-command.json,0,json,[12],-D__STDC_LIMIT_MACROS
+p-narrow-xchg-20261011/build-baseline-command.json,0,json,[13],-L/usr/lib/llvm-18/lib
+p-narrow-xchg-20261011/build-baseline-command.json,0,json,[14],-lLLVM-18
+p-narrow-xchg-20261011/build-baseline-command.json,0,json,[15],"-Wl,-z,defs"
+p-narrow-xchg-20261011/build-baseline-command.json,0,json,[16],-o
+p-narrow-xchg-20261011/build-baseline-command.json,0,json,[17],/workspaces/repository/.build/p-narrow-xchg-20261011/baseline/assembly.so
+p-narrow-xchg-20261011/build-command.json,0,json,.length,18
+p-narrow-xchg-20261011/build-command.json,0,json,[0],clang++-18
+p-narrow-xchg-20261011/build-command.json,0,json,[1],-fPIC
+p-narrow-xchg-20261011/build-command.json,0,json,[2],-shared
+p-narrow-xchg-20261011/build-command.json,0,json,[3],-O1
+p-narrow-xchg-20261011/build-command.json,0,json,[4],/workspaces/repository/.build/p-narrow-xchg-20261011/candidate/tools/componentizer/plan/x86_ir_pass.cpp
+p-narrow-xchg-20261011/build-command.json,0,json,[5],-I/usr/lib/llvm-18/include
+p-narrow-xchg-20261011/build-command.json,0,json,[6],-std=c++17
+p-narrow-xchg-20261011/build-command.json,0,json,[7],-fno-exceptions
+p-narrow-xchg-20261011/build-command.json,0,json,[8],-funwind-tables
+p-narrow-xchg-20261011/build-command.json,0,json,[9],-D_GNU_SOURCE
+p-narrow-xchg-20261011/build-command.json,0,json,[10],-D__STDC_CONSTANT_MACROS
+p-narrow-xchg-20261011/build-command.json,0,json,[11],-D__STDC_FORMAT_MACROS
+p-narrow-xchg-20261011/build-command.json,0,json,[12],-D__STDC_LIMIT_MACROS
+p-narrow-xchg-20261011/build-command.json,0,json,[13],-L/usr/lib/llvm-18/lib
+p-narrow-xchg-20261011/build-command.json,0,json,[14],-lLLVM-18
+p-narrow-xchg-20261011/build-command.json,0,json,[15],"-Wl,-z,defs"
+p-narrow-xchg-20261011/build-command.json,0,json,[16],-o
+p-narrow-xchg-20261011/build-command.json,0,json,[17],/workspaces/repository/.build/p-narrow-xchg-20261011/candidate/assembly.so
+p-narrow-xchg-20261011/candidate-controls.log,6,observation,text,Ran 3 tests in 0.944s
+p-narrow-xchg-20261011/candidate-controls.log,8,observation,text,OK
+p-narrow-xchg-20261011/control-commands.json,0,json,.length,4
+p-narrow-xchg-20261011/control-commands.json,0,json,[0].arm,baseline
+p-narrow-xchg-20261011/control-commands.json,0,json,[0].argv.length,3
+p-narrow-xchg-20261011/control-commands.json,0,json,[0].argv[0],python3
+p-narrow-xchg-20261011/control-commands.json,0,json,[0].argv[1],/workspaces/repository/tools/componentizer/plan/test_asm_narrow_xchg.py
+p-narrow-xchg-20261011/control-commands.json,0,json,[0].argv[2],-v
+p-narrow-xchg-20261011/control-commands.json,0,json,[1].arm,candidate
+p-narrow-xchg-20261011/control-commands.json,0,json,[1].argv.length,3
+p-narrow-xchg-20261011/control-commands.json,0,json,[1].argv[0],python3
+p-narrow-xchg-20261011/control-commands.json,0,json,[1].argv[1],/workspaces/repository/tools/componentizer/plan/test_asm_narrow_xchg.py
+p-narrow-xchg-20261011/control-commands.json,0,json,[1].argv[2],-v
+p-narrow-xchg-20261011/control-commands.json,0,json,[2].arm,candidate
+p-narrow-xchg-20261011/control-commands.json,0,json,[2].argv.length,3
+p-narrow-xchg-20261011/control-commands.json,0,json,[2].argv[0],python3
+p-narrow-xchg-20261011/control-commands.json,0,json,[2].argv[1],/workspaces/repository/tools/componentizer/plan/test_asm_mc_refusal.py
+p-narrow-xchg-20261011/control-commands.json,0,json,[2].argv[2],-v
+p-narrow-xchg-20261011/control-commands.json,0,json,[3].arm,candidate
+p-narrow-xchg-20261011/control-commands.json,0,json,[3].argv.length,3
+p-narrow-xchg-20261011/control-commands.json,0,json,[3].argv[0],python3
+p-narrow-xchg-20261011/control-commands.json,0,json,[3].argv[1],/workspaces/repository/tools/componentizer/plan/test_asm_narrow_atomic_words.py
+p-narrow-xchg-20261011/control-commands.json,0,json,[3].argv[2],-v
+p-narrow-xchg-20261011/host-verdicts.json,0,json,.length,4
+p-narrow-xchg-20261011/host-verdicts.json,0,json,[0].scope,narrow_xchg_host_controls
+p-narrow-xchg-20261011/host-verdicts.json,0,json,[0].arm,baseline
+p-narrow-xchg-20261011/host-verdicts.json,0,json,[0].returncode,1
+p-narrow-xchg-20261011/host-verdicts.json,0,json,[1].scope,narrow_xchg_host_controls
+p-narrow-xchg-20261011/host-verdicts.json,0,json,[1].arm,candidate
+p-narrow-xchg-20261011/host-verdicts.json,0,json,[1].returncode,0
+p-narrow-xchg-20261011/host-verdicts.json,0,json,[2].scope,test_asm_mc_refusal.py
+p-narrow-xchg-20261011/host-verdicts.json,0,json,[2].arm,candidate
+p-narrow-xchg-20261011/host-verdicts.json,0,json,[2].returncode,0
+p-narrow-xchg-20261011/host-verdicts.json,0,json,[3].scope,test_asm_narrow_atomic_words.py
+p-narrow-xchg-20261011/host-verdicts.json,0,json,[3].arm,candidate
+p-narrow-xchg-20261011/host-verdicts.json,0,json,[3].returncode,0
+p-narrow-xchg-20261011/key-data.csv,0,json,rows,17
+p-narrow-xchg-20261011/key-data.csv,0,json,columns.length,5
+p-narrow-xchg-20261011/key-data.csv,0,json,columns[0],column_1
+p-narrow-xchg-20261011/key-data.csv,0,json,columns[1],column_2
+p-narrow-xchg-20261011/key-data.csv,0,json,columns[2],column_3
+p-narrow-xchg-20261011/key-data.csv,0,json,columns[3],column_4
+p-narrow-xchg-20261011/key-data.csv,0,json,columns[4],column_5
+p-narrow-xchg-20261011/key-data.csv,0,json,malformed_rows,0
+p-narrow-xchg-20261011/key-data.csv,0,json,header_recognized,false
+p-narrow-xchg-20261011/key-data.csv,0,json,preface.length,0
+p-narrow-xchg-20261011/key-data.csv,0,json,schema_known,false
+p-narrow-xchg-20261011/key-data.csv,0,json,schema_source,unknown
+p-narrow-xchg-20261011/key-data.csv,0,json,outcomes.length,0
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows.length,17
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[0].length,5
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[0][0],rule
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[0][1],scope
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[0][2],verdict
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[0][3],newly_admitted
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[0][4],evidence
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[1].length,5
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[1][0],XCHG16 MC constraint binding
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[1][1],queued_spin_lock_slowpath
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[1][2],KOperation binding missing: locked_xchg16
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[1][3],0
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[1][4],results/p-narrow-xchg-20261011/5067-candidate.json
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[2].length,5
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[2][0],XCHG16 MC constraint binding
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[2][1],resilient_queued_spin_lock_slowpath
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[2][2],KOperation binding missing: locked_xchg16
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[2][3],0
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[2][4],results/p-narrow-xchg-20261011/9829-candidate.json
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[3].length,5
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[3][0],narrow_xchg_host_controls
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[3][1],baseline
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[3][2],expected baseline refusal
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[3][3],0
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[3][4],results/p-narrow-xchg-20261011/baseline-controls.log
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[4].length,5
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[4][0],narrow_xchg_host_controls
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[4][1],candidate
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[4][2],pass
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[4][3],0
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[4][4],results/p-narrow-xchg-20261011/candidate-controls.log
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[5].length,5
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[5][0],test_asm_mc_refusal.py
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[5][1],candidate
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[5][2],pass
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[5][3],0
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[5][4],results/p-narrow-xchg-20261011/test_asm_mc_refusal.py.log
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[6].length,5
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[6][0],test_asm_narrow_atomic_words.py
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[6][1],candidate
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[6][2],pass
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[6][3],0
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[6][4],results/p-narrow-xchg-20261011/test_asm_narrow_atomic_words.py.log
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[7].length,5
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[7][0],Exact unsigned BTF ABI
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[7][1],correct/locked_xchg8
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[7][2],bound
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[7][3],0
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[7][4],results/p-narrow-xchg-20261011/correct-bindings.ll
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[8].length,5
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[8][0],Exact unsigned BTF ABI
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[8][1],correct/locked_xchg16
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[8][2],bound
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[8][3],0
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[8][4],results/p-narrow-xchg-20261011/correct-bindings.ll
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[9].length,5
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[9][0],Exact unsigned BTF ABI
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[9][1],wrong_pointer/locked_xchg8
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[9][2],refused
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[9][3],0
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[9][4],results/p-narrow-xchg-20261011/wrong_pointer-bindings.ll
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[10].length,5
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[10][0],Exact unsigned BTF ABI
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[10][1],wrong_pointer/locked_xchg16
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[10][2],bound
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[10][3],0
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[10][4],results/p-narrow-xchg-20261011/wrong_pointer-bindings.ll
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[11].length,5
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[11][0],Exact unsigned BTF ABI
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[11][1],signed_value/locked_xchg8
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[11][2],bound
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[11][3],0
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[11][4],results/p-narrow-xchg-20261011/signed_value-bindings.ll
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[12].length,5
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[12][0],Exact unsigned BTF ABI
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[12][1],signed_value/locked_xchg16
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[12][2],refused
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[12][3],0
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[12][4],results/p-narrow-xchg-20261011/signed_value-bindings.ll
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[13].length,5
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[13][0],Existing XCHG32/64 and pointer forms
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[13][1],four controls
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[13][2],identical BPF object bytes
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[13][3],0
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[13][4],results/p-narrow-xchg-20261011/wide-regression.json
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[14].length,5
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[14][0],Image descriptor discovery
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[14][1],e87ba7d05
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[14][2],111 descriptors; locked_xchg8/16 absent
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[14][3],0
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[14][4],results/p-narrow-xchg-20261011/image-bindings.log
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[15].length,5
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[15][0],Initial wide control
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[15][1],host assertion
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[15][2],failed on volatile spelling and required empty barriers; corrected
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[15][3],0
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[15][4],results/p-narrow-xchg-20261011/wide-regression-initial-failure.json
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[16].length,5
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[16][0],Narrow exchange differential
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[16][1],KVM
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[16][2],unrun: real instruction descriptors unavailable
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[16][3],0
+p-narrow-xchg-20261011/key-data.csv,0,json,small_rows[16][4],results/p-narrow-xchg-20261011/binding-discovery.json
+p-narrow-xchg-20261011/query-build-commands.json,0,json,.length,2
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[0].arm,baseline
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[0].argv.length,16
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[0].argv[0],clang++-18
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[0].argv[1],-O1
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[0].argv[2],/workspaces/repository/results/p-narrow-xchg-20261011/query.cpp
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[0].argv[3],-I/workspaces/repository/.build/p-narrow-xchg-20261011/baseline/tools/componentizer/plan
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[0].argv[4],-I/usr/lib/llvm-18/include
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[0].argv[5],-std=c++17
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[0].argv[6],-fno-exceptions
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[0].argv[7],-funwind-tables
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[0].argv[8],-D_GNU_SOURCE
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[0].argv[9],-D__STDC_CONSTANT_MACROS
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[0].argv[10],-D__STDC_FORMAT_MACROS
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[0].argv[11],-D__STDC_LIMIT_MACROS
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[0].argv[12],-L/usr/lib/llvm-18/lib
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[0].argv[13],-lLLVM-18
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[0].argv[14],-o
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[0].argv[15],/workspaces/repository/.build/p-narrow-xchg-20261011/baseline/query
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[1].arm,candidate
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[1].argv.length,16
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[1].argv[0],clang++-18
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[1].argv[1],-O1
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[1].argv[2],/workspaces/repository/results/p-narrow-xchg-20261011/query.cpp
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[1].argv[3],-I/workspaces/repository/.build/p-narrow-xchg-20261011/candidate/tools/componentizer/plan
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[1].argv[4],-I/usr/lib/llvm-18/include
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[1].argv[5],-std=c++17
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[1].argv[6],-fno-exceptions
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[1].argv[7],-funwind-tables
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[1].argv[8],-D_GNU_SOURCE
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[1].argv[9],-D__STDC_CONSTANT_MACROS
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[1].argv[10],-D__STDC_FORMAT_MACROS
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[1].argv[11],-D__STDC_LIMIT_MACROS
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[1].argv[12],-L/usr/lib/llvm-18/lib
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[1].argv[13],-lLLVM-18
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[1].argv[14],-o
+p-narrow-xchg-20261011/query-build-commands.json,0,json,[1].argv[15],/workspaces/repository/.build/p-narrow-xchg-20261011/candidate/query
+p-narrow-xchg-20261011/scope-commands.json,0,json,.length,4
+p-narrow-xchg-20261011/scope-commands.json,0,json,[0].input_cache,results/wk-cache/blobs/da/da048c7d59c3d24391bf26d1e480dc7051600d8a31b95bff157f70d7e0cd57d7.gz
+p-narrow-xchg-20261011/scope-commands.json,0,json,[0].arm,baseline
+p-narrow-xchg-20261011/scope-commands.json,0,json,[0].argv.length,1
+p-narrow-xchg-20261011/scope-commands.json,0,json,[0].argv[0],/workspaces/repository/.build/p-narrow-xchg-20261011/baseline/query
+p-narrow-xchg-20261011/scope-commands.json,0,json,[1].input_cache,results/wk-cache/blobs/da/da048c7d59c3d24391bf26d1e480dc7051600d8a31b95bff157f70d7e0cd57d7.gz
+p-narrow-xchg-20261011/scope-commands.json,0,json,[1].arm,candidate
+p-narrow-xchg-20261011/scope-commands.json,0,json,[1].argv.length,1
+p-narrow-xchg-20261011/scope-commands.json,0,json,[1].argv[0],/workspaces/repository/.build/p-narrow-xchg-20261011/candidate/query
+p-narrow-xchg-20261011/scope-commands.json,0,json,[2].input_cache,results/wk-cache/blobs/e2/e2c5d69375ac0f3868941219a5a2edbc818ec7c6182368aa25d479aa66f22311.gz
+p-narrow-xchg-20261011/scope-commands.json,0,json,[2].arm,baseline
+p-narrow-xchg-20261011/scope-commands.json,0,json,[2].argv.length,1
+p-narrow-xchg-20261011/scope-commands.json,0,json,[2].argv[0],/workspaces/repository/.build/p-narrow-xchg-20261011/baseline/query
+p-narrow-xchg-20261011/scope-commands.json,0,json,[3].input_cache,results/wk-cache/blobs/e2/e2c5d69375ac0f3868941219a5a2edbc818ec7c6182368aa25d479aa66f22311.gz
+p-narrow-xchg-20261011/scope-commands.json,0,json,[3].arm,candidate
+p-narrow-xchg-20261011/scope-commands.json,0,json,[3].argv.length,1
+p-narrow-xchg-20261011/scope-commands.json,0,json,[3].argv[0],/workspaces/repository/.build/p-narrow-xchg-20261011/candidate/query
+p-narrow-xchg-20261011/scope.json,0,json,.length,2
+p-narrow-xchg-20261011/scope.json,0,json,[0].function,queued_spin_lock_slowpath
+p-narrow-xchg-20261011/scope.json,0,json,[0].prepared_id,5067
+p-narrow-xchg-20261011/scope.json,0,json,[0].input_ir_hash,da048c7d59c3d24391bf26d1e480dc7051600d8a31b95bff157f70d7e0cd57d7
+p-narrow-xchg-20261011/scope.json,0,json,[0].input_cache,results/wk-cache/blobs/da/da048c7d59c3d24391bf26d1e480dc7051600d8a31b95bff157f70d7e0cd57d7.gz
+p-narrow-xchg-20261011/scope.json,0,json,[0].WK_compiled,false
+p-narrow-xchg-20261011/scope.json,0,json,[0].WK_admitted,false
+p-narrow-xchg-20261011/scope.json,0,json,[0].baseline.length,0
+p-narrow-xchg-20261011/scope.json,0,json,[0].candidate.length,1
+p-narrow-xchg-20261011/scope.json,0,json,[0].candidate[0].bits,16
+p-narrow-xchg-20261011/scope.json,0,json,[0].candidate[0].function,queued_spin_lock_slowpath
+p-narrow-xchg-20261011/scope.json,0,json,[0].candidate[0].inline_index,10
+p-narrow-xchg-20261011/scope.json,0,json,[0].candidate[0].requirement,KOperation binding missing: locked_xchg16
+p-narrow-xchg-20261011/scope.json,0,json,[1].function,resilient_queued_spin_lock_slowpath
+p-narrow-xchg-20261011/scope.json,0,json,[1].prepared_id,9829
+p-narrow-xchg-20261011/scope.json,0,json,[1].input_ir_hash,e2c5d69375ac0f3868941219a5a2edbc818ec7c6182368aa25d479aa66f22311
+p-narrow-xchg-20261011/scope.json,0,json,[1].input_cache,results/wk-cache/blobs/e2/e2c5d69375ac0f3868941219a5a2edbc818ec7c6182368aa25d479aa66f22311.gz
+p-narrow-xchg-20261011/scope.json,0,json,[1].WK_compiled,false
+p-narrow-xchg-20261011/scope.json,0,json,[1].WK_admitted,false
+p-narrow-xchg-20261011/scope.json,0,json,[1].baseline.length,0
+p-narrow-xchg-20261011/scope.json,0,json,[1].candidate.length,1
+p-narrow-xchg-20261011/scope.json,0,json,[1].candidate[0].bits,16
+p-narrow-xchg-20261011/scope.json,0,json,[1].candidate[0].function,resilient_queued_spin_lock_slowpath
+p-narrow-xchg-20261011/scope.json,0,json,[1].candidate[0].inline_index,11
+p-narrow-xchg-20261011/scope.json,0,json,[1].candidate[0].requirement,KOperation binding missing: locked_xchg16
+p-narrow-xchg-20261011/snapshot.json,0,json,head,7639212b03a0c1795ceb97a347b6e817b4477b74
+p-narrow-xchg-20261011/snapshot.json,0,json,compiler,LLVM 18.1.3
+p-narrow-xchg-20261011/snapshot.json,0,json,scope,"host binding/diagnostic controls, two core originals only; no KVM or full batch"
+p-narrow-xchg-20261011/test_asm_mc_refusal.py.log,1,observation,text,test_encoded_instructions_keep_the_decoded_failure (__main__.McRefusal.test_encoded_instructions_keep_the_decoded_failure) ... ok
+p-narrow-xchg-20261011/test_asm_mc_refusal.py.log,12,observation,text,Ran 9 tests in 2.033s
+p-narrow-xchg-20261011/test_asm_mc_refusal.py.log,14,observation,text,OK
+p-narrow-xchg-20261011/test_asm_narrow_atomic_words.py.log,3,observation,text,test_following_write_or_bypass_cannot_initialize_neighbors (__main__.AtomicWords.test_following_write_or_bypass_cannot_initialize_neighbors) ... ok
+p-narrow-xchg-20261011/test_asm_narrow_atomic_words.py.log,10,observation,text,Ran 7 tests in 1.119s
+p-narrow-xchg-20261011/test_asm_narrow_atomic_words.py.log,12,observation,text,OK
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,.length,4
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[0].length,7
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[0][0],opt-18
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[0][1],-load-pass-plugin=/workspaces/repository/.build/p-narrow-xchg-20261011/baseline/assembly.so
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[0][2],"-passes=p-x86-lower,verify"
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[0][3],-S
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[0][4],-o
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[0][5],/workspaces/repository/.build/p-narrow-xchg-20261011/baseline/wide.ll
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[0][6],-
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[1].length,7
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[1][0],llc-18
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[1][1],-mtriple=bpf
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[1][2],-mcpu=v3
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[1][3],-filetype=obj
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[1][4],/workspaces/repository/.build/p-narrow-xchg-20261011/baseline/wide.ll
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[1][5],-o
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[1][6],/workspaces/repository/.build/p-narrow-xchg-20261011/baseline/wide.o
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[2].length,7
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[2][0],opt-18
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[2][1],-load-pass-plugin=/workspaces/repository/.build/p-narrow-xchg-20261011/candidate/assembly.so
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[2][2],"-passes=p-x86-lower,verify"
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[2][3],-S
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[2][4],-o
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[2][5],/workspaces/repository/.build/p-narrow-xchg-20261011/candidate/wide.ll
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[2][6],-
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[3].length,7
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[3][0],llc-18
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[3][1],-mtriple=bpf
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[3][2],-mcpu=v3
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[3][3],-filetype=obj
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[3][4],/workspaces/repository/.build/p-narrow-xchg-20261011/candidate/wide.ll
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[3][5],-o
+p-narrow-xchg-20261011/wide-regression-commands.json,0,json,[3][6],/workspaces/repository/.build/p-narrow-xchg-20261011/candidate/wide.o
+p-narrow-xchg-20261011/wide-regression-initial-failure.json,0,json,assertion,text.count('atomicrmw xchg')==4 and ' asm ' not in text
+p-narrow-xchg-20261011/wide-regression-initial-failure.json,0,json,error,AssertionError
+p-narrow-xchg-20261011/wide-regression-initial-failure.json,0,json,observed,four atomicrmw volatile xchg instructions and eight required empty memory barriers
+p-narrow-xchg-20261011/wide-regression-initial-failure.json,0,json,KVM,false
+p-narrow-xchg-20261011/wide-regression.json,0,json,four_aligned_word_pointer_forms,identical BPF object bytes
+p-narrow-xchg-20261011/wide-regression.json,0,json,sha256,3fb4f3185f7149d8da8f36756d74cde4a8f4579f29d687e6472786031fa1306a
+p-narrow-xchg-20261011/wide-regression.json,0,json,KVM,false
+p-narrow-xchg-20261011.tar.gz:artifact-counts,0,json,regular_files,60
+p-narrow-xchg-20261011.tar.gz:artifact-counts,0,json,member_bytes,4942251
+p-narrow-xchg-20261011.tar.gz:artifact-counts,0,json,extensions..json,20
+p-narrow-xchg-20261011.tar.gz:artifact-counts,0,json,extensions..log,22
+p-narrow-xchg-20261011.tar.gz:artifact-counts,0,json,extensions..so,3
+p-narrow-xchg-20261011.tar.gz:artifact-counts,0,json,extensions..ll,6
+p-narrow-xchg-20261011.tar.gz:artifact-counts,0,json,extensions..patch,2
+p-narrow-xchg-20261011.tar.gz:artifact-counts,0,json,extensions..gz,1
+p-narrow-xchg-20261011.tar.gz:artifact-counts,0,json,extensions..c,3
+p-narrow-xchg-20261011.tar.gz:artifact-counts,0,json,extensions..csv,1
+p-narrow-xchg-20261011.tar.gz:artifact-counts,0,json,extensions..cpp,1
+p-narrow-xchg-20261011.tar.gz:artifact-counts,0,json,extensions..py,1
+p-narrow-xchg-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,3
