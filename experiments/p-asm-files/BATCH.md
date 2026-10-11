@@ -4,6 +4,15 @@
 |---|---|---|
 | [P: MC unsigned MUL8/16/32/64, register and memory](unsigned-multiply-20261011.md) | Admission pending; containing WK `210138` now emits `__const_udelay` at 20 instructions. The earlier focused load stopped at missing dispatcher BTF | 1,024/1,024 separate-native/eBPF KVM pairs; five host flag controls pass |
 | [V: share late register outputs with memory-input addresses](../v-verifier/LATE-OUTPUT-ABI-20261011.md) | Admission pending; containing WK `210138` newly emits `copy_from_kernel_nofault` at 91 instructions (paired focused check: 89 slots) | 8,192/8,192 separate-native/eBPF KVM pairs across four bounded load widths; arbitrary-address faults untested |
+| [V: retain source prototypes for MC-named calls](../v-verifier/LINKED-CALL-PROTOTYPES-20261011.md) | **1: `alt_reloc_selftest`**, in WK’s selected `210138` KVM checkpoint; full-run verdict pending | 8,192 separate-native/eBPF KVM pairs; original checkpoint entries were not executed |
+
+[Selected MC-call admission CSV](wk-ready-mc-call-210138-20261011.csv)
+checks WK’s saved `ready-kvm-checkpoint/kvm/0.tar.gz` triplets under
+`results/wk-20261011T210138Z/`: the named global `alt_reloc_selftest`
+passes (four processed instructions, unchanged million-instruction limit);
+`init_scattered_cpuid_features` retains admission. V’s source-prototype rule
+is included; seven compiler artifacts changed, so this is no isolated-rule
+delta. Parent rows remain pending. P ran no compiler, preparation or guest.
 
 [68-body compiler CSV](wk-core-210138-compiler-20261011.csv) joins WK `210138`
 compressed rows to both completed `175901` original and auxiliary tables;
