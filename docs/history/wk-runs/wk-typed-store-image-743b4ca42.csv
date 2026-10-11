@@ -79,3 +79,14 @@ retirement/retained_hashes,"{""/workspaces/repository/.build/wk-typed-store-743b
 retirement/canonical_assets_copied,false,retirement.json.gz
 retirement/active_baseline_build_untouched,true,retirement.json.gz
 retirement/observed_unix,1791714132.4269872,retirement.json.gz
+queue_supersession/active_whole_image,"""results/wk-20261011T081925Z""",queue-supersession.json.gz
+queue_supersession/argv,"[""/usr/bin/python3"", ""/workspaces/repository/experiments/wk-whole-kernel/prepare_l1_image.py"", ""--pin"", ""ef71729749fd4c67a415bb4ba023e4de1187bfba"", ""--jobs"", ""4"", ""--refresh""]",queue-supersession.json.gz
+queue_supersession/console,""".build/wk-whole-kernel/image-ef7172974-controller.log""",queue-supersession.json.gz
+queue_supersession/next_refresh_requires_successful_same_configuration_build,true,queue-supersession.json.gz
+queue_supersession/pending_previous_request_removed,true,queue-supersession.json.gz
+queue_supersession/pid,3880780,queue-supersession.json.gz
+queue_supersession/reason,"""committed existing nonnull global-memory contract now rejects literal scalar NULL; focused U KVM evidence in experiments/u-imports/atomic-bitwise-20261011.md""",queue-supersession.json.gz
+queue_supersession/scope,"""host repaired-kernel image preparation startup; zero new KVM calls""",queue-supersession.json.gz
+queue_supersession/superseded_request,"{""kernel_build"": ""/workspaces/repository/.build/wk-typed-store-743b4ca42/image"", ""pin"": ""743b4ca42b0f9837d43208c71addebdede999e47""}",queue-supersession.json.gz
+queue_supersession/upstream_ancestor,true,queue-supersession.json.gz
+queue_supersession/upstream_pin,"""ef71729749fd4c67a415bb4ba023e4de1187bfba""",queue-supersession.json.gz

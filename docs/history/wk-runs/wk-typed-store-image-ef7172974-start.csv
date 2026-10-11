@@ -1,0 +1,25 @@
+scope,key,value,raw_evidence
+host image preparation startup,active_whole_image,"""results/wk-20261011T081925Z""",startup-observation.json.gz
+host image preparation startup,argv,"[""/usr/bin/python3"", ""/workspaces/repository/experiments/wk-whole-kernel/prepare_l1_image.py"", ""--pin"", ""ef71729749fd4c67a415bb4ba023e4de1187bfba"", ""--jobs"", ""4"", ""--refresh""]",startup-observation.json.gz
+host image preparation startup,console,""".build/wk-whole-kernel/image-ef7172974-controller.log""",startup-observation.json.gz
+host image preparation startup,next_refresh_requires_successful_same_configuration_build,true,startup-observation.json.gz
+host image preparation startup,pending_previous_request_removed,true,startup-observation.json.gz
+host image preparation startup,pid,3880780,startup-observation.json.gz
+host image preparation startup,reason,"""committed existing nonnull global-memory contract now rejects literal scalar NULL; focused U KVM evidence in experiments/u-imports/atomic-bitwise-20261011.md""",startup-observation.json.gz
+host image preparation startup,scope,"""host repaired-kernel image preparation startup; zero new KVM calls""",startup-observation.json.gz
+host image preparation startup,superseded_request,"{""kernel_build"": ""/workspaces/repository/.build/wk-typed-store-743b4ca42/image"", ""pin"": ""743b4ca42b0f9837d43208c71addebdede999e47""}",startup-observation.json.gz
+host image preparation startup,upstream_ancestor,true,startup-observation.json.gz
+host image preparation startup,upstream_pin,"""ef71729749fd4c67a415bb4ba023e4de1187bfba""",startup-observation.json.gz
+host image preparation startup,canonical_assets_copied,false,startup-state.json.gz
+host image preparation startup,canonical_configuration,"""/workspaces/canonical/20261006-2d3e88d9f/kernel.config""",startup-state.json.gz
+host image preparation startup,configuration_delta,{},startup-state.json.gz
+host image preparation startup,controller_pid,3880780,startup-state.json.gz
+host image preparation startup,jobs,4,startup-state.json.gz
+host image preparation startup,kernel_build,"""/workspaces/repository/.build/wk-typed-store-ef7172974/image""",startup-state.json.gz
+host image preparation startup,pin,"""ef71729749fd4c67a415bb4ba023e4de1187bfba""",startup-state.json.gz
+host image preparation startup,private_fixture_source,false,startup-state.json.gz
+host image preparation startup,queued,false,startup-state.json.gz
+host image preparation startup,refresh,true,startup-state.json.gz
+host image preparation startup,scope,"""host-only committed-kernel image preparation; no KVM or whole-image verdict""",startup-state.json.gz
+host image preparation startup,source,"""/workspaces/repository/.build/wk-typed-store-ef7172974/source""",startup-state.json.gz
+host image preparation startup,state,"""building""",startup-state.json.gz

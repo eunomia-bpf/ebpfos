@@ -226,3 +226,12 @@ This is a caller-validity obligation in the existing memory model, not a new
 pointer origin or a per-function contract. Check both literal NULL and a
 maybe-NULL pointer when testing any non-null interface. Raw:
 `results/u-atomic-bitwise-20261011/`; added selftest harness cases are unexecuted.
+
+WK's [replacement image startup/CSV](../history/wk-runs/wk-typed-store-image-ef7172974-start.md)
+withdraws the older pending `743b4ca42` descriptor request and builds the pushed
+repair with the canonical configuration. The current frozen baseline retains
+its actual earlier verifier identity; prior named-body admissions are not
+retroactively reclassified as checks by the repaired verifier. The replacement
+is consumed after the complete baseline audit and queued timing replay, with
+fresh matching descriptor compilation and source write tables. This is a host
+handoff action following U's observed counterexample, not another KVM verdict.
