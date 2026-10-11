@@ -1,0 +1,209 @@
+member,line_in_preview,record,key,value
+p-configured-refusal-20261011/commands.json,0,json,.length,14
+p-configured-refusal-20261011/commands.json,0,json,[0].name,extract
+p-configured-refusal-20261011/commands.json,0,json,[0].argv.length,8
+p-configured-refusal-20261011/commands.json,0,json,[0].argv[0],/tmp/p-core-rep-20261011/units
+p-configured-refusal-20261011/commands.json,0,json,[0].argv[1],--input
+p-configured-refusal-20261011/commands.json,0,json,[0].argv[2],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+p-configured-refusal-20261011/commands.json,0,json,[0].argv[3],--out
+p-configured-refusal-20261011/commands.json,0,json,[0].argv[4],/tmp/p-core-rep-20261011/source
+p-configured-refusal-20261011/commands.json,0,json,[0].argv[5],--select-function
+p-configured-refusal-20261011/commands.json,0,json,[0].argv[6],_copy_from_user
+p-configured-refusal-20261011/commands.json,0,json,[0].argv[7],--unit-context=false
+p-configured-refusal-20261011/commands.json,0,json,[0].rc,0
+p-configured-refusal-20261011/commands.json,0,json,[0].stdout,"15361
+WK_EXTRACT_PEAK_KIB 1372388
+"
+p-configured-refusal-20261011/commands.json,0,json,[1].name,build
+p-configured-refusal-20261011/commands.json,0,json,[1].shell,"clang++-18 -O2 $(llvm-config-18 --cxxflags --ldflags --libs core passes mc mcparser) -std=c++17 -I kernel/tools/lib -I kernel/tools/include -shared -fPIC -Wl,-z,defs tools/componentizer/plan/x86_ir_pass.cpp -l:libbpf.so.1 -lelf -lz -lzstd -o /tmp/p-core-rep-20261011/candidate.so"
+p-configured-refusal-20261011/commands.json,0,json,[1].rc,0
+p-configured-refusal-20261011/commands.json,0,json,[2].name,invalid-artifact
+p-configured-refusal-20261011/commands.json,0,json,[2].argv.length,8
+p-configured-refusal-20261011/commands.json,0,json,[2].argv[0],opt-18
+p-configured-refusal-20261011/commands.json,0,json,[2].argv[1],-load-pass-plugin=/tmp/p-core-rep-20261011/kop-bindings.so
+p-configured-refusal-20261011/commands.json,0,json,[2].argv[2],-load-pass-plugin=/tmp/p-core-rep-20261011/assembly.so
+p-configured-refusal-20261011/commands.json,0,json,[2].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+p-configured-refusal-20261011/commands.json,0,json,[2].argv[4],-S
+p-configured-refusal-20261011/commands.json,0,json,[2].argv[5],/tmp/p-core-rep-20261011/source/15361.bc
+p-configured-refusal-20261011/commands.json,0,json,[2].argv[6],-o
+p-configured-refusal-20261011/commands.json,0,json,[2].argv[7],/tmp/p-core-rep-20261011/lowered.ll
+p-configured-refusal-20261011/commands.json,0,json,[2].env.EBPFOS_TYPE_BTF,/workspaces/repository/.build/wk-typed-store-094d11884/image/vmlinux
+p-configured-refusal-20261011/commands.json,0,json,[2].env.EBPFOS_ASM_FILES_FEATURES,/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv
+p-configured-refusal-20261011/commands.json,0,json,[2].rc,not separately recorded in compound shell invocation
+p-configured-refusal-20261011/commands.json,0,json,[3].name,baseline
+p-configured-refusal-20261011/commands.json,0,json,[3].argv.length,8
+p-configured-refusal-20261011/commands.json,0,json,[3].argv[0],opt-18
+p-configured-refusal-20261011/commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261011T002309Z/kop-bindings.so
+p-configured-refusal-20261011/commands.json,0,json,[3].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261011T002309Z/assembly.so
+p-configured-refusal-20261011/commands.json,0,json,[3].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+p-configured-refusal-20261011/commands.json,0,json,[3].argv[4],-S
+p-configured-refusal-20261011/commands.json,0,json,[3].argv[5],/tmp/p-core-rep-20261011/source/15361.bc
+p-configured-refusal-20261011/commands.json,0,json,[3].argv[6],-o
+p-configured-refusal-20261011/commands.json,0,json,[3].argv[7],/tmp/p-core-rep-20261011/lowered.ll
+p-configured-refusal-20261011/commands.json,0,json,[3].env.EBPFOS_TYPE_BTF,/workspaces/repository/.build/wk-typed-store-094d11884/image/vmlinux
+p-configured-refusal-20261011/commands.json,0,json,[3].env.EBPFOS_ASM_FILES_FEATURES,/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv
+p-configured-refusal-20261011/commands.json,0,json,[3].rc,0
+p-configured-refusal-20261011/commands.json,0,json,[4].name,candidate
+p-configured-refusal-20261011/commands.json,0,json,[4].argv.length,8
+p-configured-refusal-20261011/commands.json,0,json,[4].argv[0],opt-18
+p-configured-refusal-20261011/commands.json,0,json,[4].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261011T002309Z/kop-bindings.so
+p-configured-refusal-20261011/commands.json,0,json,[4].argv[2],-load-pass-plugin=/tmp/p-core-rep-20261011/candidate.so
+p-configured-refusal-20261011/commands.json,0,json,[4].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+p-configured-refusal-20261011/commands.json,0,json,[4].argv[4],-S
+p-configured-refusal-20261011/commands.json,0,json,[4].argv[5],/tmp/p-core-rep-20261011/source/15361.bc
+p-configured-refusal-20261011/commands.json,0,json,[4].argv[6],-o
+p-configured-refusal-20261011/commands.json,0,json,[4].argv[7],/tmp/p-core-rep-20261011/candidate.ll
+p-configured-refusal-20261011/commands.json,0,json,[4].env.EBPFOS_TYPE_BTF,/workspaces/repository/.build/wk-typed-store-094d11884/image/vmlinux
+p-configured-refusal-20261011/commands.json,0,json,[4].env.EBPFOS_ASM_FILES_FEATURES,/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv
+p-configured-refusal-20261011/commands.json,0,json,[4].rc,0
+p-configured-refusal-20261011/commands.json,0,json,[5].name,baseline-require
+p-configured-refusal-20261011/commands.json,0,json,[5].argv.length,5
+p-configured-refusal-20261011/commands.json,0,json,[5].argv[0],opt-18
+p-configured-refusal-20261011/commands.json,0,json,[5].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261011T002309Z/assembly.so
+p-configured-refusal-20261011/commands.json,0,json,[5].argv[2],-passes=p-x86-require-lowered
+p-configured-refusal-20261011/commands.json,0,json,[5].argv[3],-disable-output
+p-configured-refusal-20261011/commands.json,0,json,[5].argv[4],/tmp/p-core-rep-20261011/lowered.ll
+p-configured-refusal-20261011/commands.json,0,json,[5].rc,1
+p-configured-refusal-20261011/commands.json,0,json,[6].name,candidate-require
+p-configured-refusal-20261011/commands.json,0,json,[6].argv.length,5
+p-configured-refusal-20261011/commands.json,0,json,[6].argv[0],opt-18
+p-configured-refusal-20261011/commands.json,0,json,[6].argv[1],-load-pass-plugin=/tmp/p-core-rep-20261011/candidate.so
+p-configured-refusal-20261011/commands.json,0,json,[6].argv[2],-passes=p-x86-require-lowered
+p-configured-refusal-20261011/commands.json,0,json,[6].argv[3],-disable-output
+p-configured-refusal-20261011/commands.json,0,json,[6].argv[4],/tmp/p-core-rep-20261011/candidate.ll
+p-configured-refusal-20261011/commands.json,0,json,[6].rc,1
+p-configured-refusal-20261011/commands.json,0,json,[7].name,before
+p-configured-refusal-20261011/commands.json,0,json,[7].argv.length,4
+p-configured-refusal-20261011/commands.json,0,json,[7].argv[0],python3
+p-configured-refusal-20261011/commands.json,0,json,[7].argv[1],tools/componentizer/plan/test_asm_mc_refusal.py
+p-configured-refusal-20261011/commands.json,0,json,[7].argv[2],McRefusal.test_exception_diagnostic_uses_the_configured_alternative
+p-configured-refusal-20261011/commands.json,0,json,[7].argv[3],McRefusal.test_exception_diagnostic_keeps_the_missing_descriptor
+p-configured-refusal-20261011/commands.json,0,json,[7].env.ASM_INLINE_PLUGIN,/workspaces/repository/.build/wk-whole-kernel/20261011T002309Z/assembly.so
+p-configured-refusal-20261011/commands.json,0,json,[7].rc,1
+p-configured-refusal-20261011/commands.json,0,json,[8].name,first-candidate
+p-configured-refusal-20261011/commands.json,0,json,[8].argv.length,2
+p-configured-refusal-20261011/commands.json,0,json,[8].argv[0],python3
+p-configured-refusal-20261011/commands.json,0,json,[8].argv[1],tools/componentizer/plan/test_asm_mc_refusal.py
+p-configured-refusal-20261011/commands.json,0,json,[8].env.ASM_INLINE_PLUGIN,/tmp/p-core-rep-20261011/candidate.so
+p-configured-refusal-20261011/commands.json,0,json,[8].rc,1
+p-configured-refusal-20261011/commands.json,0,json,[9].name,final
+p-configured-refusal-20261011/commands.json,0,json,[9].argv.length,2
+p-configured-refusal-20261011/commands.json,0,json,[9].argv[0],python3
+p-configured-refusal-20261011/commands.json,0,json,[9].argv[1],tools/componentizer/plan/test_asm_mc_refusal.py
+p-configured-refusal-20261011/commands.json,0,json,[9].env.ASM_INLINE_PLUGIN,/tmp/p-core-rep-20261011/candidate.so
+p-configured-refusal-20261011/commands.json,0,json,[9].rc,0
+p-configured-refusal-20261011/commands.json,0,json,[10].name,rep
+p-configured-refusal-20261011/commands.json,0,json,[10].argv.length,2
+p-configured-refusal-20261011/commands.json,0,json,[10].argv[0],python3
+p-configured-refusal-20261011/commands.json,0,json,[10].argv[1],tools/componentizer/plan/test_asm_fault_rep.py
+p-configured-refusal-20261011/commands.json,0,json,[10].env.ASM_INLINE_PLUGIN,/tmp/p-core-rep-20261011/candidate.so
+p-configured-refusal-20261011/commands.json,0,json,[10].rc,0
+p-configured-refusal-20261011/commands.json,0,json,[11].name,legacy
+p-configured-refusal-20261011/commands.json,0,json,[11].argv.length,3
+p-configured-refusal-20261011/commands.json,0,json,[11].argv[0],python3
+p-configured-refusal-20261011/commands.json,0,json,[11].argv[1],tools/componentizer/plan/test_asm_inline_constraints.py
+p-configured-refusal-20261011/commands.json,0,json,[11].argv[2],InlineConstraints.test_required_lowering_reports_linux_faults_before_bpf_codegen
+p-configured-refusal-20261011/commands.json,0,json,[11].env.ASM_INLINE_PLUGIN,/tmp/p-core-rep-20261011/candidate.so
+p-configured-refusal-20261011/commands.json,0,json,[11].rc,0
+p-configured-refusal-20261011/commands.json,0,json,[12].name,invalid-artifact-repeat
+p-configured-refusal-20261011/commands.json,0,json,[12].argv.length,8
+p-configured-refusal-20261011/commands.json,0,json,[12].argv[0],opt-18
+p-configured-refusal-20261011/commands.json,0,json,[12].argv[1],-load-pass-plugin=/tmp/p-core-rep-20261011/kop-bindings.so
+p-configured-refusal-20261011/commands.json,0,json,[12].argv[2],-load-pass-plugin=/tmp/p-core-rep-20261011/assembly.so
+p-configured-refusal-20261011/commands.json,0,json,[12].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+p-configured-refusal-20261011/commands.json,0,json,[12].argv[4],-S
+p-configured-refusal-20261011/commands.json,0,json,[12].argv[5],/tmp/p-core-rep-20261011/source/15361.bc
+p-configured-refusal-20261011/commands.json,0,json,[12].argv[6],-o
+p-configured-refusal-20261011/commands.json,0,json,[12].argv[7],/tmp/p-core-rep-20261011/invalid-repeat.ll
+p-configured-refusal-20261011/commands.json,0,json,[12].rc,1
+p-configured-refusal-20261011/commands.json,0,json,[13].name,file-client-syntax
+p-configured-refusal-20261011/commands.json,0,json,[13].shell,clang++-18 $(llvm-config-18 --cxxflags) -std=c++17 -I kernel/tools/lib -I kernel/tools/include -fsyntax-only tools/componentizer/plan/asm_file_lift.cpp
+p-configured-refusal-20261011/commands.json,0,json,[13].rc,0
+p-configured-refusal-20261011/tests-after.log,3,observation,text,FAIL: test_exception_diagnostic_uses_the_configured_alternative (__main__.McRefusal.test_exception_diagnostic_uses_the_configured_alternative)
+p-configured-refusal-20261011/tests-after.log,8,observation,text,"AssertionError: ' asm ' unexpectedly found in '; ModuleID = \'/tmp/tmpif2r0s9b/input.ll\'\nsource_filename = ""/tmp/tmpif2r0s9b/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine { i64, ptr, ptr } @probe() {\n  call void asm sideeffect """", ""~{memory}""()\n  %1 = call { i64, ptr, ptr } @p.inline.mc(i64 1, ptr null, ptr null)\n  call void asm sideeffect """", ""~{memory}""()\n  ret { i64, ptr, ptr } %1\n}\n\n; Function Attrs: alwaysinline\ndefine private { i64, ptr, ptr } @p.inline.mc(i64 %0, ptr %1, ptr %2) #0 {\nmachine.entry:\n  br label %pc.0\n\npc.0:                                             ; preds = %machine.entry\n  %3 = call { i64, ptr, i64, ptr } asm sideeffect "".byte 0xb7,0x33,0x50,0x06,0x00,0x00,0x00,0x00\\0A.byte 0x85,0x40,0x00,0x00,0x65,0x00,0x00,0x00\\0A# $1 $2 $3"", ""={r0},={r1},={r2},={r3},1,2,3,~{r4},~{r5},~{memory}""(ptr %1, i64 1, ptr %2), !ebpfos.koperation.func !1, !ebpfos.asm.preserves-df !2\n  %4 = extractvalue { i64, ptr, i64, ptr } %3, 0\n  %5 = sub i64 1, %4\n  %6 = getelementptr i8, ptr %1, i64 %5\n  %7 = getelementptr i8, ptr %2, i64 %5\n  %8 = icmp ne i64 %4, 0\n  br i1 %8, label %pc.5, label %pc.2\n\npc.2:                                             ; preds = %pc.0\n  br label %pc.5\n\npc.5:                                             ; preds = %pc.2, %pc.0\n  %9 = insertvalue { i64, ptr, ptr } poison, i64 %4, 0\n  %10 = insertvalue { i64, ptr, ptr } %9, ptr %6, 1\n  %11 = insertvalue { i64, ptr, ptr } %10, ptr %7, 2\n  ret { i64, ptr, ptr } %11\n}\n\nattributes #0 = { alwaysinline ""ebpfos.asm.register-abi"" }\n\n!ebpfos.koperation.bindings = !{!0}\n\n!0 = !{!""fault_rep_movsb"", i32 101}\n!1 = !{i32 101}\n!2 = !{}\n'"
+p-configured-refusal-20261011/tests-after.log,11,observation,text,Ran 9 tests in 2.098s
+p-configured-refusal-20261011/tests-after.log,13,observation,text,FAILED (failures=1)
+p-configured-refusal-20261011/tests-after.log,13,field,failures,1)
+p-configured-refusal-20261011/tests-before.log,3,observation,text,FAIL: test_exception_diagnostic_uses_the_configured_alternative (__main__.McRefusal.test_exception_diagnostic_uses_the_configured_alternative)
+p-configured-refusal-20261011/tests-before.log,8,observation,text,AssertionError: 'opcode=CALL64pcrel32; exception recovery required' not found in 'error: unlowered x86 assembly: exception opcode=MOVSB type=3 data=3 fixup=.text:5; recovery register state requires binding in probe\n'
+p-configured-refusal-20261011/tests-before.log,8,field,opcode,CALL64pcrel32;
+p-configured-refusal-20261011/tests-before.log,8,field,opcode,MOVSB
+p-configured-refusal-20261011/tests-before.log,8,field,type,3
+p-configured-refusal-20261011/tests-before.log,8,field,data,3
+p-configured-refusal-20261011/tests-before.log,8,field,fixup,.text:5;
+p-configured-refusal-20261011/tests-before.log,11,observation,text,FAIL: test_exception_diagnostic_keeps_the_missing_descriptor (__main__.McRefusal.test_exception_diagnostic_keeps_the_missing_descriptor)
+p-configured-refusal-20261011/tests-before.log,16,observation,text,AssertionError: 'opcode=MOV64rm; protected MOV requires its image descriptor' not found in 'error: unlowered x86 assembly: exception opcode=MOV64rm type=3 data=3 fixup=.text:3; recovery register state requires binding in probe\n'
+p-configured-refusal-20261011/tests-before.log,16,field,opcode,MOV64rm;
+p-configured-refusal-20261011/tests-before.log,16,field,opcode,MOV64rm
+p-configured-refusal-20261011/tests-before.log,16,field,type,3
+p-configured-refusal-20261011/tests-before.log,16,field,data,3
+p-configured-refusal-20261011/tests-before.log,16,field,fixup,.text:3;
+p-configured-refusal-20261011/tests-before.log,19,observation,text,Ran 2 tests in 0.097s
+p-configured-refusal-20261011/tests-before.log,21,observation,text,FAILED (failures=2)
+p-configured-refusal-20261011/tests-before.log,21,field,failures,2)
+p-configured-refusal-20261011/lower.log,1,observation,text,LLVM ERROR: Could not load library '/tmp/p-core-rep-20261011/kop-bindings.so': /tmp/p-core-rep-20261011/kop-bindings.so: invalid ELF header
+p-configured-refusal-20261011/tests-final.log,3,observation,text,Ran 9 tests in 2.252s
+p-configured-refusal-20261011/tests-final.log,5,observation,text,OK
+p-configured-refusal-20261011/legacy-diagnostics.log,3,observation,text,Ran 1 test in 0.206s
+p-configured-refusal-20261011/legacy-diagnostics.log,5,observation,text,OK
+p-configured-refusal-20261011/checks.json,0,json,only_changed_line.length,1
+p-configured-refusal-20261011/checks.json,0,json,only_changed_line[0].length,2
+p-configured-refusal-20261011/checks.json,0,json,only_changed_line[0][0],"!158 = !{!"""", !""exception recovery required at offset 0: type/data 3, fixup section .text offset 5"", i32 0}"
+p-configured-refusal-20261011/checks.json,0,json,only_changed_line[0][1],"!158 = !{!""CALL64pcrel32"", !""exception recovery required at offset 0: type/data 3, fixup section .text offset 5"", i32 0}"
+p-configured-refusal-20261011/checks.json,0,json,tests.refusals,9
+p-configured-refusal-20261011/checks.json,0,json,tests.REP,3
+p-configured-refusal-20261011/checks.json,0,json,tests.legacy_diagnostics,1
+p-configured-refusal-20261011/checks.json,0,json,executable_ir_identical,true
+p-configured-refusal-20261011/rep-tests.log,3,observation,text,Ran 3 tests in 0.678s
+p-configured-refusal-20261011/rep-tests.log,5,observation,text,OK
+p-configured-refusal-20261011/baseline-require.log,1,observation,text,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in _copy_from_user
+p-configured-refusal-20261011/baseline-require.log,1,field,opcode,STAC;
+p-configured-refusal-20261011/scope.json,0,json,source_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+p-configured-refusal-20261011/scope.json,0,json,source_reader,results/p-named-units-20261011.tar.gz:p-named-units-20261011/named-units
+p-configured-refusal-20261011/scope.json,0,json,functions.length,1
+p-configured-refusal-20261011/scope.json,0,json,functions[0],_copy_from_user
+p-configured-refusal-20261011/scope.json,0,json,source_unit_id,15361
+p-configured-refusal-20261011/scope.json,0,json,features,/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv
+p-configured-refusal-20261011/scope.json,0,json,FSRM_580,false
+p-configured-refusal-20261011/scope.json,0,json,SMAP_308,true
+p-configured-refusal-20261011/scope.json,0,json,btf,/workspaces/repository/.build/wk-typed-store-094d11884/image/vmlinux
+p-configured-refusal-20261011/scope.json,0,json,baseline_plugins,/workspaces/repository/.build/wk-whole-kernel/20261011T002309Z
+p-configured-refusal-20261011/scope.json,0,json,local_source_dependencies,41
+p-configured-refusal-20261011/scope.json,0,json,system_headers,"LLVM 18.1.3, read in place"
+p-configured-refusal-20261011/scope.json,0,json,kvm_execution,false
+p-configured-refusal-20261011/scope.json,0,json,new_admissions,0
+p-configured-refusal-20261011/tests-before-final.log,3,observation,text,FAIL: test_exception_diagnostic_uses_the_configured_alternative (__main__.McRefusal.test_exception_diagnostic_uses_the_configured_alternative)
+p-configured-refusal-20261011/tests-before-final.log,8,observation,text,AssertionError: 'opcode=CALL64pcrel32; exception recovery required' not found in 'error: unlowered x86 assembly: exception opcode=MOVSB type=3 data=3 fixup=.text:5; recovery register state requires binding in probe\n'
+p-configured-refusal-20261011/tests-before-final.log,8,field,opcode,CALL64pcrel32;
+p-configured-refusal-20261011/tests-before-final.log,8,field,opcode,MOVSB
+p-configured-refusal-20261011/tests-before-final.log,8,field,type,3
+p-configured-refusal-20261011/tests-before-final.log,8,field,data,3
+p-configured-refusal-20261011/tests-before-final.log,8,field,fixup,.text:5;
+p-configured-refusal-20261011/tests-before-final.log,11,observation,text,FAIL: test_exception_diagnostic_keeps_the_missing_descriptor (__main__.McRefusal.test_exception_diagnostic_keeps_the_missing_descriptor)
+p-configured-refusal-20261011/tests-before-final.log,16,observation,text,AssertionError: 'opcode=MOV64rm; fault MOV requires its image descriptor' not found in 'error: unlowered x86 assembly: exception opcode=MOV64rm type=3 data=3 fixup=.text:3; recovery register state requires binding in probe\n'
+p-configured-refusal-20261011/tests-before-final.log,16,field,opcode,MOV64rm;
+p-configured-refusal-20261011/tests-before-final.log,16,field,opcode,MOV64rm
+p-configured-refusal-20261011/tests-before-final.log,16,field,type,3
+p-configured-refusal-20261011/tests-before-final.log,16,field,data,3
+p-configured-refusal-20261011/tests-before-final.log,16,field,fixup,.text:3;
+p-configured-refusal-20261011/tests-before-final.log,19,observation,text,Ran 2 tests in 0.083s
+p-configured-refusal-20261011/tests-before-final.log,21,observation,text,FAILED (failures=2)
+p-configured-refusal-20261011/tests-before-final.log,21,field,failures,2)
+p-configured-refusal-20261011/candidate-require.log,1,observation,text,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in _copy_from_user
+p-configured-refusal-20261011/candidate-require.log,1,field,opcode,STAC;
+p-configured-refusal-20261011/invalid-artifact-repeat.log,1,observation,text,LLVM ERROR: Could not load library '/tmp/p-core-rep-20261011/kop-bindings.so': /tmp/p-core-rep-20261011/kop-bindings.so: invalid ELF header
+p-configured-refusal-20261011.tar.gz:artifact-counts,0,json,regular_files,71
+p-configured-refusal-20261011.tar.gz:artifact-counts,0,json,member_bytes,4624838
+p-configured-refusal-20261011.tar.gz:artifact-counts,0,json,extensions..json,3
+p-configured-refusal-20261011.tar.gz:artifact-counts,0,json,extensions..log,14
+p-configured-refusal-20261011.tar.gz:artifact-counts,0,json,extensions..d,1
+p-configured-refusal-20261011.tar.gz:artifact-counts,0,json,extensions..ll,3
+p-configured-refusal-20261011.tar.gz:artifact-counts,0,json,extensions..diff,1
+p-configured-refusal-20261011.tar.gz:artifact-counts,0,json,extensions..so,5
+p-configured-refusal-20261011.tar.gz:artifact-counts,0,json,extensions..py,3
+p-configured-refusal-20261011.tar.gz:artifact-counts,0,json,extensions.[no suffix],1
+p-configured-refusal-20261011.tar.gz:artifact-counts,0,json,extensions..tsv,1
+p-configured-refusal-20261011.tar.gz:artifact-counts,0,json,extensions..bc,1
+p-configured-refusal-20261011.tar.gz:artifact-counts,0,json,extensions..h,37
+p-configured-refusal-20261011.tar.gz:artifact-counts,0,json,extensions..cpp,1
+p-configured-refusal-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,3
