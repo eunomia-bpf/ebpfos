@@ -1,0 +1,617 @@
+member,line_in_preview,record,key,value
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,rows,5
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows.length,5
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f6269746d61705f776569676874
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[1][2],1
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[2][0],10
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[3][0],14
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[4].length,3
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[4][0],17
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[4][1],word_popcount
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[4][2],0
+proto-bitmap-popcount-boundary-20261011/2-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/2.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/2-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/5-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/5.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/5-loops.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/5-loops.log.gz,1,field,passes,"print<loops>"","
+proto-bitmap-popcount-boundary-20261011/3-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/3.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/3.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/3-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/3-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-popcount-boundary-20261011/3-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-popcount-boundary-20261011/3-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-popcount-boundary-20261011/3-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/3.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/3-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/2-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/2.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/2-loops.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/2-loops.log.gz,1,field,passes,"print<loops>"","
+proto-bitmap-popcount-boundary-20261011/1-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/driver.bc"", ""global_helper"", ""global"", ""unbounded"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/1.bc""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/1-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/1-shape.log.gz,3,observation,text,"global_helper,global,unbounded,2,1"
+proto-bitmap-popcount-boundary-20261011/6-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/6.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/6-loops.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/6-loops.log.gz,1,field,passes,"print<loops>"","
+proto-bitmap-popcount-boundary-20261011/6-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/6.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/6.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/6-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/6-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-popcount-boundary-20261011/6-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-popcount-boundary-20261011/6-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-popcount-boundary-20261011/3-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/driver.bc"", ""inline"", ""static"", ""4096"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/3.bc""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/3-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/6-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/6.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/6-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/6-ir.log.gz,148,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-popcount-boundary-20261011/4-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/driver.bc"", ""global_helper"", ""static"", ""4096"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/4.bc""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/4-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/inline-native-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/inline-native.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/inline-native-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/7-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/7.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/7-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/7-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-popcount-boundary-20261011/0-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/0.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/0-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/5-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/5.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/5-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/5-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,rows,5
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows.length,5
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f6269746d61705f776569676874
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[1][2],0
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[2][0],10
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[3][0],14
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[4].length,3
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[4][0],17
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[4][1],word_popcount
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[4][2],0
+proto-bitmap-popcount-boundary-20261011/native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""/workspaces/repository/experiments/proto/bitmap-popcount-boundary/native.cpp"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/inline-native.o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/global_helper-native.o"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/executor""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/native-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/3-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/3.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/3-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/3-ir.log.gz,148,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-popcount-boundary-20261011/4-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/4.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/4-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/4-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-popcount-boundary-20261011/inline-native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/unit.bc"", ""inline"", ""native"", ""unbounded"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/inline-native.bc""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/inline-native-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/inline-native-shape.log.gz,3,observation,text,"inline,native,unbounded,2,0"
+proto-bitmap-popcount-boundary-20261011/1-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/1.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/1-loops.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/1-loops.log.gz,1,field,passes,"print<loops>"","
+proto-bitmap-popcount-boundary-20261011/btf-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/memcmp-length-proof/btf.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/btf""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/btf-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/5-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/5.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/5.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/5-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/5-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-popcount-boundary-20261011/5-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-popcount-boundary-20261011/5-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-popcount-boundary-20261011/7-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/btf"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/7.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/7-btf.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/7-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/driver.bc"", ""global_helper"", ""static"", ""64"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/7.bc""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/7-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/4-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/4.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/4-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/6-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/btf"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/6.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/6-btf.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/4-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/4.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/4-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/4-ir.log.gz,156,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-popcount-boundary-20261011/1-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/btf"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/1.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/1-btf.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/compiler.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-bitmap-popcount-boundary-20261011/0-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/0.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/0-loops.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/0-loops.log.gz,1,field,passes,"print<loops>"","
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,rows,4
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows.length,4
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f6269746d61705f776569676874
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[1][2],1
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[2][0],10
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[3][0],14
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-popcount-boundary-20261011/6-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/6.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/6-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/4-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/4.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/4.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/4-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/4-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-popcount-boundary-20261011/4-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-popcount-boundary-20261011/4-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-popcount-boundary-20261011/5-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/driver.bc"", ""static_helper"", ""static"", ""4096"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/5.bc""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/5-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/5-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/btf"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/5.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/5-btf.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/5-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/5.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/5-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/6-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/driver.bc"", ""inline"", ""static"", ""64"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/6.bc""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/6-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/1-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/1.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/1-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/global_helper-native-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/global_helper-native.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/global_helper-native-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/2-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/2.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/2-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,.length,8
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[0].object,0
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[0].shape,inline
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[0].root_linkage,global
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[0].caller_max_bits,unbounded
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[1].object,1
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[1].shape,global_helper
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[1].root_linkage,global
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[1].caller_max_bits,unbounded
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[2].object,2
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[2].shape,static_helper
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[2].root_linkage,global
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[2].caller_max_bits,unbounded
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[3].object,3
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[3].shape,inline
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[3].root_linkage,static
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[3].caller_max_bits,4096
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[4].object,4
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[4].shape,global_helper
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[4].root_linkage,static
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[4].caller_max_bits,4096
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[5].object,5
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[5].shape,static_helper
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[5].root_linkage,static
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[5].caller_max_bits,4096
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[6].object,6
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[6].shape,inline
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[6].root_linkage,static
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[6].caller_max_bits,64
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[7].object,7
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[7].shape,global_helper
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[7].root_linkage,static
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[7].caller_max_bits,64
+proto-bitmap-popcount-boundary-20261011/0-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/0.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/0-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/0-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-popcount-boundary-20261011/5-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/5.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/5-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/5-ir.log.gz,156,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-popcount-boundary-20261011/0-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/btf"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/0.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/0-btf.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/7-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/7.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/7-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/7-ir.log.gz,156,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-popcount-boundary-20261011/7-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/7.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/7-loops.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/7-loops.log.gz,1,field,passes,"print<loops>"","
+proto-bitmap-popcount-boundary-20261011/6-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/6.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/6-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/2-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/2.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/2.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/2-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/2-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-popcount-boundary-20261011/2-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-popcount-boundary-20261011/2-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,.length,16
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[2],-cpu
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[3],host
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[4],-smp
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[5],4
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[6],-m
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[7],4096
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[8],-kernel
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[10],-initrd
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/nativeguest/initramfs.gz
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[12],-append
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[14],-nographic
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[15],-no-reboot
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,rows,4
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows.length,4
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f6269746d61705f776569676874
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[1][2],0
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[2][0],10
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[3][0],14
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,kind,function-compilation
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,origin,/workspaces/repository/results/wk-20261010T222602Z
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,outputs.object,c9d0d3b4b14d40e16bdfc0c630843cdb6e9e68acfce2498f5fd26c916be141b8
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,outputs.unit,c2ea9fe59967b84f4bdabc28dff6e1ca0bc0e1708b42f5cfeabe6e8b0ad89bdf
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,row.admitted,false
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,row.compiled,true
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,row.compiler_message,
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,row.compiler_stage,compiled
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,row.function,__bitmap_weight
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,row.id,15145
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,row.input_ir_hash,f91e647bbfef409c9e25385b9e30d5e13d96be40481c0dfc681ec89646a3a7f6
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,row.instructions,92
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,row.shared_state_external,true
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,row.verification,pending
+proto-bitmap-popcount-boundary-20261011/qemu-version.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/qemu-version.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/qemu-version.log.gz,2,observation,text,QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+proto-bitmap-popcount-boundary-20261011/qemu-version.log.gz,3,observation,text,Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+proto-bitmap-popcount-boundary-20261011/inline-native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/inline-native.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/inline-native.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/inline-native-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/inline-native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-bitmap-popcount-boundary-20261011/inline-native-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,admitted,false
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,blocking_callees.length,0
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,blocking_dependencies.length,0
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,closure_complete,false
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,compilation_cache_key,22ceb5255ed2e714b4e65396baf6dcb948e167ce72dc3df088ba938a1f9964aa
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,compilation_cache_origin,/workspaces/repository/results/wk-20261010T222602Z
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,compilation_cached,true
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,compiled,true
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,compiler_message,
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,compiler_stage,compiled
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,errno,28
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,failed_subprogram,null
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,function,__bitmap_weight
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,global_functions,0
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,global_root_verified,false
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,id,15145
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,idiom_candidates.length,0
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,input_ir_hash,f91e647bbfef409c9e25385b9e30d5e13d96be40481c0dfc681ec89646a3a7f6
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,instructions,92
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,load_instructions,101
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,load_verification,verifier_failure
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,load_verifier_class,verifier_limit
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,load_verifier_instruction,46
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,load_verifier_message,BPF program is too large. Processed 1000001 insn
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,own_body_admitted,false
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,own_body_verdict,not_checked
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,preparation_cache_key,d55cb184189de7ac261389cd9c3f0b3197331dce45ace8ceb865c5b5924616df
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,preparation_cached,true
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,rc,-28
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,shared_state_external,true
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,stage,load
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,stock_verifier_attempted,true
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,subprogram_verdicts.length,0
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,unresolved_compiled_callees.length,0
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,unresolved_load_symbols.length,0
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,verdict_cache_key,add8abad775c394be5556312c21f1aea83e9c00a42212a0caa70102c3bf3aa80
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,verdict_cache_measurement_limit,verifier log capacity (ENOSPC)
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,verdict_cache_origin.archive,retry-1-68.tar.gz
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,verdict_cache_origin.load_id,15145
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,verdict_cache_origin.run,/workspaces/repository/results/wk-20261010T201109Z
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,verdict_cached,true
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,verification,not_checked
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,verifier_class,load_entry
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,verifier_instruction,null
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,verifier_message,BPF program is too large. Processed 1000001 insn
+proto-bitmap-popcount-boundary-20261011/4-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/btf"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/4.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/4-btf.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/3-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/btf"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/3.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/3-btf.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/7-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/7.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/7-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,.length,16
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[2],-cpu
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[3],host
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[4],-smp
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[5],4
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[6],-m
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[7],4096
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[8],-kernel
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[10],-initrd
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/stockguest/initramfs.gz
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[12],-append
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[14],-nographic
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[15],-no-reboot
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,rows,4
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows.length,4
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f6269746d61705f776569676874
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[1][2],0
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[2][0],10
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[3][0],14
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-popcount-boundary-20261011/1-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/1-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/1-ir.log.gz,155,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-popcount-boundary-20261011/7-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/7.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/7-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/bitmap-popcount-boundary/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/shape-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/shape-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-popcount-boundary-20261011/shape-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-popcount-boundary-20261011/load-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/memcmp-length-proof/load.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/loader""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/load-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/4-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/4.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/4-loops.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/4-loops.log.gz,1,field,passes,"print<loops>"","
+proto-bitmap-popcount-boundary-20261011/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-bitmap-popcount-boundary-20261011/native-serial.log.gz,1397,observation,text,PROTO_RESULTS_END
+proto-bitmap-popcount-boundary-20261011/3-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/3.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/3-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/3-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,rows,5
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows.length,5
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f6269746d61705f776569676874
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[1][2],0
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[2][0],10
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[3][0],14
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[4].length,3
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[4][0],17
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[4][1],word_popcount
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[4][2],1
+proto-bitmap-popcount-boundary-20261011/global_helper-native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/unit.bc"", ""global_helper"", ""native"", ""unbounded"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/global_helper-native.bc""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/global_helper-native-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/global_helper-native-shape.log.gz,3,observation,text,"global_helper,native,unbounded,2,1"
+proto-bitmap-popcount-boundary-20261011/2-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/btf"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/2.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/2-btf.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/2-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/driver.bc"", ""static_helper"", ""global"", ""unbounded"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/2.bc""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/2-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/2-shape.log.gz,3,observation,text,"static_helper,global,unbounded,2,1"
+proto-bitmap-popcount-boundary-20261011/3-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/3.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/3-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/0-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/0.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/0-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/1-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/1.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/1-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/1-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-popcount-boundary-20261011/6-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/6.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/6-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/6-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-popcount-boundary-20261011/4-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/4.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/4-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/driver"", ""--input"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/unit.bc"", ""--entry"", ""__bitmap_weight"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/driver.bc""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/driver.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,rows,5
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows.length,5
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f6269746d61705f776569676874
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[1][2],1
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[2][0],10
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[3][0],14
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[4].length,3
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[4][0],17
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[4][1],word_popcount
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[4][2],1
+proto-bitmap-popcount-boundary-20261011/2-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/2.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/2-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/2-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-popcount-boundary-20261011/global_helper-native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/global_helper-native.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/global_helper-native.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/global_helper-native-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/global_helper-native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-bitmap-popcount-boundary-20261011/global_helper-native-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-popcount-boundary-20261011/1-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/1.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/1-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/5-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/5.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/5-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,rows,5
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows.length,5
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f6269746d61705f776569676874
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[1][2],0
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[2][0],10
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[3][0],14
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[4].length,3
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[4][0],17
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[4][1],word_popcount
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[4][2],1
+proto-bitmap-popcount-boundary-20261011/3-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/3.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/3-loops.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/3-loops.log.gz,1,field,passes,"print<loops>"","
+proto-bitmap-popcount-boundary-20261011/0-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/driver.bc"", ""inline"", ""global"", ""unbounded"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/0.bc""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/0-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/0-shape.log.gz,3,observation,text,"inline,global,unbounded,2,0"
+proto-bitmap-popcount-boundary-20261011/2-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/2.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/2-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/2-ir.log.gz,155,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-popcount-boundary-20261011/0-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/0-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/0-ir.log.gz,147,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-popcount-boundary-20261011/0-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/0.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/0-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/0-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-popcount-boundary-20261011/0-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-popcount-boundary-20261011/0-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-popcount-boundary-20261011/7-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/7.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/7.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/7-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/7-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-popcount-boundary-20261011/7-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-popcount-boundary-20261011/7-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-popcount-boundary-20261011/1-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/1.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/1-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/1-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-popcount-boundary-20261011/1-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-popcount-boundary-20261011/1-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-popcount-boundary-20261011/work/nativeguest/serial.log,10,observation,text,PROTO_RESULTS_BEGIN
+proto-bitmap-popcount-boundary-20261011/work/nativeguest/serial.log,1397,observation,text,PROTO_RESULTS_END
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,rows,8193
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,columns.length,8
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,columns[0],column_1
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,columns[1],column_2
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,columns[2],column_3
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,columns[3],column_4
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,columns[4],column_5
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,columns[5],column_6
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,columns[6],column_7
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,columns[7],column_8
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,schema_known,false
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,schema_source,unknown
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,small_rows.length,0
+proto-bitmap-popcount-boundary-20261011:artifact-counts,0,json,regular_files,182
+proto-bitmap-popcount-boundary-20261011:artifact-counts,0,json,member_bytes,25890682
+proto-bitmap-popcount-boundary-20261011:artifact-counts,0,json,extensions..gz,135
+proto-bitmap-popcount-boundary-20261011:artifact-counts,0,json,extensions..log,3
+proto-bitmap-popcount-boundary-20261011:artifact-counts,0,json,extensions..bc,12
+proto-bitmap-popcount-boundary-20261011:artifact-counts,0,json,extensions..o,19
+proto-bitmap-popcount-boundary-20261011:artifact-counts,0,json,extensions.[no suffix],13
+proto-bitmap-popcount-boundary-20261011:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,17
+proto-bitmap-popcount-boundary-20261011:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,2

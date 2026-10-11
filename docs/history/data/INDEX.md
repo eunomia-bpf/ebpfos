@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-11T04:02:45.563862+00:00. 3235 entries.
+Inventory updated 2026-10-11T04:03:11.324280+00:00. 3235 entries.
 
 Recorded retained storage: 27,070,963,712 allocated bytes (25.212 GiB). Raw storage freed and recorded in this inventory: 65,613,963,264 allocated bytes (61.108 GiB).
 
@@ -3163,7 +3163,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | p-trap-context-20261011.tar.gz | 25,178,112 | 2026-10-11 | P: p-trap-context-20261011 | [p-trap-context-20261011.tar.gz.md](../../../docs/history/data/p-trap-context-20261011.tar.gz.md) | [p-trap-context-20261011.tar.gz.001.csv](../../../docs/history/data/p-trap-context-20261011.tar.gz.001.csv) | retained archive |
 | p-wk-assembly-review-20261011.tar.gz | 376,832 | 2026-10-11 | P: p-wk-assembly-review-20261011 | [p-wk-assembly-review-20261011.tar.gz.md](../../../docs/history/data/p-wk-assembly-review-20261011.tar.gz.md) | [p-wk-assembly-review-20261011.tar.gz.001.csv](../../../docs/history/data/p-wk-assembly-review-20261011.tar.gz.001.csv) | retained archive |
 | proto-atomic-or-retry-collapse-20261011 | 51,965,952 | 2026-10-11 | PROTO: proto-atomic-or-retry-collapse-20261011 | [proto-atomic-or-retry-collapse-20261011.md](../../../docs/history/data/proto-atomic-or-retry-collapse-20261011.md) | [proto-atomic-or-retry-collapse-20261011.001.csv](../../../docs/history/data/proto-atomic-or-retry-collapse-20261011.001.csv) | retained directory (further review retained) |
-| proto-bitmap-popcount-boundary-20261011 | 20,480 | 2026-10-11 | PROTO: proto-bitmap-popcount-boundary-20261011 |  |  | retained directory |
+| proto-bitmap-popcount-boundary-20261011 | 20,480 | 2026-10-11 | PROTO: proto-bitmap-popcount-boundary-20261011 | [proto-bitmap-popcount-boundary-20261011.md](../../../docs/history/data/proto-bitmap-popcount-boundary-20261011.md) | [proto-bitmap-popcount-boundary-20261011.001.csv](../../../docs/history/data/proto-bitmap-popcount-boundary-20261011.001.csv) | retained directory (further review retained) |
 | proto-bitmap-word-loop-20261011 | 22,552,576 | 2026-10-11 | PROTO: proto-bitmap-word-loop-20261011 | [proto-bitmap-word-loop-20261011.md](../../../docs/history/data/proto-bitmap-word-loop-20261011.md) | [proto-bitmap-word-loop-20261011.001.csv](../../../docs/history/data/proto-bitmap-word-loop-20261011.001.csv) | retained directory (further review retained) |
 | proto-core-mask-unfold-20261011 | 64,708,608 | 2026-10-11 | PROTO: proto-core-mask-unfold-20261011 | [proto-core-mask-unfold-20261011.md](../../../docs/history/data/proto-core-mask-unfold-20261011.md) | [proto-core-mask-unfold-20261011.001.csv](../../../docs/history/data/proto-core-mask-unfold-20261011.001.csv) | retained directory (further review retained) |
 | proto-hrtimer-retry-steps-20261011 | 38,924,288 | 2026-10-11 | PROTO: proto-hrtimer-retry-steps-20261011 | [proto-hrtimer-retry-steps-20261011.md](../../../docs/history/data/proto-hrtimer-retry-steps-20261011.md) | [proto-hrtimer-retry-steps-20261011.001.csv](../../../docs/history/data/proto-hrtimer-retry-steps-20261011.001.csv) | retained directory (further review retained) |
