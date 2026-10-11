@@ -1,0 +1,14 @@
+run,record,admitted,attach_attempted,attach_errno,attached,calls,case,changed_state,compiled_calls,cpu,cpu_errors,delivered,elapsed_ns,errno,error,errors,executed,failures,fires,insns,irq_enabled,jited_bytes,last_cpu,last_ns,last_pid,local_errors,missing_regs,mode,native_calls,not_nmi,other_cpu_changes,pid,pid_errors,recursion_misses,status,timeouts
+px3-nmi-context-contract-20261011-04,type,1,1,22,0,,sleepable_raw_entry,,,,,,,0,,,0,,,,,,,,,,,,,,,,,,,
+px3-nmi-context-contract-20261011-04,type,0,0,0,0,,sleepable_user_copy,,,,,,,22,,,0,,,,,,,,,,,,,,,,,,,
+px3-nmi-context-contract-20261011-04,program,1,,,,,,,,,,,,,,,,,,243,,1280,,,,,,,,,,,,,,
+px3-nmi-context-contract-20261011-04,case,,,,,64,,0,,0,0,64,1804800,,,0,,,64,,0,,0,537159600,79,0,0,0,,0,0,79,0,,,0
+px3-nmi-context-contract-20261011-04,case,,,,,64,,0,,1,0,64,1741590,,,0,,,64,,0,,1,539026050,79,0,0,0,,0,0,79,0,,,0
+px3-nmi-context-contract-20261011-04,case,,,,,64,,0,,2,0,64,1705880,,,0,,,64,,0,,2,540921310,79,0,0,0,,0,0,79,0,,,0
+px3-nmi-context-contract-20261011-04,case,,,,,64,,0,,3,0,64,1669490,,,0,,,64,,0,,3,542779290,79,0,0,0,,0,0,79,0,,,0
+px3-nmi-context-contract-20261011-04,case,,,,,64,,0,,0,0,64,2212050,,,0,,,64,,0,,0,545127400,79,0,0,1,,0,0,79,0,,,0
+px3-nmi-context-contract-20261011-04,case,,,,,64,,0,,1,0,64,1729650,,,0,,,64,,0,,1,546959570,79,0,0,1,,0,0,79,0,,,0
+px3-nmi-context-contract-20261011-04,case,,,,,64,,0,,2,0,64,1590240,,,0,,,64,,0,,2,548700830,79,0,0,1,,0,0,79,0,,,0
+px3-nmi-context-contract-20261011-04,case,,,,,64,,0,,3,0,64,2195450,,,0,,,64,,0,,3,551045040,79,0,0,1,,0,0,79,0,,,0
+px3-nmi-context-contract-20261011-04,done,,,,,,,,256,,,512,,,,,,0,,,,,,,,,,,256,,,,,0,,
+px3-nmi-context-contract-20261011-04,exit,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,
