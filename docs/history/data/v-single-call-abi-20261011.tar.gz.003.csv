@@ -1,0 +1,618 @@
+member,line_in_preview,record,key,value
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4586].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4587].function,seq_buf_to_user
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4587].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4588].function,seq_buf_to_user
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4588].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4589].function,dentry_name
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4589].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4590].function,dentry_name
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4590].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4591].function,dentry_name
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4591].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4592].function,dentry_name
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4592].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4593].function,xa_load
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4593].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4594].function,xa_load
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4594].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4595].function,xa_get_mark
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4595].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4596].function,xa_get_mark
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4596].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4597].function,xa_get_mark
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4597].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4598].function,xa_find_after
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4598].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4599].function,xa_find_after
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4599].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4600].function,xa_find
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4600].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4601].function,xa_find
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4601].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4602].function,xa_extract
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4602].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4603].function,xa_extract
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4603].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4604].function,xa_extract
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4604].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4605].function,copy_mc_to_user
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4605].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4606].function,copy_mc_to_user
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4606].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4607].function,delay_tsc
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4607].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4608].function,delay_tsc
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4608].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4609].function,delay_tsc
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4609].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4610].function,delay_tsc
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4610].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4611].function,insn_fetch_from_user_inatomic
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4611].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4612].function,insn_fetch_from_user_inatomic
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4612].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4613].function,copy_from_user_nmi
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4613].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4614].function,copy_from_user_nmi
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4614].lowering_status,not_lowered
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,small_rows.length,0
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,rows,19
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns.length,7
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[0],recipe_id
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[1],mc_opcode
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[2],encoding_hex
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[3],operation
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[4],descriptor
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[5],service
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[6],abi
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,malformed_rows,0
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,header_recognized,true
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,preface.length,0
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_known,true
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_source,named header
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CLI,1
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.POPF64,1
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.STI,1
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.MOV64rc,4
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.MOV64cr,1
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.RDTSC,1
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.RDTSCP,1
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.RDSEED64r,1
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CPUID,1
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CLFLUSH,1
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CLFLUSHOPT,1
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CLWB,1
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.INVLPG,1
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PREFETCHT0,1
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PREFETCHW,1
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,outcomes.length,0
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows.length,19
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0].length,7
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][0],PUSHF64
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][1],PUSHF64
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][2],9c
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][3],pushf64
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][4],bpf_ebpfos_kop_pushf64
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][5],bpf_ebpfos_x86_pushf64
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][6],u64()
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1].length,7
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][0],CLI
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][1],CLI
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][2],fa
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][3],cli_save
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][4],bpf_ebpfos_kop_cli_save
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][5],bpf_local_irq_save
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][6],void(unsigned long*)
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2].length,7
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][0],POPF64
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][1],POPF64
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][2],9d
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][3],popf64_restore
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][4],bpf_ebpfos_kop_popf64_restore
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][5],bpf_local_irq_restore
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][6],void(unsigned long*)
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3].length,7
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][0],STI
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][1],STI
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][2],fb
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][3],sti_restore
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][4],bpf_ebpfos_kop_sti_restore
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][5],bpf_local_irq_restore
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][6],void(unsigned long*)
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4].length,7
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][0],MOV64rc
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][1],MOV64rc
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][2],0f20d8
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][3],read_cr3
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][4],bpf_ebpfos_kop_read_cr3
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][5],bpf_ebpfos_x86_read_cr3
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][6],u64()
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5].length,7
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][0],READ_CR0
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][1],MOV64rc
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][2],0f20c0
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][3],read_cr0
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][4],bpf_ebpfos_kop_read_cr0
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][5],bpf_ebpfos_x86_read_cr0
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][6],u64()
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6].length,7
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][0],READ_CR2
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][1],MOV64rc
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][2],0f20d0
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][3],read_cr2
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][4],bpf_ebpfos_kop_read_cr2
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][5],bpf_ebpfos_x86_read_cr2
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][6],u64()
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7].length,7
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][0],READ_CR4
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][1],MOV64rc
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][2],0f20e0
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][3],read_cr4
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][4],bpf_ebpfos_kop_read_cr4
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][5],bpf_ebpfos_x86_read_cr4
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][6],u64()
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8].length,7
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][0],RELOAD_CR3
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][1],MOV64cr
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][2],0f22d8
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][3],reload_cr3
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][4],bpf_ebpfos_kop_reload_cr3
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][5],bpf_ebpfos_x86_reload_cr3
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][6],u64()
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9].length,7
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][0],RDTSC
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][1],RDTSC
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][2],0f31
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][3],rdtsc
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][4],bpf_ebpfos_kop_rdtsc
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][5],bpf_ebpfos_x86_rdtsc
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][6],u64()
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10].length,7
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][0],RDTSCP
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][1],RDTSCP
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][2],0f01f9
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][3],rdtscp
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][4],bpf_ebpfos_kop_rdtscp
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][5],bpf_ebpfos_x86_rdtscp
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][6],u64(u32*)
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11].length,7
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][0],RDSEED64
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][1],RDSEED64r
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][2],480fc7f8
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][3],rdseed64
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][4],bpf_ebpfos_kop_rdseed64
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][5],bpf_ebpfos_x86_rdseed64
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][6],u64(u8*)
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12].length,7
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][0],CPUID
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][1],CPUID
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][2],0fa2
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][3],cpuid
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][4],bpf_ebpfos_kop_cpuid
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][5],bpf_ebpfos_x86_cpuid
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][6],"u64(u32,u32,u64*)"
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13].length,7
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][0],CLFLUSH
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][1],CLFLUSH
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][2],0fae3f
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][3],clflush
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][4],bpf_ebpfos_kop_clflush
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][5],bpf_ebpfos_x86_clflush
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][6],u64(u8*)
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14].length,7
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][0],CLFLUSHOPT
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][1],CLFLUSHOPT
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][2],660fae3f
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][3],clflushopt
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][4],bpf_ebpfos_kop_clflushopt
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][5],bpf_ebpfos_x86_clflushopt
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][6],u64(u8*)
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15].length,7
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][0],CLWB
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][1],CLWB
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][2],660fae37
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][3],clwb
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][4],bpf_ebpfos_kop_clwb
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][5],bpf_ebpfos_x86_clwb
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][6],u64(u8*)
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16].length,7
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][0],INVLPG
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][1],INVLPG
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][2],0f013f
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][3],invlpg
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][4],bpf_ebpfos_kop_invlpg
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][5],bpf_ebpfos_x86_invlpg
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][6],u64(u64)
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17].length,7
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][0],PREFETCHT0
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][1],PREFETCHT0
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][2],0f180f
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][3],prefetcht0
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][4],bpf_ebpfos_kop_prefetcht0
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][5],bpf_ebpfos_x86_prefetcht0
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][6],u64(u8*)
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18].length,7
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][0],PREFETCHW
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][1],PREFETCHW
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][2],0f0d0f
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][3],prefetchw
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][4],bpf_ebpfos_kop_prefetchw
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][5],bpf_ebpfos_x86_prefetchw
+v-single-call-abi-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][6],u64(u8*)
+v-single-call-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,3,observation,text,Build and run the C++ LLVM pass with the matching native BTF:
+v-single-call-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,8,observation,text,-load-pass-plugin=.build/v-btf-types/btf-types.so \
+v-single-call-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,8,field,load-pass-plugin,.build/v-btf-types/btf-types.so
+v-single-call-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,25,observation,text,"When its prototype changes, the C++ pass updates both"
+v-single-call-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,37,observation,text,and ordinary compiled-call type checking. Unsupported signature declaration tags cause
+v-single-call-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,40,observation,text,"parameter, value and unknown declaration annotations remain unsupported."
+v-single-call-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,60,observation,text,edges. Unsupported members also invalidate graphs reached through cached
+v-single-call-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,79,observation,text,"pointer field loads and homogeneous joins, the pass records:"
+v-single-call-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,102,observation,text,and ambiguous native VARs are skipped. The pass reports `global_storage_roots`.
+v-single-call-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,141,observation,text,other native declaration annotations remain unsupported. The marker stays
+v-single-call-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,154,observation,text,no generated non-null `arg:untrusted` contract. The C++ pass follows direct
+v-single-call-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,157,observation,text,"calls pass NULL for an unused pointer operand, avoiding stock's whole-record"
+v-single-call-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,164,observation,text,`ebpfos-btf-call-types` pass applies only the call descriptions.
+v-single-call-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,171,observation,text,verified in its compiled caller context; it still needs complete admission
+v-single-call-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,172,observation,text,"and a closure test. No native caller entry, argument helper or result channel"
+v-single-call-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,183,observation,text,[earlier standalone trial](../../experiments/v-verifier/BTF-LLVM-PASS.md).
+v-single-call-abi-20261011/compiler/tools/componentizer/BTF-TYPES.md,186,observation,text,"and tags, a skipped ABI mismatch, and repeated-pass idempotence:"
+v-single-call-abi-20261011/compiler/tools/componentizer/idioms/field-write-table.md,14,observation,text,"`btf_id, offset, size` triples by source function. Before loading, pass named"
+v-single-call-abi-20261011/compiler/tools/componentizer/idioms/field-write-table.md,27,observation,text,and pass it to the loader; stock and older frozen snapshots retain their
+v-single-call-abi-20261011/compiler/tools/componentizer/idioms/field-write-table.md,28,observation,text,recorded interface. Verdict-cache inputs include the authority table.
+v-single-call-abi-20261011/compiler/tools/componentizer/idioms/field-write-table.md,55,observation,text,KVM differential result.
+v-single-call-abi-20261011/compiler/tools/componentizer/idioms/README.md,43,observation,text,Aggregate result-buffer checks retain their stricter structural agreement.
+v-single-call-abi-20261011/compiler/tools/componentizer/idioms/README.md,81,observation,text,on both sides. The fetching exchange remains even if its result dies;
+v-single-call-abi-20261011/compiler/tools/componentizer/idioms/README.md,88,observation,text,"`test_hardware_fences.py --plugin PASS.so --out RESULTS` checks 200,000 host"
+v-single-call-abi-20261011/compiler/tools/componentizer/idioms/README.md,98,observation,text,`btf_type_pass.cpp` uses stock `arg:untrusted` for source void/primitive
+v-single-call-abi-20261011/compiler/tools/componentizer/idioms/README.md,160,observation,text,result is nonwrapping and at most `a`. In the analysis copy combine LLVM known
+v-single-call-abi-20261011/compiler/tools/componentizer/idioms/README.md,172,observation,text,and unsupported/undefined folds supply no extra fact. Executable undef/poison
+v-single-call-abi-20261011/compiler/tools/componentizer/idioms/README.md,177,observation,text,now passes with 32 bytes of backing rather than 64; 16 bytes remain rejected.
+v-single-call-abi-20261011/compiler/tools/componentizer/idioms/README.md,189,observation,text,"unions, integer addresses and wider/function pointer payloads stay unsupported."
+v-single-call-abi-20261011/compiler/tools/componentizer/indirect_calls/README.md,35,observation,text,A fixed local data object can be passed to a private writing helper when its
+v-single-call-abi-20261011/compiler/tools/componentizer/indirect_calls/README.md,40,observation,text,argument copies remain unsupported. This classifies source effects; it adds
+v-single-call-abi-20261011/compiler/tools/componentizer/indirect_calls/README.md,51,observation,text,this summary does not lower an instruction or grant pointer authority.
+v-single-call-abi-20261011/compiler/tools/componentizer/indirect_calls/README.md,157,observation,text,raw-bit result and conservative memory clobber stay intact. Missing or
+v-single-call-abi-20261011/compiler/tools/componentizer/static_calls/README.md,3,observation,text,"`pass.cpp` is an LLVM18 C++ plugin, built with `build.sh OUTPUT.so`."
+v-single-call-abi-20261011/compiler/tools/componentizer/static_calls/README.md,29,observation,text,The `ebpfos.static.calls` list makes the module-assembly pass exclude these
+v-single-call-abi-20261011/compiler/tools/componentizer/static_calls/README.md,68,observation,text,Exact object addresses pass through private actual arguments and defined
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,4,observation,text,`p-x86-koperation-data` module pass emits the existing L1 data headers and
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,8,observation,text,clang++ -fPIC -shared -O2 tools/componentizer/plan/x86_ir_pass.cpp \
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,12,observation,text,opt -load-pass-plugin=results/p.so -passes=p-x86-koperation-data \
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,12,field,load-pass-plugin,results/p.so
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,12,field,passes,p-x86-koperation-data
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,25,observation,text,rejected: the latter reach a separate MC callback whose default implementation
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,29,observation,text,"and symbolic data expressions, require source lifting and are rejected here."
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,50,observation,text,P can also pass an existing parsed `MCInst` directly to
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,54,observation,text,the reviewed ABI. The `Expected<const OpcodeRecipe *>` result is an error for
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,57,observation,text,the shared encoder behind this API and the data pass's streamer. Neither API
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,67,observation,text,"The result is an error for unresolved fixups, null for an unreviewed encoding,"
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,141,observation,text,discovered optional operations. The C++ pass continues to emit the same
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,146,observation,text,"pass, discover matching-image IDs from its manifest, then run the C++"
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,158,observation,text,"Unified builds with `lowering.lifter` also invoke the C++ data pass once,"
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,161,observation,text,that directory. A failed data pass stops preparation with its raw diagnostic.
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/koperation-data.md,178,observation,text,execution unmeasured in its host summary.
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/README.md,3,observation,text,`inventory_pass.cpp` runs in Kbuild beside E2's `ir_pass.cpp`. It emits typed
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/README.md,23,observation,text,pass in the build. This is an inventory of statically discoverable table-backed
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/README.md,39,observation,text,bounded type result and provider. Per-call rows are in raw
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/README.md,44,observation,text,to constant-offset struct stores. Pass that report as `--table-flow-report`
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/README.md,53,observation,text,`caller_result_uses`; a store into caller memory stops the trace.
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/README.md,68,observation,text,sh tools/ownership/build-ir-pass.sh results/p-planner-20261001/ownership-current.so
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/README.md,91,observation,text,pass the exact `vmlinux` used for the in-Kbuild records:
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/README.md,105,observation,text,were tried in KVM. None reached the verifier or a takeover: 23 fail external
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/README.md,110,observation,text,Round 4 reuses M2's `ebpfos-arena-abi` LLVM pass after retargeting and links
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/README.md,114,observation,text,`p-x86-aggregate-imports` pass also converts by-value aggregate arguments
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/README.md,120,observation,text,"one at missing program type, and one at no program. The full M2 pass alone"
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/README.md,136,observation,text,the Linux error code. The pass removes the paired x86 `rsp` read/write
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/README.md,146,observation,text,result slot to zero for the fault path and removes only the paired x86 `rsp`
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/README.md,161,observation,text,"pass was removed. Of the 30 current call-ABI stops, a diagnostic grouping"
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/README.md,167,observation,text,Round 9 applies U's committed `u-bound-imports` pass after M2's arena ABI
+v-single-call-abi-20261011/compiler/tools/componentizer/plan/README.md,168,observation,text,"pass, using U's generated `pairs.tsv`. The pass renames only bound `fget`"
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,rows,6
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,columns.length,1
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,columns[0],column_1
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,malformed_rows,0
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,header_recognized,false
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,preface.length,0
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,schema_known,false
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,schema_source,unknown
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,outcomes.length,0
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows.length,6
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[0].length,1
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[0][0],"# Owned array cardinality is a semantic ownership fact, not encoded in BTF."
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[1].length,1
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[1][0],# owner_type pointer_field scalar_count_field
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[2].length,1
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[2][0],pipe_inode_info bufs ring_size
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[3].length,1
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[3][0],"# BTF calls private an integer, but pipe_buf_operations can use it as an"
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[4].length,1
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[4][0],# opaque pointer. Only the zero-valued anonymous-buffer case is portable.
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[5].length,1
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[5][0],zero pipe_buffer private
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/README.md,3,observation,text,`version_pass.cpp` reads old/new BTF through libbpf and emits
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/README.md,6,observation,text,reorders need no added field; unchanged layouts and unsupported field changes
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/README.md,58,observation,text,"restrictions on undeclared deletion, unsupported types and bitfields remain"
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/README.md,61,observation,text,Build with `build-version-pass.sh OUTPUT`. Test with
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/README.md,62,observation,text,`python3 test_version_pass.py OUTPUT`. Native execution in this test is a
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/README.md,64,observation,text,compiled to eBPF and admitted with its complete runtime closure.
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/README.md,78,observation,text,The M2 [migration prerequisite](../../../docs/idioms/component-switching.md#admitted-migration-prerequisite-2026-10-07)
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/README.md,108,observation,text,"retained values (160 valid, 224 invalid). The report independently checks all"
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/README.md,117,observation,text,callers pass canonical stock admission; separate four-vCPU native/eBPF guests
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/README.md,118,observation,text,"match 768 cases per caller, including complete post-states and invalid requests."
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/README.md,142,observation,text,"reverse projections,224 invalid extent/null/overlap requests and80"
+v-single-call-abi-20261011/compiler/tools/componentizer/migrate/README.md,158,observation,text,invalid requests with unchanged target. The report independently reconstructs
+v-single-call-abi-20261011/kfunc-commands.json,0,json,.length,20
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[0].label,baseline-prepare
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[0].argv.length,6
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[0].argv[0],/workspaces/repository/results/v-single-call-abi-20261011/tools/baseline-units
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[0].argv[1],--prepare
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[0].argv[2],--input
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[0].argv[3],/workspaces/repository/results/v-single-call-abi-20261011/kfunc.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[0].argv[4],--out
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[0].argv[5],/workspaces/repository/results/v-single-call-abi-20261011/baseline-kfunc-prepared
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[0].rc,0
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[1].label,baseline-extract
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[1].argv.length,6
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[1].argv[0],/workspaces/repository/results/v-single-call-abi-20261011/tools/baseline-units
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[1].argv[1],--input
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[1].argv[2],/workspaces/repository/results/v-single-call-abi-20261011/baseline-kfunc-prepared/linked.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[1].argv[3],--select-function=check_kfunc_call
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[1].argv[4],--out
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[1].argv[5],/workspaces/repository/results/v-single-call-abi-20261011/baseline-kfunc-units
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[1].rc,0
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[2].label,baseline-idioms
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[2].argv.length,8
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[2].argv[0],opt-18
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/sections.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[2].argv[2],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/clamp.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[2].argv[3],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/fences.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[2].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[2].argv[5],/workspaces/repository/results/v-single-call-abi-20261011/baseline-kfunc-units/0.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[2].argv[6],-o
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[2].argv[7],/workspaces/repository/results/v-single-call-abi-20261011/baseline-kfunc-lower/idioms.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[2].rc,0
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[3].label,baseline-assembly
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[3].argv.length,7
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[3].argv[0],opt-18
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/kop-bindings.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[3].argv[2],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/assembly.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[3].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[3].argv[4],/workspaces/repository/results/v-single-call-abi-20261011/baseline-kfunc-lower/idioms.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[3].argv[5],-o
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[3].argv[6],/workspaces/repository/results/v-single-call-abi-20261011/baseline-kfunc-lower/assembly.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[3].rc,0
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[4].label,baseline-optimize
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[4].argv.length,10
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[4].argv[0],opt-18
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[4].argv[1],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/memory.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[4].argv[2],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/bounds.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[4].argv[3],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/cttz.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[4].argv[4],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/returns.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[4].argv[5],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/offsets.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[4].argv[6],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[4].argv[7],/workspaces/repository/results/v-single-call-abi-20261011/baseline-kfunc-lower/assembly.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[4].argv[8],-o
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[4].argv[9],/workspaces/repository/results/v-single-call-abi-20261011/baseline-kfunc-lower/optimize.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[4].rc,0
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[5].label,baseline-memory-lowering
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[5].argv.length,6
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[5].argv[0],opt-18
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[5].argv[1],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/assembly.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[5].argv[2],-passes=p-x86-memory-lower
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[5].argv[3],/workspaces/repository/results/v-single-call-abi-20261011/baseline-kfunc-lower/optimize.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[5].argv[4],-o
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[5].argv[5],/workspaces/repository/results/v-single-call-abi-20261011/baseline-kfunc-lower/memory-lowering.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[5].rc,0
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[6].label,baseline-refine
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[6].argv.length,13
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[6].argv[0],opt-18
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[6].argv[1],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/induction.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[6].argv[2],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/loop-counts.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[6].argv[3],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/scaled.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[6].argv[4],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/rounded.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[6].argv[5],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/identities.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[6].argv[6],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/roundtrips.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[6].argv[7],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/tables.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[6].argv[8],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/scalar-switches.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[6].argv[9],"-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[6].argv[10],/workspaces/repository/results/v-single-call-abi-20261011/baseline-kfunc-lower/memory-lowering.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[6].argv[11],-o
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[6].argv[12],/workspaces/repository/results/v-single-call-abi-20261011/baseline-kfunc-lower/refine.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[6].rc,0
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[7].label,baseline-types
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[7].argv.length,11
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[7].argv[0],opt-18
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[7].argv[1],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/types.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[7].argv[2],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/abi.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[7].argv[3],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/arg-packets.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[7].argv[4],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/subprograms.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[7].argv[5],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/fences.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[7].argv[6],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/wide-integers.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[7].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[7].argv[8],/workspaces/repository/results/v-single-call-abi-20261011/baseline-kfunc-lower/refine.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[7].argv[9],-o
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[7].argv[10],/workspaces/repository/results/v-single-call-abi-20261011/baseline-kfunc-lower/types.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[7].rc,0
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[8].label,baseline-assembly-requirements
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[8].argv.length,6
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[8].argv[0],opt-18
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[8].argv[1],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/assembly.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[8].argv[2],"-passes=p-x86-require-lowered,verify"
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[8].argv[3],/workspaces/repository/results/v-single-call-abi-20261011/baseline-kfunc-lower/types.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[8].argv[4],-o
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[8].argv[5],/workspaces/repository/results/v-single-call-abi-20261011/baseline-kfunc-lower/assembly-requirements.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[8].rc,0
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[9].label,baseline-codegen
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[9].argv.length,7
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[9].argv[0],llc-18
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[9].argv[1],-march=bpf
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[9].argv[2],-mcpu=v3
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[9].argv[3],-filetype=obj
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[9].argv[4],/workspaces/repository/results/v-single-call-abi-20261011/baseline-kfunc-lower/assembly-requirements.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[9].argv[5],-o
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[9].argv[6],/workspaces/repository/results/v-single-call-abi-20261011/baseline-kfunc-lower/body.bpf.o
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[9].rc,1
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[10].label,candidate-prepare
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[10].argv.length,6
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[10].argv[0],/workspaces/repository/results/v-single-call-abi-20261011/tools/units
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[10].argv[1],--prepare
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[10].argv[2],--input
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[10].argv[3],/workspaces/repository/results/v-single-call-abi-20261011/kfunc.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[10].argv[4],--out
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[10].argv[5],/workspaces/repository/results/v-single-call-abi-20261011/candidate-kfunc-prepared
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[10].rc,0
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[11].label,candidate-extract
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[11].argv.length,6
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[11].argv[0],/workspaces/repository/results/v-single-call-abi-20261011/tools/units
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[11].argv[1],--input
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[11].argv[2],/workspaces/repository/results/v-single-call-abi-20261011/candidate-kfunc-prepared/linked.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[11].argv[3],--select-function=check_kfunc_call
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[11].argv[4],--out
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[11].argv[5],/workspaces/repository/results/v-single-call-abi-20261011/candidate-kfunc-units
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[11].rc,0
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[12].label,candidate-idioms
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[12].argv.length,8
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[12].argv[0],opt-18
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[12].argv[1],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/sections.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[12].argv[2],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/clamp.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[12].argv[3],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/fences.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[12].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[12].argv[5],/workspaces/repository/results/v-single-call-abi-20261011/candidate-kfunc-units/0.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[12].argv[6],-o
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[12].argv[7],/workspaces/repository/results/v-single-call-abi-20261011/candidate-kfunc-lower/idioms.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[12].rc,0
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[13].label,candidate-assembly
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[13].argv.length,7
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[13].argv[0],opt-18
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[13].argv[1],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/kop-bindings.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[13].argv[2],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/assembly.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[13].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[13].argv[4],/workspaces/repository/results/v-single-call-abi-20261011/candidate-kfunc-lower/idioms.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[13].argv[5],-o
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[13].argv[6],/workspaces/repository/results/v-single-call-abi-20261011/candidate-kfunc-lower/assembly.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[13].rc,0
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[14].label,candidate-optimize
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[14].argv.length,10
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[14].argv[0],opt-18
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[14].argv[1],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/memory.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[14].argv[2],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/bounds.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[14].argv[3],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/cttz.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[14].argv[4],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/returns.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[14].argv[5],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/offsets.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[14].argv[6],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[14].argv[7],/workspaces/repository/results/v-single-call-abi-20261011/candidate-kfunc-lower/assembly.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[14].argv[8],-o
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[14].argv[9],/workspaces/repository/results/v-single-call-abi-20261011/candidate-kfunc-lower/optimize.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[14].rc,0
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[15].label,candidate-memory-lowering
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[15].argv.length,6
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[15].argv[0],opt-18
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[15].argv[1],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/assembly.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[15].argv[2],-passes=p-x86-memory-lower
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[15].argv[3],/workspaces/repository/results/v-single-call-abi-20261011/candidate-kfunc-lower/optimize.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[15].argv[4],-o
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[15].argv[5],/workspaces/repository/results/v-single-call-abi-20261011/candidate-kfunc-lower/memory-lowering.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[15].rc,0
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[16].label,candidate-refine
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[16].argv.length,13
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[16].argv[0],opt-18
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[16].argv[1],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/induction.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[16].argv[2],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/loop-counts.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[16].argv[3],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/scaled.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[16].argv[4],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/rounded.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[16].argv[5],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/identities.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[16].argv[6],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/roundtrips.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[16].argv[7],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/tables.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[16].argv[8],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/scalar-switches.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[16].argv[9],"-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[16].argv[10],/workspaces/repository/results/v-single-call-abi-20261011/candidate-kfunc-lower/memory-lowering.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[16].argv[11],-o
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[16].argv[12],/workspaces/repository/results/v-single-call-abi-20261011/candidate-kfunc-lower/refine.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[16].rc,0
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[17].label,candidate-types
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[17].argv.length,11
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[17].argv[0],opt-18
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[17].argv[1],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/types.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[17].argv[2],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/abi.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[17].argv[3],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/arg-packets.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[17].argv[4],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/subprograms.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[17].argv[5],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/fences.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[17].argv[6],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/wide-integers.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[17].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[17].argv[8],/workspaces/repository/results/v-single-call-abi-20261011/candidate-kfunc-lower/refine.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[17].argv[9],-o
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[17].argv[10],/workspaces/repository/results/v-single-call-abi-20261011/candidate-kfunc-lower/types.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[17].rc,0
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[18].label,candidate-assembly-requirements
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[18].argv.length,6
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[18].argv[0],opt-18
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[18].argv[1],-load-pass-plugin=/workspaces/repository/results/v-single-call-abi-20261011/tools/assembly.so
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[18].argv[2],"-passes=p-x86-require-lowered,verify"
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[18].argv[3],/workspaces/repository/results/v-single-call-abi-20261011/candidate-kfunc-lower/types.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[18].argv[4],-o
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[18].argv[5],/workspaces/repository/results/v-single-call-abi-20261011/candidate-kfunc-lower/assembly-requirements.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[18].rc,0
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[19].label,candidate-codegen
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[19].argv.length,7
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[19].argv[0],llc-18
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[19].argv[1],-march=bpf
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[19].argv[2],-mcpu=v3
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[19].argv[3],-filetype=obj
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[19].argv[4],/workspaces/repository/results/v-single-call-abi-20261011/candidate-kfunc-lower/assembly-requirements.bc
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[19].argv[5],-o
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[19].argv[6],/workspaces/repository/results/v-single-call-abi-20261011/candidate-kfunc-lower/body.bpf.o
+v-single-call-abi-20261011/kfunc-commands.json,0,json,[19].rc,0
+v-single-call-abi-20261011/kfunc-candidate-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-single-call-abi-20261011/kfunc-candidate-prepare.log,4,field,functions,0
+v-single-call-abi-20261011/differential-console.log,1,observation,text,"{""entry"": ""memory_step"", ""paired_cases"": 8192, ""differences"": 0, ""distinct_results"": 8000}"
+v-single-call-abi-20261011/differential-console.log,1,json_log_field,entry,memory_step
+v-single-call-abi-20261011/differential-console.log,1,json_log_field,paired_cases,8192
+v-single-call-abi-20261011/differential-console.log,1,json_log_field,differences,0
+v-single-call-abi-20261011/differential-console.log,1,json_log_field,distinct_results,8000
+v-single-call-abi-20261011/baseline-kfunc-units/functions-0.tsv,0,json,rows,1
+v-single-call-abi-20261011/baseline-kfunc-units/functions-0.tsv,0,json,columns.length,5
+v-single-call-abi-20261011/baseline-kfunc-units/functions-0.tsv,0,json,columns[0],id
+v-single-call-abi-20261011/baseline-kfunc-units/functions-0.tsv,0,json,columns[1],function
+v-single-call-abi-20261011/baseline-kfunc-units/functions-0.tsv,0,json,columns[2],callees
+v-single-call-abi-20261011/baseline-kfunc-units/functions-0.tsv,0,json,columns[3],indirect
+v-single-call-abi-20261011/baseline-kfunc-units/functions-0.tsv,0,json,columns[4],assembly
+v-single-call-abi-20261011/baseline-kfunc-units/functions-0.tsv,0,json,malformed_rows,0
+v-single-call-abi-20261011/baseline-kfunc-units/functions-0.tsv,0,json,header_recognized,true
+v-single-call-abi-20261011/baseline-kfunc-units/functions-0.tsv,0,json,preface.length,0
+v-single-call-abi-20261011/baseline-kfunc-units/functions-0.tsv,0,json,schema_known,true
+v-single-call-abi-20261011/baseline-kfunc-units/functions-0.tsv,0,json,schema_source,named header
+v-single-call-abi-20261011/baseline-kfunc-units/functions-0.tsv,0,json,outcomes.length,0
+v-single-call-abi-20261011/baseline-kfunc-units/functions-0.tsv,0,json,small_rows.length,1
+v-single-call-abi-20261011/baseline-kfunc-units/functions-0.tsv,0,json,small_rows[0].length,5
+v-single-call-abi-20261011/baseline-kfunc-units/functions-0.tsv,0,json,small_rows[0][0],0
+v-single-call-abi-20261011/baseline-kfunc-units/functions-0.tsv,0,json,small_rows[0][1],check_kfunc_call
+v-single-call-abi-20261011/baseline-kfunc-units/functions-0.tsv,0,json,small_rows[0][2],"__btf_type_is_scalar_struct,__ebpfos_null_args___btf_resolve_size_3_4_5_6,__is_kfunc_ptr_arg_type,__process_kf_arg_ptr_to_graph_node,__process_kf_arg_ptr_to_graph_root,acquire_reference_state,bpf_fetch_kfunc_arg_meta,bpf_log,bpf_mark_chain_precision,btf_find_struct_meta,btf_is_prog_ctx_type,btf_param_match_suffix,btf_type_is_struct_ptr,btf_type_resolve_ptr,btf_type_skip_modifiers,cap_capable,check_css_task_iter_allowlist,check_func_arg_reg_off,check_kfunc_mem_size_reg,check_map_field_pointer,check_mem_reg,check_reg_const_str,check_resource_leak,check_special_kfunc,clear_all_pkt_pointers,dynptr_get_type,dynptr_id,dynptr_ref_obj_id,get_dynptr_type_flag,get_kern_ctx_btf_id,in_rbtree_lock_required_cb,is_kfunc_arg_const_mem_size,is_kfunc_arg_scalar_with_name,is_trusted_reg,mark_btf_func_reg_size,mark_reg_unknown,process_dynptr_func,process_irq_flag,process_iter_arg,process_iter_next_call,process_kf_arg_ptr_to_btf_id,process_spin_lock,push_callback_call,push_stack,ref_convert_owning_non_owning,ref_set_non_owning,reg_bounds_sanity_check,reg_bounds_sync,reg_btf_record,reg_type_str,release_reference,unmark_stack_slots_dynptr,verbose"
+v-single-call-abi-20261011/baseline-kfunc-units/functions-0.tsv,0,json,small_rows[0][3],0
+v-single-call-abi-20261011/baseline-kfunc-units/functions-0.tsv,0,json,small_rows[0][4],1
+v-single-call-abi-20261011/control-candidate.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-single-call-abi-20261011/control-candidate.log,4,field,functions,0
+v-single-call-abi-20261011.tar.gz:artifact-counts,0,json,regular_files,1077
+v-single-call-abi-20261011.tar.gz:artifact-counts,0,json,member_bytes,53115478
+v-single-call-abi-20261011.tar.gz:artifact-counts,0,json,extensions..log,160
+v-single-call-abi-20261011.tar.gz:artifact-counts,0,json,extensions..bc,70
+v-single-call-abi-20261011.tar.gz:artifact-counts,0,json,extensions..ll,63
+v-single-call-abi-20261011.tar.gz:artifact-counts,0,json,extensions..json,13
+v-single-call-abi-20261011.tar.gz:artifact-counts,0,json,extensions..tsv,7
+v-single-call-abi-20261011.tar.gz:artifact-counts,0,json,extensions..patch,1
+v-single-call-abi-20261011.tar.gz:artifact-counts,0,json,extensions..so,25
+v-single-call-abi-20261011.tar.gz:artifact-counts,0,json,extensions.[no suffix],4
+v-single-call-abi-20261011.tar.gz:artifact-counts,0,json,extensions..py,293
+v-single-call-abi-20261011.tar.gz:artifact-counts,0,json,extensions..o,2
+v-single-call-abi-20261011.tar.gz:artifact-counts,0,json,extensions..c,94
+v-single-call-abi-20261011.tar.gz:artifact-counts,0,json,extensions..sh,19
+v-single-call-abi-20261011.tar.gz:artifact-counts,0,json,extensions..cpp,134
+v-single-call-abi-20261011.tar.gz:artifact-counts,0,json,extensions..cc,1
+v-single-call-abi-20261011.tar.gz:artifact-counts,0,json,extensions..md,13
+v-single-call-abi-20261011.tar.gz:artifact-counts,0,json,extensions..h,157
+v-single-call-abi-20261011.tar.gz:artifact-counts,0,json,extensions..lds,1
+v-single-call-abi-20261011.tar.gz:artifact-counts,0,json,extensions..S,18
+v-single-call-abi-20261011.tar.gz:artifact-counts,0,json,extensions..gz,2
+v-single-call-abi-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,25
+v-single-call-abi-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,2

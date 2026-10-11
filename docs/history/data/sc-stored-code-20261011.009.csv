@@ -1,0 +1,106 @@
+member,line_in_preview,record,key,value
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/koperation_tzcnt64.generated.h,15e8ca434a4235e3eaafcc3bc5e773f14935e3401e918515723f3a6ffccb8370
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/koperation_xadd64.generated.h,c1ed183c2bfc86bc6aceb8bdd33ed8b69f0ba1b11849c010f24731bc4b709dd2
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,5e959beead4adab54f5424509616bd1209ec17ba0e2072697e2ff7a368a5de76
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer_tag.generated.h,933b3661708094745fa1c0978bb367c1d5443c6b634cf69c79d6e4cb3a9c23a1
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/lower_cttz.cpp,846d36c5ae3449fcd9beec4595b7c3270ddb077d71abfcd98e8e81b0b6fde2cc
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/lower_memset.cpp,a8fb54fc531f1e2bbb46e64dc2782bcb66a790afb9a15814126db344922bd989
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/modules.py,52f4c79344479785c6bea9433252bd27beb4a00f1a2ed4318dbbde4edd715669
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/preflight.py,379a474ecf00d2d3bb0fe78e5428b8dc35f2f1c906465a500941bf3b8969a5a4
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/prune_unit.cpp,6b342268660c9a3d55d36cb7e8ef0c4a15e14196b7b4c019ffbf20530ff4275a
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/result_codec.cpp,5f59f45956250c1242ea2119d99629c2a02d3e865f76779e6fa2f4f248fb0edc
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/scalar_test_driver.cpp,a0ce1fa69435c65feaaa7578f5d6da3d499dc9052857708d22c917c8e2948140
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/scalar_writer_test_driver.cpp,c1116b60454cb29d969015b736525ac944907855c51228a32d4babd9188f302c
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/split.cpp,38089eb3ff781559fae73ba1ee92b198796c4ecb2390483f0e6cb5680f42011f
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/subprograms.cpp,45cf250e1ec324b740773788e634df8041a2752f53adf511e3eb0cab8db1d8b1
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/test-function-units.py,9beb45e1d15f28aea1c3b78cb845bab871169526606a7e8341def896bd47ae8c
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/test_batch_selection.py,869ec4a4b3b0b1e6e356fb9c64bdd9f0e9a2b975becf78687c8cd9a4f5a320a4
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/test_code_dependencies.cpp,78e7b4706e753aced59a2c06f8c555fb1c6210c2fd0d095f35a6f46977d169f5
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/test_cttz.py,439378120e783aef71f66409b57da33e2cb02425a3640505f8560c0369d5b627
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/test_lazy_units.py,a2b82c2a9236b9f625472b0a6c4c424bfd74fdd6701bd04d554a2b472353ef59
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/test_linker_data_aliases.py,2558a9315fd71cdac0d93d82b16d877e44a6045ce7544edd8cb58070d4844612
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/test_load_driver_sret.py,d8101e25c1146c2fb4eb9680a589660b9f7c3a110e07614606dc4bfa770673f6
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/test_scalar_result_driver.py,a2208ee14c1f44fb54e9f41a8fc8e5341e528fb7637396050d888cee9a31910c
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/test_unit_context.py,1c0e1d515fffd8607ba474d00ff3e63f9133e105ebb4b54011d1ddba4be3c3bb
+sc-stored-code-20261011/candidate/sources.json,0,json,tools/componentizer/whole_kernel/test_writer_observations.py,a3e9560461b15c8fcbe27233fb956eb7a36d678e285478bfc95227e6121f9bdf
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,.length,3
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].instructions.length,4
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].instructions[0].encoding,4889f8
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].instructions[0].opcode,MOV64rr
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].instructions[1].encoding,4889f1
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].instructions[1].opcode,MOV64rr
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].instructions[2].encoding,4883e101
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].instructions[2].opcode,AND64ri8
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].instructions[3].encoding,48890a
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].instructions[3].opcode,MOV64mr
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].mask,1
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].native,4889f84889f14883e10148890a
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].opcode,AND64ri8
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].proof.length,4
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].proof[0],"BPF_MOV64_REG(BPF_REG_0, BPF_REG_1)"
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].proof[1],"BPF_MOV64_REG(BPF_REG_4, BPF_REG_2)"
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].proof[2],"BPF_ALU64_IMM(BPF_AND, BPF_REG_4, 1)"
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].proof[3],"BPF_STX_MEM(BPF_DW, BPF_REG_3, BPF_REG_4, 0)"
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].semantic,ptr-tag-parts-v1:pointer-out=pointer-in;flags-out=flags-in&1
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].semantic_sha256,41a5c5124fe1602d11c8e92d28b96547b26546a84553a780fce65160d5b86be3
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].signature,"ptr(ptr pointer,u64 flags,u64 *flags_out)"
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[0].source_requirement,separate_typed_pointer_and_scalar_flags
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].instructions.length,4
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].instructions[0].encoding,4889f8
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].instructions[0].opcode,MOV64rr
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].instructions[1].encoding,4889f1
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].instructions[1].opcode,MOV64rr
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].instructions[2].encoding,4883e103
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].instructions[2].opcode,AND64ri8
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].instructions[3].encoding,48890a
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].instructions[3].opcode,MOV64mr
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].mask,3
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].native,4889f84889f14883e10348890a
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].opcode,AND64ri8
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].proof.length,4
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].proof[0],"BPF_MOV64_REG(BPF_REG_0, BPF_REG_1)"
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].proof[1],"BPF_MOV64_REG(BPF_REG_4, BPF_REG_2)"
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].proof[2],"BPF_ALU64_IMM(BPF_AND, BPF_REG_4, 3)"
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].proof[3],"BPF_STX_MEM(BPF_DW, BPF_REG_3, BPF_REG_4, 0)"
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].semantic,ptr-tag-parts-v1:pointer-out=pointer-in;flags-out=flags-in&3
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].semantic_sha256,039c5845d9d8644e65fb57bbde3f30c94b4e18f1bf3ded33821f9902d1130d52
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].signature,"ptr(ptr pointer,u64 flags,u64 *flags_out)"
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[1].source_requirement,separate_typed_pointer_and_scalar_flags
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].instructions.length,4
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].instructions[0].encoding,4889f8
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].instructions[0].opcode,MOV64rr
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].instructions[1].encoding,4889f1
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].instructions[1].opcode,MOV64rr
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].instructions[2].encoding,4883e107
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].instructions[2].opcode,AND64ri8
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].instructions[3].encoding,48890a
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].instructions[3].opcode,MOV64mr
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].mask,7
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].native,4889f84889f14883e10748890a
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].opcode,AND64ri8
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].proof.length,4
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].proof[0],"BPF_MOV64_REG(BPF_REG_0, BPF_REG_1)"
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].proof[1],"BPF_MOV64_REG(BPF_REG_4, BPF_REG_2)"
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].proof[2],"BPF_ALU64_IMM(BPF_AND, BPF_REG_4, 7)"
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].proof[3],"BPF_STX_MEM(BPF_DW, BPF_REG_3, BPF_REG_4, 0)"
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].semantic,ptr-tag-parts-v1:pointer-out=pointer-in;flags-out=flags-in&7
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].semantic_sha256,5a6eef793afb9651bdcfffe9e287b77d26faad0763c7cd9067313a30f948f3cc
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].signature,"ptr(ptr pointer,u64 flags,u64 *flags_out)"
+sc-stored-code-20261011/candidate/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer-tag-manifest.json,0,json,[2].source_requirement,separate_typed_pointer_and_scalar_flags
+sc-stored-code-20261011:artifact-counts,0,json,regular_files,1910
+sc-stored-code-20261011:artifact-counts,0,json,member_bytes,32072390
+sc-stored-code-20261011:artifact-counts,0,json,extensions..btf,22
+sc-stored-code-20261011:artifact-counts,0,json,extensions..log,28
+sc-stored-code-20261011:artifact-counts,0,json,extensions..json,147
+sc-stored-code-20261011:artifact-counts,0,json,extensions..bc,147
+sc-stored-code-20261011:artifact-counts,0,json,extensions..o,45
+sc-stored-code-20261011:artifact-counts,0,json,extensions..ll,104
+sc-stored-code-20261011:artifact-counts,0,json,extensions.[no suffix],7
+sc-stored-code-20261011:artifact-counts,0,json,extensions..py,542
+sc-stored-code-20261011:artifact-counts,0,json,extensions..h,352
+sc-stored-code-20261011:artifact-counts,0,json,extensions..cpp,259
+sc-stored-code-20261011:artifact-counts,0,json,extensions..sh,34
+sc-stored-code-20261011:artifact-counts,0,json,extensions..c,222
+sc-stored-code-20261011:artifact-counts,0,json,extensions..so,1
+sc-stored-code-20261011:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,45
+sc-stored-code-20261011:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,1
