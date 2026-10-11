@@ -1,0 +1,678 @@
+member,line_in_preview,record,key,value
+v-stack-row-bounds-20261011/alignment/compile-summary.json,0,json,baseline.stage,compiled
+v-stack-row-bounds-20261011/alignment/compile-summary.json,0,json,baseline.message,
+v-stack-row-bounds-20261011/alignment/compile-summary.json,0,json,baseline.slots,347
+v-stack-row-bounds-20261011/alignment/compile-summary.json,0,json,candidate.stage,compiled
+v-stack-row-bounds-20261011/alignment/compile-summary.json,0,json,candidate.message,
+v-stack-row-bounds-20261011/alignment/compile-summary.json,0,json,candidate.slots,349
+v-stack-row-bounds-20261011/alignment/verdicts.json,0,json,19607.rc,-22
+v-stack-row-bounds-20261011/alignment/verdicts.json,0,json,19607.errno,22
+v-stack-row-bounds-20261011/alignment/verdicts.json,0,json,19607.stage,load
+v-stack-row-bounds-20261011/alignment/verdicts.json,0,json,19607.load_instructions,353
+v-stack-row-bounds-20261011/alignment/verdicts.json,0,json,19607.global_functions,0
+v-stack-row-bounds-20261011/alignment/verdicts.json,0,json,19607.verifier_log,"func#0 @0
+func#1 @6
+topo_order[0] = __wk_btf_616c70735f70726f636573735f6269746d6170
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+math between fp pointer and register with unbounded min value is not allowed
+processed 320 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0"
+v-stack-row-bounds-20261011/alignment/verdicts.json,0,json,19607.libbpf_log,"libbpf: elf: skipping unrecognized data section(21) .eh_frame
+libbpf: elf: skipping relo section(22) .rel.eh_frame for section(21) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/19607.o'
+"
+v-stack-row-bounds-20261011/alignment/verdicts.json,0,json,29607.rc,-28
+v-stack-row-bounds-20261011/alignment/verdicts.json,0,json,29607.errno,28
+v-stack-row-bounds-20261011/alignment/verdicts.json,0,json,29607.stage,load
+v-stack-row-bounds-20261011/alignment/verdicts.json,0,json,29607.load_instructions,355
+v-stack-row-bounds-20261011/alignment/verdicts.json,0,json,29607.global_functions,0
+v-stack-row-bounds-20261011/alignment/verdicts.json,0,json,29607.verifier_log,"k_precise: frame0: regs=r3,r4 stack= before 56: (54) w6 &= 1
+mark_precise: frame0: regs=r3,r4 stack= before 55: (bc) w6 = w0
+mark_precise: frame0: regs=r3,r4 stack= before 54: (bc) w0 = w8
+mark_precise: frame0: regs=r3,r4 stack= before 75: (26) if w0 > 0x1 goto pc-22
+BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 39 total_states 20845 peak_states 280 mark_read 0"
+v-stack-row-bounds-20261011/alignment/verdicts.json,0,json,29607.libbpf_log,"libbpf: elf: skipping unrecognized data section(21) .eh_frame
+libbpf: elf: skipping relo section(22) .rel.eh_frame for section(21) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+libbpf: failed to load object '/objects/29607.o'
+"
+v-stack-row-bounds-20261011/alignment-check.log,0,limitation,unread_bytes,oversized single log line
+v-stack-row-bounds-20261011/compiler/assembly-catalog.json,0,json,functions.length,497
+v-stack-row-bounds-20261011/compiler/assembly-catalog.json,0,json,linker_map,/workspaces/canonical/20261006-2d3e88d9f/linker.map
+v-stack-row-bounds-20261011/compiler/assembly-catalog.json,0,json,source_archive,results/p-asm-attribution-20261007.tar.gz
+v-stack-row-bounds-20261011/compiler/assembly-catalog.json,0,json,source_member,p-asm-attribution-20261007/census-with-module.json
+v-stack-row-bounds-20261011/differential/bpf-kvm.log,11,observation,text,ADMITTED btf=13 functions=3 globals=3 instructions=55
+v-stack-row-bounds-20261011/differential/bpf-kvm.log,11,field,btf,13
+v-stack-row-bounds-20261011/differential/bpf-kvm.log,11,field,functions,3
+v-stack-row-bounds-20261011/differential/bpf-kvm.log,11,field,globals,3
+v-stack-row-bounds-20261011/differential/bpf-kvm.log,11,field,instructions,55
+v-stack-row-bounds-20261011/differential/commands.json,0,json,.length,9
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[0].label,native-source
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[0].argv.length,8
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[0].argv[0],clang-18
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[0].argv[1],-O2
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[0].argv[2],-g
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[0].argv[3],-emit-llvm
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[0].argv[4],-c
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[0].argv[5],/workspaces/repository/experiments/v-verifier/fixed_stack_rows.c
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[0].argv[6],-o
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[0].argv[7],/workspaces/repository/.build/v-inbounds-20261011/differential/native.bc
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[0].returncode,0
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[1].label,bpf-source
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[1].argv.length,4
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[1].argv[0],opt-18
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[1].argv[1],-passes=verify
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-inbounds-20261011/differential/bpf.bc
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[1].argv[3],-disable-output
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[1].returncode,0
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[2].label,bpf-scalar-packets
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[2].argv.length,7
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[2].argv[0],opt-18
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[2].argv[1],-load-pass-plugin
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[2].argv[2],/workspaces/repository/.build/v-inbounds-20261011/frozen/arg-packets.so
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[2].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-inbounds-20261011/differential/bpf.bc
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[2].argv[5],-o
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-inbounds-20261011/differential/packets.bc
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[2].returncode,0
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[3].label,bpf-export-linkage
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[3].argv.length,8
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[3].argv[0],opt-18
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[3].argv[2],-load-pass-plugin
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[3].argv[3],/workspaces/repository/.build/v-inbounds-20261011/frozen/subprograms.so
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[3].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/v-inbounds-20261011/differential/packets.bc
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[3].argv[6],-o
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-inbounds-20261011/differential/fixed.bc
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[3].returncode,0
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[4].label,bpf-object
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[4].argv.length,7
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[4].argv[0],llc-18
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[4].argv[2],-mcpu=v3
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[4].argv[3],-filetype=obj
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/v-inbounds-20261011/differential/fixed.bc
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[4].argv[5],-o
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[4].argv[6],/workspaces/repository/.build/v-inbounds-20261011/differential/program.o
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[4].returncode,0
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[5].label,native-runner
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[5].argv.length,8
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[5].argv[0],clang-18
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[5].argv[1],-O2
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[5].argv[2],-static
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[5].argv[3],-DNATIVE_ORACLE
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[5].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[5].argv[5],/workspaces/repository/.build/v-inbounds-20261011/differential/native.bc
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[5].argv[6],-o
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[5].argv[7],/workspaces/repository/.build/v-inbounds-20261011/differential/native
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[5].returncode,0
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[6].label,bpf-runner
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[6].argv.length,14
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[6].argv[0],clang-18
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[6].argv[1],-O2
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[6].argv[2],-static
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[6].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[6].argv[4],-I
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[6].argv[5],/workspaces/repository/kernel/tools/lib
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[6].argv[6],-I
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[6].argv[7],/workspaces/repository/kernel/tools/include
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[6].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[6].argv[9],-lelf
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[6].argv[10],-lz
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[6].argv[11],-lzstd
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[6].argv[12],-o
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[6].argv[13],/workspaces/repository/.build/v-inbounds-20261011/differential/bpf
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[6].returncode,0
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[7].label,native-kvm
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[7].argv.length,16
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[7].argv[1],-enable-kvm
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[7].argv[2],-cpu
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[7].argv[3],host
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[7].argv[4],-smp
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[7].argv[5],4
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[7].argv[6],-m
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[7].argv[7],1024
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[7].argv[8],-kernel
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[7].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[7].argv[10],-initrd
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-inbounds-20261011/differential/native-initramfs.gz
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[7].argv[12],-append
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[7].argv[14],-nographic
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[7].argv[15],-no-reboot
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[7].returncode,0
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[7].stopped_after_marker,true
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[8].label,bpf-kvm
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[8].argv.length,16
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[8].argv[0],qemu-system-x86_64
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[8].argv[1],-enable-kvm
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[8].argv[2],-cpu
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[8].argv[3],host
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[8].argv[4],-smp
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[8].argv[5],4
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[8].argv[6],-m
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[8].argv[7],1024
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[8].argv[8],-kernel
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[8].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[8].argv[10],-initrd
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[8].argv[11],/workspaces/repository/.build/v-inbounds-20261011/differential/bpf-initramfs.gz
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[8].argv[12],-append
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[8].argv[14],-nographic
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[8].argv[15],-no-reboot
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[8].returncode,0
+v-stack-row-bounds-20261011/differential/commands.json,0,json,[8].stopped_after_marker,true
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,entry,stack_read
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,paired_cases,8192
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,differences,0
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,writer_address_input_mask,null
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,scalar_input_limit,null
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,scalar_argument_masks.length,0
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,percpu_scalar_storage,false
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,observation_start,null
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,observation_selector,false
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,writer_view,null
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,pinned_guest_cpu,null
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,verifier_entry,__wk_btf_737461636b5f72656164
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,distinct_results.length,512
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,first_argument_range.length,2
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,first_argument_range[0],1
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,first_argument_range[1],4
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,vcpus,4
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,input_seed_stride,1009
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,scalar_global_words.length,0
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,linker_map,null
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,linker_map_sha256,null
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,native_source,/workspaces/repository/experiments/v-verifier/fixed_stack_rows.c
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,native_control_bitcode,null
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,bpf_unit,null
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-inbounds-20261011/control-lowered.bc
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-stack-row-bounds-20261011/differential/comparison.json,0,json,plugin_sha256,9a83140330cf68253d63a56b8612d8828c7305159e0c29f3d0612e111aed2db0
+v-stack-row-bounds-20261011/differential/stock-verifier.log,506,observation,text,processed 80 insns (limit 1000000) max_states_per_insn 1 total_states 5 peak_states 5 mark_read 0
+v-stack-row-bounds-20261011/differential.log,1,observation,text,"{""entry"": ""stack_read"", ""paired_cases"": 8192, ""differences"": 0, ""distinct_results"": 512}"
+v-stack-row-bounds-20261011/differential.log,1,json_log_field,entry,stack_read
+v-stack-row-bounds-20261011/differential.log,1,json_log_field,paired_cases,8192
+v-stack-row-bounds-20261011/differential.log,1,json_log_field,differences,0
+v-stack-row-bounds-20261011/differential.log,1,json_log_field,distinct_results,512
+v-stack-row-bounds-20261011/file-hashes.json,0,json,control.bc,0c139b6a8a2259e6510cead6cbb422424b87be4f46569de90d33b1e13fdfc1a2
+v-stack-row-bounds-20261011/file-hashes.json,0,json,driver.bc,bc5714fa1f9e2267c8469529a4c96a02cdeb2e07a457e46dc40de3cb588ccc90
+v-stack-row-bounds-20261011/file-hashes.json,0,json,differential.log,692a6a5389428ad70312267a1cac4d4163155a77757dd6048d72e7a07f75ad84
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment-check.log,932e0cd64e5929c8121f22ef706047f211b2e6b55d1f730d47e43947ac129a65
+v-stack-row-bounds-20261011/file-hashes.json,0,json,check.py,25fbe4c47902a89e1c1f0aedff5694afb5143ff4090f3de68b2ba0249dfa0bc3
+v-stack-row-bounds-20261011/file-hashes.json,0,json,control-lowered.bc,fef0ffecba88ee0fbd4049470263175346c1a1de2cc9f3eebf606422f685b6bd
+v-stack-row-bounds-20261011/file-hashes.json,0,json,candidate.so,a0af524e79c9854220b83d8050bd201eb6b7b3068e4af58df394a501c716e07d
+v-stack-row-bounds-20261011/file-hashes.json,0,json,baseline.so,e822c249e275e2fa914fac375fe428241c54230cb9329a9f2a826f047fce4aae
+v-stack-row-bounds-20261011/file-hashes.json,0,json,selected/functions-0.tsv,b271e4a7232bcf408821553ffd8972ca163a1679a2b5909df895dabba711bc21
+v-stack-row-bounds-20261011/file-hashes.json,0,json,selected/19590.bc,0576bdcbcf3198aa7b7896bf5cad6afe14feeb7076ab761bc0f308aae956c218
+v-stack-row-bounds-20261011/file-hashes.json,0,json,differential/bpf-kvm.log,5d11e666cafd8fdbdf1dbe7656d7fd3429cc31554a59e1b7b0c01b53916dd7fe
+v-stack-row-bounds-20261011/file-hashes.json,0,json,differential/commands.json,449881d1833f6ea45ea4e9c60134fa3d261f3c91cd11c6ad5376fe5ddf8a2892
+v-stack-row-bounds-20261011/file-hashes.json,0,json,differential/native-source.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-stack-row-bounds-20261011/file-hashes.json,0,json,differential/bpf-object.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-stack-row-bounds-20261011/file-hashes.json,0,json,differential/bpf-runner.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-stack-row-bounds-20261011/file-hashes.json,0,json,differential/bpf-scalar-packets.log,fe81eaa5bfd36e3d0837ec3ef9369c3cb6b04fc0ff522097f7f9ef37c6f12efa
+v-stack-row-bounds-20261011/file-hashes.json,0,json,differential/comparison.json,0b9f2c12dd88ad92a469fc07ea7d27ce0f58e3d01e052f26657410b7871e7726
+v-stack-row-bounds-20261011/file-hashes.json,0,json,differential/stock-verifier.log,1ec23469bb4f47f7a4ae263a8a5eb68362e91e30b3221977b5b301ec91bdef00
+v-stack-row-bounds-20261011/file-hashes.json,0,json,differential/native-runner.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-stack-row-bounds-20261011/file-hashes.json,0,json,differential/bpf-source.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-stack-row-bounds-20261011/file-hashes.json,0,json,differential/bpf-export-linkage.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-stack-row-bounds-20261011/file-hashes.json,0,json,differential/native-kvm.log,ab152c05f27d402b277d3fff35bf29eb7113de5d90158dc80f442a1678d899e0
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/candidate.bc,ea0283283d776a64557ae1638799c7e53cfa5e1990b5c3f4be96d35e29b60614
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/verdicts.json,cd65fe6835f14734565aa0514e472c327adcd8152e09a86650476ebd947a2a77
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/check.log,e04c3c6cf648bb6eabfa4f93821f3561574f369121f2daaada9bc0664e45557f
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/compile-summary.json,bb5c58c243c0b7c1c614df16bd34e926264530b69e99e96e24142687a6136e5b
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/verdicts.json,6f4b16e1d93e6d7550823cf443a7789679c410cd3c2d1f4ceb2c5eaa5f8ec7c3
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/compile-summary.json,c0a77def22cdb9d075d1f7aac377bdfc9099522ab6c819f63e195273d9f43142
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls/commands.json,16add4776669a5fe137f2a3165ab8ee0d297f4a7122426366268953b5e7425b8
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls/native.ll,551e9f3db819429acd42b8a3fb83dcc9f9723bbf64b0dd923cb8e2c96d3b1008
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls/after.ll,252064ce8d24645fbcf90fa73fe0593c65850a52afde9f726c3f19eef70bc8c7
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls/lower.log,b070ded7a48600940fc94e1dc565fe38f227b63a09751103ac0c342f80e7c9ae
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls/repeated.ll,9ac0b5f5fad31e637aa74f8d1e3206ad0a33e02b79fa3b7d33b050fa09ae5be8
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls/after-host.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls/controls.ll,6633f9bbfd120dda4aafc20ed7b75f19b593f25f9be0692842c116d2bd6350c2
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls/native-after.ll,16473582ecc7a29d19494c0b0e01b88b7506b0aed9699c528a3f33d64aba9512
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls/before-host.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls/native-pass.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls/before.so,3ccc9bc43cc0b7410c2e65799bf162703f88945414b24b634d587291a0330c4f
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls/after.so,60e57b252e07bb0bf323a0540fee42e27abfb2e0279c98ed2913f0474d885602
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls/lowered.ll,099f83054eb9403a02b281f8f5488d73f64e96bcc52b80fef6753088abdebd3a
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls/summary.json,230b34828ff5ce7977a73e0df6ccdb068fd3ed39643a801d3ae58cd5d0a14102
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls/repeat.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls/before.ll,4e261fbe3b6bf5e19739b647e9207f18ac0318361821076040e4f51825be2001
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-final/commands.json,8e8e3b5267cba6df16db7ef77bcc295aef451af84843bb160bdc3c3b78eae969
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-final/native.ll,dacd9d1e5476f95c27ed65a01a66108213a9ba5fe2e61872bd20e0118f82effe
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-final/after.ll,2621829aa4e321b10dc96b8e3d0eb7e1e34441c9c6666e7325be5cc4b96e0665
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-final/lower.log,f72bd701a088c6c5933f66c5a85defd1de8ad4d71b46871d86b04f7fa6959316
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-final/repeated.ll,df0c9722a0f11568c2c0118c6951f0751a5e12cfed7033ffde61193fea00fbcc
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-final/after-host.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-final/controls.ll,0a5295f6698d6d89e179d9a5afaca739fa4638c1e5683a68df80a83e2eb1bfff
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-final/native-after.ll,598ee1d3dc77c9e5c23998a9be0263ce5943debde88492ad92800c51a35f9f31
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-final/before-host.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-final/native-pass.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-final/before.so,19e4e3e7bafa057b4a8887a9aff65dfe47075470221051e72d1f837ef062a041
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-final/after.so,05789330cbb69b21e786f8f627673f98fde874082841630ca2eb96751331caf4
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-final/lowered.ll,592f1676b4cc99c30d99666d8ad5154e2c88ea41db98fbf91deacce695c22743
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-final/summary.json,e5f601da6720cd9d8fedb0d206edd06dcd8c075011106ee54610d7e7492a70a7
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-final/repeat.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-final/before.ll,2e4035390cead7612d7e4dccab08c4a529198cc66952efcffe4da9a2d9ce0bf5
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/types.so,dcda3175d93e943f390b9fc2a8df6dbf1d752cfd531e9da87fe927560db9b258
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/fences.so,b97e8f36e7e295de1fbac8809c424ff81b1f8a9e11d1413e85e7fa5cc1ae6a23
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/kop-bindings.so,f0fd9cb711fecd83195969093cdf0a56e0930efc1fe7ee9aa87e140dec27daf9
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/loader,9458bae607de450fc70208e9bef8a1545916a91344da22e7a3fc1e876f1330e4
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/linker,35e8539bc005a836dab681b985dccd125737abc75c4dda9782f8981f0dc9b970
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/asm-files.so,3da790638d71ff3880f51b2fa3c6699c78e3768b3390f1f0fdba0e137e4c9fc0
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/field_authority_load.o,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/loop-counts.so,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/bindings.so,fffe160611b70f955bb2832cf1e2d1a47199eb38ce0870ab7cbe87cb0eba6838
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/arg-packets.so,050ba67b6d4ecd8cc0ec1580584027904fa488e2aeda29475037a9a5806e593e
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/subprograms.so,9a83140330cf68253d63a56b8612d8828c7305159e0c29f3d0612e111aed2db0
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/offsets.so,a0af524e79c9854220b83d8050bd201eb6b7b3068e4af58df394a501c716e07d
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/abi.so,ef68b99dc052a90dbbb3c1976e3b7b10153d896426e992d591ebe97fd3ffe1ca
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/field_authority.o,4f437d25ef7f6b5d91687850bcf8a77cb5ebb266d8f747dc4114fb8a4494af70
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/units,884e5a75856985ead9403933531f440fb0cbb0037fb166811a10f3005e6fd7cd
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/driver,e0d773e70ad77c73ac4f0e7a8209688eb3c58ac61387e1caa85500928a0e12f6
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/assembly-catalog.json,8ffad261e26048c9d2848ec08d4cd22938c25ef84f0870814152a6c8800b87da
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/assembly.so,f526809a5a53d78255fda8d42a722c614d4f90f8414d5b96c8d22b6081a10565
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+v-stack-row-bounds-20261011/file-hashes.json,0,json,compiler/scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-alignment/commands.json,1737c25f71f08f6d0f27723a3be60b59457c8479a16394bf0c849296caa3b42b
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-alignment/native.ll,551e9f3db819429acd42b8a3fb83dcc9f9723bbf64b0dd923cb8e2c96d3b1008
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-alignment/after.ll,e821495084d88453d940cd3e75426f697e657e68b272a451bae9d3a87bef20c6
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-alignment/lower.log,f8bdfaf94978c7e2112452f7fb5ff37ad48adfab9ae178723d86c266a2c07f49
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-alignment/repeated.ll,fe869ad745c027bf2500e6c7ca80cecfaed2726879425ef0204f1a72748eefa2
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-alignment/after-host.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-alignment/controls.ll,6633f9bbfd120dda4aafc20ed7b75f19b593f25f9be0692842c116d2bd6350c2
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-alignment/native-after.ll,59d921411fac0385d3011b2efe65974e311e4499b3e8c17f418d0d5f7b85d060
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-alignment/before-host.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-alignment/native-pass.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-alignment/before.so,3ccc9bc43cc0b7410c2e65799bf162703f88945414b24b634d587291a0330c4f
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-alignment/after.so,60e57b252e07bb0bf323a0540fee42e27abfb2e0279c98ed2913f0474d885602
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-alignment/lowered.ll,1d90cde38b35c8bcd079560d6d8e699065b26586f4295aea1a96a628e2675658
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-alignment/summary.json,230b34828ff5ce7977a73e0df6ccdb068fd3ed39643a801d3ae58cd5d0a14102
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-alignment/repeat.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-stack-row-bounds-20261011/file-hashes.json,0,json,host-controls-alignment/before.ll,4e261fbe3b6bf5e19739b647e9207f18ac0318361821076040e4f51825be2001
+v-stack-row-bounds-20261011/file-hashes.json,0,json,candidate-source/test_fixed_global_array_indices.py,0c33f97e3c72b29f6ef61938da406d85995101e1b1e8ba2ebbe76f68ebe5e454
+v-stack-row-bounds-20261011/file-hashes.json,0,json,candidate-source/baseline-constant_pointer_offsets.cpp,52223de0158b31885f2abef453b2a1830a1fcf059dc0b975b747ae792c1e8935
+v-stack-row-bounds-20261011/file-hashes.json,0,json,candidate-source/fixed_global_array_indices.h,aa0bad209b04db60b641cb881482b5a1fac72915f073eba136a22745473722a4
+v-stack-row-bounds-20261011/file-hashes.json,0,json,candidate-source/baseline-test_fixed_global_array_indices.py,5e30dbc11815c630077e74cd4e307cef6e450b3df468ef9839e9400fbb558201
+v-stack-row-bounds-20261011/file-hashes.json,0,json,candidate-source/candidate.patch,469d4040416f6b784b922c07a7a83bcc94566a7463cd45b57023d817b21b1c72
+v-stack-row-bounds-20261011/file-hashes.json,0,json,candidate-source/fixed_stack_rows.c,0180a404b386c24b058e734b64cf16c33f6ee488a44df5a83fcb170662ac3490
+v-stack-row-bounds-20261011/file-hashes.json,0,json,candidate-source/baseline-fixed_global_array_indices.h,c963fb6f8de1dd593dcd77fec594584e4c7cc2b0d7feb49aeecf9a7d770692a7
+v-stack-row-bounds-20261011/file-hashes.json,0,json,candidate-source/constant_pointer_offsets.cpp,52223de0158b31885f2abef453b2a1830a1fcf059dc0b975b747ae792c1e8935
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/baseline/assembly-requirements.gz,6a6bd96b866cbc49a60c3ba6c03b8fcef8fe96961b1ced4de3630a11ac40884e
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/baseline/memory-lowering.gz,7fc97bccab190d29810f095a689e30620ac1c51ebd1afbceee625ee9fac90a10
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/baseline/assembly.gz,2bbb0edb031a65add4a261150fd51591d01b9d311ee628fc3f3c471d6e92b74a
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/baseline/optimize.gz,a1bc2323b29ca76b502bfe39e5ce31eafb36356f08ccc661ac96261158cf9d07
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/baseline/refine.gz,101b1a4370b8aad2fdcb1904a446b2022d5da6f9cde81175aa6d51c02084cff8
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/baseline/types.gz,399cee8be5654891122af9cb1d272d317e5ec8dfa4378b9c9e1a76b3cca75c62
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/baseline/codegen.gz,944c6542e6aed8bc0e4e3ba7ca3f8acfa4029efd5a0aae68f704e7abd45ee666
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/baseline/idioms.gz,0a37c190c3a4116102b08b22693f3d2ec78011405d7f3ae6ecc9bb352fec8128
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/kvm/0.serial.gz,a76f21c1a1011d7c46e44d4519745815e698558f6e2451a83f4839e0cb2a7c6d
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/kvm/0.tar.gz,7e46a2a73fa6ed6c19f2f19b91fcfbe09617131833053d09c49aea6e3b6bd0f2
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/candidate/assembly-requirements.gz,521e7fec0ca60dcf1b6e83c58397652f6d6d79b015b6e12c66e4f312f02e2c8c
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/candidate/memory-lowering.gz,20f4e6927d32814ed557a2762bbc0223a9e0771148b148063ad5535018c45202
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/candidate/assembly.gz,c39d5bb32a7709f20871f417d5985a99495e515469b713de74ac9de1c27a6617
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/candidate/optimize.gz,90104e7665d5ec61ebbc72211b1f7c14f5fb4c8a8de3af5c7eeca8d1fe267171
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/candidate/refine.gz,9559467276f5035ba643a1b433b48380b88cdd8d5eadbf46d4cf82451f802d68
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/candidate/types.gz,9531dbfdb8c88733d54df72ef61c2248bf59e6f42b32bb56843af5a0b9319e15
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/candidate/codegen.gz,122e8ebbf7c5a03f3c4da972ac3613c813e7d6b3fcdfd79eb7ebeb1c8e9f2c94
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/candidate/idioms.gz,62ee34a702fec8abfafbdc0c4116e8b541f96647e45bc3c83aef2bf6a98c397e
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/load-objects/19607.o.gz,15cc3d4ae0503f2265d0cc0f0bd50f9879406d84ec714d261646b051b1dbd71d
+v-stack-row-bounds-20261011/file-hashes.json,0,json,first-bound/load-objects/29607.o.gz,ca770111886306770540e9d2936d0a7c17aefbf1cdc554350b2f6e5f56a99800
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/emitted-baseline/assembly-requirements.bc,da209039d9a0656b7ff866ebec38e05a4d75a9aac848cd28d17f51f3f993281c
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/emitted-baseline/idioms.bc,aca8fe867050675d5ebf950852933dee82d8487dd644303a390ffdcb6c23a8fd
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/emitted-baseline/optimize.bc,b297fdf53ab5f97b8975edc18d23d442c4285789ba65335937c20b3dced94e31
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/emitted-baseline/program.o,45ba768130f3ac095097cfbb284254cc901b3c42b2b4460749389acad7737a52
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/emitted-baseline/assembly.bc,434a4ba8c749cbbb5a4bf0b8476fc9e411a0723b2aa953cfba2640e26c684b4d
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/emitted-baseline/memory-lowering.bc,f68a606673062e903f5c06447cb4e17c41e6cedc92ea57eefb38ae9f2835c8ca
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/emitted-baseline/types.bc,5018ac247967710f734c020f123be6f9815b37ec3f387a807cdd3ebacdd8d6ac
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/emitted-baseline/refine.bc,1df158708c0709a4545d46a08e53da696610687adefec0a3b84a0e1f5eb73b53
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/baseline/assembly-requirements.gz,545ebd82114dc50b62a0e24f363c374a1cf727e2ffa2aa21c4b0a7d4e9a07aaa
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/baseline/memory-lowering.gz,85b84c8ac178baec9681a2e0eff9622514380d01d22094998477b496f2cb836f
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/baseline/assembly.gz,138acea8068ce44855f0b55689ed41e8e29c950f7d1b5233491ff8c89b75d9aa
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/baseline/optimize.gz,a9c35caf270ca89690c274557ccfc657f04f3b969ba24eb44cd6daa2c943e8e3
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/baseline/refine.gz,f4af5e03ccc79640e1c409db1d4d445b14026a731d09daa9e07ebbe0525e9411
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/baseline/types.gz,e97ce41c2ee6fba25a5b42e6e08d608214e8b6190c68b8fd7c138f7527edcf43
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/baseline/codegen.gz,e8e6e398886ba0b4b64902dc9461a91dba1cc524107221b35d76a915154e1c75
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/baseline/idioms.gz,2cae619e2fc1debf6e17aeaf08c2340570380d3690c13c4273b083488acef500
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/kvm/0.serial.gz,edb22d6ed33a4d5e247db41b6af50cc7e10686c98c5a0fe0008a5956633ada60
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/kvm/0.tar.gz,a35214b735f405befd6325d3b6f7f947cc0df4eab6d3b893f82feb9ce73a253b
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/emitted-candidate/assembly-requirements.bc,5c7accda595ca8e9071a864331eb0b529d752c2dd2d8c555370cd563ead836f2
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/emitted-candidate/idioms.bc,aca8fe867050675d5ebf950852933dee82d8487dd644303a390ffdcb6c23a8fd
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/emitted-candidate/optimize.bc,88cab45918d09c083914f6a8128419976fd28aba30e9a2cd74a196000b4e8912
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/emitted-candidate/program.o,91ce1899caf1bf8c61b2b1d12bdd5558b6c6cf80060cf7d0d39acf11437765ea
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/emitted-candidate/assembly.bc,434a4ba8c749cbbb5a4bf0b8476fc9e411a0723b2aa953cfba2640e26c684b4d
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/emitted-candidate/memory-lowering.bc,8a01cec503bec21980f490630676d20f2317c9b8eacf7a055c549b4d85bd393d
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/emitted-candidate/types.bc,9dcdb29e78e6b862b7913bc5b5758db3837e9344a89214e607901f4942631822
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/emitted-candidate/refine.bc,abbdbc22966d4972db69c9a380345748d44a2802d93a8f3ab98baf3e604f0aec
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/candidate/assembly-requirements.gz,ddc3b02cbb3f14acc6225829f5e057b3341d0edf1d08c2c7c9d3a7353a8ab897
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/candidate/memory-lowering.gz,6d3298fc4b8e27a2f64cab3e1d3c62c5ffebedb09af8a48e8c7a27e1f6f993fd
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/candidate/assembly.gz,9aeb4aea690d4b4fc8e76d34311135eb9babb9f8d11aea1a3f28d1fb7732a128
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/candidate/optimize.gz,3b745753e66ccc73fd98f5681230b5932c12c6f46cdac1ea44c9845714dce2e2
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/candidate/refine.gz,e93fc614ca53b7de5fa0ccfe59560d22f2fc6c8681b034634d4791f808ad019c
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/candidate/types.gz,cdab7f01ad796644e00e2b7d41e063ef6d8b41c7e5f88e634978b6fa2e88437e
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/candidate/codegen.gz,8f5ecf912053ff1bd246d968e42d2fcaaea7b969db6498b92a644b47e95a1d4a
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/candidate/idioms.gz,dab11aa94f59af5d654884d820939342edb450f6c94fd87312f2f9ba47986abf
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/load-objects/19607.o.gz,ec196227194fb66e9455776a41fdba1e056c2fd4d566e626787387694e86894e
+v-stack-row-bounds-20261011/file-hashes.json,0,json,alignment/load-objects/29607.o.gz,e9e2ed0aaa66233d8b98adf64fcdf84ffd1e2a8b1765b354d7ef0d2e042017d4
+v-stack-row-bounds-20261011/first-bound/check.log,0,limitation,unread_bytes,oversized single log line
+v-stack-row-bounds-20261011/first-bound/compile-summary.json,0,json,baseline.stage,compiled
+v-stack-row-bounds-20261011/first-bound/compile-summary.json,0,json,baseline.message,
+v-stack-row-bounds-20261011/first-bound/compile-summary.json,0,json,baseline.slots,347
+v-stack-row-bounds-20261011/first-bound/compile-summary.json,0,json,candidate.stage,compiled
+v-stack-row-bounds-20261011/first-bound/compile-summary.json,0,json,candidate.message,
+v-stack-row-bounds-20261011/first-bound/compile-summary.json,0,json,candidate.slots,346
+v-stack-row-bounds-20261011/first-bound/verdicts.json,0,json,19607.rc,-22
+v-stack-row-bounds-20261011/first-bound/verdicts.json,0,json,19607.errno,22
+v-stack-row-bounds-20261011/first-bound/verdicts.json,0,json,19607.stage,load
+v-stack-row-bounds-20261011/first-bound/verdicts.json,0,json,19607.load_instructions,353
+v-stack-row-bounds-20261011/first-bound/verdicts.json,0,json,19607.global_functions,0
+v-stack-row-bounds-20261011/first-bound/verdicts.json,0,json,19607.verifier_log,"func#0 @0
+func#1 @6
+topo_order[0] = __wk_btf_616c70735f70726f636573735f6269746d6170
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+math between fp pointer and register with unbounded min value is not allowed
+processed 320 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0"
+v-stack-row-bounds-20261011/first-bound/verdicts.json,0,json,19607.libbpf_log,"libbpf: elf: skipping unrecognized data section(21) .eh_frame
+libbpf: elf: skipping relo section(22) .rel.eh_frame for section(21) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/19607.o'
+"
+v-stack-row-bounds-20261011/first-bound/verdicts.json,0,json,29607.rc,-13
+v-stack-row-bounds-20261011/first-bound/verdicts.json,0,json,29607.errno,13
+v-stack-row-bounds-20261011/first-bound/verdicts.json,0,json,29607.stage,load
+v-stack-row-bounds-20261011/first-bound/verdicts.json,0,json,29607.load_instructions,352
+v-stack-row-bounds-20261011/first-bound/verdicts.json,0,json,29607.global_functions,0
+v-stack-row-bounds-20261011/first-bound/verdicts.json,0,json,29607.verifier_log,"func#0 @0
+func#1 @6
+topo_order[0] = __wk_btf_616c70735f70726f636573735f6269746d6170
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+R2 bitwise operator |= on pointer prohibited
+processed 319 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0"
+v-stack-row-bounds-20261011/first-bound/verdicts.json,0,json,29607.libbpf_log,"libbpf: elf: skipping unrecognized data section(21) .eh_frame
+libbpf: elf: skipping relo section(22) .rel.eh_frame for section(21) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/29607.o'
+"
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,.length,5
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[0].argv.length,7
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[0].argv[0],opt-18
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-inbounds-20261011/candidate.so
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[0].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[0].argv[3],-S
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[0].argv[4],.build/v-inbounds-20261011/host-controls/controls.ll
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[0].argv[5],-o
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[0].argv[6],.build/v-inbounds-20261011/host-controls/lowered.ll
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[0].rc,0
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[1].argv.length,7
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[1].argv[0],opt-18
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-inbounds-20261011/candidate.so
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[1].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[1].argv[3],-S
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[1].argv[4],.build/v-inbounds-20261011/host-controls/lowered.ll
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[1].argv[5],-o
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[1].argv[6],.build/v-inbounds-20261011/host-controls/repeated.ll
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[1].rc,0
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[2].argv.length,7
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[2].argv[0],opt-18
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-inbounds-20261011/candidate.so
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[2].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[2].argv[3],-S
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[2].argv[4],.build/v-inbounds-20261011/host-controls/native.ll
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[2].argv[5],-o
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[2].argv[6],.build/v-inbounds-20261011/host-controls/native-after.ll
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[2].rc,0
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[3].argv.length,7
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[3].argv[0],clang-18
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[3].argv[1],-shared
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[3].argv[2],-fPIC
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[3].argv[3],-O2
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[3].argv[4],.build/v-inbounds-20261011/host-controls/before.ll
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[3].argv[5],-o
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[3].argv[6],.build/v-inbounds-20261011/host-controls/before.so
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[3].rc,0
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[4].argv.length,7
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[4].argv[0],clang-18
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[4].argv[1],-shared
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[4].argv[2],-fPIC
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[4].argv[3],-O2
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[4].argv[4],.build/v-inbounds-20261011/host-controls/after.ll
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[4].argv[5],-o
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[4].argv[6],.build/v-inbounds-20261011/host-controls/after.so
+v-stack-row-bounds-20261011/host-controls/commands.json,0,json,[4].rc,0
+v-stack-row-bounds-20261011/host-controls/summary.json,0,json,positive_functions,44
+v-stack-row-bounds-20261011/host-controls/summary.json,0,json,bounded_geps,46
+v-stack-row-bounds-20261011/host-controls/summary.json,0,json,bounded_loop_counts,6
+v-stack-row-bounds-20261011/host-controls/summary.json,0,json,implicit_and_early_exit_counts_unchanged,true
+v-stack-row-bounds-20261011/host-controls/summary.json,0,json,excluded_functions,68
+v-stack-row-bounds-20261011/host-controls/summary.json,0,json,idempotent,true
+v-stack-row-bounds-20261011/host-controls/summary.json,0,json,native_no_change,true
+v-stack-row-bounds-20261011/host-controls/summary.json,0,json,wrapping_pointer_identity_controls,2
+v-stack-row-bounds-20261011/host-controls/summary.json,0,json,host_pairs,1514
+v-stack-row-bounds-20261011/host-controls/summary.json,0,json,host_differences,0
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,.length,5
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[0].argv.length,7
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[0].argv[0],opt-18
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-inbounds-20261011/candidate.so
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[0].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[0].argv[3],-S
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[0].argv[4],.build/v-inbounds-20261011/host-controls-alignment/controls.ll
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[0].argv[5],-o
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[0].argv[6],.build/v-inbounds-20261011/host-controls-alignment/lowered.ll
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[0].rc,0
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[1].argv.length,7
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[1].argv[0],opt-18
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-inbounds-20261011/candidate.so
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[1].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[1].argv[3],-S
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[1].argv[4],.build/v-inbounds-20261011/host-controls-alignment/lowered.ll
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[1].argv[5],-o
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[1].argv[6],.build/v-inbounds-20261011/host-controls-alignment/repeated.ll
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[1].rc,0
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[2].argv.length,7
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[2].argv[0],opt-18
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-inbounds-20261011/candidate.so
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[2].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[2].argv[3],-S
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[2].argv[4],.build/v-inbounds-20261011/host-controls-alignment/native.ll
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[2].argv[5],-o
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[2].argv[6],.build/v-inbounds-20261011/host-controls-alignment/native-after.ll
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[2].rc,0
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[3].argv.length,7
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[3].argv[0],clang-18
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[3].argv[1],-shared
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[3].argv[2],-fPIC
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[3].argv[3],-O2
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[3].argv[4],.build/v-inbounds-20261011/host-controls-alignment/before.ll
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[3].argv[5],-o
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[3].argv[6],.build/v-inbounds-20261011/host-controls-alignment/before.so
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[3].rc,0
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[4].argv.length,7
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[4].argv[0],clang-18
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[4].argv[1],-shared
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[4].argv[2],-fPIC
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[4].argv[3],-O2
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[4].argv[4],.build/v-inbounds-20261011/host-controls-alignment/after.ll
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[4].argv[5],-o
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[4].argv[6],.build/v-inbounds-20261011/host-controls-alignment/after.so
+v-stack-row-bounds-20261011/host-controls-alignment/commands.json,0,json,[4].rc,0
+v-stack-row-bounds-20261011/host-controls-alignment/summary.json,0,json,positive_functions,44
+v-stack-row-bounds-20261011/host-controls-alignment/summary.json,0,json,bounded_geps,46
+v-stack-row-bounds-20261011/host-controls-alignment/summary.json,0,json,bounded_loop_counts,6
+v-stack-row-bounds-20261011/host-controls-alignment/summary.json,0,json,implicit_and_early_exit_counts_unchanged,true
+v-stack-row-bounds-20261011/host-controls-alignment/summary.json,0,json,excluded_functions,68
+v-stack-row-bounds-20261011/host-controls-alignment/summary.json,0,json,idempotent,true
+v-stack-row-bounds-20261011/host-controls-alignment/summary.json,0,json,native_no_change,true
+v-stack-row-bounds-20261011/host-controls-alignment/summary.json,0,json,wrapping_pointer_identity_controls,2
+v-stack-row-bounds-20261011/host-controls-alignment/summary.json,0,json,host_pairs,1514
+v-stack-row-bounds-20261011/host-controls-alignment/summary.json,0,json,host_differences,0
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,.length,5
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[0].argv.length,7
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[0].argv[0],opt-18
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-inbounds-20261011/candidate.so
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[0].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[0].argv[3],-S
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[0].argv[4],.build/v-inbounds-20261011/host-controls-final/controls.ll
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[0].argv[5],-o
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[0].argv[6],.build/v-inbounds-20261011/host-controls-final/lowered.ll
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[0].rc,0
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[1].argv.length,7
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[1].argv[0],opt-18
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-inbounds-20261011/candidate.so
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[1].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[1].argv[3],-S
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[1].argv[4],.build/v-inbounds-20261011/host-controls-final/lowered.ll
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[1].argv[5],-o
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[1].argv[6],.build/v-inbounds-20261011/host-controls-final/repeated.ll
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[1].rc,0
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[2].argv.length,7
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[2].argv[0],opt-18
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-inbounds-20261011/candidate.so
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[2].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[2].argv[3],-S
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[2].argv[4],.build/v-inbounds-20261011/host-controls-final/native.ll
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[2].argv[5],-o
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[2].argv[6],.build/v-inbounds-20261011/host-controls-final/native-after.ll
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[2].rc,0
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[3].argv.length,7
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[3].argv[0],clang-18
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[3].argv[1],-shared
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[3].argv[2],-fPIC
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[3].argv[3],-O2
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[3].argv[4],.build/v-inbounds-20261011/host-controls-final/before.ll
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[3].argv[5],-o
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[3].argv[6],.build/v-inbounds-20261011/host-controls-final/before.so
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[3].rc,0
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[4].argv.length,7
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[4].argv[0],clang-18
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[4].argv[1],-shared
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[4].argv[2],-fPIC
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[4].argv[3],-O2
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[4].argv[4],.build/v-inbounds-20261011/host-controls-final/after.ll
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[4].argv[5],-o
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[4].argv[6],.build/v-inbounds-20261011/host-controls-final/after.so
+v-stack-row-bounds-20261011/host-controls-final/commands.json,0,json,[4].rc,0
+v-stack-row-bounds-20261011/host-controls-final/summary.json,0,json,positive_functions,48
+v-stack-row-bounds-20261011/host-controls-final/summary.json,0,json,bounded_geps,50
+v-stack-row-bounds-20261011/host-controls-final/summary.json,0,json,bounded_loop_counts,6
+v-stack-row-bounds-20261011/host-controls-final/summary.json,0,json,implicit_and_early_exit_counts_unchanged,true
+v-stack-row-bounds-20261011/host-controls-final/summary.json,0,json,excluded_functions,68
+v-stack-row-bounds-20261011/host-controls-final/summary.json,0,json,idempotent,true
+v-stack-row-bounds-20261011/host-controls-final/summary.json,0,json,native_no_change,true
+v-stack-row-bounds-20261011/host-controls-final/summary.json,0,json,wrapping_pointer_identity_controls,2
+v-stack-row-bounds-20261011/host-controls-final/summary.json,0,json,host_pairs,1514
+v-stack-row-bounds-20261011/host-controls-final/summary.json,0,json,host_differences,0
+v-stack-row-bounds-20261011/selected/functions-0.tsv,0,json,rows,1
+v-stack-row-bounds-20261011/selected/functions-0.tsv,0,json,columns.length,5
+v-stack-row-bounds-20261011/selected/functions-0.tsv,0,json,columns[0],id
+v-stack-row-bounds-20261011/selected/functions-0.tsv,0,json,columns[1],function
+v-stack-row-bounds-20261011/selected/functions-0.tsv,0,json,columns[2],callees
+v-stack-row-bounds-20261011/selected/functions-0.tsv,0,json,columns[3],indirect
+v-stack-row-bounds-20261011/selected/functions-0.tsv,0,json,columns[4],assembly
+v-stack-row-bounds-20261011/selected/functions-0.tsv,0,json,malformed_rows,0
+v-stack-row-bounds-20261011/selected/functions-0.tsv,0,json,header_recognized,true
+v-stack-row-bounds-20261011/selected/functions-0.tsv,0,json,preface.length,0
+v-stack-row-bounds-20261011/selected/functions-0.tsv,0,json,schema_known,true
+v-stack-row-bounds-20261011/selected/functions-0.tsv,0,json,schema_source,named header
+v-stack-row-bounds-20261011/selected/functions-0.tsv,0,json,outcomes.length,0
+v-stack-row-bounds-20261011/selected/functions-0.tsv,0,json,small_rows.length,1
+v-stack-row-bounds-20261011/selected/functions-0.tsv,0,json,small_rows[0].length,5
+v-stack-row-bounds-20261011/selected/functions-0.tsv,0,json,small_rows[0][0],19590
+v-stack-row-bounds-20261011/selected/functions-0.tsv,0,json,small_rows[0][1],alps_process_bitmap
+v-stack-row-bounds-20261011/selected/functions-0.tsv,0,json,small_rows[0][2],
+v-stack-row-bounds-20261011/selected/functions-0.tsv,0,json,small_rows[0][3],0
+v-stack-row-bounds-20261011/selected/functions-0.tsv,0,json,small_rows[0][4],0
+v-stack-row-bounds-20261011.tar.gz:artifact-counts,0,json,regular_files,174
+v-stack-row-bounds-20261011.tar.gz:artifact-counts,0,json,member_bytes,43544794
+v-stack-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..gz,40
+v-stack-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..json,14
+v-stack-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..bc,19
+v-stack-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..o,4
+v-stack-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..log,28
+v-stack-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..so,33
+v-stack-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..cpp,2
+v-stack-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..h,2
+v-stack-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..py,3
+v-stack-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..patch,1
+v-stack-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..c,1
+v-stack-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions.[no suffix],5
+v-stack-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..ll,21
+v-stack-row-bounds-20261011.tar.gz:artifact-counts,0,json,extensions..tsv,1
+v-stack-row-bounds-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,2
+v-stack-row-bounds-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,33
+v-stack-row-bounds-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,2

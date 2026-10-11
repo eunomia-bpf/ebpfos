@@ -1,0 +1,23 @@
+member,line_in_preview,record,key,value
+v-unused-object-20261011/linux-compile.json,0,json,.length,2
+v-unused-object-20261011/linux-compile.json,0,json,[0].arm,baseline
+v-unused-object-20261011/linux-compile.json,0,json,[0].stage,codegen
+v-unused-object-20261011/linux-compile.json,0,json,[0].object,false
+v-unused-object-20261011/linux-compile.json,0,json,[0].instructions,null
+v-unused-object-20261011/linux-compile.json,0,json,[0].diagnostic,"error: <unknown>:0:0: in function bad_inode_rename2 i32 (ptr, ptr, ptr, ptr, ptr, i32): stack arguments are not supported
+
+"
+v-unused-object-20261011/linux-compile.json,0,json,[1].arm,candidate
+v-unused-object-20261011/linux-compile.json,0,json,[1].stage,compiled
+v-unused-object-20261011/linux-compile.json,0,json,[1].object,true
+v-unused-object-20261011/linux-compile.json,0,json,[1].instructions,5
+v-unused-object-20261011/linux-compile.json,0,json,[1].diagnostic,
+v-unused-object-20261011/base.json,0,json,head,4de22165722d334e960119d6ad38b309975fcb3e
+v-unused-object-20261011/base.json,0,json,WK,20261011T020934Z
+v-unused-object-20261011/base.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+v-unused-object-20261011/base.json,0,json,selected,bad_inode_rename2
+v-unused-object-20261011:artifact-counts,0,json,regular_files,25
+v-unused-object-20261011:artifact-counts,0,json,member_bytes,137974
+v-unused-object-20261011:artifact-counts,0,json,extensions..gz,22
+v-unused-object-20261011:artifact-counts,0,json,extensions..json,2
+v-unused-object-20261011:artifact-counts,0,json,extensions..log,1

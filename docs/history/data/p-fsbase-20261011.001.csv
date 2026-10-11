@@ -1,0 +1,46 @@
+member,line_in_preview,record,key,value
+p-fsbase-20261011/host-controls.log,3,observation,text,FAIL: test_destination_width_and_preserved_carry (__main__.FsbaseRead.test_destination_width_and_preserved_carry) (width=32)
+p-fsbase-20261011/host-controls.log,3,field,width,32)
+p-fsbase-20261011/host-controls.log,8,observation,text,"AssertionError: 'rdfsbase ${' unexpectedly found in '; ModuleID = \'/tmp/tmp6me7lt7d/input.ll\'\nsource_filename = ""/tmp/tmp6me7lt7d/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine { i64, i8 } @read(i64 %previous) local_unnamed_addr {\n  %r = tail call { i64, i8 } asm sideeffect ""stc;rdfsbase ${0:k}"", ""=r,={@ccc},0,~{flags}""(i64 %previous) #0, !ebpfos.asm.mc-refusal !2\n  ret { i64, i8 } %r\n}\n\nattributes #0 = { nounwind }\n\n!ebpfos.koperation.bindings = !{!0, !1}\n\n!0 = !{!""rdfsbase32"", i32 101}\n!1 = !{!""rdfsbase64"", i32 102}\n!2 = !{!""RDFSBASE"", !""memory instruction requires its lowering: RDFSBASE"", i32 0}\n'"
+p-fsbase-20261011/host-controls.log,11,observation,text,Ran 2 tests in 0.265s
+p-fsbase-20261011/host-controls.log,13,observation,text,FAILED (failures=1)
+p-fsbase-20261011/host-controls.log,13,field,failures,1)
+p-fsbase-20261011/build-command.json,0,json,.length,19
+p-fsbase-20261011/build-command.json,0,json,[0],clang++-18
+p-fsbase-20261011/build-command.json,0,json,[1],-std=c++17
+p-fsbase-20261011/build-command.json,0,json,[2],-fPIC
+p-fsbase-20261011/build-command.json,0,json,[3],-shared
+p-fsbase-20261011/build-command.json,0,json,[4],-O0
+p-fsbase-20261011/build-command.json,0,json,[5],.build/p-fsbase-20261011/compiler/tools/componentizer/plan/x86_ir_pass.cpp
+p-fsbase-20261011/build-command.json,0,json,[6],-o
+p-fsbase-20261011/build-command.json,0,json,[7],.build/p-fsbase-20261011/assembly.so
+p-fsbase-20261011/build-command.json,0,json,[8],-I/usr/lib/llvm-18/include
+p-fsbase-20261011/build-command.json,0,json,[9],-std=c++17
+p-fsbase-20261011/build-command.json,0,json,[10],-fno-exceptions
+p-fsbase-20261011/build-command.json,0,json,[11],-funwind-tables
+p-fsbase-20261011/build-command.json,0,json,[12],-D_GNU_SOURCE
+p-fsbase-20261011/build-command.json,0,json,[13],-D__STDC_CONSTANT_MACROS
+p-fsbase-20261011/build-command.json,0,json,[14],-D__STDC_FORMAT_MACROS
+p-fsbase-20261011/build-command.json,0,json,[15],-D__STDC_LIMIT_MACROS
+p-fsbase-20261011/build-command.json,0,json,[16],-L/usr/lib/llvm-18/lib
+p-fsbase-20261011/build-command.json,0,json,[17],-lLLVM-18
+p-fsbase-20261011/build-command.json,0,json,[18],-std=c++17
+p-fsbase-20261011/baseline-row.json,0,json,compiled,false
+p-fsbase-20261011/baseline-row.json,0,json,compiler_cause,assembly: opcode=RDFSBASE64; memory instruction requires its lowering: RDFSBASE64
+p-fsbase-20261011/baseline-row.json,0,json,compiler_diagnostic,opcode=RDFSBASE64; memory instruction requires its lowering: RDFSBASE64
+p-fsbase-20261011/baseline-row.json,0,json,compiler_message,error: unlowered x86 assembly: opcode=RDFSBASE64; memory instruction requires its lowering: RDFSBASE64 in x86_fsbase_read_task
+p-fsbase-20261011/baseline-row.json,0,json,compiler_stage,assembly-requirements
+p-fsbase-20261011/baseline-row.json,0,json,function,x86_fsbase_read_task
+p-fsbase-20261011/baseline-row.json,0,json,id,740
+p-fsbase-20261011/baseline-row.json,0,json,input_ir_hash,f9d4dfbe70e4c54a2d9e2ae2f37bcdd2b39254dcdd5b4654f903c94899ec0c5b
+p-fsbase-20261011/baseline-row.json,0,json,instructions,null
+p-fsbase-20261011/inputs.json,0,json,parent,174597f271f9740aaba44a7e42e323235997e09f
+p-fsbase-20261011/inputs.json,0,json,kernel,675d31bd142f281315f74a6dde133548b4b98e2c
+p-fsbase-20261011/inputs.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+p-fsbase-20261011/inputs.json,0,json,WK,results/wk-20261011T020934Z
+p-fsbase-20261011/inputs.json,0,json,target,x86_fsbase_read_task
+p-fsbase-20261011:artifact-counts,0,json,regular_files,7
+p-fsbase-20261011:artifact-counts,0,json,member_bytes,1528381
+p-fsbase-20261011:artifact-counts,0,json,extensions..log,3
+p-fsbase-20261011:artifact-counts,0,json,extensions..bc,1
+p-fsbase-20261011:artifact-counts,0,json,extensions..json,3
