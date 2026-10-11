@@ -1,0 +1,381 @@
+member,line_in_preview,record,key,value
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][0],CPUID
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][1],CPUID
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][2],0fa2
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][3],cpuid
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][4],bpf_ebpfos_kop_cpuid
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][5],bpf_ebpfos_x86_cpuid
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][6],"u64(u32,u32,u64*)"
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13].length,7
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][0],CLFLUSH
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][1],CLFLUSH
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][2],0fae3f
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][3],clflush
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][4],bpf_ebpfos_kop_clflush
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][5],bpf_ebpfos_x86_clflush
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][6],u64(u8*)
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14].length,7
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][0],CLFLUSHOPT
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][1],CLFLUSHOPT
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][2],660fae3f
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][3],clflushopt
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][4],bpf_ebpfos_kop_clflushopt
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][5],bpf_ebpfos_x86_clflushopt
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][6],u64(u8*)
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15].length,7
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][0],CLWB
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][1],CLWB
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][2],660fae37
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][3],clwb
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][4],bpf_ebpfos_kop_clwb
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][5],bpf_ebpfos_x86_clwb
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][6],u64(u8*)
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16].length,7
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][0],INVLPG
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][1],INVLPG
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][2],0f013f
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][3],invlpg
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][4],bpf_ebpfos_kop_invlpg
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][5],bpf_ebpfos_x86_invlpg
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][6],u64(u64)
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17].length,7
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][0],PREFETCHT0
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][1],PREFETCHT0
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][2],0f180f
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][3],prefetcht0
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][4],bpf_ebpfos_kop_prefetcht0
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][5],bpf_ebpfos_x86_prefetcht0
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][6],u64(u8*)
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18].length,7
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][0],PREFETCHW
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][1],PREFETCHW
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][2],0f0d0f
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][3],prefetchw
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][4],bpf_ebpfos_kop_prefetchw
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][5],bpf_ebpfos_x86_prefetchw
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][6],u64(u8*)
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/BTF-TYPES.md,3,observation,text,Build and run the C++ LLVM pass with the matching native BTF:
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/BTF-TYPES.md,8,observation,text,-load-pass-plugin=.build/v-btf-types/btf-types.so \
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/BTF-TYPES.md,8,field,load-pass-plugin,.build/v-btf-types/btf-types.so
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/BTF-TYPES.md,25,observation,text,"When its prototype changes, the C++ pass updates both"
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/BTF-TYPES.md,37,observation,text,and ordinary compiled-call type checking. Unsupported signature declaration tags cause
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/BTF-TYPES.md,40,observation,text,"parameter, value and unknown declaration annotations remain unsupported."
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/BTF-TYPES.md,60,observation,text,edges. Unsupported members also invalidate graphs reached through cached
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/BTF-TYPES.md,79,observation,text,"pointer field loads and homogeneous joins, the pass records:"
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/BTF-TYPES.md,102,observation,text,and ambiguous native VARs are skipped. The pass reports `global_storage_roots`.
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/BTF-TYPES.md,141,observation,text,other native declaration annotations remain unsupported. The marker stays
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/BTF-TYPES.md,154,observation,text,no generated non-null `arg:untrusted` contract. The C++ pass follows direct
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/BTF-TYPES.md,157,observation,text,"calls pass NULL for an unused pointer operand, avoiding stock's whole-record"
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/BTF-TYPES.md,164,observation,text,`ebpfos-btf-call-types` pass applies only the call descriptions.
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/BTF-TYPES.md,171,observation,text,verified in its compiled caller context; it still needs complete admission
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/BTF-TYPES.md,172,observation,text,"and a closure test. No native caller entry, argument helper or result channel"
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/BTF-TYPES.md,183,observation,text,[earlier standalone trial](../../experiments/v-verifier/BTF-LLVM-PASS.md).
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/BTF-TYPES.md,186,observation,text,"and tags, a skipped ABI mismatch, and repeated-pass idempotence:"
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/idioms/field-write-table.md,14,observation,text,"`btf_id, offset, size` triples by source function. Before loading, pass named"
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/idioms/field-write-table.md,27,observation,text,and pass it to the loader; stock and older frozen snapshots retain their
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/idioms/field-write-table.md,28,observation,text,recorded interface. Verdict-cache inputs include the authority table.
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/idioms/field-write-table.md,55,observation,text,KVM differential result.
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/idioms/README.md,43,observation,text,Aggregate result-buffer checks retain their stricter structural agreement.
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/idioms/README.md,81,observation,text,on both sides. The fetching exchange remains even if its result dies;
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/idioms/README.md,88,observation,text,"`test_hardware_fences.py --plugin PASS.so --out RESULTS` checks 200,000 host"
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/idioms/README.md,98,observation,text,`btf_type_pass.cpp` uses stock `arg:untrusted` for source void/primitive
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/idioms/README.md,160,observation,text,result is nonwrapping and at most `a`. In the analysis copy combine LLVM known
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/idioms/README.md,172,observation,text,and unsupported/undefined folds supply no extra fact. Executable undef/poison
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/idioms/README.md,177,observation,text,now passes with 32 bytes of backing rather than 64; 16 bytes remain rejected.
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/idioms/README.md,189,observation,text,"unions, integer addresses and wider/function pointer payloads stay unsupported."
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/indirect_calls/README.md,35,observation,text,A fixed local data object can be passed to a private writing helper when its
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/indirect_calls/README.md,40,observation,text,argument copies remain unsupported. This classifies source effects; it adds
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/indirect_calls/README.md,51,observation,text,this summary does not lower an instruction or grant pointer authority.
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/indirect_calls/README.md,157,observation,text,raw-bit result and conservative memory clobber stay intact. Missing or
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/static_calls/README.md,3,observation,text,"`pass.cpp` is an LLVM18 C++ plugin, built with `build.sh OUTPUT.so`."
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/static_calls/README.md,29,observation,text,The `ebpfos.static.calls` list makes the module-assembly pass exclude these
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/static_calls/README.md,68,observation,text,Exact object addresses pass through private actual arguments and defined
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/koperation-data.md,4,observation,text,`p-x86-koperation-data` module pass emits the existing L1 data headers and
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/koperation-data.md,8,observation,text,clang++ -fPIC -shared -O2 tools/componentizer/plan/x86_ir_pass.cpp \
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/koperation-data.md,12,observation,text,opt -load-pass-plugin=results/p.so -passes=p-x86-koperation-data \
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/koperation-data.md,12,field,load-pass-plugin,results/p.so
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/koperation-data.md,12,field,passes,p-x86-koperation-data
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/koperation-data.md,25,observation,text,rejected: the latter reach a separate MC callback whose default implementation
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/koperation-data.md,29,observation,text,"and symbolic data expressions, require source lifting and are rejected here."
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/koperation-data.md,50,observation,text,P can also pass an existing parsed `MCInst` directly to
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/koperation-data.md,54,observation,text,the reviewed ABI. The `Expected<const OpcodeRecipe *>` result is an error for
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/koperation-data.md,57,observation,text,the shared encoder behind this API and the data pass's streamer. Neither API
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/koperation-data.md,67,observation,text,"The result is an error for unresolved fixups, null for an unreviewed encoding,"
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/koperation-data.md,141,observation,text,discovered optional operations. The C++ pass continues to emit the same
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/koperation-data.md,146,observation,text,"pass, discover matching-image IDs from its manifest, then run the C++"
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/koperation-data.md,158,observation,text,"Unified builds with `lowering.lifter` also invoke the C++ data pass once,"
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/koperation-data.md,161,observation,text,that directory. A failed data pass stops preparation with its raw diagnostic.
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/koperation-data.md,178,observation,text,execution unmeasured in its host summary.
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/README.md,3,observation,text,`inventory_pass.cpp` runs in Kbuild beside E2's `ir_pass.cpp`. It emits typed
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/README.md,23,observation,text,pass in the build. This is an inventory of statically discoverable table-backed
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/README.md,39,observation,text,bounded type result and provider. Per-call rows are in raw
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/README.md,44,observation,text,to constant-offset struct stores. Pass that report as `--table-flow-report`
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/README.md,53,observation,text,`caller_result_uses`; a store into caller memory stops the trace.
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/README.md,60,observation,text,result; the callee's stored value and path conditions remain unresolved.
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/README.md,69,observation,text,sh tools/ownership/build-ir-pass.sh results/p-planner-20261001/ownership-current.so
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/README.md,92,observation,text,pass the exact `vmlinux` used for the in-Kbuild records:
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/README.md,105,observation,text,were tried in KVM. None reached the verifier or a takeover: 23 fail external
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/README.md,110,observation,text,Round 4 reuses M2's `ebpfos-arena-abi` LLVM pass after retargeting and links
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/README.md,114,observation,text,`p-x86-aggregate-imports` pass also converts by-value aggregate arguments
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/README.md,120,observation,text,"one at missing program type, and one at no program. The full M2 pass alone"
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/README.md,136,observation,text,the Linux error code. The pass removes the paired x86 `rsp` read/write
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/README.md,146,observation,text,result slot to zero for the fault path and removes only the paired x86 `rsp`
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/README.md,161,observation,text,"pass was removed. Of the 30 current call-ABI stops, a diagnostic grouping"
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/README.md,167,observation,text,Round 9 applies U's committed `u-bound-imports` pass after M2's arena ABI
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/plan/README.md,168,observation,text,"pass, using U's generated `pairs.tsv`. The pass renames only bound `fget`"
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,rows,6
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,columns.length,1
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,columns[0],column_1
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,malformed_rows,0
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,header_recognized,false
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,preface.length,0
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,schema_known,false
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,schema_source,unknown
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,outcomes.length,0
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows.length,6
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[0].length,1
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[0][0],"# Owned array cardinality is a semantic ownership fact, not encoded in BTF."
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[1].length,1
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[1][0],# owner_type pointer_field scalar_count_field
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[2].length,1
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[2][0],pipe_inode_info bufs ring_size
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[3].length,1
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[3][0],"# BTF calls private an integer, but pipe_buf_operations can use it as an"
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[4].length,1
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[4][0],# opaque pointer. Only the zero-valued anonymous-buffer case is portable.
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[5].length,1
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/rules.tsv,0,json,small_rows[5][0],zero pipe_buffer private
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/README.md,3,observation,text,`version_pass.cpp` reads old/new BTF through libbpf and emits
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/README.md,6,observation,text,reorders need no added field; unchanged layouts and unsupported field changes
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/README.md,58,observation,text,"restrictions on undeclared deletion, unsupported types and bitfields remain"
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/README.md,61,observation,text,Build with `build-version-pass.sh OUTPUT`. Test with
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/README.md,62,observation,text,`python3 test_version_pass.py OUTPUT`. Native execution in this test is a
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/README.md,64,observation,text,compiled to eBPF and admitted with its complete runtime closure.
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/README.md,78,observation,text,The M2 [migration prerequisite](../../../docs/idioms/component-switching.md#admitted-migration-prerequisite-2026-10-07)
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/README.md,108,observation,text,"retained values (160 valid, 224 invalid). The report independently checks all"
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/README.md,117,observation,text,callers pass canonical stock admission; separate four-vCPU native/eBPF guests
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/README.md,118,observation,text,"match 768 cases per caller, including complete post-states and invalid requests."
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/README.md,142,observation,text,"reverse projections,224 invalid extent/null/overlap requests and80"
+sc-core-field-prerequisites-20261011/compiler/tools/componentizer/migrate/README.md,158,observation,text,invalid requests with unchanged target. The report independently reconstructs
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,.length,12
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[0].kind,WK_compiled_closures_blocked
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[0].function,__ebpfos_bound_apic_call_read
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[0].count,10601
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[0].detail,unavailable body or binding
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[1].kind,WK_compiled_closures_blocked
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[1].function,__ebpfos_bound_apic_call_write
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[1].count,10600
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[1].detail,unavailable body or binding
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[2].kind,WK_compiled_closures_blocked
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[2].function,ktime_get_with_offset
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[2].count,10597
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[2].detail,not compiled
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[3].kind,WK_headline
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[3].function,compiled
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[3].count,15578
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[3].detail,wk-20261011T020934Z; originals
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[4].kind,WK_headline
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[4].function,admitted
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[4].count,2545
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[4].detail,wk-20261011T020934Z; originals
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[5].kind,WK_headline
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[5].function,closure_complete
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[5].count,2398
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[5].detail,wk-20261011T020934Z; originals
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[6].kind,WK_headline
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[6].function,denominator
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[6].count,20965
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[6].detail,wk-20261011T020934Z; originals
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[7].kind,static_target_set
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[7].function,__SCK__apic_call_read
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[7].count,2
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[7].detail,unassociated_update_sites;unattributed_memory_writes;nullable=True
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[8].kind,static_target_set
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[8].function,__SCK__apic_call_write
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[8].count,2
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[8].detail,unassociated_update_sites;unattributed_memory_writes;nullable=True
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[9].kind,field_target_set
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[9].function,struct clocksource.read
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[9].count,5
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[9].detail,unattributed_memory_writes
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[10].kind,unassociated_updates
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[10].function,whole_image
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[10].count,8
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[10].detail,reused WK discovery
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[11].kind,unattributed_writes
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[11].function,whole_image
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[11].count,20272
+sc-core-field-prerequisites-20261011/wk-extract.json,0,json,[11].detail,reused WK discovery
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,.length,3
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].admitted,false
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].blocking_callees.length,2411
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].blocking_dependencies.length,2411
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].closure_blocker,uncompiled_callee
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].closure_complete,false
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].compiled,true
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].compiler_message,
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].compiler_stage,compiled
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].dependency_status,dependency not compiled
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].errno,2
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].failed_subprogram,null
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].function,MP_bus_info
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].global_functions,0
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].global_root_verified,false
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].id,1981
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].idiom_candidates.length,2
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].idiom_candidates[0],native_effect:may_write
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].idiom_candidates[1],native_effect:read_only
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].input_ir_hash,ecd819ea9f5b329b3cf88b1690680a44225141adc02bbc846166e474cf62a06d
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].instructions,142
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].load_instructions,0
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].load_verification,libbpf_failure
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].load_verifier_class,unresolved_symbol
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].load_verifier_instruction,null
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].load_verifier_message,libbpf: failed to find BTF for extern '_printk': -2
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].own_body_admitted,false
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].own_body_verdict,not_checked
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].rc,-2
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].shared_state_external,true
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].stage,open
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].stock_verifier_attempted,false
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].subprogram_verdicts.length,0
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].unresolved_compiled_callees.length,1
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].unresolved_compiled_callees[0],_printk
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].unresolved_load_symbols.length,1
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].unresolved_load_symbols[0],_printk
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].verdict_cache_key,da93866160301e2b751793a4ae7aae7aa914d5876ea25bfa3174815c433fb991
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].verification,libbpf_failure
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].verifier_class,unresolved_symbol
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].verifier_instruction,null
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[0].verifier_message,libbpf: failed to find BTF for extern '_printk': -2
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].admitted,false
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].blocking_callees.length,2411
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].blocking_dependencies.length,2411
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].closure_blocker,uncompiled_callee
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].closure_complete,false
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].compiled,true
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].compiler_message,
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].compiler_stage,compiled
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].dependency_status,dependency not compiled
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].errno,2
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].failed_subprogram,null
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].function,MP_ioapic_info
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].global_functions,0
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].global_root_verified,false
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].id,1984
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].idiom_candidates.length,5
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].idiom_candidates[0],native_effect:lock_acquire
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].idiom_candidates[1],native_effect:lock_interrupt_state
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].idiom_candidates[2],native_effect:lock_release
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].idiom_candidates[3],native_effect:may_write
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].idiom_candidates[4],native_effect:unknown
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].input_ir_hash,de271fb4066a581fc37b2f896aa4ce68a74f92ef4840a73ff6bb848f9ce42112
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].instructions,40
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].load_instructions,0
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].load_verification,libbpf_failure
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].load_verifier_class,unresolved_symbol
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].load_verifier_instruction,null
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].load_verifier_message,libbpf: failed to find BTF for extern 'mp_register_ioapic' [13] section: -2
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].own_body_admitted,false
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].own_body_verdict,not_checked
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].rc,-2
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].shared_state_external,true
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].stage,open
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].stock_verifier_attempted,false
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].subprogram_verdicts.length,0
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].unresolved_compiled_callees.length,0
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].unresolved_load_symbols.length,1
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].unresolved_load_symbols[0],mp_register_ioapic
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].verdict_cache_key,da2fbd92d1809cf5539b1e10ade69e140ff2f188669900a40dfab6e2fc6815ae
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].verification,libbpf_failure
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].verifier_class,unresolved_symbol
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].verifier_instruction,null
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[1].verifier_message,libbpf: failed to find BTF for extern 'mp_register_ioapic' [13] section: -2
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].admitted,false
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].blocking_callees.length,2411
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].blocking_dependencies.length,2411
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].closure_blocker,uncompiled_callee
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].closure_complete,false
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].compiled,true
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].compiler_message,
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].compiler_stage,compiled
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].dependency_status,dependency not compiled
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].errno,2
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].failed_subprogram,null
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].function,IO_APIC_get_PCI_irq_vector
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].global_functions,0
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].global_root_verified,false
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].id,2180
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].idiom_candidates.length,1
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].idiom_candidates[0],native_effect:may_write
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].input_ir_hash,4a8f5596dee0a7a49819e4662fb27f399d6e06f7e17d4a9e77ff8827cdb6186f
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].instructions,177
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].load_instructions,0
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].load_verification,libbpf_failure
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].load_verifier_class,unresolved_symbol
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].load_verifier_instruction,null
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].load_verifier_message,libbpf: failed to find BTF for extern '_printk': -2
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].own_body_admitted,false
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].own_body_verdict,not_checked
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].rc,-2
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].shared_state_external,true
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].stage,open
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].stock_verifier_attempted,false
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].subprogram_verdicts.length,0
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].unresolved_compiled_callees.length,1
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].unresolved_compiled_callees[0],_printk
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].unresolved_load_symbols.length,1
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].unresolved_load_symbols[0],_printk
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].verdict_cache_key,88facc8f15dcfafa7a8a13ff88e21a580069d4d7a900bbc9d6bd21198f042537
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].verification,libbpf_failure
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].verifier_class,unresolved_symbol
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].verifier_instruction,null
+sc-core-field-prerequisites-20261011/selected-rows.json,0,json,[2].verifier_message,libbpf: failed to find BTF for extern '_printk': -2
+sc-core-field-prerequisites-20261011/manifest.csv,0,json,rows,953
+sc-core-field-prerequisites-20261011/manifest.csv,0,json,columns.length,3
+sc-core-field-prerequisites-20261011/manifest.csv,0,json,columns[0],path
+sc-core-field-prerequisites-20261011/manifest.csv,0,json,columns[1],bytes
+sc-core-field-prerequisites-20261011/manifest.csv,0,json,columns[2],sha256
+sc-core-field-prerequisites-20261011/manifest.csv,0,json,malformed_rows,0
+sc-core-field-prerequisites-20261011/manifest.csv,0,json,header_recognized,true
+sc-core-field-prerequisites-20261011/manifest.csv,0,json,preface.length,0
+sc-core-field-prerequisites-20261011/manifest.csv,0,json,schema_known,true
+sc-core-field-prerequisites-20261011/manifest.csv,0,json,schema_source,named header
+sc-core-field-prerequisites-20261011/manifest.csv,0,json,outcomes.length,0
+sc-core-field-prerequisites-20261011/manifest.csv,0,json,numeric.bytes.count,953
+sc-core-field-prerequisites-20261011/manifest.csv,0,json,numeric.bytes.min,0.0
+sc-core-field-prerequisites-20261011/manifest.csv,0,json,numeric.bytes.max,5013576.0
+sc-core-field-prerequisites-20261011/manifest.csv,0,json,numeric.bytes.sum,39400273.0
+sc-core-field-prerequisites-20261011/manifest.csv,0,json,small_rows.length,953
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,regular_files,954
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,member_bytes,39520822
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..cpp,132
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..ll,28
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..json,8
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..csv,3
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..log,8
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..py,308
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..pyc,3
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..pid,1
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..status,2
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..md,13
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..txt,3
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions.[no suffix],7
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..h,176
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..sh,17
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..c,111
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..tsv,5
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..lds,1
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..S,18
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..1,1
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..d,3
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..map,1
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..cmd,50
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..o,50
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..so,1
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..template,1
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..0,1
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..pc,1
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,extensions..a,1
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,50
+sc-core-field-prerequisites-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,1

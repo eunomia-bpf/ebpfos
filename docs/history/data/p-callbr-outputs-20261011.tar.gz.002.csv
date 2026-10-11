@@ -1,0 +1,1646 @@
+member,line_in_preview,record,key,value
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[34].diagnostic_breakdown[0].message,At subprogram exit the register R0 is not a scalar value (map_value)
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[34].diagnostic_breakdown[0].functions,13
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].cause,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].functions,12
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].examples.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].examples[0],__free_rcu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].examples[1],__genradix_free
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].examples[2],bpf_async_irq_worker
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown.length,11
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[0].idioms.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[0].idioms[0],interrupt_state
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[0].idioms[1],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[0].idioms[2],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[1].idioms.length,9
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[1].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[1].idioms[1],list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[1].idioms[2],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[1].idioms[3],native_effect:lock_acquire
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[1].idioms[4],native_effect:lock_interrupt_state
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[1].idioms[5],native_effect:lock_release
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[1].idioms[6],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[1].idioms[7],native_effect:rcu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[1].idioms[8],per_cpu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[2].idioms.length,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[2].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[2].idioms[1],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[2].idioms[2],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[2].idioms[3],pointer_traversal_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[2].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[3].idioms.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[3].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[3].idioms[1],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[3].idioms[2],native_effect:reference_count
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[3].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[4].idioms.length,8
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[4].idioms[0],container_of_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[4].idioms[1],free
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[4].idioms[2],kernel_global_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[4].idioms[3],list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[4].idioms[4],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[4].idioms[5],native_effect:free
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[4].idioms[6],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[4].idioms[7],per_cpu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[4].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[5].idioms.length,5
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[5].idioms[0],container_of_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[5].idioms[1],list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[5].idioms[2],native_effect:free
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[5].idioms[3],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[5].idioms[4],native_effect:unknown
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[5].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[6].idioms.length,5
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[6].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[6].idioms[1],list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[6].idioms[2],native_effect:free
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[6].idioms[3],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[6].idioms[4],native_effect:unknown
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[6].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[7].idioms.length,5
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[7].idioms[0],free
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[7].idioms[1],list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[7].idioms[2],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[7].idioms[3],native_effect:free
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[7].idioms[4],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[7].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[8].idioms.length,7
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[8].idioms[0],free
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[8].idioms[1],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[8].idioms[2],list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[8].idioms[3],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[8].idioms[4],native_effect:free
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[8].idioms[5],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[8].idioms[6],pointer_traversal_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[8].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[9].idioms.length,7
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[9].idioms[0],container_of_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[9].idioms[1],free
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[9].idioms[2],list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[9].idioms[3],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[9].idioms[4],native_effect:free
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[9].idioms[5],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[9].idioms[6],native_effect:reference_count
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[9].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[10].idioms.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[10].idioms[0],native_effect:free
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[10].idioms[1],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[10].idioms[2],tagged_pointer_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].idiom_breakdown[10].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].diagnostic_breakdown[0].message,opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[35].diagnostic_breakdown[0].functions,12
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].cause,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].functions,11
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].examples.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].examples[0],__add_hash_entry
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].examples[1],cp_dst_to_slots
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].examples[2],cpudl_heapify
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown.length,9
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[0].idioms.length,5
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[0].idioms[0],container_of_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[0].idioms[1],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[0].idioms[2],list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[0].idioms[3],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[0].idioms[4],pointer_traversal_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[1].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[1].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[1].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[2].idioms.length,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[2].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[2].idioms[1],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[2].idioms[2],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[2].idioms[3],pointer_traversal_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[2].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[3].idioms.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[3].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[3].idioms[1],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[3].idioms[2],pointer_traversal_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[3].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[4].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[4].idioms[0],tagged_pointer_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[4].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[5].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[5].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[5].idioms[1],list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[5].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[6].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[6].idioms[0],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[6].idioms[1],pointer_traversal_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[6].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[7].idioms.length,5
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[7].idioms[0],container_of_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[7].idioms[1],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[7].idioms[2],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[7].idioms[3],pointer_traversal_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[7].idioms[4],tagged_pointer_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[7].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[8].idioms.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[8].idioms[0],container_of_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[8].idioms[1],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[8].idioms[2],list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].idiom_breakdown[8].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].diagnostic_breakdown.length,6
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].diagnostic_breakdown[0].message,"R5 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].diagnostic_breakdown[0].functions,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].diagnostic_breakdown[1].message,"R4 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].diagnostic_breakdown[1].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].diagnostic_breakdown[2].message,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].diagnostic_breakdown[2].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].diagnostic_breakdown[3].message,"R0 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].diagnostic_breakdown[3].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].diagnostic_breakdown[4].message,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].diagnostic_breakdown[4].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].diagnostic_breakdown[5].message,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[36].diagnostic_breakdown[5].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[37].cause,"offset_bounds: # unbounded memory access, make sure to bounds check any such access"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[37].functions,9
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[37].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[37].examples.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[37].examples[0],__bitmap_and
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[37].examples[1],__bitmap_andnot
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[37].examples[2],__bitmap_complement
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[37].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[37].idiom_breakdown[0].idioms.length,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[37].idiom_breakdown[0].functions,9
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[37].diagnostic_breakdown.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[37].diagnostic_breakdown[0].message,"R1 unbounded memory access, make sure to bounds check any such access"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[37].diagnostic_breakdown[0].functions,8
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[37].diagnostic_breakdown[1].message,"R3 unbounded memory access, make sure to bounds check any such access"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[37].diagnostic_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].cause,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].functions,8
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].examples.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].examples[0],__x64_sys_getgroups
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].examples[1],__x64_sys_mount
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].examples[2],__x64_sys_setgroups
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown.length,8
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[0].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[0].idioms[0],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[1].idioms.length,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[1].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[1].idioms[1],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[1].idioms[2],per_cpu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[1].idioms[3],tagged_pointer_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[2].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[2].idioms[0],per_cpu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[2].idioms[1],tagged_pointer_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[2].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[3].idioms.length,11
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[3].idioms[0],free
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[3].idioms[1],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[3].idioms[2],list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[3].idioms[3],native_effect:allocation
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[3].idioms[4],native_effect:free
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[3].idioms[5],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[3].idioms[6],native_effect:reference_count
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[3].idioms[7],native_effect:unknown
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[3].idioms[8],per_cpu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[3].idioms[9],reference_count
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[3].idioms[10],tagged_pointer_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[3].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[4].idioms.length,21
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[4].idioms[0],container_of_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[4].idioms[1],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[4].idioms[2],list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[4].idioms[3],lock_acquire
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[4].idioms[4],lock_interrupt_state
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[4].idioms[5],lock_release
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[4].idioms[6],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[4].idioms[7],native_effect:free
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[4].idioms[8],native_effect:interrupt_state
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[4].idioms[9],native_effect:list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[4].idioms[10],native_effect:lock_acquire
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[4].idioms[11],native_effect:lock_interrupt_state
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[4].idioms[12],native_effect:lock_release
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[4].idioms[13],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[4].idioms[14],native_effect:rcu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[4].idioms[15],native_effect:reference_count
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[4].idioms[16],native_effect:user_copy
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[4].idioms[17],per_cpu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[4].idioms[18],pointer_traversal_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[4].idioms[19],tagged_pointer_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[4].idioms[20],user_copy_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[4].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[5].idioms.length,10
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[5].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[5].idioms[1],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[5].idioms[2],native_effect:free
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[5].idioms[3],native_effect:lock_release
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[5].idioms[4],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[5].idioms[5],native_effect:reference_count
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[5].idioms[6],native_effect:user_copy
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[5].idioms[7],per_cpu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[5].idioms[8],tagged_pointer_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[5].idioms[9],user_copy
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[5].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[6].idioms.length,8
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[6].idioms[0],allocation
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[6].idioms[1],free
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[6].idioms[2],native_effect:allocation
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[6].idioms[3],native_effect:free
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[6].idioms[4],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[6].idioms[5],native_effect:user_copy
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[6].idioms[6],tagged_pointer_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[6].idioms[7],user_copy
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[6].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[7].idioms.length,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[7].idioms[0],kernel_global_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[7].idioms[1],native_effect:lock_acquire
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[7].idioms[2],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[7].idioms[3],tagged_pointer_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].idiom_breakdown[7].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].diagnostic_breakdown[0].message,opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[38].diagnostic_breakdown[0].functions,8
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].cause,other: # cannot write into rdonly_untrusted_mem
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].functions,8
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].examples.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].examples[0],__bpf_dynptr_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].examples[1],__kfifo_dma_in_finish_r
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].examples[2],__kfifo_in
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].idiom_breakdown.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].idiom_breakdown[0].idioms.length,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].idiom_breakdown[0].functions,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].idiom_breakdown[1].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].idiom_breakdown[1].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].idiom_breakdown[1].functions,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].idiom_breakdown[2].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].idiom_breakdown[2].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].idiom_breakdown[2].idioms[1],native_effect:read_only
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].idiom_breakdown[2].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].diagnostic_breakdown.length,6
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].diagnostic_breakdown[0].message,R1 cannot write into rdonly_untrusted_mem
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].diagnostic_breakdown[0].functions,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].diagnostic_breakdown[1].message,R3 cannot write into rdonly_untrusted_mem
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].diagnostic_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].diagnostic_breakdown[2].message,R5 cannot write into rdonly_untrusted_mem
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].diagnostic_breakdown[2].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].diagnostic_breakdown[3].message,R6 cannot write into rdonly_untrusted_mem
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].diagnostic_breakdown[3].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].diagnostic_breakdown[4].message,R2 cannot write into rdonly_untrusted_mem
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].diagnostic_breakdown[4].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].diagnostic_breakdown[5].message,R8 cannot write into rdonly_untrusted_mem
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[39].diagnostic_breakdown[5].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].cause,assembly: opcode=MOV32rs; effect instruction requires its lowering: MOV32rs
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].functions,7
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].examples.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].examples[0],__static_call_transform
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].examples[1],do_sync_core
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].examples[2],ftrace_modify_code_direct
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].idiom_breakdown.length,5
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].idiom_breakdown[0].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].idiom_breakdown[0].idioms[0],interrupt_state
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].idiom_breakdown[0].idioms[1],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].idiom_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].idiom_breakdown[1].idioms.length,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].idiom_breakdown[1].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].idiom_breakdown[2].idioms.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].idiom_breakdown[2].idioms[0],interrupt_state
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].idiom_breakdown[2].idioms[1],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].idiom_breakdown[2].idioms[2],user_copy_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].idiom_breakdown[2].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].idiom_breakdown[3].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].idiom_breakdown[3].idioms[0],interrupt_state
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].idiom_breakdown[3].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].idiom_breakdown[4].idioms.length,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].idiom_breakdown[4].idioms[0],interrupt_state
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].idiom_breakdown[4].idioms[1],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].idiom_breakdown[4].idioms[2],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].idiom_breakdown[4].idioms[3],native_effect:read_only
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].idiom_breakdown[4].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].diagnostic_breakdown[0].message,opcode=MOV32rs; effect instruction requires its lowering: MOV32rs
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[40].diagnostic_breakdown[0].functions,7
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[41].cause,codegen: unsupported LLVM opcode
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[41].functions,7
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[41].owner,U
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[41].examples.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[41].examples[0],bpf_ebpfos_effect_atomic_and8
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[41].examples[1],bpf_ebpfos_effect_atomic_cmpxchg8
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[41].examples[2],bpf_ebpfos_effect_atomic_fetch_add16
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[41].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[41].idiom_breakdown[0].idioms.length,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[41].idiom_breakdown[0].functions,7
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[41].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[41].diagnostic_breakdown[0].message,Cannot select
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[41].diagnostic_breakdown[0].functions,7
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].cause,"memory_bounds: invalid access to map value, value_size=# off=# size=#"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].functions,7
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].examples.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].examples[0],acpi_get_entry_length
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].examples[1],hash_cands
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].examples[2],kmalloc_size_roundup
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].idiom_breakdown.length,5
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].idiom_breakdown[0].idioms.length,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].idiom_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].idiom_breakdown[1].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].idiom_breakdown[1].idioms[0],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].idiom_breakdown[1].idioms[1],pointer_traversal_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].idiom_breakdown[1].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].idiom_breakdown[2].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].idiom_breakdown[2].idioms[0],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].idiom_breakdown[2].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].idiom_breakdown[3].idioms.length,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].idiom_breakdown[3].idioms[0],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].idiom_breakdown[3].idioms[1],native_effect:read_only
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].idiom_breakdown[3].idioms[2],per_cpu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].idiom_breakdown[3].idioms[3],pointer_traversal_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].idiom_breakdown[3].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].idiom_breakdown[4].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].idiom_breakdown[4].idioms[0],allocation
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].idiom_breakdown[4].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].diagnostic_breakdown.length,6
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].diagnostic_breakdown[0].message,"invalid access to map value, value_size=12 off=0 size=16"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].diagnostic_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].diagnostic_breakdown[1].message,"invalid access to map value, value_size=1096 off=8992 size=8"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].diagnostic_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].diagnostic_breakdown[2].message,"invalid access to map value, value_size=4740 off=5008 size=8"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].diagnostic_breakdown[2].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].diagnostic_breakdown[3].message,"invalid access to map value, value_size=4696 off=5000 size=8"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].diagnostic_breakdown[3].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].diagnostic_breakdown[4].message,"invalid access to map value, value_size=120 off=2040 size=8"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].diagnostic_breakdown[4].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].diagnostic_breakdown[5].message,"invalid access to map value, value_size=5288 off=6088 size=8"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[42].diagnostic_breakdown[5].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].cause,"memory_bounds: invalid access to memory, mem_size=# off=# size=#"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].functions,7
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].examples.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].examples[0],acpi_ut_strlwr
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].examples[1],acpi_ut_strupr
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].examples[2],btf_check_and_fixup_fields
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].idiom_breakdown.length,5
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].idiom_breakdown[0].idioms.length,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].idiom_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].idiom_breakdown[1].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].idiom_breakdown[1].idioms[0],kernel_global_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].idiom_breakdown[1].idioms[1],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].idiom_breakdown[1].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].idiom_breakdown[2].idioms.length,5
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].idiom_breakdown[2].idioms[0],container_of_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].idiom_breakdown[2].idioms[1],list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].idiom_breakdown[2].idioms[2],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].idiom_breakdown[2].idioms[3],pointer_traversal_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].idiom_breakdown[2].idioms[4],reference_count
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].idiom_breakdown[2].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].idiom_breakdown[3].idioms.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].idiom_breakdown[3].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].idiom_breakdown[3].idioms[1],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].idiom_breakdown[3].idioms[2],pointer_traversal_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].idiom_breakdown[3].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].idiom_breakdown[4].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].idiom_breakdown[4].idioms[0],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].idiom_breakdown[4].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].diagnostic_breakdown.length,5
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].diagnostic_breakdown[0].message,"invalid access to memory, mem_size=1 off=1 size=1"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].diagnostic_breakdown[0].functions,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].diagnostic_breakdown[1].message,"invalid access to memory, mem_size=8 off=16 size=4"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].diagnostic_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].diagnostic_breakdown[2].message,"invalid access to memory, mem_size=32 off=40 size=4"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].diagnostic_breakdown[2].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].diagnostic_breakdown[3].message,"invalid access to memory, mem_size=32 off=200 size=8"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].diagnostic_breakdown[3].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].diagnostic_breakdown[4].message,"invalid access to memory, mem_size=1 off=0 size=8"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[43].diagnostic_breakdown[4].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].cause,"memory_bounds: invalid access to map value, value_size=# off=# size=-#"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].functions,6
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].examples.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].examples[0],acpi_ut_check_and_repair_ascii
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].examples[1],bpf_jit_fill_hole_with_zero
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].examples[2],bpf_struct_ops_map_sys_lookup_elem
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].idiom_breakdown.length,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].idiom_breakdown[0].idioms.length,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].idiom_breakdown[0].functions,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].idiom_breakdown[1].idioms.length,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].idiom_breakdown[1].idioms[0],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].idiom_breakdown[1].idioms[1],native_effect:read_only
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].idiom_breakdown[1].idioms[2],pointer_traversal_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].idiom_breakdown[1].idioms[3],tagged_pointer_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].idiom_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].idiom_breakdown[2].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].idiom_breakdown[2].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].idiom_breakdown[2].idioms[1],reference_count
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].idiom_breakdown[2].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].idiom_breakdown[3].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].idiom_breakdown[3].idioms[0],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].idiom_breakdown[3].idioms[1],native_effect:unknown
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].idiom_breakdown[3].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].diagnostic_breakdown.length,5
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].diagnostic_breakdown[0].message,"invalid access to map value, value_size=4 off=0 size=-1"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].diagnostic_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].diagnostic_breakdown[1].message,"invalid access to map value, value_size=329 off=328 size=-1"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].diagnostic_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].diagnostic_breakdown[2].message,"invalid access to map value, value_size=328 off=320 size=-1"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].diagnostic_breakdown[2].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].diagnostic_breakdown[3].message,"invalid access to map value, value_size=16 off=0 size=-1"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].diagnostic_breakdown[3].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].diagnostic_breakdown[4].message,"invalid access to map value, value_size=348 off=336 size=-1"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[44].diagnostic_breakdown[4].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].cause,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].functions,6
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].examples.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].examples[0],add_range
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].examples[1],find_entry
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].examples[2],pagemap_scan_output
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown.length,5
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown[0].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown[0].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown[1].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown[1].idioms[0],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown[1].idioms[1],per_cpu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown[2].idioms.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown[2].idioms[0],list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown[2].idioms[1],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown[2].idioms[2],per_cpu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown[2].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown[3].idioms.length,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown[3].idioms[0],list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown[3].idioms[1],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown[3].idioms[2],native_effect:read_only
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown[3].idioms[3],pointer_traversal_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown[3].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown[4].idioms.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown[4].idioms[0],list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown[4].idioms[1],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown[4].idioms[2],native_effect:unknown
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].idiom_breakdown[4].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].diagnostic_breakdown[0].message,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[45].diagnostic_breakdown[0].functions,6
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].cause,pointer_provenance: # #-bit pointer arithmetic prohibited
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].functions,6
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].examples.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].examples[0],__genradix_iter_peek_prev
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].examples[1],mas_next_node
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].examples[2],mas_next_slot
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].idiom_breakdown.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].idiom_breakdown[0].idioms.length,5
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].idiom_breakdown[0].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].idiom_breakdown[0].idioms[1],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].idiom_breakdown[0].idioms[2],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].idiom_breakdown[0].idioms[3],pointer_traversal_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].idiom_breakdown[0].idioms[4],tagged_pointer_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].idiom_breakdown[0].functions,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].idiom_breakdown[1].idioms.length,6
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].idiom_breakdown[1].idioms[0],container_of_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].idiom_breakdown[1].idioms[1],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].idiom_breakdown[1].idioms[2],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].idiom_breakdown[1].idioms[3],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].idiom_breakdown[1].idioms[4],pointer_traversal_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].idiom_breakdown[1].idioms[5],tagged_pointer_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].idiom_breakdown[1].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].idiom_breakdown[2].idioms.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].idiom_breakdown[2].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].idiom_breakdown[2].idioms[1],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].idiom_breakdown[2].idioms[2],tagged_pointer_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].idiom_breakdown[2].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].diagnostic_breakdown.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].diagnostic_breakdown[0].message,R1 32-bit pointer arithmetic prohibited
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].diagnostic_breakdown[0].functions,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].diagnostic_breakdown[1].message,R3 32-bit pointer arithmetic prohibited
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].diagnostic_breakdown[1].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].diagnostic_breakdown[2].message,R6 32-bit pointer arithmetic prohibited
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[46].diagnostic_breakdown[2].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].cause,assembly: opcode=LIDT64m; effect instruction requires its lowering: LIDT64m
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].functions,5
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].examples.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].examples[0],idt_invalidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].examples[1],idt_setup_early_handler
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].examples[2],idt_setup_early_traps
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].idiom_breakdown.length,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].idiom_breakdown[0].idioms.length,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].idiom_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].idiom_breakdown[1].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].idiom_breakdown[1].idioms[0],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].idiom_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].idiom_breakdown[2].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].idiom_breakdown[2].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].idiom_breakdown[2].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].idiom_breakdown[3].idioms.length,8
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].idiom_breakdown[3].idioms[0],kernel_global_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].idiom_breakdown[3].idioms[1],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].idiom_breakdown[3].idioms[2],native_effect:interrupt_state
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].idiom_breakdown[3].idioms[3],native_effect:lock_acquire
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].idiom_breakdown[3].idioms[4],native_effect:lock_release
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].idiom_breakdown[3].idioms[5],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].idiom_breakdown[3].idioms[6],native_effect:no_memory
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].idiom_breakdown[3].idioms[7],native_effect:unknown
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].idiom_breakdown[3].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].diagnostic_breakdown[0].message,opcode=LIDT64m; effect instruction requires its lowering: LIDT64m
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[47].diagnostic_breakdown[0].functions,5
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].cause,assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].functions,5
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].examples.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].examples[0],__early_make_pgtable
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].examples[1],cache_disable
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].examples[2],native_write_cr0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].idiom_breakdown.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].idiom_breakdown[0].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].idiom_breakdown[0].idioms[0],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].idiom_breakdown[0].functions,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].idiom_breakdown[1].idioms.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].idiom_breakdown[1].idioms[0],kernel_global_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].idiom_breakdown[1].idioms[1],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].idiom_breakdown[1].idioms[2],tagged_pointer_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].idiom_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].idiom_breakdown[2].idioms.length,6
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].idiom_breakdown[2].idioms[0],kernel_global_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].idiom_breakdown[2].idioms[1],lock_acquire
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].idiom_breakdown[2].idioms[2],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].idiom_breakdown[2].idioms[3],native_effect:lock_acquire
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].idiom_breakdown[2].idioms[4],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].idiom_breakdown[2].idioms[5],per_cpu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].idiom_breakdown[2].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].diagnostic_breakdown[0].message,opcode=MOV64cr; effect instruction requires its lowering: MOV64cr
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[48].diagnostic_breakdown[0].functions,5
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].cause,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].functions,5
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].examples.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].examples[0],acpi_idle_play_dead
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].examples[1],acpi_safe_halt
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].examples[2],default_idle
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].idiom_breakdown.length,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].idiom_breakdown[0].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].idiom_breakdown[0].idioms[0],interrupt_state
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].idiom_breakdown[0].idioms[1],per_cpu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].idiom_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].idiom_breakdown[1].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].idiom_breakdown[1].idioms[0],interrupt_state
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].idiom_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].idiom_breakdown[2].idioms.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].idiom_breakdown[2].idioms[0],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].idiom_breakdown[2].idioms[1],native_effect:interrupt_state
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].idiom_breakdown[2].idioms[2],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].idiom_breakdown[2].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].idiom_breakdown[3].idioms.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].idiom_breakdown[3].idioms[0],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].idiom_breakdown[3].idioms[1],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].idiom_breakdown[3].idioms[2],per_cpu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].idiom_breakdown[3].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].diagnostic_breakdown[0].message,opcode=VERWm; memory instruction requires its lowering: VERWm
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[49].diagnostic_breakdown[0].functions,5
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].cause,offset_bounds: math between mem pointer and register with unbounded min value is not allowed
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].functions,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].examples.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].examples[0],__bpf_strtoull
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].examples[1],folio_add_pin
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].examples[2],node_tag_clear
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].idiom_breakdown.length,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].idiom_breakdown[0].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].idiom_breakdown[0].idioms[0],tagged_pointer_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].idiom_breakdown[1].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].idiom_breakdown[1].idioms[0],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].idiom_breakdown[1].idioms[1],tagged_pointer_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].idiom_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].idiom_breakdown[2].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].idiom_breakdown[2].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].idiom_breakdown[2].idioms[1],reference_count
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].idiom_breakdown[2].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].idiom_breakdown[3].idioms.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].idiom_breakdown[3].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].idiom_breakdown[3].idioms[1],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].idiom_breakdown[3].idioms[2],pointer_traversal_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].idiom_breakdown[3].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].diagnostic_breakdown[0].message,math between mem pointer and register with unbounded min value is not allowed
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[50].diagnostic_breakdown[0].functions,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[51].cause,assembly: opcode=LGDT64m; effect instruction requires its lowering: LGDT64m
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[51].functions,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[51].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[51].examples.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[51].examples[0],load_direct_gdt
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[51].examples[1],load_fixmap_gdt
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[51].examples[2],switch_gdt_and_percpu_base
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[51].idiom_breakdown.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[51].idiom_breakdown[0].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[51].idiom_breakdown[0].idioms[0],native_effect:read_only
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[51].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[51].idiom_breakdown[1].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[51].idiom_breakdown[1].idioms[0],per_cpu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[51].idiom_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[51].idiom_breakdown[2].idioms.length,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[51].idiom_breakdown[2].idioms[0],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[51].idiom_breakdown[2].idioms[1],native_effect:rcu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[51].idiom_breakdown[2].idioms[2],per_cpu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[51].idiom_breakdown[2].idioms[3],user_copy_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[51].idiom_breakdown[2].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[51].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[51].diagnostic_breakdown[0].message,opcode=LGDT64m; effect instruction requires its lowering: LGDT64m
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[51].diagnostic_breakdown[0].functions,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[52].cause,btf_prototype: arg## has invalid combination of tags
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[52].functions,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[52].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[52].examples.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[52].examples[0],bpf_dynptr_adjust
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[52].examples[1],bpf_dynptr_clone
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[52].examples[2],bpf_dynptr_from_skb_rdonly
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[52].idiom_breakdown.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[52].idiom_breakdown[0].idioms.length,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[52].idiom_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[52].idiom_breakdown[1].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[52].idiom_breakdown[1].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[52].idiom_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[52].diagnostic_breakdown.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[52].diagnostic_breakdown[0].message,arg#0 has invalid combination of tags
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[52].diagnostic_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[52].diagnostic_breakdown[1].message,arg#2 has invalid combination of tags
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[52].diagnostic_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].cause,codegen: aggregate returns are not supported
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].functions,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].examples.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].examples[0],find_cpio_data
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].examples[1],find_microcode_in_initrd
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].examples[2],format_decode
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].idiom_breakdown.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].idiom_breakdown[0].idioms.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].idiom_breakdown[0].idioms[0],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].idiom_breakdown[0].idioms[1],native_effect:read_only
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].idiom_breakdown[0].idioms[2],tagged_pointer_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].idiom_breakdown[1].idioms.length,5
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].idiom_breakdown[1].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].idiom_breakdown[1].idioms[1],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].idiom_breakdown[1].idioms[2],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].idiom_breakdown[1].idioms[3],native_effect:read_only
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].idiom_breakdown[1].idioms[4],tagged_pointer_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].idiom_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].idiom_breakdown[2].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].idiom_breakdown[2].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].idiom_breakdown[2].idioms[1],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].idiom_breakdown[2].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].diagnostic_breakdown[0].message,aggregate returns are not supported
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[53].diagnostic_breakdown[0].functions,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].cause,offset_bounds: value -# makes map_value pointer be out of bounds
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].functions,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].examples.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].examples[0],btf_find_decl_tag_value
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].examples[1],microcode_fini_cpu_amd
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].examples[2],mouse_reporting
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].idiom_breakdown.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].idiom_breakdown[0].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].idiom_breakdown[0].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].idiom_breakdown[1].idioms.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].idiom_breakdown[1].idioms[0],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].idiom_breakdown[1].idioms[1],native_effect:read_only
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].idiom_breakdown[1].idioms[2],pointer_traversal_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].idiom_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].idiom_breakdown[2].idioms.length,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].idiom_breakdown[2].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].diagnostic_breakdown.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].diagnostic_breakdown[0].message,value -51539607552 makes map_value pointer be out of bounds
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].diagnostic_breakdown[1].message,value -2147483648 makes map_value pointer be out of bounds
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].diagnostic_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].diagnostic_breakdown[2].message,value -85899345920 makes map_value pointer be out of bounds
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[54].diagnostic_breakdown[2].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].cause,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].examples.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].examples[0],mm_release
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].examples[1],start_thread
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].idiom_breakdown.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].idiom_breakdown[0].idioms.length,6
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].idiom_breakdown[0].idioms[0],interrupt_state
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].idiom_breakdown[0].idioms[1],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].idiom_breakdown[0].idioms[2],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].idiom_breakdown[0].idioms[3],native_effect:unknown
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].idiom_breakdown[0].idioms[4],per_cpu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].idiom_breakdown[0].idioms[5],user_copy_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].idiom_breakdown[1].idioms.length,12
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].idiom_breakdown[1].idioms[0],interrupt_state
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].idiom_breakdown[1].idioms[1],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].idiom_breakdown[1].idioms[2],lock_acquire
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].idiom_breakdown[1].idioms[3],lock_release
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].idiom_breakdown[1].idioms[4],native_effect:free
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].idiom_breakdown[1].idioms[5],native_effect:list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].idiom_breakdown[1].idioms[6],native_effect:lock_acquire
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].idiom_breakdown[1].idioms[7],native_effect:lock_interrupt_state
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].idiom_breakdown[1].idioms[8],native_effect:lock_release
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].idiom_breakdown[1].idioms[9],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].idiom_breakdown[1].idioms[10],native_effect:unknown
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].idiom_breakdown[1].idioms[11],user_copy_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].idiom_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].diagnostic_breakdown[0].message,"opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[55].diagnostic_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[56].cause,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[56].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[56].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[56].examples.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[56].examples[0],exc_debug
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[56].examples[1],noist_exc_debug
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[56].idiom_breakdown.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[56].idiom_breakdown[0].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[56].idiom_breakdown[0].idioms[0],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[56].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[56].idiom_breakdown[1].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[56].idiom_breakdown[1].idioms[0],native_effect:interrupt_state
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[56].idiom_breakdown[1].idioms[1],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[56].idiom_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[56].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[56].diagnostic_breakdown[0].message,opcode=MOV64rd; effect instruction requires its lowering: MOV64rd
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[56].diagnostic_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[57].cause,assembly: opcode=SGDT64m; effect instruction requires its lowering: SGDT64m
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[57].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[57].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[57].examples.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[57].examples[0],get_seg_base_limit
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[57].examples[1],insn_get_code_seg_params
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[57].idiom_breakdown.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[57].idiom_breakdown[0].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[57].idiom_breakdown[0].idioms[0],tagged_pointer_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[57].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[57].idiom_breakdown[1].idioms.length,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[57].idiom_breakdown[1].idioms[0],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[57].idiom_breakdown[1].idioms[1],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[57].idiom_breakdown[1].idioms[2],native_effect:read_only
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[57].idiom_breakdown[1].idioms[3],tagged_pointer_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[57].idiom_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[57].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[57].diagnostic_breakdown[0].message,opcode=SGDT64m; effect instruction requires its lowering: SGDT64m
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[57].diagnostic_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[58].cause,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[58].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[58].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[58].examples.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[58].examples[0],__rdgsbase_inactive
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[58].examples[1],__wrgsbase_inactive
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[58].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[58].idiom_breakdown[0].idioms.length,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[58].idiom_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[58].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[58].diagnostic_breakdown[0].message,opcode=SWAPGS; effect instruction requires its lowering: SWAPGS
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[58].diagnostic_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[59].cause,assembly: opcode=WBINVD; missing KOperation descriptor: WBINVD
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[59].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[59].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[59].examples.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[59].examples[0],__cpa_flush_all
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[59].examples[1],__wbinvd
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[59].idiom_breakdown.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[59].idiom_breakdown[0].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[59].idiom_breakdown[0].idioms[0],native_effect:interrupt_state
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[59].idiom_breakdown[0].idioms[1],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[59].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[59].idiom_breakdown[1].idioms.length,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[59].idiom_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[59].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[59].diagnostic_breakdown[0].message,opcode=WBINVD; missing KOperation descriptor: WBINVD
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[59].diagnostic_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[60].cause,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[60].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[60].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[60].examples.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[60].examples[0],setup_init_fpu_buf
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[60].examples[1],xrstors
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[60].idiom_breakdown.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[60].idiom_breakdown[0].idioms.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[60].idiom_breakdown[0].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[60].idiom_breakdown[0].idioms[1],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[60].idiom_breakdown[0].idioms[2],user_copy_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[60].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[60].idiom_breakdown[1].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[60].idiom_breakdown[1].idioms[0],user_copy_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[60].idiom_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[60].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[60].diagnostic_breakdown[0].message,"opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[60].diagnostic_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[61].cause,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[61].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[61].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[61].examples.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[61].examples[0],groups_sort
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[61].examples[1],sort_range
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[61].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[61].idiom_breakdown[0].idioms.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[61].idiom_breakdown[0].idioms[0],list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[61].idiom_breakdown[0].idioms[1],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[61].idiom_breakdown[0].idioms[2],native_effect:unknown
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[61].idiom_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[61].diagnostic_breakdown.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[61].diagnostic_breakdown[0].message,value -9223372036854775792 makes untrusted_ptr_ pointer be out of bounds
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[61].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[61].diagnostic_breakdown[1].message,value -9223372036854775804 makes untrusted_ptr_ pointer be out of bounds
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[61].diagnostic_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[62].cause,"other: # is ptr_range invalid variable offset: off=#, var_off=(#; #)"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[62].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[62].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[62].examples.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[62].examples[0],add_range_with_merge
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[62].examples[1],clean_sort_range
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[62].idiom_breakdown.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[62].idiom_breakdown[0].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[62].idiom_breakdown[0].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[62].idiom_breakdown[0].idioms[1],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[62].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[62].idiom_breakdown[1].idioms.length,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[62].idiom_breakdown[1].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[62].idiom_breakdown[1].idioms[1],list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[62].idiom_breakdown[1].idioms[2],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[62].idiom_breakdown[1].idioms[3],native_effect:unknown
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[62].idiom_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[62].diagnostic_breakdown.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[62].diagnostic_breakdown[0].message,"R8 is ptr_range invalid variable offset: off=0, var_off=(0xf; 0x7fffffff0)"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[62].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[62].diagnostic_breakdown[1].message,"R3 is ptr_range invalid variable offset: off=0, var_off=(0x8; 0x7fffffff0)"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[62].diagnostic_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[63].cause,"other: # is ptr_ucounts invalid variable offset: off=#, var_off=(#; #)"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[63].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[63].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[63].examples.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[63].examples[0],dec_rlimit_ucounts
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[63].examples[1],inc_rlimit_ucounts
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[63].idiom_breakdown.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[63].idiom_breakdown[0].idioms.length,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[63].idiom_breakdown[0].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[63].idiom_breakdown[0].idioms[1],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[63].idiom_breakdown[0].idioms[2],pointer_traversal_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[63].idiom_breakdown[0].idioms[3],user_copy
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[63].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[63].idiom_breakdown[1].idioms.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[63].idiom_breakdown[1].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[63].idiom_breakdown[1].idioms[1],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[63].idiom_breakdown[1].idioms[2],pointer_traversal_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[63].idiom_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[63].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[63].diagnostic_breakdown[0].message,"R1 is ptr_ucounts invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[63].diagnostic_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[64].cause,other: type_id=# offset=# size=# Invalid size
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[64].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[64].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[64].examples.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[64].examples[0],i8259A_suspend
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[64].examples[1],l1d_flush_parse_cmdline
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[64].idiom_breakdown.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[64].idiom_breakdown[0].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[64].idiom_breakdown[0].idioms[0],kernel_global_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[64].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[64].idiom_breakdown[1].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[64].idiom_breakdown[1].idioms[0],kernel_global_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[64].idiom_breakdown[1].idioms[1],native_effect:read_only
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[64].idiom_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[64].diagnostic_breakdown.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[64].diagnostic_breakdown[0].message,type_id=11 offset=0 size=1 Invalid size
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[64].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[64].diagnostic_breakdown[1].message,type_id=21 offset=0 size=1 Invalid size
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[64].diagnostic_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[65].cause,return_abi: At subprogram exit the register # is not a scalar value (mem)
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[65].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[65].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[65].examples.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[65].examples[0],ebpfos_binding_get
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[65].examples[1],get_device
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[65].idiom_breakdown.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[65].idiom_breakdown[0].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[65].idiom_breakdown[0].idioms[0],reference_count
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[65].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[65].idiom_breakdown[1].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[65].idiom_breakdown[1].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[65].idiom_breakdown[1].idioms[1],reference_count
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[65].idiom_breakdown[1].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[65].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[65].diagnostic_breakdown[0].message,At subprogram exit the register R0 is not a scalar value (mem)
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[65].diagnostic_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[66].cause,stack: invalid write to stack # off=# size=#
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[66].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[66].owner,U
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[66].examples.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[66].examples[0],irq_domain_xlate_twocell
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[66].examples[1],irq_domain_xlate_twothreecell
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[66].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[66].idiom_breakdown[0].idioms.length,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[66].idiom_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[66].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[66].diagnostic_breakdown[0].message,invalid write to stack R1 off=0 size=4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[66].diagnostic_breakdown[0].functions,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[67].cause,assembly: function reads incoming state not bound by its caller ABI: unbound.register.8
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[67].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[67].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[67].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[67].examples[0],copy_from_kernel_nofault
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[67].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[67].idiom_breakdown[0].idioms.length,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[67].idiom_breakdown[0].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[67].idiom_breakdown[0].idioms[1],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[67].idiom_breakdown[0].idioms[2],per_cpu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[67].idiom_breakdown[0].idioms[3],user_copy_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[67].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[67].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[67].diagnostic_breakdown[0].message,function reads incoming state not bound by its caller ABI: unbound.register.8
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[67].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[68].cause,assembly: locked opcode=XOR8mr; atomic memory update requires typed storage or instruction-result binding
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[68].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[68].owner,U
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[68].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[68].examples[0],folio_end_read
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[68].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[68].idiom_breakdown[0].idioms.length,5
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[68].idiom_breakdown[0].idioms[0],native_effect:list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[68].idiom_breakdown[0].idioms[1],native_effect:lock_acquire
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[68].idiom_breakdown[0].idioms[2],native_effect:lock_interrupt_state
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[68].idiom_breakdown[0].idioms[3],native_effect:lock_release
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[68].idiom_breakdown[0].idioms[4],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[68].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[68].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[68].diagnostic_breakdown[0].message,locked opcode=XOR8mr; atomic memory update requires typed storage or instruction-result binding
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[68].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].cause,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].examples[0],refill_sheaf
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown[0].idioms.length,21
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown[0].idioms[0],container_of_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown[0].idioms[1],interrupt_state
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown[0].idioms[2],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown[0].idioms[3],kernel_global_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown[0].idioms[4],list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown[0].idioms[5],lock_acquire
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown[0].idioms[6],lock_interrupt_state
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown[0].idioms[7],lock_release
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown[0].idioms[8],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown[0].idioms[9],native_effect:allocation
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown[0].idioms[10],native_effect:interrupt_state
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown[0].idioms[11],native_effect:list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown[0].idioms[12],native_effect:lock_acquire
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown[0].idioms[13],native_effect:lock_interrupt_state
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown[0].idioms[14],native_effect:lock_release
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown[0].idioms[15],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown[0].idioms[16],native_effect:rcu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown[0].idioms[17],native_effect:read_only
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown[0].idioms[18],native_effect:unknown
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown[0].idioms[19],per_cpu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown[0].idioms[20],pointer_traversal_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].diagnostic_breakdown[0].message,opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[69].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[70].cause,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[70].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[70].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[70].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[70].examples[0],fpu__init_check_bugs
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[70].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[70].idiom_breakdown[0].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[70].idiom_breakdown[0].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[70].idiom_breakdown[0].idioms[1],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[70].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[70].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[70].diagnostic_breakdown[0].message,opcode=FNINIT; effect instruction requires its lowering: FNINIT
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[70].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[71].cause,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[71].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[71].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[71].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[71].examples[0],fpu__init_system_generic
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[71].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[71].idiom_breakdown[0].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[71].idiom_breakdown[0].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[71].idiom_breakdown[0].idioms[1],kernel_global_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[71].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[71].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[71].diagnostic_breakdown[0].message,opcode=FXSAVE; memory instruction requires its lowering: FXSAVE
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[71].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[72].cause,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[72].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[72].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[72].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[72].examples[0],disable_trace_on_warning
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[72].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[72].idiom_breakdown[0].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[72].idiom_breakdown[0].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[72].idiom_breakdown[0].idioms[1],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[72].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[72].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[72].diagnostic_breakdown[0].message,opcode=LEA64r; non-general-purpose memory base requires typed data binding
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[72].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[73].cause,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[73].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[73].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[73].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[73].examples[0],native_io_delay
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[73].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[73].idiom_breakdown[0].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[73].idiom_breakdown[0].idioms[0],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[73].idiom_breakdown[0].idioms[1],native_effect:unknown
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[73].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[73].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[73].diagnostic_breakdown[0].message,opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[73].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[74].cause,assembly: opcode=RDFSBASE64; memory instruction requires its lowering: RDFSBASE64
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[74].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[74].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[74].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[74].examples[0],x86_fsbase_read_task
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[74].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[74].idiom_breakdown[0].idioms.length,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[74].idiom_breakdown[0].idioms[0],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[74].idiom_breakdown[0].idioms[1],native_effect:rcu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[74].idiom_breakdown[0].idioms[2],per_cpu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[74].idiom_breakdown[0].idioms[3],user_copy_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[74].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[74].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[74].diagnostic_breakdown[0].message,opcode=RDFSBASE64; memory instruction requires its lowering: RDFSBASE64
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[74].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[75].cause,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[75].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[75].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[75].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[75].examples[0],x86_perf_event_update
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[75].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[75].idiom_breakdown[0].idioms.length,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[75].idiom_breakdown[0].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[75].idiom_breakdown[0].idioms[1],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[75].idiom_breakdown[0].idioms[2],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[75].idiom_breakdown[0].idioms[3],native_effect:rcu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[75].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[75].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[75].diagnostic_breakdown[0].message,opcode=RDPMC; effect instruction requires its lowering: RDPMC
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[75].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[76].cause,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[76].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[76].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[76].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[76].examples[0],delay_halt_tpause
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[76].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[76].idiom_breakdown[0].idioms.length,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[76].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[76].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[76].diagnostic_breakdown[0].message,opcode=TPAUSE; effect instruction requires its lowering: TPAUSE
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[76].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[77].cause,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[77].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[77].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[77].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[77].examples[0],bpf_ebpfos_effect_fpu_wait
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[77].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[77].idiom_breakdown[0].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[77].idiom_breakdown[0].idioms[0],user_copy_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[77].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[77].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[77].diagnostic_breakdown[0].message,"opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[77].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[78].cause,assembly: opcode=WBNOINVD; missing KOperation descriptor: WBNOINVD
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[78].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[78].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[78].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[78].examples[0],__wbnoinvd
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[78].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[78].idiom_breakdown[0].idioms.length,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[78].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[78].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[78].diagnostic_breakdown[0].message,opcode=WBNOINVD; missing KOperation descriptor: WBNOINVD
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[78].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[79].cause,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[79].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[79].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[79].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[79].examples[0],xsaves
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[79].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[79].idiom_breakdown[0].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[79].idiom_breakdown[0].idioms[0],user_copy_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[79].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[79].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[79].diagnostic_breakdown[0].message,"opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[79].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[80].cause,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[80].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[80].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[80].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[80].examples[0],save_fpregs_to_fpstate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[80].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[80].idiom_breakdown[0].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[80].idiom_breakdown[0].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[80].idiom_breakdown[0].idioms[1],user_copy_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[80].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[80].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[80].diagnostic_breakdown[0].message,"opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[80].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[81].cause,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[81].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[81].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[81].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[81].examples[0],fpu__resume_cpu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[81].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[81].idiom_breakdown[0].idioms.length,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[81].idiom_breakdown[0].idioms[0],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[81].idiom_breakdown[0].idioms[1],native_effect:rcu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[81].idiom_breakdown[0].idioms[2],per_cpu
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[81].idiom_breakdown[0].idioms[3],user_copy_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[81].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[81].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[81].diagnostic_breakdown[0].message,opcode=XSETBV; memory instruction requires its lowering: XSETBV
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[81].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[82].cause,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[82].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[82].owner,P
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[82].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[82].examples[0],sha256_blocks_phe
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[82].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[82].idiom_breakdown[0].idioms.length,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[82].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[82].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[82].diagnostic_breakdown[0].message,opcode=XSHA256; effect instruction requires its lowering: XSHA256
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[82].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[83].cause,dependency binding unresolved
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[83].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[83].owner,SC
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[83].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[83].examples[0],acpi_ut_get_expected_return_types
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[83].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[83].idiom_breakdown[0].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[83].idiom_breakdown[0].idioms[0],native_effect:may_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[83].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[83].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[83].diagnostic_breakdown[0].message,libbpf: failed to find BTF for extern 'strlen' [16] section: -2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[83].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[84].cause,memory_bounds: access beyond the end of member envp_idx (mend:#) in struct kobj_uevent_env with off # siz
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[84].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[84].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[84].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[84].examples[0],zap_modalias_env
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[84].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[84].idiom_breakdown[0].idioms.length,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[84].idiom_breakdown[0].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[84].idiom_breakdown[0].idioms[1],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[84].idiom_breakdown[0].idioms[2],native_effect:read_only
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[84].idiom_breakdown[0].idioms[3],pointer_traversal_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[84].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[84].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[84].diagnostic_breakdown[0].message,access beyond the end of member envp_idx (mend:540) in struct kobj_uevent_env with off 536 size 8
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[84].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[85].cause,offset_bounds: math between fp pointer and register with unbounded min value is not allowed
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[85].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[85].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[85].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[85].examples[0],alps_process_bitmap
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[85].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[85].idiom_breakdown[0].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[85].idiom_breakdown[0].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[85].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[85].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[85].diagnostic_breakdown[0].message,math between fp pointer and register with unbounded min value is not allowed
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[85].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[86].cause,offset_bounds: value -# makes mem pointer be out of bounds
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[86].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[86].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[86].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[86].examples[0],ftrace_match
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[86].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[86].idiom_breakdown[0].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[86].idiom_breakdown[0].idioms[0],native_effect:no_memory
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[86].idiom_breakdown[0].idioms[1],native_effect:read_only
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[86].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[86].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[86].diagnostic_breakdown[0].message,value -2147483648 makes mem pointer be out of bounds
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[86].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[87].cause,"other: # is ptr_bpf_lru_list invalid variable offset: off=#, var_off=(#; #)"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[87].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[87].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[87].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[87].examples[0],__bpf_lru_node_move
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[87].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[87].idiom_breakdown[0].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[87].idiom_breakdown[0].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[87].idiom_breakdown[0].idioms[1],list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[87].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[87].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[87].diagnostic_breakdown[0].message,"R5 is ptr_bpf_lru_list invalid variable offset: off=48, var_off=(0x0; 0x4)"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[87].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[88].cause,"other: # is ptr_btf_field_info invalid variable offset: off=#, var_off=(#; #)"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[88].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[88].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[88].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[88].examples[0],btf_repeat_fields
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[88].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[88].idiom_breakdown[0].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[88].idiom_breakdown[0].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[88].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[88].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[88].diagnostic_breakdown[0].message,"R9 is ptr_btf_field_info invalid variable offset: off=0, var_off=(0x0; 0x1ffffffff8)"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[88].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[89].cause,"other: # is ptr_cpupri invalid variable offset: off=#, var_off=(#; #)"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[89].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[89].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[89].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[89].examples[0],cpupri_set
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[89].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[89].idiom_breakdown[0].idioms.length,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[89].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[89].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[89].diagnostic_breakdown[0].message,"R3 is ptr_cpupri invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[89].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[90].cause,other: # is ptr_device invalid negative access: off=-#
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[90].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[90].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[90].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[90].examples[0],serio_set_bind_mode
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[90].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[90].idiom_breakdown[0].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[90].idiom_breakdown[0].idioms[0],container_of_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[90].idiom_breakdown[0].idioms[1],native_effect:read_only
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[90].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[90].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[90].diagnostic_breakdown[0].message,R7 is ptr_device invalid negative access: off=-136
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[90].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[91].cause,other: # is ptr_device_driver invalid negative access: off=-#
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[91].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[91].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[91].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[91].examples[0],bind_mode_store
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[91].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[91].idiom_breakdown[0].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[91].idiom_breakdown[0].idioms[0],container_of_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[91].idiom_breakdown[0].idioms[1],native_effect:read_only
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[91].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[91].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[91].diagnostic_breakdown[0].message,R7 is ptr_device_driver invalid negative access: off=-64
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[91].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[92].cause,"other: # is ptr_insn invalid variable offset: off=#, var_off=(#; #)"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[92].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[92].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[92].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[92].examples[0],insn_is_nop
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[92].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[92].idiom_breakdown[0].idioms.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[92].idiom_breakdown[0].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[92].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[92].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[92].diagnostic_breakdown[0].message,"R3 is ptr_insn invalid variable offset: off=8, var_off=(0x0; 0xff)"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[92].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[93].cause,other: # is ptr_rb_node invalid negative access: off=-#
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[93].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[93].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[93].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[93].examples[0],free_vmap_area_rb_augment_cb_propagate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[93].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[93].idiom_breakdown[0].idioms.length,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[93].idiom_breakdown[0].idioms[0],container_of_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[93].idiom_breakdown[0].idioms[1],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[93].idiom_breakdown[0].idioms[2],tagged_pointer_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[93].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[93].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[93].diagnostic_breakdown[0].message,R1 is ptr_rb_node invalid negative access: off=-16
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[93].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[94].cause,"other: # is ptr_topo_scan invalid variable offset: off=#, var_off=(#; #)"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[94].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[94].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[94].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[94].examples[0],topology_set_dom
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[94].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[94].idiom_breakdown[0].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[94].idiom_breakdown[0].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[94].idiom_breakdown[0].idioms[1],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[94].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[94].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[94].diagnostic_breakdown[0].message,"R0 is ptr_topo_scan invalid variable offset: off=36, var_off=(0x0; 0x3fffffffc)"
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[94].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[95].cause,other: # pointer |= pointer prohibited
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[95].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[95].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[95].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[95].examples[0],bpf_prog_load_check_attach
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[95].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[95].idiom_breakdown[0].idioms.length,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[95].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[95].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[95].diagnostic_breakdown[0].message,R7 pointer |= pointer prohibited
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[95].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[96].cause,pointer_provenance: # bitwise operator |= on pointer prohibited
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[96].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[96].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[96].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[96].examples[0],rt_mutex_init_proxy_locked
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[96].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[96].idiom_breakdown[0].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[96].idiom_breakdown[0].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[96].idiom_breakdown[0].idioms[1],tagged_pointer_candidate
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[96].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[96].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[96].diagnostic_breakdown[0].message,R2 bitwise operator |= on pointer prohibited
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[96].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[97].cause,pointer_provenance: # pointer arithmetic with >>= operator prohibited
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[97].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[97].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[97].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[97].examples[0],acpi_rs_get_resource_source
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[97].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[97].idiom_breakdown[0].idioms.length,4
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[97].idiom_breakdown[0].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[97].idiom_breakdown[0].idioms[1],kernel_global_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[97].idiom_breakdown[0].idioms[2],loop_no_static_bound
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[97].idiom_breakdown[0].idioms[3],native_effect:read_only
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[97].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[97].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[97].diagnostic_breakdown[0].message,R1 pointer arithmetic with >>= operator prohibited
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[97].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[98].cause,return_abi: At subprogram exit the register # is not a scalar value (mem_or_null)
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[98].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[98].owner,V
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[98].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[98].examples[0],finish_no_open
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[98].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[98].idiom_breakdown[0].idioms.length,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[98].idiom_breakdown[0].idioms[0],kernel_field_write
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[98].idiom_breakdown[0].idioms[1],list_or_tree
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[98].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[98].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[98].diagnostic_breakdown[0].message,At subprogram exit the register R0 is not a scalar value (mem_or_null)
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[98].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[99].cause,stack: invalid variable-offset read from stack # var_off=(#; #) off=# size=#
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[99].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[99].owner,U
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[99].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[99].examples[0],is_live_before
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[99].idiom_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[99].idiom_breakdown[0].idioms.length,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[99].idiom_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[99].diagnostic_breakdown.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[99].diagnostic_breakdown[0].message,invalid variable-offset read from stack R2 var_off=(0x0; 0xfffffffffffffff8) off=0 size=8
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,clusters[99].diagnostic_breakdown[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,blocking_callees.length,4984
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,raw,results/wk-20261011T045218Z
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,diagnostic,false
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,own_body_admitted,2548
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,benchmark,true
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.pre_report_seconds,1553.6094174291939
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.image/source-names_reused,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.blob_decode_executed,151178
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.image/original-inventory_reused,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.image/prepared_snapshot_reused,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.image/prepared-inventory_reused,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.extraction_reused,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.function_result_executed,21360
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.lower/idioms_reused,22621
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.lower/assembly_reused,22621
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.blob_decode_reused,17594
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.lower/optimize_reused,22621
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.lower/memory-lowering_reused,22621
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.lower/refine_executed,22621
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.lower/types_reused,16480
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.lower/assembly-requirements_reused,15337
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.lower/codegen_reused,13037
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.lower/types_executed,6141
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.lower/assembly-requirements_executed,4978
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.lower/codegen_executed,4002
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.image/field-authority_reused,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.preparation_result_reused,11786
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.preparation_result_executed,4054
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.link/driver_executed,2793
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.link/codegen_executed,2781
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.link/source_reused,1261
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.link/driver_reused,1261
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.link/codegen_reused,12
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.stock_load_reused,15112
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.stock_load_executed,536
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,incremental.operations.stock_load_limited_reused,170
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,unresolved_compiled_bindings.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,unresolved_compiled_bindings[0].callee,strlen
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,unresolved_compiled_bindings[0].functions,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,unresolved_compiled_bindings[0].examples.length,1
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,unresolved_compiled_bindings[0].examples[0],acpi_ut_get_expected_return_types
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,unresolved_compiled_bindings[0].owner,SC
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,measurement,per-subprogram
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,name_attribution,encoded LLVM names; ambiguous legacy source names withheld
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,own_body_statuses.not_compiled,5387
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,own_body_statuses.not_checked,12151
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,own_body_statuses.admitted,2548
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,own_body_statuses.rejected,879
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,comparison_inputs.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,comparison_inputs.vmlinux.btf,e13e42b7c001378deba22f098e7eebb65dafe11b3553434631d55e79017c8caf
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,comparison_inputs.image.bzImage,2c01257669eaa8e031f08b74790628626bd6a1b57a1f5248620a2f4911e3ca58
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,measurement_protocol.verifier_log_level,2
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,measurement_protocol.section_layout,ordinary BPF sections
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,shared_state_external,true
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,auxiliary.measured,395
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,auxiliary.compiled,262
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,auxiliary.admitted,12
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,delta.compiled,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,delta.admitted,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,delta.closure_complete,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,previous,results/wk-20261011T020934Z
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,gradient_delta.compiled.net,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,gradient_delta.compiled.gained,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,gradient_delta.compiled.lost,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,gradient_delta.admitted.net,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,gradient_delta.admitted.gained,3
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,gradient_delta.admitted.lost,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,gradient_delta.closure_complete.net,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,gradient_delta.closure_complete.gained,0
+p-callbr-outputs-20261011/current-WK-summary.json,0,json,gradient_delta.closure_complete.lost,0
+p-callbr-outputs-20261011/fault-output-controls.log,3,observation,text,Ran 1 test in 0.171s
+p-callbr-outputs-20261011/fault-output-controls.log,5,observation,text,OK
+p-callbr-outputs-20261011/identity.json,0,json,image.path,/workspaces/repository/.build/p-segment-read-20261011/image/arch/x86/boot/bzImage
+p-callbr-outputs-20261011/identity.json,0,json,image.sha256,c38c00f9e37624aa395f6334410c442f245eeb2d9b3f67e5c805f18492c5f1fd
+p-callbr-outputs-20261011/identity.json,0,json,btf.path,/workspaces/repository/.build/p-segment-read-20261011/image/vmlinux
+p-callbr-outputs-20261011/identity.json,0,json,btf.sha256,790a17c8e1a11608652ef3e2571a4b339d2d2c9dbb16753f346da879ede3c742
+p-callbr-outputs-20261011/identity.json,0,json,assembly.path,/workspaces/repository/.build/p-segment-read-20261011/assembly.so
+p-callbr-outputs-20261011/identity.json,0,json,assembly.sha256,aa1031638a87f1d7aa8c890489298b9d1feffe05737fcfb89cb22ee1238feeb8
+p-callbr-outputs-20261011/identity.json,0,json,bindings.path,/workspaces/repository/.build/p-segment-read-20261011/kop-bindings.so
+p-callbr-outputs-20261011/identity.json,0,json,bindings.sha256,108635cecb43ae903b8af71fa05825523ff121091fc8bd0dc9173f0f37ee2f02
+p-callbr-outputs-20261011/key-data.csv,0,json,rows,15
+p-callbr-outputs-20261011/key-data.csv,0,json,columns.length,7
+p-callbr-outputs-20261011/key-data.csv,0,json,columns[0],kind
+p-callbr-outputs-20261011/key-data.csv,0,json,columns[1],function
+p-callbr-outputs-20261011/key-data.csv,0,json,columns[2],width
+p-callbr-outputs-20261011/key-data.csv,0,json,columns[3],fault_edge
+p-callbr-outputs-20261011/key-data.csv,0,json,columns[4],observation
+p-callbr-outputs-20261011/key-data.csv,0,json,columns[5],outcome
+p-callbr-outputs-20261011/key-data.csv,0,json,columns[6],evidence
+p-callbr-outputs-20261011/key-data.csv,0,json,malformed_rows,0
+p-callbr-outputs-20261011/key-data.csv,0,json,header_recognized,true
+p-callbr-outputs-20261011/key-data.csv,0,json,preface.length,0
+p-callbr-outputs-20261011/key-data.csv,0,json,schema_known,true
+p-callbr-outputs-20261011/key-data.csv,0,json,schema_source,named header
+p-callbr-outputs-20261011/key-data.csv,0,json,counts.kind.focused compiler,1
+p-callbr-outputs-20261011/key-data.csv,0,json,counts.kind.observed recovery output,3
+p-callbr-outputs-20261011/key-data.csv,0,json,counts.kind.host controls,1
+p-callbr-outputs-20261011/key-data.csv,0,json,counts.kind.completed WK replay,3
+p-callbr-outputs-20261011/key-data.csv,0,json,counts.kind.completed WK replay delta,3
+p-callbr-outputs-20261011/key-data.csv,0,json,counts.kind.scoped input,4
+p-callbr-outputs-20261011/key-data.csv,0,json,outcomes.length,0
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows.length,15
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[0].length,7
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[0][0],focused compiler
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[0][1],copy_from_kernel_nofault
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[0][2],
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[0][3],
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[0][4],incoming source register unbound.register.8
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[0][5],assembly-requirements; not compiled
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[0][6],baseline-row.json
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[1].length,7
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[1][0],observed recovery output
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[1][1],copy_from_kernel_nofault
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[1][2],64
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[1][3],21
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[1][4],%15 through %.lcssa PHI
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[1][5],cannot omit or substitute
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[1][6],core-original.ll
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[2].length,7
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[2][0],observed recovery output
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[2][1],copy_from_kernel_nofault
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[2][2],32
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[2][3],32
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[2][4],%27
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[2][5],cannot omit or substitute
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[2][6],core-original.ll
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[3].length,7
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[3][0],observed recovery output
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[3][1],copy_from_kernel_nofault
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[3][2],16
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[3][3],44
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[3][4],%39
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[3][5],cannot omit or substitute
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[3][6],core-original.ll
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[4].length,7
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[4][0],host controls
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[4][1],observed fault stores
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[4][2],16/32/64
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[4][3],direct and PHI
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[4][4],6 subcases
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[4][5],1 unittest passed
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[4][6],fault-output-controls.log
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[5].length,7
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[5][0],completed WK replay
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[5][1],wk-20261011T045218Z
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[5][2],
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[5][3],
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[5][4],compiled
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[5][5],15578
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[5][6],current-WK-summary.json
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[6].length,7
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[6][0],completed WK replay
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[6][1],wk-20261011T045218Z
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[6][2],
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[6][3],
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[6][4],admitted
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[6][5],2548
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[6][6],current-WK-summary.json
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[7].length,7
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[7][0],completed WK replay
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[7][1],wk-20261011T045218Z
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[7][2],
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[7][3],
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[7][4],closure_complete
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[7][5],2398
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[7][6],current-WK-summary.json
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[8].length,7
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[8][0],completed WK replay delta
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[8][1],compiled
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[8][2],
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[8][3],
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[8][4],gained/lost
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[8][5],0/0
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[8][6],current-WK-summary.json
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[9].length,7
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[9][0],completed WK replay delta
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[9][1],admitted
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[9][2],
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[9][3],
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[9][4],gained/lost
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[9][5],3/0
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[9][6],current-WK-summary.json
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[10].length,7
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[10][0],completed WK replay delta
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[10][1],closure_complete
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[10][2],
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[10][3],
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[10][4],gained/lost
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[10][5],0/0
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[10][6],current-WK-summary.json
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[11].length,7
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[11][0],scoped input
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[11][1],image
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[11][2],
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[11][3],
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[11][4],/workspaces/repository/.build/p-segment-read-20261011/image/arch/x86/boot/bzImage
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[11][5],c38c00f9e37624aa395f6334410c442f245eeb2d9b3f67e5c805f18492c5f1fd
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[11][6],identity.json
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[12].length,7
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[12][0],scoped input
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[12][1],btf
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[12][2],
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[12][3],
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[12][4],/workspaces/repository/.build/p-segment-read-20261011/image/vmlinux
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[12][5],790a17c8e1a11608652ef3e2571a4b339d2d2c9dbb16753f346da879ede3c742
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[12][6],identity.json
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[13].length,7
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[13][0],scoped input
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[13][1],assembly
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[13][2],
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[13][3],
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[13][4],/workspaces/repository/.build/p-segment-read-20261011/assembly.so
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[13][5],aa1031638a87f1d7aa8c890489298b9d1feffe05737fcfb89cb22ee1238feeb8
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[13][6],identity.json
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[14].length,7
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[14][0],scoped input
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[14][1],bindings
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[14][2],
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[14][3],
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[14][4],/workspaces/repository/.build/p-segment-read-20261011/kop-bindings.so
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[14][5],108635cecb43ae903b8af71fa05825523ff121091fc8bd0dc9173f0f37ee2f02
+p-callbr-outputs-20261011/key-data.csv,0,json,small_rows[14][6],identity.json
+p-callbr-outputs-20261011/prior-rule-record.json,0,json,withdrawn_candidate_commit,504119b9d239de7f2c5350dc055aaff66fe47cb8
+p-callbr-outputs-20261011/prior-rule-record.json,0,json,raw,results/p-goto-output-20261011.tar.gz
+p-callbr-outputs-20261011/prior-rule-record.json,0,json,baseline_plugin_source,results/p-segment-read-20261011.tar.gz
+p-callbr-outputs-20261011/prior-rule-record.json,0,json,new_product_changes,false
+p-callbr-outputs-20261011/prior-rule-record.json,0,json,new_KVM_runs,0
+p-callbr-outputs-20261011/source-head.json,0,json,parent,6041c930b74c16727603d270587946a5fa0dfd1b
+p-callbr-outputs-20261011/source-head.json,0,json,kernel,7b676bf601dcac41b5b49c3018b1c9962e690e64
+p-callbr-outputs-20261011/source-scope.json,0,json,source_IR,WK-derived compilation unit from compressed cache; no canonical asset copied
+p-callbr-outputs-20261011/source-scope.json,0,json,input_ir_hash,78ca96efcc503d31617a6f18fae9086520f0cecc31f999bd1130f40732b2da94
+p-callbr-outputs-20261011/source-scope.json,0,json,remaining_outputs.length,3
+p-callbr-outputs-20261011/source-scope.json,0,json,remaining_outputs[0].bits,64
+p-callbr-outputs-20261011/source-scope.json,0,json,remaining_outputs[0].value,%15
+p-callbr-outputs-20261011/source-scope.json,0,json,remaining_outputs[0].fault_block,21
+p-callbr-outputs-20261011/source-scope.json,0,json,remaining_outputs[0].store,%15 through %.lcssa PHI
+p-callbr-outputs-20261011/source-scope.json,0,json,remaining_outputs[1].bits,32
+p-callbr-outputs-20261011/source-scope.json,0,json,remaining_outputs[1].value,%27
+p-callbr-outputs-20261011/source-scope.json,0,json,remaining_outputs[1].fault_block,32
+p-callbr-outputs-20261011/source-scope.json,0,json,remaining_outputs[1].store,%27
+p-callbr-outputs-20261011/source-scope.json,0,json,remaining_outputs[2].bits,16
+p-callbr-outputs-20261011/source-scope.json,0,json,remaining_outputs[2].value,%39
+p-callbr-outputs-20261011/source-scope.json,0,json,remaining_outputs[2].fault_block,44
+p-callbr-outputs-20261011/source-scope.json,0,json,remaining_outputs[2].store,%39
+p-callbr-outputs-20261011/source-scope.json,0,json,decision,no candidate applied: all remaining recovery outputs are observed
+p-callbr-outputs-20261011.tar.gz:artifact-counts,0,json,regular_files,24
+p-callbr-outputs-20261011.tar.gz:artifact-counts,0,json,member_bytes,7048265
+p-callbr-outputs-20261011.tar.gz:artifact-counts,0,json,extensions..json,9
+p-callbr-outputs-20261011.tar.gz:artifact-counts,0,json,extensions..gz,9
+p-callbr-outputs-20261011.tar.gz:artifact-counts,0,json,extensions..py,2
+p-callbr-outputs-20261011.tar.gz:artifact-counts,0,json,extensions..ll,1
+p-callbr-outputs-20261011.tar.gz:artifact-counts,0,json,extensions..log,1
+p-callbr-outputs-20261011.tar.gz:artifact-counts,0,json,extensions..csv,1
+p-callbr-outputs-20261011.tar.gz:artifact-counts,0,json,extensions..bc,1
