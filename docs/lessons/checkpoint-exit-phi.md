@@ -25,3 +25,24 @@ Force LCSSA in controls and observe live values after the loop. Run LLVM verific
 ## Related lessons
 
 [Checkpoint scalar snapshots](checkpoint-scalar-snapshots.md), [unselected-loop canonicalization](unselected-loop-canonicalization.md), [loop scalar range](loop-scalar-range.md).
+
+## Unfolded bitmap exits, 2026-10-11
+
+The [bitmap word-loop prototype](../../experiments/proto/bitmap-word-loop/analysis.md)
+reencountered exit-value maintenance when unfolding a bounded real
+`_find_next_bit` diagnostic. Its exit PHI can return the `nbits` parameter,
+which is defined outside the cloned loop. The initial clone map described
+loop instructions only; manually calling `MapValue` with
+`RF_IgnoreMissingLocals` did not supply that unmapped local value. Adding
+the resulting NULL to the exit PHI asserted before KVM (host rc -6).
+
+The corrected C++ cloner identity-maps parameters and unchanged definitions
+outside the loop before remapping carried and exit values. Module verification
+and emission complete, and the bounded unfolded static control admits in the
+one stock KVM run. The unchanged bounded root already admits; unfolding is
+not an independent-global fix, and no source entry executes. Exit values
+need mappings for both copied definitions and original external definitions;
+validating only the loop body misses this case. Preserve the actual SSA
+definition rather than inventing an exit value.
+[Attempt extract](../../experiments/proto/bitmap-word-loop/attempts.csv), raw
+`results/proto-bitmap-word-loop-20261011/5-unfold.log.gz` and `retry/`.

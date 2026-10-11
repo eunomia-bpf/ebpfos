@@ -100,3 +100,24 @@ or a new scalar contract. Splitting at basic-block boundaries still needs
 facts that survive the resulting verification boundary.
 [Analysis and CSV](../../experiments/proto/zone-order-call-boundary/analysis.md),
 raw `results/proto-zone-order-call-boundary-20261011/final-corrected/loads/`.
+
+## Core bitmap extent, 2026-10-11
+
+The [bitmap word-loop prototype](../../experiments/proto/bitmap-word-loop/analysis.md)
+measures the real saved `_find_next_bit` body in six stock canonical KVM loads.
+Only the diagnostic caller's `nbits` is bounded to 0–512; `start` remains
+unrestricted and the source's `start < nbits` condition narrows the read path.
+The unchanged static root admits with 344 processed instructions and 28 states,
+while global unbounded/bounded and static unbounded controls reject for an
+infinite loop after 243/244/255 processed instructions. All four emit the same
+110-slot root body. Thus this loop's shifted word-index comparison is tractable
+with the tested caller extent; a shape rewrite is unnecessary for that contract.
+
+Ordinary induction cleanup still emits identical bytes and proof counts.
+Eight-visit unfolding admits at 220 slots, 340 processed instructions and
+28 states, with stack 8 bytes versus 16. This is code/proof work, not timing.
+The two independent global checks still reject; static admissions do not
+establish independent root admission or an all-Linux-caller extent. Six loads,
+zero executions, no valid backing-object proof. Raw
+`results/proto-bitmap-word-loop-20261011/retry/loads/`; adjacent analysis/CSVs
+retain all verdicts and the preceding host failure.

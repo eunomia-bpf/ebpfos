@@ -1,0 +1,7 @@
+object,linkage,caller_nbits,caller_start,loop_change,body_slots,body_bytes_equal_baseline,stack_bytes,rc,errno,stage,load_instructions,global_functions,instruction_count_kind,root_independent_check,processed,max_states_per_insn,total_states,peak_states,mark_read,verdict,diagnostic,raw
+0,global,unknown_u64,unknown_u64,none,110,1,16,-22,22,load,122,0,emitted,1,243,3,22,22,0,infinite_loop,infinite loop detected at insn 41,results/proto-bitmap-word-loop-20261011/retry/loads/0.verifier.gz
+1,global,0..512,unknown_u64,none,110,1,16,-22,22,load,123,0,emitted,1,244,3,22,22,0,infinite_loop,infinite loop detected at insn 42,results/proto-bitmap-word-loop-20261011/retry/loads/1.verifier.gz
+2,static,unknown_u64,unknown_u64,none,110,1,16,-22,22,load,122,0,emitted,0,255,3,23,23,0,infinite_loop,infinite loop detected at insn 41,results/proto-bitmap-word-loop-20261011/retry/loads/2.verifier.gz
+3,static,0..512,unknown_u64,none,110,1,16,0,22,load,120,2,translated,0,344,3,28,28,0,admitted,,results/proto-bitmap-word-loop-20261011/retry/loads/3.verifier.gz
+4,static,0..512,unknown_u64,indvars,110,1,16,0,22,load,120,2,translated,0,344,3,28,28,0,admitted,,results/proto-bitmap-word-loop-20261011/retry/loads/4.verifier.gz
+5,static,0..512,unknown_u64,unfold8,220,0,8,0,22,load,221,2,translated,0,340,1,28,28,0,admitted,,results/proto-bitmap-word-loop-20261011/retry/loads/5.verifier.gz

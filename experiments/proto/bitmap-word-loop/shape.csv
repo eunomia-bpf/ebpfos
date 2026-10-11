@@ -1,0 +1,7 @@
+function,blocks,ir_instructions,natural_loops,calls,object
+_find_next_bit,10,97,1,3,0
+_find_next_bit,10,97,1,3,1
+_find_next_bit,10,97,1,3,2
+_find_next_bit,10,97,1,3,3
+_find_next_bit,13,102,1,3,4
+_find_next_bit,24,181,0,10,5

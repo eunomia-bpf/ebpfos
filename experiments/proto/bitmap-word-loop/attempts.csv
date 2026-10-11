@@ -1,0 +1,3 @@
+attempt,stage,rc,kvm_runs,raw
+initial,5-unfold,-6,0,results/proto-bitmap-word-loop-20261011/5-unfold.log.gz
+corrected,six-stock-loads,0,1,results/proto-bitmap-word-loop-20261011/retry/serial.log.gz
