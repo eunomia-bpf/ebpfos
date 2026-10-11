@@ -12,6 +12,13 @@ On 2026-10-06, [ea693a21](https://github.com/eunomia-bpf/ebpfos/commit/ea693a21)
 
 The earlier October 6 [whole initial census at de8da77e](https://github.com/eunomia-bpf/ebpfos/blob/de8da77e66e094747dd23ad4817bcf9ba948a68f/experiments/m2-busybox-set/IDIOMS.md) shows why the association denominator matters. Of the 805 historical load rejections projected by name, 330 agreed, 37 disagreed and 438 lacked a uniquely comparable measured idiom. Its 89.9% figure was 330/367, not a share of all rejections. Stored-tag detection moved agreement to 336/367; parsed assembly/global destinations moved it to 339/367. The remaining twenty-eight disagreements were eight native-call permissions, three pointer-integer cases and seventeen container-offset cases. The older verdicts did not change. The initial greedy model covered 105 observed sets with its first field-write/may-write/per-CPU bundle, assuming unit design cost; the later model reordered bundles as the observed sets changed. Those are conditional analysis rankings, not predictions that 105 programs would admit or execute. Raw: results/m2-idiom-census-20261006.tar.gz, results/m2-idiom-pointer-flows-20261006.tar.gz and results/m2-idiom-memory-outputs-20261006.tar.gz. [whole initial census at de8da77e](https://github.com/eunomia-bpf/ebpfos/blob/de8da77e66e094747dd23ad4817bcf9ba948a68f/experiments/m2-busybox-set/IDIOMS.md), [whole assembly-destination revision at 8a6a710a](https://github.com/eunomia-bpf/ebpfos/blob/8a6a710a8493031db374cd52ed7af18885ccc312/experiments/m2-busybox-set/IDIOMS.md).
 
+The [October 11 field-argument screen/CSV](../../experiments/v-verifier/FIELD-ARGUMENT-SCREEN-20261011.md)
+finds zero remaining callers of prepared `is_x86_event`. Moving its first
+field load to callers therefore cannot repair its own-body regression. The
+candidate failed its host build and was withdrawn before execution. Check
+actual post-LTO users before implementing argument promotion; source calls
+may already be inlined. No new admission or differential result follows.
+
 ## Root cause
 
 Inference: an error-message-shaped patch knew too little about producers, consumers and source semantics; a census corrected coverage but could become another detour if mistaken for compilation.

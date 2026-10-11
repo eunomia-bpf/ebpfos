@@ -1,0 +1,892 @@
+kind,function,argument,key,value,evidence
+artifact,,-1,baseline_commit,4f2db006ff1e67ce9d8d48c7a8e30908f8f9af3e,results/v-field-argument-20261011/baseline.json
+artifact,,-1,archive_bytes,3534812,results/v-field-argument-20261011.tar.gz
+artifact,,-1,archive_sha256,01fcc56831ae0c31d20a7d1ba2126acc14b0f9021d37ed8f6cabd012e46a6680,results/v-field-argument-20261011.tar.gz
+scope,is_x86_event,0,real_users,0,prepared-users.txt; WK 081925 prepared IR
+candidate,is_x86_event,0,units_build_returncode,1,units-build.log: protected setOperand API
+candidate,is_x86_event,0,product_change_retained,0,withdrawn-candidate.patch; withdrawn-field-argument-projection.h
+candidate,is_x86_event,0,new_admissions,0,no candidate execution or new WK run
+candidate,is_x86_event,0,differential_cases,0,candidate inapplicable; no KVM launched
+wk_052645,is_x86_event,-1,compiled,True,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,is_x86_event,-1,own_body_verdict,rejected,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,is_x86_event,-1,own_body_admitted,False,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,is_x86_event,-1,closure_complete,False,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,is_x86_event,-1,verifier_message,R1 invalid mem access 'untrusted_ptr_or_null_',results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,is_x86_event,-1,input_ir_hash,cf914aee530e71abe9b84d835b4b316f005f1cce09264afbedaffd4f7c493f10,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,init_scattered_cpuid_features,-1,compiled,True,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,init_scattered_cpuid_features,-1,own_body_verdict,admitted,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,init_scattered_cpuid_features,-1,own_body_admitted,True,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,init_scattered_cpuid_features,-1,closure_complete,True,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,init_scattered_cpuid_features,-1,verifier_message,,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,init_scattered_cpuid_features,-1,input_ir_hash,8010c8fa09c72d2a55be0dd8e0d86480e359b426e37ab7c1d78074d1e52e2bb6,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,regsafe,-1,compiled,True,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,regsafe,-1,own_body_verdict,admitted,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,regsafe,-1,own_body_admitted,True,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,regsafe,-1,closure_complete,False,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,regsafe,-1,verifier_message,,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,regsafe,-1,input_ir_hash,1656cbce150b8669f226183c9910cd1c587f02f0e24da2c1abdb6110e8d5f2e6,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,regs_exact,-1,compiled,True,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,regs_exact,-1,own_body_verdict,admitted,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,regs_exact,-1,own_body_admitted,True,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,regs_exact,-1,closure_complete,False,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,regs_exact,-1,verifier_message,,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,regs_exact,-1,input_ir_hash,044c9a4368996d58e61d2098661ac6bc8ceeeb4507d78d6ce63c1c1c67a71163,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,inat_get_avx_attribute,-1,compiled,True,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,inat_get_avx_attribute,-1,own_body_verdict,admitted,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,inat_get_avx_attribute,-1,own_body_admitted,True,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,inat_get_avx_attribute,-1,closure_complete,True,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,inat_get_avx_attribute,-1,verifier_message,,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk_052645,inat_get_avx_attribute,-1,input_ir_hash,cb73d2c88c73908a6433cb017cc5c8cee60992473940878cb20e0d29cdec30e2,results/wk-20261011T052645Z/per-function.jsonl.gz
+prototype_052645,text_poke_memcpy,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,text_poke_memcpy,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,text_poke_memcpy,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,text_poke_memcpy,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,text_poke_memcpy,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,text_poke_memcpy,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,text_poke_memcpy,0,users,2,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,text_poke_memset,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,text_poke_memset,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,text_poke_memset,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,text_poke_memset,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,text_poke_memset,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,text_poke_memset,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,text_poke_memset,0,users,2,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,__copy_xstate_to_uabi_buf,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,__copy_xstate_to_uabi_buf,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__copy_xstate_to_uabi_buf,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__copy_xstate_to_uabi_buf,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__copy_xstate_to_uabi_buf,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__copy_xstate_to_uabi_buf,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__copy_xstate_to_uabi_buf,0,users,3,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,copy_xstate_to_uabi_buf,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,copy_xstate_to_uabi_buf,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,copy_xstate_to_uabi_buf,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,copy_xstate_to_uabi_buf,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,copy_xstate_to_uabi_buf,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,copy_xstate_to_uabi_buf,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,copy_xstate_to_uabi_buf,0,users,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,clflush_cache_range,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,clflush_cache_range,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,clflush_cache_range,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,clflush_cache_range,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,clflush_cache_range,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,clflush_cache_range,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,clflush_cache_range,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,arch_invalidate_pmem,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,arch_invalidate_pmem,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,arch_invalidate_pmem,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,arch_invalidate_pmem,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,arch_invalidate_pmem,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,arch_invalidate_pmem,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,arch_invalidate_pmem,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,sighand_ctor,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,sighand_ctor,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,sighand_ctor,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,sighand_ctor,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,sighand_ctor,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,sighand_ctor,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,sighand_ctor,0,users,2,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,stack_trace_consume_entry,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,stack_trace_consume_entry,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,stack_trace_consume_entry,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,stack_trace_consume_entry,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,stack_trace_consume_entry,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,stack_trace_consume_entry,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,stack_trace_consume_entry,0,users,4,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,__g_next,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,__g_next,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__g_next,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__g_next,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__g_next,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__g_next,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__g_next,0,users,2,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,copy_map_value,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,copy_map_value,1,source_kind,record,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,copy_map_value,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,copy_map_value,1,pointee_name,btf_record,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,copy_map_value,1,pointee_bits,256,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,copy_map_value,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,copy_map_value,1,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,check_and_init_map_value,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,check_and_init_map_value,0,source_kind,record,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,check_and_init_map_value,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,check_and_init_map_value,0,pointee_name,bpf_map,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,check_and_init_map_value,0,pointee_bits,2560,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,check_and_init_map_value,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,check_and_init_map_value,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,bpf_refcount_acquire,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,bpf_refcount_acquire,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_refcount_acquire,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_refcount_acquire,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_refcount_acquire,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_refcount_acquire,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_refcount_acquire,0,users,2,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,bpf_refcount_acquire_impl,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,bpf_refcount_acquire_impl,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_refcount_acquire_impl,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_refcount_acquire_impl,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_refcount_acquire_impl,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_refcount_acquire_impl,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_refcount_acquire_impl,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,bpf_dynptr_init,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,bpf_dynptr_init,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_dynptr_init,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_dynptr_init,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_dynptr_init,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_dynptr_init,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_dynptr_init,1,users,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,pcpu_freelist_populate,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,pcpu_freelist_populate,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,pcpu_freelist_populate,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,pcpu_freelist_populate,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,pcpu_freelist_populate,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,pcpu_freelist_populate,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,pcpu_freelist_populate,1,users,2,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,bpf_lru_populate,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,bpf_lru_populate,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_lru_populate,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_lru_populate,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_lru_populate,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_lru_populate,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_lru_populate,1,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,bpf_prog_update_insn_ptrs,2,verifier_message,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,bpf_prog_update_insn_ptrs,2,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_prog_update_insn_ptrs,2,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_prog_update_insn_ptrs,2,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_prog_update_insn_ptrs,2,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_prog_update_insn_ptrs,2,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_prog_update_insn_ptrs,2,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,task_storage_ptr,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,task_storage_ptr,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,task_storage_ptr,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,task_storage_ptr,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,task_storage_ptr,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,task_storage_ptr,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,task_storage_ptr,0,users,2,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,bpf_mem_alloc_set_dtor,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,bpf_mem_alloc_set_dtor,1,source_kind,scalar,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_mem_alloc_set_dtor,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_mem_alloc_set_dtor,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_mem_alloc_set_dtor,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_mem_alloc_set_dtor,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_mem_alloc_set_dtor,1,users,3,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,apply_range_clear_cb,2,verifier_message,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,apply_range_clear_cb,2,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,apply_range_clear_cb,2,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,apply_range_clear_cb,2,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,apply_range_clear_cb,2,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,apply_range_clear_cb,2,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,apply_range_clear_cb,2,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,bpf_struct_ops_get,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,bpf_struct_ops_get,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_struct_ops_get,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_struct_ops_get,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_struct_ops_get,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_struct_ops_get,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,bpf_struct_ops_get,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,static_call_site_swap,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,static_call_site_swap,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,static_call_site_swap,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,static_call_site_swap,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,static_call_site_swap,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,static_call_site_swap,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,static_call_site_swap,0,users,4,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,uprobe_copy_from_page,2,verifier_message,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,uprobe_copy_from_page,2,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,uprobe_copy_from_page,2,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,uprobe_copy_from_page,2,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,uprobe_copy_from_page,2,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,uprobe_copy_from_page,2,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,uprobe_copy_from_page,2,users,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,shmem_init_inode,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,shmem_init_inode,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,shmem_init_inode,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,shmem_init_inode,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,shmem_init_inode,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,shmem_init_inode,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,shmem_init_inode,0,users,4,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,vmstat_show,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,vmstat_show,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,vmstat_show,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,vmstat_show,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,vmstat_show,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,vmstat_show,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,vmstat_show,1,users,2,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,anon_vma_ctor,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,anon_vma_ctor,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,anon_vma_ctor,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,anon_vma_ctor,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,anon_vma_ctor,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,anon_vma_ctor,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,anon_vma_ctor,0,users,2,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,__kmem_obj_info,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,__kmem_obj_info,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kmem_obj_info,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kmem_obj_info,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kmem_obj_info,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kmem_obj_info,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kmem_obj_info,1,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,exact_lock,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,exact_lock,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,exact_lock,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,exact_lock,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,exact_lock,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,exact_lock,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,exact_lock,1,users,2,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,path_check_mount,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,path_check_mount,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,path_check_mount,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,path_check_mount,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,path_check_mount,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,path_check_mount,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,path_check_mount,0,users,3,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,find_submount,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,find_submount,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,find_submount,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,find_submount,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,find_submount,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,find_submount,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,find_submount,0,users,3,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,init_once,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,init_once,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,init_once,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,init_once,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,init_once,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,init_once,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,init_once,0,users,5,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,memory_read_from_buffer,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,memory_read_from_buffer,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memory_read_from_buffer,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memory_read_from_buffer,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memory_read_from_buffer,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memory_read_from_buffer,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memory_read_from_buffer,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,init_once.15498,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,init_once.15498,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,init_once.15498,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,init_once.15498,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,init_once.15498,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,init_once.15498,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,init_once.15498,0,users,4,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,init_once.16116,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,init_once.16116,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,init_once.16116,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,init_once.16116,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,init_once.16116,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,init_once.16116,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,init_once.16116,0,users,4,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,prandom_bytes_state,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,prandom_bytes_state,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,prandom_bytes_state,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,prandom_bytes_state,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,prandom_bytes_state,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,prandom_bytes_state,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,prandom_bytes_state,1,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,import_ubuf,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,import_ubuf,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,import_ubuf,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,import_ubuf,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,import_ubuf,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,import_ubuf,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,import_ubuf,1,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,__kfifo_out_r,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,__kfifo_out_r,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_out_r,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_out_r,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_out_r,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_out_r,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_out_r,1,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,kfifo_out_copy_r,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,kfifo_out_copy_r,0,source_kind,record,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,kfifo_out_copy_r,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,kfifo_out_copy_r,0,pointee_name,__kfifo,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,kfifo_out_copy_r,0,pointee_bits,192,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,kfifo_out_copy_r,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,kfifo_out_copy_r,0,users,2,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,__kfifo_out_peek_r,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,__kfifo_out_peek_r,0,source_kind,record,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_out_peek_r,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_out_peek_r,0,pointee_name,__kfifo,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_out_peek_r,0,pointee_bits,192,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_out_peek_r,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_out_peek_r,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,__kfifo_out_peek,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,__kfifo_out_peek,0,source_kind,record,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_out_peek,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_out_peek,0,pointee_name,__kfifo,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_out_peek,0,pointee_bits,192,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_out_peek,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_out_peek,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,__kfifo_out,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,__kfifo_out,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_out,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_out,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_out,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_out,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_out,1,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,__kfifo_init,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,__kfifo_init,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_init,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_init,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_init,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_init,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__kfifo_init,1,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,memcpy_and_pad,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,memcpy_and_pad,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memcpy_and_pad,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memcpy_and_pad,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memcpy_and_pad,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memcpy_and_pad,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memcpy_and_pad,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,iowrite8_rep,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,iowrite8_rep,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite8_rep,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite8_rep,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite8_rep,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite8_rep,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite8_rep,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,iowrite8,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,iowrite8,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite8,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite8,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite8,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite8,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite8,1,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,iowrite32be,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,iowrite32be,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite32be,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite32be,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite32be,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite32be,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite32be,1,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,iowrite32_rep,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,iowrite32_rep,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite32_rep,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite32_rep,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite32_rep,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite32_rep,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite32_rep,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,iowrite32,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,iowrite32,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite32,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite32,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite32,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite32,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite32,1,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,iowrite16be,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,iowrite16be,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite16be,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite16be,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite16be,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite16be,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite16be,1,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,iowrite16_rep,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,iowrite16_rep,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite16_rep,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite16_rep,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite16_rep,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite16_rep,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite16_rep,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,iowrite16,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,iowrite16,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite16,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite16,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite16,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite16,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,iowrite16,1,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,ioread8_rep,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,ioread8_rep,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread8_rep,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread8_rep,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread8_rep,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread8_rep,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread8_rep,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,ioread8,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,ioread8,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread8,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread8,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread8,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread8,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread8,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,ioread32be,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,ioread32be,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread32be,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread32be,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread32be,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread32be,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread32be,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,ioread32_rep,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,ioread32_rep,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread32_rep,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread32_rep,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread32_rep,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread32_rep,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread32_rep,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,ioread32,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,ioread32,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread32,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread32,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread32,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread32,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread32,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,ioread16be,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,ioread16be,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread16be,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread16be,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread16be,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread16be,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread16be,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,ioread16_rep,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,ioread16_rep,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread16_rep,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread16_rep,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread16_rep,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread16_rep,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread16_rep,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,ioread16,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,ioread16,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread16,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread16,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread16,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread16,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ioread16,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,__iowrite64be_lo_hi,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,__iowrite64be_lo_hi,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64be_lo_hi,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64be_lo_hi,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64be_lo_hi,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64be_lo_hi,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64be_lo_hi,1,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,__iowrite64be_hi_lo,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,__iowrite64be_hi_lo,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64be_hi_lo,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64be_hi_lo,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64be_hi_lo,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64be_hi_lo,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64be_hi_lo,1,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,__iowrite64_lo_hi,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,__iowrite64_lo_hi,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64_lo_hi,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64_lo_hi,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64_lo_hi,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64_lo_hi,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64_lo_hi,1,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,__iowrite64_hi_lo,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,__iowrite64_hi_lo,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64_hi_lo,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64_hi_lo,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64_hi_lo,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64_hi_lo,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64_hi_lo,1,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,__ioread64be_lo_hi,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,__ioread64be_lo_hi,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread64be_lo_hi,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread64be_lo_hi,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread64be_lo_hi,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread64be_lo_hi,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread64be_lo_hi,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,__ioread64be_hi_lo,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,__ioread64be_hi_lo,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread64be_hi_lo,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread64be_hi_lo,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread64be_hi_lo,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread64be_hi_lo,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread64be_hi_lo,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,__ioread64_lo_hi,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,__ioread64_lo_hi,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread64_lo_hi,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread64_lo_hi,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread64_lo_hi,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread64_lo_hi,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread64_lo_hi,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,__ioread64_hi_lo,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,__ioread64_hi_lo,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread64_hi_lo,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread64_hi_lo,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread64_hi_lo,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread64_hi_lo,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread64_hi_lo,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,__iowrite64_copy,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,__iowrite64_copy,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64_copy,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64_copy,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64_copy,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64_copy,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__iowrite64_copy,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,__ioread32_copy,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,__ioread32_copy,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread32_copy,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread32_copy,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread32_copy,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread32_copy,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__ioread32_copy,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,xxh64_update,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,xxh64_update,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,xxh64_update,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,xxh64_update,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,xxh64_update,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,xxh64_update,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,xxh64_update,1,users,5,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,zstd_init_dstream,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,zstd_init_dstream,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,zstd_init_dstream,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,zstd_init_dstream,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,zstd_init_dstream,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,zstd_init_dstream,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,zstd_init_dstream,1,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,zstd_init_dctx,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,zstd_init_dctx,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,zstd_init_dctx,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,zstd_init_dctx,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,zstd_init_dctx,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,zstd_init_dctx,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,zstd_init_dctx,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,zstd_find_frame_compressed_size,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,zstd_find_frame_compressed_size,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,zstd_find_frame_compressed_size,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,zstd_find_frame_compressed_size,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,zstd_find_frame_compressed_size,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,zstd_find_frame_compressed_size,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,zstd_find_frame_compressed_size,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,HUF_decompress1X2_usingDTable_internal,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,HUF_decompress1X2_usingDTable_internal,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X2_usingDTable_internal,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X2_usingDTable_internal,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X2_usingDTable_internal,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X2_usingDTable_internal,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X2_usingDTable_internal,0,users,2,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,HUF_decompress1X2_usingDTable_internal_bmi2,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,HUF_decompress1X2_usingDTable_internal_bmi2,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X2_usingDTable_internal_bmi2,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X2_usingDTable_internal_bmi2,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X2_usingDTable_internal_bmi2,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X2_usingDTable_internal_bmi2,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X2_usingDTable_internal_bmi2,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,HUF_decompress1X1_usingDTable_internal,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,HUF_decompress1X1_usingDTable_internal,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X1_usingDTable_internal,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X1_usingDTable_internal,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X1_usingDTable_internal,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X1_usingDTable_internal,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X1_usingDTable_internal,0,users,2,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,HUF_decompress1X1_usingDTable_internal_bmi2,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,HUF_decompress1X1_usingDTable_internal_bmi2,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X1_usingDTable_internal_bmi2,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X1_usingDTable_internal_bmi2,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X1_usingDTable_internal_bmi2,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X1_usingDTable_internal_bmi2,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X1_usingDTable_internal_bmi2,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,HUF_decompress1X_usingDTable,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,HUF_decompress1X_usingDTable,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X_usingDTable,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X_usingDTable,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X_usingDTable,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X_usingDTable,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress1X_usingDTable,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,HUF_decompress4X1_usingDTable_internal,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,HUF_decompress4X1_usingDTable_internal,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress4X1_usingDTable_internal,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress4X1_usingDTable_internal,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress4X1_usingDTable_internal,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress4X1_usingDTable_internal,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress4X1_usingDTable_internal,0,users,2,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,HUF_decompress4X1_usingDTable_internal_bmi2,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,HUF_decompress4X1_usingDTable_internal_bmi2,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress4X1_usingDTable_internal_bmi2,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress4X1_usingDTable_internal_bmi2,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress4X1_usingDTable_internal_bmi2,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress4X1_usingDTable_internal_bmi2,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress4X1_usingDTable_internal_bmi2,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,BIT_initDStream,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,BIT_initDStream,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,BIT_initDStream,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,BIT_initDStream,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,BIT_initDStream,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,BIT_initDStream,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,BIT_initDStream,1,users,4,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,HUF_decompress4X1_usingDTable_internal_fast,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,HUF_decompress4X1_usingDTable_internal_fast,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress4X1_usingDTable_internal_fast,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress4X1_usingDTable_internal_fast,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress4X1_usingDTable_internal_fast,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress4X1_usingDTable_internal_fast,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress4X1_usingDTable_internal_fast,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,HUF_DecompressFastArgs_init,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,HUF_DecompressFastArgs_init,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_DecompressFastArgs_init,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_DecompressFastArgs_init,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_DecompressFastArgs_init,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_DecompressFastArgs_init,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_DecompressFastArgs_init,1,users,2,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,HUF_decompress4X2_usingDTable_internal_bmi2,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,HUF_decompress4X2_usingDTable_internal_bmi2,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress4X2_usingDTable_internal_bmi2,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress4X2_usingDTable_internal_bmi2,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress4X2_usingDTable_internal_bmi2,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress4X2_usingDTable_internal_bmi2,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,HUF_decompress4X2_usingDTable_internal_bmi2,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,ZSTD_readSkippableFrame,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,ZSTD_readSkippableFrame,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_readSkippableFrame,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_readSkippableFrame,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_readSkippableFrame,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_readSkippableFrame,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_readSkippableFrame,0,users,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,ZSTD_findDecompressedSize,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,ZSTD_findDecompressedSize,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_findDecompressedSize,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_findDecompressedSize,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_findDecompressedSize,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_findDecompressedSize,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_findDecompressedSize,0,users,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,ZSTD_findFrameSizeInfo,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,ZSTD_findFrameSizeInfo,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_findFrameSizeInfo,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_findFrameSizeInfo,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_findFrameSizeInfo,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_findFrameSizeInfo,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_findFrameSizeInfo,0,users,7,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,ZSTD_findFrameCompressedSize,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,ZSTD_findFrameCompressedSize,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_findFrameCompressedSize,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_findFrameCompressedSize,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_findFrameCompressedSize,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_findFrameCompressedSize,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_findFrameCompressedSize,0,users,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,ZSTD_decompressBound,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,ZSTD_decompressBound,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_decompressBound,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_decompressBound,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_decompressBound,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_decompressBound,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_decompressBound,0,users,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,ZSTD_decompressionMargin,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,ZSTD_decompressionMargin,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_decompressionMargin,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_decompressionMargin,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_decompressionMargin,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_decompressionMargin,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_decompressionMargin,0,users,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,ZSTD_insertBlock,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,ZSTD_insertBlock,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_insertBlock,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_insertBlock,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_insertBlock,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_insertBlock,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_insertBlock,1,users,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,ZSTD_buildFSETable,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,ZSTD_buildFSETable,1,source_kind,scalar,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_buildFSETable,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_buildFSETable,1,pointee_name,short,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_buildFSETable,1,pointee_bits,16,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_buildFSETable,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_buildFSETable,1,users,7,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,ZSTD_buildFSETable_body_bmi2,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,ZSTD_buildFSETable_body_bmi2,1,source_kind,scalar,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_buildFSETable_body_bmi2,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_buildFSETable_body_bmi2,1,pointee_name,short,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_buildFSETable_body_bmi2,1,pointee_bits,16,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_buildFSETable_body_bmi2,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_buildFSETable_body_bmi2,1,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,ZSTD_checkContinuity,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,ZSTD_checkContinuity,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_checkContinuity,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_checkContinuity,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_checkContinuity,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_checkContinuity,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ZSTD_checkContinuity,1,users,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,FSE_buildDTable_wksp,2,verifier_message,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,FSE_buildDTable_wksp,2,source_kind,nonpointer,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,FSE_buildDTable_wksp,2,ir_type,i32,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,FSE_buildDTable_wksp,2,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,FSE_buildDTable_wksp,2,pointee_bits,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,FSE_buildDTable_wksp,2,forward,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,FSE_buildDTable_wksp,2,users,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,FSE_buildDTable_internal,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,FSE_buildDTable_internal,1,source_kind,scalar,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,FSE_buildDTable_internal,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,FSE_buildDTable_internal,1,pointee_name,short,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,FSE_buildDTable_internal,1,pointee_bits,16,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,FSE_buildDTable_internal,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,FSE_buildDTable_internal,1,users,3,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,BIT_initDStream.16695,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,BIT_initDStream.16695,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,BIT_initDStream.16695,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,BIT_initDStream.16695,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,BIT_initDStream.16695,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,BIT_initDStream.16695,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,BIT_initDStream.16695,1,users,2,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,memset_io,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,memset_io,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memset_io,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memset_io,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memset_io,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memset_io,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memset_io,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,memcpy_toio,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,memcpy_toio,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memcpy_toio,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memcpy_toio,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memcpy_toio,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memcpy_toio,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memcpy_toio,0,users,3,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,memcpy_fromio,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,memcpy_fromio,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memcpy_fromio,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memcpy_fromio,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memcpy_fromio,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memcpy_fromio,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,memcpy_fromio,0,users,4,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,get_acpi_device,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,get_acpi_device,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,get_acpi_device,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,get_acpi_device,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,get_acpi_device,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,get_acpi_device,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,get_acpi_device,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,stop_on_next,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,stop_on_next,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,stop_on_next,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,stop_on_next,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,stop_on_next,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,stop_on_next,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,stop_on_next,1,users,2,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,acpi_ev_get_gpe_device,2,verifier_message,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,acpi_ev_get_gpe_device,2,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,acpi_ev_get_gpe_device,2,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,acpi_ev_get_gpe_device,2,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,acpi_ev_get_gpe_device,2,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,acpi_ev_get_gpe_device,2,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,acpi_ev_get_gpe_device,2,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,acpi_rs_move_data,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,acpi_rs_move_data,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,acpi_rs_move_data,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,acpi_rs_move_data,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,acpi_rs_move_data,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,acpi_rs_move_data,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,acpi_rs_move_data,0,users,6,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,pnpacpi_type_resources,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,pnpacpi_type_resources,0,source_kind,record,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,pnpacpi_type_resources,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,pnpacpi_type_resources,0,pointee_name,acpi_resource,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,pnpacpi_type_resources,0,pointee_bits,544,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,pnpacpi_type_resources,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,pnpacpi_type_resources,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,vc_uniscr_copy_line,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,vc_uniscr_copy_line,0,source_kind,record,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,vc_uniscr_copy_line,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,vc_uniscr_copy_line,0,pointee_name,vc_data,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,vc_uniscr_copy_line,0,pointee_bits,6656,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,vc_uniscr_copy_line,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,vc_uniscr_copy_line,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,mc146818_get_time_callback,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,mc146818_get_time_callback,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,mc146818_get_time_callback,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,mc146818_get_time_callback,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,mc146818_get_time_callback,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,mc146818_get_time_callback,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,mc146818_get_time_callback,1,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,acpi_pmtmr_register_suspend_resume_callback,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,acpi_pmtmr_register_suspend_resume_callback,0,source_kind,scalar,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,acpi_pmtmr_register_suspend_resume_callback,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,acpi_pmtmr_register_suspend_resume_callback,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,acpi_pmtmr_register_suspend_resume_callback,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,acpi_pmtmr_register_suspend_resume_callback,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,acpi_pmtmr_register_suspend_resume_callback,0,users,2,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,freader_init_from_file,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,freader_init_from_file,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,freader_init_from_file,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,freader_init_from_file,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,freader_init_from_file,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,freader_init_from_file,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,freader_init_from_file,1,users,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,swap_ex,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,swap_ex,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,swap_ex,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,swap_ex,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,swap_ex,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,swap_ex,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,swap_ex,0,users,8,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,radix_tree_node_ctor,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,radix_tree_node_ctor,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,radix_tree_node_ctor,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,radix_tree_node_ctor,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,radix_tree_node_ctor,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,radix_tree_node_ctor,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,radix_tree_node_ctor,0,users,2,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,__siphash_unaligned,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,__siphash_unaligned,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__siphash_unaligned,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__siphash_unaligned,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__siphash_unaligned,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__siphash_unaligned,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__siphash_unaligned,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,__hsiphash_unaligned,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,__hsiphash_unaligned,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__hsiphash_unaligned,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__hsiphash_unaligned,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__hsiphash_unaligned,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__hsiphash_unaligned,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__hsiphash_unaligned,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,default_pointer,2,verifier_message,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,default_pointer,2,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,default_pointer,2,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,default_pointer,2,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,default_pointer,2,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,default_pointer,2,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,default_pointer,2,users,3,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,ip_compute_csum,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,ip_compute_csum,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ip_compute_csum,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ip_compute_csum,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ip_compute_csum,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ip_compute_csum,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,ip_compute_csum,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,csum_partial,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,csum_partial,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,csum_partial,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,csum_partial,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,csum_partial,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,csum_partial,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,csum_partial,0,users,2,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,csum_partial_copy_nocheck,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,csum_partial_copy_nocheck,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,csum_partial_copy_nocheck,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,csum_partial_copy_nocheck,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,csum_partial_copy_nocheck,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,csum_partial_copy_nocheck,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,csum_partial_copy_nocheck,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,insn_init,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,insn_init,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,insn_init,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,insn_init,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,insn_init,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,insn_init,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,insn_init,1,users,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,insn_decode,1,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,insn_decode,1,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,insn_decode,1,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,insn_decode,1,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,insn_decode,1,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,insn_decode,1,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,insn_decode,1,users,7,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,arch_wb_cache_pmem,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,arch_wb_cache_pmem,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,arch_wb_cache_pmem,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,arch_wb_cache_pmem,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,arch_wb_cache_pmem,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,arch_wb_cache_pmem,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,arch_wb_cache_pmem,0,users,1,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+prototype_052645,__memcpy_flushcache,0,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T052645Z/per-function.jsonl.gz
+newer_prepared_DI,__memcpy_flushcache,0,source_kind,void,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__memcpy_flushcache,0,ir_type,ptr,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__memcpy_flushcache,0,pointee_name,,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__memcpy_flushcache,0,pointee_bits,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__memcpy_flushcache,0,forward,0,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+newer_prepared_DI,__memcpy_flushcache,0,users,5,prototype-source.csv; WK 081925 prepared IR; physical-index comparison only
+screen,,-1,newer_reported_slot_void,108,cross-snapshot diagnostic; not a new verifier verdict
+screen,,-1,newer_reported_slot_record,7,cross-snapshot diagnostic; not a new verifier verdict
+screen,,-1,newer_reported_slot_scalar,5,cross-snapshot diagnostic; not a new verifier verdict
+screen,,-1,newer_reported_slot_nonpointer,1,cross-snapshot diagnostic; not a new verifier verdict
+reused_U_control,,-1,matrix_verdict_counts,12 admit / 38 reject / 2 unmeasured,experiments/u-imports/typed-store-landing-20261010.csv
+reused_U_control,,-1,separate_native_insertion_cases,64,experiments/u-imports/typed-store-landing-20261010.md
