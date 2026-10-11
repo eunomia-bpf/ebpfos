@@ -132,6 +132,14 @@ and the independent evidence audit; remaining time includes canonical
 preparation, reporting and cleanup. The replay keeps the original compiler
 snapshot and changes only the requested plugin.
 
+After all independent compiler workers join, the controller publishes
+`compilation-only.jsonl.gz` and a compilation-checkpoint analysis/CSV before
+source-authority generation and load preparation. Named compile gains/losses
+require a completed production baseline with matching IR/image/BTF; a new
+descriptor context has no inferred delta. Source dependency reach remains
+separate from verdicts. This early feedback leaves the completed admission
+and closure headline pending the full KVM audit ([controls/CSV](../../docs/history/wk-runs/wk-compiler-checkpoint-20261011.md)).
+
 ## Open problems and evidence
 
 The [first paired stock/L1 result and CSV](../../docs/history/wk-runs/wk-l1-delta-20261011T003008Z.md)

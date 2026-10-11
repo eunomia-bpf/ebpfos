@@ -50,8 +50,18 @@ def render(name, data):
         if checkpoint:
             for metric in ['compiled_originals','compiled_auxiliary','original_denominator','compiled_total']:
                 writer.writerow(['completed compilation only',metric,checkpoint[metric],'functions','compiler-checkpoint.json.gz'])
-            for state in ['gained','lost']:
-                for function in checkpoint['delta'][state]:writer.writerow(['compiler delta '+state,function,1,'function','compiler-checkpoint.json.gz'])
+            if checkpoint.get('delta') is not None:
+                for state in ['gained','lost']:
+                    for function in checkpoint['delta'][state]:writer.writerow(['compiler delta '+state,function,1,'function','compiler-checkpoint.json.gz'])
+            for cluster in checkpoint.get('compiler_failure_causes', []):
+                writer.writerow(['normalized compiler cause', cluster['cause'], cluster['functions'], 'functions', 'compiler-checkpoint.json.gz'])
+            writer.writerow(['normalized compiler cause explicit total', 'unimplemented opcode',
+                sum(c['functions'] for c in checkpoint.get('compiler_failure_causes', []) if 'unimplemented opcode' in c['cause']),
+                'functions', 'compiler-checkpoint.json.gz'])
+            for callee in checkpoint.get('blocking_callees', [])[:25]:
+                writer.writerow(['source dependency (overlapping sets)', callee['callee'], callee['functions'], 'compiled original functions', 'compiler-checkpoint.json.gz'])
+            if 'source_roots_with_uncompiled_callees' in checkpoint:
+                writer.writerow(['source dependency only', 'dependency not compiled', checkpoint['source_roots_with_uncompiled_callees'], 'compiled original functions', 'compiler-checkpoint.json.gz'])
             for metric,value in checkpoint['operations'].items():writer.writerow(['compile cache operation',metric,value,'operations','compiler-checkpoint.json.gz'])
             writer.writerow(['compile phase before preparation','cache_elapsed',checkpoint['cache_elapsed_seconds'],'seconds','compiler-checkpoint.json.gz'])
         text=(f'# {name}: incomplete batch\n\nRaw: `results/{name}/`. '
@@ -63,11 +73,17 @@ def render(name, data):
         if checkpoint:
             delta=checkpoint['delta']
             text+=(f'Compilation subsequently completed: {checkpoint["compiled_originals"]}/{checkpoint["original_denominator"]} originals and '
-                   f'{checkpoint["compiled_auxiliary"]} auxiliary bodies. Versus `{checkpoint["baseline"]}`, compiled originals '
-                   f'changed {delta["net"]:+d}: {len(delta["gained"])} gained, {len(delta["lost"])} lost. '
-                   'The named gains/losses and actual cache operations are extracted beside this analysis; '
+                   f'{checkpoint["compiled_auxiliary"]} auxiliary bodies. ')
+            if delta is not None:
+                text+=(f'Versus `{checkpoint["baseline"]}`, compiled originals changed {delta["net"]:+d}: '
+                       f'{len(delta["gained"])} gained, {len(delta["lost"])} lost. ')
+            else:
+                text+='No completed production baseline matches this canonical IR and descriptor image/BTF; no compiler delta is inferred. '
+            text+=('The named gains/losses, cause-only ranks, overlapping source blockers and actual cache operations are extracted beside this analysis; '
                    'stock loads and closure results remain pending. '
-                   'The compiler-checkpoint script and compressed compilation-only table retain the calculation.\n\n')
+                   'The compiler-checkpoint script and compressed compilation-only table retain the calculation. '
+                   'Source dependency reach is not a verifier verdict or predicted admission gain. '
+                   'The setup/compile cache clock excludes preparation, KVM and final reporting/publication; it is not complete incremental latency.\n\n')
         if failure:
             text+='The compressed failure record retains the actual interruption: '+json.dumps(failure.get('failure',failure),sort_keys=True)+'.\n\n'
         if control:text+=f'The retained host regression log reports {control["tests_passed"]} tests passed. These include mocked orchestration controls and establish no KVM execution or admission.\n\n'

@@ -1114,6 +1114,14 @@ def run_once(args):
 
 
 def finish_run(args, run, build, prepared, original, inventory, rows, key):
+    # Compilation has joined every worker. Publish its own feedback before
+    # source-authority generation and load preparation/KVM can delay it.
+    from retention import bundle_raw
+    bundle_raw(run/'compile')
+    if not args.limit and CACHE is not None:
+        from compiler_checkpoint import publish_checkpoint
+        publish_checkpoint(run, {row['function'] for row in original}, inventory, rows,
+                           CACHE.snapshot())
     # Only WK analyzes the prepared image for its own L1 load. The compiler
     # emits destination authority, not nonnull/value/lifetime assumptions.
     # Frozen older snapshots have no field-tool and retain their measured
@@ -1131,10 +1139,6 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
         for name, path in [('field-authority.tsv',fields),('scalar-authority.tsv',scalar),('write-sites.tsv',sites)]:
             packed(run/(name+'.gz'),path.read_bytes())
             path.unlink()
-    # Compilation has joined every worker. Preserve its gzip records in one
-    # bundle now, releasing small-file blocks while load preparation runs.
-    from retention import bundle_raw
-    bundle_raw(run/'compile')
     load_jobs = args.load_jobs or args.jobs
     print(f'load preparation workers {load_jobs}; compiler/KVM workers {args.jobs}', flush=True)
     assemble_all(build, run, prepared, inventory, rows, load_jobs)

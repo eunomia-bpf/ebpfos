@@ -1,0 +1,22 @@
+scope,metric,value,raw_source
+host checkpoint control,actual_partial_emitted,6957,checkpoint-control/control.json.gz
+host checkpoint control,actual_partial_terminal_rows,8664,checkpoint-control/control.json.gz
+host checkpoint control,complete_compiler_checkpoint,False,checkpoint-control/control.json.gz
+host checkpoint control,controller_argv,/usr/bin/python3 /workspaces/repository/experiments/wk-whole-kernel/run.py --jobs 16 --batch-size 128 --watch --kernel-build /workspaces/repository/.build/wk-typed-store-a79e8e343/image --load-jobs 6 ,checkpoint-control/control.json.gz
+host checkpoint control,controller_pid,2549854,checkpoint-control/control.json.gz
+host checkpoint control,descriptor_btf_sha256,e1b7de3c60a2647e43b84078cb6a4a8e21890117be3ac49aa64ce550e6a08b76,checkpoint-control/control.json.gz
+host checkpoint control,host_suite_seconds,7.063,checkpoint-control/control.json.gz
+host checkpoint control,host_tests_passed,180,checkpoint-control/control.json.gz
+host checkpoint control,image_sha256,29ff660fa443c51d2c73e0d179cf8f0db222638828465e696e76088703d7be58,checkpoint-control/control.json.gz
+host checkpoint control,new_KVM_calls,0,checkpoint-control/control.json.gz
+host checkpoint control,new_compiler_calls,0,checkpoint-control/control.json.gz
+host checkpoint control,observer_launched,False,checkpoint-control/control.json.gz
+host checkpoint control,original_denominator,20965,checkpoint-control/control.json.gz
+host checkpoint control,prepared_inventory,21396,checkpoint-control/control.json.gz
+host checkpoint control,schema_draft_executed,False,checkpoint-control/control.json.gz
+host checkpoint control,schema_raw_field,results/wk-20261011T052645Z,checkpoint-control/control.json.gz
+host checkpoint control,scope,host implementation controls and observer preflight; no new compiler or KVM invocation,checkpoint-control/control.json.gz
+host checkpoint control,initial_host_tests_passed,179,checkpoint-control/control.json.gz
+host checkpoint control,initial_host_suite_seconds,3.231,checkpoint-control/control.json.gz
+host checkpoint control,final_host_controls_utc,2026-10-11T08:42:02.999642+00:00,checkpoint-control/control.json.gz
+schema readback,run_field_present,False,checkpoint-control/schema-readback.json.gz

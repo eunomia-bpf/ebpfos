@@ -1,0 +1,105 @@
+"""Joined compile feedback keeps source names and descriptor comparisons honest."""
+import gzip
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import compiler_checkpoint as checkpoint
+from evidence import metadata, render
+from run import packed
+
+
+class Checkpoint(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.before = self.root/'wk-20261011T010000Z'
+        self.run = self.root/'wk-20261011T020000Z'; self.run.mkdir()
+        self.inputs = {'linked-ir.bc': 'IR', 'vmlinux.btf': 'BTF', 'image.bzImage': 'image'}
+        packed(self.run/'identity.json.gz', json.dumps({'input': self.inputs}).encode())
+        self.inventory = [dict(id='0', function='generated', callees='', indirect='0'),
+                          dict(id='1', function='root', callees='callee,external', indirect='0'),
+                          dict(id='2', function='callee', callees='', indirect='0')]
+        self.rows = {int(row['id']): dict(id=int(row['id']), function=row['function'],
+                    compiled=row['function'] != 'callee', compiler_stage='compiled' if row['function'] != 'callee' else 'types',
+                    compiler_message='', admitted=False, verification='pending') for row in self.inventory}
+        packed(self.run/'compile/2/types.gz', b'{"rc":1}\nLLVM ERROR: unimplemented opcode retained')
+        self.metrics = dict(elapsed_seconds=12.5, operations={'function_result_reused': 1, 'function_result_executed': 2})
+
+    def record(self):
+        return checkpoint.record(self.run, {'root', 'callee'}, self.inventory, self.rows, self.metrics)
+
+    def baseline(self, inputs=None):
+        self.before.mkdir()
+        packed(self.before/'summary.json.gz', json.dumps(dict(raw='results/'+self.before.name,
+            diagnostic=False, benchmark=False, comparison_inputs=inputs or self.inputs)).encode())
+        packed(self.before/'per-function.jsonl.gz', b'{"function":"root","compiled":false,"admitted":false,"closure_complete":false}\n'
+            b'{"function":"callee","compiled":true,"admitted":true,"closure_complete":true}\n')
+
+    def test_original_names_not_prepared_ids_and_no_admission_mutation(self):
+        self.baseline()
+        data, saved = self.record()
+        self.assertEqual(data['compiled_originals'], 1)
+        self.assertEqual(data['compiled_auxiliary'], 1)
+        self.assertEqual(data['delta'], dict(net=0, gained=['root'], lost=['callee']))
+        self.assertEqual(data['source_roots_with_uncompiled_callees'], 1)
+        self.assertEqual(data['blocking_callees'], [dict(callee='callee', functions=1, state='not compiled'),
+            dict(callee='external', functions=1, state='unavailable body or binding')])
+        self.assertEqual(data['compiler_failure_causes'][0]['cause'], 'types: unimplemented opcode')
+        self.assertTrue(all(row['verification']=='pending' and not row['admitted'] for row in saved))
+        self.assertNotIn('compiler_cause', self.rows[2])
+
+    def test_changed_canonical_ir_image_or_btf_has_no_delta(self):
+        self.baseline()
+        for name in self.inputs:
+            with self.subTest(name=name):
+                packed(self.run/'identity.json.gz', json.dumps({'input':dict(self.inputs, **{name:'changed'})}).encode())
+                data, _ = self.record()
+                self.assertIsNone(data['baseline']); self.assertIsNone(data['delta'])
+
+    def test_missing_terminal_row_refuses_partial_compilation(self):
+        del self.rows[2]
+        with self.assertRaisesRegex(ValueError, 'every prepared terminal row'):
+            self.record()
+
+    def test_same_context_archived_baseline_remains_comparable(self):
+        from retention import preserve_metadata
+        import shutil
+        self.baseline(); (self.root/'wk-history').mkdir()
+        preserve_metadata(self.before, self.root/'wk-history')
+        shutil.rmtree(self.before)
+        data, _ = self.record()
+        self.assertEqual(data['delta']['gained'], ['root'])
+        self.assertEqual(data['delta']['lost'], ['callee'])
+
+    def test_publication_has_only_compile_projection_and_explicit_pending_claims(self):
+        with patch('evidence.publish') as publish:
+            checkpoint.publish_checkpoint(self.run, {'root', 'callee'}, self.inventory, self.rows, self.metrics)
+        publish.assert_called_once_with(self.root, [self.run])
+        text, table = render(self.run.name, metadata(self.root, self.run))
+        self.assertIn('no compiler delta is inferred', text)
+        self.assertIn('not complete incremental latency', text)
+        self.assertIn('dependency not compiled', table)
+        self.assertIn('types: unimplemented opcode', table)
+        saved = [json.loads(line) for line in gzip.decompress((self.run/'compilation-only.jsonl.gz').read_bytes()).splitlines()]
+        self.assertEqual(len(saved), 3)
+        self.assertTrue(all('admitted' not in row and 'closure_complete' not in row for row in saved))
+        self.assertLess(len(table.encode()), 1_000_000)
+        packed(self.run/'summary.json.gz', b'{}')
+        with patch('evidence.publish') as publish:
+            checkpoint.publish_checkpoint(self.run, {'root', 'callee'}, self.inventory, self.rows, self.metrics)
+        publish.assert_not_called()
+
+    def test_git_failure_retains_checkpoint_and_does_not_stop_load_phase(self):
+        with patch('evidence.publish', side_effect=RuntimeError('git push failed')):
+            result = checkpoint.publish_checkpoint(self.run, {'root', 'callee'}, self.inventory, self.rows, self.metrics)
+        self.assertFalse(result)
+        self.assertTrue((self.run/'compiler-checkpoint.json.gz').is_file())
+        self.assertTrue((self.run/'compilation-only.jsonl.gz').is_file())
+        failure = json.loads(gzip.decompress((self.run/'compiler-checkpoint-publication-failure.json.gz').read_bytes()))
+        self.assertEqual(failure, dict(error='git push failed', raw_retained=True))
+
+
+if __name__ == '__main__': unittest.main()

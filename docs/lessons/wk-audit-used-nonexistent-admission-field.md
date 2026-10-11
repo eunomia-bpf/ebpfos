@@ -15,6 +15,16 @@ both the failure and recipe. Raw:
 `results/wk-20261011T052645Z/descriptor-delta/`. No new compiler/KVM call or
 body verdict follows from correcting that metadata lookup.
 
+The [automatic compilation-checkpoint control/CSV](../history/wk-runs/wk-compiler-checkpoint-20261011.md)
+caught the same trap during review: its unexecuted draft queried a summary
+`run` field, while actual summaries retain the path as `raw`. The saved draft
+and real key readback are compressed under
+`results/wk-20261011T081925Z/checkpoint-control/`. The corrected publisher
+tests matching live and archived baselines and declines a comparison when
+IR/image/BTF changes. All 180 host tests pass; this review supplied no new
+compiler/KVM call, body verdict or completed rerun timing. Inspecting the
+producer schema before invoking the draft avoided publishing a broken delta.
+
 ## Root cause
 
 The audit assumed a schema field absent from both produced and saved rows. A load return alone is also a different fact from the actual source subprogram's verdict; correcting the key had to preserve that distinction rather than compare only process status. The original traceback establishes a host audit error, not a compiler or stock-verifier rejection.
