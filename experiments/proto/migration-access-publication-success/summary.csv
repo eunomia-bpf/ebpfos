@@ -1,0 +1,7 @@
+run,mode,policy,trials,source_entries,held_submissions,successful_parent_publications,second_publication_attempts,successful_second_publications,failed_publications,refused_submissions,cancellations,cancellations_rejected,publication_claims,publication_claims_rejected,continuations_completed,continuations_rejected,reservations,releases,migrations,copies_rejected,count_underflows,changed_markers,missing_published_updates,timeouts,unexpected_errors
+proto-migration-access-publication-success-20261011-01,native,publish_after_cancel,16,192,16,16,16,16,0,0,16,0,0,0,32,0,16,16,16,48,16,16,16,0,0
+proto-migration-access-publication-success-20261011-01,native,claim_after_cancel,16,192,16,16,0,0,0,16,16,0,0,16,16,16,16,16,16,48,0,0,0,0,0
+proto-migration-access-publication-success-20261011-01,native,claim_before_cancel,16,192,16,16,16,16,0,0,0,16,16,0,32,0,16,16,16,48,0,0,0,0,0
+proto-migration-access-publication-success-20261011-01,compiled,publish_after_cancel,16,192,16,16,16,16,0,0,16,0,0,0,32,0,16,16,16,48,16,16,16,0,0
+proto-migration-access-publication-success-20261011-01,compiled,claim_after_cancel,16,192,16,16,0,0,0,16,16,0,0,16,16,16,16,16,16,48,0,0,0,0,0
+proto-migration-access-publication-success-20261011-01,compiled,claim_before_cancel,16,192,16,16,16,16,0,0,0,16,16,0,32,0,16,16,16,48,0,0,0,0,0

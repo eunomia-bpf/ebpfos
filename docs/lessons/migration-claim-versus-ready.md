@@ -676,3 +676,47 @@ owner death, source lock/RCU discipline, generated continuations, Linux workqueu
 drain, whole-call quiescence and retirement remain open. Counts remain diagnostic,
 not a product per-call charge. This extends the existing cleanup/access trap;
 no compiler, kernel or verifier rule changes. Safety remains in design.md.
+
+## Successful publication after cancellation escaped pending accounting
+
+[Migration access publication ownership](../../experiments/proto/migration-access-publication-success/README.md)
+measures real successful publication after cancellation while submission is
+held. A parent takes one reservation, publishes key 0 in a capacity-two kernel
+HASH map, increments the counter and returns. CPU 2 adds another pending
+contribution 1→2 and holds before inserting key 1. CPU 1 attempts cancellation.
+Unlike the previous failure-cleanup test, every attempted second publication
+succeeds: 32 per separate native/stock-JIT KVM guest. Sixteen other submissions
+refuse publication before calling the helper. Both guests use actual kernel maps.
+
+All 16 producers that publish after cancellation removed their contribution
+really insert key 1. Key 0 then completes, subtracts pending 1→0 and releases
+access while key 1 is active. Copying succeeds; key 1 uses its saved old offset,
+changes the marker instead of the counter, then underflows pending to UINT64_MAX.
+Copying and the wrong-field update precede the underflow. All 16 producers that
+claim publication ownership 1→2 after cancellation receive zero and reject 125
+without calling the map helper. Key 1 remains absent and the admitted update
+is preserved. All 16 producers that claim before the hold retain pending two:
+cancellation receives ownership two and rejects 125, publication succeeds, key
+0 completes 2→1, intervening copying rejects 16, and key 1 completes 1→0 before
+copying. Both published updates are preserved.
+
+Native/JIT match 96 trials / 1,248 snapshots / 192 reports / 1,152 entries.
+Each guest takes/releases 48 reservations, including the corrupted cases.
+All 48 stock loads admit at unchanged budgets; first builds, guests and
+extraction pass with zero timeouts, recursion misses or unexpected errors.
+An explicit publication-attempted field distinguishes skipped calls from
+successful helper returns; map_status zero alone cannot do so. Both boots
+report unstable tracing clocks and switch to the global clock; no timing claim.
+Compressed raw evidence remains retained.
+
+Cancellation that removes a submission's contribution must prevent its later
+publication, or lose to publication ownership and leave accounting intact.
+The measured ownership comparison exercises both orders, retaining access
+until every actually published record finishes. Cancellation is a fixture
+operation, not cancellation of the kernel map helper or a real workqueue item.
+Failures after publication ownership, retries, simultaneous submissions,
+group/ownership-word reuse, owner death, source lock/RCU discipline, generated
+continuations, Linux workqueue drain, whole-call quiescence and retirement
+remain open. Counts are diagnostic, not a product per-call charge. This extends
+the existing cleanup/access trap; no compiler, kernel or verifier rule changes.
+Safety remains in design.md.
