@@ -1,0 +1,141 @@
+member,line_in_preview,record,key,value
+proto-rb-node-reuse-phases-20261011/header-input.json.gz,0,json,path,/workspaces/repository/results/px3-percpu-context-exclusion-20261010-01/headers-and-build-source.tar.gz
+proto-rb-node-reuse-phases-20261011/header-input.json.gz,0,json,source_revision,b809cfaaf37b
+proto-rb-node-reuse-phases-20261011/module-build.log.gz,1,observation,text,"{""argv"": [""make"", ""-s"", ""-C"", ""/workspaces/repository/results/proto-rb-node-reuse-phases-20261011/work/source"", ""O=/workspaces/repository/results/proto-rb-node-reuse-phases-20261011/work/prepared"", ""M=/workspaces/repository/results/proto-rb-node-reuse-phases-20261011/work/module"", ""-j2"", ""modules""], ""rc"": 2}"
+proto-rb-node-reuse-phases-20261011/module-build.log.gz,1,json_log_field,rc,2
+proto-rb-node-reuse-phases-20261011/module-build.log.gz,1,field,O,"/workspaces/repository/results/proto-rb-node-reuse-phases-20261011/work/prepared"","
+proto-rb-node-reuse-phases-20261011/module-build.log.gz,1,field,M,"/workspaces/repository/results/proto-rb-node-reuse-phases-20261011/work/module"","
+proto-rb-node-reuse-phases-20261011/module-build.log.gz,3,observation,text,probe.c:107:2: error: function declaration isn’t a prototype [-Werror=strict-prototypes]
+proto-rb-node-reuse-phases-20261011/module-build.log.gz,3,field,Werror,strict-prototypes]
+proto-rb-node-reuse-phases-20261011/module-build.log.gz,6,observation,text,probe.c:107:2: error: function ‘get_current’ is initialized like a variable
+proto-rb-node-reuse-phases-20261011/module-build.log.gz,7,observation,text,probe.c:122:11: error: lvalue required as left operand of assignment
+proto-rb-node-reuse-phases-20261011/module-build.log.gz,11,observation,text,make[3]: *** [/workspaces/repository/results/proto-rb-node-reuse-phases-20261011/work/source/scripts/Makefile.build:289: probe.o] Error 1
+proto-rb-node-reuse-phases-20261011/module-build.log.gz,12,observation,text,make[2]: *** [/workspaces/repository/results/proto-rb-node-reuse-phases-20261011/work/source/Makefile:2165: .] Error 2
+proto-rb-node-reuse-phases-20261011/module-build.log.gz,13,observation,text,make[1]: *** [/workspaces/repository/results/proto-rb-node-reuse-phases-20261011/work/source/Makefile:248: __sub-make] Error 2
+proto-rb-node-reuse-phases-20261011/module-build.log.gz,14,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+proto-rb-node-reuse-phases-20261011/native-compiler.log.gz,1,observation,text,"{""argv"": [""gcc"", ""--version""], ""rc"": 0}"
+proto-rb-node-reuse-phases-20261011/native-compiler.log.gz,1,json_log_field,rc,0
+proto-rb-node-reuse-phases-20261011/corrected/header-input.json.gz,0,json,path,/workspaces/repository/results/px3-percpu-context-exclusion-20261010-01/headers-and-build-source.tar.gz
+proto-rb-node-reuse-phases-20261011/corrected/header-input.json.gz,0,json,source_revision,b809cfaaf37b
+proto-rb-node-reuse-phases-20261011/corrected/native-command.json.gz,0,json,argv.length,16
+proto-rb-node-reuse-phases-20261011/corrected/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-rb-node-reuse-phases-20261011/corrected/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-rb-node-reuse-phases-20261011/corrected/native-command.json.gz,0,json,argv[2],-cpu
+proto-rb-node-reuse-phases-20261011/corrected/native-command.json.gz,0,json,argv[3],host
+proto-rb-node-reuse-phases-20261011/corrected/native-command.json.gz,0,json,argv[4],-smp
+proto-rb-node-reuse-phases-20261011/corrected/native-command.json.gz,0,json,argv[5],1
+proto-rb-node-reuse-phases-20261011/corrected/native-command.json.gz,0,json,argv[6],-m
+proto-rb-node-reuse-phases-20261011/corrected/native-command.json.gz,0,json,argv[7],1024
+proto-rb-node-reuse-phases-20261011/corrected/native-command.json.gz,0,json,argv[8],-kernel
+proto-rb-node-reuse-phases-20261011/corrected/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-rb-node-reuse-phases-20261011/corrected/native-command.json.gz,0,json,argv[10],-initrd
+proto-rb-node-reuse-phases-20261011/corrected/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-rb-node-reuse-phases-20261011/corrected/work/native-guest/initramfs.gz
+proto-rb-node-reuse-phases-20261011/corrected/native-command.json.gz,0,json,argv[12],-append
+proto-rb-node-reuse-phases-20261011/corrected/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 log_buf_len=4M init=/init
+proto-rb-node-reuse-phases-20261011/corrected/native-command.json.gz,0,json,argv[14],-nographic
+proto-rb-node-reuse-phases-20261011/corrected/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-rb-node-reuse-phases-20261011/corrected/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-rb-node-reuse-phases-20261011/corrected/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-rb-node-reuse-phases-20261011/corrected/native-serial.log.gz,527,observation,text,PROTO_RESULTS_END
+proto-rb-node-reuse-phases-20261011/corrected/module-build.log.gz,1,observation,text,"{""argv"": [""make"", ""-s"", ""-C"", ""/workspaces/repository/results/proto-rb-node-reuse-phases-20261011/corrected/work/source"", ""O=/workspaces/repository/results/proto-rb-node-reuse-phases-20261011/corrected/work/prepared"", ""M=/workspaces/repository/results/proto-rb-node-reuse-phases-20261011/corrected/work/module"", ""-j2"", ""modules""], ""rc"": 0}"
+proto-rb-node-reuse-phases-20261011/corrected/module-build.log.gz,1,json_log_field,rc,0
+proto-rb-node-reuse-phases-20261011/corrected/module-build.log.gz,1,field,O,"/workspaces/repository/results/proto-rb-node-reuse-phases-20261011/corrected/work/prepared"","
+proto-rb-node-reuse-phases-20261011/corrected/module-build.log.gz,1,field,M,"/workspaces/repository/results/proto-rb-node-reuse-phases-20261011/corrected/work/module"","
+proto-rb-node-reuse-phases-20261011/corrected/module-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-rb-node-reuse-phases-20261011/corrected/work/module/probe.o""], ""rc"": 0}"
+proto-rb-node-reuse-phases-20261011/corrected/module-disassembly.log.gz,1,json_log_field,rc,0
+proto-rb-node-reuse-phases-20261011/corrected/module-disassembly.log.gz,496,observation,text,5b4: R_X86_64_PLT32	__stack_chk_fail-0x4
+proto-rb-node-reuse-phases-20261011/corrected/module-disassembly.log.gz,1391,observation,text,118b: R_X86_64_PLT32	__stack_chk_fail-0x4
+proto-rb-node-reuse-phases-20261011/corrected/native-compiler.log.gz,1,observation,text,"{""argv"": [""gcc"", ""--version""], ""rc"": 0}"
+proto-rb-node-reuse-phases-20261011/corrected/native-compiler.log.gz,1,json_log_field,rc,0
+proto-rb-node-reuse-phases-20261011/corrected/work/native-guest/serial.log,10,observation,text,PROTO_RESULTS_BEGIN
+proto-rb-node-reuse-phases-20261011/corrected/work/native-guest/serial.log,527,observation,text,PROTO_RESULTS_END
+proto-rb-node-reuse-phases-20261011/corrected/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-rb-node-reuse-phases-20261011/corrected/native/kernel.log.gz,342,observation,text,"[    0.559469] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-rb-node-reuse-phases-20261011/corrected/native/kernel.log.gz,349,observation,text,[    0.561160] busybox (52) used greatest stack depth: 13848 bytes left
+proto-rb-node-reuse-phases-20261011/corrected/native/kernel.log.gz,1083,observation,text,[    0.593946] PX_RB_REUSE_RESULT cases=732 failures=0
+proto-rb-node-reuse-phases-20261011/corrected/native/kernel.log.gz,1083,field,cases,732
+proto-rb-node-reuse-phases-20261011/corrected/native/kernel.log.gz,1083,field,failures,0
+proto-rb-node-reuse-phases-20261011/corrected/native/kernel.log.gz,1084,observation,text,[    0.594262] busybox (57) used greatest stack depth: 13488 bytes left
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,regular_files,20920
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,member_bytes,166170384
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..gz,30
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions.[no suffix],4088
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..conf,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..release,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..cmd,10
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..h,14516
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..mod,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..d,1
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..c,1353
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..cpu,4
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..debug,4
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..assembler,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..um,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..cpufeatures,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..S,298
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..txt,8
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..dts,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..awk,10
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..in,4
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..ld,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..sh,106
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..include,8
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..tbl,8
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..config,6
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..pl,36
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..py,116
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..modfinal,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..gcc-plugins,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..kmsan,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..userprogs,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..package,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..lib,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..orderFile,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..rs,6
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..warn,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..kstack_erase,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..kcsan,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..dtbs,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..ubsan,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..context-analysis,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..modinst,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..headersinst,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..scl,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..btf,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..defconf,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..vmlinux,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..vmlinux_o,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..compiler,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..host,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..kcov,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..propeller,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..dtbinst,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..kasan,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..randstruct,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..vdsoinst,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..autofdo,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..clean,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..clang,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..build,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..modpost,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..checkpatch,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..asm-headers,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..y,6
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..l,6
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..spec,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..template,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..ui,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..cc,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..xpm,26
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..WARNING,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..ini,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..inc1,4
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..inc2,4
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..inc3,4
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..cocci,152
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..order,1
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..o,3
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..ko,2
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..symvers,1
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,extensions..log,1
+proto-rb-node-reuse-phases-20261011:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,3
