@@ -187,3 +187,12 @@ normalized cause only,pointer_provenance: # invalid mem access '<symbol>',,4,fun
 mandatory cause display,inline assembly (explicit total),,0,functions,result.json.gz
 mandatory cause display,codegen: unimplemented opcode,,0,functions,result.json.gz
 mandatory cause display,dependency not compiled,,0,functions,result.json.gz
+post-publication retirement,scope,,"""post-publication selected-load symlink and private loader/codec retirement only; parent objects/cache/raw KVM tables retained""",count,retirement.json.gz
+post-publication retirement,publication_commit,,"""88b14755e""",count,retirement.json.gz
+post-publication retirement,load_object_symlinks_removed,,49,count,retirement.json.gz
+post-publication retirement,parent_selected_objects_retained,,49,count,retirement.json.gz
+post-publication retirement,parent_load_objects_present,,10310,count,retirement.json.gz
+post-publication retirement,scratch_files_removed,,2,count,retirement.json.gz
+post-publication retirement,scratch_bytes_removed,,5650696,bytes,retirement.json.gz
+post-publication retirement,new_compiler_calls,,0,count,retirement.json.gz
+post-publication retirement,new_KVM_calls,,0,count,retirement.json.gz
