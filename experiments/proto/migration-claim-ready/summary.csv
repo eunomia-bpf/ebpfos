@@ -1,0 +1,7 @@
+run,mode,policy,trials,source_entries,writes,reads,claims,claim_winners,claim_losers,copies,premature_wrong_reads,deferred_reads,correct_post_copy_reads,final_states_matching_baseline,errors
+proto-migration-claim-ready-20261011-01,native,no_migration,16,64,32,32,0,0,0,0,0,0,16,16,0
+proto-migration-claim-ready-20261011-01,native,ready_at_claim,16,112,32,32,32,16,16,16,16,0,16,16,0
+proto-migration-claim-ready-20261011-01,native,busy_until_copy,16,112,32,32,32,16,16,16,0,16,16,16,0
+proto-migration-claim-ready-20261011-01,compiled,no_migration,16,64,32,32,0,0,0,0,0,0,16,16,0
+proto-migration-claim-ready-20261011-01,compiled,ready_at_claim,16,112,32,32,32,16,16,16,16,0,16,16,0
+proto-migration-claim-ready-20261011-01,compiled,busy_until_copy,16,112,32,32,32,16,16,16,0,16,16,16,0
