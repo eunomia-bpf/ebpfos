@@ -1,0 +1,1077 @@
+member,line_in_preview,record,key,value
+v-combined-record-indices-20261010/adjtimex-summary.json,0,json,.length,2
+v-combined-record-indices-20261010/adjtimex-summary.json,0,json,[0].id,64710
+v-combined-record-indices-20261010/adjtimex-summary.json,0,json,[0].function,ntp_adjtimex
+v-combined-record-indices-20261010/adjtimex-summary.json,0,json,[0].variant,before
+v-combined-record-indices-20261010/adjtimex-summary.json,0,json,[0].slots,470
+v-combined-record-indices-20261010/adjtimex-summary.json,0,json,[0].rc,-13
+v-combined-record-indices-20261010/adjtimex-summary.json,0,json,[0].named_safe,false
+v-combined-record-indices-20261010/adjtimex-summary.json,0,json,[0].terminal,"ull(id=1,sz=8) R10=fp0
+mark_precise: frame0: last_idx -1 first_idx 15 subseq_idx 15 
+36: R1=scalar(smin=0,smax=umax=0x67ffffff98,smax32=0x7ffffff8,umax32=0xfffffff8,var_off=(0x0; 0x7ffffffff8)) R2=map_value(ks=4,vs=104,smin=umin=80,smax=umax=0x67ffffffe8,smax32=0x7ffffff8,umax32=0xfffffff8,var_off=(0x0; 0x7ffffffff8))
+;  @ ntp.c:781
+36: (79) r0 = *(u64 *)(r6 +8)         ; R0=scalar() R6=mem(sz=208)
+37: (7b) *(u64 *)(r2 +0) = r0
+R2 unbounded memory access, make sure to bounds check any such access
+processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+"
+v-combined-record-indices-20261010/adjtimex-summary.json,0,json,[1].id,64711
+v-combined-record-indices-20261010/adjtimex-summary.json,0,json,[1].function,ntp_adjtimex
+v-combined-record-indices-20261010/adjtimex-summary.json,0,json,[1].variant,after
+v-combined-record-indices-20261010/adjtimex-summary.json,0,json,[1].slots,428
+v-combined-record-indices-20261010/adjtimex-summary.json,0,json,[1].rc,0
+v-combined-record-indices-20261010/adjtimex-summary.json,0,json,[1].named_safe,true
+v-combined-record-indices-20261010/adjtimex-summary.json,0,json,[1].terminal,"0x7fffffff))
+317: (bf) r1 = r4
+318: safe
+
+from 315 to 318: safe
+Func#1 ('__wk_btf_6e74705f61646a74696d6578') is safe for any args that match its prototype
+Validating __wk_btf_5f5f656270666f735f726561645f36345f6138() func#2...
+444: R1=rdonly_untrusted_mem(sz=0) R10=fp0
+;  @ readonly-chain-loads:1
+444: (79) r0 = *(u64 *)(r1 +0)        ; R0=scalar() R1=rdonly_untrusted_mem(sz=0)
+445: (95) exit
+Func#2 ('__wk_btf_5f5f656270666f735f726561645f36345f6138') is safe for any args that match its prototype
+processed 823 insns (limit 1000000) max_states_per_insn 2 total_states 45 peak_states 45 mark_read 0
+"
+v-combined-record-indices-20261010/attempts.txt,1,observation,text,"Initial host check: ('row_store', [0, 0], 65535, 65535, 0) failed because the new combined-field cases mutated the shared diagnostic globals before existing expectation checks. Moving them after the existing checks preserves each group's inputs; 909 pairs now pass."
+v-combined-record-indices-20261010/attempts.txt,2,observation,text,"Initial ordinary C fixture: LLVM SLP combined two i16 stores into <2 x i16>; the scalar-only rule correctly left that row index unchanged. Stock rejected an unbounded store; no BPF cases executed. The scalar control now makes its accesses volatile, and a vector-store exclusion was added to the host suite."
+v-combined-record-indices-20261010/differential/bpf-kvm.log,10,observation,text,ADMITTED btf=13 functions=3 globals=3 instructions=59
+v-combined-record-indices-20261010/differential/bpf-kvm.log,10,field,btf,13
+v-combined-record-indices-20261010/differential/bpf-kvm.log,10,field,functions,3
+v-combined-record-indices-20261010/differential/bpf-kvm.log,10,field,globals,3
+v-combined-record-indices-20261010/differential/bpf-kvm.log,10,field,instructions,59
+v-combined-record-indices-20261010/differential/commands.json,0,json,.length,8
+v-combined-record-indices-20261010/differential/commands.json,0,json,[0].label,native-source
+v-combined-record-indices-20261010/differential/commands.json,0,json,[0].argv.length,4
+v-combined-record-indices-20261010/differential/commands.json,0,json,[0].argv[0],opt-18
+v-combined-record-indices-20261010/differential/commands.json,0,json,[0].argv[1],-passes=verify
+v-combined-record-indices-20261010/differential/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-next-type-20261010/differential/native.bc
+v-combined-record-indices-20261010/differential/commands.json,0,json,[0].argv[3],-disable-output
+v-combined-record-indices-20261010/differential/commands.json,0,json,[0].returncode,0
+v-combined-record-indices-20261010/differential/commands.json,0,json,[1].label,bpf-source
+v-combined-record-indices-20261010/differential/commands.json,0,json,[1].argv.length,4
+v-combined-record-indices-20261010/differential/commands.json,0,json,[1].argv[0],opt-18
+v-combined-record-indices-20261010/differential/commands.json,0,json,[1].argv[1],-passes=verify
+v-combined-record-indices-20261010/differential/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-next-type-20261010/differential/bpf.bc
+v-combined-record-indices-20261010/differential/commands.json,0,json,[1].argv[3],-disable-output
+v-combined-record-indices-20261010/differential/commands.json,0,json,[1].returncode,0
+v-combined-record-indices-20261010/differential/commands.json,0,json,[2].label,bpf-export-linkage
+v-combined-record-indices-20261010/differential/commands.json,0,json,[2].argv.length,8
+v-combined-record-indices-20261010/differential/commands.json,0,json,[2].argv[0],opt-18
+v-combined-record-indices-20261010/differential/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-combined-record-indices-20261010/differential/commands.json,0,json,[2].argv[2],-load-pass-plugin
+v-combined-record-indices-20261010/differential/commands.json,0,json,[2].argv[3],/workspaces/repository/results/v-combined-record-indices-20261010/compiler/subprograms.so
+v-combined-record-indices-20261010/differential/commands.json,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-combined-record-indices-20261010/differential/commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-next-type-20261010/differential/bpf.bc
+v-combined-record-indices-20261010/differential/commands.json,0,json,[2].argv[6],-o
+v-combined-record-indices-20261010/differential/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-next-type-20261010/differential/fixed.bc
+v-combined-record-indices-20261010/differential/commands.json,0,json,[2].returncode,0
+v-combined-record-indices-20261010/differential/commands.json,0,json,[3].label,bpf-object
+v-combined-record-indices-20261010/differential/commands.json,0,json,[3].argv.length,7
+v-combined-record-indices-20261010/differential/commands.json,0,json,[3].argv[0],llc-18
+v-combined-record-indices-20261010/differential/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-combined-record-indices-20261010/differential/commands.json,0,json,[3].argv[2],-mcpu=v3
+v-combined-record-indices-20261010/differential/commands.json,0,json,[3].argv[3],-filetype=obj
+v-combined-record-indices-20261010/differential/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-next-type-20261010/differential/fixed.bc
+v-combined-record-indices-20261010/differential/commands.json,0,json,[3].argv[5],-o
+v-combined-record-indices-20261010/differential/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-next-type-20261010/differential/program.o
+v-combined-record-indices-20261010/differential/commands.json,0,json,[3].returncode,0
+v-combined-record-indices-20261010/differential/commands.json,0,json,[4].label,native-runner
+v-combined-record-indices-20261010/differential/commands.json,0,json,[4].argv.length,8
+v-combined-record-indices-20261010/differential/commands.json,0,json,[4].argv[0],clang-18
+v-combined-record-indices-20261010/differential/commands.json,0,json,[4].argv[1],-O2
+v-combined-record-indices-20261010/differential/commands.json,0,json,[4].argv[2],-static
+v-combined-record-indices-20261010/differential/commands.json,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-combined-record-indices-20261010/differential/commands.json,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-combined-record-indices-20261010/differential/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-next-type-20261010/differential/native.bc
+v-combined-record-indices-20261010/differential/commands.json,0,json,[4].argv[6],-o
+v-combined-record-indices-20261010/differential/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-next-type-20261010/differential/native
+v-combined-record-indices-20261010/differential/commands.json,0,json,[4].returncode,0
+v-combined-record-indices-20261010/differential/commands.json,0,json,[5].label,bpf-runner
+v-combined-record-indices-20261010/differential/commands.json,0,json,[5].argv.length,14
+v-combined-record-indices-20261010/differential/commands.json,0,json,[5].argv[0],clang-18
+v-combined-record-indices-20261010/differential/commands.json,0,json,[5].argv[1],-O2
+v-combined-record-indices-20261010/differential/commands.json,0,json,[5].argv[2],-static
+v-combined-record-indices-20261010/differential/commands.json,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-combined-record-indices-20261010/differential/commands.json,0,json,[5].argv[4],-I
+v-combined-record-indices-20261010/differential/commands.json,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-combined-record-indices-20261010/differential/commands.json,0,json,[5].argv[6],-I
+v-combined-record-indices-20261010/differential/commands.json,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-combined-record-indices-20261010/differential/commands.json,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-combined-record-indices-20261010/differential/commands.json,0,json,[5].argv[9],-lelf
+v-combined-record-indices-20261010/differential/commands.json,0,json,[5].argv[10],-lz
+v-combined-record-indices-20261010/differential/commands.json,0,json,[5].argv[11],-lzstd
+v-combined-record-indices-20261010/differential/commands.json,0,json,[5].argv[12],-o
+v-combined-record-indices-20261010/differential/commands.json,0,json,[5].argv[13],/workspaces/repository/.build/v-next-type-20261010/differential/bpf
+v-combined-record-indices-20261010/differential/commands.json,0,json,[5].returncode,0
+v-combined-record-indices-20261010/differential/commands.json,0,json,[6].label,native-kvm
+v-combined-record-indices-20261010/differential/commands.json,0,json,[6].argv.length,16
+v-combined-record-indices-20261010/differential/commands.json,0,json,[6].argv[0],qemu-system-x86_64
+v-combined-record-indices-20261010/differential/commands.json,0,json,[6].argv[1],-enable-kvm
+v-combined-record-indices-20261010/differential/commands.json,0,json,[6].argv[2],-cpu
+v-combined-record-indices-20261010/differential/commands.json,0,json,[6].argv[3],host
+v-combined-record-indices-20261010/differential/commands.json,0,json,[6].argv[4],-smp
+v-combined-record-indices-20261010/differential/commands.json,0,json,[6].argv[5],4
+v-combined-record-indices-20261010/differential/commands.json,0,json,[6].argv[6],-m
+v-combined-record-indices-20261010/differential/commands.json,0,json,[6].argv[7],1024
+v-combined-record-indices-20261010/differential/commands.json,0,json,[6].argv[8],-kernel
+v-combined-record-indices-20261010/differential/commands.json,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-combined-record-indices-20261010/differential/commands.json,0,json,[6].argv[10],-initrd
+v-combined-record-indices-20261010/differential/commands.json,0,json,[6].argv[11],/workspaces/repository/.build/v-next-type-20261010/differential/native-initramfs.gz
+v-combined-record-indices-20261010/differential/commands.json,0,json,[6].argv[12],-append
+v-combined-record-indices-20261010/differential/commands.json,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-combined-record-indices-20261010/differential/commands.json,0,json,[6].argv[14],-nographic
+v-combined-record-indices-20261010/differential/commands.json,0,json,[6].argv[15],-no-reboot
+v-combined-record-indices-20261010/differential/commands.json,0,json,[6].returncode,0
+v-combined-record-indices-20261010/differential/commands.json,0,json,[6].stopped_after_marker,true
+v-combined-record-indices-20261010/differential/commands.json,0,json,[7].label,bpf-kvm
+v-combined-record-indices-20261010/differential/commands.json,0,json,[7].argv.length,16
+v-combined-record-indices-20261010/differential/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-combined-record-indices-20261010/differential/commands.json,0,json,[7].argv[1],-enable-kvm
+v-combined-record-indices-20261010/differential/commands.json,0,json,[7].argv[2],-cpu
+v-combined-record-indices-20261010/differential/commands.json,0,json,[7].argv[3],host
+v-combined-record-indices-20261010/differential/commands.json,0,json,[7].argv[4],-smp
+v-combined-record-indices-20261010/differential/commands.json,0,json,[7].argv[5],4
+v-combined-record-indices-20261010/differential/commands.json,0,json,[7].argv[6],-m
+v-combined-record-indices-20261010/differential/commands.json,0,json,[7].argv[7],1024
+v-combined-record-indices-20261010/differential/commands.json,0,json,[7].argv[8],-kernel
+v-combined-record-indices-20261010/differential/commands.json,0,json,[7].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-combined-record-indices-20261010/differential/commands.json,0,json,[7].argv[10],-initrd
+v-combined-record-indices-20261010/differential/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-next-type-20261010/differential/bpf-initramfs.gz
+v-combined-record-indices-20261010/differential/commands.json,0,json,[7].argv[12],-append
+v-combined-record-indices-20261010/differential/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-combined-record-indices-20261010/differential/commands.json,0,json,[7].argv[14],-nographic
+v-combined-record-indices-20261010/differential/commands.json,0,json,[7].argv[15],-no-reboot
+v-combined-record-indices-20261010/differential/commands.json,0,json,[7].returncode,0
+v-combined-record-indices-20261010/differential/commands.json,0,json,[7].stopped_after_marker,true
+v-combined-record-indices-20261010/differential/comparison.json,0,json,entry,record_configure
+v-combined-record-indices-20261010/differential/comparison.json,0,json,paired_cases,8192
+v-combined-record-indices-20261010/differential/comparison.json,0,json,differences,0
+v-combined-record-indices-20261010/differential/comparison.json,0,json,writer_address_input_mask,null
+v-combined-record-indices-20261010/differential/comparison.json,0,json,scalar_input_limit,null
+v-combined-record-indices-20261010/differential/comparison.json,0,json,scalar_argument_masks.length,0
+v-combined-record-indices-20261010/differential/comparison.json,0,json,percpu_scalar_storage,false
+v-combined-record-indices-20261010/differential/comparison.json,0,json,observation_start,null
+v-combined-record-indices-20261010/differential/comparison.json,0,json,observation_selector,false
+v-combined-record-indices-20261010/differential/comparison.json,0,json,writer_view,null
+v-combined-record-indices-20261010/differential/comparison.json,0,json,pinned_guest_cpu,null
+v-combined-record-indices-20261010/differential/comparison.json,0,json,verifier_entry,__wk_btf_7265636f72645f636f6e666967757265
+v-combined-record-indices-20261010/differential/comparison.json,0,json,distinct_results.length,381
+v-combined-record-indices-20261010/differential/comparison.json,0,json,first_argument_range.length,2
+v-combined-record-indices-20261010/differential/comparison.json,0,json,first_argument_range[0],0
+v-combined-record-indices-20261010/differential/comparison.json,0,json,first_argument_range[1],2
+v-combined-record-indices-20261010/differential/comparison.json,0,json,vcpus,4
+v-combined-record-indices-20261010/differential/comparison.json,0,json,input_seed_stride,1
+v-combined-record-indices-20261010/differential/comparison.json,0,json,scalar_global_words.length,0
+v-combined-record-indices-20261010/differential/comparison.json,0,json,linker_map,null
+v-combined-record-indices-20261010/differential/comparison.json,0,json,linker_map_sha256,null
+v-combined-record-indices-20261010/differential/comparison.json,0,json,native_source,/workspaces/repository/tools/componentizer/idioms/fixtures/constant_data_tables.c
+v-combined-record-indices-20261010/differential/comparison.json,0,json,native_control_bitcode,/workspaces/repository/.build/v-next-type-20261010/native.bc
+v-combined-record-indices-20261010/differential/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-combined-record-indices-20261010/differential/comparison.json,0,json,bpf_unit,null
+v-combined-record-indices-20261010/differential/comparison.json,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-next-type-20261010/bpf-bounded.bc
+v-combined-record-indices-20261010/differential/comparison.json,0,json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-combined-record-indices-20261010/differential/comparison.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-combined-record-indices-20261010/differential/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-combined-record-indices-20261010/differential/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-combined-record-indices-20261010/differential/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-combined-record-indices-20261010/differential/comparison.json,0,json,plugin_sha256,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf
+v-combined-record-indices-20261010/differential/stock-verifier.log,299,observation,text,processed 58 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+v-combined-record-indices-20261010/differential-interrupted/bpf-kvm.log,11,observation,text,ADMITTED btf=13 functions=3 globals=3 instructions=59
+v-combined-record-indices-20261010/differential-interrupted/bpf-kvm.log,11,field,btf,13
+v-combined-record-indices-20261010/differential-interrupted/bpf-kvm.log,11,field,functions,3
+v-combined-record-indices-20261010/differential-interrupted/bpf-kvm.log,11,field,globals,3
+v-combined-record-indices-20261010/differential-interrupted/bpf-kvm.log,11,field,instructions,59
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,.length,7
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[0].label,native-source
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[0].argv.length,4
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[0].argv[0],opt-18
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[0].argv[1],-passes=verify
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-next-type-20261010/differential/native.bc
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[0].argv[3],-disable-output
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[0].returncode,0
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[1].label,bpf-source
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[1].argv.length,4
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[1].argv[0],opt-18
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[1].argv[1],-passes=verify
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-next-type-20261010/differential/bpf.bc
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[1].argv[3],-disable-output
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[1].returncode,0
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[2].label,bpf-export-linkage
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[2].argv.length,8
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[2].argv[0],opt-18
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[2].argv[2],-load-pass-plugin
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[2].argv[3],/workspaces/repository/results/v-combined-record-indices-20261010/compiler/subprograms.so
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-next-type-20261010/differential/bpf.bc
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[2].argv[6],-o
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-next-type-20261010/differential/fixed.bc
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[2].returncode,0
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[3].label,bpf-object
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[3].argv.length,7
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[3].argv[0],llc-18
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[3].argv[2],-mcpu=v3
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[3].argv[3],-filetype=obj
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-next-type-20261010/differential/fixed.bc
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[3].argv[5],-o
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-next-type-20261010/differential/program.o
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[3].returncode,0
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[4].label,native-runner
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[4].argv.length,8
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[4].argv[0],clang-18
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[4].argv[1],-O2
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[4].argv[2],-static
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-next-type-20261010/differential/native.bc
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[4].argv[6],-o
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-next-type-20261010/differential/native
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[4].returncode,0
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[5].label,bpf-runner
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[5].argv.length,14
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[5].argv[0],clang-18
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[5].argv[1],-O2
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[5].argv[2],-static
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[5].argv[4],-I
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[5].argv[6],-I
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[5].argv[9],-lelf
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[5].argv[10],-lz
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[5].argv[11],-lzstd
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[5].argv[12],-o
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[5].argv[13],/workspaces/repository/.build/v-next-type-20261010/differential/bpf
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[5].returncode,0
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[6].label,native-kvm
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[6].argv.length,16
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[6].argv[0],qemu-system-x86_64
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[6].argv[1],-enable-kvm
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[6].argv[2],-cpu
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[6].argv[3],host
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[6].argv[4],-smp
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[6].argv[5],4
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[6].argv[6],-m
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[6].argv[7],1024
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[6].argv[8],-kernel
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[6].argv[10],-initrd
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[6].argv[11],/workspaces/repository/.build/v-next-type-20261010/differential/native-initramfs.gz
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[6].argv[12],-append
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[6].argv[14],-nographic
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[6].argv[15],-no-reboot
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[6].returncode,0
+v-combined-record-indices-20261010/differential-interrupted/commands.json,0,json,[6].stopped_after_marker,true
+v-combined-record-indices-20261010/differential-vector-rejected/bpf-kvm.log,10,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-combined-record-indices-20261010/differential-vector-rejected/bpf-kvm.log,11,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-combined-record-indices-20261010/differential-vector-rejected/bpf-kvm.log,12,observation,text,libbpf: failed to load object '/program.o'
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,.length,8
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[0].label,native-source
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[0].argv.length,4
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[0].argv[0],opt-18
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[0].argv[1],-passes=verify
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-next-type-20261010/differential/native.bc
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[0].argv[3],-disable-output
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[0].returncode,0
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[1].label,bpf-source
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[1].argv.length,4
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[1].argv[0],opt-18
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[1].argv[1],-passes=verify
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-next-type-20261010/differential/bpf.bc
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[1].argv[3],-disable-output
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[1].returncode,0
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[2].label,bpf-export-linkage
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[2].argv.length,8
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[2].argv[0],opt-18
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[2].argv[2],-load-pass-plugin
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[2].argv[3],/workspaces/repository/results/v-combined-record-indices-20261010/compiler/subprograms.so
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-next-type-20261010/differential/bpf.bc
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[2].argv[6],-o
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-next-type-20261010/differential/fixed.bc
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[2].returncode,0
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[3].label,bpf-object
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[3].argv.length,7
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[3].argv[0],llc-18
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[3].argv[2],-mcpu=v3
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[3].argv[3],-filetype=obj
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-next-type-20261010/differential/fixed.bc
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[3].argv[5],-o
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-next-type-20261010/differential/program.o
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[3].returncode,0
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[4].label,native-runner
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[4].argv.length,8
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[4].argv[0],clang-18
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[4].argv[1],-O2
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[4].argv[2],-static
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-next-type-20261010/differential/native.bc
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[4].argv[6],-o
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-next-type-20261010/differential/native
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[4].returncode,0
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[5].label,bpf-runner
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[5].argv.length,14
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[5].argv[0],clang-18
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[5].argv[1],-O2
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[5].argv[2],-static
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[5].argv[4],-I
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[5].argv[6],-I
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[5].argv[9],-lelf
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[5].argv[10],-lz
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[5].argv[11],-lzstd
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[5].argv[12],-o
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[5].argv[13],/workspaces/repository/.build/v-next-type-20261010/differential/bpf
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[5].returncode,0
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[6].label,native-kvm
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[6].argv.length,16
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[6].argv[0],qemu-system-x86_64
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[6].argv[1],-enable-kvm
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[6].argv[2],-cpu
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[6].argv[3],host
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[6].argv[4],-smp
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[6].argv[5],4
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[6].argv[6],-m
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[6].argv[7],1024
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[6].argv[8],-kernel
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[6].argv[10],-initrd
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[6].argv[11],/workspaces/repository/.build/v-next-type-20261010/differential/native-initramfs.gz
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[6].argv[12],-append
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[6].argv[14],-nographic
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[6].argv[15],-no-reboot
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[6].returncode,0
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[6].stopped_after_marker,true
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[7].label,bpf-kvm
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[7].argv.length,16
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[7].argv[1],-enable-kvm
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[7].argv[2],-cpu
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[7].argv[3],host
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[7].argv[4],-smp
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[7].argv[5],4
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[7].argv[6],-m
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[7].argv[7],1024
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[7].argv[8],-kernel
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[7].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[7].argv[10],-initrd
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-next-type-20261010/differential/bpf-initramfs.gz
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[7].argv[12],-append
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[7].argv[14],-nographic
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[7].argv[15],-no-reboot
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[7].returncode,0
+v-combined-record-indices-20261010/differential-vector-rejected/commands.json,0,json,[7].stopped_after_marker,true
+v-combined-record-indices-20261010/differential-vector-rejected/stock-verifier.log,276,observation,text,"R0 unbounded memory access, make sure to bounds check any such access"
+v-combined-record-indices-20261010/differential-vector-rejected/stock-verifier.log,277,observation,text,processed 37 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+v-combined-record-indices-20261010/fixture-commands.json,0,json,.length,3
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[0].argv.length,9
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[0].argv[0],clang-18
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[0].argv[1],-O2
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[0].argv[2],-g
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[0].argv[3],-emit-llvm
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[0].argv[4],-c
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[0].argv[5],-DCOMBINED_RECORD_INDICES
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[0].argv[6],tools/componentizer/idioms/fixtures/constant_data_tables.c
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[0].argv[7],-o
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[0].argv[8],.build/v-next-type-20261010/native.bc
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[0].rc,0
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[1].argv.length,11
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[1].argv[0],clang-18
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[1].argv[1],-target
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[1].argv[2],bpf
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[1].argv[3],-O2
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[1].argv[4],-g
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[1].argv[5],-emit-llvm
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[1].argv[6],-c
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[1].argv[7],-DCOMBINED_RECORD_INDICES
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[1].argv[8],tools/componentizer/idioms/fixtures/constant_data_tables.c
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[1].argv[9],-o
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[1].argv[10],.build/v-next-type-20261010/bpf.bc
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[1].rc,0
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[2].argv.length,6
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[2].argv[0],opt-18
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[2].argv[1],-load-pass-plugin=results/v-combined-record-indices-20261010/compiler/candidate-offsets.so
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[2].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[2].argv[3],.build/v-next-type-20261010/bpf.bc
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[2].argv[4],-o
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[2].argv[5],.build/v-next-type-20261010/bpf-bounded.bc
+v-combined-record-indices-20261010/fixture-commands.json,0,json,[2].rc,0
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,.length,5
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[0].argv.length,7
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[0].argv[0],opt-18
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/results/v-combined-record-indices-20261010/compiler/candidate-offsets.so
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[0].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[0].argv[3],-S
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[0].argv[4],results/v-combined-record-indices-20261010/host-fixed-arrays/controls.ll
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[0].argv[5],-o
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[0].argv[6],results/v-combined-record-indices-20261010/host-fixed-arrays/lowered.ll
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[0].rc,0
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[1].argv.length,7
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[1].argv[0],opt-18
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/results/v-combined-record-indices-20261010/compiler/candidate-offsets.so
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[1].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[1].argv[3],-S
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[1].argv[4],results/v-combined-record-indices-20261010/host-fixed-arrays/lowered.ll
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[1].argv[5],-o
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[1].argv[6],results/v-combined-record-indices-20261010/host-fixed-arrays/repeated.ll
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[1].rc,0
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[2].argv.length,7
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[2].argv[0],opt-18
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/results/v-combined-record-indices-20261010/compiler/candidate-offsets.so
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[2].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[2].argv[3],-S
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[2].argv[4],results/v-combined-record-indices-20261010/host-fixed-arrays/native.ll
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[2].argv[5],-o
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[2].argv[6],results/v-combined-record-indices-20261010/host-fixed-arrays/native-after.ll
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[2].rc,0
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[3].argv.length,7
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[3].argv[0],clang-18
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[3].argv[1],-shared
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[3].argv[2],-fPIC
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[3].argv[3],-O2
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[3].argv[4],results/v-combined-record-indices-20261010/host-fixed-arrays/before.ll
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[3].argv[5],-o
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[3].argv[6],results/v-combined-record-indices-20261010/host-fixed-arrays/before.so
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[3].rc,0
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[4].argv.length,7
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[4].argv[0],clang-18
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[4].argv[1],-shared
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[4].argv[2],-fPIC
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[4].argv[3],-O2
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[4].argv[4],results/v-combined-record-indices-20261010/host-fixed-arrays/after.ll
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[4].argv[5],-o
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[4].argv[6],results/v-combined-record-indices-20261010/host-fixed-arrays/after.so
+v-combined-record-indices-20261010/host-fixed-arrays/commands.json,0,json,[4].rc,0
+v-combined-record-indices-20261010/host-fixed-arrays/summary.json,0,json,positive_functions,26
+v-combined-record-indices-20261010/host-fixed-arrays/summary.json,0,json,bounded_geps,28
+v-combined-record-indices-20261010/host-fixed-arrays/summary.json,0,json,bounded_loop_counts,6
+v-combined-record-indices-20261010/host-fixed-arrays/summary.json,0,json,implicit_and_early_exit_counts_unchanged,true
+v-combined-record-indices-20261010/host-fixed-arrays/summary.json,0,json,excluded_functions,39
+v-combined-record-indices-20261010/host-fixed-arrays/summary.json,0,json,idempotent,true
+v-combined-record-indices-20261010/host-fixed-arrays/summary.json,0,json,native_no_change,true
+v-combined-record-indices-20261010/host-fixed-arrays/summary.json,0,json,wrapping_pointer_identity_controls,2
+v-combined-record-indices-20261010/host-fixed-arrays/summary.json,0,json,host_pairs,909
+v-combined-record-indices-20261010/host-fixed-arrays/summary.json,0,json,host_differences,0
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,.length,6
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[0].label,lower
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[0].argv.length,7
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[0].argv[0],opt-18
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[0].argv[1],-load-pass-plugin=results/v-combined-record-indices-20261010/compiler/candidate-offsets.so
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[0].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[0].argv[3],-S
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[0].argv[4],results/v-combined-record-indices-20261010/host-scalar-storage/source.ll
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[0].argv[5],-o
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[0].argv[6],results/v-combined-record-indices-20261010/host-scalar-storage/lowered.ll
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[0].rc,0
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[1].label,repeat
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[1].argv.length,7
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[1].argv[0],opt-18
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[1].argv[1],-load-pass-plugin=results/v-combined-record-indices-20261010/compiler/candidate-offsets.so
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[1].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[1].argv[3],-S
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[1].argv[4],results/v-combined-record-indices-20261010/host-scalar-storage/lowered.ll
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[1].argv[5],-o
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[1].argv[6],results/v-combined-record-indices-20261010/host-scalar-storage/repeated.ll
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[1].rc,0
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[2].label,native-before
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[2].argv.length,6
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[2].argv[0],opt-18
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[2].argv[1],-passes=verify
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[2].argv[2],-S
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[2].argv[3],results/v-combined-record-indices-20261010/host-scalar-storage/native.ll
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[2].argv[4],-o
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[2].argv[5],results/v-combined-record-indices-20261010/host-scalar-storage/native-before.ll
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[2].rc,0
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[3].label,native-pass
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[3].argv.length,7
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[3].argv[0],opt-18
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[3].argv[1],-load-pass-plugin=results/v-combined-record-indices-20261010/compiler/candidate-offsets.so
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[3].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[3].argv[3],-S
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[3].argv[4],results/v-combined-record-indices-20261010/host-scalar-storage/native.ll
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[3].argv[5],-o
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[3].argv[6],results/v-combined-record-indices-20261010/host-scalar-storage/native-after.ll
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[3].rc,0
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[4].label,before
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[4].argv.length,7
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[4].argv[0],clang-18
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[4].argv[1],-O2
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[4].argv[2],-shared
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[4].argv[3],-fPIC
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[4].argv[4],results/v-combined-record-indices-20261010/host-scalar-storage/before.ll
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[4].argv[5],-o
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[4].argv[6],results/v-combined-record-indices-20261010/host-scalar-storage/before.so
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[4].rc,0
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[5].label,after
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[5].argv.length,7
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[5].argv[0],clang-18
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[5].argv[1],-O2
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[5].argv[2],-shared
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[5].argv[3],-fPIC
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[5].argv[4],results/v-combined-record-indices-20261010/host-scalar-storage/after.ll
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[5].argv[5],-o
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[5].argv[6],results/v-combined-record-indices-20261010/host-scalar-storage/after.so
+v-combined-record-indices-20261010/host-scalar-storage/commands.json,0,json,[5].rc,0
+v-combined-record-indices-20261010/host-scalar-storage/summary.json,0,json,pairs,11
+v-combined-record-indices-20261010/host-scalar-storage/summary.json,0,json,supported,4
+v-combined-record-indices-20261010/host-scalar-storage/summary.json,0,json,exclusions,12
+v-combined-record-indices-20261010/host-scalar-storage/summary.json,0,json,repeat_stable,true
+v-combined-record-indices-20261010/host-scalar-storage/summary.json,0,json,native_unchanged,true
+v-combined-record-indices-20261010/logs/after/6465/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/v-next-type-20261010/after/6465/types.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/after/6465/assembly-requirements.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/after/6465/assembly-requirements.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/after/6465/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/assembly.so"","
+v-combined-record-indices-20261010/logs/after/6465/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+v-combined-record-indices-20261010/logs/after/6465/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/v-next-type-20261010/after/6465/idioms.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/after/6465/assembly.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/after/6465/assembly.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/after/6465/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/kop-bindings.so"","
+v-combined-record-indices-20261010/logs/after/6465/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/assembly.so"","
+v-combined-record-indices-20261010/logs/after/6465/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+v-combined-record-indices-20261010/logs/after/6465/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/v-next-type-20261010/after/6465/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/after/6465/program.o""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/after/6465/codegen.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/after/6465/codegen.gz,1,field,mtriple,"bpf"","
+v-combined-record-indices-20261010/logs/after/6465/codegen.gz,1,field,mcpu,"v3"","
+v-combined-record-indices-20261010/logs/after/6465/codegen.gz,1,field,filetype,"obj"","
+v-combined-record-indices-20261010/logs/after/6465/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/v-combined-record-indices-20261010/compiler/driver"", ""--input"", ""/workspaces/repository/.build/v-next-type-20261010/source/6465.bc"", ""--entry"", ""ntp_clear"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/v-next-type-20261010/after/6465/driver.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/after/6465/driver.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/after/6465/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/v-next-type-20261010/after/6465/driver.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/after/6465/idioms.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/after/6465/idioms.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/after/6465/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/sections.so"","
+v-combined-record-indices-20261010/logs/after/6465/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/clamp.so"","
+v-combined-record-indices-20261010/logs/after/6465/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/fences.so"","
+v-combined-record-indices-20261010/logs/after/6465/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+v-combined-record-indices-20261010/logs/after/6465/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/assembly.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/.build/v-next-type-20261010/after/6465/assembly.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/after/6465/optimize.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/after/6465/optimize.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/after/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/assembly.so"","
+v-combined-record-indices-20261010/logs/after/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/memory.so"","
+v-combined-record-indices-20261010/logs/after/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/bounds.so"","
+v-combined-record-indices-20261010/logs/after/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/cttz.so"","
+v-combined-record-indices-20261010/logs/after/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/returns.so"","
+v-combined-record-indices-20261010/logs/after/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/induction.so"","
+v-combined-record-indices-20261010/logs/after/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/loop-counts.so"","
+v-combined-record-indices-20261010/logs/after/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/offsets.so"","
+v-combined-record-indices-20261010/logs/after/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/scaled.so"","
+v-combined-record-indices-20261010/logs/after/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/rounded.so"","
+v-combined-record-indices-20261010/logs/after/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/identities.so"","
+v-combined-record-indices-20261010/logs/after/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/roundtrips.so"","
+v-combined-record-indices-20261010/logs/after/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/tables.so"","
+v-combined-record-indices-20261010/logs/after/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/scalar-switches.so"","
+v-combined-record-indices-20261010/logs/after/6465/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"","
+v-combined-record-indices-20261010/logs/after/6465/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/v-next-type-20261010/after/6465/optimize.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/after/6465/types.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/after/6465/types.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/after/6465/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/types.so"","
+v-combined-record-indices-20261010/logs/after/6465/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/abi.so"","
+v-combined-record-indices-20261010/logs/after/6465/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/arg-packets.so"","
+v-combined-record-indices-20261010/logs/after/6465/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/subprograms.so"","
+v-combined-record-indices-20261010/logs/after/6465/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/fences.so"","
+v-combined-record-indices-20261010/logs/after/6465/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/wide-integers.so"","
+v-combined-record-indices-20261010/logs/after/6465/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+v-combined-record-indices-20261010/logs/after/6465/types.gz,6,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":12,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-combined-record-indices-20261010/logs/after/6465/types.gz,6,json_log_field,call_parameters,1
+v-combined-record-indices-20261010/logs/after/6465/types.gz,6,json_log_field,container_relations,0
+v-combined-record-indices-20261010/logs/after/6465/types.gz,6,json_log_field,field_accesses,12
+v-combined-record-indices-20261010/logs/after/6465/types.gz,6,json_log_field,fixed_memory_equalities,0
+v-combined-record-indices-20261010/logs/after/6465/types.gz,6,json_log_field,forward_enums,0
+v-combined-record-indices-20261010/logs/after/6465/types.gz,6,json_log_field,global_storage_roots,1
+v-combined-record-indices-20261010/logs/after/6465/types.gz,6,json_log_field,import_prototypes,0
+v-combined-record-indices-20261010/logs/after/6465/types.gz,6,json_log_field,integer_pointer_values,0
+v-combined-record-indices-20261010/logs/after/6465/types.gz,6,json_log_field,koperation_pointer_results,0
+v-combined-record-indices-20261010/logs/after/6465/types.gz,6,json_log_field,loop_pointer_values,0
+v-combined-record-indices-20261010/logs/after/6465/types.gz,6,json_log_field,pointer_exchanges,0
+v-combined-record-indices-20261010/logs/after/6465/types.gz,6,json_log_field,pointer_values,0
+v-combined-record-indices-20261010/logs/after/6465/types.gz,6,json_log_field,prototypes,0
+v-combined-record-indices-20261010/logs/after/6465/types.gz,6,json_log_field,read_chain_loads,0
+v-combined-record-indices-20261010/logs/after/6465/types.gz,6,json_log_field,same_object_pointer_differences,0
+v-combined-record-indices-20261010/logs/after/6465/types.gz,6,json_log_field,unused_pointer_operands,0
+v-combined-record-indices-20261010/logs/after/6465/types.gz,6,json_log_field,user_address_copies,0
+v-combined-record-indices-20261010/logs/after/6471/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/v-next-type-20261010/after/6471/types.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/after/6471/assembly-requirements.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/after/6471/assembly-requirements.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/after/6471/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/assembly.so"","
+v-combined-record-indices-20261010/logs/after/6471/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+v-combined-record-indices-20261010/logs/after/6471/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/v-next-type-20261010/after/6471/idioms.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/after/6471/assembly.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/after/6471/assembly.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/after/6471/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/kop-bindings.so"","
+v-combined-record-indices-20261010/logs/after/6471/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/assembly.so"","
+v-combined-record-indices-20261010/logs/after/6471/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+v-combined-record-indices-20261010/logs/after/6471/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/v-next-type-20261010/after/6471/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/after/6471/program.o""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/after/6471/codegen.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/after/6471/codegen.gz,1,field,mtriple,"bpf"","
+v-combined-record-indices-20261010/logs/after/6471/codegen.gz,1,field,mcpu,"v3"","
+v-combined-record-indices-20261010/logs/after/6471/codegen.gz,1,field,filetype,"obj"","
+v-combined-record-indices-20261010/logs/after/6471/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/v-combined-record-indices-20261010/compiler/driver"", ""--input"", ""/workspaces/repository/.build/v-next-type-20261010/adjtimex-source/6471.bc"", ""--entry"", ""ntp_adjtimex"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/v-next-type-20261010/after/6471/driver.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/after/6471/driver.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/after/6471/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/v-next-type-20261010/after/6471/driver.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/after/6471/idioms.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/after/6471/idioms.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/after/6471/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/sections.so"","
+v-combined-record-indices-20261010/logs/after/6471/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/clamp.so"","
+v-combined-record-indices-20261010/logs/after/6471/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/fences.so"","
+v-combined-record-indices-20261010/logs/after/6471/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+v-combined-record-indices-20261010/logs/after/6471/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/assembly.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/.build/v-next-type-20261010/after/6471/assembly.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/after/6471/optimize.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/after/6471/optimize.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/after/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/assembly.so"","
+v-combined-record-indices-20261010/logs/after/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/memory.so"","
+v-combined-record-indices-20261010/logs/after/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/bounds.so"","
+v-combined-record-indices-20261010/logs/after/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/cttz.so"","
+v-combined-record-indices-20261010/logs/after/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/returns.so"","
+v-combined-record-indices-20261010/logs/after/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/induction.so"","
+v-combined-record-indices-20261010/logs/after/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/loop-counts.so"","
+v-combined-record-indices-20261010/logs/after/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/offsets.so"","
+v-combined-record-indices-20261010/logs/after/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/scaled.so"","
+v-combined-record-indices-20261010/logs/after/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/rounded.so"","
+v-combined-record-indices-20261010/logs/after/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/identities.so"","
+v-combined-record-indices-20261010/logs/after/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/roundtrips.so"","
+v-combined-record-indices-20261010/logs/after/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/tables.so"","
+v-combined-record-indices-20261010/logs/after/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/scalar-switches.so"","
+v-combined-record-indices-20261010/logs/after/6471/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"","
+v-combined-record-indices-20261010/logs/after/6471/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/after/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/v-next-type-20261010/after/6471/optimize.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/after/6471/types.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/after/6471/types.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/after/6471/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/types.so"","
+v-combined-record-indices-20261010/logs/after/6471/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/abi.so"","
+v-combined-record-indices-20261010/logs/after/6471/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/arg-packets.so"","
+v-combined-record-indices-20261010/logs/after/6471/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/subprograms.so"","
+v-combined-record-indices-20261010/logs/after/6471/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/fences.so"","
+v-combined-record-indices-20261010/logs/after/6471/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/after/wide-integers.so"","
+v-combined-record-indices-20261010/logs/after/6471/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+v-combined-record-indices-20261010/logs/after/6471/types.gz,7,observation,text,"{""call_parameters"":5,""container_relations"":0,""field_accesses"":100,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":2,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":26,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""unused_pointer_operands"":1,""user_address_copies"":0}"
+v-combined-record-indices-20261010/logs/after/6471/types.gz,7,json_log_field,call_parameters,5
+v-combined-record-indices-20261010/logs/after/6471/types.gz,7,json_log_field,container_relations,0
+v-combined-record-indices-20261010/logs/after/6471/types.gz,7,json_log_field,field_accesses,100
+v-combined-record-indices-20261010/logs/after/6471/types.gz,7,json_log_field,fixed_memory_equalities,0
+v-combined-record-indices-20261010/logs/after/6471/types.gz,7,json_log_field,forward_enums,0
+v-combined-record-indices-20261010/logs/after/6471/types.gz,7,json_log_field,global_storage_roots,2
+v-combined-record-indices-20261010/logs/after/6471/types.gz,7,json_log_field,import_prototypes,0
+v-combined-record-indices-20261010/logs/after/6471/types.gz,7,json_log_field,integer_pointer_values,0
+v-combined-record-indices-20261010/logs/after/6471/types.gz,7,json_log_field,koperation_pointer_results,0
+v-combined-record-indices-20261010/logs/after/6471/types.gz,7,json_log_field,loop_pointer_values,0
+v-combined-record-indices-20261010/logs/after/6471/types.gz,7,json_log_field,pointer_exchanges,0
+v-combined-record-indices-20261010/logs/after/6471/types.gz,7,json_log_field,pointer_values,26
+v-combined-record-indices-20261010/logs/after/6471/types.gz,7,json_log_field,prototypes,0
+v-combined-record-indices-20261010/logs/after/6471/types.gz,7,json_log_field,read_chain_loads,3
+v-combined-record-indices-20261010/logs/after/6471/types.gz,7,json_log_field,same_object_pointer_differences,0
+v-combined-record-indices-20261010/logs/after/6471/types.gz,7,json_log_field,unused_pointer_operands,1
+v-combined-record-indices-20261010/logs/after/6471/types.gz,7,json_log_field,user_address_copies,0
+v-combined-record-indices-20261010/logs/before/6465/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/v-next-type-20261010/before/6465/types.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/before/6465/assembly-requirements.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/before/6465/assembly-requirements.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/before/6465/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/assembly.so"","
+v-combined-record-indices-20261010/logs/before/6465/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+v-combined-record-indices-20261010/logs/before/6465/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/v-next-type-20261010/before/6465/idioms.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/before/6465/assembly.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/before/6465/assembly.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/before/6465/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/kop-bindings.so"","
+v-combined-record-indices-20261010/logs/before/6465/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/assembly.so"","
+v-combined-record-indices-20261010/logs/before/6465/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+v-combined-record-indices-20261010/logs/before/6465/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/v-next-type-20261010/before/6465/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/before/6465/program.o""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/before/6465/codegen.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/before/6465/codegen.gz,1,field,mtriple,"bpf"","
+v-combined-record-indices-20261010/logs/before/6465/codegen.gz,1,field,mcpu,"v3"","
+v-combined-record-indices-20261010/logs/before/6465/codegen.gz,1,field,filetype,"obj"","
+v-combined-record-indices-20261010/logs/before/6465/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/v-combined-record-indices-20261010/compiler/driver"", ""--input"", ""/workspaces/repository/.build/v-next-type-20261010/source/6465.bc"", ""--entry"", ""ntp_clear"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/v-next-type-20261010/before/6465/driver.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/before/6465/driver.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/before/6465/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/v-next-type-20261010/before/6465/driver.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/before/6465/idioms.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/before/6465/idioms.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/before/6465/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/sections.so"","
+v-combined-record-indices-20261010/logs/before/6465/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/clamp.so"","
+v-combined-record-indices-20261010/logs/before/6465/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/fences.so"","
+v-combined-record-indices-20261010/logs/before/6465/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+v-combined-record-indices-20261010/logs/before/6465/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/assembly.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/.build/v-next-type-20261010/before/6465/assembly.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/before/6465/optimize.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/before/6465/optimize.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/before/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/assembly.so"","
+v-combined-record-indices-20261010/logs/before/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/memory.so"","
+v-combined-record-indices-20261010/logs/before/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/bounds.so"","
+v-combined-record-indices-20261010/logs/before/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/cttz.so"","
+v-combined-record-indices-20261010/logs/before/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/returns.so"","
+v-combined-record-indices-20261010/logs/before/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/induction.so"","
+v-combined-record-indices-20261010/logs/before/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/loop-counts.so"","
+v-combined-record-indices-20261010/logs/before/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/offsets.so"","
+v-combined-record-indices-20261010/logs/before/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/scaled.so"","
+v-combined-record-indices-20261010/logs/before/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/rounded.so"","
+v-combined-record-indices-20261010/logs/before/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/identities.so"","
+v-combined-record-indices-20261010/logs/before/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/roundtrips.so"","
+v-combined-record-indices-20261010/logs/before/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/tables.so"","
+v-combined-record-indices-20261010/logs/before/6465/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/scalar-switches.so"","
+v-combined-record-indices-20261010/logs/before/6465/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"","
+v-combined-record-indices-20261010/logs/before/6465/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/v-next-type-20261010/before/6465/optimize.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/before/6465/types.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/before/6465/types.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/before/6465/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/types.so"","
+v-combined-record-indices-20261010/logs/before/6465/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/abi.so"","
+v-combined-record-indices-20261010/logs/before/6465/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/arg-packets.so"","
+v-combined-record-indices-20261010/logs/before/6465/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/subprograms.so"","
+v-combined-record-indices-20261010/logs/before/6465/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/fences.so"","
+v-combined-record-indices-20261010/logs/before/6465/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/wide-integers.so"","
+v-combined-record-indices-20261010/logs/before/6465/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+v-combined-record-indices-20261010/logs/before/6465/types.gz,6,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-combined-record-indices-20261010/logs/before/6465/types.gz,6,json_log_field,call_parameters,1
+v-combined-record-indices-20261010/logs/before/6465/types.gz,6,json_log_field,container_relations,0
+v-combined-record-indices-20261010/logs/before/6465/types.gz,6,json_log_field,field_accesses,4
+v-combined-record-indices-20261010/logs/before/6465/types.gz,6,json_log_field,fixed_memory_equalities,0
+v-combined-record-indices-20261010/logs/before/6465/types.gz,6,json_log_field,forward_enums,0
+v-combined-record-indices-20261010/logs/before/6465/types.gz,6,json_log_field,global_storage_roots,1
+v-combined-record-indices-20261010/logs/before/6465/types.gz,6,json_log_field,import_prototypes,0
+v-combined-record-indices-20261010/logs/before/6465/types.gz,6,json_log_field,integer_pointer_values,0
+v-combined-record-indices-20261010/logs/before/6465/types.gz,6,json_log_field,koperation_pointer_results,0
+v-combined-record-indices-20261010/logs/before/6465/types.gz,6,json_log_field,loop_pointer_values,0
+v-combined-record-indices-20261010/logs/before/6465/types.gz,6,json_log_field,pointer_exchanges,0
+v-combined-record-indices-20261010/logs/before/6465/types.gz,6,json_log_field,pointer_values,0
+v-combined-record-indices-20261010/logs/before/6465/types.gz,6,json_log_field,prototypes,0
+v-combined-record-indices-20261010/logs/before/6465/types.gz,6,json_log_field,read_chain_loads,0
+v-combined-record-indices-20261010/logs/before/6465/types.gz,6,json_log_field,same_object_pointer_differences,0
+v-combined-record-indices-20261010/logs/before/6465/types.gz,6,json_log_field,unused_pointer_operands,0
+v-combined-record-indices-20261010/logs/before/6465/types.gz,6,json_log_field,user_address_copies,0
+v-combined-record-indices-20261010/logs/before/6471/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/v-next-type-20261010/before/6471/types.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/before/6471/assembly-requirements.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/before/6471/assembly-requirements.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/before/6471/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/assembly.so"","
+v-combined-record-indices-20261010/logs/before/6471/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+v-combined-record-indices-20261010/logs/before/6471/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/v-next-type-20261010/before/6471/idioms.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/before/6471/assembly.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/before/6471/assembly.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/before/6471/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/kop-bindings.so"","
+v-combined-record-indices-20261010/logs/before/6471/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/assembly.so"","
+v-combined-record-indices-20261010/logs/before/6471/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+v-combined-record-indices-20261010/logs/before/6471/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/v-next-type-20261010/before/6471/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/before/6471/program.o""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/before/6471/codegen.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/before/6471/codegen.gz,1,field,mtriple,"bpf"","
+v-combined-record-indices-20261010/logs/before/6471/codegen.gz,1,field,mcpu,"v3"","
+v-combined-record-indices-20261010/logs/before/6471/codegen.gz,1,field,filetype,"obj"","
+v-combined-record-indices-20261010/logs/before/6471/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/v-combined-record-indices-20261010/compiler/driver"", ""--input"", ""/workspaces/repository/.build/v-next-type-20261010/adjtimex-source/6471.bc"", ""--entry"", ""ntp_adjtimex"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/v-next-type-20261010/before/6471/driver.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/before/6471/driver.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/before/6471/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/v-next-type-20261010/before/6471/driver.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/before/6471/idioms.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/before/6471/idioms.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/before/6471/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/sections.so"","
+v-combined-record-indices-20261010/logs/before/6471/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/clamp.so"","
+v-combined-record-indices-20261010/logs/before/6471/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/fences.so"","
+v-combined-record-indices-20261010/logs/before/6471/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+v-combined-record-indices-20261010/logs/before/6471/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/assembly.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/.build/v-next-type-20261010/before/6471/assembly.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/before/6471/optimize.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/before/6471/optimize.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/before/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/assembly.so"","
+v-combined-record-indices-20261010/logs/before/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/memory.so"","
+v-combined-record-indices-20261010/logs/before/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/bounds.so"","
+v-combined-record-indices-20261010/logs/before/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/cttz.so"","
+v-combined-record-indices-20261010/logs/before/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/returns.so"","
+v-combined-record-indices-20261010/logs/before/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/induction.so"","
+v-combined-record-indices-20261010/logs/before/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/loop-counts.so"","
+v-combined-record-indices-20261010/logs/before/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/offsets.so"","
+v-combined-record-indices-20261010/logs/before/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/scaled.so"","
+v-combined-record-indices-20261010/logs/before/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/rounded.so"","
+v-combined-record-indices-20261010/logs/before/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/identities.so"","
+v-combined-record-indices-20261010/logs/before/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/roundtrips.so"","
+v-combined-record-indices-20261010/logs/before/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/tables.so"","
+v-combined-record-indices-20261010/logs/before/6471/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/scalar-switches.so"","
+v-combined-record-indices-20261010/logs/before/6471/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"","
+v-combined-record-indices-20261010/logs/before/6471/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-next-type-20261010/before/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/v-next-type-20261010/before/6471/optimize.bc"", ""-o"", ""/workspaces/repository/.build/v-next-type-20261010/before/6471/types.bc""], ""rc"": 0}"
+v-combined-record-indices-20261010/logs/before/6471/types.gz,1,json_log_field,rc,0
+v-combined-record-indices-20261010/logs/before/6471/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/types.so"","
+v-combined-record-indices-20261010/logs/before/6471/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/abi.so"","
+v-combined-record-indices-20261010/logs/before/6471/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/arg-packets.so"","
+v-combined-record-indices-20261010/logs/before/6471/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/subprograms.so"","
+v-combined-record-indices-20261010/logs/before/6471/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/fences.so"","
+v-combined-record-indices-20261010/logs/before/6471/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-next-type-20261010/before/wide-integers.so"","
+v-combined-record-indices-20261010/logs/before/6471/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+v-combined-record-indices-20261010/logs/before/6471/types.gz,7,observation,text,"{""call_parameters"":5,""container_relations"":0,""field_accesses"":79,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":2,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":27,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""unused_pointer_operands"":1,""user_address_copies"":0}"
+v-combined-record-indices-20261010/logs/before/6471/types.gz,7,json_log_field,call_parameters,5
+v-combined-record-indices-20261010/logs/before/6471/types.gz,7,json_log_field,container_relations,0
+v-combined-record-indices-20261010/logs/before/6471/types.gz,7,json_log_field,field_accesses,79
+v-combined-record-indices-20261010/logs/before/6471/types.gz,7,json_log_field,fixed_memory_equalities,0
+v-combined-record-indices-20261010/logs/before/6471/types.gz,7,json_log_field,forward_enums,0
+v-combined-record-indices-20261010/logs/before/6471/types.gz,7,json_log_field,global_storage_roots,2
+v-combined-record-indices-20261010/logs/before/6471/types.gz,7,json_log_field,import_prototypes,0
+v-combined-record-indices-20261010/logs/before/6471/types.gz,7,json_log_field,integer_pointer_values,0
+v-combined-record-indices-20261010/logs/before/6471/types.gz,7,json_log_field,koperation_pointer_results,0
+v-combined-record-indices-20261010/logs/before/6471/types.gz,7,json_log_field,loop_pointer_values,0
+v-combined-record-indices-20261010/logs/before/6471/types.gz,7,json_log_field,pointer_exchanges,0
+v-combined-record-indices-20261010/logs/before/6471/types.gz,7,json_log_field,pointer_values,27
+v-combined-record-indices-20261010/logs/before/6471/types.gz,7,json_log_field,prototypes,0
+v-combined-record-indices-20261010/logs/before/6471/types.gz,7,json_log_field,read_chain_loads,3
+v-combined-record-indices-20261010/logs/before/6471/types.gz,7,json_log_field,same_object_pointer_differences,0
+v-combined-record-indices-20261010/logs/before/6471/types.gz,7,json_log_field,unused_pointer_operands,1
+v-combined-record-indices-20261010/logs/before/6471/types.gz,7,json_log_field,user_address_copies,0
+v-combined-record-indices-20261010/scoped-summary.json,0,json,.length,4
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[0].id,64650
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[0].function,ntp_clear
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[0].variant,before
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[0].slots,31
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[0].rc,-13
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[0].error,null
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[0].named_safe,false
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[0].terminal,"s=104,smin=0,smax=umax=0x67ffffff98,smax32=0x7ffffff8,umax32=0xfffffff8,var_off=(0x0; 0x7ffffffff8)) R2=scalar(smin=0,smax=umax=0x67ffffff98,smax32=0x7ffffff8,umax32=0xfffffff8,var_off=(0x0; 0x7ffffffff8))
+13: (b7) r2 = 0                       ; R2=0
+14: (7b) *(u64 *)(r1 +80) = r2
+R1 unbounded memory access, make sure to bounds check any such access
+processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[0].processed,12
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[1].id,64651
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[1].function,ntp_clear
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[1].variant,after
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[1].slots,26
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[1].rc,0
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[1].error,null
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[1].named_safe,true
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[1].terminal,"2=scalar(smin=0,smax=umax=0x10624dd2f1a9fbe,var_off=(0x0; 0x1ffffffffffffff))
+;  @ ntp.c:344
+31: (7b) *(u64 *)(r1 +8) = r2         ; R1=map_value(ks=4,vs=104) R2=scalar(smin=0,smax=umax=0x10624dd2f1a9fbe,var_off=(0x0; 0x1ffffffffffffff))
+;  @ ntp.c:359
+32: (95) exit
+Func#1 ('__wk_btf_6e74705f636c656172') is safe for any args that match its prototype
+processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[1].processed,29
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[2].id,64710
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[2].function,ntp_adjtimex
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[2].variant,before
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[2].slots,470
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[2].rc,-13
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[2].named_safe,false
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[2].terminal,"ull(id=1,sz=8) R10=fp0
+mark_precise: frame0: last_idx -1 first_idx 15 subseq_idx 15 
+36: R1=scalar(smin=0,smax=umax=0x67ffffff98,smax32=0x7ffffff8,umax32=0xfffffff8,var_off=(0x0; 0x7ffffffff8)) R2=map_value(ks=4,vs=104,smin=umin=80,smax=umax=0x67ffffffe8,smax32=0x7ffffff8,umax32=0xfffffff8,var_off=(0x0; 0x7ffffffff8))
+;  @ ntp.c:781
+36: (79) r0 = *(u64 *)(r6 +8)         ; R0=scalar() R6=mem(sz=208)
+37: (7b) *(u64 *)(r2 +0) = r0
+R2 unbounded memory access, make sure to bounds check any such access
+processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+"
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[2].processed,32
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[3].id,64711
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[3].function,ntp_adjtimex
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[3].variant,after
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[3].slots,428
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[3].rc,0
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[3].named_safe,true
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[3].terminal,"0x7fffffff))
+317: (bf) r1 = r4
+318: safe
+
+from 315 to 318: safe
+Func#1 ('__wk_btf_6e74705f61646a74696d6578') is safe for any args that match its prototype
+Validating __wk_btf_5f5f656270666f735f726561645f36345f6138() func#2...
+444: R1=rdonly_untrusted_mem(sz=0) R10=fp0
+;  @ readonly-chain-loads:1
+444: (79) r0 = *(u64 *)(r1 +0)        ; R0=scalar() R1=rdonly_untrusted_mem(sz=0)
+445: (95) exit
+Func#2 ('__wk_btf_5f5f656270666f735f726561645f36345f6138') is safe for any args that match its prototype
+processed 823 insns (limit 1000000) max_states_per_insn 2 total_states 45 peak_states 45 mark_read 0
+"
+v-combined-record-indices-20261010/scoped-summary.json,0,json,[3].processed,823
+v-combined-record-indices-20261010/summary.json,0,json,.length,2
+v-combined-record-indices-20261010/summary.json,0,json,[0].id,64650
+v-combined-record-indices-20261010/summary.json,0,json,[0].function,ntp_clear
+v-combined-record-indices-20261010/summary.json,0,json,[0].variant,before
+v-combined-record-indices-20261010/summary.json,0,json,[0].slots,null
+v-combined-record-indices-20261010/summary.json,0,json,[0].rc,-13
+v-combined-record-indices-20261010/summary.json,0,json,[0].error,null
+v-combined-record-indices-20261010/summary.json,0,json,[0].named_safe,false
+v-combined-record-indices-20261010/summary.json,0,json,[0].terminal,"s=104,smin=0,smax=umax=0x67ffffff98,smax32=0x7ffffff8,umax32=0xfffffff8,var_off=(0x0; 0x7ffffffff8)) R2=scalar(smin=0,smax=umax=0x67ffffff98,smax32=0x7ffffff8,umax32=0xfffffff8,var_off=(0x0; 0x7ffffffff8))
+13: (b7) r2 = 0                       ; R2=0
+14: (7b) *(u64 *)(r1 +80) = r2
+R1 unbounded memory access, make sure to bounds check any such access
+processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+v-combined-record-indices-20261010/summary.json,0,json,[1].id,64651
+v-combined-record-indices-20261010/summary.json,0,json,[1].function,ntp_clear
+v-combined-record-indices-20261010/summary.json,0,json,[1].variant,after
+v-combined-record-indices-20261010/summary.json,0,json,[1].slots,null
+v-combined-record-indices-20261010/summary.json,0,json,[1].rc,0
+v-combined-record-indices-20261010/summary.json,0,json,[1].error,null
+v-combined-record-indices-20261010/summary.json,0,json,[1].named_safe,true
+v-combined-record-indices-20261010/summary.json,0,json,[1].terminal,"2=scalar(smin=0,smax=umax=0x10624dd2f1a9fbe,var_off=(0x0; 0x1ffffffffffffff))
+;  @ ntp.c:344
+31: (7b) *(u64 *)(r1 +8) = r2         ; R1=map_value(ks=4,vs=104) R2=scalar(smin=0,smax=umax=0x10624dd2f1a9fbe,var_off=(0x0; 0x1ffffffffffffff))
+;  @ ntp.c:359
+32: (95) exit
+Func#1 ('__wk_btf_6e74705f636c656172') is safe for any args that match its prototype
+processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+v-combined-record-indices-20261010/verdicts/64650.json.gz,0,json,rc,-13
+v-combined-record-indices-20261010/verdicts/64650.json.gz,0,json,errno,13
+v-combined-record-indices-20261010/verdicts/64650.json.gz,0,json,stage,load
+v-combined-record-indices-20261010/verdicts/64650.json.gz,0,json,load_instructions,37
+v-combined-record-indices-20261010/verdicts/64650.json.gz,0,json,global_functions,0
+v-combined-record-indices-20261010/verdicts/64650.json.gz,0,json,verifier_log,"R1 unbounded memory access, make sure to bounds check any such access
+processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-combined-record-indices-20261010/verdicts/64650.json.gz,0,json,libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/64650.o'
+"
+v-combined-record-indices-20261010/verdicts/64651.json.gz,0,json,rc,0
+v-combined-record-indices-20261010/verdicts/64651.json.gz,0,json,errno,22
+v-combined-record-indices-20261010/verdicts/64651.json.gz,0,json,stage,load
+v-combined-record-indices-20261010/verdicts/64651.json.gz,0,json,load_instructions,33
+v-combined-record-indices-20261010/verdicts/64651.json.gz,0,json,global_functions,2
+v-combined-record-indices-20261010/verdicts/64651.json.gz,0,json,verifier_log,processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+v-combined-record-indices-20261010/verdicts/64651.json.gz,0,json,libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+"
+v-combined-record-indices-20261010/verdicts/64710.json.gz,0,json,rc,-13
+v-combined-record-indices-20261010/verdicts/64710.json.gz,0,json,errno,13
+v-combined-record-indices-20261010/verdicts/64710.json.gz,0,json,stage,load
+v-combined-record-indices-20261010/verdicts/64710.json.gz,0,json,load_instructions,487
+v-combined-record-indices-20261010/verdicts/64710.json.gz,0,json,global_functions,0
+v-combined-record-indices-20261010/verdicts/64710.json.gz,0,json,verifier_log,"R2 unbounded memory access, make sure to bounds check any such access
+processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+v-combined-record-indices-20261010/verdicts/64710.json.gz,0,json,libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/64710.o'
+"
+v-combined-record-indices-20261010/verdicts/64711.json.gz,0,json,rc,0
+v-combined-record-indices-20261010/verdicts/64711.json.gz,0,json,errno,22
+v-combined-record-indices-20261010/verdicts/64711.json.gz,0,json,stage,load
+v-combined-record-indices-20261010/verdicts/64711.json.gz,0,json,load_instructions,449
+v-combined-record-indices-20261010/verdicts/64711.json.gz,0,json,global_functions,3
+v-combined-record-indices-20261010/verdicts/64711.json.gz,0,json,verifier_log,processed 823 insns (limit 1000000) max_states_per_insn 2 total_states 45 peak_states 45 mark_read 0
+v-combined-record-indices-20261010/verdicts/64711.json.gz,0,json,libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+"
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,previous,results/wk-20261010T201109Z
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.net,-29
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.gained.length,0
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost.length,29
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[0],__synchronize_srcu
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[1],bpf_seq_printf_btf
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[2],bpf_snprintf_btf
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[3],bpf_struct_ops_map_seq_show_elem
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[4],btf_struct_show
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[5],btf_type_seq_show
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[6],btf_type_seq_show_flags
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[7],btf_type_snprintf_show
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[8],ftrace_run_stop_machine
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[9],kthread_flush_work
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[10],kthread_flush_worker
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[11],list_lru_walk_node
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[12],list_lru_walk_one
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[13],list_lru_walk_one_irq
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[14],prune_dcache_sb
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[15],prune_icache_sb
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[16],redirected_tty_write
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[17],scan_shadow_nodes
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[18],shrink_dcache_sb
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[19],smp_call_on_cpu
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[20],sort
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[21],sort_nonatomic
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[22],stop_core_cpuslocked
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[23],stop_one_cpu
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[24],tty_write
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[25],update_wall_time
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[26],walk_zones_in_node
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[27],work_on_cpu_key
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.compiled.lost[28],workqueue_softirq_dead
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.admitted.net,11
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.admitted.gained.length,11
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.admitted.gained[0],acpi_ps_get_opcode_name
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.admitted.gained[1],cache_ap_offline
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.admitted.gained[2],cpuidle_governor_latency_req
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.admitted.gained[3],get_idle_time
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.admitted.gained[4],ntp_adjtimex
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.admitted.gained[5],ntp_clear
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.admitted.gained[6],regs_query_register_offset
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.admitted.gained[7],set_cpu_online
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.admitted.gained[8],set_cpu_possible
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.admitted.gained[9],sysctl_is_alias
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.admitted.gained[10],test_taint
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.admitted.lost.length,0
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.closure_complete.net,9
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.closure_complete.gained.length,9
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.closure_complete.gained[0],acpi_ps_get_opcode_name
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.closure_complete.gained[1],cache_ap_offline
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.closure_complete.gained[2],cpuidle_governor_latency_req
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.closure_complete.gained[3],get_idle_time
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.closure_complete.gained[4],ntp_adjtimex
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.closure_complete.gained[5],ntp_clear
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.closure_complete.gained[6],set_cpu_online
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.closure_complete.gained[7],set_cpu_possible
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.closure_complete.gained[8],test_taint
+v-combined-record-indices-20261010/wk-named-delta.json,0,json,gradients.closure_complete.lost.length,0
+v-combined-record-indices-20261010/wk-selected.json,0,json,.length,2
+v-combined-record-indices-20261010/wk-selected.json,0,json,[0].id,6467
+v-combined-record-indices-20261010/wk-selected.json,0,json,[0].function,ntp_clear
+v-combined-record-indices-20261010/wk-selected.json,0,json,[0].compiled,true
+v-combined-record-indices-20261010/wk-selected.json,0,json,[0].own_body_admitted,true
+v-combined-record-indices-20261010/wk-selected.json,0,json,[0].closure_complete,true
+v-combined-record-indices-20261010/wk-selected.json,0,json,[0].verifier_message,
+v-combined-record-indices-20261010/wk-selected.json,0,json,[1].id,6473
+v-combined-record-indices-20261010/wk-selected.json,0,json,[1].function,ntp_adjtimex
+v-combined-record-indices-20261010/wk-selected.json,0,json,[1].compiled,true
+v-combined-record-indices-20261010/wk-selected.json,0,json,[1].own_body_admitted,true
+v-combined-record-indices-20261010/wk-selected.json,0,json,[1].closure_complete,true
+v-combined-record-indices-20261010/wk-selected.json,0,json,[1].verifier_message,
+v-combined-record-indices-20261010.tar.gz:artifact-counts,0,json,regular_files,347
+v-combined-record-indices-20261010.tar.gz:artifact-counts,0,json,member_bytes,31413450
+v-combined-record-indices-20261010.tar.gz:artifact-counts,0,json,extensions..json,14
+v-combined-record-indices-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
+v-combined-record-indices-20261010.tar.gz:artifact-counts,0,json,extensions..log,40
+v-combined-record-indices-20261010.tar.gz:artifact-counts,0,json,extensions..gz,42
+v-combined-record-indices-20261010.tar.gz:artifact-counts,0,json,extensions..so,31
+v-combined-record-indices-20261010.tar.gz:artifact-counts,0,json,extensions.[no suffix],7
+v-combined-record-indices-20261010.tar.gz:artifact-counts,0,json,extensions..h,150
+v-combined-record-indices-20261010.tar.gz:artifact-counts,0,json,extensions..cpp,1
+v-combined-record-indices-20261010.tar.gz:artifact-counts,0,json,extensions..bc,32
+v-combined-record-indices-20261010.tar.gz:artifact-counts,0,json,extensions..o,5
+v-combined-record-indices-20261010.tar.gz:artifact-counts,0,json,extensions..py,5
+v-combined-record-indices-20261010.tar.gz:artifact-counts,0,json,extensions..c,3
+v-combined-record-indices-20261010.tar.gz:artifact-counts,0,json,extensions..ll,16
+v-combined-record-indices-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,31
+v-combined-record-indices-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,5
