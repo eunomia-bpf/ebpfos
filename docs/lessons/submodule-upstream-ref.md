@@ -35,3 +35,17 @@ switched. [Analysis/CSV](../../experiments/p-asm-files/BATCH.md) cite
 `results/p-cache-control-20261011.tar.gz`: `kernel-push-missing-parent-ref.log`
 and `kernel-push.log`. This repeats the established workflow trap and adds
 no new compiler or execution result.
+
+## Image preparation ancestry recurrence, 2026-10-11
+
+The [WK image startup analysis/CSV](../history/wk-runs/wk-typed-store-image-e87ba7d05.md)
+initially queried kernel `e87ba7d05` against the parent's `origin/main`.
+That ancestry lookup failed locally with `Not a valid object name origin/main`;
+the actual tracked `origin/ebpfos/v7.1.8` already contained the pinned commit,
+and the corrected checked lookup succeeded. The host source archive build
+had continued after the failed observer command; no kernel or parent gitlink
+was mutated or published by it. Read the submodule's configured upstream,
+and check a dependent command's return code rather than assuming the parent's
+ref exists. Raw `results/wk-typed-store-image-e87ba7d05/kernel-ref-readback.json.gz`
+retains both outcomes; no compiler/KVM admission or image completion is claimed
+by this startup correction.
