@@ -90,3 +90,14 @@ startup/previous_pending_queue,"{""kernel_build"": ""/workspaces/repository/.bui
 startup/private_fixture_source,false,startup-observation.json.gz
 startup/queue_installed,false,startup-observation.json.gz
 startup/scope,"""live detached committed logical-effects host build startup; no completion, KVM or incremental timing claim""",startup-observation.json.gz
+retirement/scope,"""retired published committed source and Kbuild intermediates only; final queued image/configuration retained""",retirement.json.gz
+retirement/publication_commit,"""fc9efebb5""",retirement.json.gz
+retirement/source_regular_files,93679,retirement.json.gz
+retirement/source_bytes,1586530976,retirement.json.gz
+retirement/image_intermediate_regular_files,4250,retirement.json.gz
+retirement/image_intermediate_bytes,592535175,retirement.json.gz
+retirement/image_intermediate_symlinks,2,retirement.json.gz
+retirement/retained_hashes,"{""/workspaces/repository/.build/wk-typed-store-a79e8e343/image/.config"": ""758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906"", ""/workspaces/repository/.build/wk-typed-store-a79e8e343/image/arch/x86/boot/bzImage"": ""29ff660fa443c51d2c73e0d179cf8f0db222638828465e696e76088703d7be58"", ""/workspaces/repository/.build/wk-typed-store-a79e8e343/image/vmlinux"": ""e1b7de3c60a2647e43b84078cb6a4a8e21890117be3ac49aa64ce550e6a08b76""}",retirement.json.gz
+retirement/canonical_assets_copied,false,retirement.json.gz
+retirement/active_baseline_build_untouched,true,retirement.json.gz
+retirement/observed_unix,1791703583.344218,retirement.json.gz
