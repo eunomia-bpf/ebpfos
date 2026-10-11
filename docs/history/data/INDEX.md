@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-11T04:01:12.096140+00:00. 3234 entries.
+Inventory updated 2026-10-11T04:01:16.048717+00:00. 3234 entries.
 
 Recorded retained storage: 26,986,835,968 allocated bytes (25.133 GiB). Raw storage freed and recorded in this inventory: 65,613,963,264 allocated bytes (61.108 GiB).
 
@@ -3160,7 +3160,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | p-register-width-20261011 | 6,381,568 | 2026-10-11 | P: p-register-width-20261011 | [p-register-width-20261011.md](../../../docs/history/data/p-register-width-20261011.md) | [p-register-width-20261011.001.csv](../../../docs/history/data/p-register-width-20261011.001.csv) | missing since prior inventory (removed outside DA) |
 | p-register-width-20261011.tar.gz | 2,072,576 | 2026-10-11 | P: p-register-width-20261011 | [p-register-width-20261011.tar.gz.md](../../../docs/history/data/p-register-width-20261011.tar.gz.md) | [p-register-width-20261011.tar.gz.001.csv](../../../docs/history/data/p-register-width-20261011.tar.gz.001.csv) | retained archive |
 | p-trap-context-20261011 | 45,223,936 | 2026-10-11 | P: p-trap-context-20261011 | [p-trap-context-20261011.md](../../../docs/history/data/p-trap-context-20261011.md) | [p-trap-context-20261011.001.csv](../../../docs/history/data/p-trap-context-20261011.001.csv) | retained directory |
-| p-trap-context-20261011.tar.gz | 25,165,824 | 2026-10-11 | P: p-trap-context-20261011 |  |  | retained archive |
+| p-trap-context-20261011.tar.gz | 25,165,824 | 2026-10-11 | P: p-trap-context-20261011 | [p-trap-context-20261011.tar.gz.md](../../../docs/history/data/p-trap-context-20261011.tar.gz.md) | [p-trap-context-20261011.tar.gz.001.csv](../../../docs/history/data/p-trap-context-20261011.tar.gz.001.csv) | retained archive |
 | p-wk-assembly-review-20261011.tar.gz | 376,832 | 2026-10-11 | P: p-wk-assembly-review-20261011 | [p-wk-assembly-review-20261011.tar.gz.md](../../../docs/history/data/p-wk-assembly-review-20261011.tar.gz.md) | [p-wk-assembly-review-20261011.tar.gz.001.csv](../../../docs/history/data/p-wk-assembly-review-20261011.tar.gz.001.csv) | retained archive |
 | proto-atomic-or-retry-collapse-20261011 | 51,965,952 | 2026-10-11 | PROTO: proto-atomic-or-retry-collapse-20261011 | [proto-atomic-or-retry-collapse-20261011.md](../../../docs/history/data/proto-atomic-or-retry-collapse-20261011.md) | [proto-atomic-or-retry-collapse-20261011.001.csv](../../../docs/history/data/proto-atomic-or-retry-collapse-20261011.001.csv) | retained directory (further review retained) |
 | proto-bitmap-word-loop-20261011 | 22,552,576 | 2026-10-11 | PROTO: proto-bitmap-word-loop-20261011 | [proto-bitmap-word-loop-20261011.md](../../../docs/history/data/proto-bitmap-word-loop-20261011.md) | [proto-bitmap-word-loop-20261011.001.csv](../../../docs/history/data/proto-bitmap-word-loop-20261011.001.csv) | retained directory (further review retained) |
