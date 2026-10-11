@@ -18,4 +18,5 @@ These remain P7 execution-context requirements. CPU-frequency code also has
 unsafe MSR recovery, so relaxing its restore-arm shape alone is insufficient.
 No compiler change, whole-image rerun or admission attribution. The all-120
 [assembly handoff](batch-handoff-20261011.md) and matching narrow-exchange
-bindings remain ready for WK; its latest completed run reports zero losses.
+bindings remain ready for WK. The corrected WK `081925` delta reports four
+U-owned registration losses and no P-owned admission loss.

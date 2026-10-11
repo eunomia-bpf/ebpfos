@@ -2,6 +2,15 @@
 
 A compiler that gains functions while losing previously admitted ones needs explicit regression ownership. Net improvement alone can hide a damaged common-kernel path.
 
+P's [October 11 readback/CSV](../../experiments/p-asm-files/wk-readback-111520-20261011.md)
+corrects its earlier arithmetic report's zero-loss claim for WK `081925Z`.
+The corrected complete named comparison has four U-owned registration stops,
+not zero global losses; no P-owned loss is listed. The following `111520Z`
+single-loop-plugin replay gains six admissions and loses `tk_xtime_add`.
+Neither replay contains P's queued exchange, XOR or register-result repairs.
+Pending rule acceptance and regression ownership must be stated separately
+from the whole-image net delta. This readback runs no new compilation or KVM.
+
 The [October 11 prepared loss-cohort replay/CSV](../history/wk-runs/wk-early-losses-20261011T0630.md)
 borrows every complete prepared object then available among 414 earlier
 admission losses: 140 fresh KVM loads yield 136 named internal-map recoveries

@@ -1,5 +1,11 @@
 # Assembly batch
 
+[WK `111520` readback/CSV](wk-readback-111520-20261011.md): **17,217 compiled /
+2,962 own-body admitted / 2,734 closure-complete**. Only the loop-count plugin
+changes; P's exchange, XOR and register-result rules are absent from this
+snapshot and remain pending WK. The lost `tk_xtime_add` is U's loop-summary
+case. The earlier `081925` record is corrected to four U-owned losses.
+
 [Asm-goto successor results](goto-results-20261011.md): the general MC path
 omits results proved unused on a successor; 1,024 separate native/eBPF KVM
 pairs match and the representative passes canonical stock admission.

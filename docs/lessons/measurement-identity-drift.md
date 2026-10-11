@@ -216,3 +216,15 @@ references WK's frozen `743b4ca42` image (`3a8ebcedd0cf`), with matching
 before/after hashes; no image is copied and the first pair gets no causal
 credit. [Analysis/CSV](../../experiments/sc-static-calls/CPU-AREA-SOURCE-20261011.md)
 cites identities and both pairs in `results/sc-cpu-area-source-20261011.tar.gz`.
+
+## Reading a shared result during replacement, 2026-10-11
+
+P's [WK readback/CSV](../../experiments/p-asm-files/wk-readback-111520-20261011.md)
+first tried the live `111520Z/per-function.jsonl.gz` and received
+`EOFError: Compressed file ended before the end-of-stream marker was reached`.
+Its observed size subsequently grew from 42,471,866 to 162,018,523 bytes.
+This does not establish corruption of the completed experiment. The final
+reader streams the published compact archive through its complete gzip footer,
+retaining only eleven selected rows, counts and named deltas. Raw
+`results/p-wk-readback-111520-20261011.tar.gz` retains the failed-read observation
+and passing reader. No guest rerun or runtime check was added.

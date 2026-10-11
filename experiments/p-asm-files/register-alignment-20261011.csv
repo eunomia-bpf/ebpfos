@@ -12,4 +12,5 @@
 "processed_insns","5939","canonical stock family"
 "host_progress_controls","14","host diagnostics"
 "related_host_methods","3","host diagnostics"
-"WK_prior_losses","0","completed WK081925 versus its saved prior run"
+"WK_prior_losses","4","corrected completed WK081925 versus WK052645; four U registration stops"
+"WK_prior_P_losses","0","corrected named WK081925 losses; no P-owned admission loss"
