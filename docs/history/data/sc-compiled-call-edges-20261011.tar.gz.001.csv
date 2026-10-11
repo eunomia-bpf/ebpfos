@@ -1,0 +1,250 @@
+member,line_in_preview,record,key,value
+sc-compiled-call-edges-20261011/calls.tsv,0,json,rows,1
+sc-compiled-call-edges-20261011/calls.tsv,0,json,columns.length,2
+sc-compiled-call-edges-20261011/calls.tsv,0,json,columns[0],id
+sc-compiled-call-edges-20261011/calls.tsv,0,json,columns[1],callees
+sc-compiled-call-edges-20261011/calls.tsv,0,json,malformed_rows,0
+sc-compiled-call-edges-20261011/calls.tsv,0,json,header_recognized,true
+sc-compiled-call-edges-20261011/calls.tsv,0,json,preface.length,0
+sc-compiled-call-edges-20261011/calls.tsv,0,json,schema_known,true
+sc-compiled-call-edges-20261011/calls.tsv,0,json,schema_source,named header
+sc-compiled-call-edges-20261011/calls.tsv,0,json,outcomes.length,0
+sc-compiled-call-edges-20261011/calls.tsv,0,json,small_rows.length,1
+sc-compiled-call-edges-20261011/calls.tsv,0,json,small_rows[0].length,2
+sc-compiled-call-edges-20261011/calls.tsv,0,json,small_rows[0][0],17134
+sc-compiled-call-edges-20261011/calls.tsv,0,json,small_rows[0][1],"strcat,strlen"
+sc-compiled-call-edges-20261011/commands.json,0,json,commands.length,4
+sc-compiled-call-edges-20261011/commands.json,0,json,commands[0],clang++-18 -O2 -Wall -Wextra -std=c++17 tools/componentizer/whole_kernel/compiled_calls.cpp -lelf -lz -o results/sc-compiled-call-edges-20261011/compiled-calls
+sc-compiled-call-edges-20261011/commands.json,0,json,commands[1],python3 tools/componentizer/whole_kernel/test_compiled_calls.py -v
+sc-compiled-call-edges-20261011/commands.json,0,json,commands[2],python3 -m unittest test_leaf_symbols test_batch (cwd experiments/wk-whole-kernel)
+sc-compiled-call-edges-20261011/commands.json,0,json,commands[3],python3 results/sc-compiled-call-edges-20261011/check_saved.py
+sc-compiled-call-edges-20261011/commands.json,0,json,whole_image_run,false
+sc-compiled-call-edges-20261011/commands.json,0,json,kvm,false
+sc-compiled-call-edges-20261011/controls-first.log,1,observation,text,test_bad_elf_and_wrong_architecture_are_failures (__main__.CompiledCalls.test_bad_elf_and_wrong_architecture_are_failures) ... ok
+sc-compiled-call-edges-20261011/controls-first.log,3,observation,text,test_changed_object_replaces_late_edges_but_keeps_source (__main__.CompiledCalls.test_changed_object_replaces_late_edges_but_keeps_source) ... FAIL
+sc-compiled-call-edges-20261011/controls-first.log,4,observation,text,test_duplicate_or_missing_scan_rows_fail_before_publication (__main__.CompiledCalls.test_duplicate_or_missing_scan_rows_fail_before_publication) ... ok
+sc-compiled-call-edges-20261011/controls-first.log,5,observation,text,test_failed_scan_cannot_publish_closed_graph (__main__.CompiledCalls.test_failed_scan_cannot_publish_closed_graph) ... ok
+sc-compiled-call-edges-20261011/controls-first.log,6,observation,text,test_missing_object_fails_and_frozen_missing_tool_keeps_recipe (__main__.CompiledCalls.test_missing_object_fails_and_frozen_missing_tool_keeps_recipe) ... ok
+sc-compiled-call-edges-20261011/controls-first.log,11,observation,text,FAIL: test_changed_object_replaces_late_edges_but_keeps_source (__main__.CompiledCalls.test_changed_object_replaces_late_edges_but_keeps_source)
+sc-compiled-call-edges-20261011/controls-first.log,16,observation,text,"AssertionError: Lists differ: [{'id[37 chars]s': 'binding,source', 'indirect': '1'}, {'id':[55 chars]'0'}] != [{'id[37 chars]s': 'source,binding', 'indirect': '1'}, {'id':[55 chars]'0'}]"
+sc-compiled-call-edges-20261011/controls-first.log,34,observation,text,Ran 8 tests in 0.981s
+sc-compiled-call-edges-20261011/controls-first.log,36,observation,text,FAILED (failures=1)
+sc-compiled-call-edges-20261011/controls-first.log,36,field,failures,1)
+sc-compiled-call-edges-20261011/controls.log,1,observation,text,test_bad_elf_and_wrong_architecture_are_failures (__main__.CompiledCalls.test_bad_elf_and_wrong_architecture_are_failures) ... ok
+sc-compiled-call-edges-20261011/controls.log,4,observation,text,test_duplicate_or_missing_scan_rows_fail_before_publication (__main__.CompiledCalls.test_duplicate_or_missing_scan_rows_fail_before_publication) ... ok
+sc-compiled-call-edges-20261011/controls.log,5,observation,text,test_failed_scan_cannot_publish_closed_graph (__main__.CompiledCalls.test_failed_scan_cannot_publish_closed_graph) ... ok
+sc-compiled-call-edges-20261011/controls.log,6,observation,text,test_missing_object_fails_and_frozen_missing_tool_keeps_recipe (__main__.CompiledCalls.test_missing_object_fails_and_frozen_missing_tool_keeps_recipe) ... ok
+sc-compiled-call-edges-20261011/controls.log,11,observation,text,Ran 8 tests in 1.254s
+sc-compiled-call-edges-20261011/controls.log,13,observation,text,OK
+sc-compiled-call-edges-20261011/inputs.json,0,json,source,145d51e20203d39a03f5d2d186db24cd90f9ad94
+sc-compiled-call-edges-20261011/inputs.json,0,json,canonical_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+sc-compiled-call-edges-20261011/inputs.json,0,json,canonical_btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-compiled-call-edges-20261011/inputs.json,0,json,wk_object,results/wk-20261011T175901Z/objects/17134.o.gz
+sc-compiled-call-edges-20261011/inputs.json,0,json,wk_unit,results/wk-20261011T175901Z/units/17134.bc.gz
+sc-compiled-call-edges-20261011/inputs.json,0,json,root,acpi_ut_get_expected_return_types
+sc-compiled-call-edges-20261011/inputs.json,0,json,tool_assertion,"LibCall probe initially used hasFnAttr(NoBuiltin), corrected to isNoBuiltin()"
+sc-compiled-call-edges-20261011/inputs.json,0,json,no_execution,true
+sc-compiled-call-edges-20261011/libcalls.log,1,observation,text,"strcat builtin=0 nobuiltin=libcalls: /usr/lib/llvm-18/include/llvm/IR/InstrTypes.h:1569: bool llvm::CallBase::hasFnAttr(Attribute::AttrKind) const: Assertion `Kind != Attribute::NoBuiltin && ""Use CallBase::isNoBuiltin() to check for Attribute::NoBuiltin""' failed."
+sc-compiled-call-edges-20261011/libcalls.log,1,field,builtin,0
+sc-compiled-call-edges-20261011/libcalls.log,1,field,nobuiltin,libcalls:
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.selected.json,a9e35c4c1e9ed532a3323168afc26a6fcf896479900ace9d9695d1e3751086c6
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.commands.json,afbd65f02fb9952279b4a60b9f39aed6c88594d5cdda207cef2df71270471aa7
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.libcalls.cpp,f50fe46ee80e370a8a79801862c91237a6fef69cfefcf5e2813733804f96d9d0
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.selected.log,a9e35c4c1e9ed532a3323168afc26a6fcf896479900ace9d9695d1e3751086c6
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.actual.bc.gz,fb08f334359fa25bb684bf43b0fcbda0e7faba248a0748d38ea04a4f4fd9e354
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.libcalls.log,baaf8e66d160085622bf2b4d2155b74a304ff03d3743c5aa3b69450db45df0cd
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.check_saved.py,01670988121888aa2c58e3c89f361128349aaa64c4bd8dc4192a3b65a0ad9f8a
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.libcalls,8965188d8565b81acde528bec657278202c80adb0df7dec0c3529628ffd36110
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.read,dfc3178dba12866be4f36d3ebde6c4e59edde587565c4110e629967166d37c83
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.compiled-calls,7e3ed861b06d80d3a0139343ae30421f2bfe67a6f1a9623ad620c8a05192acaf
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.wk-host-tests.log,c8e34e8dc9e30d63ba14999605ee11dc8a67b9626951fedb5f69bc0862acf898
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.objects.tsv,fd8d583ede30a99e3bbeca39c1973683cee8e62edb9683376eefe059953a106d
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.libcalls-final.ll,6059cf9bd17304e6f511b9abc23982d1835b86a4749bb82dc73a87caa7b172b8
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.actual.o.gz,9ebfb781f9b523a130c5e42cbbeb579cea954ed2f4a10d3ce7529ef23fc95275
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.selected-compiler-rows.json,97f7a4d655f53738f6425810dbe52c0817b5e2e8462aa0f97a947423744f4fb1
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.controls.log,6720c2d36e1365b7ed146e49ac9dab2e05a71cefddd1de0c6e0f326b1740eae1
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.read.cpp,e72f0b7399122e6ac5f0019faa9f77adb8ccab46257a09af8aa50e07680458e5
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.owned-blobs.json,0d32d9691e1107df2c8832aafea11f785c97f74f983626d6b201508d1b076ce5
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.libcalls-final.log,edd16c9d54c0ecbd0dbd7d29b586d29c6f7158d00090e11406d7ff220b738e7f
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.libcalls.ll,c8bad7d98168d19ab417b9da811d9e5a37464b226e760f42cbff1c6b6149cc4c
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.archive-first.log,9dee6d4cf6f781670afc14a97f2993e029a4ca09a9f41e1cfdf4cb824cd7752a
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.controls-first.log,ffe6e2c722a2a47950a7a944ff72f7afc73bdc8606b03aaf75ce94b50233dee6
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.calls.tsv,e454e9908d14ef793bda8238bebe37dc3023a8ca528b019b333006d9751c4e23
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.bodies.ll,d8e131fbd945038074e96f57c2d85fb644548b1fb432a5f9b4c330d9da05a7be
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.inputs.json,3861073b7b55fe1b081ba08b0ded39d31226b893dd84b5e75f15153e35b59af4
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.selected/compiled-calls.gz,74ad376765dedb593bf0d36f833cfc88d3571be02c63f8b237bc14b264849f3f
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.selected/source-functions.tsv.gz,5d9a151d8b6e2d75389d59c4a9e212c58ba2a3210e1b3bcee196393c31062f70
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.selected/functions.tsv.gz,caa05a6564298ed3862ab3b27cae72ce5d8f0902f1e533a7ec5c47e4b7728c4e
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.selected/compiled-calls.tsv.gz,57a2a89ce9f51d3838dec2778c52974cf8fa8c997681e895ac1969a6e2e72a49
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.baseline/reachability.py,ea678169064ce21642c138a9b568e5b707a2fe97e13c17809cd7bef8cc2c70c0
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.baseline/pipeline.py,0c6af34dc69978f2e0ba4cb7f0711ff4d27b3517d682041af10679000987f6b0
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.baseline/run.py,e031d4fbcb93d2be22de92347fcabf1fdbd237d463ec285a5229149cf67b39a4
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.source/test_compiled_calls.py,658a10e8b4419900f5701262d3e807b941ec1421f78d8e100252c48adcdb7bd1
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.source/compiled_calls.py,ba2babb427e0af7504e2f922f2c57cf3f7ee474526a40c5526b7feb44628525e
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.source/compiled_calls.cpp,106819688bf84c2edc81225d1eec5338cd8a192285c505be454a3b6ecd1ca69c
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.source/run.py,6850593a17e6f41add9e5de071093bf1c90d6441449255b19c9165985eb94a0f
+sc-compiled-call-edges-20261011/manifest.json,0,json,files.selected/objects/17134.o.gz,9ebfb781f9b523a130c5e42cbbeb579cea954ed2f4a10d3ce7529ef23fc95275
+sc-compiled-call-edges-20261011/manifest.json,0,json,symlinks.selected/build/compiled-calls,/workspaces/repository/results/sc-compiled-call-edges-20261011/compiled-calls
+sc-compiled-call-edges-20261011/objects.tsv,0,json,rows,1
+sc-compiled-call-edges-20261011/objects.tsv,0,json,columns.length,2
+sc-compiled-call-edges-20261011/objects.tsv,0,json,columns[0],column_1
+sc-compiled-call-edges-20261011/objects.tsv,0,json,columns[1],column_2
+sc-compiled-call-edges-20261011/objects.tsv,0,json,malformed_rows,0
+sc-compiled-call-edges-20261011/objects.tsv,0,json,header_recognized,false
+sc-compiled-call-edges-20261011/objects.tsv,0,json,preface.length,0
+sc-compiled-call-edges-20261011/objects.tsv,0,json,schema_known,false
+sc-compiled-call-edges-20261011/objects.tsv,0,json,schema_source,unknown
+sc-compiled-call-edges-20261011/objects.tsv,0,json,outcomes.length,0
+sc-compiled-call-edges-20261011/objects.tsv,0,json,small_rows.length,1
+sc-compiled-call-edges-20261011/objects.tsv,0,json,small_rows[0].length,2
+sc-compiled-call-edges-20261011/objects.tsv,0,json,small_rows[0][0],17134
+sc-compiled-call-edges-20261011/objects.tsv,0,json,small_rows[0][1],/workspaces/repository/results/sc-compiled-call-edges-20261011/actual.o.gz
+sc-compiled-call-edges-20261011/owned-blobs.json,0,json,tools/componentizer/whole_kernel/compiled_calls.cpp,381c55cbd6eecae53efa62a19cff481dca46b4d8
+sc-compiled-call-edges-20261011/owned-blobs.json,0,json,tools/componentizer/whole_kernel/test_compiled_calls.py,90a9d7467c3ef71737af93cbf96a33079caf8490
+sc-compiled-call-edges-20261011/owned-blobs.json,0,json,tools/componentizer/whole_kernel/README.md,0979243c4169ecf3fc5e42bf7317cd234b405d2d
+sc-compiled-call-edges-20261011/owned-blobs.json,0,json,experiments/wk-whole-kernel/compiled_calls.py,93bfbc4b79f668479d95e44b2dcb9dc02684344a
+sc-compiled-call-edges-20261011/owned-blobs.json,0,json,experiments/wk-whole-kernel/run.py,25b94f173af0a53ac0d96b953208150e9de9f6cb
+sc-compiled-call-edges-20261011/owned-blobs.json,0,json,docs/lessons/late-builtin-address-reads.md,5725859032d751118b9bfffe765421879e942b16
+sc-compiled-call-edges-20261011/owned-blobs.json,0,json,experiments/sc-static-calls/STATUS.md,e5954c1a3910af4195ed2e83c33dfe61b1a06470
+sc-compiled-call-edges-20261011/owned-blobs.json,0,json,experiments/sc-static-calls/COMPILED-CALL-EDGES-20261011.md,e5478dc1a692e7dcfe33beb567411db1896aaa95
+sc-compiled-call-edges-20261011/owned-blobs.json,0,json,experiments/sc-static-calls/COMPILED-CALL-EDGES-20261011.csv,35cdefa3e9a67599627576fd282af5f3d001ccc7
+sc-compiled-call-edges-20261011/selected/compiled-calls.tsv.gz,0,json,rows,1
+sc-compiled-call-edges-20261011/selected/compiled-calls.tsv.gz,0,json,columns.length,2
+sc-compiled-call-edges-20261011/selected/compiled-calls.tsv.gz,0,json,columns[0],id
+sc-compiled-call-edges-20261011/selected/compiled-calls.tsv.gz,0,json,columns[1],callees
+sc-compiled-call-edges-20261011/selected/compiled-calls.tsv.gz,0,json,malformed_rows,0
+sc-compiled-call-edges-20261011/selected/compiled-calls.tsv.gz,0,json,header_recognized,true
+sc-compiled-call-edges-20261011/selected/compiled-calls.tsv.gz,0,json,preface.length,0
+sc-compiled-call-edges-20261011/selected/compiled-calls.tsv.gz,0,json,schema_known,true
+sc-compiled-call-edges-20261011/selected/compiled-calls.tsv.gz,0,json,schema_source,named header
+sc-compiled-call-edges-20261011/selected/compiled-calls.tsv.gz,0,json,outcomes.length,0
+sc-compiled-call-edges-20261011/selected/compiled-calls.tsv.gz,0,json,small_rows.length,1
+sc-compiled-call-edges-20261011/selected/compiled-calls.tsv.gz,0,json,small_rows[0].length,2
+sc-compiled-call-edges-20261011/selected/compiled-calls.tsv.gz,0,json,small_rows[0][0],17134
+sc-compiled-call-edges-20261011/selected/compiled-calls.tsv.gz,0,json,small_rows[0][1],"strcat,strlen"
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,rows,3
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,columns.length,5
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,columns[0],id
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,columns[1],function
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,columns[2],callees
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,columns[3],indirect
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,columns[4],assembly
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,malformed_rows,0
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,header_recognized,true
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,preface.length,0
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,schema_known,true
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,schema_source,named header
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,outcomes.length,0
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,small_rows.length,3
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,small_rows[0].length,5
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,small_rows[0][0],17134
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,small_rows[0][1],acpi_ut_get_expected_return_types
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,small_rows[0][2],"strcat,strlen"
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,small_rows[0][3],0
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,small_rows[0][4],0
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,small_rows[1].length,5
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,small_rows[1][0],20739
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,small_rows[1][1],strlen
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,small_rows[1][2],
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,small_rows[1][3],0
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,small_rows[1][4],0
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,small_rows[2].length,5
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,small_rows[2][0],20746
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,small_rows[2][1],strcat
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,small_rows[2][2],
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,small_rows[2][3],0
+sc-compiled-call-edges-20261011/selected/functions.tsv.gz,0,json,small_rows[2][4],0
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,rows,3
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,columns.length,5
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,columns[0],id
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,columns[1],function
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,columns[2],callees
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,columns[3],indirect
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,columns[4],assembly
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,malformed_rows,0
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,header_recognized,true
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,preface.length,0
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,schema_known,true
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,schema_source,named header
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,outcomes.length,0
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,small_rows.length,3
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,small_rows[0].length,5
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,small_rows[0][0],17134
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,small_rows[0][1],acpi_ut_get_expected_return_types
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,small_rows[0][2],strcat
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,small_rows[0][3],0
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,small_rows[0][4],0
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,small_rows[1].length,5
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,small_rows[1][0],20739
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,small_rows[1][1],strlen
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,small_rows[1][2],
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,small_rows[1][3],0
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,small_rows[1][4],0
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,small_rows[2].length,5
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,small_rows[2][0],20746
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,small_rows[2][1],strcat
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,small_rows[2][2],
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,small_rows[2][3],0
+sc-compiled-call-edges-20261011/selected/source-functions.tsv.gz,0,json,small_rows[2][4],0
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,.length,3
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[0].compiled,true
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[0].compiler_cause,null
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[0].compiler_diagnostic,null
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[0].compiler_message,
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[0].compiler_stage,compiled
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[0].function,acpi_ut_get_expected_return_types
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[0].id,17134
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[0].input_ir_hash,bab3259eede34478b2b9a81f2d99708d9e6a33932601da228ff85a28599360f6
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[0].instructions,86
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[1].compiled,true
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[1].compiler_cause,null
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[1].compiler_diagnostic,null
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[1].compiler_message,
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[1].compiler_stage,compiled
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[1].function,strlen
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[1].id,20739
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[1].input_ir_hash,ff0279ca74b32ef2d325cbef5ec55a1262dace0280123e301b6d105e6a4d78d8
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[1].instructions,17
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[2].compiled,true
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[2].compiler_cause,null
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[2].compiler_diagnostic,null
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[2].compiler_message,
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[2].compiler_stage,compiled
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[2].function,strcat
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[2].id,20746
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[2].input_ir_hash,d6952e35ae38643e62842b45fbd618d5e785f28f3468c11dc238d05e9c631856
+sc-compiled-call-edges-20261011/selected-compiler-rows.json,0,json,[2].instructions,25
+sc-compiled-call-edges-20261011/selected.json,0,json,function,acpi_ut_get_expected_return_types
+sc-compiled-call-edges-20261011/selected.json,0,json,id,17134
+sc-compiled-call-edges-20261011/selected.json,0,json,source_callees,strcat
+sc-compiled-call-edges-20261011/selected.json,0,json,emitted_callees,"strcat,strlen"
+sc-compiled-call-edges-20261011/selected.json,0,json,source_members.length,2
+sc-compiled-call-edges-20261011/selected.json,0,json,source_members[0],acpi_ut_get_expected_return_types
+sc-compiled-call-edges-20261011/selected.json,0,json,source_members[1],strcat
+sc-compiled-call-edges-20261011/selected.json,0,json,linked_members.length,3
+sc-compiled-call-edges-20261011/selected.json,0,json,linked_members[0],acpi_ut_get_expected_return_types
+sc-compiled-call-edges-20261011/selected.json,0,json,linked_members[1],strcat
+sc-compiled-call-edges-20261011/selected.json,0,json,linked_members[2],strlen
+sc-compiled-call-edges-20261011/selected.json,0,json,added_members.length,1
+sc-compiled-call-edges-20261011/selected.json,0,json,added_members[0],strlen
+sc-compiled-call-edges-20261011/selected.json,0,json,object_sha256,7bfa0a20ee7077bda92de329b052983eb5732d3595f8821faf1dbad82710ae62
+sc-compiled-call-edges-20261011/selected.json,0,json,object_unchanged,true
+sc-compiled-call-edges-20261011/selected.json,0,json,admitted,null
+sc-compiled-call-edges-20261011/selected.json,0,json,closure_complete,null
+sc-compiled-call-edges-20261011/selected.json,0,json,kvm,false
+sc-compiled-call-edges-20261011/selected.json,0,json,llvm,Ubuntu LLVM version 18.1.3
+sc-compiled-call-edges-20261011/selected.json,0,json,compiler,Ubuntu clang version 18.1.3 (1ubuntu1)
+sc-compiled-call-edges-20261011/selected.log,20,observation,text,"""admitted"": null,"
+sc-compiled-call-edges-20261011/selected.log,24,observation,text,"""compiler"": ""Ubuntu clang version 18.1.3 (1ubuntu1)"""
+sc-compiled-call-edges-20261011/wk-host-tests.log,3,observation,text,Ran 67 tests in 0.146s
+sc-compiled-call-edges-20261011/wk-host-tests.log,5,observation,text,OK
+sc-compiled-call-edges-20261011.tar.gz:artifact-counts,0,json,regular_files,38
+sc-compiled-call-edges-20261011.tar.gz:artifact-counts,0,json,member_bytes,506621
+sc-compiled-call-edges-20261011.tar.gz:artifact-counts,0,json,extensions..gz,7
+sc-compiled-call-edges-20261011.tar.gz:artifact-counts,0,json,extensions..log,7
+sc-compiled-call-edges-20261011.tar.gz:artifact-counts,0,json,extensions..py,7
+sc-compiled-call-edges-20261011.tar.gz:artifact-counts,0,json,extensions..ll,3
+sc-compiled-call-edges-20261011.tar.gz:artifact-counts,0,json,extensions..tsv,2
+sc-compiled-call-edges-20261011.tar.gz:artifact-counts,0,json,extensions..json,6
+sc-compiled-call-edges-20261011.tar.gz:artifact-counts,0,json,extensions.[no suffix],3
+sc-compiled-call-edges-20261011.tar.gz:artifact-counts,0,json,extensions..cpp,3
