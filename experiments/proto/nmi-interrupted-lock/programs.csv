@@ -1,0 +1,5 @@
+name,instructions,jit_bytes,run,lock_cmpxchg_sites,processed,limit,total_states,peak_states
+task_entry,268,1298,proto-nmi-interrupted-lock-20261011-01,2,,,,
+nmi_entry,310,1487,proto-nmi-interrupted-lock-20261011-01,2,1545,1000000,39,32
+task_entry,268,1298,proto-nmi-interrupted-lock-20261011-02,2,414,1000000,18,18
+nmi_entry,310,1487,proto-nmi-interrupted-lock-20261011-02,2,1545,1000000,39,32

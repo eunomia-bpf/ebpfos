@@ -520,6 +520,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 - [Private subprogram frames survive bounded task-to-NMI overlap](lessons/private-stack-subprogram-nmi.md) — Distinct private frames preserved caller and callee words in the scoped control while same-program entry still suppressed nested work.
 - [A void subprogram left a stack pointer in the return register](lessons/void-subprogram-return-register.md) — A caller-local pointer survived to BPF EXIT in a void callee; a consumed scalar check result passed unchanged stock admission and NMI execution.
+- [One object-level buffer retained only the last program's verifier log](lessons/shared-object-verifier-buffer.md) — Two admitted and executed entries needed separate buffers to preserve both traces; the original host parser failure did not negate passing guests.
 
 - [The stock private-stack guard skipped every same-program NMI call](lessons/private-stack-nmi-work-suppression.md) — Intact outer storage accompanied omitted nested work in the shared-program control, so preservation alone did not establish faithful entry.
 

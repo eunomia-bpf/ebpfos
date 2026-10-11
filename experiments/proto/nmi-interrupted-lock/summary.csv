@@ -1,0 +1,5 @@
+run,mode,outer_calls,nmi_calls,held_denials,held_attempts,free_acquisitions,free_attempts,errors,recursion_misses
+proto-nmi-interrupted-lock-20261011-01,native,768,1536,768,18688,768,768,0,0
+proto-nmi-interrupted-lock-20261011-01,compiled,768,1536,768,18688,768,768,0,0
+proto-nmi-interrupted-lock-20261011-02,native,768,1536,768,18688,768,768,0,0
+proto-nmi-interrupted-lock-20261011-02,compiled,768,1536,768,18688,768,768,0,0
