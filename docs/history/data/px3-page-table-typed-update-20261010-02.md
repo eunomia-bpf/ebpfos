@@ -1,0 +1,15 @@
+# Typed PTE field stores and local translation validity
+
+Raw: `results/px3-page-table-typed-update-20261010-02/`. The [producer analysis](../../../experiments/proto/page-table-typed-update/analysis.md) records two real KVM controls with distinct purposes.
+
+Clang 18.1.3 compiles a small native ring-0 guest with private live physical pages, one studied alias and interrupts disabled. A one-vCPU KVM API 12 runner executes direct assembly and compiled volatile-field versions. Both warm the old translation, write the replacement leaf, fence, optionally invalidate, access the alias, sample destinations and restore the original mapping. [Measurements](px3-page-table-typed-update-20261010-02.measurements.csv), compared against every original native case record, preserve the full matrix and timing samples. With INVLPG accesses use the new frame; without it the observed reads and stores keep using the old frame despite updated PTE bits. These unflushed outcomes are bounded observations, not a universal retention guarantee.
+
+Separate four-vCPU, 512 MiB QEMU 8.2.2 Linux KVM loads use U's existing [landed image](px3-page-table-typed-update-20261010-02.landed-image.csv), kernel `094d11884` plus its private execution fixture. Guest Linux 7.1.8+ #4 was built October 10 with Clang/LLD 18.1.3. The approved typed-store extension and existing stock analyses run with unchanged limits; the fixture is present but these load controls do not invoke it. [Commands](px3-page-table-typed-update-20261010-02.commands.csv) retain actual preparation.
+
+The [load verdicts](px3-page-table-typed-update-20261010-02.typed-store-loads.csv), checked against guest verifier logs, admit authorized scalar PTE stores, including the load-only unproved PFN-zero control. Missing field authority and out-of-struct stores reject. Fentry invalidation rejects at context eligibility; the existing scalar-address service admits from the separate sleepable syscall control. None is attached or executed. Scalar PTE access does not prove a live frame, mapping permissions, associated virtual address, or completed invalidation/shootdown. In particular the unproved mapping control supplies no safe execution result.
+
+Native whole-window virtual TSC timings include warm access, PTE update, fences, optional invalidation, access, restoration and call overhead. They are not isolated store costs or matched BPF/SMP measurements. The private local setup omits Linux mapping locks, reclamation, remote CPUs, concurrent updates, permission transitions and NMIs. The [existing mapping lesson](../../lessons/page-table-type-does-not-prove-mapping.md) records the separate object-access and mapping obligations. No compiled MM component, BPF PTE execution, replacement or whole-kernel boot follows; the bounded native observation and load-only type limitations still hold.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
+
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.

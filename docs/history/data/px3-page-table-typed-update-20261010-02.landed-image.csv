@@ -1,0 +1,5 @@
+key,value
+image,/workspaces/repository/.build/u-nullable-store-kernel/arch/x86/boot/bzImage
+sha256,d7a6013c3bba320f0d666013b8bb17eec5ceb52eae5f763d0213d682761d32a5
+kernel,094d11884c9d6c038aa5d55c0b821d88e0166aa5
+fixture,tests/typed-pointer-stores/l1-execution-fixture.patch

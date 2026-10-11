@@ -1,0 +1,8 @@
+case,admitted,errno,insns,executed,processed,instruction_limit,rejection
+preserve_pte,1,0,6,0,6,1000000,
+clear_pte,1,0,5,0,5,1000000,
+unproved_pfn_zero,1,0,5,0,5,1000000,
+missing_authority,0,13,6,0,4,1000000,pointer store: field authority missing for func#0 type=1258 off=0 size=8
+outside_pte,0,13,5,0,3,1000000,access beyond struct (anon) at off 8 size 8
+fentry_flush,0,13,8,0,6,1000000,
+syscall_scalar_flush,1,0,4,0,4,1000000,
