@@ -1,0 +1,760 @@
+member,line_in_preview,record,key,value
+p-wk-core-compiler-115921-20261011/selected.json,0,json,.length,22
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[0].family,LOCK XOR8/16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[0].before.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[0].before.compiler_cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[0].before.compiler_diagnostic,locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[0].before.compiler_message,error: unlowered x86 assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding in __filemap_get_folio_mpol at line 2149168660
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[0].before.compiler_stage,assembly-requirements
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[0].before.function,__filemap_get_folio_mpol
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[0].before.id,10881
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[0].before.input_ir_hash,010bfe43ee162c24f9a1a5c9f5a6b3da6c19313fc739cf6006db47c618417abb
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[0].before.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[0].current.id,10869
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[0].current.function,__filemap_get_folio_mpol
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[0].current.compiled,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[0].current.compiler_stage,compiled
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[0].current.compiler_message,
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[0].current.instructions,206
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[0].current.admitted,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[0].current.verification,pending
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[0].current.shared_state_external,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[0].current.input_ir_hash,02ae9f7d645d911d7bef6780cc1b155cf11c6028cfe7ac1b3170bf38560ba702
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[1].family,LOCK XOR8/16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[1].before.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[1].before.compiler_cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[1].before.compiler_diagnostic,locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[1].before.compiler_message,error: unlowered x86 assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding in fault_dirty_shared_page at line 2149168660
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[1].before.compiler_stage,assembly-requirements
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[1].before.function,fault_dirty_shared_page
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[1].before.id,12012
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[1].before.input_ir_hash,73ebf6a16a1f529c93eb49cea4b797730240fdc91d23d6f1a6794f7d8f525789
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[1].before.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[1].current.id,12000
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[1].current.function,fault_dirty_shared_page
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[1].current.compiled,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[1].current.compiler_stage,compiled
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[1].current.compiler_message,
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[1].current.instructions,108
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[1].current.admitted,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[1].current.verification,pending
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[1].current.shared_state_external,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[1].current.input_ir_hash,fc7c295576ad6417d7d7be0abe4a9041ecb97af61cca01194c2e713bce44ab6f
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[2].family,LOCK XOR8/16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[2].before.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[2].before.compiler_cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[2].before.compiler_diagnostic,locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[2].before.compiler_message,error: unlowered x86 assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding in filemap_fault at line 2149168660
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[2].before.compiler_stage,assembly-requirements
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[2].before.function,filemap_fault
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[2].before.id,10912
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[2].before.input_ir_hash,b3dc679b55c2469625a1e57d20276cfcabc3cbb8abb3368ff214a206aa5de942
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[2].before.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[2].current.id,10900
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[2].current.function,filemap_fault
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[2].current.compiled,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[2].current.compiler_stage,compiled
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[2].current.compiler_message,
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[2].current.instructions,472
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[2].current.admitted,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[2].current.verification,pending
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[2].current.shared_state_external,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[2].current.input_ir_hash,da7267534321fd951d2e707bcaa6bca6a532c785d88f7c009b928f834f42df49
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[3].family,LOCK XOR8/16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[3].before.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[3].before.compiler_cause,assembly: locked opcode=XOR8mr; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[3].before.compiler_diagnostic,locked opcode=XOR8mr; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[3].before.compiler_message,error: unlowered x86 assembly: locked opcode=XOR8mr; atomic memory update requires typed storage or instruction-result binding in folio_end_read at line 2149168660
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[3].before.compiler_stage,assembly-requirements
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[3].before.function,folio_end_read
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[3].before.id,10936
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[3].before.input_ir_hash,abad24ea9bf8b385f20a7bb92af0d941247928125d91aac4c67fdb7aeba114e7
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[3].before.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[3].current.id,10924
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[3].current.function,folio_end_read
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[3].current.compiled,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[3].current.compiler_stage,compiled
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[3].current.compiler_message,
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[3].current.instructions,15
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[3].current.admitted,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[3].current.verification,pending
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[3].current.shared_state_external,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[3].current.input_ir_hash,3dae7fde001e02096695a3c1663a6f1661c80201ed0c9a4b4282fd9807a1bcb9
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[4].family,LOCK XOR8/16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[4].before.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[4].before.compiler_cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[4].before.compiler_diagnostic,locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[4].before.compiler_message,error: unlowered x86 assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding in folio_mark_dirty_lock at line 2149168660
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[4].before.compiler_stage,assembly-requirements
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[4].before.function,folio_mark_dirty_lock
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[4].before.id,11083
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[4].before.input_ir_hash,81f706174bc789485c16f6c77b28a76f2cb899a19615c15abd0a6ad818786caf
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[4].before.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[4].current.id,11071
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[4].current.function,folio_mark_dirty_lock
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[4].current.compiled,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[4].current.compiler_stage,compiled
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[4].current.compiler_message,
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[4].current.instructions,25
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[4].current.admitted,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[4].current.verification,pending
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[4].current.shared_state_external,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[4].current.input_ir_hash,276df55b8c837facb490c86312e8b146ce77c6d4fd1f9869ef716838c9b5036e
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[5].family,LOCK XOR8/16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[5].before.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[5].before.compiler_cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[5].before.compiler_diagnostic,locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[5].before.compiler_message,error: unlowered x86 assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding in folio_unlock at line 2149168660
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[5].before.compiler_stage,assembly-requirements
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[5].before.function,folio_unlock
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[5].before.id,10932
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[5].before.input_ir_hash,2c901d0b68c7337978eaf86abd00a5ce6e092947323ac9c69d5f4cd1e2c0f653
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[5].before.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[5].current.id,10920
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[5].current.function,folio_unlock
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[5].current.compiled,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[5].current.compiler_stage,compiled
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[5].current.compiler_message,
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[5].current.instructions,10
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[5].current.admitted,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[5].current.verification,pending
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[5].current.shared_state_external,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[5].current.input_ir_hash,8031923b67ceeea399fab2618b7d1a05fbcbf60c8109637b1430ddb52e698fa9
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[6].family,LOCK XOR8/16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[6].before.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[6].before.compiler_cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[6].before.compiler_diagnostic,locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[6].before.compiler_message,error: unlowered x86 assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding in invalidate_inode_pages2_range at line 2149168660
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[6].before.compiler_stage,assembly-requirements
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[6].before.function,invalidate_inode_pages2_range
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[6].before.id,11233
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[6].before.input_ir_hash,f17e3bd746adfb62d791176a26b99fddad42455f8d02f2ef328afcfc72b415be
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[6].before.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[6].current.id,11221
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[6].current.function,invalidate_inode_pages2_range
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[6].current.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[6].current.compiler_stage,codegen
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[6].current.compiler_message,"error: kernel-src/mm/truncate.c:691:8: in function invalidate_inode_pages2_range i32 (ptr, i64, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[6].current.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[6].current.admitted,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[6].current.verification,pending
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[6].current.shared_state_external,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[6].current.input_ir_hash,06f4a754d72395cc069b60255e919a51c75d6e7015d5c25b1f0a5328413dea84
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[7].family,LOCK XOR8/16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[7].before.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[7].before.compiler_cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[7].before.compiler_diagnostic,locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[7].before.compiler_message,error: unlowered x86 assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding in mapping_try_invalidate at line 2149168660
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[7].before.compiler_stage,assembly-requirements
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[7].before.function,mapping_try_invalidate
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[7].before.id,11230
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[7].before.input_ir_hash,b6ca1f7fa6ada65c67af220f9c2e359b78e37c8aaef83764dc103fb4ce0cd7ae
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[7].before.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[7].current.id,11218
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[7].current.function,mapping_try_invalidate
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[7].current.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[7].current.compiler_stage,codegen
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[7].current.compiler_message,"error: kernel-src/mm/truncate.c:0:0: in function mapping_try_invalidate i64 (ptr, i64, i64, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[7].current.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[7].current.admitted,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[7].current.verification,pending
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[7].current.shared_state_external,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[7].current.input_ir_hash,f7948fe078a87e48a25f4ee3129029bfd6a301081f7e108650cd83361fc59160
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[8].family,LOCK XOR8/16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[8].before.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[8].before.compiler_cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[8].before.compiler_diagnostic,locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[8].before.compiler_message,error: unlowered x86 assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding in page_cache_pipe_buf_try_steal at line 2149168660
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[8].before.compiler_stage,assembly-requirements
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[8].before.function,page_cache_pipe_buf_try_steal
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[8].before.id,14205
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[8].before.input_ir_hash,30d87e9d0711f32cb2586c9450181feba7c1375b37d0f446bfac7c127d742164
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[8].before.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[8].current.id,14192
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[8].current.function,page_cache_pipe_buf_try_steal
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[8].current.compiled,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[8].current.compiler_stage,compiled
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[8].current.compiler_message,
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[8].current.instructions,57
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[8].current.admitted,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[8].current.verification,pending
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[8].current.shared_state_external,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[8].current.input_ir_hash,f503ed4844aaef0a1972d0f3a8e5220c618a4e33be505aa498042dda65ad39d7
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[9].family,XCHG8/16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[9].before.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[9].before.compiler_cause,assembly: opcode=XCHG16rm; KOperation binding missing: locked_xchg16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[9].before.compiler_diagnostic,opcode=XCHG16rm; KOperation binding missing: locked_xchg16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[9].before.compiler_message,error: unlowered x86 assembly: opcode=XCHG16rm; KOperation binding missing: locked_xchg16 in queued_spin_lock_slowpath at line 2153769845
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[9].before.compiler_stage,assembly-requirements
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[9].before.function,queued_spin_lock_slowpath
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[9].before.id,5067
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[9].before.input_ir_hash,619bfa3109b031f86922dd499593e5221c84a92f657daa9e967079c7ceea6e12
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[9].before.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[9].current.id,5067
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[9].current.function,queued_spin_lock_slowpath
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[9].current.compiled,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[9].current.compiler_stage,compiled
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[9].current.compiler_message,
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[9].current.instructions,160
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[9].current.admitted,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[9].current.verification,pending
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[9].current.shared_state_external,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[9].current.input_ir_hash,0c00c169369f443de8c24cb215b8d4b8cb95331983f87c4b81883f121ae34161
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[10].family,XCHG8/16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[10].before.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[10].before.compiler_cause,assembly: opcode=XCHG16rm; KOperation binding missing: locked_xchg16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[10].before.compiler_diagnostic,opcode=XCHG16rm; KOperation binding missing: locked_xchg16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[10].before.compiler_message,error: unlowered x86 assembly: opcode=XCHG16rm; KOperation binding missing: locked_xchg16 in resilient_queued_spin_lock_slowpath at line 2157077682
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[10].before.compiler_stage,assembly-requirements
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[10].before.function,resilient_queued_spin_lock_slowpath
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[10].before.id,9829
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[10].before.input_ir_hash,34704257f2fbb162e4fd17cb02062456a27aa262ddfe7d3a09393eecc392273f
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[10].before.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[10].current.id,9818
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[10].current.function,resilient_queued_spin_lock_slowpath
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[10].current.compiled,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[10].current.compiler_stage,compiled
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[10].current.compiler_message,
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[10].current.instructions,287
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[10].current.admitted,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[10].current.verification,pending
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[10].current.shared_state_external,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[10].current.input_ir_hash,643add0af6863e56ee203a6e4a180efeeee9703af920b9932b73acb23c69c30f
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[11].family,LOCK XOR8/16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[11].before.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[11].before.compiler_cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[11].before.compiler_diagnostic,locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[11].before.compiler_message,error: unlowered x86 assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding in shmem_file_read_iter at line 2149168660
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[11].before.compiler_stage,assembly-requirements
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[11].before.function,shmem_file_read_iter
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[11].before.id,11407
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[11].before.input_ir_hash,adf7f89ff64c9ebc22a8774b58744fafc97fa82491faca1f4fc9d25cd0a6a63c
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[11].before.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[11].current.id,11395
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[11].current.function,shmem_file_read_iter
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[11].current.compiled,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[11].current.compiler_stage,compiled
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[11].current.compiler_message,
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[11].current.instructions,163
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[11].current.admitted,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[11].current.verification,pending
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[11].current.shared_state_external,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[11].current.input_ir_hash,630d2a1ea63a7ac1bac3df52fdb6abb06850108b0e90d2733f924e6a16111add
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[12].family,LOCK XOR8/16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[12].before.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[12].before.compiler_cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[12].before.compiler_diagnostic,locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[12].before.compiler_message,error: unlowered x86 assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding in shmem_file_splice_read at line 2149168660
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[12].before.compiler_stage,assembly-requirements
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[12].before.function,shmem_file_splice_read
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[12].before.id,11411
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[12].before.input_ir_hash,36b2aa6cb1659e586c3b08ecfb3a3930b5b05e9b8f7b47dfbb17710fa89e5ef9
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[12].before.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[12].current.id,11399
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[12].current.function,shmem_file_splice_read
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[12].current.compiled,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[12].current.compiler_stage,compiled
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[12].current.compiler_message,
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[12].current.instructions,174
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[12].current.admitted,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[12].current.verification,pending
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[12].current.shared_state_external,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[12].current.input_ir_hash,73f2de25d65a6d7eefe77aaef6ffd9747b1117053cd64e7008a42ed4b3725f65
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[13].family,LOCK XOR8/16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[13].before.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[13].before.compiler_cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[13].before.compiler_diagnostic,locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[13].before.compiler_message,error: unlowered x86 assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding in shmem_get_folio_gfp at line 2149168660
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[13].before.compiler_stage,assembly-requirements
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[13].before.function,shmem_get_folio_gfp
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[13].before.id,11394
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[13].before.input_ir_hash,26da0d6ea644287f5d2adfc2589904866e8f4de63437e87bcbdf98097749fe1f
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[13].before.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[13].current.id,11382
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[13].current.function,shmem_get_folio_gfp
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[13].current.compiled,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[13].current.compiler_stage,compiled
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[13].current.compiler_message,
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[13].current.instructions,386
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[13].current.admitted,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[13].current.verification,pending
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[13].current.shared_state_external,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[13].current.input_ir_hash,0fbc3555bec0d1b43f3bafcd2db96dd0a1bd07ff54e6c1a1ab94745f55e01e6e
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[14].family,LOCK XOR8/16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[14].before.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[14].before.compiler_cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[14].before.compiler_diagnostic,locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[14].before.compiler_message,error: unlowered x86 assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding in shmem_get_link at line 2149168660
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[14].before.compiler_stage,assembly-requirements
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[14].before.function,shmem_get_link
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[14].before.id,11434
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[14].before.input_ir_hash,71e5c239eaa5e86167560712ab984476739e4531562b706ca8d4e7cc55d8e94b
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[14].before.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[14].current.id,11422
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[14].current.function,shmem_get_link
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[14].current.compiled,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[14].current.compiler_stage,compiled
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[14].current.compiler_message,
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[14].current.instructions,69
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[14].current.admitted,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[14].current.verification,pending
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[14].current.shared_state_external,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[14].current.input_ir_hash,13b8958129c59295bc32231fa2756bf4aa772f72caa57dd8e9a508911d61b2d0
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[15].family,LOCK XOR8/16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[15].before.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[15].before.compiler_cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[15].before.compiler_diagnostic,locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[15].before.compiler_message,error: unlowered x86 assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding in shmem_get_partial_folio at line 2149168660
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[15].before.compiler_stage,assembly-requirements
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[15].before.function,shmem_get_partial_folio
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[15].before.id,11390
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[15].before.input_ir_hash,497ff75871fb947a2a568acc11e3bbc992f4fcfdcfa2f6ae9a54c00259746f31
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[15].before.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[15].current.id,11378
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[15].current.function,shmem_get_partial_folio
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[15].current.compiled,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[15].current.compiler_stage,compiled
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[15].current.compiler_message,
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[15].current.instructions,56
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[15].current.admitted,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[15].current.verification,pending
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[15].current.shared_state_external,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[15].current.input_ir_hash,9a50a6a11f12e80dcb93e9dae36e49e04c16b6d5faed2a2239437c850937c591
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[16].family,LOCK XOR8/16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[16].before.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[16].before.compiler_cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[16].before.compiler_diagnostic,locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[16].before.compiler_message,error: unlowered x86 assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding in shmem_read_folio_gfp at line 2149168660
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[16].before.compiler_stage,assembly-requirements
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[16].before.function,shmem_read_folio_gfp
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[16].before.id,11401
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[16].before.input_ir_hash,c422b93eb8a8f99b08fe46465947dd6814066906d5ab38daf5243875b3e1b949
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[16].before.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[16].current.id,11389
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[16].current.function,shmem_read_folio_gfp
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[16].current.compiled,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[16].current.compiler_stage,compiled
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[16].current.compiler_message,
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[16].current.instructions,26
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[16].current.admitted,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[16].current.verification,pending
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[16].current.shared_state_external,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[16].current.input_ir_hash,055451633c9fd68526a173860a9cb7e723877abb2f442e04aec396d13be238ff
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[17].family,LOCK XOR8/16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[17].before.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[17].before.compiler_cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[17].before.compiler_diagnostic,locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[17].before.compiler_message,error: unlowered x86 assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding in shmem_symlink at line 2149168660
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[17].before.compiler_stage,assembly-requirements
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[17].before.function,shmem_symlink
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[17].before.id,11426
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[17].before.input_ir_hash,b851b6211d92fc896087721f0d550c9b27d9e3bf1d510d094002c7728f4f538a
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[17].before.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[17].current.id,11414
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[17].current.function,shmem_symlink
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[17].current.compiled,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[17].current.compiler_stage,compiled
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[17].current.compiler_message,
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[17].current.instructions,215
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[17].current.admitted,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[17].current.verification,pending
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[17].current.shared_state_external,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[17].current.input_ir_hash,3855728473e46a963ac6294b09bf73794f54896b05f6cdeb41eec54bbc15bcef
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[18].family,LOCK XOR8/16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[18].before.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[18].before.compiler_cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[18].before.compiler_diagnostic,locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[18].before.compiler_message,error: unlowered x86 assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding in shmem_undo_range
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[18].before.compiler_stage,assembly-requirements
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[18].before.function,shmem_undo_range
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[18].before.id,11388
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[18].before.input_ir_hash,9d90ea52a425d60153ca91616a62fa1d83f01115abe6b97e2cba146a6769f686
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[18].before.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[18].current.id,11376
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[18].current.function,shmem_undo_range
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[18].current.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[18].current.compiler_stage,codegen
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[18].current.compiler_message,"error: kernel-src/mm/shmem.c:0:0: in function shmem_undo_range void (ptr, i64, i64, i1): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[18].current.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[18].current.admitted,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[18].current.verification,pending
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[18].current.shared_state_external,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[18].current.input_ir_hash,7c9bec5363458f288a7e723acf11c3f3c37d56a9c12776618beae037be8e4025
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[19].family,LOCK XOR8/16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[19].before.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[19].before.compiler_cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[19].before.compiler_diagnostic,locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[19].before.compiler_message,error: unlowered x86 assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding in truncate_inode_pages_range
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[19].before.compiler_stage,assembly-requirements
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[19].before.function,truncate_inode_pages_range
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[19].before.id,11222
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[19].before.input_ir_hash,0bd972bb8791e500000537ce009146a5be9032629b3bb9d739af3086a3208b17
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[19].before.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[19].current.id,11210
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[19].current.function,truncate_inode_pages_range
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[19].current.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[19].current.compiler_stage,codegen
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[19].current.compiler_message,"error: kernel-src/mm/truncate.c:388:6: in function truncate_inode_pages_range void (ptr, i64, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[19].current.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[19].current.admitted,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[19].current.verification,pending
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[19].current.shared_state_external,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[19].current.input_ir_hash,dbedaec6307a97149ed3af0ca6351adc4408f24f7fe5b738d596bfa2dfa61af9
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[20].family,LOCK XOR8/16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[20].before.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[20].before.compiler_cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[20].before.compiler_diagnostic,locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[20].before.compiler_message,error: unlowered x86 assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding in unlock_page at line 2149168660
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[20].before.compiler_stage,assembly-requirements
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[20].before.function,unlock_page
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[20].before.id,11128
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[20].before.input_ir_hash,dbb27ac8428078e072fa7953f1ab60da8a4c84a1a7a6afb0b6c1ee5027cd95e7
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[20].before.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[20].current.id,11116
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[20].current.function,unlock_page
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[20].current.compiled,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[20].current.compiler_stage,compiled
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[20].current.compiler_message,
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[20].current.instructions,17
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[20].current.admitted,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[20].current.verification,pending
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[20].current.shared_state_external,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[20].current.input_ir_hash,6ed8f85f306fec7987933388275933a2c43844d9628e450d10e7727ac613ca5f
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[21].family,LOCK XOR8/16
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[21].before.compiled,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[21].before.compiler_cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[21].before.compiler_diagnostic,locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[21].before.compiler_message,error: unlowered x86 assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding in vfs_dedupe_file_range_compare at line 2149168660
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[21].before.compiler_stage,assembly-requirements
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[21].before.function,vfs_dedupe_file_range_compare
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[21].before.id,14373
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[21].before.input_ir_hash,988fc4dbf34d5c37d2ea37bb0a7138af87a3e3e829981b40f559b4292257344f
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[21].before.instructions,null
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[21].current.id,14359
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[21].current.function,vfs_dedupe_file_range_compare
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[21].current.compiled,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[21].current.compiler_stage,compiled
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[21].current.compiler_message,
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[21].current.instructions,204
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[21].current.admitted,false
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[21].current.verification,pending
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[21].current.shared_state_external,true
+p-wk-core-compiler-115921-20261011/selected.json,0,json,[21].current.input_ir_hash,bc81009ea4d558d896c2fa7ba3ad368c2df4febe00436f1a5850c886850b615d
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,source_key,bf792c4e6150553ee4d99e6a09a833f62101b438d052c05fe4ccc541c8d9a5b0
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,input.vmlinux.btf,d1d15503aa4ee98300389b80f28fc823a24c50298fcf5208516e4b3ba198f77e
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,input.image.bzImage,5249affa16bb2b5be23864d6b51ab0e0a46ea502af1b1058550bf12f4bc42570
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,input.linker.map,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.types.so,2195fb320ba820c84936abe17cd341d13e66b2024d08731047bfb7e8520954ec
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.memory.so,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.kop-bindings.so,50d54d693b389fffb5ed37ab4b33902c250c9b1ad7cfddd6907adf6ef4771614
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.loader,a0c3a1241da90f396f2a8dcc2fe281286b0823d511422cc6d6a29d46aa191680
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.linker,35e8539bc005a836dab681b985dccd125737abc75c4dda9782f8981f0dc9b970
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.asm-files.so,9e591616dd01198461e4c1ae95dde89f0cd71949278e099090bc34eef9247f36
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.field_authority_load.o,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.loop-counts.so,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.bindings.so,81a7bc1dc7667e2719800b200d99d3bb3d12a545e1f2cd740b3c833e4b87a106
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.arg-packets.so,9c58a2a4f8f3eda01e95c2f535e2e429bff733f9bb9042ebed2f2e87cc485dff
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.subprograms.so,f195ad2f8485f5fe08e168386cbbdd82094d496311e96f997cffe8e2db4e33df
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.abi.so,ef68b99dc052a90dbbb3c1976e3b7b10153d896426e992d591ebe97fd3ffe1ca
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.field_authority.o,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.units,9842dbda2c1aac32a1aa044b931fdb03668ed314f24510529c43041ac037f36a
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.driver,2368c84080a6af6038f15c47edd4aa6a7a0488b17ceae12df858bdbc8afcbcdf
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.assembly.so,14f7544b626ac456402916b1b6c523d80c65722d60abf2d17541e651dbac9b1d
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.field-tool,5dfdead7ccf42038a5337951336171d8a1383cefd0d43b5e403d9eb99dca95dd
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,kernel_build,/workspaces/repository/.build/wk-typed-store-c6e040983/image
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,git,b465817a4bb428c4cea0b642d8afd60cd58bbe09
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,measurement_protocol.verifier_log_level,2
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,measurement_protocol.section_layout,ordinary BPF sections
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,compiler_snapshot,null
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,stock_baseline,null
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages.length,7
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[0].length,3
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[0][0],idioms
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[0][1].length,3
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[0][1][0],sections
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[0][1][1],clamp
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[0][1][2],fences
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[1].length,3
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[1][0],assembly
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[1][1].length,2
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[1][1][0],kop-bindings
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[1][1][1],assembly
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[2].length,3
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[2][0],optimize
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[2][1].length,5
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[2][1][0],memory
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[2][1][1],bounds
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[2][1][2],cttz
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[2][1][3],returns
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[2][1][4],offsets
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[3].length,3
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[3][0],memory-lowering
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[3][1].length,1
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[3][1][0],assembly
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[3][2],p-x86-memory-lower
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[4].length,3
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[4][0],refine
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[4][1].length,8
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[4][1][0],induction
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[4][1][1],loop-counts
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[4][1][2],scaled
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[4][1][3],rounded
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[4][1][4],identities
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[4][1][5],roundtrips
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[4][1][6],tables
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[4][1][7],scalar-switches
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[5].length,3
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[5][0],types
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[5][1].length,6
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[5][1][0],types
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[5][1][1],abi
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[5][1][2],arg-packets
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[5][1][3],subprograms
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[5][1][4],fences
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[5][1][5],wide-integers
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[6].length,3
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[6][0],assembly-requirements
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[6][1].length,1
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[6][1][0],assembly
+p-wk-core-compiler-115921-20261011/current-identity.json,0,json,lowering_stages[6][2],"p-x86-require-lowered,verify"
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,source_key,6c0f121a0148424c9dc48fe503d88f2172da88df069b246152a7bb2b2b0cbb7a
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,input.vmlinux.btf,e1b7de3c60a2647e43b84078cb6a4a8e21890117be3ac49aa64ce550e6a08b76
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,input.image.bzImage,29ff660fa443c51d2c73e0d179cf8f0db222638828465e696e76088703d7be58
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,input.linker.map,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.types.so,3ae8bc24803a8872cd7fd722d76b56b24a7d03a52e75a6a9be19b5412e5d4e0b
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.memory.so,46d19bb752d3a951b7ffad5e0e8b3c65715aedc7c580809f1b06ad9516a6b206
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.fences.so,b97e8f36e7e295de1fbac8809c424ff81b1f8a9e11d1413e85e7fa5cc1ae6a23
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.kop-bindings.so,b1e98c984316186dd313baec9b884ba5dbdd24777f888b5309ed97f3563c41ef
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.loader,a0c3a1241da90f396f2a8dcc2fe281286b0823d511422cc6d6a29d46aa191680
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.linker,35e8539bc005a836dab681b985dccd125737abc75c4dda9782f8981f0dc9b970
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.asm-files.so,acf3c090b03d701242efc93c7a100321e6bbeec10bd0d603321c3ac292cb8f69
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.field_authority_load.o,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.loop-counts.so,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.bindings.so,8abf446b543c590e3f3fc7e8786903b81af2f6c832ab840d627805d047768ab2
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.arg-packets.so,050ba67b6d4ecd8cc0ec1580584027904fa488e2aeda29475037a9a5806e593e
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.subprograms.so,a6e7ad877b0a6ed5c5d3c648bd93e1ebc006ad64b5ca7c03ee7f3fef5ec6527a
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.abi.so,ef68b99dc052a90dbbb3c1976e3b7b10153d896426e992d591ebe97fd3ffe1ca
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.field_authority.o,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.units,a4dcc3cdb725a342e25880cd8939ad525c46a39b4460794e5e402c2f66ebf744
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.driver,7817f5682f85f2b46486fde0ab804126aecfa9c28eded6136fef1702d91ac153
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.assembly.so,37c679471a342de74f5e2b2a7caca32a8dad063a3519ddf9826fa5866710eb7f
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.field-tool,cb8700b08d5e7ec6462fe3313fe6b8b66a03e572e4334d5a1b83fb80f7a7e4a4
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,kernel_build,/workspaces/repository/.build/wk-typed-store-a79e8e343/image
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,git,6a91a671c478ebca7204d24a02beffa88453d1df
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,measurement_protocol.verifier_log_level,2
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,measurement_protocol.section_layout,ordinary BPF sections
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,compiler_snapshot,null
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,stock_baseline,null
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages.length,7
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[0].length,3
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[0][0],idioms
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[0][1].length,3
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[0][1][0],sections
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[0][1][1],clamp
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[0][1][2],fences
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[1].length,3
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[1][0],assembly
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[1][1].length,2
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[1][1][0],kop-bindings
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[1][1][1],assembly
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[2].length,3
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[2][0],optimize
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[2][1].length,5
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[2][1][0],memory
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[2][1][1],bounds
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[2][1][2],cttz
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[2][1][3],returns
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[2][1][4],offsets
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[3].length,3
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[3][0],memory-lowering
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[3][1].length,1
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[3][1][0],assembly
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[3][2],p-x86-memory-lower
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[4].length,3
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[4][0],refine
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[4][1].length,8
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[4][1][0],induction
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[4][1][1],loop-counts
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[4][1][2],scaled
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[4][1][3],rounded
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[4][1][4],identities
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[4][1][5],roundtrips
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[4][1][6],tables
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[4][1][7],scalar-switches
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[5].length,3
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[5][0],types
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[5][1].length,6
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[5][1][0],types
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[5][1][1],abi
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[5][1][2],arg-packets
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[5][1][3],subprograms
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[5][1][4],fences
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[5][1][5],wide-integers
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[6].length,3
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[6][0],assembly-requirements
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[6][1].length,1
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[6][1][0],assembly
+p-wk-core-compiler-115921-20261011/before-identity.json,0,json,lowering_stages[6][2],"p-x86-require-lowered,verify"
+p-wk-core-compiler-115921-20261011/summary.json,0,json,captured_utc,2026-10-11T12:29:29.417724+00:00
+p-wk-core-compiler-115921-20261011/summary.json,0,json,selected,22
+p-wk-core-compiler-115921-20261011/summary.json,0,json,compiled,18
+p-wk-core-compiler-115921-20261011/summary.json,0,json,uncompiled,4
+p-wk-core-compiler-115921-20261011/summary.json,0,json,verification,pending
+p-wk-core-compiler-115921-20261011/summary.json,0,json,new_compilation,false
+p-wk-core-compiler-115921-20261011/summary.json,0,json,new_KVM,false
+p-wk-core-compiler-115921-20261011/summary.json,0,json,same_prepared_ir,false
+p-wk-core-compiler-115921-20261011/checks.log,2,observation,text,PASS: 22 CSV rows match retained WK rows; 2 exchanges + 16 XOR compile; all verdicts pending; 22 changed prepared hashes; existing family evidence linked
+p-wk-core-compiler-115921-20261011.tar.gz:artifact-counts,0,json,regular_files,6
+p-wk-core-compiler-115921-20261011.tar.gz:artifact-counts,0,json,member_bytes,44674
+p-wk-core-compiler-115921-20261011.tar.gz:artifact-counts,0,json,extensions..json,4
+p-wk-core-compiler-115921-20261011.tar.gz:artifact-counts,0,json,extensions..py,1
+p-wk-core-compiler-115921-20261011.tar.gz:artifact-counts,0,json,extensions..log,1
