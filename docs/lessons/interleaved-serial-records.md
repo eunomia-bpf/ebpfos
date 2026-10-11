@@ -4,6 +4,19 @@ An otherwise complete guest run can emit a structured record split by asynchrono
 
 ## What happened
 
+The October 11 [WK saved-load coverage readback/CSV](../history/wk-runs/wk-20261011T145603Z-transport-readback.md)
+audits 12,800 complete triplets in 100 fixed archives. Guest 50 has QEMU
+return zero but no readiness or result marker; its serial ends after boot-ROM
+text and the controller's termination signal. Its 128 original candidates
+remain unmeasured and are eligible only for the collector's missing-record
+retry with unchanged limits. No panic or underlying boot cause is inferred.
+The single PID's log spans earlier runs: 363 historical callbacks become 100
+current callbacks after the exact current cache marker. The saved archive
+inventory independently confirms coverage. Preserve the phase boundary and
+complete triplets when counting progress; a launcher return or historical
+callback supplies no named-body admission. Raw is
+`results/wk-20261011T145603Z/transport-readback/` and `kvm/50.serial.gz`.
+
 The October 11 [WK transport checkpoint/CSV](../history/wk-runs/wk-20261011T052645Z-transport-checkpoint.md)
 finds 11,862 complete triplets in 92 fixed archives while the sole full batch
 continues. Its guest 47 reaches result export but returns -9 with no end or
