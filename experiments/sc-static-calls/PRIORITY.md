@@ -16,7 +16,8 @@ an estimate of gain. WK's admission denominator remains 20,965 originals.
 | `__SCK__apic_call_write` | 1586 | 14908 |
 | `struct bpf_prog.bpf_func` | 1586 | 14894 |
 
-Clock read remains first; firmware operations and PMU callbacks follow.
+APIC read/write take priority under the coordinator's current hub assignment;
+clock read follows. Firmware and PMU callbacks retain the source ranking above.
 APIC read/write are the leading static bindings. WK separately ranks their
 blocked **compiled** closures at **12,629 / 12,628**, and
 `ktime_get_with_offset` at **12,624**. Known targets do not close these sets:

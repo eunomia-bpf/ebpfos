@@ -27,6 +27,16 @@ A termination bound and repeated verifier work are separate causes.
 
 ## What happened
 
+SC's [APIC selected-driver store check/CSV](../../experiments/sc-static-calls/APIC-POINTER-STORES-20261011.md)
+finds that the existing typed-field index already carries both boot driver
+objects through the global pointer assignment and all 31 selected reads.
+An extra scalar pointer-slot index would not repair these bindings. The
+proposal is withheld before product edits or control execution; mutable,
+public-input and registration-storage uncertainty remains. Raw scoped source
+query: `results/sc-apic-object-slots-20261011.tar.gz`. Check the current
+consumer's actual producers before inferring a gap from a missing separate
+analysis path; no admission or differential gain follows.
+
 SC's [padding-input check/CSV](../../experiments/sc-static-calls/PADDING-INPUTS-20261011.md)
 retains all three leading `widen_string` writes and the `string_nocheck` byte
 write as unknown. A cursor/end comparison bounds an address but does not

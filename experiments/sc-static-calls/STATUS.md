@@ -8,6 +8,9 @@ WK admission and separate differential remain pending; clock read follows.
 [Guarded-copy effects/CSV](APIC-GUARDED-COPIES-20261011.md) remove known NULL
 producers from the two guarded APIC read/write copies. Unknown writes/updates
 and the static-call initial NULL states remain; dispatch is still incomplete.
+[Selected-driver store check/CSV](APIC-POINTER-STORES-20261011.md) confirms
+the existing source index already carries both boot drivers through all 31
+`apic` reads; no additional pointer-slot rule is needed.
 [Assembly closure repair/CSV](APIC-REGISTRY-ASSEMBLY-20261011.md) keeps
 symbolic writes outside LLVM use graphs as explicit registry obligations.
 
