@@ -127,3 +127,5 @@ encoded pointer cells and admitted inherited untrusted-address read helpers
 do not establish them. The [design's Execution/P4/P7](../design.md) still
 owns these obligations. Pending must retain the source-selected state until
 completion, rather than becoming a source Boolean or a fresh call.
+
+The [implicit-result ABI control/CSV](../../experiments/v-verifier/IMPLICIT-INTEGER-RESULTS-20261011.md) retains two million-instruction-limit refusals: an unrestricted decrement loop and the same loop guarded to four reads still lose the relation in `count -= min(step, count)`. A separate iteration-bounded generic API admits and executes; it supplies no completion proof for the unrestricted Linux source. The ABI repair changes metadata, never Linux's count or verifier budget.

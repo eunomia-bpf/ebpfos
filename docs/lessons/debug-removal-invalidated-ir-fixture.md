@@ -28,3 +28,7 @@ Require the fixture-construction command to succeed before running the candidate
 ## Related lessons
 
 [Missing prerequisites are not verdicts](missing-fixture-prerequisite-not-verdict.md), [semantic negative controls](optimization-shape-versus-semantic-negative-control.md), [SRet output convention](native-sret-is-still-an-aggregate-result.md), [debug tuple construction](llvm-debug-arrays-need-iterator-copy.md).
+
+## Conflicting formal debug indices, 2026-10-11
+
+The [implicit-result control/CSV](../../experiments/v-verifier/IMPLICIT-INTEGER-RESULTS-20261011.md) initially changed argument 1's debug index to 2, colliding with the real second formal. LLVM rejected the fixture before testing ABI eligibility. The corrected exclusion uses a valid local-variable binding (argument index zero); all seven controls complete. An earlier mutator build also used protected `setArgOperand`; the public `replaceVariableLocationOp` supplies the valid location edit. Both construction failures stay separate from the completed exclusions in the compressed raw evidence.

@@ -1163,8 +1163,18 @@ static bool noPointerEscape(Argument &argument, bool scalarLoadsOnly=false,
         auto *user=use.getUser();
         if (isa<DbgVariableIntrinsic>(user) || isa<ICmpInst>(user))continue;
         if (auto *integer=dyn_cast<PtrToIntInst>(user)) {
-          if (!scalarLoadsOnly || integer->getPointerOperand()!=value ||
-              !ebpfos::numericAddressUses(*integer))return false;
+          if (!scalarLoadsOnly || integer->getPointerOperand()!=value)return false;
+          if (!ebpfos::numericAddressUses(*integer)) {
+            // A source reader can also report an address difference in its
+            // integer result storage. Close the actual numeric observers and
+            // destination byte layout; storing a pointer, rebuilding one or
+            // escaping the address still excludes this read-only profile.
+            for(User *observer:integer->users()) {
+              if(isa<DbgVariableIntrinsic>(observer))continue;
+              auto *difference=dyn_cast<BinaryOperator>(observer);
+              if(!difference || !ebpfos::numericByteAddressDifference(*difference))return false;
+            }
+          }
           continue;
         }
         if (auto *load=dyn_cast<LoadInst>(user)) {

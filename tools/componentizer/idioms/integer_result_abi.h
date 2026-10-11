@@ -4,6 +4,8 @@
 #include "../debug_linkage.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/IntrinsicInst.h"
+#include "llvm/IR/DebugProgramInstruction.h"
 #include "llvm/TargetParser/Triple.h"
 
 namespace ebpfos {
@@ -151,14 +153,104 @@ inline std::optional<uint64_t> integerSRetBytes(llvm::Function &function) {
   return source->getSizeInBits() == size.getFixedValue() * 8 ?
       std::optional<uint64_t>(size.getFixedValue()) : std::nullopt;
 }
-inline unsigned lowerIntegerSRetABI(llvm::Module &module) {
+// LTO may remove sret from a private, explicit result pointer without updating
+// the C debug signature. Recover that physical slot from the actual source
+// result binding and shifted whole-argument bindings, never from an LLVM
+// record spelling. Only closed integer result storage is supported.
+inline std::optional<uint64_t> implicitIntegerSRetBytes(llvm::Function &function) {
+  using namespace llvm;
+  auto *scope=function.getSubprogram();
+  if(function.isDeclaration() || !function.getReturnType()->isVoidTy() ||
+      function.arg_empty() || !scope || !scope->getType())return {};
+  auto signature=scope->getType()->getTypeArray();
+  auto *output=function.getArg(0);
+  if(signature.size()!=function.arg_size() || output->hasStructRetAttr() ||
+      !output->getType()->isPointerTy() || output->getType()->getPointerAddressSpace() ||
+      !output->hasNoCaptureAttr() || !output->hasNonNullAttr() ||
+      !output->hasAttribute(Attribute::NoAlias) || !output->hasAttribute(Attribute::WriteOnly) ||
+      output->hasByValAttr() || output->hasInAllocaAttr() || output->hasPreallocatedAttr())return {};
+  auto *source=dyn_cast_or_null<DIType>(signature[0]);
+  SmallPtrSet<DIType *,16> active;
+  if(!integerResultSource(source,active))return {};
+  auto strip=[](DIType *type) {
+    while(auto *alias=dyn_cast_or_null<DIDerivedType>(type)) {
+      auto tag=alias->getTag();
+      if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+          tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+      type=alias->getBaseType();
+    }
+    return type;
+  };
+  auto *record=dyn_cast_or_null<DICompositeType>(strip(source));
+  if(!record || (record->getTag()!=dwarf::DW_TAG_structure_type &&
+      record->getTag()!=dwarf::DW_TAG_class_type && record->getTag()!=dwarf::DW_TAG_union_type) ||
+      record->getSizeInBits()%8)return {};
+  uint64_t bytes=record->getSizeInBits()/8;
+  SmallVector<bool,8> bound(function.arg_size(),false);
+  bool resultBinding=false,conflict=false;
+  auto observe=[&](DILocalVariable *variable,DIExpression *expression,Value *value,bool address) {
+    if(expression->getNumElements())return;
+    if(address && value==output && strip(variable->getType())==record)resultBinding=true;
+    auto *argument=dyn_cast_or_null<Argument>(value);
+    if(address || !argument || argument->getParent()!=&function || argument==output ||
+        variable->getScope()!=scope || !variable->getArg())return;
+    unsigned index=argument->getArgNo();
+    auto *type=dyn_cast_or_null<DIType>(signature[index]);
+    auto *physical=strip(type);
+    bool matches=variable->getArg()==index && variable->getType()==type && physical &&
+        (argument->getType()->isIntegerTy() || argument->getType()->isPointerTy()) &&
+        (argument->getType()->isPointerTy()==(physical->getTag()==dwarf::DW_TAG_pointer_type)) &&
+        physical->getSizeInBits()==function.getParent()->getDataLayout().getTypeSizeInBits(argument->getType());
+    conflict|=!matches;bound[index]=matches;
+  };
+  for(Instruction &instruction:instructions(function)) {
+    if(auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))
+      if(value->getNumVariableLocationOps()==1)
+        observe(value->getVariable(),value->getExpression(),value->getVariableLocationOp(0),
+            isa<DbgDeclareInst>(value));
+    for(DPValue &value:instruction.getDbgValueRange())
+      if(value.getNumVariableLocationOps()==1)
+        observe(value.getVariable(),value.getExpression(),value.getVariableLocationOp(0),value.isDbgDeclare());
+  }
+  if(!resultBinding || conflict || llvm::any_of(ArrayRef<bool>(bound).drop_front(),[](bool value){return !value;}))return {};
+  const auto &layout=function.getParent()->getDataLayout();
+  SmallVector<std::pair<Value *,int64_t>,16> pending{{output,0}};
+  DenseMap<Value *,int64_t> seen;bool written=false;
+  while(!pending.empty()) {
+    auto [value,offset]=pending.pop_back_val();
+    auto [found,inserted]=seen.try_emplace(value,offset);
+    if(!inserted){if(found->second!=offset)return {};continue;}
+    for(User *user:value->users()) {
+      if(isa<DbgVariableIntrinsic>(user))continue;
+      if(auto *gep=dyn_cast<GetElementPtrInst>(user)) {
+        APInt next(layout.getIndexSizeInBits(0),offset,true);
+        if(gep->getPointerOperand()!=value || gep->getPointerAddressSpace() ||
+            !gep->accumulateConstantOffset(layout,next) || !next.isSignedIntN(64))return {};
+        pending.push_back({gep,next.getSExtValue()});continue;
+      }
+      if(auto *cast=dyn_cast<BitCastInst>(user)) {
+        if(!cast->getType()->isPointerTy() || cast->getType()->getPointerAddressSpace())return {};
+        pending.push_back({cast,offset});continue;
+      }
+      auto *store=dyn_cast<StoreInst>(user);
+      if(!store || store->getPointerOperand()!=value || !store->getValueOperand()->getType()->isIntegerTy() ||
+          store->getValueOperand()->getType()->getIntegerBitWidth()>64 || offset<0 ||
+          uint64_t(offset)>=bytes || layout.getTypeStoreSize(store->getValueOperand()->getType())>bytes-uint64_t(offset))return {};
+      written=true;
+    }
+  }
+  return written ? std::optional<uint64_t>(bytes) : std::nullopt;
+}
+inline unsigned lowerIntegerSRetABI(llvm::Module &module, bool implicitOnly=false) {
   using namespace llvm;
   const auto &layout = module.getDataLayout();
-  if (!Triple(module.getTargetTriple()).isBPF() || layout.getPointerSizeInBits(0) != 64 ||
+  if ((!implicitOnly && !Triple(module.getTargetTriple()).isBPF()) || layout.getPointerSizeInBits(0) != 64 ||
       layout.isNonIntegralAddressSpace(0)) return 0;
   unsigned changed = 0;
   for (Function &function : module) {
-    auto size = integerSRetBytes(function);
+    auto size = implicitOnly ? std::optional<uint64_t>() : integerSRetBytes(function);
+    bool implicit=!size;
+    if(implicit)size=implicitIntegerSRetBytes(function);
     if (!size || function.isVarArg() || function.isInterposable() ||
         function.hasFnAttribute(Attribute::Naked)) continue;
     bool closed = !llvm::any_of(instructions(function), [](Instruction &instruction) {
@@ -183,7 +275,8 @@ inline unsigned lowerIntegerSRetABI(llvm::Module &module) {
       function.setMetadata("ebpfos.source.value-abi", MDNode::get(module.getContext(), {scope->getType()}));
     std::string physical;
     raw_string_ostream description(physical); description << "sret:";
-    integerResultLayout(storage, description);
+    if(implicit)description << "bytes" << *size;
+    else integerResultLayout(storage, description);
     function.addFnAttr("ebpfos.integer.result", description.str());
     DIBuilder debug(module, true);
     auto *byte = debug.createBasicType("unsigned char", 8, dwarf::DW_ATE_unsigned_char);

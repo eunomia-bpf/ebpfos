@@ -207,6 +207,8 @@ int main(int argc, char **argv) {
   // per-function extraction exports roots and removes the private debug flag.
   // This changes debug descriptions only, not executable values or contracts.
   if (Prepare) {
+    unsigned implicitResults=ebpfos::lowerIntegerSRetABI(*source,true);
+    errs() << "IMPLICIT_INTEGER_RESULT_ABI functions=" << implicitResults << '\n';
     // Preserve ordinary calls, effects and source scopes while removing
     // private aggregate-return call ABIs before callees become declarations.
     component_link::inlineRegisterResults(*source);

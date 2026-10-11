@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Carry the source return view before ordinary inlining erases the C cast.
 #pragma once
+#include "idioms/integer_result_abi.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/BinaryFormat/Dwarf.h"
@@ -23,7 +24,7 @@ inline llvm::DIType *sourceUnqualified(llvm::DIType *type) {
 }
 inline unsigned carrySourceReturnTypes(llvm::Module &module) {
   llvm::DIBuilder debug(module, true);
-  unsigned carried = 0;
+  unsigned carried = lowerIntegerSRetABI(module,true);
   llvm::SmallVector<std::pair<llvm::DISubprogram *, llvm::DILocalVariable *>> retained;
   for (llvm::Function &function : module) {
     auto *scope = function.getSubprogram();

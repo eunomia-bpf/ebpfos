@@ -1,0 +1,69 @@
+scope,item,value,raw_evidence
+WK 115921,ZSTD_findFrameSizeInfo admitted,False,wk-selected-rows.json; WK per-function.jsonl.gz id15638
+WK 115921,ZSTD_findFrameSizeInfo first failure,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,wk-selected-rows.json
+WK 115921,is_x86_event admitted,False,wk-selected-rows.json id210: unchecked nullable pmu reload
+rule,newly admitted in containing WK run,unmeasured,candidate postdates completed115921
+scoped host,result storage bytes,24,final-scoped-preparation.log; recovery.log
+scoped host,physical arguments before/after,4/4; BTF source signature3/4,derived-build/source.ll; derived-build/current-candidate.ll
+scoped host,compilation,0,final-commands.json; final-codegen.log
+iteration-host,recovered_result_bytes,24,iteration-host/summary.json
+iteration-host,controls,7,iteration-host/summary.json
+iteration-host,executable_ir_unchanged,true,iteration-host/summary.json
+iteration-host,idempotent,true,iteration-host/summary.json
+iteration-host,read_profile_arguments,2,iteration-host/summary.json
+iteration-host,exclusions,"[""missing-nonnull"", ""missing-result-binding"", ""local-input-binding"", ""oversized-output"", ""escaped-output"", ""no-debug""]",iteration-host/summary.json
+explicit-host,integer_sret_sizes,"[24, 36]",explicit-host/summary.json
+explicit-host,native_abi_unchanged,true,explicit-host/summary.json
+explicit-host,idempotent,true,explicit-host/summary.json
+explicit-host,exclusions,"[""wrong-extent"", ""capture"", ""read-result"", ""no-debug"", ""pointer"", ""floating"", ""escaped""]",explicit-host/summary.json
+explicit-host,matching_link,1,explicit-host/summary.json
+explicit-host,incompatible_links_rejected,2,explicit-host/summary.json
+explicit-host,parameter_indices_shifted,true,explicit-host/summary.json
+explicit-host,stock_admission_claim,false,explicit-host/summary.json
+memory-host,readonly_primitive_inputs,6,memory-host/summary.json
+memory-host,executable_bytes_unchanged,true,memory-host/summary.json
+memory-host,addresses_and_null_calls_preserved,true,memory-host/summary.json
+memory-host,writes_escapes_and_tags_excluded,true,memory-host/summary.json
+memory-host,writable_scalar_outputs,15,memory-host/summary.json
+memory-host,conditional_stores_preserved,true,memory-host/summary.json
+memory-host,closed_writer_calls_preserved,true,memory-host/summary.json
+memory-host,mismatched_and_offset_callees_excluded,true,memory-host/summary.json
+memory-host,module_order_independent,true,memory-host/summary.json
+memory-host,atomic_operations_and_ordering_preserved,true,memory-host/summary.json
+memory-host,null_sensitive_outputs_excluded,true,memory-host/summary.json
+memory-host,no_IR_nonnull_inference,true,memory-host/summary.json
+memory-host,source_pointees_and_widths_retained,true,memory-host/summary.json
+memory-host,idempotent,true,memory-host/summary.json
+memory-host,stock_admission_claim,false,memory-host/summary.json
+memory-host,active_and_inactive_null_calls_refused,false,memory-host/summary.json
+memory-host,required_ABI_survives_one_body_extraction,false,memory-host/summary.json
+koperation-host,bounded_input_bytes,8,koperation-host/summary.json
+koperation-host,void_inputs_not_promoted,2,koperation-host/summary.json
+koperation-host,excluded,10,koperation-host/summary.json
+koperation-host,idempotent,true,koperation-host/summary.json
+koperation-host,instructions_unchanged,true,koperation-host/summary.json
+koperation-host,executable_bytes_unchanged,true,koperation-host/summary.json
+koperation-host,stock_admission_claim,false,koperation-host/summary.json
+differential-unrestricted,native cases,8192,differential-unrestricted/native-kvm.log
+differential-unrestricted,eBPF cases,0,differential-unrestricted/bpf-kvm.log
+differential-unrestricted,outcome,million-instruction-limit,differential-unrestricted/stock-verifier.log; bpf-kvm.log
+differential-bounded,native cases,8192,differential-bounded/native-kvm.log
+differential-bounded,eBPF cases,0,differential-bounded/bpf-kvm.log
+differential-bounded,outcome,million-instruction-limit,differential-bounded/stock-verifier.log; bpf-kvm.log
+differential-iteration,native cases,8192,differential-iteration/native-kvm.log
+differential-iteration,eBPF cases,0,differential-iteration/bpf-kvm.log
+differential-iteration,outcome,admitted; lookup failed before execution,differential-iteration/stock-verifier.log; bpf-kvm.log
+differential-corrected,native cases,8192,differential-corrected/native-kvm.log
+differential-corrected,eBPF cases,8192,differential-corrected/bpf-kvm.log
+differential-corrected,outcome,matched,differential-corrected/stock-verifier.log; bpf-kvm.log
+differential-corrected,paired_cases,8192,differential-corrected/comparison.json
+differential-corrected,differences,0,differential-corrected/comparison.json
+differential-corrected,image_sha256,771929831cd8cc1fc56c16ba05817365b7571be914a2a869861559c1087a458c,differential-corrected/comparison.json
+differential-corrected,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential-corrected/comparison.json
+differential-corrected,plugin_sha256,f195ad2f8485f5fe08e168386cbbdd82094d496311e96f997cffe8e2db4e33df,differential-corrected/comparison.json
+differential-corrected,verifier_entry,__wk_btf_696d706c696369745f726573756c745f636f6e74726f6c,differential-corrected/comparison.json
+differential-corrected,distinct results,929,differential-corrected/comparison.json
+attempt,initial mutator build,protected setArgOperand; corrected public replaceVariableLocationOp,mutator-build.log; mutator-build-fixed.log
+attempt,invalid debug formal mutation,not a rule exclusion; valid local-input-binding replaces it,implicit-host.log; implicit-host-second-attempt.log; iteration-host/summary.json
+attempt,read-profile assertion,expected1 was wrong; observed2 includes driver record,implicit-host-second-attempt.log; iteration-host/summary.json
+attempt,final rerun before guests,frozen WK plugin removed; recovered exact archived artifact,differential-final-controller.log; artifact-sha256-final.json

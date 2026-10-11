@@ -183,3 +183,5 @@ The first stock load independently accepts all three ordinary exports but
 allows the final separate native/eBPF comparison. Both attempts are retained
 under `results/v-memory-call-abi-20261011/`; successful loading alone is not
 an executed case, and naming conventions are not BTF evidence.
+
+The [implicit-result comparison/CSV](../../experiments/v-verifier/IMPLICIT-INTEGER-RESULTS-20261011.md) repeats the plain-name lookup mistake: both encoded globals are independently safe, but `MISSING_GLOBAL_ROOT implicit_result_control` stops execution. Reusing the same control and checking its emitted BTF name yields 8,192 matching native/eBPF pairs. The first admitted load retains zero executed eBPF cases.
