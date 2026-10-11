@@ -1,0 +1,28 @@
+key,value,raw_evidence
+scope,"""host-only committed-kernel image preparation; no KVM or whole-image verdict""",state.json.gz
+pin,"""7b676bf601dcac41b5b49c3018b1c9962e690e64""",state.json.gz
+source,"""/workspaces/repository/.build/wk-typed-store-7b676bf60/source""",state.json.gz
+kernel_build,"""/workspaces/repository/.build/wk-typed-store-7b676bf60/image""",state.json.gz
+jobs,4,state.json.gz
+canonical_configuration,"""/workspaces/canonical/20261006-2d3e88d9f/kernel.config""",state.json.gz
+configuration_delta,{},state.json.gz
+state,"""building""",state.json.gz
+queued,false,state.json.gz
+canonical_assets_copied,false,state.json.gz
+private_fixture_source,false,state.json.gz
+refresh,true,state.json.gz
+controller_pid,3103738,state.json.gz
+command_0,"[""git"", ""-C"", ""/workspaces/repository/kernel"", ""archive"", ""7b676bf601dcac41b5b49c3018b1c9962e690e64""]",commands.json.gz
+command_1,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-7b676bf60/source"", ""O=/workspaces/repository/.build/wk-typed-store-7b676bf60/image"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-j4"", ""olddefconfig""]",commands.json.gz
+command_2,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-7b676bf60/source"", ""O=/workspaces/repository/.build/wk-typed-store-7b676bf60/image"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-j4"", ""bzImage""]",commands.json.gz
+startup/scope,"""live host image build startup, not completion or KVM""",startup-observation.json.gz
+startup/observed_unix,1791696928.9595542,startup-observation.json.gz
+startup/builder_pid,3103738,startup-observation.json.gz
+startup/main_controller_pid,2549854,startup-observation.json.gz
+startup/pin,"""7b676bf601dcac41b5b49c3018b1c9962e690e64""",startup-observation.json.gz
+startup/committed_locked_bits_source,true,startup-observation.json.gz
+startup/committed_selector_source,true,startup-observation.json.gz
+startup/private_fixture_source,false,startup-observation.json.gz
+startup/queue_installed,false,startup-observation.json.gz
+startup/configuration_delta_observed,{},startup-observation.json.gz
+startup/initial_zero_elapsed_is_unfinished,true,startup-observation.json.gz
