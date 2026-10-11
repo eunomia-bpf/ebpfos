@@ -55,3 +55,12 @@ does not diagnose the earlier losses. Reusing selected objects avoids needless
 compiler work; retaining incomplete outputs avoids silently counting them as
 complete runs. AGENTS.md owns persistence and honest execution evidence;
 this recurrence introduces no worker scheduler, timeout policy or admission gate.
+
+The [October 11 shared-ABI analysis/CSVs](../../experiments/v-verifier/SHARED-MEMORY-ABI-20261011.md)
+also records three host extraction/build children launched with `Popen` and no
+wait. The next observation finds no PIDs, empty logs and no extracted output;
+no completion code or termination cause was observed. Retried commands kept
+in tracked tool sessions return successful completion before dependent checks.
+Raw `results/v-linked-call-abi-20261011.tar.gz` retains the launch observation,
+missing-output failure and completed retry logs. A launch PID is not a build
+result; this is no evidence about Linux execution or general process durability.

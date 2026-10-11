@@ -1,0 +1,182 @@
+scope,item,value,unit,evidence
+WK compiler checkpoint,__emulate_vsyscall,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,perf_callchain_user,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__x64_sys_rt_sigreturn,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,alternatives_smp_module_add,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,alt_reloc_selftest,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,get_tsc_mode,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,fpu_xstate_prctl,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,arch_prctl_spec_ctrl_set,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,arch_prepare_bpf_trampoline,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__arch_prepare_bpf_trampoline,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,arch_bpf_trampoline_size,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,copy_process,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,kernel_clone,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,kernel_wait4,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,proc_get_long,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__x64_sys_capget,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,cap_validate_magic,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__x64_sys_capset,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,ptrace_request,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,generic_ptrace_peekdata,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__save_altstack,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__x64_sys_getresuid,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__x64_sys_getresgid,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__x64_sys_prctl,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__x64_sys_getcpu,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,perf_trace_sched_wakeup_template,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,schedule_tail,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__x64_sys_sched_setattr,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,syscall_user_dispatch,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,unwind_user_next_common,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__x64_sys_time,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__x64_sys_stime,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__x64_sys_gettimeofday,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__x64_sys_settimeofday,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,exit_robust_list,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,handle_futex_death,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__x64_sys_get_robust_list,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,futex_lock_pi,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,kallsyms_lookup_buildid,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,update_iter,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,ftrace_mod_get_kallsym,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,trace_get_user,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,bpf_get_perf_event_info,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,bpf_obj_get_next_id,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,bpf_perf_link_fill_link_info,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,bpf_perf_link_fill_common,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,bpf_task_fd_query_copy,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,generic_map_update_batch,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,ebpfos_btf_struct_access,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,do_check,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,check_special_kfunc,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,bpf_vlog_reset,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__btf_resolve_size,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,btf_struct_access,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,btf_struct_walk,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,btf_struct_ids_match,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,bpf_struct_ops_prepare_trampoline,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,bpf_core_calc_relo_insn,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,bpf_core_calc_relo,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,bpf_core_calc_field_relo,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,ebpfos_irq_route_call,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,ebpfos_function_route_register_direct,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,perf_trace_run_bpf_submit,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,perf_copy_attr,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,find_active_uprobe_rcu,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,shmem_rename2,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__next_mem_range_rev,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__next_mem_range,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__x64_sys_sendfile,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__x64_sys_sendfile64,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,count,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,pipe_ioctl,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__getname_maybe_null,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,file_ioctl,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__x64_sys_getdents,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__x64_sys_getdents64,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,receive_fd,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,copy_mnt_id_req,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,do_splice_direct_actor,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__x64_sys_utime,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,pidfd_ioctl,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,ioctl_setflags,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,init_header,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__kernfs_create_file,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,sha256_finup_2x,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,ZSTD_decompressMultiFrame,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,ZSTD_decompressStream_simpleArgs,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,ZSTD_buildSeqTable,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,ZSTD_decompressBlock_internal,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,ZSTD_decompressSequencesSplitLitBuffer,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,ZSTD_decompressSequences,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,ZSTD_decompressSequences_bmi2,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,ZSTD_decompressSequencesSplitLitBuffer_bmi2,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,ZSTD_decompressSequencesLong_bmi2,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,HUF_readStats,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,HUF_readStats_wksp,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,HUF_readStats_body_bmi2,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,acpi_eval_osc,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,acpi_ds_init_buffer_field,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,acpi_ds_init_aml_walk,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,tiocsetd,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,tty_init,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,tty_mode_ioctl,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,tty_port_register_device_attr_serdev,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,tty_port_register_device_attr,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,tty_jobctrl_ioctl,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,pty_unix98_ioctl,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,pty_set_lock,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,pty_set_pktmode,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,pty_bsd_ioctl,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,vt_ioctl,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,vt_do_diacrit,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,vt_do_kbkeycode_ioctl,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,vt_do_kdsk_ioctl,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,vt_do_kdgkb_ioctl,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,vt_do_kdskled,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,vtconsole_class_init,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,tioclinux,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,set_vesa_blanking,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,vty_init,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,random_ioctl,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,misc_register,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,device_create_with_groups,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,device_create_groups_vargs,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,serport_ldisc_ioctl,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,process_bit0,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,process_bit1,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,unzstd,codegen: unsupported argument ABI,original,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__ebpfos_null_args_btf_struct_access_7,codegen: unsupported argument ABI,auxiliary,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK compiler checkpoint,__ebpfos_null_args_bpf_perf_link_fill_common_3_4_5,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,auxiliary,results/wk-20261011T081925Z/compilation-only.jsonl.gz
+WK regression,init_scattered_cpuid_features,admitted,own body,results/wk-20261011T052645Z/per-function.jsonl.gz
+WK regression,regsafe,admitted,own body,results/wk-20261011T052645Z/per-function.jsonl.gz
+WK regression,regs_exact,admitted,own body,results/wk-20261011T052645Z/per-function.jsonl.gz
+WK regression,inat_get_avx_attribute,admitted,own body,results/wk-20261011T052645Z/per-function.jsonl.gz
+scoped codegen,ebpfos_btf_struct_access/baseline,1,return code,v-linked-call-abi-20261011/btf-access-baseline-codegen.log
+scoped codegen,ebpfos_btf_struct_access/candidate,0,return code,v-linked-call-abi-20261011/btf-access-candidate-codegen.log
+scoped object,ebpfos_btf_struct_access,547064,bytes,v-linked-call-abi-20261011/candidate-btf-access-lower/body.bpf.o
+scoped codegen,btf_struct_ids_match/baseline,1,return code,v-linked-call-abi-20261011/btf-ids-baseline-codegen.log
+scoped codegen,btf_struct_ids_match/candidate,0,return code,v-linked-call-abi-20261011/btf-ids-candidate-codegen.log
+scoped object,btf_struct_ids_match,367024,bytes,v-linked-call-abi-20261011/candidate-btf-ids-lower/body.bpf.o
+host control,normal,inline,pass,v-linked-call-abi-20261011/host-reviewed/summary.json
+host control,weak,preserve,pass,v-linked-call-abi-20261011/host-reviewed/summary.json
+host control,preemptable,preserve,pass,v-linked-call-abi-20261011/host-reviewed/summary.json
+host control,escaped,inline,pass,v-linked-call-abi-20261011/host-reviewed/summary.json
+host control,optnone,preserve,pass,v-linked-call-abi-20261011/host-reviewed/summary.json
+host control,binding,preserve,pass,v-linked-call-abi-20261011/host-reviewed/summary.json
+host control,mixed-binding,inline,pass,v-linked-call-abi-20261011/host-reviewed/summary.json
+host control,musttail,preserve,pass,v-linked-call-abi-20261011/host-reviewed/summary.json
+host control,large,inline,pass,v-linked-call-abi-20261011/host-reviewed/summary.json
+host control,large-shared,inline,pass,v-linked-call-abi-20261011/host-reviewed/summary.json
+host control,large-addressed,inline,pass,v-linked-call-abi-20261011/host-reviewed/summary.json
+host control,many-blocks,inline,pass,v-linked-call-abi-20261011/host-reviewed/summary.json
+host control,assembly,inline,pass,v-linked-call-abi-20261011/host-reviewed/summary.json
+host control,assembly-memory,inline,pass,v-linked-call-abi-20261011/host-reviewed/summary.json
+host control,assembly-unknown,inline,pass,v-linked-call-abi-20261011/host-reviewed/summary.json
+host control,four-capabilities,preserve,pass,v-linked-call-abi-20261011/host-reviewed/summary.json
+host control,no-norecurse,inline,pass,v-linked-call-abi-20261011/host-reviewed/summary.json
+host control,open-leaf,inline,pass,v-linked-call-abi-20261011/host-reviewed/summary.json
+host control,self-recursive,preserve,pass,v-linked-call-abi-20261011/host-reviewed/summary.json
+host control,mutual-recursive,preserve,pass,v-linked-call-abi-20261011/host-reviewed/summary.json
+generic shared body,memory_step,48,volatile stores per caller,v-linked-call-abi-20261011/control-candidate.ll
+generic shared body,memory_second_step,48,volatile stores per caller,v-linked-call-abi-20261011/control-candidate.ll
+KVM pairs,native/BPF,8192,pairs,v-linked-call-abi-20261011/differential/comparison.json
+KVM differences,six output words,0,differences,v-linked-call-abi-20261011/differential/comparison.json
+KVM coverage,each caller,4096,pairs,SHARED-MEMORY-ABI-20261011.cases.csv
+KVM coverage,each alias choice,4096,pairs,SHARED-MEMORY-ABI-20261011.cases.csv
+KVM verifier,independently safe globals,4,functions,v-linked-call-abi-20261011/differential/stock-verifier.log
+KVM verifier,processed instructions,1857,instructions; limit 1000000 unchanged,v-linked-call-abi-20261011/differential/stock-verifier.log
+guest identity,native,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,uname,v-linked-call-abi-20261011/differential/native-kvm.log
+guest identity,bpf,Linux (none) 7.1.8-00303-g48cdc9785170 #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026 x86_64 GNU/Linux,uname,v-linked-call-abi-20261011/differential/bpf-kvm.log
+KVM load,program,ADMITTED btf=13 functions=5 globals=5 instructions=629,BTF/load,v-linked-call-abi-20261011/differential/bpf-kvm.log
+artifact,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,sha256,v-linked-call-abi-20261011/differential/comparison.json
+artifact,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,sha256,v-linked-call-abi-20261011/differential/comparison.json
+artifact,plugin_sha256,a6e7ad877b0a6ed5c5d3c648bd93e1ebc006ad64b5ca7c03ee7f3fef5ec6527a,sha256,v-linked-call-abi-20261011/differential/comparison.json
+artifact,tools/units,b86361ef83e2a9576aef3991ab26bf264936bc9146faf94fcc62fa38469b194d,sha256,v-linked-call-abi-20261011/tools/units
+artifact,tools/baseline-units,efc8a426d6c5d3227604f1f82e0770adaab526d34bc73d206e05225e5d97022f,sha256,v-linked-call-abi-20261011/tools/baseline-units
+artifact,differential-build/program.o,b62f3f1dabdf094c1a46419c0a63e1ab05604ffa9aad9d26a153fb0c41bef8a4,sha256,v-linked-call-abi-20261011/differential-build/program.o
+artifact,compiler/tools/componentizer/component_link/register_results.h,6c3fe2a6970f5684b8c3bb7a984d1b4afa53fe996c35bda753ca30d9acb99e14,sha256,v-linked-call-abi-20261011/compiler/tools/componentizer/component_link/register_results.h
+WK admission delta,shared memory ABI,pending,next containing full run,WK is the sole whole-image runner
+archive,v-linked-call-abi-20261011.tar.gz,1e8f6036b91668fe93595dc8f98387a02e9ee9a780e63e2a4d470ea8aff51c82,sha256,results/v-linked-call-abi-20261011.tar.gz
+archive,v-linked-call-abi-20261011.tar.gz,43963846,bytes,results/v-linked-call-abi-20261011.tar.gz

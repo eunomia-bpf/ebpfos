@@ -89,3 +89,17 @@ that is caller-context verification, not global varargs admission. Raw
 plus the missing-BTF-environment emission attempt. Keep source descriptions,
 linkage and matching environment in scoped diagnostics; neither a tool-induced
 rejection nor corrected generic execution establishes a Linux admission.
+
+## Shared memory-call legalization, 2026-10-11
+
+[Shared-memory ABI analysis/CSVs](../../experiments/v-verifier/SHARED-MEMORY-ABI-20261011.md)
+repeats the size-heuristic trap for shared `btf_struct_walk`: both core callers
+fail before verification, although ordinary full-body inlining can emit them.
+Use-count and body-size heuristics cannot make an unsupported memory-call ABI
+callable. Removing that cutoff preserves the export and checks the expanded
+caller normally; 20 host controls and 8,192 paired KVM cases cover shared and
+aliased effects. A diagnostic initially expected write metadata on plain C
+input before source-write analysis had supplied it; that assertion was removed,
+while controls with actual declarations still check their preservation. Raw
+`results/v-linked-call-abi-20261011.tar.gz` retains the failed host assertion.
+WK alone supplies the subsequent whole-image admission delta.

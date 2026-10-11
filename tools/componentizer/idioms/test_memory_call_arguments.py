@@ -60,7 +60,7 @@ def main():
         text=run(name+'-ir',['llvm-dis-18',prepared/'linked.bc','-o','-'])
         entry=re.search(r'(?ms)^define[^\n]*@entry\([^\n]*\n(.*?)^}',text)[1]
         wanted=name in ('normal','open-leaf','no-norecurse','escaped','mixed-binding','many-blocks','large',
-                        'assembly','assembly-memory','assembly-unknown')
+                        'large-shared','large-addressed','assembly','assembly-memory','assembly-unknown')
         assert ('call i64 @apply(' not in entry)==wanted,(name,entry)
         assert re.search(r'^define[^\n]*@apply\(',text,re.M),name
         if name in ('escaped','large-addressed'):assert '@escape = global ptr @apply' in text
@@ -71,9 +71,14 @@ def main():
             assert 'load volatile i64' in entry and 'store volatile i64' in entry
             assert '!ebpfos.source.write.function' in entry
             assert all(x in text for x in ('source-ranges','source-globals','source-bitfields'))
-        if name=='large':
+        if name.startswith('large'):
             assert entry.count('load volatile i64')==145
             assert entry.count('store volatile i64')==141
+        if name=='large-shared':
+            second=re.search(r'(?ms)^define[^\n]*@second_entry\([^\n]*\n(.*?)^}',text)[1]
+            assert 'call i64 @apply(' not in second
+            assert second.count('load volatile i64')==145
+            assert second.count('store volatile i64')==141
         if name=='open-leaf':assert 'call i64 @open_leaf' in entry
         if name.startswith('assembly'):
             spelling={'assembly':'nop','assembly-memory':'','assembly-unknown':'unsupported_opcode'}[name]
@@ -100,8 +105,20 @@ def main():
     assert re.search(r'^define[^\n]*@memory_apply\(.*ptr .*ptr .*ptr .*ptr .*ptr .*i64 .*i64 ',text,re.M)
     entry=re.search(r'(?ms)^define[^\n]*@memory_step\([^\n]*\n(.*?)^}',text)[1]
     assert '@memory_apply(' not in entry and entry.count('store volatile i64')>=5
+    shared=a.out/'shared-control.bc'
+    run('shared-control-source',['clang-18','-O2','-g','-DLARGE_SHARED_MEMORY_CONTROL',
+        '-emit-llvm','-c',fixture,'-o',shared])
+    shared_prepared=a.out/'shared-control-prepared'
+    run('shared-control-prepare',[a.units.resolve(),'--prepare','--input',shared,'--out',shared_prepared])
+    text=run('shared-control-ir',['llvm-dis-18',shared_prepared/'linked.bc','-o','-'])
+    assert re.search(r'^define[^\n]*@memory_apply\(',text,re.M)
+    for name in ('memory_step','memory_second_step'):
+        body=re.search(r'(?ms)^define[^\n]*@'+name+r'\([^\n]*\n(.*?)^}',text)[1]
+        assert '@memory_apply(' not in body
+        assert body.count('store volatile i64')==48
     result=dict(cases=verdicts,source_effects_and_write_declarations_retained=True,
                 open_dependency_retained=True,idempotent=True,generic_body_inlined=True,
+                shared_large_generic_body_inlined=True,
                 stock_admission_claim=False)
     (a.out/'summary.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
 

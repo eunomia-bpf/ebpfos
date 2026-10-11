@@ -22,10 +22,8 @@ inline bool inlineRegisterBodies(llvm::Module &module, bool memoryInputs) {
     // LLVM's norecurse fact can be absent on small helpers calling ordinary
     // kernel exports. Check the selected call graph below instead of requiring
     // that optimization fact; every remaining call still needs verification.
-    // Count every instruction below, including each block's terminator.
-    // Small branching bodies need no separate block-count restriction.
     if (function.arg_size()<=5)return false;
-    unsigned pointers=0, operations=0;
+    unsigned pointers=0;
     for (Argument &argument:function.args()) {
       if (argument.hasByValAttr() || argument.hasStructRetAttr() ||
           argument.hasInAllocaAttr() || argument.hasPreallocatedAttr())return false;
@@ -42,13 +40,10 @@ inline bool inlineRegisterBodies(llvm::Module &module, bool memoryInputs) {
     // effects and debug scopes. The normal MC lowering and incoming-state
     // checks must still resolve it before BPF emission; assembly spelling
     // alone is not an argument-ABI restriction.
-    for (Instruction &instruction:instructions(function)) {
-      if (isa<DbgInfoIntrinsic>(instruction))continue;
-      // A body with one use has no repeated call-site expansion. Keep the
-      // size cutoff for shared helpers; the full single-call body is still
-      // checked against the ordinary verifier instruction and stack limits.
-      if (++operations>128 && !function.hasOneUse())return false;
-    }
+    // This is ABI legalization, not an optional size optimization: a shared
+    // helper has the same unsupported register interface as a single-use one.
+    // Retain its export/address uses and inline only eligible bound calls.
+    // The resulting complete bodies still face the ordinary verifier limits.
     return true;
   };
   // A public definition can be inlined at its real calls without changing its
@@ -138,7 +133,7 @@ inline bool inlineRegisterBodies(llvm::Module &module, bool memoryInputs) {
 inline bool inlineRegisterResults(llvm::Module &module) {
   return inlineRegisterBodies(module,false);
 }
-// Inline real, bound, small or single-use bodies whose memory arguments cannot
+// Inline real, bound bodies whose memory arguments cannot
 // use the BPF register/scalar-tail ABI. Keep the original exported definition
 // and its source prototype; source writes/debug scopes survive the same path
 // as aggregate-result inlining. Admission still checks the full caller.
