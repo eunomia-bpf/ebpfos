@@ -220,6 +220,17 @@ recurs within the existing expected-gain problem and adds no compiler rule.
 
 ## Options and trade-offs
 
+The [October 11 typed-object source screen/CSV](../../experiments/v-verifier/TYPED-OBJECT-SCREEN-20261011.md)
+checks 619 WK pointer rejections, including 60 core bodies, before relaxing
+typed-input eligibility. Three core argument walks pass only after removing
+the whole-function read-only gate in a diagnostic; they retain global-pointer,
+output-buffer or callee-writer barriers. `objectParameterUses` accepts direct
+calls under independently checked callee contracts, so its positive result
+alone is not a read-only proof. The candidate is withheld without a fixture
+or KVM run. Final output also restores 35 functions without pointer formals
+omitted by the initial argument-only census. Raw:
+`results/v-typed-object-screen-20261011/diagnostics.tar.gz`.
+
 A broad prototype can teach an important semantic fact but takes effort and may add no admitted source. Ranking first failures and checking remaining dependencies costs report analysis and targets useful work. A representative differential remains necessary for fidelity even when gain is predicted. Neither expected gain nor a host probe proves stock acceptance or runtime performance.
 
 For the October 3 candidate, retaining an operation label would add maintenance without supplying a complete compiled object or its caller's pointer contract. Compiling the actual typed caller and preserving compare/exchange's old value, update and ordering takes more analysis; fabricating a pointer from a scalar or deleting an atomic effect changes the obligations or Linux behavior. A focused emission is still useful diagnostic evidence, but neither it nor unchanged full-set loads measures runtime speed. Today's [Design Compilation and Verification](../design.md) keeps those source and stock-checker obligations after retirement of the old native/arena route. [Candidate outcome and withdrawal](../history/data/m3-pointercmp-20261003.tar.gz.md).
