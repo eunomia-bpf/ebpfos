@@ -1,0 +1,284 @@
+member,line_in_preview,record,key,value
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,scope,all 20965 original functions plus auxiliaries; one compiler plugin changed
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,baseline,results/wk-20261011T081925Z
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,run,results/wk-20261011T111520Z
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,plugin,loop-counts.so
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,input.vmlinux.btf,e1b7de3c60a2647e43b84078cb6a4a8e21890117be3ac49aa64ce550e6a08b76
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,input.image.bzImage,29ff660fa443c51d2c73e0d179cf8f0db222638828465e696e76088703d7be58
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,input.linker.map,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,change,repeat the saved single-plugin artifact control after successful-prefix cache population in the next descriptor-image baseline; not a typical-rule distribution or isolated heuristic
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,delta.compiled,0
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,delta.admitted,5
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,delta.closure_complete,-1
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,baseline_plugin,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,replacement_plugin,87d2925b66827b7f2bae5f3d089c838d95b340268aa3b6ecad0076d60f54c0cb
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,elapsed_seconds,1884.219753023237
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,phase_seconds.compilation,592.6144979177043
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,phase_seconds.load_preparation,444.4901611628011
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,phase_seconds.stock_verdicts,291.96751902718097
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,phase_seconds.audit,114.26168457698077
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.image/source-names_reused,1
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.blob_decode_executed,103445
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.image/original-inventory_reused,1
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.image/prepared_snapshot_reused,1
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.image/prepared-inventory_reused,1
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.extraction_reused,1
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.function_result_executed,21396
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.function_prefix_reused,21396
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.lower/refine_executed,22863
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.lower/types_reused,16647
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.blob_decode_reused,41577
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.lower/assembly-requirements_reused,15495
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.lower/codegen_reused,14277
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.lower/types_executed,6216
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.lower/assembly-requirements_executed,5044
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.lower/codegen_executed,4542
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.image/field-authority_reused,1
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.leaf_symbols_reused,3882
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.preparation_result_reused,12807
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.preparation_result_executed,4763
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.preparation_failure_executed,4763
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.link/driver_executed,3296
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.link/codegen_executed,3284
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.link/source_reused,1467
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.link/driver_reused,1467
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.lower/idioms_reused,1467
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.lower/assembly_reused,1467
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.lower/optimize_reused,1467
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.lower/memory-lowering_reused,1467
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.leaf_symbols_executed,83
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.link/codegen_reused,12
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.stock_load_reused,16659
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.stock_load_executed,586
+p-wk-readback-111520-20261011/single-pass-timing.json,0,json,operations.stock_load_limited_reused,206
+p-wk-readback-111520-20261011/readback.log,1,observation,text,PASS: complete immutable table; 11 scoped rows; no P-owned lost admission; counts and named sets retained
+p-wk-readback-111520-20261011/readback.json,0,json,source,results/wk-history/wk-20261011T111520Z.tar.gz
+p-wk-readback-111520-20261011/readback.json,0,json,counts.compiled,17217
+p-wk-readback-111520-20261011/readback.json,0,json,counts.own_body_admitted,2962
+p-wk-readback-111520-20261011/readback.json,0,json,counts.closure_complete,2734
+p-wk-readback-111520-20261011/readback.json,0,json,counts.denominator,20965
+p-wk-readback-111520-20261011/readback.json,0,json,delta.previous,results/wk-20261011T081925Z
+p-wk-readback-111520-20261011/readback.json,0,json,delta.gradients.compiled.net,0
+p-wk-readback-111520-20261011/readback.json,0,json,delta.gradients.compiled.gained.length,0
+p-wk-readback-111520-20261011/readback.json,0,json,delta.gradients.compiled.lost.length,0
+p-wk-readback-111520-20261011/readback.json,0,json,delta.gradients.admitted.net,5
+p-wk-readback-111520-20261011/readback.json,0,json,delta.gradients.admitted.gained.length,6
+p-wk-readback-111520-20261011/readback.json,0,json,delta.gradients.admitted.gained[0],early_memblock
+p-wk-readback-111520-20261011/readback.json,0,json,delta.gradients.admitted.gained[1],err_pos
+p-wk-readback-111520-20261011/readback.json,0,json,delta.gradients.admitted.gained[2],filter_assign_type
+p-wk-readback-111520-20261011/readback.json,0,json,delta.gradients.admitted.gained[3],init_rootfs
+p-wk-readback-111520-20261011/readback.json,0,json,delta.gradients.admitted.gained[4],regex_match_middle
+p-wk-readback-111520-20261011/readback.json,0,json,delta.gradients.admitted.gained[5],strict_iomem
+p-wk-readback-111520-20261011/readback.json,0,json,delta.gradients.admitted.lost.length,1
+p-wk-readback-111520-20261011/readback.json,0,json,delta.gradients.admitted.lost[0],tk_xtime_add
+p-wk-readback-111520-20261011/readback.json,0,json,delta.gradients.closure_complete.net,-1
+p-wk-readback-111520-20261011/readback.json,0,json,delta.gradients.closure_complete.gained.length,0
+p-wk-readback-111520-20261011/readback.json,0,json,delta.gradients.closure_complete.lost.length,1
+p-wk-readback-111520-20261011/readback.json,0,json,delta.gradients.closure_complete.lost[0],tk_xtime_add
+p-wk-readback-111520-20261011/readback.json,0,json,git,459822a9f727bb6358a3410d032b578364ea8659
+p-wk-readback-111520-20261011/readback.json,0,json,compiler_snapshot,/workspaces/repository/results/wk-20261011T081925Z
+p-wk-readback-111520-20261011/readback.json,0,json,selected.length,11
+p-wk-readback-111520-20261011/readback.json,0,json,selected[0].function,queued_spin_lock_slowpath
+p-wk-readback-111520-20261011/readback.json,0,json,selected[0].id,5067
+p-wk-readback-111520-20261011/readback.json,0,json,selected[0].compiled,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[0].instructions,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[0].compiler_cause,assembly: opcode=XCHG16rm; KOperation binding missing: locked_xchg16
+p-wk-readback-111520-20261011/readback.json,0,json,selected[0].compiler_diagnostic,opcode=XCHG16rm; KOperation binding missing: locked_xchg16
+p-wk-readback-111520-20261011/readback.json,0,json,selected[0].own_body_admitted,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[0].own_body_verdict,not_compiled
+p-wk-readback-111520-20261011/readback.json,0,json,selected[0].own_body_evidence,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[0].verification,not_compiled
+p-wk-readback-111520-20261011/readback.json,0,json,selected[0].verifier_message,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[0].closure_complete,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[0].blocking_callees,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[0].unresolved_load_symbols,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[1].function,_prb_read_valid
+p-wk-readback-111520-20261011/readback.json,0,json,selected[1].id,5308
+p-wk-readback-111520-20261011/readback.json,0,json,selected[1].compiled,true
+p-wk-readback-111520-20261011/readback.json,0,json,selected[1].instructions,205
+p-wk-readback-111520-20261011/readback.json,0,json,selected[1].compiler_cause,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[1].compiler_diagnostic,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[1].own_body_admitted,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[1].own_body_verdict,not_checked
+p-wk-readback-111520-20261011/readback.json,0,json,selected[1].own_body_evidence,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[1].verification,link_failure
+p-wk-readback-111520-20261011/readback.json,0,json,selected[1].verifier_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681
+p-wk-readback-111520-20261011/readback.json,0,json,selected[1].closure_complete,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[1].blocking_callees.length,0
+p-wk-readback-111520-20261011/readback.json,0,json,selected[1].unresolved_load_symbols.length,0
+p-wk-readback-111520-20261011/readback.json,0,json,selected[2].function,tk_xtime_add
+p-wk-readback-111520-20261011/readback.json,0,json,selected[2].id,6443
+p-wk-readback-111520-20261011/readback.json,0,json,selected[2].compiled,true
+p-wk-readback-111520-20261011/readback.json,0,json,selected[2].instructions,57
+p-wk-readback-111520-20261011/readback.json,0,json,selected[2].compiler_cause,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[2].compiler_diagnostic,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[2].own_body_admitted,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[2].own_body_verdict,rejected
+p-wk-readback-111520-20261011/readback.json,0,json,selected[2].own_body_evidence.function,tk_xtime_add
+p-wk-readback-111520-20261011/readback.json,0,json,selected[2].own_body_evidence.instruction,38
+p-wk-readback-111520-20261011/readback.json,0,json,selected[2].own_body_evidence.load_id,6443
+p-wk-readback-111520-20261011/readback.json,0,json,selected[2].own_body_evidence.message,infinite loop detected at insn 35
+p-wk-readback-111520-20261011/readback.json,0,json,selected[2].own_body_evidence.raw_function,__wk_btf_746b5f7874696d655f616464
+p-wk-readback-111520-20261011/readback.json,0,json,selected[2].own_body_evidence.subprogram,1
+p-wk-readback-111520-20261011/readback.json,0,json,selected[2].own_body_evidence.verdict,rejected
+p-wk-readback-111520-20261011/readback.json,0,json,selected[2].verification,verifier_failure
+p-wk-readback-111520-20261011/readback.json,0,json,selected[2].verifier_message,infinite loop detected at insn 35
+p-wk-readback-111520-20261011/readback.json,0,json,selected[2].closure_complete,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[2].blocking_callees.length,0
+p-wk-readback-111520-20261011/readback.json,0,json,selected[2].unresolved_load_symbols.length,0
+p-wk-readback-111520-20261011/readback.json,0,json,selected[3].function,resilient_queued_spin_lock_slowpath
+p-wk-readback-111520-20261011/readback.json,0,json,selected[3].id,9829
+p-wk-readback-111520-20261011/readback.json,0,json,selected[3].compiled,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[3].instructions,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[3].compiler_cause,assembly: opcode=XCHG16rm; KOperation binding missing: locked_xchg16
+p-wk-readback-111520-20261011/readback.json,0,json,selected[3].compiler_diagnostic,opcode=XCHG16rm; KOperation binding missing: locked_xchg16
+p-wk-readback-111520-20261011/readback.json,0,json,selected[3].own_body_admitted,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[3].own_body_verdict,not_compiled
+p-wk-readback-111520-20261011/readback.json,0,json,selected[3].own_body_evidence,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[3].verification,not_compiled
+p-wk-readback-111520-20261011/readback.json,0,json,selected[3].verifier_message,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[3].closure_complete,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[3].blocking_callees,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[3].unresolved_load_symbols,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[4].function,folio_unlock
+p-wk-readback-111520-20261011/readback.json,0,json,selected[4].id,10932
+p-wk-readback-111520-20261011/readback.json,0,json,selected[4].compiled,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[4].instructions,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[4].compiler_cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-readback-111520-20261011/readback.json,0,json,selected[4].compiler_diagnostic,locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+p-wk-readback-111520-20261011/readback.json,0,json,selected[4].own_body_admitted,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[4].own_body_verdict,not_compiled
+p-wk-readback-111520-20261011/readback.json,0,json,selected[4].own_body_evidence,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[4].verification,not_compiled
+p-wk-readback-111520-20261011/readback.json,0,json,selected[4].verifier_message,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[4].closure_complete,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[4].blocking_callees,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[4].unresolved_load_symbols,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[5].function,folio_end_read
+p-wk-readback-111520-20261011/readback.json,0,json,selected[5].id,10936
+p-wk-readback-111520-20261011/readback.json,0,json,selected[5].compiled,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[5].instructions,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[5].compiler_cause,assembly: locked opcode=XOR8mr; atomic memory update requires typed storage or instruction-result binding
+p-wk-readback-111520-20261011/readback.json,0,json,selected[5].compiler_diagnostic,locked opcode=XOR8mr; atomic memory update requires typed storage or instruction-result binding
+p-wk-readback-111520-20261011/readback.json,0,json,selected[5].own_body_admitted,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[5].own_body_verdict,not_compiled
+p-wk-readback-111520-20261011/readback.json,0,json,selected[5].own_body_evidence,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[5].verification,not_compiled
+p-wk-readback-111520-20261011/readback.json,0,json,selected[5].verifier_message,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[5].closure_complete,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[5].blocking_callees,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[5].unresolved_load_symbols,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[6].function,copy_from_kernel_nofault
+p-wk-readback-111520-20261011/readback.json,0,json,selected[6].id,11062
+p-wk-readback-111520-20261011/readback.json,0,json,selected[6].compiled,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[6].instructions,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[6].compiler_cause,assembly: function reads incoming state not bound by its caller ABI: unbound.register.8
+p-wk-readback-111520-20261011/readback.json,0,json,selected[6].compiler_diagnostic,function reads incoming state not bound by its caller ABI: unbound.register.8
+p-wk-readback-111520-20261011/readback.json,0,json,selected[6].own_body_admitted,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[6].own_body_verdict,not_compiled
+p-wk-readback-111520-20261011/readback.json,0,json,selected[6].own_body_evidence,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[6].verification,not_compiled
+p-wk-readback-111520-20261011/readback.json,0,json,selected[6].verifier_message,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[6].closure_complete,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[6].blocking_callees,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[6].unresolved_load_symbols,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[7].function,_copy_from_user
+p-wk-readback-111520-20261011/readback.json,0,json,selected[7].id,15372
+p-wk-readback-111520-20261011/readback.json,0,json,selected[7].compiled,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[7].instructions,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[7].compiler_cause,assembly: opcode=STAC; effect instruction requires its lowering: STAC
+p-wk-readback-111520-20261011/readback.json,0,json,selected[7].compiler_diagnostic,opcode=STAC; effect instruction requires its lowering: STAC
+p-wk-readback-111520-20261011/readback.json,0,json,selected[7].own_body_admitted,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[7].own_body_verdict,not_compiled
+p-wk-readback-111520-20261011/readback.json,0,json,selected[7].own_body_evidence,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[7].verification,not_compiled
+p-wk-readback-111520-20261011/readback.json,0,json,selected[7].verifier_message,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[7].closure_complete,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[7].blocking_callees,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[7].unresolved_load_symbols,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[8].function,sized_strscpy
+p-wk-readback-111520-20261011/readback.json,0,json,selected[8].id,20781
+p-wk-readback-111520-20261011/readback.json,0,json,selected[8].compiled,true
+p-wk-readback-111520-20261011/readback.json,0,json,selected[8].instructions,97
+p-wk-readback-111520-20261011/readback.json,0,json,selected[8].compiler_cause,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[8].compiler_diagnostic,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[8].own_body_admitted,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[8].own_body_verdict,rejected
+p-wk-readback-111520-20261011/readback.json,0,json,selected[8].own_body_evidence.function,sized_strscpy
+p-wk-readback-111520-20261011/readback.json,0,json,selected[8].own_body_evidence.instruction,22
+p-wk-readback-111520-20261011/readback.json,0,json,selected[8].own_body_evidence.load_id,67
+p-wk-readback-111520-20261011/readback.json,0,json,selected[8].own_body_evidence.message,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+p-wk-readback-111520-20261011/readback.json,0,json,selected[8].own_body_evidence.raw_function,__wk_btf_73697a65645f73747273637079
+p-wk-readback-111520-20261011/readback.json,0,json,selected[8].own_body_evidence.subprogram,2
+p-wk-readback-111520-20261011/readback.json,0,json,selected[8].own_body_evidence.verdict,rejected
+p-wk-readback-111520-20261011/readback.json,0,json,selected[8].verification,verifier_failure
+p-wk-readback-111520-20261011/readback.json,0,json,selected[8].verifier_message,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+p-wk-readback-111520-20261011/readback.json,0,json,selected[8].closure_complete,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[8].blocking_callees.length,0
+p-wk-readback-111520-20261011/readback.json,0,json,selected[8].unresolved_load_symbols.length,0
+p-wk-readback-111520-20261011/readback.json,0,json,selected[9].admitted,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[9].compiled,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[9].compiler_cause,codegen: aggregate returns are not supported
+p-wk-readback-111520-20261011/readback.json,0,json,selected[9].compiler_diagnostic,aggregate returns are not supported
+p-wk-readback-111520-20261011/readback.json,0,json,selected[9].compiler_message,"error: /workspaces/repository/kernel/arch/x86/lib/copy_user_64.S:36:0: in function rep_movs_alternative { i64, ptr, ptr } (i64, ptr, ptr): aggregate returns are not supported"
+p-wk-readback-111520-20261011/readback.json,0,json,selected[9].compiler_stage,codegen
+p-wk-readback-111520-20261011/readback.json,0,json,selected[9].function,rep_movs_alternative
+p-wk-readback-111520-20261011/readback.json,0,json,selected[9].id,21001
+p-wk-readback-111520-20261011/readback.json,0,json,selected[9].input_ir_hash,03aae3f388d35450184ea366ae7aab8ae0eb57fb9fbbb27bff5d1108689bb7d4
+p-wk-readback-111520-20261011/readback.json,0,json,selected[9].instructions,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[9].own_body_verdict,not_compiled
+p-wk-readback-111520-20261011/readback.json,0,json,selected[9].shared_state_external,true
+p-wk-readback-111520-20261011/readback.json,0,json,selected[9].verification,not_compiled
+p-wk-readback-111520-20261011/readback.json,0,json,selected[10].admitted,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[10].compiled,false
+p-wk-readback-111520-20261011/readback.json,0,json,selected[10].compiler_cause,codegen: aggregate returns are not supported
+p-wk-readback-111520-20261011/readback.json,0,json,selected[10].compiler_diagnostic,aggregate returns are not supported
+p-wk-readback-111520-20261011/readback.json,0,json,selected[10].compiler_message,"error: /workspaces/repository/kernel/arch/x86/lib/clear_page_64.S:46:0: in function rep_stos_alternative { i64, ptr } (i32, i64, ptr): aggregate returns are not supported"
+p-wk-readback-111520-20261011/readback.json,0,json,selected[10].compiler_stage,codegen
+p-wk-readback-111520-20261011/readback.json,0,json,selected[10].function,rep_stos_alternative
+p-wk-readback-111520-20261011/readback.json,0,json,selected[10].id,21002
+p-wk-readback-111520-20261011/readback.json,0,json,selected[10].input_ir_hash,d3000adc706d016622352f7e3160fde1e8b65e58b31203b6a8a314343837c541
+p-wk-readback-111520-20261011/readback.json,0,json,selected[10].instructions,null
+p-wk-readback-111520-20261011/readback.json,0,json,selected[10].own_body_verdict,not_compiled
+p-wk-readback-111520-20261011/readback.json,0,json,selected[10].shared_state_external,true
+p-wk-readback-111520-20261011/readback.json,0,json,selected[10].verification,not_compiled
+p-wk-readback-111520-20261011/live-read-observation.txt,2,observation,text,The paired-table reader raised EOFError: Compressed file ended before the end-of-stream marker was reached while reading the live results/wk-20261011T111520Z/per-function.jsonl.gz.
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,.length,4
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[0].scope,admitted lost
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[0].metric_or_function,native_calibrate_tsc
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[0].before,True
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[0].after,False
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[0].delta,-1
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[0].detail,koperation_registration: kfunc btf_id # is not registered as a KOperation
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[0].raw_source,per-function.jsonl.gz
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[1].scope,admitted lost
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[1].metric_or_function,rfds_apply_mitigation
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[1].before,True
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[1].after,False
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[1].delta,-1
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[1].detail,koperation_registration: kfunc btf_id # is not registered as a KOperation
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[1].raw_source,per-function.jsonl.gz
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[2].scope,admitted lost
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[2].metric_or_function,speculation_ctrl_update_tif
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[2].before,True
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[2].after,False
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[2].delta,-1
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[2].detail,koperation_registration: kfunc btf_id # is not registered as a KOperation
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[2].raw_source,per-function.jsonl.gz
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[3].scope,admitted lost
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[3].metric_or_function,tsa_apply_mitigation
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[3].before,True
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[3].after,False
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[3].delta,-1
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[3].detail,koperation_registration: kfunc btf_id # is not registered as a KOperation
+p-wk-readback-111520-20261011/corrected-prior-losses.json,0,json,[3].raw_source,per-function.jsonl.gz
+p-wk-readback-111520-20261011/publication-check.log,1,observation,text,"PASS: 24 CSV rows, four corrected U losses, corrected arithmetic count 4/global and 0/P, report wording and size checked."
+p-wk-readback-111520-20261011.tar.gz:artifact-counts,0,json,regular_files,7
+p-wk-readback-111520-20261011.tar.gz:artifact-counts,0,json,member_bytes,16160
+p-wk-readback-111520-20261011.tar.gz:artifact-counts,0,json,extensions..json,3
+p-wk-readback-111520-20261011.tar.gz:artifact-counts,0,json,extensions..log,2
+p-wk-readback-111520-20261011.tar.gz:artifact-counts,0,json,extensions..py,1
+p-wk-readback-111520-20261011.tar.gz:artifact-counts,0,json,extensions..txt,1

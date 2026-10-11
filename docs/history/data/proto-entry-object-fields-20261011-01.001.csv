@@ -1,0 +1,28 @@
+member,line_in_preview,record,key,value
+proto-entry-object-fields-20261011-01/header-input.json.gz,0,json,path,/workspaces/repository/results/proto-active-helper-rebind-20261011-03/headers-and-build-source.tar.gz
+proto-entry-object-fields-20261011-01/header-input.json.gz,0,json,revision,b809cfaaf37b
+proto-entry-object-fields-20261011-01/component-build.log.gz,2,repeated_observation,occurrences,2
+proto-entry-object-fields-20261011-01/component-build.log.gz,2,repeated_observation,last_source_line,4
+proto-entry-object-fields-20261011-01/component-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-target"", ""bpf"", ""-mcpu=v3"", ""-I/usr/include/x86_64-linux-gnu"", ""-c"", ""/workspaces/repository/experiments/proto/entry-object-fields/component.c"", ""-o"", ""/workspaces/repository/results/proto-entry-object-fields-20261011-01/work/component.o""], ""rc"": 1}"
+proto-entry-object-fields-20261011-01/component-build.log.gz,1,json_log_field,rc,1
+proto-entry-object-fields-20261011-01/component-build.log.gz,1,field,mcpu,"v3"","
+proto-entry-object-fields-20261011-01/component-build.log.gz,2,observation,text,error: symbol 'license' is already defined
+proto-entry-object-fields-20261011-01/component-build.log.gz,3,observation,text,error: license changed binding to STB_GLOBAL
+proto-entry-object-fields-20261011-01/native-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-entry-object-fields-20261011-01/work/module/probe.o""], ""rc"": 0}"
+proto-entry-object-fields-20261011-01/native-disassembly.log.gz,1,json_log_field,rc,0
+proto-entry-object-fields-20261011-01/native-disassembly.log.gz,618,observation,text,647: R_X86_64_PLT32	__stack_chk_fail-0x4
+proto-entry-object-fields-20261011-01/native-disassembly.log.gz,791,observation,text,8ad: R_X86_64_PLT32	__stack_chk_fail-0x4
+proto-entry-object-fields-20261011-01/module-build.log.gz,1,observation,text,"{""argv"": [""make"", ""-s"", ""-C"", ""/workspaces/repository/results/proto-entry-object-fields-20261011-01/work/source"", ""O=/workspaces/repository/results/proto-entry-object-fields-20261011-01/work/prepared"", ""M=/workspaces/repository/results/proto-entry-object-fields-20261011-01/work/module"", ""-j2"", ""modules""], ""rc"": 0}"
+proto-entry-object-fields-20261011-01/module-build.log.gz,1,json_log_field,rc,0
+proto-entry-object-fields-20261011-01/module-build.log.gz,1,field,O,"/workspaces/repository/results/proto-entry-object-fields-20261011-01/work/prepared"","
+proto-entry-object-fields-20261011-01/module-build.log.gz,1,field,M,"/workspaces/repository/results/proto-entry-object-fields-20261011-01/work/module"","
+proto-entry-object-fields-20261011-01/failure.log.gz,5,observation,text,raise RuntimeError(name + ': ' + result.stderr.decode(errors='replace')[-3000:])
+proto-entry-object-fields-20261011-01/failure.log.gz,5,field,errors,'replace')[-3000:])
+proto-entry-object-fields-20261011-01/failure.log.gz,6,observation,text,RuntimeError: component-build: error: symbol 'license' is already defined
+proto-entry-object-fields-20261011-01/failure.log.gz,7,observation,text,error: license changed binding to STB_GLOBAL
+proto-entry-object-fields-20261011-01/failure.log.gz,8,observation,text,error: symbol 'license' is already defined
+proto-entry-object-fields-20261011-01/native-compiler.log.gz,1,observation,text,"{""argv"": [""gcc"", ""--version""], ""rc"": 0}"
+proto-entry-object-fields-20261011-01/native-compiler.log.gz,1,json_log_field,rc,0
+proto-entry-object-fields-20261011-01:artifact-counts,0,json,regular_files,18
+proto-entry-object-fields-20261011-01:artifact-counts,0,json,member_bytes,285494
+proto-entry-object-fields-20261011-01:artifact-counts,0,json,extensions..gz,18

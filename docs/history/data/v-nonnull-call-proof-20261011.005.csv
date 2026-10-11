@@ -1,0 +1,628 @@
+member,line_in_preview,record,key,value
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4445].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4446].function,set_vesa_blanking
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4446].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4447].function,con_get_cmap
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4447].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4448].function,con_get_cmap
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4448].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4449].function,con_font_op
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4449].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4450].function,con_font_op
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4450].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4451].function,con_set_trans_old
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4451].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4452].function,con_set_trans_old
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4452].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4453].function,con_get_trans_old
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4453].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4454].function,con_get_trans_old
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4454].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4455].function,con_get_trans_new
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4455].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4456].function,con_get_trans_new
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4456].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4457].function,con_get_unimap
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4457].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4458].function,con_get_unimap
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4458].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4459].function,con_get_unimap
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4459].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4460].function,con_get_unimap
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4460].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4461].function,uart_get_lsr_info
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4461].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4462].function,uart_get_lsr_info
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4462].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4463].function,uart_get_rs485_config
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4463].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4464].function,uart_get_rs485_config
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4464].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4465].function,uart_set_rs485_config
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4465].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4466].function,uart_set_rs485_config
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4466].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4467].function,uart_set_iso7816_config
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4467].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4468].function,uart_set_iso7816_config
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4468].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4469].function,uart_get_iso7816_config
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4469].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4470].function,uart_get_iso7816_config
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4470].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4471].function,read_zero
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4471].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4472].function,read_zero
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4472].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4473].function,try_to_generate_entropy
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4473].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4474].function,try_to_generate_entropy
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4474].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4475].function,try_to_generate_entropy
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4475].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4476].function,try_to_generate_entropy
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4476].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4477].function,try_to_generate_entropy
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4477].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4478].function,try_to_generate_entropy
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4478].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4479].function,random_ioctl
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4479].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4480].function,random_ioctl
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4480].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4481].function,random_ioctl
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4481].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4482].function,random_ioctl
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4482].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4483].function,random_ioctl
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4483].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4484].function,random_ioctl
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4484].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4485].function,random_ioctl
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4485].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4486].function,random_ioctl
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4486].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4487].function,cpu_map_shared_cache
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4487].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4488].function,cpu_map_shared_cache
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4488].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4489].function,cpu_map_shared_cache
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4489].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4490].function,update_per_cpu_data_slice_size
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4490].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4491].function,update_per_cpu_data_slice_size
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4491].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4492].function,trace_event_raw_event_devres
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4492].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4493].function,trace_event_raw_event_devres
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4493].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4494].function,perf_trace_devres
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4494].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4495].function,perf_trace_devres
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4495].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4496].function,serport_ldisc_ioctl
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4496].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4497].function,serport_ldisc_ioctl
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4497].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4498].function,input_pass_values
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4498].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4499].function,input_pass_values
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4499].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4500].function,input_register_device
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4500].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4501].function,input_register_device
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4501].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4502].function,input_inject_event
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4502].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4503].function,input_inject_event
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4503].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4504].function,input_handler_for_each_handle
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4504].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4505].function,input_handler_for_each_handle
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4505].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4506].function,input_event_to_user
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4506].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4507].function,input_event_to_user
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4507].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4508].function,trace_event_raw_event_thermal_zone_trip
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4508].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4509].function,trace_event_raw_event_thermal_zone_trip
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4509].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4510].function,perf_trace_thermal_zone_trip
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4510].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4511].function,perf_trace_thermal_zone_trip
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4511].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4512].function,trace_event_raw_event_thermal_temperature
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4512].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4513].function,trace_event_raw_event_thermal_temperature
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4513].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4514].function,perf_trace_thermal_temperature
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4514].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4515].function,perf_trace_thermal_temperature
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4515].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4516].function,trace_event_raw_event_cdev_update
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4516].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4517].function,trace_event_raw_event_cdev_update
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4517].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4518].function,perf_trace_cdev_update
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4518].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4519].function,perf_trace_cdev_update
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4519].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4520].function,therm_throt_device_show_core_throttle_total_time_ms
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4520].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4521].function,therm_throt_device_show_core_throttle_total_time_ms
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4521].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4522].function,therm_throt_device_show_core_throttle_max_time_ms
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4522].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4523].function,therm_throt_device_show_core_throttle_max_time_ms
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4523].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4524].function,therm_throt_device_show_core_throttle_count
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4524].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4525].function,therm_throt_device_show_core_throttle_count
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4525].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4526].function,therm_throt_device_show_package_power_limit_count
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4526].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4527].function,therm_throt_device_show_package_power_limit_count
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4527].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4528].function,therm_throt_device_show_package_throttle_total_time_ms
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4528].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4529].function,therm_throt_device_show_package_throttle_total_time_ms
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4529].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4530].function,therm_throt_device_show_package_throttle_max_time_ms
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4530].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4531].function,therm_throt_device_show_package_throttle_max_time_ms
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4531].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4532].function,therm_throt_device_show_package_throttle_count
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4532].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4533].function,therm_throt_device_show_package_throttle_count
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4533].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4534].function,therm_throt_device_show_core_power_limit_count
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4534].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4535].function,therm_throt_device_show_core_power_limit_count
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4535].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4536].function,trace_event_raw_event_amd_pstate_perf
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4536].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4537].function,trace_event_raw_event_amd_pstate_perf
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4537].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4538].function,perf_trace_amd_pstate_perf
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4538].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4539].function,perf_trace_amd_pstate_perf
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4539].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4540].function,trace_event_raw_event_amd_pstate_epp_perf
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4540].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4541].function,trace_event_raw_event_amd_pstate_epp_perf
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4541].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4542].function,perf_trace_amd_pstate_epp_perf
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4542].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4543].function,perf_trace_amd_pstate_epp_perf
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4543].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4544].function,trace_event_raw_event_amd_pstate_cppc_req2
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4544].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4545].function,trace_event_raw_event_amd_pstate_cppc_req2
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4545].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4546].function,perf_trace_amd_pstate_cppc_req2
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4546].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4547].function,perf_trace_amd_pstate_cppc_req2
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4547].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4548].function,cpuidle_use_deepest_state
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4548].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4549].function,cpuidle_use_deepest_state
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4549].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4550].function,cpuidle_get_driver
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4550].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4551].function,cpuidle_get_driver
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4551].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4552].function,current_is_single_threaded
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4552].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4553].function,current_is_single_threaded
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4553].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4554].function,find_io_range_by_fwnode
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4554].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4555].function,find_io_range_by_fwnode
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4555].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4556].function,logic_pio_to_hwaddr
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4556].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4557].function,logic_pio_to_hwaddr
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4557].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4558].function,logic_pio_trans_cpuaddr
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4558].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4559].function,logic_pio_trans_cpuaddr
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4559].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4560].function,logic_pio_trans_cpuaddr
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4560].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4561].function,logic_pio_trans_cpuaddr
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4561].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4562].function,trace_event_raw_event_ma_write
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4562].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4563].function,trace_event_raw_event_ma_write
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4563].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4564].function,perf_trace_ma_write
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4564].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4565].function,perf_trace_ma_write
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4565].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4566].function,trace_event_raw_event_ma_read
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4566].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4567].function,trace_event_raw_event_ma_read
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4567].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4568].function,perf_trace_ma_read
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4568].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4569].function,perf_trace_ma_read
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4569].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4570].function,trace_event_raw_event_ma_op
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4570].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4571].function,trace_event_raw_event_ma_op
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4571].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4572].function,perf_trace_ma_op
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4572].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4573].function,perf_trace_ma_op
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4573].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4574].function,mtree_load
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4574].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4575].function,mtree_load
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4575].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4576].function,mt_prev
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4576].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4577].function,mt_prev
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4577].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4578].function,mt_next
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4578].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4579].function,mt_next
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4579].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4580].function,mt_find
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4580].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4581].function,mt_find
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4581].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4582].function,nmi_trigger_cpumask_backtrace
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4582].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4583].function,nmi_trigger_cpumask_backtrace
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4583].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4584].function,nmi_trigger_cpumask_backtrace
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4584].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4585].function,__radix_tree_preload
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4585].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4586].function,__radix_tree_preload
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4586].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4587].function,seq_buf_to_user
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4587].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4588].function,seq_buf_to_user
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4588].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4589].function,dentry_name
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4589].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4590].function,dentry_name
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4590].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4591].function,dentry_name
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4591].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4592].function,dentry_name
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4592].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4593].function,xa_load
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4593].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4594].function,xa_load
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4594].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4595].function,xa_get_mark
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4595].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4596].function,xa_get_mark
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4596].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4597].function,xa_get_mark
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4597].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4598].function,xa_find_after
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4598].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4599].function,xa_find_after
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4599].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4600].function,xa_find
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4600].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4601].function,xa_find
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4601].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4602].function,xa_extract
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4602].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4603].function,xa_extract
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4603].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4604].function,xa_extract
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4604].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4605].function,copy_mc_to_user
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4605].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4606].function,copy_mc_to_user
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4606].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4607].function,delay_tsc
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4607].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4608].function,delay_tsc
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4608].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4609].function,delay_tsc
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4609].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4610].function,delay_tsc
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4610].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4611].function,insn_fetch_from_user_inatomic
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4611].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4612].function,insn_fetch_from_user_inatomic
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4612].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4613].function,copy_from_user_nmi
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4613].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4614].function,copy_from_user_nmi
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4614].lowering_status,not_lowered
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,small_rows.length,0
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,rows,19
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns.length,7
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[0],recipe_id
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[1],mc_opcode
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[2],encoding_hex
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[3],operation
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[4],descriptor
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[5],service
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[6],abi
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,malformed_rows,0
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,header_recognized,true
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,preface.length,0
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_known,true
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_source,named header
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CLI,1
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.POPF64,1
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.STI,1
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.MOV64rc,4
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.MOV64cr,1
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.RDTSC,1
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.RDTSCP,1
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.RDSEED64r,1
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CPUID,1
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CLFLUSH,1
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CLFLUSHOPT,1
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CLWB,1
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.INVLPG,1
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PREFETCHT0,1
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PREFETCHW,1
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,outcomes.length,0
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows.length,19
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0].length,7
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][0],PUSHF64
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][1],PUSHF64
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][2],9c
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][3],pushf64
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][4],bpf_ebpfos_kop_pushf64
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][5],bpf_ebpfos_x86_pushf64
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][6],u64()
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1].length,7
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][0],CLI
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][1],CLI
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][2],fa
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][3],cli_save
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][4],bpf_ebpfos_kop_cli_save
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][5],bpf_local_irq_save
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][6],void(unsigned long*)
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2].length,7
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][0],POPF64
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][1],POPF64
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][2],9d
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][3],popf64_restore
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][4],bpf_ebpfos_kop_popf64_restore
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][5],bpf_local_irq_restore
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][6],void(unsigned long*)
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3].length,7
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][0],STI
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][1],STI
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][2],fb
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][3],sti_restore
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][4],bpf_ebpfos_kop_sti_restore
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][5],bpf_local_irq_restore
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][6],void(unsigned long*)
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4].length,7
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][0],MOV64rc
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][1],MOV64rc
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][2],0f20d8
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][3],read_cr3
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][4],bpf_ebpfos_kop_read_cr3
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][5],bpf_ebpfos_x86_read_cr3
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][6],u64()
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5].length,7
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][0],READ_CR0
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][1],MOV64rc
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][2],0f20c0
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][3],read_cr0
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][4],bpf_ebpfos_kop_read_cr0
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][5],bpf_ebpfos_x86_read_cr0
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][6],u64()
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6].length,7
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][0],READ_CR2
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][1],MOV64rc
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][2],0f20d0
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][3],read_cr2
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][4],bpf_ebpfos_kop_read_cr2
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][5],bpf_ebpfos_x86_read_cr2
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][6],u64()
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7].length,7
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][0],READ_CR4
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][1],MOV64rc
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][2],0f20e0
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][3],read_cr4
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][4],bpf_ebpfos_kop_read_cr4
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][5],bpf_ebpfos_x86_read_cr4
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][6],u64()
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8].length,7
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][0],RELOAD_CR3
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][1],MOV64cr
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][2],0f22d8
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][3],reload_cr3
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][4],bpf_ebpfos_kop_reload_cr3
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][5],bpf_ebpfos_x86_reload_cr3
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][6],u64()
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9].length,7
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][0],RDTSC
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][1],RDTSC
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][2],0f31
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][3],rdtsc
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][4],bpf_ebpfos_kop_rdtsc
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][5],bpf_ebpfos_x86_rdtsc
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][6],u64()
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10].length,7
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][0],RDTSCP
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][1],RDTSCP
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][2],0f01f9
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][3],rdtscp
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][4],bpf_ebpfos_kop_rdtscp
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][5],bpf_ebpfos_x86_rdtscp
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][6],u64(u32*)
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11].length,7
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][0],RDSEED64
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][1],RDSEED64r
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][2],480fc7f8
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][3],rdseed64
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][4],bpf_ebpfos_kop_rdseed64
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][5],bpf_ebpfos_x86_rdseed64
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][6],u64(u8*)
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12].length,7
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][0],CPUID
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][1],CPUID
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][2],0fa2
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][3],cpuid
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][4],bpf_ebpfos_kop_cpuid
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][5],bpf_ebpfos_x86_cpuid
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][6],"u64(u32,u32,u64*)"
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13].length,7
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][0],CLFLUSH
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][1],CLFLUSH
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][2],0fae3f
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][3],clflush
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][4],bpf_ebpfos_kop_clflush
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][5],bpf_ebpfos_x86_clflush
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][6],u64(u8*)
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14].length,7
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][0],CLFLUSHOPT
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][1],CLFLUSHOPT
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][2],660fae3f
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][3],clflushopt
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][4],bpf_ebpfos_kop_clflushopt
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][5],bpf_ebpfos_x86_clflushopt
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][6],u64(u8*)
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15].length,7
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][0],CLWB
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][1],CLWB
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][2],660fae37
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][3],clwb
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][4],bpf_ebpfos_kop_clwb
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][5],bpf_ebpfos_x86_clwb
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][6],u64(u8*)
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16].length,7
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][0],INVLPG
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][1],INVLPG
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][2],0f013f
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][3],invlpg
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][4],bpf_ebpfos_kop_invlpg
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][5],bpf_ebpfos_x86_invlpg
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][6],u64(u64)
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17].length,7
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][0],PREFETCHT0
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][1],PREFETCHT0
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][2],0f180f
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][3],prefetcht0
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][4],bpf_ebpfos_kop_prefetcht0
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][5],bpf_ebpfos_x86_prefetcht0
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][6],u64(u8*)
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18].length,7
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][0],PREFETCHW
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][1],PREFETCHW
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][2],0f0d0f
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][3],prefetchw
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][4],bpf_ebpfos_kop_prefetchw
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][5],bpf_ebpfos_x86_prefetchw
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][6],u64(u8*)
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/idioms/field-write-table.md,14,observation,text,"`btf_id, offset, size` triples by source function. Before loading, pass named"
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/idioms/field-write-table.md,27,observation,text,and pass it to the loader; stock and older frozen snapshots retain their
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/idioms/field-write-table.md,28,observation,text,recorded interface. Verdict-cache inputs include the authority table.
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/idioms/field-write-table.md,55,observation,text,KVM differential result.
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/idioms/README.md,43,observation,text,Aggregate result-buffer checks retain their stricter structural agreement.
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/idioms/README.md,81,observation,text,on both sides. The fetching exchange remains even if its result dies;
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/idioms/README.md,88,observation,text,"`test_hardware_fences.py --plugin PASS.so --out RESULTS` checks 200,000 host"
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/idioms/README.md,98,observation,text,`btf_type_pass.cpp` uses stock `arg:untrusted` for source void/primitive
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/idioms/README.md,160,observation,text,result is nonwrapping and at most `a`. In the analysis copy combine LLVM known
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/idioms/README.md,172,observation,text,and unsupported/undefined folds supply no extra fact. Executable undef/poison
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/idioms/README.md,177,observation,text,now passes with 32 bytes of backing rather than 64; 16 bytes remain rejected.
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/idioms/README.md,189,observation,text,"unions, integer addresses and wider/function pointer payloads stay unsupported."
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/indirect_calls/README.md,44,observation,text,A fixed local data object can be passed to a private writing helper when its
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/indirect_calls/README.md,49,observation,text,argument copies remain unsupported. This classifies source effects; it adds
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/indirect_calls/README.md,60,observation,text,this summary does not lower an instruction or grant pointer authority.
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/indirect_calls/README.md,151,observation,text,raw-bit result and conservative memory clobber stay intact. Missing or
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/static_calls/README.md,3,observation,text,"`pass.cpp` is an LLVM18 C++ plugin, built with `build.sh OUTPUT.so`."
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/static_calls/README.md,10,observation,text,function values and missing or unsupported footprints retain unknown writes;
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/static_calls/README.md,37,observation,text,The `ebpfos.static.calls` list makes the module-assembly pass exclude these
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/static_calls/README.md,76,observation,text,Exact object addresses pass through private actual arguments and defined
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/koperation-data.md,4,observation,text,`p-x86-koperation-data` module pass emits the existing L1 data headers and
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/koperation-data.md,8,observation,text,clang++ -fPIC -shared -O2 tools/componentizer/plan/x86_ir_pass.cpp \
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/koperation-data.md,12,observation,text,opt -load-pass-plugin=results/p.so -passes=p-x86-koperation-data \
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/koperation-data.md,12,field,load-pass-plugin,results/p.so
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/koperation-data.md,12,field,passes,p-x86-koperation-data
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/koperation-data.md,25,observation,text,rejected: the latter reach a separate MC callback whose default implementation
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/koperation-data.md,29,observation,text,"and symbolic data expressions, require source lifting and are rejected here."
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/koperation-data.md,50,observation,text,P can also pass an existing parsed `MCInst` directly to
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/koperation-data.md,54,observation,text,the reviewed ABI. The `Expected<const OpcodeRecipe *>` result is an error for
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/koperation-data.md,57,observation,text,the shared encoder behind this API and the data pass's streamer. Neither API
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/koperation-data.md,67,observation,text,"The result is an error for unresolved fixups, null for an unreviewed encoding,"
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/koperation-data.md,141,observation,text,discovered optional operations. The C++ pass continues to emit the same
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/koperation-data.md,146,observation,text,"pass, discover matching-image IDs from its manifest, then run the C++"
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/koperation-data.md,158,observation,text,"Unified builds with `lowering.lifter` also invoke the C++ data pass once,"
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/koperation-data.md,161,observation,text,that directory. A failed data pass stops preparation with its raw diagnostic.
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/koperation-data.md,178,observation,text,execution unmeasured in its host summary.
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/README.md,3,observation,text,`inventory_pass.cpp` runs in Kbuild beside E2's `ir_pass.cpp`. It emits typed
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/README.md,23,observation,text,pass in the build. This is an inventory of statically discoverable table-backed
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/README.md,39,observation,text,bounded type result and provider. Per-call rows are in raw
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/README.md,44,observation,text,to constant-offset struct stores. Pass that report as `--table-flow-report`
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/README.md,53,observation,text,`caller_result_uses`; a store into caller memory stops the trace.
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/README.md,68,observation,text,sh tools/ownership/build-ir-pass.sh results/p-planner-20261001/ownership-current.so
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/README.md,91,observation,text,pass the exact `vmlinux` used for the in-Kbuild records:
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/README.md,105,observation,text,were tried in KVM. None reached the verifier or a takeover: 23 fail external
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/README.md,110,observation,text,Round 4 reuses M2's `ebpfos-arena-abi` LLVM pass after retargeting and links
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/README.md,114,observation,text,`p-x86-aggregate-imports` pass also converts by-value aggregate arguments
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/README.md,120,observation,text,"one at missing program type, and one at no program. The full M2 pass alone"
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/README.md,136,observation,text,the Linux error code. The pass removes the paired x86 `rsp` read/write
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/README.md,146,observation,text,result slot to zero for the fault path and removes only the paired x86 `rsp`
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/README.md,161,observation,text,"pass was removed. Of the 30 current call-ABI stops, a diagnostic grouping"
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/README.md,167,observation,text,Round 9 applies U's committed `u-bound-imports` pass after M2's arena ABI
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/plan/README.md,168,observation,text,"pass, using U's generated `pairs.tsv`. The pass renames only bound `fget`"
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/rules.tsv,0,json,rows,6
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/rules.tsv,0,json,columns.length,1
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/rules.tsv,0,json,columns[0],column_1
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/rules.tsv,0,json,malformed_rows,0
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/rules.tsv,0,json,header_recognized,false
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/rules.tsv,0,json,preface.length,0
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/rules.tsv,0,json,schema_known,false
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/rules.tsv,0,json,schema_source,unknown
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/rules.tsv,0,json,outcomes.length,0
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/rules.tsv,0,json,small_rows.length,6
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/rules.tsv,0,json,small_rows[0].length,1
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/rules.tsv,0,json,small_rows[0][0],"# Owned array cardinality is a semantic ownership fact, not encoded in BTF."
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/rules.tsv,0,json,small_rows[1].length,1
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/rules.tsv,0,json,small_rows[1][0],# owner_type pointer_field scalar_count_field
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/rules.tsv,0,json,small_rows[2].length,1
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/rules.tsv,0,json,small_rows[2][0],pipe_inode_info bufs ring_size
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/rules.tsv,0,json,small_rows[3].length,1
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/rules.tsv,0,json,small_rows[3][0],"# BTF calls private an integer, but pipe_buf_operations can use it as an"
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/rules.tsv,0,json,small_rows[4].length,1
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/rules.tsv,0,json,small_rows[4][0],# opaque pointer. Only the zero-valued anonymous-buffer case is portable.
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/rules.tsv,0,json,small_rows[5].length,1
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/rules.tsv,0,json,small_rows[5][0],zero pipe_buffer private
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/README.md,3,observation,text,`version_pass.cpp` reads old/new BTF through libbpf and emits
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/README.md,6,observation,text,reorders need no added field; unchanged layouts and unsupported field changes
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/README.md,58,observation,text,"restrictions on undeclared deletion, unsupported types and bitfields remain"
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/README.md,61,observation,text,Build with `build-version-pass.sh OUTPUT`. Test with
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/README.md,62,observation,text,`python3 test_version_pass.py OUTPUT`. Native execution in this test is a
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/README.md,64,observation,text,compiled to eBPF and admitted with its complete runtime closure.
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/README.md,78,observation,text,The M2 [migration prerequisite](../../../docs/idioms/component-switching.md#admitted-migration-prerequisite-2026-10-07)
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/README.md,108,observation,text,"retained values (160 valid, 224 invalid). The report independently checks all"
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/README.md,117,observation,text,callers pass canonical stock admission; separate four-vCPU native/eBPF guests
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/README.md,118,observation,text,"match 768 cases per caller, including complete post-states and invalid requests."
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/README.md,142,observation,text,"reverse projections,224 invalid extent/null/overlap requests and80"
+v-nonnull-call-proof-20261011/source-baseline/tools/componentizer/migrate/README.md,158,observation,text,invalid requests with unchanged target. The report independently reconstructs
+v-nonnull-call-proof-20261011:artifact-counts,0,json,regular_files,1501
+v-nonnull-call-proof-20261011:artifact-counts,0,json,member_bytes,22084150
+v-nonnull-call-proof-20261011:artifact-counts,0,json,extensions..bc,1
+v-nonnull-call-proof-20261011:artifact-counts,0,json,extensions..so,27
+v-nonnull-call-proof-20261011:artifact-counts,0,json,extensions..json,5
+v-nonnull-call-proof-20261011:artifact-counts,0,json,extensions..log,2
+v-nonnull-call-proof-20261011:artifact-counts,0,json,extensions..py,544
+v-nonnull-call-proof-20261011:artifact-counts,0,json,extensions..h,318
+v-nonnull-call-proof-20261011:artifact-counts,0,json,extensions..cpp,258
+v-nonnull-call-proof-20261011:artifact-counts,0,json,extensions..sh,34
+v-nonnull-call-proof-20261011:artifact-counts,0,json,extensions..md,24
+v-nonnull-call-proof-20261011:artifact-counts,0,json,extensions..c,180
+v-nonnull-call-proof-20261011:artifact-counts,0,json,extensions..ll,54
+v-nonnull-call-proof-20261011:artifact-counts,0,json,extensions..tsv,10
+v-nonnull-call-proof-20261011:artifact-counts,0,json,extensions..lds,2
+v-nonnull-call-proof-20261011:artifact-counts,0,json,extensions..S,42
+v-nonnull-call-proof-20261011:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,27
