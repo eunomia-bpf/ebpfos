@@ -1,0 +1,35 @@
+member,line_in_preview,record,key,value
+p-irq-context-screen-20261011/identities.json,0,json,.build/p-irq-shape-20261011/query,98ddfc89e0fe1248d820c8900c3db79fb07180e3554623d257f99facfdad0fb5
+p-irq-context-screen-20261011/identities.json,0,json,.build/wk-whole-kernel/20261011T081925Z/assembly.so,37c679471a342de74f5e2b2a7caca32a8dad063a3519ddf9826fa5866710eb7f
+p-irq-context-screen-20261011/identities.json,0,json,.build/wk-whole-kernel/20261011T081925Z/units,a4dcc3cdb725a342e25880cd8939ad525c46a39b4460794e5e402c2f66ebf744
+p-irq-context-screen-20261011/identities.json,0,json,.build/wk-whole-kernel/20261011T081925Z/prepared/linked.bc,074910297300064e6e2b0d23963bc107203dad6b0ebcd3653bea54d102208692
+p-irq-context-screen-20261011/units/functions-0.tsv,0,json,rows,1
+p-irq-context-screen-20261011/units/functions-0.tsv,0,json,columns.length,5
+p-irq-context-screen-20261011/units/functions-0.tsv,0,json,columns[0],id
+p-irq-context-screen-20261011/units/functions-0.tsv,0,json,columns[1],function
+p-irq-context-screen-20261011/units/functions-0.tsv,0,json,columns[2],callees
+p-irq-context-screen-20261011/units/functions-0.tsv,0,json,columns[3],indirect
+p-irq-context-screen-20261011/units/functions-0.tsv,0,json,columns[4],assembly
+p-irq-context-screen-20261011/units/functions-0.tsv,0,json,malformed_rows,0
+p-irq-context-screen-20261011/units/functions-0.tsv,0,json,header_recognized,true
+p-irq-context-screen-20261011/units/functions-0.tsv,0,json,preface.length,0
+p-irq-context-screen-20261011/units/functions-0.tsv,0,json,schema_known,true
+p-irq-context-screen-20261011/units/functions-0.tsv,0,json,schema_source,named header
+p-irq-context-screen-20261011/units/functions-0.tsv,0,json,outcomes.length,0
+p-irq-context-screen-20261011/units/functions-0.tsv,0,json,small_rows.length,1
+p-irq-context-screen-20261011/units/functions-0.tsv,0,json,small_rows[0].length,5
+p-irq-context-screen-20261011/units/functions-0.tsv,0,json,small_rows[0][0],5155
+p-irq-context-screen-20261011/units/functions-0.tsv,0,json,small_rows[0][1],vprintk_store
+p-irq-context-screen-20261011/units/functions-0.tsv,0,json,small_rows[0][2],"desc_update_last_finalized,do_no_restart_syscall,local_clock,prb_commit,prb_reserve,prb_reserve_in_last,printk_sprint,vsnprintf"
+p-irq-context-screen-20261011/units/functions-0.tsv,0,json,small_rows[0][3],0
+p-irq-context-screen-20261011/units/functions-0.tsv,0,json,small_rows[0][4],12
+p-irq-context-screen-20261011.tar.gz:artifact-counts,0,json,regular_files,41
+p-irq-context-screen-20261011.tar.gz:artifact-counts,0,json,member_bytes,46126752
+p-irq-context-screen-20261011.tar.gz:artifact-counts,0,json,extensions..ll,13
+p-irq-context-screen-20261011.tar.gz:artifact-counts,0,json,extensions..json,1
+p-irq-context-screen-20261011.tar.gz:artifact-counts,0,json,extensions..txt,4
+p-irq-context-screen-20261011.tar.gz:artifact-counts,0,json,extensions.[no suffix],1
+p-irq-context-screen-20261011.tar.gz:artifact-counts,0,json,extensions..cpp,1
+p-irq-context-screen-20261011.tar.gz:artifact-counts,0,json,extensions..bc,16
+p-irq-context-screen-20261011.tar.gz:artifact-counts,0,json,extensions..gz,4
+p-irq-context-screen-20261011.tar.gz:artifact-counts,0,json,extensions..tsv,1

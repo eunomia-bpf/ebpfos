@@ -1,0 +1,22 @@
+member,line_in_preview,record,key,value
+sc-scalar-callbacks-20261011/static-controls.log,32,observation,text,Static update uses copied source field effects; unknown writers remain open: pass
+sc-scalar-callbacks-20261011/static-controls.log,33,observation,text,Nested record/union initializer leaves and nested source stores retained: pass
+sc-scalar-callbacks-20261011.tar.gz:artifact-counts,0,json,regular_files,1890
+sc-scalar-callbacks-20261011.tar.gz:artifact-counts,0,json,member_bytes,36647449
+sc-scalar-callbacks-20261011.tar.gz:artifact-counts,0,json,extensions..csv,2
+sc-scalar-callbacks-20261011.tar.gz:artifact-counts,0,json,extensions..h,353
+sc-scalar-callbacks-20261011.tar.gz:artifact-counts,0,json,extensions..cpp,260
+sc-scalar-callbacks-20261011.tar.gz:artifact-counts,0,json,extensions..sh,34
+sc-scalar-callbacks-20261011.tar.gz:artifact-counts,0,json,extensions..py,542
+sc-scalar-callbacks-20261011.tar.gz:artifact-counts,0,json,extensions..ll,104
+sc-scalar-callbacks-20261011.tar.gz:artifact-counts,0,json,extensions..c,180
+sc-scalar-callbacks-20261011.tar.gz:artifact-counts,0,json,extensions..json,148
+sc-scalar-callbacks-20261011.tar.gz:artifact-counts,0,json,extensions..log,37
+sc-scalar-callbacks-20261011.tar.gz:artifact-counts,0,json,extensions.[no suffix],11
+sc-scalar-callbacks-20261011.tar.gz:artifact-counts,0,json,extensions..so,2
+sc-scalar-callbacks-20261011.tar.gz:artifact-counts,0,json,extensions..txt,1
+sc-scalar-callbacks-20261011.tar.gz:artifact-counts,0,json,extensions..bc,147
+sc-scalar-callbacks-20261011.tar.gz:artifact-counts,0,json,extensions..o,45
+sc-scalar-callbacks-20261011.tar.gz:artifact-counts,0,json,extensions..btf,24
+sc-scalar-callbacks-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,2
+sc-scalar-callbacks-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,45
