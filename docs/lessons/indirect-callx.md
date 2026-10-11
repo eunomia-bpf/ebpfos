@@ -189,3 +189,13 @@ admission and separate KVM differential remain pending. Raw
 `results/sc-absent-callbacks-20261011.tar.gz` retains the initial failing control
 and final checks. Inspect source reachability before UB-oriented cleanup when
 claiming a callback path disappeared through constant specialization.
+
+The [constant-callback continuation and CSV](../../experiments/sc-static-calls/CONSTANT-CALLBACK-SCREEN-20261011.md)
+encounters a PHI of the literal callback and NULL. It requires the source's
+explicit dominating non-NULL edge before binding the call, rather than relying
+on the undefined behavior of calling NULL. Eighteen controls retain unguarded
+and wrong-pointer refusals. The first harness used BTF without the target;
+its prototype check refused it, and the corrected replay passes. Both actual
+caller arms still fail GS INC/DEC storage lowering, so the candidate is withheld.
+Raw `results/sc-constant-callback-screen-20261011.tar.gz` preserves both source
+pairs, unchanged public helper, failing harness and corrected controls.

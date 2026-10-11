@@ -1,0 +1,137 @@
+kind,source,arm,function_or_control,metric,value,detail
+source,canonical,baseline,cpupri_find_fitness,prototype,0,
+source,canonical,baseline,cpupri_find_fitness,fitness_helper_edges,0,
+source,canonical,baseline,cpupri_find_fitness,ordinary_indirect_calls,1,
+source,canonical,baseline,cpupri_find_fitness,assembly_writes,1,
+source,canonical,baseline,cpupri_find_fitness,unknown_assembly,0,
+source,canonical,baseline,find_lowest_rq,prototype,18432,
+source,canonical,baseline,find_lowest_rq,fitness_helper_edges,1,
+source,canonical,baseline,find_lowest_rq,ordinary_indirect_calls,0,
+source,canonical,baseline,find_lowest_rq,assembly_writes,4,
+source,canonical,baseline,find_lowest_rq,unknown_assembly,3,
+source,canonical,baseline,rt_task_fits_capacity,prototype,21514,
+source,canonical,baseline,rt_task_fits_capacity,fitness_helper_edges,0,
+source,canonical,baseline,rt_task_fits_capacity,ordinary_indirect_calls,0,
+source,canonical,baseline,rt_task_fits_capacity,assembly_writes,0,
+source,canonical,baseline,rt_task_fits_capacity,unknown_assembly,0,
+source,canonical,baseline,cpupri_find,prototype,17452,
+source,canonical,baseline,cpupri_find,fitness_helper_edges,0,
+source,canonical,baseline,cpupri_find,ordinary_indirect_calls,0,
+source,canonical,baseline,cpupri_find,assembly_writes,0,
+source,canonical,baseline,cpupri_find,unknown_assembly,0,
+source,canonical,candidate,cpupri_find_fitness,prototype,0,
+source,canonical,candidate,cpupri_find_fitness,fitness_helper_edges,0,
+source,canonical,candidate,cpupri_find_fitness,ordinary_indirect_calls,1,
+source,canonical,candidate,cpupri_find_fitness,assembly_writes,1,
+source,canonical,candidate,cpupri_find_fitness,unknown_assembly,0,
+source,canonical,candidate,find_lowest_rq,prototype,18432,
+source,canonical,candidate,find_lowest_rq,fitness_helper_edges,0,
+source,canonical,candidate,find_lowest_rq,ordinary_indirect_calls,0,
+source,canonical,candidate,find_lowest_rq,assembly_writes,4,
+source,canonical,candidate,find_lowest_rq,unknown_assembly,3,
+source,canonical,candidate,rt_task_fits_capacity,prototype,21514,
+source,canonical,candidate,rt_task_fits_capacity,fitness_helper_edges,0,
+source,canonical,candidate,rt_task_fits_capacity,ordinary_indirect_calls,0,
+source,canonical,candidate,rt_task_fits_capacity,assembly_writes,0,
+source,canonical,candidate,rt_task_fits_capacity,unknown_assembly,0,
+source,canonical,candidate,cpupri_find,prototype,17452,
+source,canonical,candidate,cpupri_find,fitness_helper_edges,0,
+source,canonical,candidate,cpupri_find,ordinary_indirect_calls,0,
+source,canonical,candidate,cpupri_find,assembly_writes,0,
+source,canonical,candidate,cpupri_find,unknown_assembly,0,
+source,prepared,baseline,cpupri_find_fitness,prototype,0,
+source,prepared,baseline,cpupri_find_fitness,fitness_helper_edges,0,
+source,prepared,baseline,cpupri_find_fitness,ordinary_indirect_calls,1,
+source,prepared,baseline,cpupri_find_fitness,assembly_writes,1,
+source,prepared,baseline,cpupri_find_fitness,unknown_assembly,0,
+source,prepared,baseline,find_lowest_rq,prototype,18432,
+source,prepared,baseline,find_lowest_rq,fitness_helper_edges,1,
+source,prepared,baseline,find_lowest_rq,ordinary_indirect_calls,0,
+source,prepared,baseline,find_lowest_rq,assembly_writes,4,
+source,prepared,baseline,find_lowest_rq,unknown_assembly,0,
+source,prepared,baseline,rt_task_fits_capacity,prototype,21514,
+source,prepared,baseline,rt_task_fits_capacity,fitness_helper_edges,0,
+source,prepared,baseline,rt_task_fits_capacity,ordinary_indirect_calls,0,
+source,prepared,baseline,rt_task_fits_capacity,assembly_writes,0,
+source,prepared,baseline,rt_task_fits_capacity,unknown_assembly,0,
+source,prepared,baseline,cpupri_find,prototype,17452,
+source,prepared,baseline,cpupri_find,fitness_helper_edges,0,
+source,prepared,baseline,cpupri_find,ordinary_indirect_calls,0,
+source,prepared,baseline,cpupri_find,assembly_writes,0,
+source,prepared,baseline,cpupri_find,unknown_assembly,0,
+source,prepared,candidate,cpupri_find_fitness,prototype,0,
+source,prepared,candidate,cpupri_find_fitness,fitness_helper_edges,0,
+source,prepared,candidate,cpupri_find_fitness,ordinary_indirect_calls,1,
+source,prepared,candidate,cpupri_find_fitness,assembly_writes,1,
+source,prepared,candidate,cpupri_find_fitness,unknown_assembly,0,
+source,prepared,candidate,find_lowest_rq,prototype,18432,
+source,prepared,candidate,find_lowest_rq,fitness_helper_edges,0,
+source,prepared,candidate,find_lowest_rq,ordinary_indirect_calls,0,
+source,prepared,candidate,find_lowest_rq,assembly_writes,4,
+source,prepared,candidate,find_lowest_rq,unknown_assembly,0,
+source,prepared,candidate,rt_task_fits_capacity,prototype,21514,
+source,prepared,candidate,rt_task_fits_capacity,fitness_helper_edges,0,
+source,prepared,candidate,rt_task_fits_capacity,ordinary_indirect_calls,0,
+source,prepared,candidate,rt_task_fits_capacity,assembly_writes,0,
+source,prepared,candidate,rt_task_fits_capacity,unknown_assembly,0,
+source,prepared,candidate,cpupri_find,prototype,17452,
+source,prepared,candidate,cpupri_find,fitness_helper_edges,0,
+source,prepared,candidate,cpupri_find,ordinary_indirect_calls,0,
+source,prepared,candidate,cpupri_find,assembly_writes,0,
+source,prepared,candidate,cpupri_find,unknown_assembly,0,
+check,paired,both,canonical_cpupri_find_fitness_unchanged,verdict,true,
+check,paired,both,canonical_rt_task_fits_capacity_unchanged,verdict,true,
+check,paired,both,canonical_helper_edges,verdict,"{""after"": 0, ""before"": 1}",
+check,paired,both,prepared_cpupri_find_fitness_unchanged,verdict,true,
+check,paired,both,prepared_rt_task_fits_capacity_unchanged,verdict,true,
+check,paired,both,prepared_helper_edges,verdict,"{""after"": 0, ""before"": 1}",
+check,paired,both,controls,verdict,18,
+check,paired,both,kvm_executed,verdict,false,
+check,paired,both,admission_executed,verdict,false,
+check,paired,both,expected_immediate_compilation_gain,verdict,0,
+control,synthetic IR,candidate,direct,inlined,1,assertions and LLVM verification pass
+control,synthetic IR,candidate,phi-guard,inlined,1,assertions and LLVM verification pass
+control,synthetic IR,candidate,read-assembly,inlined,1,assertions and LLVM verification pass
+control,synthetic IR,candidate,elided-writer,inlined,1,assertions and LLVM verification pass
+control,synthetic IR,candidate,unguarded-null,inlined,0,assertions and LLVM verification pass
+control,synthetic IR,candidate,wrong-guard,inlined,0,assertions and LLVM verification pass
+control,synthetic IR,candidate,open,inlined,0,assertions and LLVM verification pass
+control,synthetic IR,candidate,nonconstant-body,inlined,0,assertions and LLVM verification pass
+control,synthetic IR,candidate,reading-body,inlined,0,assertions and LLVM verification pass
+control,synthetic IR,candidate,writing-body,inlined,0,assertions and LLVM verification pass
+control,synthetic IR,candidate,poison-return,inlined,0,assertions and LLVM verification pass
+control,synthetic IR,candidate,missing-prototype,inlined,0,assertions and LLVM verification pass
+control,synthetic IR,candidate,prototype-mismatch,inlined,0,assertions and LLVM verification pass
+control,synthetic IR,candidate,abi-mismatch,inlined,0,assertions and LLVM verification pass
+control,synthetic IR,candidate,callback-bundle,inlined,0,assertions and LLVM verification pass
+control,synthetic IR,candidate,contract,inlined,0,assertions and LLVM verification pass
+control,synthetic IR,candidate,helper-musttail,inlined,0,assertions and LLVM verification pass
+control,synthetic IR,candidate,optnone,inlined,0,assertions and LLVM verification pass
+compile,four-function extracted source,baseline,find_lowest_rq,idioms,0,
+compile,four-function extracted source,baseline,find_lowest_rq,assembly,0,
+compile,four-function extracted source,baseline,find_lowest_rq,optimize,0,
+compile,four-function extracted source,baseline,find_lowest_rq,memory-lowering,0,
+compile,four-function extracted source,baseline,find_lowest_rq,refine,0,
+compile,four-function extracted source,baseline,find_lowest_rq,types,0,
+compile,four-function extracted source,baseline,find_lowest_rq,assembly-requirements,1,error: unlowered x86 assembly: segmented opcode=INC32m; typed CPU/context storage binding required in find_lowest_rq
+compile,four-function extracted source,candidate,find_lowest_rq,idioms,0,
+compile,four-function extracted source,candidate,find_lowest_rq,assembly,0,
+compile,four-function extracted source,candidate,find_lowest_rq,optimize,0,
+compile,four-function extracted source,candidate,find_lowest_rq,memory-lowering,0,
+compile,four-function extracted source,candidate,find_lowest_rq,refine,0,
+compile,four-function extracted source,candidate,find_lowest_rq,types,0,
+compile,four-function extracted source,candidate,find_lowest_rq,assembly-requirements,1,error: unlowered x86 assembly: segmented opcode=INC32m; typed CPU/context storage binding required in find_lowest_rq
+saved WK,052645,published row,find_lowest_rq,compiled,False,assembly-requirements: error: unlowered x86 assembly: segmented opcode=INC32m; typed CPU/context storage binding required in find_lowest_rq
+saved WK,052645,published row,rt_task_fits_capacity,compiled,True,compiled
+saved WK,052645,published row,cpupri_find,compiled,True,compiled
+saved WK,052645,published row,cpupri_find_fitness,compiled,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+saved ranking,132432,overlapping roots,struct clocksource.read,CORE roots,1491,
+saved ranking,132432,overlapping roots,struct clocksource.read,image roots,14389,
+saved ranking,132432,overlapping roots,__SCK__apic_call_read,CORE roots,1485,
+saved ranking,132432,overlapping roots,__SCK__apic_call_read,image roots,14368,
+saved ranking,132432,overlapping roots,cpupri_find_fitness,CORE roots,0,
+saved ranking,132432,overlapping roots,cpupri_find_fitness,image roots,10,
+execution,this scoped check,both,KVM,run,False,"No load, execution or native differential"
+harness,host,candidate,static suite,status,0,
+harness,host,candidate,initial indirect suite,status,1,New control used BTF without target_add; assertion refused it
+harness,host,candidate,corrected callback replay,status,0,
