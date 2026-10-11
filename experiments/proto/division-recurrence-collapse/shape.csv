@@ -1,0 +1,7 @@
+object,shape,linkage,caller,blocks,loops,ir_instructions
+0,original,global,unrestricted,3,1,27
+1,original,static,64,3,1,27
+2,original,static,4096,3,1,27
+3,collapse,global,unrestricted,5,1,34
+4,collapse,global,positive,5,1,34
+5,collapse,static,positive,5,1,34

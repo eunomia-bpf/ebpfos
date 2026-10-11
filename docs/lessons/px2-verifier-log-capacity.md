@@ -138,3 +138,26 @@ The 2026-10-10 [guarded subtraction summary](guarded-subtraction-loops.md) keeps
 [global verification attribution](global-verification-attribution.md), [guest output attribution](interleaved-serial-records.md).
 
 Label each load attempt with its own errno, logging mode and true/captured size. Preserve the first syscall failure before reporting or retrying, and avoid printing the same saturated buffer twice over serial. An unchanged-million-instruction limit does not mean every complexity budget was reached: this retained request hit the jump-sequence limit at 100,617 processed instructions. These are diagnostic observations from the [retained console](https://github.com/eunomia-bpf/ebpfos/blob/4408fdf4bfd18f2c75cfa094abc7769adbcf209f/results/jit-call-result-traversal-65ff-diagnostic-kvm-20260921/stdout.txt), not a new load.
+
+## Even a 256-MiB trace hid the terminal arithmetic-loop refusal
+
+The [2026-10-11 mixed-width division prototype](../../experiments/proto/division-recurrence-collapse/analysis.md)
+retains two global controls whose level-2 logs each occupy exactly
+268,435,455 bytes and return ENOSPC. Their retained trace begins in precision
+backtracking, with the earlier named-check start lost. Reloading only these
+two unchanged ELF objects with stock statistics-only level 4 and a 64-KiB
+buffer returns E2BIG. Each complete compact log has 206 bytes, 1,000,001
+processed instructions, four maximum states per instruction and 25,002
+total/peak states. Budgets and program bytes are unchanged.
+
+Raw `results/proto-division-recurrence-collapse-20261011/` retains both completed
+stock guests separately from its native guest, all six initial loads and the
+two retries. [Diagnostics CSV](../../experiments/proto/division-recurrence-collapse/diagnostics.csv)
+keeps initial and retry errno, capacity outcome and raw paths; the adjacent
+admission table attributes terminal work counts to the compact retry.
+The summarized static control already admitted in the first round and is
+not reloaded. Compact statistics recover the terminal budget refusal, not
+the missing named starts, independent admissions or any execution result.
+Increasing trace storage again would cost more memory and serial transfer;
+compact diagnostics answered this particular missing-result question without
+changing verifier acceptance.

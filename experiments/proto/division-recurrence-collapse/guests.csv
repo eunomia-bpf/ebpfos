@@ -1,0 +1,4 @@
+guest,uname,kvm,vcpus,memory_mib,image,native_cases,loads,bpf_executions,raw
+native,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,1,4,4096,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,77952,0,0,/workspaces/repository/results/proto-division-recurrence-collapse-20261011/native-serial.log.gz
+stock,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,1,4,4096,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,0,6,0,/workspaces/repository/results/proto-division-recurrence-collapse-20261011/stock-serial.log.gz
+stock-stats,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,1,4,4096,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,0,2,0,/workspaces/repository/results/proto-division-recurrence-collapse-20261011/stock-stats-serial.log.gz

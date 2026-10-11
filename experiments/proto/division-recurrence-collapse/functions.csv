@@ -1,0 +1,13 @@
+object,name,slots
+0,iter_div_u64_rem,8
+0,__wk_load_test,10
+1,iter_div_u64_rem,8
+1,__wk_load_test,20
+2,iter_div_u64_rem,8
+2,__wk_load_test,20
+3,iter_div_u64_rem,16
+3,__wk_load_test,10
+4,iter_div_u64_rem,16
+4,__wk_load_test,14
+5,iter_div_u64_rem,16
+5,__wk_load_test,14

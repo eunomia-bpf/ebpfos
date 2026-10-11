@@ -1,0 +1,7 @@
+kind,cases,source_and_saved_cases,collapsed_cases,result_comparisons,mismatches,canary_errors,premature_truncation_bad,max_tested_quotient,max_source_tested_quotient
+u8-grid,65280,65280,65280,195840,0,0,0,255,255
+bounded-width,324,324,324,972,0,0,0,4096,4096
+bounded-random,8192,8192,8192,24576,0,0,0,4096,4096
+wide-quotient,60,16,60,92,0,0,15,18446744073709551615,4
+random-u64,4096,0,4096,4096,0,0,2105,4001892739679,0
+all,77952,73812,77952,225576,0,0,2120,18446744073709551615,4096

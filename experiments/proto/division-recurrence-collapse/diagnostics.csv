@@ -1,0 +1,9 @@
+object,attempt,kernel_log_level,rc,errno,stage,load_instructions,global_functions,log_bytes,saturated,raw
+0,full trace,2,-7,7,load,18,0,163423091,0,/workspaces/repository/results/proto-division-recurrence-collapse-20261011/loads/0.verifier.gz
+1,full trace,2,-7,7,load,28,0,194923405,0,/workspaces/repository/results/proto-division-recurrence-collapse-20261011/loads/1.verifier.gz
+2,full trace,2,-7,7,load,28,0,194923417,0,/workspaces/repository/results/proto-division-recurrence-collapse-20261011/loads/2.verifier.gz
+3,full trace,2,-28,28,load,26,0,268435455,1,/workspaces/repository/results/proto-division-recurrence-collapse-20261011/loads/3.verifier.gz
+3,statistics,4,-7,7,load,26,0,206,0,/workspaces/repository/results/proto-division-recurrence-collapse-20261011/stats-loads/3.verifier.gz
+4,full trace,2,-28,28,load,30,0,268435455,1,/workspaces/repository/results/proto-division-recurrence-collapse-20261011/loads/4.verifier.gz
+4,statistics,4,-7,7,load,30,0,206,0,/workspaces/repository/results/proto-division-recurrence-collapse-20261011/stats-loads/4.verifier.gz
+5,full trace,2,0,22,load,25,1,5926,0,/workspaces/repository/results/proto-division-recurrence-collapse-20261011/loads/5.verifier.gz

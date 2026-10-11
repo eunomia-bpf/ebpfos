@@ -25,3 +25,44 @@ Inspect the source guard, final versus intermediate uses, divisor facts, modular
 ## Related lessons
 
 [Loop API without a bound](loop-api-without-length-bound.md), [timed truncation](timed-loop-truncation.md), [scalar poison](scalar-select-branch-poison.md), [log capacity](px2-verifier-log-capacity.md), [source effect counts](store-event-versus-final-value.md).
+
+## Mixed-width state and source zero behavior, 2026-10-11
+
+The [division prototype](../../experiments/proto/division-recurrence-collapse/analysis.md)
+selects WK's eight-slot `iter_div_u64_rem`, still rejected in report `020934`.
+Its remaining dividend is u64 and its incrementing quotient is u32, so it
+does not meet the existing summary's equal-PHI-type predicate. A C++ prototype
+computes full u64 quotient/remainder for positive divisors and narrows only
+the returned quotient. It keeps the original source loop for divisor zero,
+rather than using the saved lowered loop's mustprogress metadata to erase
+that path. The actual source header's empty read/write assembly statement
+deliberately inhibits ordinary native modulo optimization.
+
+Three completed canonical stock KVM guests retain eight load attempts and
+77,952 native cases under `results/proto-division-recurrence-collapse-20261011/`;
+thirteen adjacent CSVs contain the key data. The summarized static form
+behind a positive-divisor caller admits at 20 processed instructions, two
+states and 25 translated slots. It has no independent root success. The
+original global, two mathematically bounded static callers and both
+summarized globals reach 1,000,001 processed instructions. The positive
+global caller does not remove zero from independent verification. In the
+bounded caller trace, the divisor interval survives into the callee but the
+dividend/divisor relation does not. Saturated diagnostics and compact retries
+remain separate in the existing log-capacity lesson.
+
+All 225,576 correct native comparisons and output canaries match. Source and
+saved loops each run on 73,812 cases with quotient at most 4,096; 4,140 wider
+cases check only summarized code against division/remainder. A deliberately
+wrong native control derives the remainder after truncating the quotient and
+fails 2,120 cases, including 2³² / 1. Nine zero-divisor children neither return
+nor write their shared sentinel within a 100 ms watchdog window. The finite
+window observes noncompletion; the unchanged source arithmetic establishes
+nontermination at zero.
+
+The reusable arithmetic is `return u32(N/D); *remainder=N%D` for positive D.
+Keeping both integer widths costs explicit truncation and avoids losing high
+quotient bits from the remainder. Keeping zero behavior preserves source but
+leaves its verification problem. A checked all-caller nonzero fact or faithful
+continuation still needs compiler work; this diagnostic caller supplies
+neither an all-image fact nor WK gain. No product pass, verifier rule, BPF
+execution or timing result is changed by the prototype.
