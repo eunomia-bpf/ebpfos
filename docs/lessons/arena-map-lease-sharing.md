@@ -16,6 +16,13 @@ WK's recovery cohort, not measured recoveries. The initial replay mistook a
 compressed build log for an executable; corrected content-addressed bytes and
 both attempts remain in `results/u-map-ownership-20261011/`.
 
+The [two remaining U regression replays](../../experiments/u-imports/map-ownership-20261011-regressions.csv)
+expose a second layer: removing the mapping lets `init_cea_offsets` reach an
+unbounded-offset body rejection (98 instructions); `nr_processes` retains the
+same rejection (99). Twelve other original U bodies are already admitted in
+completed WK. An earlier ownership stop therefore cannot predict body recovery;
+retain both failure stages and the unchanged payload identity.
+
 The first controlled comparison was already recorded at 20:23 UTC on October 1 in [c3784595](https://github.com/eunomia-bpf/ebpfos/commit/c3784595bdec), before the dispatcher and newer-image trials. Its [whole initial report](https://github.com/eunomia-bpf/ebpfos/blob/c3784595bdec/experiments/arena-cross-program/README.md) used a fresh arena for the component-flag pair, avoiding ownership left by the ordinary pair. On Linux `7.1.8-00168-g8d3607b8e544-dirty`, with Clang 18.1.3 and four requested vCPUs, the ordinary writer/reader both returned zero after sharing 11 and 13; the component writer ran but the second load returned `EBUSY` (16). Raw: `results/arena-cross-program-fixed-20261001/{console.log,summary.txt,identity.txt}`. This was a hand-written feasibility probe, not source-derived Linux publication. [c1954e6b](https://github.com/eunomia-bpf/ebpfos/commit/c1954e6b1661) added the single-program dispatcher comparison at 20:25 UTC.
 
 On 2026-10-01, the [complete arena sharing record](../history/toolchain-before-end-state/arena-compat-probes/arena-cross-program.md) reports an ordinary writer/reader pair sharing values 11 and 13. With component flags, the second load returned `EBUSY`; a single-program dispatcher worked. The result repeated on a newer image. Closing the writer FD still gave an immediate `EBUSY`, while a one-second-later retry succeeded with the state retained. A userspace mapping also excluded component loading in both tested directions. Evidence: [af7ff746](https://github.com/eunomia-bpf/ebpfos/commit/af7ff746), `results/arena-cross-program-{mux,current,handoff-extracted,mmap}-20261001/`.

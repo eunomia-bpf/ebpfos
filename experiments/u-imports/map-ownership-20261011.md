@@ -26,3 +26,18 @@ Extracts: [every paired verdict](map-ownership-20261011-verdicts.csv),
 [all differential records](map-ownership-20261011-differential.csv),
 [counts and failed attempt](map-ownership-20261011-summary.csv).
 Annotations added: **0**. WK alone measures the whole-image result.
+
+Original U regressions: **12/14 already admitted in completed WK `020934Z`**;
+those twelve were not loaded again. A four-load paired KVM replay of the two
+remaining, byte-identical complete objects is retained under
+`results/u-map-ownership-20261011/regressions/`. `init_cea_offsets` changes from
+`-EBUSY` before verification to `-EINVAL`, 98 processed instructions;
+`nr_processes` rejects unchanged, 99. Both now report `math between map_value
+pointer and register with unbounded min value is not allowed` at instructions
+139/140. These cached bodies still add scalar CPU offsets to a map template;
+this is not an original-layout CPU producer. No offset clamp, NULL check,
+instance-array substitution or permission change was introduced. **Neither
+remaining regression is recovered.** [All 16 evidence rows, including WK's
+twelve admissions](map-ownership-20261011-regressions.csv). The earlier 1,024
+private-map differential remains the representative test for this loader rule;
+the two kernel bodies were not executed.
