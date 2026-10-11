@@ -1,0 +1,927 @@
+member,line_in_preview,record,key,value
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,rows,3
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,columns.length,3
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,columns[0],column_1
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,columns[1],column_2
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,columns[2],column_3
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,malformed_rows,0
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,header_recognized,false
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,preface.length,0
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,schema_known,false
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,schema_source,unknown
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,outcomes.length,0
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,small_rows.length,3
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,small_rows[0].length,3
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,small_rows[0][1],name
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,small_rows[1].length,3
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,small_rows[1][0],9
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_697465725f6469765f7536345f72656d
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,small_rows[1][2],0
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,small_rows[2].length,3
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,small_rows[2][0],14
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-division-recurrence-collapse-20261011/2-btf.csv.gz,0,json,small_rows[2][2],1
+proto-division-recurrence-collapse-20261011/2-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/2.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/2-disassembly.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/3-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/3.bc"", ""-o"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/3.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/3-codegen.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/3-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-division-recurrence-collapse-20261011/3-codegen.log.gz,1,field,mcpu,"v3"","
+proto-division-recurrence-collapse-20261011/3-codegen.log.gz,1,field,filetype,"obj"","
+proto-division-recurrence-collapse-20261011/3-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/3.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/3-stack.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/1-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/shape"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/driver.bc"", ""original"", ""static"", ""64"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/1.bc""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/1-shape.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/3-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/shape"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/driver.bc"", ""collapse"", ""global"", ""unrestricted"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/3.bc""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/3-shape.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/4-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/shape"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/driver.bc"", ""collapse"", ""global"", ""positive"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/4.bc""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/4-shape.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/0-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/0.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/0-stack.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,rows,3
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,columns.length,3
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,columns[0],column_1
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,columns[1],column_2
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,columns[2],column_3
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,malformed_rows,0
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,header_recognized,false
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,preface.length,0
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,schema_known,false
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,schema_source,unknown
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,outcomes.length,0
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,small_rows.length,3
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,small_rows[0].length,3
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,small_rows[0][1],name
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,small_rows[1].length,3
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,small_rows[1][0],9
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_697465725f6469765f7536345f72656d
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,small_rows[1][2],0
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,small_rows[2].length,3
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,small_rows[2][0],14
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-division-recurrence-collapse-20261011/5-btf.csv.gz,0,json,small_rows[2][2],1
+proto-division-recurrence-collapse-20261011/native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-static"", ""/workspaces/repository/experiments/proto/division-recurrence-collapse/native.cpp"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/native-original.o"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/native-collapse.o"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/native-bad.o"", ""-o"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/executor""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/native-build.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/native-build.log.gz,1,field,std,"c++17"","
+proto-division-recurrence-collapse-20261011/3-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/3.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/3-ir.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/3-ir.log.gz,92,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-division-recurrence-collapse-20261011/btf-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/memcmp-length-proof/btf.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/btf""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/btf-build.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/5-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/5.bc"", ""-o"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/5.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/5-codegen.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/5-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-division-recurrence-collapse-20261011/5-codegen.log.gz,1,field,mcpu,"v3"","
+proto-division-recurrence-collapse-20261011/5-codegen.log.gz,1,field,filetype,"obj"","
+proto-division-recurrence-collapse-20261011/native-bad-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/shape"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/unit.bc"", ""bad"", ""native"", ""unrestricted"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/native-bad.bc""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/native-bad-shape.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/4-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/4.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/4-disassembly.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/4-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/4.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/4-ir.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/4-ir.log.gz,99,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-division-recurrence-collapse-20261011/native-original-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/native-original.bc"", ""-o"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/native-original.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/native-original-codegen.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/native-original-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-division-recurrence-collapse-20261011/native-original-codegen.log.gz,1,field,filetype,"obj"","
+proto-division-recurrence-collapse-20261011/1-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/btf"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/1.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/1-btf.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/compiler.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,rows,3
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,columns.length,3
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,columns[0],column_1
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,columns[1],column_2
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,columns[2],column_3
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,malformed_rows,0
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,header_recognized,false
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,preface.length,0
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,schema_known,false
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,schema_source,unknown
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,outcomes.length,0
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,small_rows.length,3
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,small_rows[0].length,3
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,small_rows[0][1],name
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,small_rows[1].length,3
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,small_rows[1][0],9
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_697465725f6469765f7536345f72656d
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,small_rows[1][2],1
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,small_rows[2].length,3
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,small_rows[2][0],14
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-division-recurrence-collapse-20261011/0-btf.csv.gz,0,json,small_rows[2][2],1
+proto-division-recurrence-collapse-20261011/4-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/4.bc"", ""-o"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/4.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/4-codegen.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/4-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-division-recurrence-collapse-20261011/4-codegen.log.gz,1,field,mcpu,"v3"","
+proto-division-recurrence-collapse-20261011/4-codegen.log.gz,1,field,filetype,"obj"","
+proto-division-recurrence-collapse-20261011/5-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/shape"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/driver.bc"", ""collapse"", ""static"", ""positive"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/5.bc""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/5-shape.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/5-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/btf"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/5.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/5-btf.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/5-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/5.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/5-disassembly.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/1-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/1.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/1-stack.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/native-bad-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/native-bad.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/native-bad-disassembly.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/native-collapse-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/shape"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/unit.bc"", ""collapse"", ""native"", ""unrestricted"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/native-collapse.bc""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/native-collapse-shape.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/2-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/2.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/2-stack.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,.length,6
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[0].object,0
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[0].shape,original
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[0].linkage,global
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[0].caller,unrestricted
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[1].object,1
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[1].shape,original
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[1].linkage,static
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[1].caller,64
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[2].object,2
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[2].shape,original
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[2].linkage,static
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[2].caller,4096
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[3].object,3
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[3].shape,collapse
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[3].linkage,global
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[3].caller,unrestricted
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[4].object,4
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[4].shape,collapse
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[4].linkage,global
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[4].caller,positive
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[5].object,5
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[5].shape,collapse
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[5].linkage,static
+proto-division-recurrence-collapse-20261011/variants.json.gz,0,json,[5].caller,positive
+proto-division-recurrence-collapse-20261011/5-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/5.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/5-ir.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/5-ir.log.gz,99,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-division-recurrence-collapse-20261011/0-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/btf"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/0.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/0-btf.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/2-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/2.bc"", ""-o"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/2.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/2-codegen.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/2-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-division-recurrence-collapse-20261011/2-codegen.log.gz,1,field,mcpu,"v3"","
+proto-division-recurrence-collapse-20261011/2-codegen.log.gz,1,field,filetype,"obj"","
+proto-division-recurrence-collapse-20261011/native-qemu-command.json.gz,0,json,.length,16
+proto-division-recurrence-collapse-20261011/native-qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-division-recurrence-collapse-20261011/native-qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-division-recurrence-collapse-20261011/native-qemu-command.json.gz,0,json,[2],-cpu
+proto-division-recurrence-collapse-20261011/native-qemu-command.json.gz,0,json,[3],host
+proto-division-recurrence-collapse-20261011/native-qemu-command.json.gz,0,json,[4],-smp
+proto-division-recurrence-collapse-20261011/native-qemu-command.json.gz,0,json,[5],4
+proto-division-recurrence-collapse-20261011/native-qemu-command.json.gz,0,json,[6],-m
+proto-division-recurrence-collapse-20261011/native-qemu-command.json.gz,0,json,[7],4096
+proto-division-recurrence-collapse-20261011/native-qemu-command.json.gz,0,json,[8],-kernel
+proto-division-recurrence-collapse-20261011/native-qemu-command.json.gz,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-division-recurrence-collapse-20261011/native-qemu-command.json.gz,0,json,[10],-initrd
+proto-division-recurrence-collapse-20261011/native-qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/nativeguest/initramfs.gz
+proto-division-recurrence-collapse-20261011/native-qemu-command.json.gz,0,json,[12],-append
+proto-division-recurrence-collapse-20261011/native-qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-division-recurrence-collapse-20261011/native-qemu-command.json.gz,0,json,[14],-nographic
+proto-division-recurrence-collapse-20261011/native-qemu-command.json.gz,0,json,[15],-no-reboot
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,rows,3
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,columns.length,3
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,columns[0],column_1
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,columns[1],column_2
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,columns[2],column_3
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,malformed_rows,0
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,header_recognized,false
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,preface.length,0
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,schema_known,false
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,schema_source,unknown
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,outcomes.length,0
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,small_rows.length,3
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,small_rows[0].length,3
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,small_rows[0][1],name
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,small_rows[1].length,3
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,small_rows[1][0],9
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_697465725f6469765f7536345f72656d
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,small_rows[1][2],1
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,small_rows[2].length,3
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,small_rows[2][0],14
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-division-recurrence-collapse-20261011/3-btf.csv.gz,0,json,small_rows[2][2],1
+proto-division-recurrence-collapse-20261011/cache-record.json.gz,0,json,kind,function-compilation
+proto-division-recurrence-collapse-20261011/cache-record.json.gz,0,json,origin,/workspaces/repository/results/wk-20261010T222602Z
+proto-division-recurrence-collapse-20261011/cache-record.json.gz,0,json,outputs.object,16d02b5b5930ae2e5df853e506e7cc7ec777d26e349774a48c43a9335105e0a7
+proto-division-recurrence-collapse-20261011/cache-record.json.gz,0,json,outputs.unit,ed72ff5ff6f698870b7da55c698e8427c941828cfccf3df494a4a70149183c49
+proto-division-recurrence-collapse-20261011/cache-record.json.gz,0,json,row.admitted,false
+proto-division-recurrence-collapse-20261011/cache-record.json.gz,0,json,row.compiled,true
+proto-division-recurrence-collapse-20261011/cache-record.json.gz,0,json,row.compiler_message,
+proto-division-recurrence-collapse-20261011/cache-record.json.gz,0,json,row.compiler_stage,compiled
+proto-division-recurrence-collapse-20261011/cache-record.json.gz,0,json,row.function,iter_div_u64_rem
+proto-division-recurrence-collapse-20261011/cache-record.json.gz,0,json,row.id,15446
+proto-division-recurrence-collapse-20261011/cache-record.json.gz,0,json,row.input_ir_hash,57d46bed385305092f11ccc565bd6ed6b44db0549b2177c578416def9d5053e5
+proto-division-recurrence-collapse-20261011/cache-record.json.gz,0,json,row.instructions,8
+proto-division-recurrence-collapse-20261011/cache-record.json.gz,0,json,row.shared_state_external,true
+proto-division-recurrence-collapse-20261011/cache-record.json.gz,0,json,row.verification,pending
+proto-division-recurrence-collapse-20261011/qemu-version.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/qemu-version.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/qemu-version.log.gz,2,observation,text,QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+proto-division-recurrence-collapse-20261011/qemu-version.log.gz,3,observation,text,Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,admitted,false
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,blocking_callees.length,0
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,blocking_dependencies.length,0
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,closure_complete,false
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,compilation_cache_key,f0f43347ac3dd170dc6a6ee47943614bdb45596f763773cc2dd73531d754f071
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,compilation_cache_origin,/workspaces/repository/results/wk-20261010T222602Z
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,compilation_cached,true
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,compiled,true
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,compiler_message,
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,compiler_stage,compiled
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,errno,28
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,failed_subprogram,null
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,function,iter_div_u64_rem
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,global_functions,0
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,global_root_verified,false
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,id,15446
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,idiom_candidates.length,1
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,idiom_candidates[0],loop_no_static_bound
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,input_ir_hash,57d46bed385305092f11ccc565bd6ed6b44db0549b2177c578416def9d5053e5
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,instructions,8
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,load_instructions,18
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,load_verification,verifier_failure
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,load_verifier_class,verifier_limit
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,load_verifier_instruction,15
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,load_verifier_message,BPF program is too large. Processed 1000001 insn
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,own_body_admitted,false
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,own_body_verdict,not_checked
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,preparation_cache_key,ac964a83d3813229753db0dac1aa6dfd0c1e163303a4df1f2db8947ba634cfb0
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,preparation_cached,true
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,rc,-28
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,shared_state_external,true
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,stage,load
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,stock_verifier_attempted,true
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,subprogram_verdicts.length,0
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,unresolved_compiled_callees.length,0
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,unresolved_load_symbols.length,0
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,verdict_cache_key,afc467deb5660a0e840426517b2968c9c6ce1bb8f69ee3760ed08690617748c7
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,verdict_cache_measurement_limit,verifier log capacity (ENOSPC)
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,verdict_cache_origin.archive,74.tar.gz
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,verdict_cache_origin.load_id,15446
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,verdict_cache_origin.run,/workspaces/repository/results/wk-20261010T201109Z
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,verdict_cached,true
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,verification,not_checked
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,verifier_class,load_entry
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,verifier_instruction,null
+proto-division-recurrence-collapse-20261011/wk-row.json.gz,0,json,verifier_message,BPF program is too large. Processed 1000001 insn
+proto-division-recurrence-collapse-20261011/4-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/btf"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/4.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/4-btf.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/3-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/btf"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/3.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/3-btf.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/executor""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,392,observation,text,401515:	e8 86 17 02 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,410,observation,text,40154d:	e8 4e 17 02 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,2305,observation,text,402e85:	e8 56 1e 00 00       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,2357,observation,text,402f45:	e8 96 1d 00 00       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,4087,observation,text,0000000000404ce0 <__libc_assert_fail>:
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,4214,observation,text,404e7d:	e8 5e fe ff ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,4281,observation,text,404f60:	e8 7b fd ff ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,4348,observation,text,405058:	e8 83 fc ff ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,4756,observation,text,405660:	e8 3b d6 01 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,4804,observation,text,405731:	e8 6a d5 01 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,4986,observation,text,405a39:	e8 62 d2 01 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,5664,observation,text,406532:	e8 a9 e7 ff ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,6759,observation,text,40792e:	e8 6d b3 01 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,8801,observation,text,409c7b:	e8 20 90 01 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,8997,observation,text,409fbc:	e8 df 8c 01 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,11419,observation,text,40c3ca:	e8 d1 68 01 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,11433,observation,text,40c40d:	e8 ce 88 ff ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,11442,observation,text,40c43b:	e8 a0 88 ff ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,11849,observation,text,40ca9a:	e8 01 62 01 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,11958,observation,text,40cc69:	e8 32 60 01 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,12548,observation,text,40d57b:	e8 20 57 01 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,13364,observation,text,40e150:	e8 4b 4b 01 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,13482,observation,text,40e347:	e8 54 49 01 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,13910,observation,text,40e9e1:	e8 ba 42 01 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,14114,observation,text,40ed6b:	e8 30 3f 01 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,15771,observation,text,41041f:	e8 7c 28 01 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,15965,observation,text,41075f:	e8 3c 25 01 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,16207,observation,text,410b4f:	e8 4c 21 01 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,16430,observation,text,0000000000410e00 <_IO_default_pbackfail>:
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,16448,observation,text,410e31:	73 2d                	jae    410e60 <_IO_default_pbackfail+0x60>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,16450,observation,text,410e35:	74 69                	je     410ea0 <_IO_default_pbackfail+0xa0>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,16466,observation,text,410e62:	75 7c                	jne    410ee0 <_IO_default_pbackfail+0xe0>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,16469,observation,text,410e6b:	0f 84 e7 00 00 00    	je     410f58 <_IO_default_pbackfail+0x158>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,16479,observation,text,410e96:	eb 9f                	jmp    410e37 <_IO_default_pbackfail+0x37>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,16484,observation,text,410ea7:	0f 84 d3 00 00 00    	je     410f80 <_IO_default_pbackfail+0x180>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,16486,observation,text,410eb2:	0f 84 a0 00 00 00    	je     410f58 <_IO_default_pbackfail+0x158>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,16491,observation,text,410ec5:	0f 85 c2 00 00 00    	jne    410f8d <_IO_default_pbackfail+0x18d>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,16496,observation,text,410eda:	eb 9c                	jmp    410e78 <_IO_default_pbackfail+0x78>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,16507,observation,text,410f01:	0f 84 86 00 00 00    	je     410f8d <_IO_default_pbackfail+0x18d>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,16528,observation,text,410f4f:	e9 e3 fe ff ff       	jmp    410e37 <_IO_default_pbackfail+0x37>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,16533,observation,text,410f65:	74 26                	je     410f8d <_IO_default_pbackfail+0x18d>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,16538,observation,text,410f78:	e9 fb fe ff ff       	jmp    410e78 <_IO_default_pbackfail+0x78>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,16542,observation,text,410f88:	e9 b6 fe ff ff       	jmp    410e43 <_IO_default_pbackfail+0x43>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,16544,observation,text,410f92:	e9 b0 fe ff ff       	jmp    410e47 <_IO_default_pbackfail+0x47>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,16820,observation,text,411310:	e8 cb 39 ff ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,17349,observation,text,0000000000411a30 <_IO_str_pbackfail>:
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,17352,observation,text,411a37:	74 05                	je     411a3e <_IO_str_pbackfail+0xe>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,17354,observation,text,411a3c:	75 0a                	jne    411a48 <_IO_str_pbackfail+0x18>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,17355,observation,text,411a3e:	e9 bd f3 ff ff       	jmp    410e00 <_IO_default_pbackfail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,17892,observation,text,4120fe:	e8 dd 2b ff ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,17986,observation,text,412262:	e8 79 2a ff ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,18030,observation,text,412306:	e8 d5 29 ff ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,18376,observation,text,41292d:	e8 6e 03 01 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,18404,observation,text,"41298a:	80 3d 28 1f 0a 00 00 	cmpb   $0x0,0xa1f28(%rip)        # 4b48b9 <__always_fail_morecore>"
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,18423,observation,text,"4129c0:	80 3d f2 1e 0a 00 00 	cmpb   $0x0,0xa1ef2(%rip)        # 4b48b9 <__always_fail_morecore>"
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,18428,observation,text,"4129d4:	80 3d de 1e 0a 00 00 	cmpb   $0x0,0xa1ede(%rip)        # 4b48b9 <__always_fail_morecore>"
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,18865,observation,text,413067:	e8 74 1c ff ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,18870,observation,text,413086:	e8 55 1c ff ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,18875,observation,text,4130a5:	e8 36 1c ff ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,18880,observation,text,4130c4:	e8 17 1c ff ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,18885,observation,text,4130e3:	e8 f8 1b ff ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,18904,observation,text,41312d:	e8 6e fb 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,18909,observation,text,41314c:	e8 8f 1b ff ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,19039,observation,text,"41337b:	c6 05 37 15 0a 00 01 	movb   $0x1,0xa1537(%rip)        # 4b48b9 <__always_fail_morecore>"
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,19041,observation,text,413384:	e8 17 f9 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,19800,observation,text,413f0b:	e8 d0 0d ff ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,20091,observation,text,41439e:	e8 3d 09 ff ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,20946,observation,text,415174:	e8 67 fb fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,21053,observation,text,415336:	e8 65 d9 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,21106,observation,text,415415:	e8 c6 f8 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,21253,observation,text,415674:	e8 67 f6 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,21258,observation,text,415693:	e8 48 f6 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,21278,observation,text,"4156ee:	80 3d c4 f1 09 00 00 	cmpb   $0x0,0x9f1c4(%rip)        # 4b48b9 <__always_fail_morecore>"
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,21384,observation,text,"4158b3:	80 3d ff ef 09 00 00 	cmpb   $0x0,0x9efff(%rip)        # 4b48b9 <__always_fail_morecore>"
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,21435,observation,text,"415990:	80 3d 22 ef 09 00 00 	cmpb   $0x0,0x9ef22(%rip)        # 4b48b9 <__always_fail_morecore>"
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,21466,observation,text,415a22:	e8 b9 f2 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,21467,observation,text,"415a27:	80 3d 8b ee 09 00 00 	cmpb   $0x0,0x9ee8b(%rip)        # 4b48b9 <__always_fail_morecore>"
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,21481,observation,text,415a6f:	e8 6c f2 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,21507,observation,text,415ae3:	e8 f8 f1 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,21512,observation,text,415b02:	e8 d9 f1 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,21525,observation,text,415b4d:	e8 8e f1 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,21834,observation,text,415ff8:	e8 e3 ec fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,21839,observation,text,416017:	e8 c4 ec fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,22020,observation,text,4162b3:	e8 28 ea fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,22026,observation,text,"4162c4:	80 3d ee e5 09 00 00 	cmpb   $0x0,0x9e5ee(%rip)        # 4b48b9 <__always_fail_morecore>"
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,22307,observation,text,4166db:	e8 00 e6 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,22355,observation,text,41678e:	e8 4d e5 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,22534,observation,text,416a4a:	e8 91 e2 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,22621,observation,text,416b9b:	e8 40 e1 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,22845,observation,text,416efb:	e8 e0 dd fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,22969,observation,text,4170c2:	e8 19 dc fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,23029,observation,text,4171c5:	e8 16 db fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,23195,observation,text,417481:	e8 5a d8 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,23200,observation,text,4174a0:	e8 3b d8 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,23551,observation,text,4179bf:	e8 1c d3 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,23556,observation,text,4179de:	e8 fd d2 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,23722,observation,text,417c5e:	e8 7d d0 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,23727,observation,text,417c7d:	e8 5e d0 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,23842,observation,text,417e12:	e8 89 ae 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,23877,observation,text,417e89:	e8 12 ae 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,24012,observation,text,4180da:	e8 c1 ab 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,25045,observation,text,418f93:	e8 08 9d 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,25302,observation,text,41932b:	e8 70 99 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,26207,observation,text,41a267:	0f 82 33 87 00 00    	jb     4229a0 <__chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,26220,observation,text,41a287:	0f 82 13 87 00 00    	jb     4229a0 <__chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,27000,observation,text,41b247:	0f 82 53 77 00 00    	jb     4229a0 <__chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,27017,observation,text,41b277:	0f 82 23 77 00 00    	jb     4229a0 <__chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,29128,observation,text,41d407:	0f 82 93 55 00 00    	jb     4229a0 <__chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,29402,observation,text,41d8b7:	0f 82 e3 50 00 00    	jb     4229a0 <__chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,32058,observation,text,41fe57:	e8 84 4e fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,32072,observation,text,41fe9d:	e8 fe 2d 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,32073,observation,text,41fea2:	e8 f9 2a 00 00       	call   4229a0 <__chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,32182,observation,text,42001b:	e8 c0 4c fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,32197,observation,text,42006c:	e8 2f 2c 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,32239,observation,text,4200f4:	e8 a7 2b 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,32444,observation,text,4203f7:	e8 a4 28 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,32588,observation,text,4205d3:	e8 c8 26 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,32777,observation,text,4208cd:	e8 ce 23 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,32782,observation,text,4208ec:	e8 ef 43 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,32787,observation,text,42090b:	e8 d0 43 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,32792,observation,text,42092a:	e8 b1 43 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,32797,observation,text,420949:	e8 92 43 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,33141,observation,text,420ec4:	e8 17 3e fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,33142,observation,text,420ec9:	e8 d2 1d 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,33385,observation,text,42126f:	e8 dc be 02 00       	call   44d150 <__libc_dynarray_at_failure>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,33414,observation,text,4212e3:	e8 68 be 02 00       	call   44d150 <__libc_dynarray_at_failure>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,33728,observation,text,421743:	e8 58 15 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,33885,observation,text,42195b:	e8 40 13 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,33925,observation,text,4219db:	e8 c0 12 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,33971,observation,text,421a73:	e8 28 12 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,34035,observation,text,421b4f:	e8 8c 31 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,34172,observation,text,421d4c:	e8 8f 2f fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,34173,observation,text,421d51:	e8 4a 0f 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,34209,observation,text,421dcd:	e8 ce 0e 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,34355,observation,text,422000:	e8 db 2c fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,34356,observation,text,422005:	e8 96 0c 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,34447,observation,text,422114:	e8 87 0b 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,34494,observation,text,4221a4:	e8 f7 0a 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,34677,observation,text,4223ed:	e8 ae 08 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,34720,observation,text,422485:	e8 16 08 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,34770,observation,text,422520:	e8 7b 07 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,34847,observation,text,42260c:	e8 8f 06 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,34918,observation,text,4226f7:	e8 a4 05 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,35092,observation,text,422995:	e8 06 03 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,35095,observation,text,00000000004229a0 <__chk_fail>:
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,35100,observation,text,4229af:	e8 0c 00 00 00       	call   4229c0 <__fortify_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,35105,observation,text,00000000004229c0 <__fortify_fail>:
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,35159,observation,text,422a97:	e8 04 02 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,35302,observation,text,422c9b:	e8 00 00 00 00       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,35304,observation,text,0000000000422ca0 <__stack_chk_fail>:
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,35309,observation,text,422caf:	e8 0c fd ff ff       	call   4229c0 <__fortify_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,35317,observation,text,422cc7:	0f 82 d3 fc ff ff    	jb     4229a0 <__chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,35326,observation,text,422ce7:	0f 82 b3 fc ff ff    	jb     4229a0 <__chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,35335,observation,text,422d07:	0f 82 93 fc ff ff    	jb     4229a0 <__chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,36590,observation,text,42403b:	e8 a0 0c fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,36874,observation,text,4243f8:	e8 e3 08 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,37400,observation,text,424bf6:	e8 e5 00 fe ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,37908,observation,text,42544e:	e8 8d f8 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,38411,observation,text,425c90:	e8 4b f0 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,38538,observation,text,425f07:	e8 d4 ed fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,38810,observation,text,42640e:	e8 cd e8 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,38815,observation,text,42642d:	e8 ae e8 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,38820,observation,text,42644c:	e8 8f e8 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,38825,observation,text,42646b:	e8 70 e8 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,39575,observation,text,42718a:	e8 51 db fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,39583,observation,text,4271b7:	e8 24 db fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,40341,observation,text,427cc0:	e8 1b d0 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,40563,observation,text,428023:	e8 b8 cc fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,40750,observation,text,42832a:	e8 b1 c9 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,40755,observation,text,428349:	e8 92 c9 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,40766,observation,text,428380:	e8 5b c9 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,40771,observation,text,42839f:	e8 3c c9 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,41050,observation,text,42883e:	e8 9d c4 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,41196,observation,text,428a35:	e8 a6 c2 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,41222,observation,text,428aaf:	e8 2c c2 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,41488,observation,text,428e9a:	e8 41 be fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,41502,observation,text,428ede:	e8 fd bd fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,41507,observation,text,428efd:	e8 de bd fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,41512,observation,text,428f1c:	e8 bf bd fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,41517,observation,text,428f3b:	e8 a0 bd fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,41650,observation,text,42914f:	e8 8c bb fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,41680,observation,text,4291c1:	e8 1a bb fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,41685,observation,text,4291e0:	e8 fb ba fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,41690,observation,text,4291ff:	e8 dc ba fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,41695,observation,text,42921e:	e8 bd ba fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,41852,observation,text,429414:	e8 c7 b8 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,43204,observation,text,42a774:	e8 67 a5 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,43590,observation,text,42ad57:	e8 84 9f fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,44231,observation,text,42b7b4:	e8 27 95 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,44236,observation,text,42b7d3:	e8 08 95 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,44241,observation,text,42b7f2:	e8 e9 94 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,44246,observation,text,42b811:	e8 ca 94 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,44793,observation,text,42c209:	e8 d2 8a fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,44939,observation,text,42c41c:	e8 7f 68 ff ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,45064,observation,text,42c59e:	e8 3d 87 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,46145,observation,text,42d639:	e8 62 56 ff ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,46266,observation,text,42d7bd:	e8 de 54 ff ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,46443,observation,text,42da56:	e8 45 52 ff ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,46915,observation,text,42e123:	e8 b8 6b fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,46923,observation,text,42e152:	e8 89 6b fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,46924,observation,text,42e157:	e8 44 4b ff ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,46929,observation,text,42e176:	e8 65 6b fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,47279,observation,text,42e66f:	e8 2c 46 ff ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,47549,observation,text,42ea2b:	e8 70 42 ff ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,47755,observation,text,42ed9c:	e8 ff 3e ff ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,47853,observation,text,42ef3d:	e8 9e 5d fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,48177,observation,text,42f41b:	e8 c0 58 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,48264,observation,text,42f567:	e8 74 57 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,48269,observation,text,42f586:	e8 55 57 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,48270,observation,text,42f58b:	e8 10 37 ff ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,48284,observation,text,42f5d2:	e8 09 57 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,48289,observation,text,42f5f1:	e8 ea 56 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,48661,observation,text,42fb8a:	e8 51 51 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,48671,observation,text,42fbb6:	e8 25 51 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,48766,observation,text,42fd24:	e8 b7 4f fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,48771,observation,text,42fd43:	e8 98 4f fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,48772,observation,text,42fd48:	e8 53 2f ff ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,48777,observation,text,42fd67:	e8 74 4f fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,49112,observation,text,430257:	e8 84 4a fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,49120,observation,text,43027f:	e8 5c 4a fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,49128,observation,text,4302a8:	e8 33 4a fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,49179,observation,text,430356:	e8 45 29 ff ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,49184,observation,text,430375:	e8 66 49 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,49189,observation,text,430394:	e8 47 49 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,49557,observation,text,43091d:	e8 be 43 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,49587,observation,text,430998:	e8 43 43 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,49662,observation,text,430aac:	e8 ef 21 ff ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,49667,observation,text,430acb:	e8 10 42 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,49672,observation,text,430aea:	e8 f1 41 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,49677,observation,text,430b09:	e8 d2 41 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,49691,observation,text,430b50:	e8 8b 41 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,49926,observation,text,430ee4:	e8 f7 3d fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,50004,observation,text,431018:	e8 c3 3c fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,50016,observation,text,431055:	e8 86 3c fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,50017,observation,text,43105a:	e8 41 1c ff ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,50495,observation,text,431814:	e8 c7 34 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,50742,observation,text,431c43:	e8 98 30 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,50749,observation,text,431c6a:	e8 71 30 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,50754,observation,text,431c89:	e8 52 30 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,50765,observation,text,431cc3:	e8 18 30 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,50775,observation,text,431cfa:	e8 e1 2f fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,50776,observation,text,431cff:	e8 9c 0f ff ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,50794,observation,text,431d57:	e8 84 2f fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,50799,observation,text,431d76:	e8 65 2f fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,50804,observation,text,431d95:	e8 46 2f fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,50809,observation,text,431db4:	e8 27 2f fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,50814,observation,text,431dd3:	e8 08 2f fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,51222,observation,text,432429:	e8 b2 28 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,51274,observation,text,432515:	e8 c6 27 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,51660,observation,text,432b3e:	e8 9d 21 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,51665,observation,text,432b5d:	e8 7e 21 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,51670,observation,text,432b7c:	e8 5f 21 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,51679,observation,text,432bad:	e8 2e 21 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,51684,observation,text,432bcc:	e8 0f 21 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,51692,observation,text,432bfa:	e8 e1 20 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,51703,observation,text,432c37:	e8 a4 20 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,51708,observation,text,432c56:	e8 85 20 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,51713,observation,text,432c75:	e8 66 20 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,51714,observation,text,432c7a:	e8 21 00 ff ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,52242,observation,text,433488:	e8 53 18 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,52345,observation,text,433646:	e8 95 16 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,52608,observation,text,433a56:	e8 85 12 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,52674,observation,text,433b63:	e8 78 11 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,52701,observation,text,433bd4:	e8 07 11 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,52706,observation,text,433bf3:	e8 e8 10 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,52722,observation,text,433c3f:	e8 9c 10 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,52750,observation,text,433cae:	e8 ed ef fe ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,53155,observation,text,43430b:	e8 d0 09 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,53239,observation,text,434468:	e8 73 08 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,53280,observation,text,434522:	e8 b9 07 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,53285,observation,text,434541:	e8 9a 07 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,53290,observation,text,434560:	e8 7b 07 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,53291,observation,text,434565:	e8 36 e7 fe ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,53296,observation,text,434584:	e8 57 07 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,53301,observation,text,4345a3:	e8 38 07 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,53306,observation,text,4345c2:	e8 19 07 fd ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,53802,observation,text,434dee:	e8 ed fe fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,53963,observation,text,4350a1:	e8 3a fc fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,54037,observation,text,4351e5:	e8 b6 da fe ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,54042,observation,text,435204:	e8 d7 fa fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,54047,observation,text,435223:	e8 b8 fa fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,54052,observation,text,435242:	e8 99 fa fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,54057,observation,text,435261:	e8 7a fa fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,54062,observation,text,435280:	e8 5b fa fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,54067,observation,text,43529f:	e8 3c fa fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,54119,observation,text,435371:	e8 6a f9 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,54124,observation,text,435390:	e8 4b f9 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,54129,observation,text,4353af:	e8 2c f9 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,54522,observation,text,4359c2:	e8 19 f3 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,54613,observation,text,435b2a:	e8 b1 f1 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,54648,observation,text,435bc2:	e8 19 f1 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,54658,observation,text,435bf4:	e8 e7 f0 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,54663,observation,text,435c13:	e8 c8 f0 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,54668,observation,text,435c32:	e8 a9 f0 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,54669,observation,text,435c37:	e8 64 d0 fe ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,54674,observation,text,435c56:	e8 85 f0 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,54679,observation,text,435c75:	e8 66 f0 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,55176,observation,text,4364a4:	e8 37 e8 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,55335,observation,text,436746:	e8 95 e5 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,55410,observation,text,43688b:	e8 10 c4 fe ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,55415,observation,text,4368aa:	e8 31 e4 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,55420,observation,text,4368c9:	e8 12 e4 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,55425,observation,text,4368e8:	e8 f3 e3 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,55430,observation,text,436907:	e8 d4 e3 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,55435,observation,text,436926:	e8 b5 e3 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,55440,observation,text,436945:	e8 96 e3 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,55492,observation,text,436a17:	e8 c4 e2 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,55497,observation,text,436a36:	e8 a5 e2 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,55502,observation,text,436a55:	e8 86 e2 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,55801,observation,text,436ee3:	e8 b8 bd fe ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,55981,observation,text,437123:	e8 78 bb fe ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,56116,observation,text,43733f:	e8 5c b9 fe ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,56170,observation,text,4373e4:	e8 b7 b8 fe ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,56481,observation,text,4378bb:	e8 e0 b3 fe ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,56585,observation,text,437a02:	e8 d9 d2 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,56712,observation,text,437bef:	e8 ec d0 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,57510,observation,text,43894c:	e8 4f a3 fe ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,58649,observation,text,439b59:	e8 42 91 fe ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,59151,observation,text,43a41f:	e8 7c 88 fe ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,59392,observation,text,43a771:	e8 2a 85 fe ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,60728,observation,text,43bdf6:	e8 a5 6e fe ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,61779,observation,text,43d1c1:	e8 da 5a fe ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,64527,observation,text,43fc6c:	e8 2f 30 fe ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,64609,observation,text,43fd7e:	e8 1d 2f fe ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,64971,observation,text,440224:	e8 77 2a fe ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,65578,observation,text,440bac:	e8 ef 20 fe ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,67181,observation,text,4422a6:	e8 35 2a fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,67258,observation,text,4423a1:	e8 3a 29 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,67300,observation,text,44241b:	e8 c0 28 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,67349,observation,text,4424bd:	e8 1e 28 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,67494,observation,text,4426b0:	e8 2b 26 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,67623,observation,text,442890:	e8 4b 24 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,67674,observation,text,442934:	e8 a7 23 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,69314,observation,text,44446d:	e8 6e 08 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,69645,observation,text,444a6e:	e8 6d 02 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,69650,observation,text,444a8d:	e8 4e 02 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,69655,observation,text,444aac:	e8 2f 02 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,69660,observation,text,444acb:	e8 10 02 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,69661,observation,text,444ad0:	e8 cb e1 fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,69666,observation,text,444aef:	e8 ec 01 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,69691,observation,text,444b63:	e8 78 01 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,69696,observation,text,444b82:	e8 59 01 fc ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,69910,observation,text,444ec1:	e8 da dd fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,70068,observation,text,4450ea:	e8 b1 db fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,70120,observation,text,445198:	e8 03 db fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,71000,observation,text,446059:	e8 42 cc fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,71005,observation,text,446078:	e8 63 ec fb ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,71141,observation,text,44623f:	e8 5c ca fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,71239,observation,text,4463a9:	e8 f2 c8 fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,71754,observation,text,446a9a:	e8 01 c2 fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,71791,observation,text,446b0e:	e8 cd e1 fb ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,71826,observation,text,446b7b:	e8 60 e1 fb ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,72054,observation,text,446e92:	e8 09 be fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,72660,observation,text,0000000000447770 <_IO_wdefault_pbackfail>:
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,72679,observation,text,4477a8:	73 26                	jae    4477d0 <_IO_wdefault_pbackfail+0x60>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,72681,observation,text,4477ac:	74 6a                	je     447818 <_IO_wdefault_pbackfail+0xa8>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,72696,observation,text,4477d2:	0f 85 88 00 00 00    	jne    447860 <_IO_wdefault_pbackfail+0xf0>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,72699,observation,text,4477df:	0f 84 f3 00 00 00    	je     4478d8 <_IO_wdefault_pbackfail+0x168>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,72711,observation,text,447813:	eb 99                	jmp    4477ae <_IO_wdefault_pbackfail+0x3e>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,72716,observation,text,447823:	0f 84 df 00 00 00    	je     447908 <_IO_wdefault_pbackfail+0x198>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,72718,observation,text,44782e:	0f 84 a4 00 00 00    	je     4478d8 <_IO_wdefault_pbackfail+0x168>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,72723,observation,text,447841:	0f 85 d1 00 00 00    	jne    447918 <_IO_wdefault_pbackfail+0x1a8>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,72729,observation,text,44785d:	eb 8d                	jmp    4477ec <_IO_wdefault_pbackfail+0x7c>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,72741,observation,text,447885:	0f 84 8d 00 00 00    	je     447918 <_IO_wdefault_pbackfail+0x1a8>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,72758,observation,text,4478cf:	e9 da fe ff ff       	jmp    4477ae <_IO_wdefault_pbackfail+0x3e>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,72763,observation,text,4478e5:	74 31                	je     447918 <_IO_wdefault_pbackfail+0x1a8>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,72770,observation,text,447900:	e9 e7 fe ff ff       	jmp    4477ec <_IO_wdefault_pbackfail+0x7c>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,72774,observation,text,447910:	e9 a6 fe ff ff       	jmp    4477bb <_IO_wdefault_pbackfail+0x4b>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,72777,observation,text,44791d:	e9 9c fe ff ff       	jmp    4477be <_IO_wdefault_pbackfail+0x4e>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,74020,observation,text,4489d9:	e8 c2 a2 fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,74149,observation,text,448baa:	e8 f1 a0 fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,74555,observation,text,449238:	e8 a3 ba fb ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,74556,observation,text,44923d:	e8 5e 9a fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,74651,observation,text,4493a8:	e8 f3 98 fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,75501,observation,text,44a13a:	e8 61 8b fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,75752,observation,text,44a4c9:	e8 d2 87 fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,75757,observation,text,44a4e8:	e8 f3 a7 fb ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,75762,observation,text,44a507:	e8 d4 a7 fb ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,75831,observation,text,44a5d7:	e8 c4 86 fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,75900,observation,text,44a6a7:	e8 f4 85 fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,75984,observation,text,44a7b8:	e8 e3 84 fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,76086,observation,text,44a91f:	e8 7c 83 fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,76138,observation,text,44a9e7:	e8 b4 82 fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,76395,observation,text,44ad1d:	e8 7e 7f fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,76492,observation,text,44ae6d:	e8 2e 7e fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,76594,observation,text,44afd5:	e8 c6 7c fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,76648,observation,text,44b081:	e8 1a 7c fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,76963,observation,text,44b551:	e8 8a 97 fb ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,77059,observation,text,44b70d:	e8 8e 75 fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,77064,observation,text,44b72c:	e8 af 95 fb ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,77069,observation,text,44b74b:	e8 90 95 fb ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,77074,observation,text,44b76a:	e8 71 95 fb ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,77195,observation,text,44b91b:	e8 c0 93 fb ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,77202,observation,text,44b944:	e8 97 93 fb ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,77279,observation,text,44ba40:	e8 9b 92 fb ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,77284,observation,text,44ba5f:	e8 7c 92 fb ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,77653,observation,text,44bfe4:	e8 f7 8c fb ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,77732,observation,text,44c0f9:	e8 e2 8b fb ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,77820,observation,text,44c237:	e8 64 6a fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,78570,observation,text,44cc0a:	e8 91 60 fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,78813,observation,text,44cfcd:	e8 0e 7d fb ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,78814,observation,text,44cfd2:	e8 c9 5c fd ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,78819,observation,text,44cff1:	e8 ea 7c fb ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,78913,observation,text,000000000044d150 <__libc_dynarray_at_failure>:
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,97008,observation,text,45f178:	e8 23 3b fc ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,98684,observation,text,4608e2:	e8 b9 23 fc ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,98757,observation,text,460a02:	e8 99 22 fc ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,99596,observation,text,461714:	e8 c7 35 fa ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,99597,observation,text,461719:	e8 82 15 fc ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,99620,observation,text,46175d:	e8 3e 15 fc ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,99703,observation,text,461893:	e8 08 14 fc ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,99758,observation,text,46194b:	e8 50 13 fc ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,99829,observation,text,461a43:	e8 58 12 fc ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,100904,observation,text,4628ce:	e8 cd 03 fc ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,101243,observation,text,462d47:	e8 54 ff fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,101249,observation,text,462d57:	0f 82 43 fc fb ff    	jb     4229a0 <__chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,102051,observation,text,4638d7:	e8 04 14 fa ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,103399,observation,text,464eb6:	e8 25 fe f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,106149,observation,text,467c8c:	e8 4f d0 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,106634,observation,text,4683d3:	e8 c8 a8 fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,106937,observation,text,4687cd:	e8 ce a4 fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,106995,observation,text,46888c:	e8 0f a4 fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,107053,observation,text,46894c:	e8 4f a3 fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,107162,observation,text,468ac4:	e8 d7 a1 fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,107201,observation,text,468b4c:	e8 4f a1 fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,107686,observation,text,4692ae:	e8 ed 99 fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,107827,observation,text,469488:	e8 53 b8 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,107832,observation,text,4694a7:	e8 34 b8 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,108167,observation,text,469900:	e8 9b 93 fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,108735,observation,text,46a1a4:	e8 f7 8a fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,108740,observation,text,46a1c3:	e8 18 ab f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,109197,observation,text,46a8d8:	e8 03 a4 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,109198,observation,text,46a8dd:	e8 be 83 fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,109272,observation,text,46a9e7:	e8 f4 a2 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,109838,observation,text,46b38c:	e8 4f 99 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,110077,observation,text,46b74f:	e8 4c 75 fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,110311,observation,text,46bad3:	e8 c8 71 fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,111178,observation,text,46c714:	e8 87 65 fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,112218,observation,text,46d5b7:	e8 e4 56 fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,112699,observation,text,46dc03:	e8 d8 70 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,112704,observation,text,46dc22:	e8 b9 70 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,112709,observation,text,46dc41:	e8 9a 70 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,112714,observation,text,46dc60:	e8 7b 70 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,112758,observation,text,46dcfe:	e8 dd 6f f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,112763,observation,text,46dd1d:	e8 be 6f f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,112768,observation,text,46dd3c:	e8 9f 6f f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,112773,observation,text,46dd5b:	e8 80 6f f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,112835,observation,text,46de32:	e8 a9 6e f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,112840,observation,text,46de51:	e8 8a 6e f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,112845,observation,text,46de70:	e8 6b 6e f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,112850,observation,text,46de8f:	e8 4c 6e f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,112917,observation,text,46df8d:	e8 0e 4a fb ff       	call   4229a0 <__chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,112925,observation,text,46dfb5:	e8 26 6d f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,113002,observation,text,46e0bd:	e8 1e 6c f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,113283,observation,text,46e460:	e8 3b 48 fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,113369,observation,text,46e598:	e8 03 47 fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,114081,observation,text,46ef38:	e8 63 3d fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,114288,observation,text,46f223:	e8 78 3a fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,114523,observation,text,46f560:	e8 3b 37 fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,115768,observation,text,4705fa:	e8 a1 26 fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,115922,observation,text,4707fa:	e8 a1 24 fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,116009,observation,text,47093b:	e8 60 23 fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,116149,observation,text,470b75:	e8 66 41 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,116361,observation,text,470f1d:	e8 7e 1d fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,116370,observation,text,470f4b:	e8 90 3d f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,116379,observation,text,470f79:	e8 62 3d f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,116436,observation,text,471028:	e8 73 1c fb ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,116509,observation,text,47112a:	e8 b1 3b f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,116656,observation,text,471367:	e8 74 39 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,116687,observation,text,4713e0:	e8 fb 38 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,117295,observation,text,471e04:	e8 d7 2e f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,117316,observation,text,471e5c:	e8 7f 2e f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,117330,observation,text,471ea6:	e8 35 2e f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,117335,observation,text,471ec5:	e8 16 2e f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,117341,observation,text,471eea:	e8 f1 2d f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,117349,observation,text,471f17:	e8 c4 2d f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,117360,observation,text,471f53:	e8 88 2d f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,117907,observation,text,4727b6:	e8 25 25 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,118437,observation,text,472fbe:	e8 1d 1d f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,118442,observation,text,472fdd:	e8 fe 1c f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,118451,observation,text,47300a:	e8 d1 1c f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,118456,observation,text,473029:	e8 b2 1c f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,118461,observation,text,473048:	e8 93 1c f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,118657,observation,text,4732e7:	e8 f4 19 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,118662,observation,text,473306:	e8 d5 19 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,118749,observation,text,0000000000473430 <add_to_global_resize_failure.isra.0>:
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,118865,observation,text,4735b3:	e8 78 fe ff ff       	call   473430 <add_to_global_resize_failure.isra.0>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,118915,observation,text,473651:	e8 8a 16 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,119032,observation,text,473825:	e8 b6 14 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,119550,observation,text,474024:	e8 b7 0c f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,119698,observation,text,4742aa:	e8 31 0a f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,119770,observation,text,4743ed:	e8 ee 08 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,119781,observation,text,474426:	e8 b5 08 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,119912,observation,text,4745ff:	e8 dc 06 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,120328,observation,text,474be3:	e8 f8 00 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,120339,observation,text,474c17:	e8 c4 00 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,120344,observation,text,474c36:	e8 a5 00 f9 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,120552,observation,text,474f8a:	e8 51 fd f8 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,121020,observation,text,47572e:	e8 ad f5 f8 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,121184,observation,text,475971:	e8 6a f3 f8 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,121473,observation,text,475d4a:	e8 51 cf fa ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,121599,observation,text,475f28:	e8 73 cd fa ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,121720,observation,text,4760d9:	e8 c2 cb fa ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,121787,observation,text,4761bb:	e8 e0 ca fa ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,121817,observation,text,47621b:	e8 80 ca fa ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,121885,observation,text,476303:	e8 98 c9 fa ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,121916,observation,text,476367:	e8 34 c9 fa ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,121972,observation,text,476417:	e8 84 c8 fa ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,122011,observation,text,476499:	e8 02 c8 fa ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,122069,observation,text,47654b:	e8 50 c7 fa ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,122108,observation,text,4765cd:	e8 ce c6 fa ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,122113,observation,text,00000000004765e0 <__libc_dlerror_result_free>:
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,122122,observation,text,4765fb:	74 23                	je     476620 <__libc_dlerror_result_free+0x40>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,122124,observation,text,476601:	74 15                	je     476618 <__libc_dlerror_result_free+0x38>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,122127,observation,text,476609:	74 3d                	je     476648 <__libc_dlerror_result_free+0x68>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,122129,observation,text,47660d:	74 21                	je     476630 <__libc_dlerror_result_free+0x50>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,122143,observation,text,476642:	eb d4                	jmp    476618 <__libc_dlerror_result_free+0x38>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,122149,observation,text,47665a:	eb bc                	jmp    476618 <__libc_dlerror_result_free+0x38>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,122237,observation,text,4767a1:	e8 fa c4 fa ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,122276,observation,text,47682e:	e8 ad e4 f8 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,123168,observation,text,477758:	e8 83 d5 f8 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,123282,observation,text,477947:	e8 94 d3 f8 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,123333,observation,text,477a36:	e8 a5 d2 f8 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,123343,observation,text,477a68:	e8 73 d2 f8 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,123572,observation,text,477da9:	e8 32 cf f8 ff       	call   404ce0 <__libc_assert_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,124311,observation,text,478877:	e8 24 a4 fa ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,124471,observation,text,478ab1:	e8 ea a1 fa ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/executor-disassembly.log.gz,124515,observation,text,478b70:	e8 2b a1 fa ff       	call   422ca0 <__stack_chk_fail>
+proto-division-recurrence-collapse-20261011/1-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/1-ir.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/1-ir.log.gz,92,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-division-recurrence-collapse-20261011/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/division-recurrence-collapse/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/shape""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/shape-build.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/shape-build.log.gz,1,field,std,"c++17"","
+proto-division-recurrence-collapse-20261011/shape-build.log.gz,1,field,std,"c++17"","
+proto-division-recurrence-collapse-20261011/load-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/memcmp-length-proof/load.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/loader""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/load-build.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/2-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/btf"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/2.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/2-btf.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/native-collapse-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/native-collapse.bc"", ""-o"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/native-collapse.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/native-collapse-codegen.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/native-collapse-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-division-recurrence-collapse-20261011/native-collapse-codegen.log.gz,1,field,filetype,"obj"","
+proto-division-recurrence-collapse-20261011/2-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/shape"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/driver.bc"", ""original"", ""static"", ""4096"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/2.bc""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/2-shape.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/3-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/3.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/3-disassembly.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/0-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/0.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/0-disassembly.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/native-collapse-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/native-collapse.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/native-collapse-disassembly.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/4-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/4.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/4-stack.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/driver"", ""--input"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/unit.bc"", ""--entry"", ""iter_div_u64_rem"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/driver.bc""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/driver.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,rows,3
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,columns.length,3
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,columns[0],column_1
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,columns[1],column_2
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,columns[2],column_3
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,malformed_rows,0
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,header_recognized,false
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,preface.length,0
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,schema_known,false
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,schema_source,unknown
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,outcomes.length,0
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,small_rows.length,3
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,small_rows[0].length,3
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,small_rows[0][1],name
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,small_rows[1].length,3
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,small_rows[1][0],9
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_697465725f6469765f7536345f72656d
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,small_rows[1][2],0
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,small_rows[2].length,3
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,small_rows[2][0],14
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-division-recurrence-collapse-20261011/1-btf.csv.gz,0,json,small_rows[2][2],1
+proto-division-recurrence-collapse-20261011/native-original-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/shape"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/unit.bc"", ""original"", ""native"", ""unrestricted"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/native-original.bc""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/native-original-shape.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/1-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/1.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/1-disassembly.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/5-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/5.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/5-stack.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,rows,3
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,columns.length,3
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,columns[0],column_1
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,columns[1],column_2
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,columns[2],column_3
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,malformed_rows,0
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,header_recognized,false
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,preface.length,0
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,schema_known,false
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,schema_source,unknown
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,outcomes.length,0
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,small_rows.length,3
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,small_rows[0].length,3
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,small_rows[0][1],name
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,small_rows[1].length,3
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,small_rows[1][0],9
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_697465725f6469765f7536345f72656d
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,small_rows[1][2],1
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,small_rows[2].length,3
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,small_rows[2][0],14
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-division-recurrence-collapse-20261011/4-btf.csv.gz,0,json,small_rows[2][2],1
+proto-division-recurrence-collapse-20261011/0-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/shape"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/driver.bc"", ""original"", ""global"", ""unrestricted"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/0.bc""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/0-shape.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/2-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/2.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/2-ir.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/2-ir.log.gz,92,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-division-recurrence-collapse-20261011/0-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/0-ir.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/0-ir.log.gz,80,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-division-recurrence-collapse-20261011/0-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/0.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/0-codegen.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/0-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-division-recurrence-collapse-20261011/0-codegen.log.gz,1,field,mcpu,"v3"","
+proto-division-recurrence-collapse-20261011/0-codegen.log.gz,1,field,filetype,"obj"","
+proto-division-recurrence-collapse-20261011/native-bad-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/native-bad.bc"", ""-o"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/native-bad.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/native-bad-codegen.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/native-bad-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-division-recurrence-collapse-20261011/native-bad-codegen.log.gz,1,field,filetype,"obj"","
+proto-division-recurrence-collapse-20261011/native-original-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/native-original.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/native-original-disassembly.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/1-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-division-recurrence-collapse-20261011/work/1.o""], ""rc"": 0}"
+proto-division-recurrence-collapse-20261011/1-codegen.log.gz,1,json_log_field,rc,0
+proto-division-recurrence-collapse-20261011/1-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-division-recurrence-collapse-20261011/1-codegen.log.gz,1,field,mcpu,"v3"","
+proto-division-recurrence-collapse-20261011/1-codegen.log.gz,1,field,filetype,"obj"","
+proto-division-recurrence-collapse-20261011/work/nativeguest/serial.log,10,observation,text,PROTO_RESULTS_BEGIN
+proto-division-recurrence-collapse-20261011:artifact-counts,0,json,regular_files,131
+proto-division-recurrence-collapse-20261011:artifact-counts,0,json,member_bytes,18498409
+proto-division-recurrence-collapse-20261011:artifact-counts,0,json,extensions..gz,99
+proto-division-recurrence-collapse-20261011:artifact-counts,0,json,extensions..bc,11
+proto-division-recurrence-collapse-20261011:artifact-counts,0,json,extensions..o,10
+proto-division-recurrence-collapse-20261011:artifact-counts,0,json,extensions.[no suffix],10
+proto-division-recurrence-collapse-20261011:artifact-counts,0,json,extensions..log,1
+proto-division-recurrence-collapse-20261011:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,7
+proto-division-recurrence-collapse-20261011:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,3
