@@ -1,0 +1,14 @@
+scope,metric,value,unit,raw_source
+active baseline startup,scope,active incremental baseline startup only,observation,startup-readback.json.gz;identity.json.gz
+active baseline startup,raw,results/wk-20261011T020435Z,observation,startup-readback.json.gz;identity.json.gz
+active baseline startup,pid,2543733,observation,startup-readback.json.gz;identity.json.gz
+active baseline startup,stage_names,idioms;assembly;optimize;memory-lowering;refine;types;assembly-requirements,observation,startup-readback.json.gz;identity.json.gz
+active baseline startup,canonical_ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,observation,startup-readback.json.gz;identity.json.gz
+active baseline startup,btf,e13e42b7c001378deba22f098e7eebb65dafe11b3553434631d55e79017c8caf,observation,startup-readback.json.gz;identity.json.gz
+active baseline startup,image,2c01257669eaa8e031f08b74790628626bd6a1b57a1f5248620a2f4911e3ca58,observation,startup-readback.json.gz;identity.json.gz
+active baseline startup,source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,observation,startup-readback.json.gz;identity.json.gz
+active baseline startup,stable_assembly_locations,True,observation,startup-readback.json.gz;identity.json.gz
+active baseline startup,catalog_sha256,8ffad261e26048c9d2848ec08d4cd22938c25ef84f0870814152a6c8800b87da,observation,startup-readback.json.gz;identity.json.gz
+active baseline startup,sequential_request_queued,True,observation,startup-readback.json.gz;identity.json.gz
+active baseline startup,compiler_snapshot_complete,False,observation,startup-readback.json.gz;identity.json.gz
+active baseline startup,verdicts_complete,False,observation,startup-readback.json.gz;identity.json.gz

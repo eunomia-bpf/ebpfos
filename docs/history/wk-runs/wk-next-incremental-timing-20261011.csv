@@ -10,3 +10,8 @@ event,deferred_until_next_split_baseline,2026-10-11T01:52:25.169353+00:00
 state,completed_timing,false
 scope,scheduler_compiler_calls,0
 scope,scheduler_KVM_calls,0
+event,queued_for_completed_baseline_boundary,2026-10-11T02:06:25.225963+00:00
+queued baseline,raw,results/wk-20261011T020435Z
+queued baseline,plugin_sha256,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a
+queued baseline,stages,idioms;assembly;optimize;memory-lowering;refine;types;assembly-requirements
+state,replay_started,false
