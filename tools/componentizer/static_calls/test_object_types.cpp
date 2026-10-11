@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Source-type controls using the existing indirect-call test image.
 #include "pass.cpp"
+#include "../plan/koperation_emitter.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/SourceMgr.h"
@@ -532,6 +533,72 @@ int main(int argc,char **argv) {
        verifyModule(*lowered,&errs()))return 1;
     outs()<<"Exact escaped scalar callbacks retain typed stores and atomic writers; partial writes, overruns, weak definitions and unresolved producers stay open: pass\n";
     writer->eraseFromParent();for(auto *global:{full,partial,atomic,weak})global->eraseFromParent();
+  }
+  {
+    Module cpu("lowered_cpu_effect_controls",context);
+    cpu.setDataLayout(module->getDataLayout());cpu.setTargetTriple(module->getTargetTriple());
+    int word=btf__add_int(source.btf.data,"cpu_effect_word",8,0);
+    int code=btf__add_ptr(source.btf.data,source.prototype(firstCallback));
+    int record=btf__add_struct(source.btf.data,"cpu_effect_record",16);
+    if(word<0 || code<0 || record<0 || btf__add_field(source.btf.data,"data",word,0,0)<0 ||
+       btf__add_field(source.btf.data,"callback",code,64,0)<0)return 2;
+    int pointer=btf__add_ptr(source.btf.data,record);
+    auto descriptor=[&](const char *name) {
+      int proto=btf__add_func_proto(source.btf.data,word);
+      if(proto<0 || btf__add_func_param(source.btf.data,"object",pointer)<0 ||
+         btf__add_func_param(source.btf.data,"value",word)<0)return -1;
+      return btf__add_func(source.btf.data,name,BTF_FUNC_GLOBAL,proto);
+    };
+    int arithmetic=descriptor("bpf_ebpfos_kop_percpu_add64");
+    int store=descriptor("bpf_ebpfos_kop_percpu_regstore64");
+    auto *physical=StructType::get(builder.getInt64Ty(),builder.getPtrTy());
+    auto object=[&](const char *name) {
+      if(btf__add_var(source.btf.data,name,BTF_VAR_STATIC,record)<0)return static_cast<GlobalVariable *>(nullptr);
+      auto *g=new GlobalVariable(cpu,physical,false,GlobalValue::InternalLinkage,
+        ConstantAggregateZero::get(physical),name);g->setSection(".data..percpu");
+      g->setMetadata("ebpfos.percpu.symbol",MDNode::get(context,{}));return g;
+    };
+    auto *plain=object("cpu_effect_data");
+    if(btf__add_var(source.btf.data,"cpu_effect_erased",BTF_VAR_STATIC,word)<0)return 2;
+    auto *erased=new GlobalVariable(cpu,builder.getInt64Ty(),false,GlobalValue::InternalLinkage,
+      builder.getInt64(0),"cpu_effect_erased");erased->setSection(".data..percpu");
+    erased->setMetadata("ebpfos.percpu.symbol",MDNode::get(context,{}));
+    if(arithmetic<0 || store<0 || !plain || !erased)return 2;
+    auto *owner=Function::Create(FunctionType::get(builder.getVoidTy(),false),
+      GlobalValue::InternalLinkage,"cpu_effect_writer",cpu);
+    IRBuilder<> emit(BasicBlock::Create(context,"entry",owner));
+    auto operation=[&](unsigned id,GlobalVariable *g,unsigned bits,unsigned offset,Value *value,bool rmw) {
+      auto *result=koperation_data::emitKoperation(emit,id,offset,{g,value},64,true,0,false,true);
+      auto *call=cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
+      call->setMetadata(rmw ? "ebpfos.koperation.percpu-rmw" : "ebpfos.koperation.percpu-regstore",
+        MDNode::get(context,{ConstantAsMetadata::get(emit.getInt32(bits)),ConstantAsMetadata::get(emit.getInt32(offset))}));
+      return call;
+    };
+    auto *data=operation(arithmetic,plain,64,0,emit.getInt64(1),true);
+    auto *callback=operation(arithmetic,plain,64,8,emit.getInt64(1),true);
+    auto *overrun=operation(arithmetic,plain,64,12,emit.getInt64(1),true);
+    auto *width=operation(arithmetic,plain,32,0,emit.getInt64(1),true);
+    auto *missing=operation(arithmetic,plain,64,0,emit.getInt64(1),true);
+    missing->setMetadata("ebpfos.koperation.percpu-rmw",nullptr);
+    auto *target=Function::Create(firstCallback->getFunctionType(),GlobalValue::ExternalLinkage,"cpu_effect_target",cpu);
+    auto *transport=operation(store,erased,64,0,target,false);emit.CreateRetVoid();
+    std::string path=std::string(argv[2])+".cpu-write-controls.btf";unsigned size=0;
+    auto *raw=btf__raw_data(source.btf.data,&size);std::error_code error;
+    raw_fd_ostream output(path,error);if(error || !raw)return 2;
+    output.write(static_cast<const char *>(raw),size);output.close();
+    Analysis native(cpu,path.c_str(),false);IndirectAnalysis effects(native,&native.btf);
+    if(effects.callEffects(data).reads || effects.callEffects(data).writes ||
+       !effects.callEffects(callback).reads || !effects.callEffects(callback).writes ||
+       !effects.callEffects(overrun).writes || !effects.callEffects(width).writes ||
+       !effects.callEffects(missing).writes || !effects.callEffects(transport).writes)return 1;
+    ebpfos::BTF other(argv[2]);IndirectAnalysis wrongImage(native,&other);
+    if(!wrongImage.callEffects(data).writes)return 1;
+    effects.discover();
+    auto field=IndirectAnalysis::Field{unsigned(record),1};
+    if(effects.cpuDataWrites!=1 || !effects.fields.count(field) ||
+       effects.fields.at(field).unknown.empty() || !effects.fields.at(field).writers.count(owner) ||
+       verifyModule(cpu,&errs()))return 1;
+    outs()<<"Lowered CPU writes use the execution descriptor and native source span; callback arithmetic, erased code, overruns, wrong widths/images and missing footprints stay unresolved: pass\n";
   }
   // Native varargs descriptors have a source ABI extent, not a blanket
   // unknown callback effect. Overruns and actual code overlays stay open.

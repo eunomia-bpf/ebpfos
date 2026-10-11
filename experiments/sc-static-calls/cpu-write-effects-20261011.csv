@@ -1,0 +1,17 @@
+kind,subject,before_or_core,after_or_image,removed,scope
+source_effects,__schedule,37,35,2,5-body extract; all printed bodies unchanged and LLVM-verified
+source_effects,__mutex_lock,65,49,16,5-body extract; all printed bodies unchanged and LLVM-verified
+source_effects,ktime_get_with_offset,1,1,0,5-body extract; all printed bodies unchanged and LLVM-verified
+source_effects,trace_buffer_unlock_commit_regs,26,18,8,5-body extract; all printed bodies unchanged and LLVM-verified
+source_effects,handle_mm_fault,135,119,16,5-body extract; all printed bodies unchanged and LLVM-verified
+saved_group,bpf_ebpfos_kop_percpu_dec32:09501b15f115,676,1783,,"saved WK 081925 opaque callee group; CORE sites/image sites, not roots or admissions"
+saved_group,bpf_ebpfos_kop_percpu_inc32:be3b50602ebc,629,1578,,"saved WK 081925 opaque callee group; CORE sites/image sites, not roots or admissions"
+saved_group,bpf_ebpfos_kop_percpu_dec32:61a7dfe6cbba,35,170,,"saved WK 081925 opaque callee group; CORE sites/image sites, not roots or admissions"
+controls,native-record,47,47,0,existing host compiler controls; group overlaps indirect suite
+controls,static-call,11,11,0,existing host compiler controls
+diagnostic,initial footprint count,43,42,1,initial pair included unfinished foreign reader; final pair normalized to committed headers
+diagnostic,initial native control,1,0,1,map::at cache diagnostic access repaired; no guest
+diagnostic,initial indirect suite,1,0,1,snapshot replacement during compilation lost header; fresh final suite required
+acceptance,new admissions,,,,pending WK next full run
+differential,native/eBPF,,,,not run; analysis only
+controls,indirect-suite,51,51,0,existing host compiler controls; overlaps native-record groups

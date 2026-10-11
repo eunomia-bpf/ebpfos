@@ -267,3 +267,18 @@ The publication control also first called LLVM 18's filtered `CloneModule`
 without its required `ValueToValueMapTy` argument. The failed build stopped
 before execution; the corrected three-argument overload passes. Snapshot data,
 `control-final-build.log` and passing retries remain in the cited raw archive.
+
+## Snapshot normalization during controls, 2026-10-11
+
+SC's first per-CPU effect pair included unfinished foreign footprint-reader
+extensions. Although shared by both arms, those extensions changed which
+source operations the rule could consume: 43 scoped writes versus 42 with
+committed headers. Preserve the first pair, normalize unrelated dependencies
+to a named committed tree, then build/run the final pair. Replacing the
+snapshot directory while its indirect suite was compiling also caused the
+observed missing `asm_vector_state.h` failure. Finish normalization before
+starting dependent controls and keep the active snapshot intact. The fresh
+suite passes 51 groups; the interrupted suite is not counted as successful.
+[Analysis/CSV](../../experiments/sc-static-calls/CPU-WRITE-EFFECTS-20261011.md)
+cites initial/final snapshots and logs in
+`results/sc-cpu-write-effects-20261011.tar.gz`. Neither failure ran a guest.

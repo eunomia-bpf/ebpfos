@@ -3,6 +3,14 @@
 `pass.cpp` is an LLVM18 C++ plugin, built with `build.sh OUTPUT.so`.
 `EBPFOS_STATIC_CALL_BTF` selects the saved matching-image BTF.
 
+Callback write discovery also consumes the existing complete per-CPU
+store/arithmetic footprint. `EBPFOS_TYPE_BTF` identifies its execution-image
+descriptors; source fields and bounded data spans still use the source BTF.
+Only complete data spans exclude callback effects. Callback overlaps, erased
+function values and missing or unsupported footprints retain unknown writes;
+arithmetic retains possible old-word reads. This classifies source effects
+without changing the call's instructions or ordering.
+
 * `ebpfos-static-call-discovery` writes structured JSON to
   `EBPFOS_STATIC_CALL_OUT`, preserving the module.
 * `ebpfos-static-call-lower` replaces trampoline calls and function values

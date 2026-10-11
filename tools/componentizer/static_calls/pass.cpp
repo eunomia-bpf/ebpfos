@@ -8,6 +8,7 @@
 #include "../plan/koperation_result.h"
 #include "../idioms/percpu_current_offset.h"
 #include "../idioms/percpu_selection.h"
+#include "../idioms/percpu_store_footprint.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "../component_link/parameter_debug.h"
 #include "../debug_linkage.h"

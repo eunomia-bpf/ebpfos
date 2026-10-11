@@ -81,3 +81,26 @@ or retained preparation log cannot replace a candidate build or guest load.
 - [Immediate descriptor operands versus later CPU table reads](descriptor-operand-versus-later-cpu-reads.md).
 - [Safe MSR callback effects](safe-msr-callback-effects.md).
 - [Zero-gain probes](zero-gain-probes.md).
+
+## Complete per-CPU footprint consumption, 2026-10-11
+
+SC now consumes the existing per-CPU store/arithmetic footprint, which covers
+these registered operations' sole destination. The register-store argument is
+a value; arithmetic reads the old word and supplies no new stored-value fact.
+Execution-image descriptor IDs select the operation, while canonical source
+BTF selects the native field/span. These roles cannot share a BTF ID namespace.
+Callback overlaps, erased code values, unsupported descriptors and missing
+footprints retain unknown effects. This does not generalize the incomplete
+fault-load operand annotation into a whole-call summary.
+
+[Analysis/CSV](../../experiments/sc-static-calls/CPU-WRITE-EFFECTS-20261011.md)
+records 42 false writers removed in four of five scoped CORE bodies; all five
+retain identical printed instructions and pass LLVM verification. Existing
+compiler controls pass; no KVM or closed clock/APIC set is claimed. Raw
+`results/sc-cpu-write-effects-20261011.tar.gz` retains paired JSON, complete
+source snapshots, commands and controls. The first control also exposed a
+`map::at` diagnostic access after the new footprint path bypassed assembly
+analysis. Reporting now excludes that path from assembly-cache reads; the
+initial crash and passing retry are both retained. The compiler rule belongs
+in `IndirectAnalysis::callEffects`, with unknown callback writes scoped to
+the same destination rather than ignored.

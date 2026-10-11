@@ -10,6 +10,7 @@ Rule ledger (rule → functions newly admitted → differential test):
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Consume existing complete per-CPU store/arithmetic footprints using execution descriptors and native source spans | Pending WK; [42 false writers removed across four CORE bodies](CPU-WRITE-EFFECTS-20261011.md), clock/APIC remain open | Five actual bodies LLVM-verified with unchanged printed instructions; existing compiler controls; no KVM |
 | Attribute complete writes to exact scalar callback globals; retain typed targets and all writer forms without closing escaped storage | Pending WK; [four core stores leave unrelated field effects](SCALAR-CALLBACKS-20261011.md), APIC/clock stay open | Three actual bodies LLVM-verified; existing compiler controls and both suites pass; no KVM |
 | Retain actual stored function values through SSA and integer encoding | Pending WK; [erased-storage correctness repair](STORED-CODE-20261011.md), 218 scoped CORE stores unchanged | Six new store forms, 45 native-record groups and both compiler suites pass; no KVM |
 | Repeat validated source-view discovery after the initial type walk | 0; [candidate withheld](SCHEDULER-SPANS-20261011.md): all 116 prepared store rows unchanged; enclosing tree and CPU-selection spans remain unknown | Eight actual bodies queried in place and LLVM-verified; no KVM |

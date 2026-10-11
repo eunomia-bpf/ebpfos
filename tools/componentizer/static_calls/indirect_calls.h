@@ -2,6 +2,9 @@
 // Included after Analysis and the BTF/LLVM ABI helpers in pass.cpp.
 struct IndirectAnalysis {
   Analysis &a;
+  std::unique_ptr<ebpfos::BTF> operationTypes;
+  const ebpfos::BTF *operationImage=nullptr;
+  std::map<CallInst *,std::optional<ebpfos::PerCpuStoreFootprint>> cpuStoreFootprints;
   using Field = std::pair<unsigned,unsigned>; // nominal BTF record/member
   struct Source {
     Value *value; Instruction *instruction; GlobalVariable *global; uint64_t offset;
@@ -43,6 +46,7 @@ struct IndirectAnalysis {
   unsigned privateDataWrites=0,privateDataReads=0;
   unsigned nonCodeWrites=0,nonCodeReads=0,dataIntrinsicWrites=0;
   unsigned varargsDataWrites=0,varargsNoMemory=0;
+  unsigned cpuDataWrites=0;
   std::map<Function *,std::array<unsigned,3>> dataEffectOwners;
   // Immediate operands and input ties belong to the call, not InlineAsm's
   // uniqued template. Never reuse another call's expansion or refusal.
@@ -263,7 +267,13 @@ struct IndirectAnalysis {
     }
     return false;
   }
-  explicit IndirectAnalysis(Analysis &analysis):a(analysis) {
+  explicit IndirectAnalysis(Analysis &analysis,const ebpfos::BTF *operations=nullptr):a(analysis),operationImage(operations) {
+    // Descriptor IDs belong to the execution image; native source fields
+    // still belong to a.btf. Never interpret one image's IDs in the other.
+    if(!operationImage)if(auto *path=std::getenv("EBPFOS_TYPE_BTF")) {
+      operationTypes=std::make_unique<ebpfos::BTF>(path);
+      if(operationTypes->data)operationImage=operationTypes.get();
+    }
     // Source slots can erase a callback to void* or integer bits. Neither
     // spelling proves a data-only effect when actual code values reside
     // there. This records storage effects, not a guessed prototype.
@@ -293,6 +303,8 @@ struct IndirectAnalysis {
       if(auto *call=dyn_cast<CallBase>(&i))if(auto memory=loweredMemory(call))
         for(auto &argument:call->args())if(codeValue(argument))
           markErasedCode(memory->first,call);
+      if(auto *call=dyn_cast<CallBase>(&i))if(auto memory=loweredCpuMemory(call))
+        if(memory->second && codeValue(memory->second))markErasedCode(memory->first,call);
       Value *value=nullptr,*address=nullptr;
       if(auto *store=dyn_cast<StoreInst>(&i)){value=store->getValueOperand();address=store->getPointerOperand();}
       if(auto *store=dyn_cast<AtomicRMWInst>(&i)){value=store->getValOperand();address=store->getPointerOperand();}
@@ -633,6 +645,14 @@ struct IndirectAnalysis {
     }
     return result;
   }
+  std::optional<ebpfos::PerCpuStoreFootprint> loweredCpuMemory(CallBase *call) {
+    auto *instruction=dyn_cast<CallInst>(call);
+    if(!instruction || !operationImage)return {};
+    auto found=cpuStoreFootprints.find(instruction);
+    if(found==cpuStoreFootprints.end())found=cpuStoreFootprints.emplace(instruction,
+      ebpfos::percpuStoreFootprint(*instruction,*operationImage)).first;
+    return found->second;
+  }
   ebpfos::AssemblyMemoryEffects callEffects(CallBase *call) {
     // This helper selects a per-CPU instance; it does not load or store its
     // fields. Keep the invocation and ordinary LLVM effects unchanged.
@@ -646,6 +666,13 @@ struct IndirectAnalysis {
     // clobber, but cannot introduce a callback value. Their proof bytes do
     // not encode an x86 memory-effect summary.
     if(ebpfos::readOnlyKoperation(*call))return {true,false,{}};
+    if(auto memory=loweredCpuMemory(call)) {
+      bool data=nonCodeSpan(memory->first,memory->bytes,0,call);
+      // A NULL source value denotes arithmetic on the old word. Store
+      // operands are values, not additional dereferenced addresses. Keep
+      // possible code reads/writes and all ordinary ordering attributes.
+      return {!memory->second && !data,!data,{}};
+    }
     if(auto memory=loweredMemory(call)) {
       bool data=nonCodeSpan(memory->first,memory->second.bytes,0,call);
       // Preserve possible reads (including the old word of an atomic) and
@@ -2354,11 +2381,13 @@ struct IndirectAnalysis {
         bool opaque=opaqueCall(c) && !transfers.count(dyn_cast<MemTransferInst>(c)) &&
           !clears.count(dyn_cast<MemSetInst>(c));
         auto memory=callEffects(c);
+        if(loweredCpuMemory(c) && !memory.writes)++cpuDataWrites;
         if(auto bytes=varargsExtent(c)) {
           if(!*bytes)++varargsNoMemory;
           else if(!memory.writes)++varargsDataWrites;
         }
-        if(c->isInlineAsm() && !ebpfos::readOnlyKoperation(*c) && !loweredMemory(c) && ebpfos::assemblyMemoryEffectsEligible(*c))
+        if(c->isInlineAsm() && !ebpfos::readOnlyKoperation(*c) && !loweredMemory(c) &&
+           !loweredCpuMemory(c) && ebpfos::assemblyMemoryEffectsEligible(*c))
           if(auto &summary=assemblyEffects.at(c);summary) {
             if(summary->reads && !memory.reads)++assemblyDataOwners[&f][0];
             if(summary->writes && !memory.writes)++assemblyDataOwners[&f][1];
@@ -2374,6 +2403,8 @@ struct IndirectAnalysis {
           bool scoped=bytes && *bytes && scopeUnknownWrite(c->getArgOperand(0),*bytes,c,r);
           if(!scoped)if(auto memory=loweredMemory(c))
             scoped=scopeUnknownWrite(memory->first,memory->second.bytes,c,r);
+          if(!scoped)if(auto memory=loweredCpuMemory(c))
+            scoped=scopeUnknownWrite(memory->first,memory->bytes,c,r);
           if(!scoped && !scopeAssemblyWrite(c,r)) {
             unattributedWrites.push_back(std::move(r));opaqueWrites=true;
           }
