@@ -782,3 +782,13 @@ independent raw audit,scope,,"""independent parent ELF, actual cached stdout/rou
 independent raw audit,source_closed_leaves_with_undefined_globals,,"[""tick_nohz_user_enter_prepare"", ""vdso_fault"", ""perf_arch_instruction_pointer""]",value,audit.json.gz
 independent raw audit,symbol_queries_and_routing_matched,,128,value,audit.json.gz
 host suite,173 tests,after fixture context initialization,passed,diagnostic,tests.log.gz
+post-publication retirement,scope,,"""post-publication control objects, derived load objects, unit/object aliases and compiler-artifact symlinks only; parent and compressed outputs retained""",count,retirement.json.gz
+post-publication retirement,publication_commit,,"""458921215""",count,retirement.json.gz
+post-publication retirement,build_regular_files_removed,,768,count,retirement.json.gz
+post-publication retirement,build_regular_bytes_removed,,108575184,bytes,retirement.json.gz
+post-publication retirement,compiler_artifact_symlinks_removed,,135,count,retirement.json.gz
+post-publication retirement,raw_unit_object_symlinks_removed,,80,count,retirement.json.gz
+post-publication retirement,raw_load_objects_removed,,32,count,retirement.json.gz
+post-publication retirement,raw_load_object_bytes_removed,,1987840,bytes,retirement.json.gz
+post-publication retirement,new_compiler_calls,,0,count,retirement.json.gz
+post-publication retirement,new_KVM_calls,,0,count,retirement.json.gz
