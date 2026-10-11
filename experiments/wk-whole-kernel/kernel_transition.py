@@ -39,3 +39,32 @@ def pending(args, runner):
     print('completed stock arm; switching sole controller to matching L1 compilation: ' + str(build), flush=True)
     os.execv(sys.executable, argv)
 
+
+def refresh(args, runner):
+    """Adopt new L1 descriptors after the completed baseline/timing boundary."""
+    marker = runner.ROOT / '.build/wk-whole-kernel/guest-refresh.json'
+    if args.limit or runner.CACHE is None or not marker.exists():
+        return
+    baseline = runner.CACHE.run
+    with gzip.open(baseline / 'whole-run-audit.json.gz', 'rt') as stream:
+        json.load(stream)
+    request = json.loads(marker.read_text())
+    build = Path(request['kernel_build']).resolve()
+    from kernel_comparison import configuration_delta
+    changes = configuration_delta(runner.CANONICAL / 'kernel.config', build / '.config')
+    if changes:
+        raise RuntimeError('guest refresh requires unchanged configuration: ' + str(changes))
+    for path in [build / 'vmlinux', build / 'arch/x86/boot/bzImage']:
+        if not path.is_file():
+            raise RuntimeError('guest refresh image build is incomplete: ' + str(path))
+    # Fresh source compilation consumes the new descriptor BTF. Never replay
+    # numeric KOperation bindings or the old image's permission table.
+    argv = [sys.executable, str(runner.HERE / 'run.py'), '--jobs', str(args.jobs),
+            '--batch-size', str(args.batch_size), '--watch', '--kernel-build', str(build)]
+    if args.load_jobs is not None:
+        argv.extend(['--load-jobs', str(args.load_jobs)])
+    if args.publish:
+        argv.append('--publish')
+    marker.rename(marker.with_suffix('.running.json'))
+    print('completed baseline/timing; refreshing sole guest descriptors: ' + str(build), flush=True)
+    os.execv(sys.executable, argv)

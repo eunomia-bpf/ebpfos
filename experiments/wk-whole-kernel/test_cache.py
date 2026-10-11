@@ -383,11 +383,18 @@ class Caching(unittest.TestCase):
             (measured/'cache-metrics.json.gz').write_bytes(gzip.compress(json.dumps(dict(operations={})).encode()))
             (measured/'summary.json.gz').write_bytes(gzip.compress(json.dumps(dict(
                 delta={'compiled':0,'admitted':-1,'closure_complete':0})).encode()))
+        def refresh(args, runner):
+            self.assertTrue(marker.with_suffix('.running.done.json').exists())
+            self.assertTrue((measured/'single-pass-timing.json.gz').exists())
+            publish.assert_called_once_with(measured/'canonical-publication')
+            self.assertIs(runner.CACHE.run, measured)
         with patch.object(run,'ROOT',self.root),patch.object(run,'HERE',self.root), \
              patch.object(run,'CACHE',SimpleNamespace(run=baseline)), \
-             patch.object(run,'run_once',side_effect=replay),patch.object(run,'publish_status') as publish:
+             patch.object(run,'run_once',side_effect=replay),patch.object(run,'publish_status') as publish, \
+             patch('kernel_transition.refresh',side_effect=refresh) as refreshed:
             pending(SimpleNamespace(limit=0))
         publish.assert_called_once_with(measured/'canonical-publication')
+        refreshed.assert_called_once()
         self.assertFalse(baseline.exists())
         self.assertEqual(gzip.decompress((measured/'STATUS.md.gz').read_bytes()),b'replay counts\n')
         self.assertIn(b'canonical counts',gzip.decompress((measured/'canonical-publication/STATUS.md.gz').read_bytes()))

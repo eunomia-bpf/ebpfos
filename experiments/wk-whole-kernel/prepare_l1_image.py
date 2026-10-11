@@ -32,6 +32,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pin', required=True)
     parser.add_argument('--jobs', type=int, default=4)
+    parser.add_argument('--refresh', action='store_true', help='queue an L1 descriptor refresh after the current baseline and single-plugin timing, without redoing the initial stock comparison')
     parser.add_argument('--resume', action='store_true', help='continue the same interrupted committed-source build without replacing its evidence')
     args = parser.parse_args()
     pin = subprocess.check_output(['git', '-C', str(ROOT / 'kernel'), 'rev-parse', args.pin], text=True).strip()
@@ -44,7 +45,7 @@ def main():
                  pin=pin, source=str(source), kernel_build=str(image), jobs=args.jobs,
                  canonical_configuration=str(CANONICAL / 'kernel.config'),
                  configuration_delta=None, state='building', queued=False, canonical_assets_copied=False,
-                 private_fixture_source=False)
+                 private_fixture_source=False, refresh=args.refresh)
     commands = []
     if args.resume:
         with gzip.open(raw / 'state.json.gz', 'rt') as stream:
@@ -80,11 +81,11 @@ def main():
             for n, command in enumerate(commands):
                 writer.writerow([f'command_{n}', json.dumps(command), 'commands.json.gz'])
         stem.with_suffix('.md').write_text(
-            '# WK: committed generic typed-store image preparation\n\n'
+            '# WK: committed generic L1 image preparation\n\n'
             f"Raw: `{raw.relative_to(ROOT)}/`; [host build/configuration/queue CSV]({stem.name}.csv). "
             f"Generic kernel pin `{pin}` is built from its committed archive into `{image.relative_to(ROOT)}`. "
-            'The shared kernel checkout contains private test fixture changes; the archive excludes those changes '
-            'without overwriting another lane. Canonical IR/BTF/images are referenced in place and never copied. '
+            'The committed archive excludes any uncommitted checkout changes without overwriting another lane. '
+            'Canonical IR/BTF/images are referenced in place and never copied. '
             'Only canonical configuration is copied. LLVM 18 and the existing upstream-global-function pahole build '
             f"use the usual Kbuild recipes, with {state['jobs']} jobs. This is a host build, not execution evidence.\n\n"
             f"State: **{state['state']}**; queue installed: **{state['queued']}**. "
@@ -92,6 +93,11 @@ def main():
             '(excluding interruption and any earlier attempt). '
             f"Actual configuration difference: `{json.dumps(state['configuration_delta'],sort_keys=True)}`. "
             f"Failure, if any: `{state.get('failure','none')}`.\n\n"
+            + ('On successful build with unchanged configuration, a request refreshes the sole WK guest after its current '
+            'baseline and queued single-plugin timing finish. The new source compiler consumes matching descriptor BTF; '
+            'old numeric bindings, source field tables and verdicts are not replayed across images. '
+            'The previously published stock/L1 comparison remains distinct; this new image has no KVM verdict yet.\n\n'
+            if state.get('refresh') else
             'On successful build with unchanged configuration, a request switches the sole WK controller '
             'only after its current stock arm finishes its named-verdict audit and publication. The new '
             '`--kernel-build ... --compare-stock CURRENT --watch` invocation freezes that stock compiler, '
@@ -99,8 +105,8 @@ def main():
             'Image-local numeric bindings and exact verdict keys cannot cross images. Limits remain unchanged. '
             'No L1 admission, closure, runtime execution or boot result is available from this build. '
             'The request retains the current complete stock result for the later comparison. '
-            'Compressed build logs, state, commands, configuration comparison and this source retain the recipe.\n\n'
-            f"Resumes: {state.get('resume_count',0)}. Any interrupted attempt's exact partial log and prior state "
+            'Compressed build logs, state, commands, configuration comparison and this source retain the recipe.\n\n')
+            + f"Resumes: {state.get('resume_count',0)}. Any interrupted attempt's exact partial log and prior state "
             'remain under `interrupted-N/`; absence of an exit record establishes neither a compiler refusal '
             'nor an OOM cause. The resumed controller runs detached from tool transport, reusing the same '
             'committed source/configuration and finished Kbuild objects.\n')
@@ -139,7 +145,7 @@ def main():
         command([*make, 'bzImage'], 'image-build')
         state.update(state='built', image_sha256=digest(image / 'arch/x86/boot/bzImage'),
                      btf_sha256=digest(image / 'vmlinux'))
-        marker = ROOT / '.build/wk-whole-kernel/kernel-transition.json'
+        marker = ROOT / '.build/wk-whole-kernel' / ('guest-refresh.json' if state.get('refresh') else 'kernel-transition.json')
         temporary = marker.with_suffix('.new.json')
         temporary.write_text(json.dumps(dict(kernel_build=str(image), pin=pin), sort_keys=True))
         temporary.replace(marker)

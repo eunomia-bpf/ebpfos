@@ -85,6 +85,8 @@ The raw identities, complete per-function comparison and both audits remain
 under `results/wk-20261010T{181917,201109}Z/` or their retained archives.
 No entries execute, and no boot or BusyBox claim follows.
 
+The October 11 [WK descriptor-refresh control and CSV](../history/wk-runs/wk-guest-refresh-20261011T023615Z.md) distinguish the initial stock/L1 comparison from a later L1 descriptor update. The existing handoff intentionally ignores completed L1 identities; its fixture retains the request with zero process replacements. Updating compiler sources alone also leaves the explicit old guest path in the watcher's next invocation. A separate refresh now follows the current completed baseline and queued single-plugin publication, uses unchanged configuration, and starts fresh source compilation against the new descriptor BTF. Seven focused handoff controls and 140 host tests cover ordering, refusal and argument preservation; they supply no new guest verdict or timing gain. Old numeric bindings and source field-authority tables cannot stand in for those of a newly built image. The existing exact image/BTF/protocol cache keys and AGENTS.md's verifier invariant remain the rule locations.
+
 ## Root cause
 
 Inference: shared names and totals concealed changed experiment inputs. More observed calls can come from a different measurement window, not improved code.

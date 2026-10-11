@@ -1,0 +1,19 @@
+scope,metric,value,unit,raw_source
+original stock-only handoff on completed L1 fixture,exec_calls,0,observations,control-result.json.gz
+original stock-only handoff on completed L1 fixture,request_retained,True,observations,control-result.json.gz
+new descriptor refresh on completed L1 fixture,exec_calls,1,observations,control-result.json.gz
+new descriptor refresh on completed L1 fixture,watch,True,observations,control-result.json.gz
+new descriptor refresh on completed L1 fixture,jobs,16,observations,control-result.json.gz
+new descriptor refresh on completed L1 fixture,load_jobs,6,observations,control-result.json.gz
+new descriptor refresh on completed L1 fixture,batch_size,128,observations,control-result.json.gz
+new descriptor refresh on completed L1 fixture,old_numeric_binding_replay,False,observations,control-result.json.gz
+new descriptor refresh on completed L1 fixture,old_field_authority_replay,False,observations,control-result.json.gz
+new descriptor refresh on completed L1 fixture,repeats_initial_stock_comparison,False,observations,control-result.json.gz
+new descriptor refresh on completed L1 fixture,request_consumed,True,observations,control-result.json.gz
+host control,tests_passed,140,value,control-result.json.gz
+host control,canonical_copies,0,value,control-result.json.gz
+host control,new_guest_verdicts,0,value,control-result.json.gz
+host control,active_baseline,results/wk-20261011T020934Z,value,control-result.json.gz
+host control,current_guest,.build/wk-typed-store-094d11884/image,value,control-result.json.gz
+host control,new_pushed_kernel_pin,675d31bd142f281315f74a6dde133548b4b98e2c,value,control-result.json.gz
+host control,image_build_started,False,value,control-result.json.gz

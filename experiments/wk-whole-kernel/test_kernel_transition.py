@@ -76,6 +76,55 @@ class Transition(unittest.TestCase):
                 execute.assert_not_called()
             self.assertTrue(marker.exists())
 
+    def refresh_request(self, runner, marker):
+        refresh = marker.with_name('guest-refresh.json')
+        marker.rename(refresh)
+        return refresh
+
+    def test_descriptor_refresh_starts_fresh_source_build_and_preserves_workers(self):
+        with tempfile.TemporaryDirectory() as directory:
+            runner, args, baseline, image, marker = self.setup(directory, alternate=True)
+            marker = self.refresh_request(runner, marker)
+            with patch.object(kernel_transition.os, 'execv') as execute:
+                kernel_transition.refresh(args, runner)
+            executable, argv = execute.call_args.args
+            self.assertEqual(argv[argv.index('--kernel-build') + 1], str(image))
+            self.assertEqual(argv[argv.index('--jobs') + 1], '16')
+            self.assertEqual(argv[argv.index('--load-jobs') + 1], '6')
+            self.assertEqual(argv[argv.index('--batch-size') + 1], '128')
+            self.assertIn('--watch', argv)
+            for option in ['--compare-stock', '--resume', '--resume-verification', '--field-authority']:
+                self.assertNotIn(option, argv)
+            self.assertFalse(marker.exists())
+            self.assertTrue(marker.with_suffix('.running.json').exists())
+
+    def test_descriptor_refresh_requires_completed_audit_and_unchanged_config(self):
+        with tempfile.TemporaryDirectory() as directory:
+            runner, args, baseline, image, marker = self.setup(directory, alternate=True)
+            marker = self.refresh_request(runner, marker)
+            audit = baseline/'whole-run-audit.json.gz'
+            saved = audit.read_bytes(); audit.unlink()
+            with patch.object(kernel_transition.os, 'execv') as execute:
+                with self.assertRaises(FileNotFoundError):
+                    kernel_transition.refresh(args, runner)
+                audit.write_bytes(saved)
+                (image/'.config').write_text('CONFIG_BPF=y\n# CONFIG_SMP is not set\n')
+                with self.assertRaisesRegex(RuntimeError, 'unchanged configuration'):
+                    kernel_transition.refresh(args, runner)
+                execute.assert_not_called()
+            self.assertTrue(marker.exists())
+
+    def test_descriptor_refresh_missing_image_keeps_request(self):
+        with tempfile.TemporaryDirectory() as directory:
+            runner, args, baseline, image, marker = self.setup(directory, alternate=True)
+            marker = self.refresh_request(runner, marker)
+            (image/'arch/x86/boot/bzImage').unlink()
+            with patch.object(kernel_transition.os, 'execv') as execute:
+                with self.assertRaisesRegex(RuntimeError, 'incomplete'):
+                    kernel_transition.refresh(args, runner)
+                execute.assert_not_called()
+            self.assertTrue(marker.exists())
+
 
 if __name__ == '__main__':
     unittest.main()
