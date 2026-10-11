@@ -1,0 +1,11 @@
+# p-private-frame-columns-20261010.tar.gz: retained producer archive
+
+The producer replaced `results/p-private-frame-columns-20261010/` with `results/p-private-frame-columns-20261010.tar.gz`. The [original analysis](p-private-frame-columns-20261010.md) and its linked named CSV extracts apply to this archive. The [member extract](p-private-frame-columns-20261010.tar.gz.archive-members.csv) identifies the retained source, commands, derived compiler artifacts and logs. No original-directory removal is credited as DA freed space.
+
+The archive was listed and its selected logs and tables read without expanding binary artifacts or copying canonical inputs. The linked extracts preserve the experiment's actual observed outcomes. The private-array partition reduces private allocation but both stock backend variants still exceed the BPF stack limit once spills and shuffle space are included. The retained failed pass diagnostics, where linked below, remain host failures. Pre-layout frame objects are not final admitted stack size. This remains a withheld scoped compiler candidate with no KVM or executed equivalence claim.
+
+CSV extracts: [p-private-frame-columns-20261010.tar.gz.001.csv](p-private-frame-columns-20261010.tar.gz.001.csv), [p-private-frame-columns-20261010.001.csv](p-private-frame-columns-20261010.001.csv), [p-private-frame-columns-20261010.backend.csv](p-private-frame-columns-20261010.backend.csv), [p-private-frame-columns-20261010.prelayout-stack.csv](p-private-frame-columns-20261010.prelayout-stack.csv), [p-private-frame-columns-20261010.frame-objects.csv](p-private-frame-columns-20261010.frame-objects.csv), [p-private-frame-columns-20261010.frozen-stages.csv](p-private-frame-columns-20261010.frozen-stages.csv), [p-private-frame-columns-20261010.access-patterns.csv](p-private-frame-columns-20261010.access-patterns.csv), [p-private-frame-columns-20261010.tar.gz.archive-members.csv](p-private-frame-columns-20261010.tar.gz.archive-members.csv).
+
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
+
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
