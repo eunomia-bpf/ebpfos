@@ -1,0 +1,1431 @@
+scope,metric_or_function,value,before_cause,after_cause,raw_source
+compiler-only readback,original_denominator,20965,,,result.json.gz
+compiler-only readback,compiled_before,16029,,,result.json.gz
+compiler-only readback,compiled_after,17217,,,result.json.gz
+compiler-only readback,compiled_delta,1188,,,result.json.gz
+compiler-only readback,compiled_auxiliary,353,,,result.json.gz
+compiler-only readback,auxiliary_total,431,,,result.json.gz
+compiler-only readback,checked_failed_terminal_logs,3826,,,result.json.gz
+compiler-only readback,opcode_explicit_total,0,,,result.json.gz
+compiler-only readback,source_roots_with_uncompiled_callees,12111,,,result.json.gz
+compiler-only readback,setup_compile_cache_seconds,2068.2274868991226,,,result.json.gz
+compiler-only readback,observer_seconds,18.63557282090187,,,result.json.gz
+compiler-only readback,new_compiler_calls,0,,,result.json.gz
+compiler-only readback,new_KVM_calls,0,,,result.json.gz
+complete original partition,gained,1188,,,result.json.gz
+complete original partition,still compiled,16029,,,result.json.gz
+complete original partition,"still failed, changed cause",91,,,result.json.gz
+complete original partition,"still failed, same cause",3657,,,result.json.gz
+normalized compiler cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2186,,,result.json.gz
+normalized compiler cause,assembly: typed CPU/context storage binding required,497,,,result.json.gz
+normalized compiler cause,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,306,,,result.json.gz
+normalized compiler cause,assembly: opcode=STAC; effect instruction requires its lowering: STAC,149,,,result.json.gz
+normalized compiler cause,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",97,,,result.json.gz
+normalized compiler cause,assembly: opcode=CLI; effect instruction requires its lowering: CLI,86,,,result.json.gz
+normalized compiler cause,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,69,,,result.json.gz
+normalized compiler cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",61,,,result.json.gz
+normalized compiler cause,codegen: unsupported argument ABI,59,,,result.json.gz
+normalized compiler cause,assembly: opcode=STI; effect instruction requires its lowering: STI,43,,,result.json.gz
+normalized compiler cause,codegen: BPF stack limit exceeded,28,,,result.json.gz
+normalized compiler cause,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,22,,,result.json.gz
+normalized compiler cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding,19,,,result.json.gz
+normalized compiler cause,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,17,,,result.json.gz
+normalized compiler cause,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,13,,,result.json.gz
+normalized compiler cause,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,12,,,result.json.gz
+normalized compiler cause,assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,9,,,result.json.gz
+normalized compiler cause,codegen: unsupported LLVM opcode,7,,,result.json.gz
+normalized compiler cause,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,6,,,result.json.gz
+normalized compiler cause,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,6,,,result.json.gz
+normalized compiler cause,assembly: opcode=LIDT64m; effect instruction requires its lowering: LIDT64m,5,,,result.json.gz
+normalized compiler cause,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,4,,,result.json.gz
+normalized compiler cause,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,4,,,result.json.gz
+normalized compiler cause,codegen: aggregate returns are not supported,4,,,result.json.gz
+normalized compiler cause,assembly: opcode=LGDT64m; effect instruction requires its lowering: LGDT64m,3,,,result.json.gz
+normalized compiler cause,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",3,,,result.json.gz
+normalized compiler cause,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,,,result.json.gz
+normalized compiler cause,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,,,result.json.gz
+normalized compiler cause,assembly: opcode=SGDT64m; effect instruction requires its lowering: SGDT64m,2,,,result.json.gz
+normalized compiler cause,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,,,result.json.gz
+normalized compiler cause,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",2,,,result.json.gz
+normalized compiler cause,assembly: opcode=XCHG16rm; KOperation binding missing: locked_xchg16,2,,,result.json.gz
+normalized compiler cause,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",2,,,result.json.gz
+normalized compiler cause,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,2,,,result.json.gz
+normalized compiler cause,assembly: function reads incoming state not bound by its caller ABI: unbound.register.8,1,,,result.json.gz
+normalized compiler cause,assembly: locked opcode=XOR8mr; atomic memory update requires typed storage or instruction-result binding,1,,,result.json.gz
+normalized compiler cause,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,,,result.json.gz
+normalized compiler cause,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1,,,result.json.gz
+normalized compiler cause,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,1,,,result.json.gz
+normalized compiler cause,assembly: opcode=HLT; effect instruction requires its lowering: HLT,1,,,result.json.gz
+normalized compiler cause,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,1,,,result.json.gz
+normalized compiler cause,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,1,,,result.json.gz
+normalized compiler cause,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,,,result.json.gz
+normalized compiler cause,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1,,,result.json.gz
+normalized compiler cause,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,,,result.json.gz
+normalized compiler cause,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,1,,,result.json.gz
+normalized compiler cause,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",1,,,result.json.gz
+normalized compiler cause,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,,,result.json.gz
+normalized compiler cause,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,,,result.json.gz
+normalized compiler cause,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,,,result.json.gz
+overlapping compiled-original source blockers,_copy_from_user,11887,not compiled,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,copy_from_kernel_nofault,11862,not compiled,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,__ebpfos_bound_apic_call_read,11860,unavailable body or binding,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,__ebpfos_bound_apic_call_write,11859,unavailable body or binding,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,__mod_zone_page_state,11856,not compiled,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,fwnode_property_read_int_array,11855,not compiled,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,ktime_get_with_offset,11855,not compiled,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,mod_node_page_state,11853,not compiled,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,native_write_cr4,11853,not compiled,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,strncpy_from_user,11853,not compiled,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,ktime_get_real_ts64,11851,not compiled,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,simple_read_from_buffer,11851,not compiled,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,emulate_push_stack,11850,not compiled,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,fwnode_get_next_child_node,11850,not compiled,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,ktime_get,11850,not compiled,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,strnlen_user,11850,not compiled,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,__next_mem_range,11849,not compiled,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,__ns_ref_active_get,11849,not compiled,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,__ns_ref_active_put,11849,not compiled,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,__wake_up_common,11849,not compiled,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,check_zeroed_user,11849,not compiled,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,return_to_handler,11849,unavailable body or binding,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,__apply_microcode,11848,not compiled,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,__irq_disable,11848,not compiled,independent reverse search matched,result.json.gz
+overlapping compiled-original source blockers,__irq_domain_activate_irq,11848,not compiled,independent reverse search matched,result.json.gz
+gained,HUF_readDTableX1_wksp,1,codegen: unsupported argument ABI,,result.json.gz
+gained,HUF_readDTableX2_wksp,1,codegen: unsupported argument ABI,,result.json.gz
+gained,___d_drop,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,___perf_sw_event,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,___task_rq_lock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__balance_push_cpu_stop,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__bpf_get_stack,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__bpf_prog_enter,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__bpf_prog_enter_lsm_cgroup,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__bpf_prog_exit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__bpf_prog_exit_lsm_cgroup,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__bpf_trace_sys_enter,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__bpf_trace_sys_exit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__build_all_zonelists,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__console_unlock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__create_xol_area,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,__cyc2ns_read,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__d_instantiate,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__d_lookup,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__d_lookup_unhash,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__d_obtain_alias,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__d_rehash,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__dentry_path,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__destroy_inode,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__detach_global_ctx_data,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__down_trylock_console_sem,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__fget_files,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__flush_work,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__folio_cancel_dirty,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,__folio_mark_dirty,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__folio_put,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__fput_sync,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__free_frozen_pages,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__ftrace_clear_event_pids,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,__futex_pivot_hash,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__fw_devlink_pickup_dangling_consumers,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+"still failed, changed cause",__get_user_pages,1,assembly: typed CPU/context storage binding required,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,result.json.gz
+gained,__inode_lru_list_add,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__irq_resolve_mapping,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__kernfs_new_node,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__kernfs_remove,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__kfree_rcu_sheaf,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__kthread_parkme,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__local_bh_enable_ip,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__migrate_enable,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__mutex_lock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__mutex_unlock_slowpath,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__oom_reap_task_mm,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,__page_cache_release,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__pageblock_pfn_to_page,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__percpu_down_read,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__percpu_rwsem_trylock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__perf_event_account_interrupt,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__perf_event_task_sched_in,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__perf_event_task_sched_out,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__perf_pmu_output_stop,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__perf_sw_event,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__printk_deferred_enter,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__printk_deferred_exit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__printk_safe_enter,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__printk_safe_exit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__pte_offset_map,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__ptrace_may_access,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__queue_work,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__radix_tree_preload,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__raise_softirq_irqoff,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__register_sysctl_table,1,codegen: unsupported argument ABI,,result.json.gz
+gained,__sched_clock_work,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__send_signal_locked,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__set_cyc2ns_scale,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__set_oom_adj,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__sprint_symbol,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__start,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",__switch_to,1,assembly: typed CPU/context storage binding required,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",result.json.gz
+gained,__sysvec_call_function,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__sysvec_call_function_single,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__sysvec_irq_work,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__sysvec_thermal,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__task_pid_nr_ns,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__tasklet_schedule_common,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__trace_array_puts,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__trace_bputs,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__trace_event_discard_commit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__tty_check_change,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__update_idle_core,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",__vfs_setxattr_noperm,1,codegen: unsupported argument ABI,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,result.json.gz
+gained,__virt_addr_valid,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__wait_on_freeing_inode,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__wake_up_klogd,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__warn,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__ww_mutex_lock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__x64_sys_arch_prctl,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__x64_sys_dup2,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",__x64_sys_get_robust_list,1,assembly: typed CPU/context storage binding required,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,result.json.gz
+"still failed, changed cause",__x64_sys_getcwd,1,assembly: typed CPU/context storage binding required,assembly: opcode=STAC; effect instruction requires its lowering: STAC,result.json.gz
+gained,__x64_sys_getppid,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__x64_sys_getpriority,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__x64_sys_getsid,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",__x64_sys_prlimit64,1,assembly: typed CPU/context storage binding required,assembly: opcode=STAC; effect instruction requires its lowering: STAC,result.json.gz
+"still failed, changed cause",__x64_sys_sched_getattr,1,assembly: typed CPU/context storage binding required,assembly: opcode=STAC; effect instruction requires its lowering: STAC,result.json.gz
+"still failed, changed cause",__x64_sys_sched_getparam,1,assembly: typed CPU/context storage binding required,assembly: opcode=STAC; effect instruction requires its lowering: STAC,result.json.gz
+gained,__x64_sys_sched_getscheduler,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__x64_sys_setpgid,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,__x64_sys_setpriority,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",__x64_sys_uprobe,1,assembly: typed CPU/context storage binding required,assembly: opcode=STAC; effect instruction requires its lowering: STAC,result.json.gz
+"still failed, changed cause",__xfd_enable_feature,1,assembly: typed CPU/context storage binding required,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",result.json.gz
+gained,_copy_from_iter_flushcache,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,_copy_mc_to_iter,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,_local_bh_enable,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,_raw_read_lock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,_raw_read_lock_bh,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,_raw_read_trylock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,_raw_read_unlock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,_raw_spin_lock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,_raw_spin_lock_bh,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,_raw_spin_trylock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,_raw_spin_trylock_bh,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,_raw_spin_unlock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,_raw_write_lock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,_raw_write_lock_bh,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,_raw_write_lock_nested,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,_raw_write_trylock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,_raw_write_unlock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,_task_rq_lock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,_vm_unmap_aliases,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,account_guest_time,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,account_process_tick,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,account_user_time,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,acpi_battery_init_alarm,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,acpi_battery_probe,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,acpi_ds_eval_buffer_field_operands,1,codegen: unsupported argument ABI,,result.json.gz
+"still failed, changed cause",acpi_os_read_memory,1,assembly: typed CPU/context storage binding required,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,result.json.gz
+"still failed, changed cause",acpi_os_write_memory,1,assembly: typed CPU/context storage binding required,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,result.json.gz
+gained,acpi_osc_handshake,1,codegen: unsupported argument ABI,,result.json.gz
+gained,acpi_ps_execute_table,1,codegen: unsupported argument ABI,,result.json.gz
+gained,acpi_run_osc,1,codegen: unsupported argument ABI,,result.json.gz
+"still failed, changed cause",acpi_walk_namespace,1,codegen: unsupported argument ABI,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,result.json.gz
+gained,alloc_from_pcs,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,alloc_pages_bulk_noprof,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,alloc_pid,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,alps_set_abs_params_mt_common,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,alps_set_abs_params_ss4_v2,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,alps_set_abs_params_v7,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+"still failed, changed cause",amd_ibs_init,1,assembly: typed CPU/context storage binding required,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",result.json.gz
+gained,amd_pstate_profile_probe,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,apic_mem_wait_icr_idle_timeout,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,apply_range_set_cb,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,arch_perf_update_userpage,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,arch_pick_mmap_layout,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+"still failed, changed cause",arch_prctl_spec_ctrl_set,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,result.json.gz
+"still failed, changed cause",arch_tlbbatch_flush,1,assembly: typed CPU/context storage binding required,assembly: opcode=CLI; effect instruction requires its lowering: CLI,result.json.gz
+gained,arch_uprobe_analyze_insn,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,arch_uprobe_exception_notify,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,atomic_notifier_call_chain,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,balance_dirty_pages_ratelimited_flags,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,balance_push,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,balance_push_set,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bdi_register_va,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,bh_pool_kick_highpri,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bh_pool_kick_normal,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_address_lookup,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",bpf_check_attach_target,1,assembly: typed CPU/context storage binding required,codegen: BPF stack limit exceeded,result.json.gz
+"still failed, changed cause",bpf_core_apply,1,codegen: unsupported argument ABI,codegen: BPF stack limit exceeded,result.json.gz
+gained,bpf_disable_instrumentation,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_enable_instrumentation,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_enable_instrumentation.9758,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_get_kallsym,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_has_frame_pointer,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_hash_map_seq_find_next,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_hash_map_seq_stop,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_iter_task_vma_next,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_link_prime,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_local_storage_map_free,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_map_alloc_id,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_percpu_array_copy,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_percpu_array_update,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_percpu_hash_copy,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_percpu_hash_update,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_preempt_disable,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_preempt_enable,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_prog_alloc_id,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_prog_report_arena_violation,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_put_buffers,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_put_raw_tracepoint,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_raw_tp_link_attach,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_raw_tp_link_release,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_rcu_read_lock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_rcu_read_unlock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",bpf_res_spin_lock_irqsave,1,assembly: typed CPU/context storage binding required,assembly: opcode=CLI; effect instruction requires its lowering: CLI,result.json.gz
+gained,bpf_res_spin_unlock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",bpf_res_spin_unlock_irqrestore,1,assembly: typed CPU/context storage binding required,assembly: opcode=STI; effect instruction requires its lowering: STI,result.json.gz
+"still failed, changed cause",bpf_spin_unlock,1,assembly: typed CPU/context storage binding required,assembly: opcode=STI; effect instruction requires its lowering: STI,result.json.gz
+gained,bpf_struct_ops_map_link_fill_link_info,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_struct_ops_map_link_show_fdinfo,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_task_fd_query,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_task_from_pid,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_task_from_vpid,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_task_storage_free,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_task_work_irq,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_task_work_schedule,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,bpf_user_rnd_u32,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,btf_alloc_id,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,btf_get_fd_by_id,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,calculate_sigpending,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,cap_capget,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,cap_ptrace_access_check,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,cap_ptrace_traceme,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,cap_safe_nice,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,check_kfunc_call,1,codegen: unsupported argument ABI,,result.json.gz
+gained,check_move_unevictable_folios,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",check_null_seg_clears_base,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",result.json.gz
+gained,check_same_owner,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,choose_mountpoint,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,clear_refs_pte_range,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,clear_tasks_mm_cpumask,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,clear_ti_thread_flag,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,copy_creds,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",copy_map_value_locked,1,assembly: typed CPU/context storage binding required,assembly: opcode=CLI; effect instruction requires its lowering: CLI,result.json.gz
+gained,copy_namespaces,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,copy_oom_score_adj,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,copy_page_to_iter_nofault,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",copy_process,1,assembly: typed CPU/context storage binding required,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,result.json.gz
+gained,copy_thread,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+"still failed, changed cause",core_sys_select,1,assembly: typed CPU/context storage binding required,assembly: opcode=STAC; effect instruction requires its lowering: STAC,result.json.gz
+gained,cpu_curr_snapshot,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,cpu_stop_queue_work,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,cpuidle_get_driver,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,cpuidle_use_deepest_state,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,current_is_single_threaded,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,current_save_fsgs,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,cyc2ns_read_begin,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,cyc2ns_read_end,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,d_alloc_parallel,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,d_lru_add,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,d_lru_del,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,d_make_discardable,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,d_parent_ino,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,d_walk,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,defer_free,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,delay_tsc,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,dentry_lru_isolate,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,dentry_lru_isolate_shrink,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,dentry_name,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,destroy_workqueue,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,detach_task_ctx_data,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,device_create,1,codegen: unsupported argument ABI,,result.json.gz
+"still failed, changed cause",dget_parent,1,assembly: typed CPU/context storage binding required,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,result.json.gz
+gained,disable_TSC,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,disable_smp,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,disable_trace_buffered_event,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,dissolve_on_fput,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,dl_bw_manage,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,dl_cpuset_cpumask_can_shrink,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,dl_task_check_affinity,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",do_arch_prctl_64,1,assembly: typed CPU/context storage binding required,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,result.json.gz
+gained,do_freezer_trap,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,do_getpgid,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,do_notify_parent,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,do_notify_parent_cldstop,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,do_send_specific,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,do_swap_page,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,do_task_stat,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,double_rq_lock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,down_read,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,down_read_interruptible,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,down_read_killable,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,down_read_trylock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,down_write,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,down_write_killable,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,down_write_trylock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,downgrade_write,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,dput,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,dput_to_list,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,ds_clear_cea,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,ds_update_cea,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,dump_header,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",early_init_amd,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",result.json.gz
+gained,early_init_centaur,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,early_init_hygon,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,early_init_zhaoxin,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,ebpfos_executor_root_lease_begin,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,ebpfos_executor_root_lease_end,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,ebpfos_executor_root_lease_try_begin_slot,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,enable_cpuid,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,enable_step,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,enable_trace_buffered_event,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,event_enable_probe,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,event_enable_trigger,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,event_filter_pid_sched_process_exit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,event_filter_pid_sched_process_fork,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,event_pid_write,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,evict_inodes,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,exit_mmap,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,exit_oom_victim,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,exit_tasks_rcu_start,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,f_getown,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,f_setown,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,fd_install,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,fget_task_next,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,file_check_and_advance_wb_err,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,filemap_fault_recheck_pte_none,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,filemap_get_entry,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,filemap_get_folios_contig,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,filemap_get_folios_dirty,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,filemap_get_folios_tag,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,filemap_get_read_batch,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,filemap_map_pages,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,filemap_range_has_page,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,filemap_range_has_writeback,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",find_active_uprobe_rcu,1,assembly: typed CPU/context storage binding required,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,result.json.gz
+gained,find_get_entries,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,find_get_pid,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,find_get_task,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,find_get_task_by_vpid,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,find_inode_fast,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,find_io_range_by_fwnode,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,find_later_rq,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,find_lively_task_by_vpid,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,find_lock_entries,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,find_lock_task_mm,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,find_lowest_rq,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,find_ucounts,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,finish_fault,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,finish_mkwrite_fault,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,first_valid_pfn,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,first_valid_pfn.12496,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,first_valid_pfn.13795,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,flush_rcu_sheaf,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,flush_signals,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+"still failed, changed cause",flush_tlb_kernel_range,1,assembly: typed CPU/context storage binding required,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,result.json.gz
+"still failed, changed cause",flush_tlb_mm_range,1,assembly: typed CPU/context storage binding required,assembly: opcode=CLI; effect instruction requires its lowering: CLI,result.json.gz
+gained,fnpid_start,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,folio_add_anon_rmap_ptes,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,folio_batch_move_lru,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,folio_end_private_2,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,folio_get_anon_vma,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,folio_isolate_lru,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,folio_lock_anon_vma_read,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,folio_mark_accessed,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,folio_referenced_one,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,folio_wait_bit_common,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,folio_wake_bit,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,folio_walk_start,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,folios_put_refs,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,follow_pfnmap_end,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,follow_pfnmap_start,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,fpid_start,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,fpid_stop,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,fpregs_lock_and_load,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,fpregs_mark_activate,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+"still failed, changed cause",fpu__clear_user_states,1,assembly: typed CPU/context storage binding required,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",result.json.gz
+"still failed, changed cause",fpu__drop,1,assembly: typed CPU/context storage binding required,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",result.json.gz
+"still failed, changed cause",fpu__init_system_early_generic,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,assembly: opcode=HLT; effect instruction requires its lowering: HLT,result.json.gz
+gained,fpu_clone,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,fpu_flush_thread,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,fpu_sync_fpstate,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,fput,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,fput_close,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,fput_close_sync,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",fred_sysvec_apic_timer_interrupt,1,assembly: typed CPU/context storage binding required,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,result.json.gz
+"still failed, changed cause",fred_sysvec_call_function,1,assembly: typed CPU/context storage binding required,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,result.json.gz
+"still failed, changed cause",fred_sysvec_call_function_single,1,assembly: typed CPU/context storage binding required,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,result.json.gz
+"still failed, changed cause",fred_sysvec_error_interrupt,1,assembly: typed CPU/context storage binding required,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,result.json.gz
+"still failed, changed cause",fred_sysvec_irq_work,1,assembly: typed CPU/context storage binding required,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,result.json.gz
+gained,fred_sysvec_reschedule_ipi,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",fred_sysvec_spurious_apic_interrupt,1,assembly: typed CPU/context storage binding required,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,result.json.gz
+"still failed, changed cause",fred_sysvec_thermal,1,assembly: typed CPU/context storage binding required,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,result.json.gz
+"still failed, changed cause",fred_sysvec_x86_platform_ipi,1,assembly: typed CPU/context storage binding required,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,result.json.gz
+gained,free_frozen_page_commit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,free_reserved_page,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,free_to_partial_list,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,free_to_pcs,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,free_unref_folios,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,ftrace_location_range,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",ftrace_mod_get_kallsym,1,assembly: typed CPU/context storage binding required,codegen: unsupported argument ABI,result.json.gz
+gained,ftrace_ops_trampoline,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,ftrace_pid_follow_sched_process_exit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,ftrace_pid_follow_sched_process_fork,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,function_args_trace_call,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,function_trace_call,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,futex_hash,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,futex_hash_allocate_default,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,futex_hash_prctl,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",futex_lock_pi,1,assembly: typed CPU/context storage binding required,codegen: unsupported argument ABI,result.json.gz
+gained,futex_pivot_pending,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,futex_private_hash,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,futex_q_lockptr_lock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,futex_ref_is_dead,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",futex_unqueue,1,assembly: typed CPU/context storage binding required,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,result.json.gz
+gained,fw_devlink_purge_absent_suppliers,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,fwnode_connection_find_match,1,codegen: unsupported argument ABI,,result.json.gz
+"still failed, changed cause",fwnode_connection_find_matches,1,codegen: unsupported argument ABI,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,result.json.gz
+gained,get_close_on_exec,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,get_cpu_cap,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,get_file_active,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,get_mm_exe_file,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,get_next_ino,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",get_page_from_freelist,1,assembly: typed CPU/context storage binding required,assembly: opcode=CLI; effect instruction requires its lowering: CLI,result.json.gz
+gained,get_pid_task,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,get_segment_selector,1,assembly: opcode=MOV32rs; missing KOperation descriptor: MOV32rs,,result.json.gz
+gained,get_sequential_mnt_ns,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,get_signal,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+"still failed, changed cause",get_task_cred,1,assembly: typed CPU/context storage binding required,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,result.json.gz
+gained,get_task_pid,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",getrusage,1,assembly: typed CPU/context storage binding required,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,result.json.gz
+gained,grab_requested_mnt_ns,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,graph_entry,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,group_pin_kill,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,group_send_sig_info,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",gunzip,1,codegen: unsupported argument ABI,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,result.json.gz
+"still failed, changed cause",gup_fast_fallback,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,result.json.gz
+gained,gup_fast_pud_leaf,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,handle_pte_marker,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,handle_spurious_interrupt,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,has_ns_capability,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,has_ns_capability_noaudit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,hrtimer_run_queues,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,htab_map_free_internal_structs,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",htab_unlock_bucket,1,assembly: typed CPU/context storage binding required,assembly: opcode=STI; effect instruction requires its lowering: STI,result.json.gz
+gained,idle_inject_timer_fn,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,idr_preload,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",init_amd,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",result.json.gz
+"still failed, changed cause",init_centaur,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",result.json.gz
+"still failed, changed cause",init_hygon,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",result.json.gz
+gained,init_idle,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",init_intel,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",result.json.gz
+"still failed, changed cause",init_zhaoxin,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",result.json.gz
+gained,inode_init_always_gfp,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,inode_lru_isolate,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,input_inject_event,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,insert_header,1,codegen: unsupported argument ABI,,result.json.gz
+gained,insert_page,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,insert_pages,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,insert_pfn,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,int3_update,1,codegen: unsupported argument ABI,,result.json.gz
+"still failed, changed cause",intel_pmu_drain_bts_buffer,1,assembly: typed CPU/context storage binding required,codegen: BPF stack limit exceeded,result.json.gz
+gained,intel_pmu_lbr_add,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,intel_pmu_lbr_del,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,iov_iter_extract_xarray_pages,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,irq_check_status_bit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,irq_enter,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,irq_enter_rcu,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",irq_forced_thread_fn,1,assembly: typed CPU/context storage binding required,assembly: opcode=CLI; effect instruction requires its lowering: CLI,result.json.gz
+gained,irq_get_next_irq,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,irq_has_action,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,irq_thread,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,irq_work_queue,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,irq_work_queue_on,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,is_bpf_text_address,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,is_subdir,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,iter_xarray_get_pages,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,iunique,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",kernel_fpu_begin_mask,1,assembly: typed CPU/context storage binding required,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,result.json.gz
+gained,kernfs_activate,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_activate_one,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_active,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_add_one,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_dop_revalidate,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_drain,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_find_and_get_node_by_id,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_find_and_get_ns,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_find_ns,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_get_parent,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_get_parent_dentry,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_iop_get_link,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_iop_getattr,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_iop_lookup,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_iop_permission,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_iop_setattr,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_link_sibling,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_name,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_new_node,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_next_descendant_post,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_notify,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_notify_workfn,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_path_from_node,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_path_from_node_locked,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_put,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_remove,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_remove_by_name_ns,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_remove_self,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_rename_ns,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_root,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_root_flags,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_setattr,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_should_drain_open_files,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_show,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_unlink_sibling,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_vfs_user_xattr_set,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_walk_and_get_ns,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_xattr_get,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kernfs_xattr_set,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kick_pool,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kill_fasync,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kill_pid_info_type,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kill_pid_usb_asyncio,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kill_proc_info,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kmem_cache_alloc_bulk_noprof,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kmem_cache_prefill_sheaf,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kmem_cache_return_sheaf,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",kpage_read,1,assembly: typed CPU/context storage binding required,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,result.json.gz
+gained,kstat_irqs_usr,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kthread_fetch_affinity,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,kthread_set_per_cpu,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,kthread_stop,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,list_lru_count_one,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,local_clock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,lock_device_hotplug_sysfs,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,lock_mount_exact,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,lock_next_vma,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,lock_task_sighand,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,lock_vma_under_rcu,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,logic_pio_to_hwaddr,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,logic_pio_trans_cpuaddr,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,lookup_mnt,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,lru_add,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,lru_add_drain,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,lru_add_drain_cpu_zone,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,lru_add_drain_per_cpu,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,lru_note_cost_refault,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,lru_note_cost_unlock_irq,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,lruvec_unlock_irq,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,m_start.15454,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,m_stop.15455,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,memremap,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,migrate_disable,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,migrate_enable,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,mincore_pte_range,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,mlock_drain_local,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,mlock_folio,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,mlock_folio_batch,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,mlock_new_folio,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,mlock_pte_range,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,mnt_pin_kill,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,move_folios_to_lru,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,move_page_tables,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,mt_find,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,mt_next,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,mt_prev,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,mtree_load,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,munlock_folio,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,n_tty_open,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,n_tty_set_termios,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,n_tty_write_wakeup,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,native_sched_clock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,native_sched_clock_from_tsc,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,nbcon_cpu_emergency_enter,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,nbcon_cpu_emergency_exit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,nbcon_legacy_emit_next_record,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",next_tgid,1,assembly: typed CPU/context storage binding required,codegen: aggregate returns are not supported,result.json.gz
+gained,on_each_cpu_cond_mask,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,oom_badness,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,oom_kill_process,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,oops_enter,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,out_of_memory,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,p4_hw_config,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,p_stop,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,page_cache_async_ra,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,page_cache_sync_ra,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,page_vma_mapped_walk,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,pagemap_pmd_range,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,pagemap_scan_pmd_entry,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,pagetypeinfo_showblockcount_print,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,parse_topology_leaf,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,partition_sched_domains,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,path_init,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,path_is_mountpoint,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,pcpu_alloc_first_chunk,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,perf_check_permission,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_event_ctx_lock_nested,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_event_exec,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_event_fd_array_release,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_event_output,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_event_output_backward,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_event_output_forward,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_event_read,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_event_task_tick,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_event_wakeup,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_ftrace_function_call,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_get_page_size,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_ibs_nmi_handler,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_iterate_sb,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_mmap_rb,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_output_begin,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_output_begin_backward,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_output_begin_forward,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_output_end,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_output_put_handle,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_remove_from_owner,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_sched_cb_dec,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_sched_cb_inc,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_tp_event,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_alarm_class,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_alloc_vmap_area,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_amd_pstate_cppc_req2,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_amd_pstate_epp_perf,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_amd_pstate_perf,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_balance_dirty_pages,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_bdi_dirty_ratelimit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_bpf_trace_printk,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_bpf_xdp_link_attach_failed,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_cap_capable,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_cdev_update,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_console,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_contention_begin,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_contention_end,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_cpu,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_cpu_frequency_limits,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_cpu_idle_miss,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_cpu_latency_qos_request,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_cpuhp_enter,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_cpuhp_exit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_cpuhp_multi_enter,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_csd_function,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_csd_queue_cpu,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_ctime,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_ctime_ns_xchg,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_dev_pm_qos_request,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_devres,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_dma_alloc_class,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_dma_alloc_sgt,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_dma_free_class,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_dma_free_sgt,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_dma_map,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_dma_map_sg,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_dma_map_sg_err,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_dma_sync_sg,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_dma_sync_single,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_dma_unmap,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_dma_unmap_sg,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_emulate_vsyscall,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_error_report_template,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_exceptions,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_exit_mmap,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_file_check_and_advance_wb_err,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_filemap_set_wb_err,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_fill_mg_cmtime,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_finish_task_reaping,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_free_vmap_area_noflush,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_global_dirty_state,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_guest_halt_poll_ns,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_hrtimer_class,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_hrtimer_expire_entry,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_hrtimer_rearm,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_hrtimer_setup,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_hrtimer_start,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_initcall_finish,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_initcall_level,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_initcall_start,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_ipi_send_cpu,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_ipi_send_cpumask,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_irq_handler_entry,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_irq_handler_exit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_irq_matrix_cpu,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_irq_matrix_global,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_irq_matrix_global_update,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_itimer_expire,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_itimer_state,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_kfree,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_kmalloc,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_kmem_cache_alloc,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_kmem_cache_free,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_ma_op,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_ma_read,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_ma_write,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mark_victim,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mem_connect,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mem_disconnect,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_migration_pte,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_calculate_totalreserve_pages,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_filemap_fault,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_filemap_op_page_cache,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_filemap_op_page_cache_range,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_lru_activate,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_lru_insertion,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_migrate_pages,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_migrate_pages_start,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_page,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_page_alloc,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_page_alloc_extfrag,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_page_free,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_page_free_batched,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_page_pcpu_drain,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_setup_per_zone_lowmem_reserve,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_setup_per_zone_wmarks,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_shrink_slab_end,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_shrink_slab_start,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_vmscan_direct_reclaim_begin_template,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_vmscan_direct_reclaim_end_template,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_vmscan_kswapd_clear_hopeless,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_vmscan_kswapd_reclaim_fail,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_vmscan_kswapd_sleep,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_vmscan_kswapd_wake,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_vmscan_lru_isolate,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_vmscan_lru_shrink_active,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_vmscan_lru_shrink_inactive,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_vmscan_node_reclaim_begin,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_vmscan_reclaim_pages,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_vmscan_throttled,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_vmscan_wakeup_kswapd,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mm_vmscan_write_folio,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mmap_lock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_mmap_lock_acquire_returned,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_msr_trace_class,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_nmi_handler,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_notifier_info,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_oom_score_adj_update,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_page_cache_ra_op,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_page_cache_ra_order,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_page_cache_ra_unbounded,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_pci_hp_event,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_pcie_link_event,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_pcie_ltssm_state_transition,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_percpu_alloc_percpu,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_percpu_alloc_percpu_fail,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_percpu_create_chunk,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_percpu_destroy_chunk,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_percpu_free_percpu,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_pm_qos_update,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_pstate_sample,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_purge_vmap_area_lazy,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_rcu_stall_warning,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_rcu_utilization,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_reclaim_retry_zone,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_rss_stat,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_sched_kthread_stop,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_sched_kthread_stop_ret,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_sched_kthread_work_execute_end,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_sched_kthread_work_execute_start,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_sched_kthread_work_queue_work,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_sched_migrate_task,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_sched_pi_setprio,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_sched_prepare_exec,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_sched_process_exec,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_sched_process_exit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_sched_process_fork,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_sched_process_template,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_sched_process_wait,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_sched_stat_runtime,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",perf_trace_sched_switch,1,assembly: typed CPU/context storage binding required,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,result.json.gz
+gained,perf_trace_sched_wake_idle_without_ipi,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",perf_trace_sched_wakeup_template,1,assembly: typed CPU/context storage binding required,codegen: unsupported argument ABI,result.json.gz
+gained,perf_trace_signal_deliver,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_signal_generate,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_skip_task_reaping,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_softirq,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_start_task_reaping,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_suspend_resume,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_swiotlb_bounced,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_sys_enter,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_sys_exit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_task_newtask,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_task_prctl_unknown,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_task_rename,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_tasklet,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_thermal_temperature,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_thermal_zone_trip,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_timer_base_idle,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_timer_class,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_timer_expire_entry,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_timer_start,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_tlb_flush,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_vector_activate,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_vector_alloc,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_vector_alloc_managed,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_vector_config,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_vector_free_moved,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_vector_mod,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_vector_reserve,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_vector_setup,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_vector_teardown,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_vm_unmapped_area,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_wake_reaper,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_wakeup_source,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_wbc_class,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_workqueue_activate_work,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_workqueue_execute_end,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_workqueue_execute_start,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_workqueue_queue_work,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_writeback_bdi_register,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_writeback_class,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_writeback_dirty_inode_template,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_writeback_folio_template,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_writeback_inode_template,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_writeback_pages_written,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_writeback_queue_io,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_writeback_sb_inodes_requeue,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_writeback_single_inode_template,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_writeback_work_class,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_writeback_write_inode_template,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_x86_fpu,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_x86_irq_vector,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_xdp_bulk_tx,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_xdp_cpumap_enqueue,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_xdp_cpumap_kthread,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_xdp_devmap_xmit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_xdp_exception,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,perf_trace_xdp_redirect_template,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,pfn_modify_allowed,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,pfn_valid,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,pid_getattr,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,pid_revalidate,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",pidfs_add_pid,1,assembly: typed CPU/context storage binding required,assembly: opcode=CLI; effect instruction requires its lowering: CLI,result.json.gz
+gained,pidfs_exit,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,pidfs_fh_to_dentry,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,pidfs_file_release,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,pidfs_remove_pid,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,platform_profile_cycle,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,play_idle_precise,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,prctl_set_mdwe,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,prctl_set_thp_disable,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,preempt_schedule_common,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,preempt_schedule_notrace,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,prepare_kswapd_sleep,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,prepend_path,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,print_cfs_rq,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,print_cfs_stats,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,print_cpu_stall,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,print_local_APICs,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,print_other_cpu_stall,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,print_rt_stats,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",proc_dointvec_conv,1,codegen: unsupported argument ABI,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,result.json.gz
+"still failed, changed cause",proc_douintvec_conv,1,codegen: unsupported argument ABI,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,result.json.gz
+gained,proc_fd_getattr,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,proc_fd_permission,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,proc_get_vma,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,proc_invalidate_siblings_dcache,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,proc_pid_lookup,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,proc_pid_status,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,proc_task_lookup,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,pte_offset_map_lock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,ptrace_event_pid,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,ptrace_signal,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,ptrace_stop,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,ptracer_capable,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,pty_close,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,pty_open,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,pty_unthrottle,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,pull_dl_task,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,pull_rt_task,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,put_ucounts,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,putreg,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,query_matching_vma,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,queue_stop_cpus_work,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",queued_spin_lock_slowpath,1,assembly: opcode=XCHG16rm; memory instruction requires its lowering: XCHG16rm,assembly: opcode=XCHG16rm; KOperation binding missing: locked_xchg16,result.json.gz
+gained,radix_tree_maybe_preload,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,raise_ktimers_thread,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,raise_softirq,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,raise_softirq_irqoff,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,ramfs_get_inode,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,raw_spin_rq_lock_nested,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,raw_spin_rq_trylock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,rcu_all_qs,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",rcu_cpu_kthread,1,assembly: typed CPU/context storage binding required,assembly: opcode=CLI; effect instruction requires its lowering: CLI,result.json.gz
+gained,rcu_dump_cpu_stacks,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,rcu_exp_handler,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,rcu_exp_sel_wait_wake,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,rcu_fwd_progress_check,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,rcu_is_watching,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,rcu_read_unlock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,rcu_sched_clock_irq,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,rcuwait_wake_up,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,recalc_sigpending_tsk,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,reclaim_and_purge_vmap_areas,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,reclaim_pages,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,register_ftrace_graph,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",release_task,1,assembly: typed CPU/context storage binding required,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,result.json.gz
+gained,resched_cpu,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",resilient_queued_spin_lock_slowpath,1,assembly: opcode=XCHG16rm; memory instruction requires its lowering: XCHG16rm,assembly: opcode=XCHG16rm; KOperation binding missing: locked_xchg16,result.json.gz
+gained,resilient_tas_spin_lock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,rest_init,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,resume_user_mode_work,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,rhashtable_walk_start_check,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,rhashtable_walk_stop,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",rht_assign_unlock,1,assembly: typed CPU/context storage binding required,assembly: opcode=STI; effect instruction requires its lowering: STI,result.json.gz
+"still failed, changed cause",rht_unlock,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,assembly: opcode=STI; effect instruction requires its lowering: STI,result.json.gz
+"still failed, changed cause",rht_unlock.14809,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,assembly: opcode=STI; effect instruction requires its lowering: STI,result.json.gz
+"still failed, changed cause",rht_unlock.15334,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,assembly: opcode=STI; effect instruction requires its lowering: STI,result.json.gz
+gained,ring_buffer_consume,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,ring_buffer_discard_commit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,ring_buffer_get,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,ring_buffer_lock_reserve,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,ring_buffer_nest_end,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,ring_buffer_nest_start,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,ring_buffer_resize,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,ring_buffer_unlock_commit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,ring_buffer_write,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,rq_attach_root,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,rt_mutex_postunlock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,rt_mutex_schedule,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,rt_mutex_slowlock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,rt_mutex_slowunlock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,rt_mutex_start_proxy_lock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,rto_push_irq_work_func,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,rwsem_down_read_slowpath,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,rwsem_down_write_slowpath,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,saved_cmdlines_start,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,saved_cmdlines_stop,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",sched_balance_rq,1,assembly: typed CPU/context storage binding required,codegen: BPF stack limit exceeded,result.json.gz
+gained,sched_clock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,sched_clock_cpu,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,sched_cpu_dying,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,sched_dl_do_global,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,sched_dl_global_validate,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,sched_getaffinity,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,sched_setaffinity,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,sched_show_task,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,sched_update_asym_prefer_cpu,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,schedule,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,schedule_preempt_disabled,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",schedule_tail,1,assembly: typed CPU/context storage binding required,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,result.json.gz
+gained,search_bpf_extables,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,select_collect2,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,select_task_rq_dl,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,select_task_rq_rt,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,send_sigio,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",send_sigio_to_task,1,assembly: typed CPU/context storage binding required,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,result.json.gz
+gained,send_signal_locked,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,send_sigurg,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,send_sigurg_to_task,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,serport_ldisc_hangup,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,serport_ldisc_open,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,serport_serio_close,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,serport_serio_open,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,set_personality_64bit,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,set_personality_ia32,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,set_task_max_allowed_capacity,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,set_tsc_mode,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,setup_irq_thread,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,sg_miter_next,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,sg_miter_stop,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,shmem_confirm_swap,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,shmem_evict_inode,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,shmem_get_inode,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,shmem_lock,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,shmem_partial_swap_usage,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,shmem_reserve_inode,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",shmem_symlink,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding,result.json.gz
+"still failed, changed cause",shmem_unuse,1,assembly: typed CPU/context storage binding required,codegen: BPF stack limit exceeded,result.json.gz
+gained,should_defer_flush,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,show_all_workqueues,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,show_freezable_workqueues,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,show_one_workqueue,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,show_state_filter,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,shrink_dcache_tree,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,shrink_dentry_list,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,signal_wake_up_state,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+"still failed, changed cause",simple_xattr_add,1,assembly: typed CPU/context storage binding required,assembly: opcode=CLI; effect instruction requires its lowering: CLI,result.json.gz
+gained,simple_xattr_get,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,simple_xattr_list,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,simple_xattr_set,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,simple_xattrs_free,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,smaps_pte_range,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,smp_call_function,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,smp_call_function_any,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,smp_call_function_single,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,smp_call_function_single_async,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,speculation_ctrl_update_current,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,srcu_expedite_current,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",stash_dentry,1,assembly: typed CPU/context storage binding required,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,result.json.gz
+gained,stashed_dentry_get,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,stop_two_cpus,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,strict_work_handler,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,switch_fpu_return,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,sync_inodes_sb,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,sync_rcu_exp_select_node_cpus,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,syscall_regfunc,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,syscall_unregfunc,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,sysfs_add_bin_file_mode_ns,1,codegen: unsupported argument ABI,,result.json.gz
+gained,sysfs_add_file_mode_ns,1,codegen: unsupported argument ABI,,result.json.gz
+gained,sysfs_file_ops,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,sysfs_unbreak_active_protection,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,sysrq_sched_debug_show,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,sysvec_reschedule_ipi,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,t_show_filters,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,take_dentry_name_snapshot,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,task_bp_pinned,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,task_dump_owner,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,task_seq_get_next,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,task_set_syscall_user_dispatch,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,task_will_free_mem,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,task_work_add,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,tasklet_unlock,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,terminate_walk,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,therm_throt_device_show_core_power_limit_count,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,therm_throt_device_show_core_throttle_count,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,therm_throt_device_show_core_throttle_max_time_ms,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,therm_throt_device_show_core_throttle_total_time_ms,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,therm_throt_device_show_package_power_limit_count,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,therm_throt_device_show_package_throttle_count,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,therm_throt_device_show_package_throttle_max_time_ms,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,therm_throt_device_show_package_throttle_total_time_ms,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,thread_group_cputime,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,timerslack_ns_show,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,timerslack_ns_write,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,to_shrink_list,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",toggle_bp_slot,1,assembly: typed CPU/context storage binding required,assembly: opcode=CLI; effect instruction requires its lowering: CLI,result.json.gz
+gained,trace_adjust_address,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_buffer_unlock_commit_nostack,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_buffer_unlock_commit_regs,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_buffered_event_enable,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_clock_local,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_alarm_class,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_alloc_vmap_area,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_amd_pstate_cppc_req2,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_amd_pstate_epp_perf,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_amd_pstate_perf,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_balance_dirty_pages,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_bdi_dirty_ratelimit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_bpf_trace_printk,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_bpf_xdp_link_attach_failed,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_cap_capable,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_cdev_update,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_console,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_contention_begin,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_contention_end,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_cpu,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_cpu_frequency_limits,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_cpu_idle_miss,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_cpu_latency_qos_request,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_cpuhp_enter,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_cpuhp_exit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_cpuhp_multi_enter,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_csd_function,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_csd_queue_cpu,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_ctime,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_ctime_ns_xchg,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_dev_pm_qos_request,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_devres,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_dma_alloc_class,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_dma_alloc_sgt,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_dma_free_class,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_dma_free_sgt,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_dma_map,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_dma_map_sg,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_dma_map_sg_err,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_dma_sync_sg,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_dma_sync_single,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_dma_unmap,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_dma_unmap_sg,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_emulate_vsyscall,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_error_report_template,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_exceptions,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_exit_mmap,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_file_check_and_advance_wb_err,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_filemap_set_wb_err,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_fill_mg_cmtime,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_finish_task_reaping,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_free_vmap_area_noflush,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_global_dirty_state,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_guest_halt_poll_ns,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_hrtimer_class,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_hrtimer_expire_entry,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_hrtimer_rearm,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_hrtimer_setup,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_hrtimer_start,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_initcall_finish,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_initcall_level,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_initcall_start,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_ipi_send_cpu,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_ipi_send_cpumask,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_irq_handler_entry,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_irq_handler_exit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_irq_matrix_cpu,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_irq_matrix_global,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_irq_matrix_global_update,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_itimer_expire,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_itimer_state,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_kfree,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_kmalloc,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_kmem_cache_alloc,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_kmem_cache_free,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_ma_op,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_ma_read,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_ma_write,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mark_victim,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mem_connect,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mem_disconnect,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_migration_pte,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_calculate_totalreserve_pages,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_filemap_fault,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_filemap_op_page_cache,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_filemap_op_page_cache_range,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_lru_activate,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_lru_insertion,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_migrate_pages,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_migrate_pages_start,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_page,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_page_alloc,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_page_alloc_extfrag,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_page_free,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_page_free_batched,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_page_pcpu_drain,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_setup_per_zone_lowmem_reserve,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_setup_per_zone_wmarks,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_shrink_slab_end,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_shrink_slab_start,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_vmscan_direct_reclaim_begin_template,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_vmscan_direct_reclaim_end_template,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_vmscan_kswapd_clear_hopeless,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_vmscan_kswapd_reclaim_fail,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_vmscan_kswapd_sleep,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_vmscan_kswapd_wake,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_vmscan_lru_isolate,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_vmscan_lru_shrink_active,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_vmscan_lru_shrink_inactive,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_vmscan_node_reclaim_begin,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_vmscan_reclaim_pages,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_vmscan_throttled,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_vmscan_wakeup_kswapd,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mm_vmscan_write_folio,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mmap_lock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_mmap_lock_acquire_returned,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_msr_trace_class,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_nmi_handler,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_notifier_info,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_oom_score_adj_update,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_page_cache_ra_op,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_page_cache_ra_order,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_page_cache_ra_unbounded,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_pci_hp_event,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_pcie_link_event,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_pcie_ltssm_state_transition,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_percpu_alloc_percpu,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_percpu_alloc_percpu_fail,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_percpu_create_chunk,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_percpu_destroy_chunk,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_percpu_free_percpu,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_pm_qos_update,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_pstate_sample,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_purge_vmap_area_lazy,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_rcu_stall_warning,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_rcu_utilization,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_reclaim_retry_zone,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_rss_stat,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_sched_kthread_stop,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_sched_kthread_stop_ret,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_sched_kthread_work_execute_end,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_sched_kthread_work_execute_start,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_sched_kthread_work_queue_work,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_sched_migrate_task,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_sched_pi_setprio,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_sched_prepare_exec,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_sched_process_exec,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_sched_process_exit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_sched_process_fork,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_sched_process_template,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_sched_process_wait,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_sched_stat_runtime,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",trace_event_raw_event_sched_switch,1,assembly: typed CPU/context storage binding required,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,result.json.gz
+gained,trace_event_raw_event_sched_wake_idle_without_ipi,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_sched_wakeup_template,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_signal_deliver,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_signal_generate,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_skip_task_reaping,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_softirq,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_start_task_reaping,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_suspend_resume,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_swiotlb_bounced,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_sys_enter,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_sys_exit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_task_newtask,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_task_prctl_unknown,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_task_rename,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_tasklet,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_thermal_temperature,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_thermal_zone_trip,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_timer_base_idle,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_timer_class,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_timer_expire_entry,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_timer_start,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_tlb_flush,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_vector_activate,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_vector_alloc,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_vector_alloc_managed,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_vector_config,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_vector_free_moved,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_vector_mod,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_vector_reserve,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_vector_setup,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_vector_teardown,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_vm_unmapped_area,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_wake_reaper,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_wakeup_source,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_wbc_class,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_workqueue_activate_work,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_workqueue_execute_end,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_workqueue_execute_start,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_workqueue_queue_work,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_writeback_bdi_register,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_writeback_class,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_writeback_dirty_inode_template,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_writeback_folio_template,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_writeback_inode_template,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_writeback_pages_written,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_writeback_queue_io,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_writeback_sb_inodes_requeue,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_writeback_single_inode_template,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_writeback_work_class,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_writeback_write_inode_template,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_x86_fpu,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_x86_irq_vector,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_xdp_bulk_tx,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_xdp_cpumap_enqueue,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_xdp_cpumap_kthread,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_xdp_devmap_xmit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_xdp_exception,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_raw_event_xdp_redirect_template,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_event_trigger_enable_disable,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,trace_find_cmdline,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_function,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_last_func_repeats,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,trace_user_stack_print,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,tracefs_reconfigure,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,tracing_mark_raw_write,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",tracing_mark_write,1,assembly: typed CPU/context storage binding required,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,result.json.gz
+gained,tracing_saved_cmdlines_size_read,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,tracing_saved_cmdlines_size_write,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,truncate_inode_pages_final,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,try_to_claim_block,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,try_to_generate_entropy,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,try_to_migrate_one,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",try_to_unlazy,1,assembly: typed CPU/context storage binding required,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,result.json.gz
+gained,try_to_unlazy_next,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,try_to_unmap_one,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,tty_kclose,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,tty_kopen,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,tty_ldisc_lock,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,tty_ldisc_release,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,tty_ldisc_unlock,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,tty_port_close,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,tty_port_close_end,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,tty_port_hangup,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,uart_port_activate,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,uart_shutdown,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,unbind_worker,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,unknown_nmi_error,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,unwind_deferred_cancel,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,up_read,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,up_write,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,update_cond_flag,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,update_process_times,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,uprobe_dup_mmap,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,uprobe_munmap,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+"still failed, changed cause",uprobe_notify_resume,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,assembly: typed CPU/context storage binding required,result.json.gz
+gained,uprobe_post_sstep_notifier,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,uprobe_pre_sstep_notifier,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,uretprobe_dispatcher,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,user_disable_single_step,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,user_proactive_reclaim,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+"still failed, changed cause",vm_map_ram,1,assembly: typed CPU/context storage binding required,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,result.json.gz
+gained,vma_start_read,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,vmstat_shepherd,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,vprintk_emit,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,wait_consider_task,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,wake_up_all_idle_cpus,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",wake_up_if_idle,1,assembly: typed CPU/context storage binding required,assembly: opcode=CLI; effect instruction requires its lowering: CLI,result.json.gz
+gained,wakeup_dirtytime_writeback,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,wakeup_flusher_threads,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,wakeup_flusher_threads_bdi,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",wb_workfn,1,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,assembly: typed CPU/context storage binding required,result.json.gz
+gained,work_busy,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,worker_attach_to_pool,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,result.json.gz
+gained,workingset_activation,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,workingset_test_recent,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,workqueue_congested,1,assembly: typed CPU/context storage binding required,,result.json.gz
+"still failed, changed cause",workqueue_online_cpu,1,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,result.json.gz
+gained,wq_worker_running,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,write_marker_to_buffer,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,write_raw_marker_to_buffer,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,ww_mutex_lock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,ww_mutex_lock_interruptible,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,ww_mutex_trylock,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,x86_pmu_handle_irq,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,xa_extract,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,xa_find,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,xa_find_after,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,xa_get_mark,1,assembly: typed CPU/context storage binding required,,result.json.gz
+gained,xa_load,1,assembly: typed CPU/context storage binding required,,result.json.gz
+changed compiler artifact,assembly.so,1,a80df94b2e6319df704d7582b7cba5bbcca4a42f03b96d49267c959af957c009,37c679471a342de74f5e2b2a7caca32a8dad063a3519ddf9826fa5866710eb7f,result.json.gz
+changed compiler artifact,bindings.so,1,89b27a35fdd99ba316316b52b327889deb397ad56bdd6838f62aec4813d8d944,8abf446b543c590e3f3fc7e8786903b81af2f6c832ab840d627805d047768ab2,result.json.gz
+changed compiler artifact,driver,1,93a5e8c66011add696baf04f9448a6577c5e230078f7acbf52a7a439e2d0244a,7817f5682f85f2b46486fde0ab804126aecfa9c28eded6136fef1702d91ac153,result.json.gz
+changed compiler artifact,field-tool,1,d0f30627f1bfc8aef2ba5c82d2ffc93b4269964ce1ec62d087e445e5cead4c5b,cb8700b08d5e7ec6462fe3313fe6b8b66a03e572e4334d5a1b83fb80f7a7e4a4,result.json.gz
+changed compiler artifact,kop-bindings.so,1,d78f03ee5f78d20b46161fe636721551746b9dc28c0593704b9d12d8b5918467,b1e98c984316186dd313baec9b884ba5dbdd24777f888b5309ed97f3563c41ef,result.json.gz
+changed compiler artifact,subprograms.so,1,1b754bab9902749ca1feba7a7ac7ff3ef303e3cf3cda3c5a81fa6190d26195c1,a6e7ad877b0a6ed5c5d3c648bd93e1ebc006ad64b5ca7c03ee7f3fef5ec6527a,result.json.gz
+changed compiler artifact,units,1,dcded7fe74711944b0ac0b05ff7b2031158255b281fe4b67d605888dfa443caf,a4dcc3cdb725a342e25880cd8939ad525c46a39b4460794e5e402c2f66ebf744,result.json.gz
+setup/compile cache operation,blob_decode_executed,35140,,,result.json.gz
+setup/compile cache operation,build/abi.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/arg-packets.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/asm-files.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/assembly.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/bindings.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/bounds.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/clamp.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/cttz.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/driver_executed,1,,,result.json.gz
+setup/compile cache operation,build/fences.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/field-tool_executed,1,,,result.json.gz
+setup/compile cache operation,build/field_authority_executed,1,,,result.json.gz
+setup/compile cache operation,build/field_authority_load_executed,1,,,result.json.gz
+setup/compile cache operation,build/identities.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/induction.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/kop-bindings.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/linker_executed,1,,,result.json.gz
+setup/compile cache operation,build/loader_executed,1,,,result.json.gz
+setup/compile cache operation,build/loop-counts.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/memory.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/offsets.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/result-codec_executed,1,,,result.json.gz
+setup/compile cache operation,build/returns.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/rounded.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/roundtrips.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/scalar-switches.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/scaled.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/sections.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/subprograms.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/tables.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/types.so_executed,1,,,result.json.gz
+setup/compile cache operation,build/units_executed,1,,,result.json.gz
+setup/compile cache operation,build/wide-integers.so_executed,1,,,result.json.gz
+setup/compile cache operation,extraction_executed,1,,,result.json.gz
+setup/compile cache operation,function_prefix_executed,21396,,,result.json.gz
+setup/compile cache operation,function_prefix_saved_executed,21396,,,result.json.gz
+setup/compile cache operation,function_result_executed,21396,,,result.json.gz
+setup/compile cache operation,image/assembly_executed,1,,,result.json.gz
+setup/compile cache operation,image/bindings_executed,1,,,result.json.gz
+setup/compile cache operation,image/original-inventory_executed,1,,,result.json.gz
+setup/compile cache operation,image/prepare_executed,1,,,result.json.gz
+setup/compile cache operation,image/prepared-inventory_executed,1,,,result.json.gz
+setup/compile cache operation,image/source-names_executed,1,,,result.json.gz
+setup/compile cache operation,lower/assembly-requirements_executed,19156,,,result.json.gz
+setup/compile cache operation,lower/assembly_executed,21396,,,result.json.gz
+setup/compile cache operation,lower/codegen_executed,17674,,,result.json.gz
+setup/compile cache operation,lower/idioms_executed,21396,,,result.json.gz
+setup/compile cache operation,lower/memory-lowering_executed,21396,,,result.json.gz
+setup/compile cache operation,lower/optimize_executed,21396,,,result.json.gz
+setup/compile cache operation,lower/refine_executed,21396,,,result.json.gz
+setup/compile cache operation,lower/types_executed,21396,,,result.json.gz

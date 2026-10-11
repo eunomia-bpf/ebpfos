@@ -27,6 +27,15 @@ producer schema before invoking the draft avoided publishing a broken delta.
 The additional host legacy-format fixture keeps an absent cause census unknown;
 only a present empty census authorizes an explicit zero opcode count.
 
+The [next complete compiler delta/CSV](../history/wk-runs/wk-20261011T081925Z-compiler-delta.md)
+repeats the identity-key trap: a preliminary host read requests `inputs`,
+while the saved producer schema is `input`. Its compressed error and key
+readback remain under `results/wk-20261011T081925Z/compiler-delta/`. The
+corrected comparison joins all 20,965 source names, matches 3,826 actual
+failed terminal logs and independently checks 25 reverse-edge blocker ranks.
+The +1,188 compiler movement is cross-descriptor feedback; correcting the
+schema supplies no KVM admission, closure count or incremental timing.
+
 ## Root cause
 
 The audit assumed a schema field absent from both produced and saved rows. A load return alone is also a different fact from the actual source subprogram's verdict; correcting the key had to preserve that distinction rather than compare only process status. The original traceback establishes a host audit error, not a compiler or stock-verifier rejection.
