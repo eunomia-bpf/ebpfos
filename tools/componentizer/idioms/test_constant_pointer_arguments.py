@@ -260,8 +260,74 @@ define i64 @tail_caller(ptr %a, ptr %b, ptr %c, ptr %d, ptr %e, i64 %seed, i1 %a
             repeated = run('five-register-repeat-ir', ['llvm-dis-18', again / 'linked.bc', '-o', '-'])
             assert text.splitlines()[1:] == repeated.splitlines()[1:]
         five_register_cases[variant] = dict(bound_bodies=expected)
+    # A constant source function input is not a memory permission or a code
+    # address carried through scalar storage. Retain its real calls, and keep
+    # unavailable, weak, preemptable and dynamically loaded targets unbound.
+    callback_source = memory_source.replace('word seed,word flags) {',
+        'word seed,word flags,word (*callback)(word)) {', 1)
+    callback_source = callback_source.replace(
+        'return *a*17+*b*31+*c*47+*d*67+*e*127;',
+        'return callback(*a*17+*b*31+*c*47+*d*67+*e*127);', 1)
+    callback_source = callback_source.replace('last,257,7);', 'last,257,7,callback_first);')
+    callback_source = callback_source.replace('last,513,3);', 'last,513,3,callback_second);')
+    definitions = ('__attribute__((noinline)) word callback_first(word value) '
+                   '{ return value*313+19; }\n'
+                   '__attribute__((noinline)) word callback_second(word value) '
+                   '{ return (value^0x9357UL)*719+37; }\n')
+    function_cases = {}
+    for variant in ('local', 'global', 'weak', 'preemptable', 'external', 'dynamic'):
+        callbacks = definitions
+        if variant == 'local':
+            callbacks = callbacks.replace(' word callback_', ' static word callback_')
+        if variant == 'weak':
+            callbacks = callbacks.replace('(noinline)', '(noinline,weak)')
+        if variant == 'external':
+            callbacks = 'word callback_first(word);\nword callback_second(word);\n'
+        text = '#define CONSTANT_FIVE_REGISTER_CONTROL\n' + callback_source.replace(
+            'typedef unsigned long word;\n', 'typedef unsigned long word;\n' + callbacks)
+        if variant == 'dynamic':
+            text = text.replace('struct input {',
+                'static word (*volatile callback_slot)(word)=callback_first;\nstruct input {')
+            text = text.replace(',callback_first);', ',callback_slot);').replace(
+                ',callback_second);', ',callback_slot);')
+        source = args.out / ('function-address-' + variant + '.c')
+        source.write_text(text)
+        bitcode = source.with_suffix('.bc')
+        # Clang can specialize constant callbacks before this pass, including
+        # declaration-only targets. Keep this test's original callback slot.
+        run('function-address-' + variant + '-source', ['clang-18', '-O2', '-g',
+            '-mllvm', '-funcspec-max-iters=0',
+            '-emit-llvm', '-c', source, '-o', bitcode])
+        assembly = run('function-address-' + variant + '-source-ir',
+                       ['llvm-dis-18', bitcode, '-o', '-'])
+        assert '@memory_apply.specialized' not in assembly
+        if variant == 'preemptable':
+            assembly = re.sub(r'(define) dso_local([^\n]*@callback_(?:first|second)\()',
+                              r'\1\2', assembly)
+            path = source.with_suffix('.ll'); path.write_text(assembly)
+            run('function-address-preemptable-source-assemble',
+                ['llvm-as-18', path, '-o', bitcode])
+        prepared = args.out / ('function-address-' + variant + '-prepared')
+        run('function-address-' + variant + '-prepare', [args.units.resolve(),
+            '--prepare', '--input', bitcode, '--out', prepared])
+        run('function-address-' + variant + '-verify', ['opt-18', '-passes=verify',
+            prepared / 'linked.bc', '-disable-output'])
+        text = run('function-address-' + variant + '-ir',
+                   ['llvm-dis-18', prepared / 'linked.bc', '-o', '-'])
+        bodies = re.findall(r'(?ms)^define[^\n]*@(__ebpfos_constant_args_memory_apply[^ (]*)[^\n]*\n(.*?)^}', text)
+        expected = 2 if variant in ('local', 'global') else 0
+        assert len(bodies) == expected, (variant, bodies)
+        for name, body in bodies:
+            prototype = next(line for line in text.splitlines()
+                if line.startswith('define') and '@' + name + '(' in line)
+            assert prototype.count('ptr ') == 5 and prototype.count(',') == 4, prototype
+            assert re.search(r'call[^\n]*@callback_(?:first|second)\(', body)
+            assert 'store volatile i64' in body and 'load volatile i64' in body
+        assert re.search(r'^define[^\n]*@memory_apply\(', text, re.MULTILINE)
+        function_cases[variant] = dict(bound_bodies=expected)
     summary = dict(cases=summaries, constant_cases=constant_cases,
                    five_register_cases=five_register_cases,
+                   function_address_cases=function_cases,
                    distinct_global_and_interior_addresses_preserved=True,
                    idempotent=True, original_interface_preserved=True,
                    source_parameter_indices_and_types_preserved=True, extracted_contract_retained=True,

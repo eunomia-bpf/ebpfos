@@ -1,0 +1,79 @@
+scope,metric,value,raw_source
+scoped Linux baseline,stage,codegen,compile-comparison.json
+scoped Linux baseline,diagnostic,"error: kernel-src/arch/x86/kernel/uprobes.c:982:9: in function int3_update i32 (ptr, ptr, i64, ptr, i1): 0x5f47faa4b460: i64 = GlobalAddress<ptr @uprobe_write> 0, kernel-src/arch/x86/kernel/uprobes.c:982:9 too many arguments
+
+error: kernel-src/arch/x86/kernel/uprobes.c:993:8: in function int3_update i32 (ptr, ptr, i64, ptr, i1): 0x5f47faa4b0e0: i64 = GlobalAddress<ptr @uprobe_write> 0, kernel-src/arch/x86/kernel/uprobes.c:993:8 too many arguments
+
+error: kernel-src/arch/x86/kernel/uprobes.c:1007:8: in function int3_update i32 (ptr, ptr, i64, ptr, i1): 0x5f47faa4aac0: i64 = GlobalAddress<ptr @uprobe_write> 0, kernel-src/arch/x86/kernel/uprobes.c:1007:8 too many arguments
+
+",compile-comparison.json
+scoped Linux baseline,object_bytes,0,compile-comparison.json
+scoped Linux baseline,unit sha256,3c40e5f4090ba19ff666ca74d9291a493a83f6ec342a2fac77af2ef31d2a5292,baseline-units/0.bc
+scoped Linux candidate,stage,compiled,compile-comparison.json
+scoped Linux candidate,diagnostic,,compile-comparison.json
+scoped Linux candidate,object_bytes,256544,compile-comparison.json
+scoped Linux candidate,unit sha256,b8c2ed68cce0277f978c39b4315176d3a52f9f0ae1fcbf9f260dfca79dc01539,candidate-units/0.bc
+scoped Linux,original root,int3_update,members
+scoped Linux,real definitions,3,members
+scoped Linux,original static callback,verify_insn,static-members; linux-source/arch/x86/kernel/uprobes.c
+WK source cluster,argument ABI originals,77,docs/history/wk-runs/wk-20261011T052645Z-compiler-checkpoint.md
+WK admission,new-rule full delta,pending; no owner image batch or Linux load loop,WK next full per-function table
+host,commands,110,host/commands.json
+host,nonzero commands,"[[""wrong-link"", 1]]",host/commands.json
+host function address,local bound bodies,2,host/summary.json
+host function address,global bound bodies,2,host/summary.json
+host function address,weak bound bodies,0,host/summary.json
+host function address,preemptable bound bodies,0,host/summary.json
+host function address,external bound bodies,0,host/summary.json
+host function address,dynamic bound bodies,0,host/summary.json
+failed host,failed-frontend-specialization-host,O2 specialized external callback before preparation; negative expectation invalid,failed-frontend-specialization-host-console.log and failed-frontend-specialization-host/commands.json
+failed host,failed-unsupported-frontend-flag-host,Clang rejects -enable-function-specialization=false before preparation,failed-unsupported-frontend-flag-host-console.log and failed-unsupported-frontend-flag-host/commands.json
+failed host,failed-o1-frontend-specialization-host,O1 also specialized external callback before preparation,failed-o1-frontend-specialization-host-console.log and failed-o1-frontend-specialization-host/commands.json
+host input,corrected frontend option,-mllvm -funcspec-max-iters=0,host/commands.json and frontend-option-check.json
+final differential,paired_cases,8192,differential/comparison.json
+final differential,differences,0,differential/comparison.json
+final differential,vcpus,4,differential/comparison.json
+final differential,first_argument_range,"[1, 64]",differential/comparison.json
+final differential,input_seed_stride,1,differential/comparison.json
+final differential,verifier_entry,__wk_btf_6d656d6f72795f73746570,differential/comparison.json
+final differential,observed words per case,6,differential/native-kvm.log and differential/bpf-kvm.log
+final differential,distinct returned results,7938,differential/comparison.json
+final differential,independent ordinary exports,5,differential/stock-verifier.log
+final differential,processed instructions,298,differential/stock-verifier.log
+final differential,compiler,LLVM 18.1.3; BPF v3,differential/comparison.json and differential/commands.json
+reference,prepared_source path,.build/wk-whole-kernel/20261011T052645Z/prepared/linked.bc,input-references.json
+reference,linux_type_btf path,/workspaces/repository/.build/wk-typed-store-9aa2fda47/image/vmlinux,input-references.json
+reference,linux_type_btf sha256,e2bce75af19bc3c3f5614db6e28880e7da0c72183748aef5f455a2a3537abea3,input-references.json
+reference,canonical_type_btf path,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,input-references.json
+reference,canonical_type_btf sha256,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,input-references.json
+reference,bpf_image path,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage,input-references.json
+reference,bpf_image sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,input-references.json
+reference,native_image path,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,input-references.json
+reference,native_image sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,input-references.json
+frozen tool,abi.so sha256,ef68b99dc052a90dbbb3c1976e3b7b10153d896426e992d591ebe97fd3ffe1ca,plugins/abi.so
+frozen tool,arg-packets.so sha256,050ba67b6d4ecd8cc0ec1580584027904fa488e2aeda29475037a9a5806e593e,plugins/arg-packets.so
+frozen tool,assembly.so sha256,a80df94b2e6319df704d7582b7cba5bbcca4a42f03b96d49267c959af957c009,plugins/assembly.so
+frozen tool,bounds.so sha256,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6,plugins/bounds.so
+frozen tool,clamp.so sha256,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49,plugins/clamp.so
+frozen tool,cttz.so sha256,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650,plugins/cttz.so
+frozen tool,fences.so sha256,b97e8f36e7e295de1fbac8809c424ff81b1f8a9e11d1413e85e7fa5cc1ae6a23,plugins/fences.so
+frozen tool,identities.so sha256,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3,plugins/identities.so
+frozen tool,induction.so sha256,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f,plugins/induction.so
+frozen tool,kop-bindings.so sha256,d78f03ee5f78d20b46161fe636721551746b9dc28c0593704b9d12d8b5918467,plugins/kop-bindings.so
+frozen tool,linker sha256,35e8539bc005a836dab681b985dccd125737abc75c4dda9782f8981f0dc9b970,plugins/linker
+frozen tool,loop-counts.so sha256,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a,plugins/loop-counts.so
+frozen tool,memory.so sha256,46d19bb752d3a951b7ffad5e0e8b3c65715aedc7c580809f1b06ad9516a6b206,plugins/memory.so
+frozen tool,offsets.so sha256,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c,plugins/offsets.so
+frozen tool,returns.so sha256,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c,plugins/returns.so
+frozen tool,rounded.so sha256,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47,plugins/rounded.so
+frozen tool,roundtrips.so sha256,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c,plugins/roundtrips.so
+frozen tool,scalar-switches.so sha256,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a,plugins/scalar-switches.so
+frozen tool,scaled.so sha256,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39,plugins/scaled.so
+frozen tool,sections.so sha256,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f,plugins/sections.so
+frozen tool,subprograms.so sha256,1b754bab9902749ca1feba7a7ac7ff3ef303e3cf3cda3c5a81fa6190d26195c1,plugins/subprograms.so
+frozen tool,tables.so sha256,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e,plugins/tables.so
+frozen tool,types.so sha256,3ae8bc24803a8872cd7fd722d76b56b24a7d03a52e75a6a9be19b5412e5d4e0b,plugins/types.so
+frozen tool,wide-integers.so sha256,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784,plugins/wide-integers.so
+source,common compiler commit,8affe53ac5e565a900f82f48f0d5c3fc41a09477,source-commit.txt
+source,baseline changed header sha256,c3361f0cfc4bb9678c05ad5a2aed9ef385c9f3edb25d136f3d117549c9487684,baseline-constant-arguments.h
+source,candidate changed header sha256,fd98b315d95a32c1951bf3975bc3625a98e445669268b187701148c39735c5d1,candidate-constant-arguments.h

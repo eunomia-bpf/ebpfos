@@ -16,6 +16,17 @@ The [validation commands](https://github.com/eunomia-bpf/ebpfos/blob/871b83bc5ab
 
 ## Root cause
 
+The 2026-10-11 [function-address argument control](../../experiments/v-verifier/FUNCTION-ADDRESS-ABI-20261011.md)
+repeats the earlier-transform trap: Clang 18 specializes declaration-only
+callback inputs before preparation, at both O2 and O1. The initial negative
+expectation therefore counted bodies produced through an existing scalar rule,
+not a new declaration binding. Clang rejects the guessed
+`-enable-function-specialization=false` option. Its actual
+`-funcspec-max-iters=0` option keeps the callback slot for this host control;
+the test checks that input before invoking the production preparation pass.
+All failed host attempts remain in the cited raw archive. Neither the canonical
+Linux input nor the product compilation flags change.
+
 The test entered a helper below the production pass’s transformation ordering. The independent review explicitly identifies the earlier stack path and the later repair closes it. Sharing a source file with the production pass is insufficient when the diagnostic replaces its entry function and omits its other transformations; here the selected helper and full-image generation must be interpreted separately. [Actual diagnostic entry](https://github.com/eunomia-bpf/ebpfos/blob/871b83bc5aba8468eb7fd3400a8869c3b6fc7b28/tests/percpu-pointer-storage/transform.cpp).
 
 ## Options and trade-offs

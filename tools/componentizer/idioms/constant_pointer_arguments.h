@@ -9,7 +9,7 @@
 #include <vector>
 
 namespace ebpfos {
-inline bool immutableArgumentAddress(llvm::Constant *value) {
+inline bool fixedArgumentAddress(llvm::Constant *value) {
   using namespace llvm;
   // Preserve exactly the source global and constant byte offset. Do not bind
   // poison/undef offsets, integer-address expressions or external storage.
@@ -20,10 +20,16 @@ inline bool immutableArgumentAddress(llvm::Constant *value) {
     } else if (expression->getOpcode() != Instruction::BitCast) return false;
     value = dyn_cast<Constant>(expression->getOperand(0));
   }
+  // A bound source function address is a constant input too. Substituting
+  // the same symbol preserves its source calls and their linkage obligations;
+  // it does not convey memory access or transport a code pointer as bits.
+  if (auto *function = dyn_cast_or_null<Function>(value))
+    return !function->isDeclaration() && !function->isInterposable() &&
+        (function->hasLocalLinkage() || function->isDSOLocal());
   auto *global = dyn_cast_or_null<GlobalVariable>(value);
   return global && global->isConstant() && global->hasInitializer();
 }
-// Bind literal scalar, NULL and immutable global inputs at ordinary direct calls whose registers
+// Bind literal scalar, NULL, immutable global and bound function inputs at direct calls whose registers
 // would otherwise exceed BPF's ABI. Each specialized body is the real source
 // body with those inputs substituted; other calls and the original interface
 // remain. No pointer is converted to bits or recovered from an argument slot.
@@ -62,7 +68,7 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module) {
       ++pointers;
       auto *value = dyn_cast<Constant>(call->getArgOperand(index));
       bool fixed = value && (isa<ConstantPointerNull>(value) ||
-          immutableArgumentAddress(value));
+          fixedArgumentAddress(value));
       if (!argument.getType()->getPointerAddressSpace() && fixed &&
           !argument.hasByValAttr() && !argument.hasStructRetAttr() &&
           !argument.hasInAllocaAttr() && !argument.hasPreallocatedAttr()) {
