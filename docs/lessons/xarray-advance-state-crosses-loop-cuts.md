@@ -60,3 +60,33 @@ so NULL alone is not a pending/absence/completion protocol.
 [live continuation resources](continuation-live-resource-transport.md),
 [actual-core cuts](px2-cold-outlining-proof-work.md),
 [pre-loop scalar snapshots](checkpoint-scalar-snapshots.md).
+
+
+## Interval-tree parent-walk phases, 2026-10-11
+
+The [native interval-tree prototype](../../experiments/proto/interval-tree-search-steps/analysis.md)
+recurs on the same problem: the current node is insufficient without the
+source control position. Linux's augmented-tree macro and an independent
+linear overlap scan agree with the relocated 32-byte stepped state in all
+3,456 KVM comparisons. There are 35,647 pending returns, with budgets of
+one, two, four and eight phase actions. The private trees remain unchanged
+and allocated throughout; this is no BPF admission or concurrent-reader
+claim. Raw: `results/proto-interval-tree-search-steps-20261011/`.
+
+Replacing an upward-walk phase with a right-subtree phase on pending entry
+changes 934 sequences: 485 mismatch and 449 reach a diagnostic watchdog.
+Keeping the node and query endpoints does not repair the lost position.
+The chosen cut performs parent lookup and the previous-child comparison
+before yielding; a cut between them would also have to carry that child
+pointer. State shape follows actual cut edges, rather than public iterator
+fields or a fixed universal frame. Full-traversal work and one first/next
+call's work remain distinct: maxima here are 453 and 32 phase actions.
+
+On a source downward edge the augmented-maximum invariant implies a suitable
+right child even without a NULL check. The native construction and linear
+oracle support that tested relationship; BTF field types alone do not prove
+it. Preserve source construction and reader context and carry the exact
+control position and live values. Typed transport, generic LLVM lowering
+and unchanged-limit verifier admission remain obligations for the compiler
+and U. This extends the existing continuation-state lesson, adding no
+annotation, source guard, loop cap or verifier exception.

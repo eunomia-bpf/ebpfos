@@ -1,0 +1,2 @@
+cases,matches,actions,calls,pending,max_actions,max_search_actions,max_search_calls,max_height,phase_reset_changes,phase_reset_stalls,phase_reset_exercised,failures,ordered_query_cases,reversed_query_cases,ordered_query_phase_reset_changes,state_bytes,bpf_loads,bpf_executions,raw
+3456,36432,135960,75535,35647,453,32,32,12,934,449,964,0,3384,72,931,32,0,0,results/proto-interval-tree-search-steps-20261011
