@@ -71,7 +71,8 @@ raw outputs compressed.
 | PX3 | - | Merged into PX2 on 2026-10-11 (operator: 7-8 lanes) | - |
 | H1 | - | Finished: docs/history/*-problems.md | - |
 | H2 | - | Finished: docs/history/*-problems.md | - |
-| DA | assistant (assistant model) | Documentation and data: result records and CSV extracts (AGENTS.md "Execution evidence"), the lessons index (`docs/lessons.md`, Must read at most 30), one-page STATUS pages | Index complete; Must read current |
+| DA | - | Moved to DO on local contributor on 2026-10-11 (operator: one lane on local contributor) | - |
+| DO | contributor (fleet/local-large, local-small subagents) | Documentation and data: result records and CSV extracts (AGENTS.md "Execution evidence"), the lessons index (`docs/lessons.md`, Must read at most 30), one-page STATUS pages | Index complete; no compiler, kernel, test or design changes |
 | RW1–RW3, OM1, OM2 | — | Stopped; their documents stay as written | — |
 | Q, I, R, S, M3, LK | — | Stopped | — |
 | contributor duty | contributor (cluster `ebpfos-supervisor`, local-large with local-small subagents only, no assistant) | Differential tests of compiled closures against native Linux run separately | Mismatches reported as defects with the failing input |
