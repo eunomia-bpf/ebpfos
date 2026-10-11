@@ -19,3 +19,10 @@ stock admission; it neither provokes faults nor repairs the core function.
 See the report's CSVs and `results/p-goto-results-20261011.tar.gz` for source
 IR, refusal logs and separate guest observations. This is P1 caller binding;
 unknown execution state remains a P7 obligation.
+
+The [register-progress controls](../../experiments/p-asm-files/register-progress-20261011.md)
+exposed another stale negative case: an exception record naming NOP does not
+make that NOP fault or invalidate DF. The previous compiler fails the same
+assertion. The control now uses a real MOV load; the inert NOP record is a
+positive control. Both initial failures and the passing six-method retry are
+retained in `results/p-register-progress-20261011.tar.gz`.

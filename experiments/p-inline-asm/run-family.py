@@ -33,6 +33,7 @@ parser.add_argument('--inline-call-alternatives',action='store_true',help='calle
 parser.add_argument('--native-integer-definitions',action='store_true',help='caller-registers: prove upper halves after unconditional 32-bit integer writes')
 parser.add_argument('--register-widths',action='store_true',help='arithmetic: constraint widths, decoded 32-bit definitions and subsequent full-register reads')
 parser.add_argument('--unused-goto-results',action='store_true',help='branches: outputs defined only on successors that observe them')
+parser.add_argument('--register-progress',action='store_true',help='configured-cfg: prove pointer/count progress at every return')
 parser.add_argument('--nonvolatile-cmov',action='store_true',help='conditional-moves: test non-sideeffect assembly and its unconditional memory source')
 parser.add_argument('--baseline-plugin',type=Path,help='nonvolatile-cmov: compare admission of the false-predicate scalar source control')
 parser.add_argument('--retired-source-objects',action='store_true',help='configured-cfg: recover missing census objects from exact linked image extents')
@@ -165,6 +166,9 @@ def inline_control(name,define,rejection_fragment,plugin=None,expect_rejected=Tr
 try:
     source=HERE/('selector_read_driver.c' if args.family=='selector-read' else 'fsbase_read_driver.c' if args.family=='fsbase-read' else 'cache_control_driver.c' if args.family=='cache-control' else 'combined_cr3_driver.c' if args.family=='combined-cr3' else 'rep_word_driver.c' if args.family=='rep-words' else 'ntstore_driver.c' if args.family=='ntstores' else 'c_caller_register_driver.c' if args.family=='c-caller-registers' else 'port_io_driver.c' if args.family=='port-io' else 'random_driver.c' if args.family=='random' else 'memory_logical_driver.c' if args.family=='memory-logical' else 'fault_prefetch_driver.c' if args.family=='fault-prefetch' else 'fault_movzx_driver.c' if args.family=='fault-movzx' else 'constant_call_driver.c' if args.family=='constant-calls' else 'caller_register_driver.c' if args.family=='caller-registers' else 'cfg_driver.c' if args.family=='configured-cfg' else 'shared_fixup_driver.c' if args.family=='shared-fixups' else 'local_bit_driver.c' if args.family=='local-bits' else 'addsub_driver.c' if args.family=='locked-addsub' else 'incdec_driver.c' if args.family=='locked-incdec' else 'locked_compare_driver.c' if args.family=='locked-compare' else 'xadd_driver.c' if args.family=='xadd' else 'following_paths_driver.c' if args.family=='following-paths' else 'pointer_cmp_driver.c' if args.family=='pointer-compare' else 'cmov_driver.c' if args.family=='conditional-moves' else 'merged_exchange_driver.c' if args.family=='merged-exchanges' else 'exchange_driver.c' if args.family=='memory-exchange' else 'late_arithmetic_driver.c' if args.family=='late-arithmetic' else 'private_bits_driver.c' if args.family=='private-bit-updates' else 'indexed_gs_driver.c' if args.family=='indexed-gs' else 'module_writes_driver.c' if args.family=='module-writes' else 'logical_driver.c' if args.family=='locked-logical' else 'narrow_array_driver.c' if args.family=='narrow-arrays' else 'narrow_bits_driver.c' if args.family=='narrow-bits' else 'move_choices_driver.c' if args.family=='memory-choices' else 'sha256_driver.c' if args.family=='sha256' else 'memory_compare_driver.c' if args.family=='memory-compare' else 'vector_driver.c' if args.family=='avx2' else 'frame_driver.c' if args.family=='indexed-frames' else 'cache_driver.c' if args.family=='cache' else 'fence_driver.c' if args.family=='fences' else 'string_driver.c' if args.family=='strings' else 'memory_driver.c' if args.family=='memory-writes' else 'branch_driver.c' if args.family=='branches' else 'query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family in ('atomics','local-arithmetic','local-exchanges') else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
     if args.narrow_exchanges:source=HERE/'narrow_exchange_driver.c'
+    if args.register_progress:
+        if args.family!='configured-cfg':raise ValueError('--register-progress requires configured-cfg')
+        source=HERE/'register_progress_driver.c'
     if args.locked_xor:
         if args.family!='memory-logical' or not args.kop_bindings_plugin:raise ValueError('--locked-xor requires memory-logical and instruction bindings')
         source=HERE/'locked_xor_driver.c'
@@ -235,6 +239,7 @@ try:
             fixture='asm_linked_entries.S';names=('cfg32','cfg64','cfg32_impl','cfg64_impl')
         if args.phase_frames:fixture='asm_phase_frames.S';names=('phase_frame_state',)
         if args.constant_tables:fixture='asm_constant_tables.S'
+        if args.register_progress:fixture='asm_register_progress_tail.S';names=('progress_transfer',)
         command('assemble',['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
             ROOT/'tools/componentizer/plan/fixtures'/fixture,'-o',build/'calls.o'])
         catalog=dict(functions=[dict(function=name,size=1,
@@ -454,6 +459,14 @@ try:
         summary['unused_goto_results']=True
         summary['instructions']=['TEST32rr','TEST64rr','TEST32ri','TEST64ri32',
             'BT32rr','BT64rr','MOV32rr','MOV64rr','SETCCr','JCC_1','JCC_4','MOVSB']
+        (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    if args.register_progress:
+        if any(line.split()[3:5]!=['0','0'] for line in native+bpf):
+            raise RuntimeError('register progress relation failed; raw cases retained')
+        summary=json.loads((out/'summary.json').read_text())
+        summary['register_progress']=True
+        summary['instructions']=['CMP64ri8','TEST32rr','TEST64rr','JCC_1','MOV8mr','ADD64ri8','SUB32ri8','SUB64ri8','RET64']
+        summary['observables']='zero through 31 byte stores, wide-count loops and bounded 32-bit tail decrements, full completion and explicit early exits, remaining count, final pointer, independent stop counter and whole-buffer hash; no fault is provoked'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='selector-read':
         summary=json.loads((out/'summary.json').read_text())

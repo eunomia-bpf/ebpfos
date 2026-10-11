@@ -1,0 +1,3 @@
+"function","arm","compiled","instructions","stage","own_body_admitted","own_body_measured","message"
+"rep_stos_alternative","before","0","","codegen","0","0","error: /workspaces/repository/kernel/arch/x86/lib/clear_page_64.S:46:0: in function rep_stos_alternative { i64, ptr } (i32, i64, ptr): aggregate returns are not supported"
+"rep_stos_alternative","after","1","169","compiled","0","0","load stopped before body: arg#2 reference type('UNKNOWN ') size cannot be determined: -22"

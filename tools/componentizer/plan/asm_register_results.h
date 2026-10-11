@@ -4,6 +4,7 @@
 #include "llvm/Analysis/LazyValueInfo.h"
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/IR/CFG.h"
+#include "asm_register_progress.h"
 
 namespace asm_lifter {
 inline bool isStackRegisterIntrinsic(Value *value,Intrinsic::ID kind) {
@@ -20,6 +21,8 @@ struct RegisterResultProjection {
   std::vector<Constant *> constants;
   std::vector<unsigned> retained;
   std::vector<unsigned> arguments;
+  struct Progress {unsigned pointer, count, result;};
+  std::map<unsigned,Progress> progress;
   bool aggregate=false;
   bool stackIdentity=false;
   Value *reconstruct(IRBuilder<> &builder,CallBase &source,Value *result,
@@ -27,12 +30,17 @@ struct RegisterResultProjection {
     if (inputs.empty()) return result;
     auto input=[&](unsigned index) {return arguments.empty()?source.getArgOperand(index):arguments[index];};
     if (!aggregate) return constants[0]?constants[0]:inputs[0]>=0?input(inputs[0]):result;
-    Value *aggregate=PoisonValue::get(source.getType());unsigned next=0;
+    SmallVector<Value *> outputs(inputs.size(),nullptr);unsigned next=0;
     for (unsigned i=0;i<inputs.size();++i) {
-      Value *value=constants[i]?constants[i]:inputs[i]>=0?input(inputs[i]):
+      if (progress.count(i)) continue;
+      outputs[i]=constants[i]?constants[i]:inputs[i]>=0?input(inputs[i]):
           retained.size()==1?result:builder.CreateExtractValue(result,next++);
-      aggregate=builder.CreateInsertValue(aggregate,value,i);
     }
+    for (auto [index,relation]:progress)
+      outputs[index]=builder.CreateGEP(builder.getInt8Ty(),input(relation.pointer),
+          builder.CreateSub(input(relation.count),outputs[relation.result]));
+    Value *aggregate=PoisonValue::get(source.getType());
+    for (unsigned i=0;i<inputs.size();++i) aggregate=builder.CreateInsertValue(aggregate,outputs[i],i);
     return aggregate;
   }
 };
@@ -86,6 +94,31 @@ inline RegisterResultProjection projectRegisterResults(Function *&function,
     }
     else if (fixed) {projection.inputs.push_back(-1);changed=true;}
     else {projection.inputs.push_back(-1);projection.retained.push_back(i);}
+  }
+  // Transport pointer progress through the existing input pointer rather
+  // than an aggregate return or byte storage. The remaining count stays a
+  // real result, including recovery exits with partially completed work.
+  if (structure) for (unsigned i=0;i<count;++i) {
+    if (!structure->getElementType(i)->isPointerTy() || projection.inputs[i]>=0 ||
+        projection.constants[i]) continue;
+    bool found=false;
+    for (auto &pointer:function->args()) {
+      if (pointer.getType()!=structure->getElementType(i)) continue;
+      for (auto &counter:function->args()) {
+        if (!counter.getType()->isIntegerTy(64)) continue;
+        for (unsigned j=0;j<count;++j) {
+          if (!structure->getElementType(j)->isIntegerTy(64)) continue;
+          bool valid=llvm::all_of(returns,[&](ReturnInst *ret) {
+            return RegisterProgressProof(&pointer,&counter,values).holds(element(ret,i),element(ret,j));
+          });
+          if (!valid) continue;
+          projection.progress.emplace(i,RegisterResultProjection::Progress{pointer.getArgNo(),counter.getArgNo(),j});
+          llvm::erase(projection.retained,i);changed=true;found=true;break;
+        }
+        if (found) break;
+      }
+      if (found) break;
+    }
   }
   if (!changed) return {};
   for (auto *ret:returns) for (unsigned i:projection.retained)

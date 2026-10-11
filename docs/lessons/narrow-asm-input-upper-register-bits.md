@@ -53,6 +53,22 @@ source control removes that later definition before attributing the 0→2 leaf
 gain. No new original admission follows from the matching 1,024 KVM pairs.
 [Separate test trap and evidence](intervening-native-mov-masked-register-test.md).
 
+## Pointer/count result transport, 2026-10-11
+
+The first progress proof could not admit `rep_stos_alternative`'s result ABI:
+its tail subtracts from ECX and zeroes the upper count bits. Treating that as
+an unconditional 64-bit decrement would lose Linux's width semantics.
+The [scoped analysis/CSV](../../experiments/p-asm-files/register-progress-20261011.md)
+retains LLVM's range queries: the paired wide counter is `[0,4294967288)`
+and the narrow counter at subtraction is `[8,0)`. Matched incoming edges
+prove their low-word correspondence; those ranges prove zero upper bits and
+no subtraction underflow. Only the result-transport proof widens its equation;
+the actual operations and recovery paths stay intact. The helper newly
+compiles but its load stops before the body at an unknown-size pointer
+prototype. One separate native/eBPF KVM family covers bounded narrow tails
+and early exits, with 1,024 matches; it does not provoke faults. Failed setup
+and corrected host checks remain in `results/p-register-progress-20261011.tar.gz`.
+
 ## Related lessons
 
 [Inline alternative input facts](inline-alternative-input-facts.md), [resolved branch facts](mc-branch-register-facts.md), [BPF call ABI](bpf-call-abi.md), [stack byval slots](asm-stack-byval-register-slots.md).

@@ -129,3 +129,12 @@ Neither publication repair changes the scoped compiler results.
 
 
 The [WK preparation checkpoint/CSV](../history/wk-runs/wk-20261011T081925Z-preparation-checkpoint.md) repeats the default writer trap on October 11. The staged check stops the dependent commit; `results/wk-20261011T081925Z/preparation-checkpoint/csv-whitespace-error.log.gz` retains it. Explicit LF emission preserves all 1,336 parsed records; compiled/preparation counts and parent rows are unchanged.
+
+The [register-progress report/CSVs](../../experiments/p-asm-files/register-progress-20261011.md)
+repeated the default terminator. Its failure extract also contains a genuine
+trailing space in a diagnostic field. LF records with quoted fields preserve
+every parsed value, including that space; stripping CSV lines would change
+the diagnostic. Initial files and the failed staged check remain in
+`results/p-register-progress-20261011.tar.gz`, under `publication-before/`.
+The failed check stopped the dependent commit; compiler and KVM results did
+not change during the format repair.

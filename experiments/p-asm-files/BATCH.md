@@ -787,3 +787,5 @@ limits unchanged, boot/BusyBox untested.
 [Cleanup audit](../../results/docs-cleanup-p-btc-report-20261010.tar.gz); [CSV](cleanup-p-btc-report.csv).
 
 [Locked XOR rule and CSVs](locked-xor-20261011.md): 15/20 scoped original bodies now compile; two load attempts stop at unresolved `folio_wake_bit`, zero original admissions measured. Separate native/eBPF KVM matches 1,024 pairs; all 27 controls pass. All-120 MC coverage remains 35/47/38 plus five caller variants; WK full-run credit pending. Matching image/BTF/plugins/overlay: `.build/p-locked-xor-20261011/`; kernel `743b4ca42` pushed.
+
+[Register-progress rule and CSVs](register-progress-20261011.md): one assembly auxiliary, `rep_stos_alternative`, newly compiles to 169 instructions; its KVM load stops before the body at an unknown-size pointer prototype. Separate native/eBPF KVM matches 1,024 pairs, including bounded 32-bit tails and early exits. All-120 remains 35/47/38, no lost definition; WK admission pending. Overlay/tools: `.build/p-register-progress-20261011/`.
