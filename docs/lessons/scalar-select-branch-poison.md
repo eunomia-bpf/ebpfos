@@ -46,3 +46,15 @@ corrected controls and scoped canonical/prepared checks. The previously
 recovered allocator store remains recovered, without admission credit.
 Check where the freeze occurs before transferring a finite value set; a
 defined freeze result does not prove that its operand's alternatives bound it.
+
+The [callable address-bit repair/CSV](../../experiments/sc-static-calls/FROZEN-CALL-VALUES-20261011.md)
+repeats the same trap in the shared callable-value walk. Freezing a possibly
+poison selection of integer function addresses does not bound the result to
+those functions. The baseline compiler control fails with `frozen poison
+address bits supplied a closed callable value set`. The repaired walk keeps
+known producers and an unknown value, including through nested selections;
+defined selectors and actual constants retain finite alternatives. Raw
+`results/sc-core-field-effects-20261011.tar.gz` retains the failing baseline,
+five boundary cases, both compiler suites and unchanged scoped core effects.
+This is a compiler-analysis correction, with no guest execution or admission
+gain established.

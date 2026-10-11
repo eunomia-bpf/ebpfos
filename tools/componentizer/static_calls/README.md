@@ -67,6 +67,12 @@ dependencies to retain, not permission to select a target. Optimized helper
 arguments with reduced arity use debug value mappings to source parameters.
 Duplicate BTF FUNC records are usable only if their source prototypes agree.
 
+Integer-encoded callable values retain their known function producers through
+SSA selections. A freeze whose operand is not proven defined also retains
+`unbounded_frozen_integer`: freezing poison address bits can choose an integer
+outside the literal arms. Nested merges preserve that open set; defined source
+actuals and LLVM's defined-operand proof keep finite alternatives.
+
 Private helpers whose address is not taken collect callback values from all
 their direct IR callers. Returned callback values are followed through a
 defined source body using the actual arguments at that particular call;

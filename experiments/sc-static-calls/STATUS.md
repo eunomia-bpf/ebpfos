@@ -9,7 +9,7 @@ qualified-global admissions; these are WK's named admission counts, with its
 [contract boundary limitations](../../docs/history/wk-runs/wk-20261011T115921Z-contract-boundary-readback.md).
 [WK analysis and CSV](../../docs/history/wk-runs/wk-20261011T115921Z.md).
 
-The selected-area, selected-container, source-merge, finite-field pointee and freeze-operand changes postdate that compiler snapshot.
+The selected-area, selected-container, source-merge, finite-field pointee and frozen offset/callable-value changes postdate that compiler snapshot.
 Its own-body and closure delta, and separate KVM differential, remain pending.
 The latest completed table has no SC-owned admission regression.
 
@@ -17,6 +17,7 @@ Rule ledger (rule → functions newly admitted → differential test):
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Retain uncertainty when possibly poison integer callback address bits are frozen | 0 claimed; [compiler correctness repair](FROZEN-CALL-VALUES-20261011.md), WK pending | Failed baseline and five repaired boundaries; static/indirect compiler suites; 41 scoped core store classifications unchanged; no KVM |
 | Require complete incoming storage effects on cyclic tree-pointer merges | 0; [scoped core readback](TREE-NATIVE-EFFECTS-20261011.md): `rb_erase` retains twelve unresolved stores, `rb_insert_color` none; no relaxation | All 75 canonical/prepared store classifications agree; LLVM verified, query leaves both bodies unchanged; no KVM |
 | Follow frozen finite offsets only when LLVM proves their operands defined | 0 claimed; [compiler correctness repair](FROZEN-FIELD-OFFSETS-20261011.md), earlier allocator recovery retained | Failed baseline and repaired compiler boundaries; canonical/prepared checks; no KVM |
 | Retain common native pointees across finite selections of pointer fields | Pending WK; [one CORE allocator write recovered](FINITE-FIELD-POINTEES-20261011.md), APIC/clock remain open | Paired actual-body compiler checks and both suites; no KVM differential |

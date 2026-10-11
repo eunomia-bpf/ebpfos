@@ -1,0 +1,81 @@
+category,function,site,before,after,detail
+check,,candidate_plugin_build_exit,,0,host compiler diagnostic; no admission or execution claim
+check,,candidate_query_build_exit,,0,host compiler diagnostic; no admission or execution claim
+check,,baseline_extended_control_exit,,1,host compiler diagnostic; no admission or execution claim
+check,,static_suite_exit,,0,host compiler diagnostic; no admission or execution claim
+check,,KVM,,False,host compiler diagnostic; no admission or execution claim
+check,,whole_image,,False,host compiler diagnostic; no admission or execution claim
+check,,baseline_extended_control_build_exit,,0,host compiler diagnostic; no admission or execution claim
+check,,indirect_initial_suite_exit,,1,host compiler diagnostic; no admission or execution claim
+check,,indirect_initial_failure,,control caller inserted after Analysis construction; source input index absent,host compiler diagnostic; no admission or execution claim
+check,,indirect_suite_exit,,0,host compiler diagnostic; no admission or execution claim
+check,,baseline_supported_query_exit,,0,host compiler diagnostic; no admission or execution claim
+check,,baseline_query_exit,,0,host compiler diagnostic; no admission or execution claim
+check,,initial_supported_query_link_exit,,1,host compiler diagnostic; no admission or execution claim
+check,,corrected_supported_query_link_exit,,0,host compiler diagnostic; no admission or execution claim
+check,,supported_query_exit,,0,host compiler diagnostic; no admission or execution claim
+check,,supported_store_rows_equal,,41,host compiler diagnostic; no admission or execution claim
+check,,supported_bodies_verified_and_unchanged,,3,host compiler diagnostic; no admission or execution claim
+check,,support_bodies,,21,host compiler diagnostic; no admission or execution claim
+check,,static_pass_groups,,11,host compiler diagnostic; no admission or execution claim
+check,,indirect_pass_groups,,62,host compiler diagnostic; no admission or execution claim
+compiler_boundary,,unsafe integer freeze and nested select,falsely finite,open,known function producers retained
+compiler_boundary,,"frozen selector, noundef selector, contextual constants",,finite,five boundary cases total
+scoped_summary,lookup_address_in_pgd_attr,stores,15,15,three selected canonical bodies plus 21 recorded caller bodies; partial effects
+scoped_summary,lookup_address_in_pgd_attr,data_spans,0,0,three selected canonical bodies plus 21 recorded caller bodies; partial effects
+scoped_summary,lookup_address_in_pgd_attr,unresolved_spans,15,15,three selected canonical bodies plus 21 recorded caller bodies; partial effects
+saved_global_effects,lookup_address_in_pgd_attr,WK145603 unattributed stores,15,,"whole-image effects; different population, no gain inferred"
+scoped_summary,pcpu_block_update,stores,13,13,three selected canonical bodies plus 21 recorded caller bodies; partial effects
+scoped_summary,pcpu_block_update,data_spans,13,13,three selected canonical bodies plus 21 recorded caller bodies; partial effects
+scoped_summary,pcpu_block_update,unresolved_spans,0,0,three selected canonical bodies plus 21 recorded caller bodies; partial effects
+saved_global_effects,pcpu_block_update,WK145603 unattributed stores,13,,"whole-image effects; different population, no gain inferred"
+scoped_summary,update_cfs_rq_load_avg,stores,13,13,three selected canonical bodies plus 21 recorded caller bodies; partial effects
+scoped_summary,update_cfs_rq_load_avg,data_spans,13,13,three selected canonical bodies plus 21 recorded caller bodies; partial effects
+scoped_summary,update_cfs_rq_load_avg,unresolved_spans,0,0,three selected canonical bodies plus 21 recorded caller bodies; partial effects
+saved_global_effects,update_cfs_rq_load_avg,WK145603 unattributed stores,13,,"whole-image effects; different population, no gain inferred"
+scoped_store,pcpu_block_update,16,"[true, true, []]","[true, true, []]",kernel-src/mm/percpu.c:634; BTF 47683; offset 24; width 4
+scoped_store,pcpu_block_update,20,"[true, true, []]","[true, true, []]",kernel-src/mm/percpu.c:636; BTF 47683; offset 16; width 4
+scoped_store,pcpu_block_update,27,"[true, true, []]","[true, true, []]",kernel-src/mm/percpu.c:639; BTF 47683; offset 20; width 4
+scoped_store,pcpu_block_update,41,"[true, true, []]","[true, true, []]",kernel-src/mm/percpu.c:645; BTF 47683; offset 4; width 4
+scoped_store,pcpu_block_update,47,"[true, true, []]","[true, true, []]",kernel-src/mm/percpu.c:0; BTF 47683; offset 0; width 4
+scoped_store,pcpu_block_update,49,"[true, true, []]","[true, true, []]",kernel-src/mm/percpu.c:659; BTF 47683; offset 12; width 4
+scoped_store,pcpu_block_update,50,"[true, true, []]","[true, true, []]",kernel-src/mm/percpu.c:660; BTF 47683; offset 8; width 4
+scoped_store,pcpu_block_update,68,"[true, true, []]","[true, true, []]",kernel-src/mm/percpu.c:666; BTF 47683; offset 12; width 4
+scoped_store,pcpu_block_update,76,"[true, true, []]","[true, true, []]",kernel-src/mm/percpu.c:669; BTF 47683; offset 0; width 4
+scoped_store,pcpu_block_update,85,"[true, true, []]","[true, true, []]",kernel-src/mm/percpu.c:677; BTF 47683; offset 4; width 4
+scoped_store,pcpu_block_update,86,"[true, true, []]","[true, true, []]",kernel-src/mm/percpu.c:678; BTF 47683; offset 0; width 4
+scoped_store,pcpu_block_update,100,"[true, true, []]","[true, true, []]",kernel-src/mm/percpu.c:690; BTF 47683; offset 4; width 4
+scoped_store,pcpu_block_update,101,"[true, true, []]","[true, true, []]",kernel-src/mm/percpu.c:691; BTF 47683; offset 0; width 4
+scoped_store,lookup_address_in_pgd_attr,9,"[false, false, []]","[false, false, []]",kernel-src/arch/x86/mm/pat/set_memory.c:725; BTF 57636; offset 0; width 4
+scoped_store,lookup_address_in_pgd_attr,10,"[false, false, []]","[false, false, []]",kernel-src/arch/x86/mm/pat/set_memory.c:726; BTF 23699; offset 0; width 1
+scoped_store,lookup_address_in_pgd_attr,11,"[false, false, []]","[false, false, []]",kernel-src/arch/x86/mm/pat/set_memory.c:727; BTF 23699; offset 0; width 1
+scoped_store,lookup_address_in_pgd_attr,18,"[false, false, []]","[false, false, []]",kernel-src/arch/x86/mm/pat/set_memory.c:732; BTF 57636; offset 0; width 4
+scoped_store,lookup_address_in_pgd_attr,26,"[false, false, []]","[false, false, []]",kernel-src/arch/x86/mm/pat/set_memory.c:733; BTF 23699; offset 0; width 1
+scoped_store,lookup_address_in_pgd_attr,27,"[false, false, []]","[false, false, []]",kernel-src/arch/x86/mm/pat/set_memory.c:734; BTF 23699; offset 0; width 1
+scoped_store,lookup_address_in_pgd_attr,56,"[false, false, []]","[false, false, []]",kernel-src/arch/x86/mm/pat/set_memory.c:743; BTF 57636; offset 0; width 4
+scoped_store,lookup_address_in_pgd_attr,64,"[false, false, []]","[false, false, []]",kernel-src/arch/x86/mm/pat/set_memory.c:744; BTF 23699; offset 0; width 1
+scoped_store,lookup_address_in_pgd_attr,65,"[false, false, []]","[false, false, []]",kernel-src/arch/x86/mm/pat/set_memory.c:745; BTF 23699; offset 0; width 1
+scoped_store,lookup_address_in_pgd_attr,87,"[false, false, []]","[false, false, []]",kernel-src/arch/x86/mm/pat/set_memory.c:754; BTF 57636; offset 0; width 4
+scoped_store,lookup_address_in_pgd_attr,96,"[false, false, []]","[false, false, []]",kernel-src/arch/x86/mm/pat/set_memory.c:755; BTF 23699; offset 0; width 1
+scoped_store,lookup_address_in_pgd_attr,98,"[false, false, []]","[false, false, []]",kernel-src/arch/x86/mm/pat/set_memory.c:756; BTF 23699; offset 0; width 1
+scoped_store,lookup_address_in_pgd_attr,129,"[false, false, []]","[false, false, []]",kernel-src/arch/x86/mm/pat/set_memory.c:765; BTF 57636; offset 0; width 4
+scoped_store,lookup_address_in_pgd_attr,138,"[false, false, []]","[false, false, []]",kernel-src/arch/x86/mm/pat/set_memory.c:766; BTF 23699; offset 0; width 1
+scoped_store,lookup_address_in_pgd_attr,140,"[false, false, []]","[false, false, []]",kernel-src/arch/x86/mm/pat/set_memory.c:767; BTF 23699; offset 0; width 1
+scoped_store,update_cfs_rq_load_avg,31,"[true, true, []]","[true, true, []]",kernel-src/kernel/sched/fair.c:4854; BTF 35579; offset 208; width 8
+scoped_store,update_cfs_rq_load_avg,37,"[true, true, []]","[true, true, []]",kernel-src/kernel/sched/fair.c:4855; BTF 35579; offset 200; width 8
+scoped_store,update_cfs_rq_load_avg,43,"[true, true, []]","[true, true, []]",kernel-src/kernel/sched/fair.c:4856; BTF 35579; offset 216; width 8
+scoped_store,update_cfs_rq_load_avg,45,"[true, true, []]","[true, true, []]",kernel-src/kernel/sched/fair.c:4857; BTF 35579; offset 196; width 4
+scoped_store,update_cfs_rq_load_avg,64,"[true, true, []]","[true, true, []]",kernel-src/kernel/sched/fair.c:4861; BTF 35579; offset 160; width 8
+scoped_store,update_cfs_rq_load_avg,83,"[true, true, []]","[true, true, []]",kernel-src/kernel/sched/fair.c:4861; BTF 35579; offset 136; width 8
+scoped_store,update_cfs_rq_load_avg,90,"[true, true, []]","[true, true, []]",kernel-src/kernel/sched/fair.c:4861; BTF 35579; offset 136; width 8
+scoped_store,update_cfs_rq_load_avg,108,"[true, true, []]","[true, true, []]",kernel-src/kernel/sched/fair.c:4864; BTF 35579; offset 176; width 8
+scoped_store,update_cfs_rq_load_avg,127,"[true, true, []]","[true, true, []]",kernel-src/kernel/sched/fair.c:4864; BTF 35579; offset 152; width 4
+scoped_store,update_cfs_rq_load_avg,135,"[true, true, []]","[true, true, []]",kernel-src/kernel/sched/fair.c:4864; BTF 35579; offset 152; width 4
+scoped_store,update_cfs_rq_load_avg,153,"[true, true, []]","[true, true, []]",kernel-src/kernel/sched/fair.c:4867; BTF 35579; offset 168; width 8
+scoped_store,update_cfs_rq_load_avg,171,"[true, true, []]","[true, true, []]",kernel-src/kernel/sched/fair.c:4867; BTF 35579; offset 144; width 8
+scoped_store,update_cfs_rq_load_avg,178,"[true, true, []]","[true, true, []]",kernel-src/kernel/sched/fair.c:4867; BTF 35579; offset 144; width 8
+source_reach_rank,struct clocksource.read,M2 CORE / image 132432,1491,14389,overlapping source roots; experiments/sc-static-calls/priority-132432.csv
+source_reach_rank,__SCK__apic_call_read,M2 CORE / image 132432,1485,14368,overlapping source roots; experiments/sc-static-calls/priority-132432.csv
+compiler_reach_rank,__ebpfos_bound_apic_call_read,WK145603 compiled roots,,12263,saved compiler checkpoint only; admission/closure pending
+compiler_reach_rank,__ebpfos_bound_apic_call_write,WK145603 compiled roots,,12262,saved compiler checkpoint only; admission/closure pending
+compiler_reach_rank,ktime_get_with_offset,WK145603 compiled roots,,12258,saved compiler checkpoint only; admission/closure pending

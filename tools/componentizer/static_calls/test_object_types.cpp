@@ -385,6 +385,49 @@ int main(int argc,char **argv) {
   auto *firstCallback=module->getFunction("target_add"),*secondCallback=module->getFunction("target_xor");
   if(!firstCallback || !secondCallback)return 2;
 
+  // Freezing possibly poison address bits can produce values outside the
+  // selected function addresses. Retain those producers, but leave the
+  // callable value set open. Freezing the condition first is still finite.
+  {
+    auto *test=Function::Create(FunctionType::get(builder.getVoidTy(),
+      {builder.getInt1Ty(),builder.getInt1Ty()},false),GlobalValue::ExternalLinkage,
+      "frozen_callback_values",*module);
+    test->getArg(1)->addAttr(Attribute::NoUndef);
+    IRBuilder<> build(BasicBlock::Create(context,"entry",test));
+    auto *left=build.CreatePtrToInt(firstCallback,build.getInt64Ty());
+    auto *right=build.CreatePtrToInt(secondCallback,build.getInt64Ty());
+    auto *unsafe=build.CreateFreeze(build.CreateSelect(test->getArg(0),left,right));
+    auto *nested=build.CreateSelect(test->getArg(1),unsafe,left);
+    auto *safe=build.CreateFreeze(build.CreateSelect(build.CreateFreeze(test->getArg(0)),left,right));
+    auto *defined=build.CreateFreeze(build.CreateSelect(test->getArg(1),left,right));
+    build.CreateRetVoid();
+    for(auto *value:{unsafe,nested}) {
+      auto flow=source.effectFlow(value,nullptr);
+      if(!flow.unknown.count("unbounded_frozen_integer") ||
+         flow.targets!=std::set<Function *>{firstCallback,secondCallback}) {
+        errs()<<"frozen poison address bits supplied a closed callable value set\n";return 1;
+      }
+    }
+    for(auto *value:{safe,defined}) {
+      auto flow=source.effectFlow(value,nullptr);
+      if(!flow.unknown.empty() || flow.targets!=std::set<Function *>{firstCallback,secondCallback}) {
+        errs()<<"defined frozen callable values lost their finite target set\n";return 1;
+      }
+    }
+    auto *caller=Function::Create(FunctionType::get(build.getVoidTy(),false),
+      GlobalValue::ExternalLinkage,"frozen_callback_actual",*module);
+    IRBuilder<> actuals(BasicBlock::Create(context,"entry",caller));
+    auto *call=actuals.CreateCall(test,{actuals.getFalse(),actuals.getTrue()});
+    actuals.CreateRetVoid();
+    source.indexSourceInputs(call,test);
+    Analysis::CallContext frame{call,nullptr};
+    auto contextual=source.effectFlow(unsafe,&frame);
+    if(!contextual.unknown.empty() || contextual.targets!=std::set<Function *>{secondCallback}) {
+      errs()<<"defined source actual lost its frozen callable value\n";return 1;
+    }
+    outs()<<"Frozen poison address bits retain known producers and an open set; defined selectors retain finite targets: pass\n";
+  }
+
   // A variable record stride must not hide whole-object code transport.
   // The unaligned transport has no complete native field, so its source
   // object is marked; all derived addresses must retain that refusal.

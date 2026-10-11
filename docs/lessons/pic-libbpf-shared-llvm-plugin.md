@@ -58,6 +58,12 @@ This was a host prerequisite, not a verifier rejection.
 plugin linkage without rebuilding the canonical archive. These failures
 precede all final host controls and establish no verifier outcome.
 
+The [SC callable-value check/CSV](../../experiments/sc-static-calls/FROZEN-CALL-VALUES-20261011.md)
+again records missing `-lbpf` in `supported-build.log`; the same
+`-l:libbpf.so.1` recipe succeeds in `supported-build-final.log`, retained in
+`results/sc-core-field-effects-20261011.tar.gz`. This host preparation retry
+supplies no execution or admission result.
+
 The [unused dynptr regression check/CSVs](../../experiments/v-verifier/DYNPTR-UNUSED-REGRESSION-20261011.md)
 repeats both failures: the canonical executable archive rejects with
 `R_X86_64_TPOFF32`, and `-lbpf` has no development alias on this host.

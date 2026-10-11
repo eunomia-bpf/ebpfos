@@ -1556,6 +1556,15 @@ struct Analysis {
   bool mergeValue(Value *value) {
     return isa<PHINode>(value) || isa<SelectInst>(value) || isa<FreezeInst>(value);
   }
+  bool freezePreservesInputs(FreezeInst *freeze,const CallContext *context) {
+    if(!freeze->getType()->isIntegerTy())return true;
+    auto *input=freeze->getOperand(0);
+    // Defined address bits keep their value. Poison/undef bits can freeze
+    // to any integer, including an address absent from the known producers.
+    if(isGuaranteedNotToBeUndefOrPoison(input))return true;
+    auto *constant=context ? literal(input,context) : nullptr;
+    return constant && isGuaranteedNotToBeUndefOrPoison(constant);
+  }
   bool mergeInputs(Value *value,const CallContext *context,SmallVectorImpl<Value *> &leaves) {
     // A local SSA backedge carries existing values; it is not another
     // producer. Collect every non-merge input once, then apply the ordinary
@@ -1572,7 +1581,12 @@ struct Analysis {
         auto *condition=dyn_cast_or_null<ConstantInt>(literal(select->getCondition(),context));
         if(condition)pending.push_back(condition->isZero() ? select->getFalseValue() : select->getTrueValue());
         else {pending.push_back(select->getFalseValue());pending.push_back(select->getTrueValue());}
-      } else if(auto *freeze=dyn_cast<FreezeInst>(input))pending.push_back(freeze->getOperand(0));
+      } else if(auto *freeze=dyn_cast<FreezeInst>(input)) {
+        // Keep an unbounded integer freeze visible to the value walker,
+        // even when it is nested inside another PHI or select.
+        if(freezePreservesInputs(freeze,context))pending.push_back(freeze->getOperand(0));
+        else leaves.push_back(freeze);
+      }
       else leaves.push_back(input);
     }
     return !leaves.empty();
@@ -1585,6 +1599,12 @@ struct Analysis {
     else if(isa<ConstantPointerNull>(bare))r.null=true;
     else if(auto *zero=dyn_cast<ConstantInt>(bare);zero && zero->isZero() &&
             zero->getBitWidth()==m.getDataLayout().getPointerSizeInBits())r.null=true;
+    else if(auto *freeze=dyn_cast<FreezeInst>(bare);freeze && !freezePreservesInputs(freeze,context)) {
+      r.unknown.insert("unbounded_frozen_integer");
+      // The literal arms remain possible source producers, but cannot
+      // close a callable set after this representation change.
+      flow(freeze->getOperand(0),r,active,depth+1,context,loads);
+    }
     else if(auto *cast=dyn_cast<Operator>(bare);cast && cast->getOpcode()==Instruction::PtrToInt &&
             cast->getType()->isIntegerTy(m.getDataLayout().getPointerSizeInBits(
               cast->getOperand(0)->getType()->getPointerAddressSpace())))flow(cast->getOperand(0),r,active,depth+1,context,loads);
