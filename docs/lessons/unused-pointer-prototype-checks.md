@@ -8,6 +8,18 @@ On 2026-10-10 [6f97305a](https://github.com/eunomia-bpf/ebpfos/commit/6f97305a) 
 
 ## Root cause
 
+On 2026-10-11 the new typed-object pass reintroduced this boundary: it added
+`arg:untrusted` declaration tags to five completely unused record pointers in
+`bad_inode_rename2`. Those compiler-added tags prevented the existing zero-word
+lowering, so WK's unchanged source unit went from a five-slot admitted body to
+`stack arguments are not supported`. The type pass now skips inputs with only
+debug uses, retaining explicit source annotations and all observed inputs.
+The [repair and CSV](../../experiments/v-verifier/UNUSED-OBJECT-ABI-20261011.md)
+retain the paired compiler failure/restoration and named independent KVM
+success; whole-image recovery remains WK's measurement. Check the composition
+of contract recovery and physical argument lowering, not just either pass
+alone.
+
 An observed callback value is a separate problem: its stores/equality need the actual code bits, so the unused-input zero-word rule cannot apply. The [stored-code argument lesson](observed-code-value-argument-abi.md) owns the 2026-10-10 `6cc328d2` transport rule and its focused admissions/differential evidence. Neither transport closes an invocation target set or supplies writable-object authority.
 
 Global argument validation sees the physical prototype before the body's absence of pointer uses can discharge its reference-size requirement. The previous arity condition and tag filter retained that unnecessary pointer interface. The [C++ pass and controls](https://github.com/eunomia-bpf/ebpfos/commit/6f97305a) distinguish unobserved inputs from observed pointers and retain the logical linking contract; this is not CPU-instance resolution or a general scalar-to-pointer conversion.

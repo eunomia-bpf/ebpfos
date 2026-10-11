@@ -14,6 +14,7 @@ struct node { struct node *next; word value; };
 struct leaf { word value; };
 struct branch { struct leaf *child; };
 word leaf_read(const struct leaf *p) { return p->value; }
+word unused(const struct node *p, word n) { return n + 7; }
 word nested(const struct branch *p) { return p->child->value; }
 __attribute__((noinline)) word chain(const struct node *p) { return p->next->value; }
 word checked(const struct node *p) { return p && p->next ? p->next->value : 9; }
@@ -32,6 +33,7 @@ word flavour(struct node___other *p) { return p->value; }
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--plugin',type=Path,required=True)
+    p.add_argument('--packet-plugin',type=Path)
     p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
     commands=[]
     def run(label,argv,env=None):
@@ -43,14 +45,19 @@ def main():
     def tags(path):
         kinds=btf_types(path);names={i:t['name'] for i,t in kinds.items() if t['kind']==12}
         return {(names.get(t['target']),t['name'],struct.unpack('<i',t['payload'])[0]) for t in kinds.values() if t['kind']==17}
-    def lower(label,source,native):
+    def lower(label,source,native,pack=False):
         (a.out/(label+'.c')).write_text(source)
         run(label+'-cc',['clang-18','-O2','-g','-target','bpf','-emit-llvm','-c',a.out/(label+'.c'),'-o',a.out/(label+'.bc')])
         before=run(label+'-before',['llvm-dis-18',a.out/(label+'.bc'),'-o','-'])
         env={**os.environ,'EBPFOS_TYPE_BTF':str(native.resolve())}
         cmd=['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-object-types,verify']
         result=json.loads(run(label+'-lower',[*cmd,a.out/(label+'.bc'),'-o',a.out/(label+'.typed.bc')],env))
-        run(label+'-llc',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(label+'.typed.bc'),'-o',a.out/(label+'.o')])
+        physical=a.out/(label+'.typed.bc')
+        if pack:
+            run(label+'-pack',['opt-18','-load-pass-plugin='+str(a.packet_plugin.resolve()),
+                '-passes=ebpfos-scalar-arg-packets,verify',physical,'-o',a.out/(label+'.packed.bc')])
+            physical=a.out/(label+'.packed.bc')
+        run(label+'-llc',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',physical,'-o',a.out/(label+'.o')])
         after=run(label+'-after',['llvm-dis-18',a.out/(label+'.typed.bc'),'-o','-'])
         return result,tags(a.out/(label+'.o')),before,after
     # BTF intentionally contains no same-name flavour in the positive arm.
@@ -62,7 +69,7 @@ def main():
         assert (n,'arg:untrusted',0) in found,n
         assert 'ebpfos.typed.object' in next(line for line in after.splitlines() if line.startswith('define ') and '@'+n+'(' in line),n
     assert ('explicit','arg:untrusted',0) in found
-    for n in ('user','union_read','explicit','write','required','follow','stack_reload'):
+    for n in ('unused','user','union_read','explicit','write','required','follow','stack_reload'):
         definition=next(line for line in after.splitlines() if line.startswith('define ') and '@'+n+'(' in line)
         assert 'ebpfos.typed.object' not in definition,n
     assert any(t['kind']==18 and t['name']=='user' for t in btf_types(a.out/'positive.o').values())
@@ -83,6 +90,20 @@ def main():
     (a.out/'flavour.c').write_text(SOURCE)
     run('flavour-native',['clang-18','-O2','-g','-target','bpf','-c',a.out/'flavour.c','-o',a.out/'flavour-native.o'])
     ambiguous,_,_,_=lower('ambiguous',positive,a.out/'flavour-native.o');assert ambiguous['typed_object_parameters']==2,ambiguous
-    print(json.dumps(dict(controls=15,typed_parameters=result['typed_object_parameters'],source_bodies_unchanged=7)))
+    if a.packet_plugin:
+        # The object pass runs before packet lowering in the actual pipeline.
+        # Five ignored record pointers must not pin six inputs to BPF registers.
+        wide=positive+'''\nword unused_wide(const struct node *a,const struct node *b,
+            const struct node *c,const struct node *d,const struct node *e,unsigned n)
+            { return (word)n * 31 + 7; }\n'''
+        _,_,_,typed=lower('wide-unused',wide,a.out/'native.o',pack=True)
+        definition=next(line for line in typed.splitlines() if line.startswith('define ') and '@unused_wide(' in line)
+        assert 'ebpfos.typed.object' not in definition,definition
+        packed=run('wide-packed-ir',['llvm-dis-18',a.out/'wide-unused.packed.bc','-o','-'])
+        definition=next(line for line in packed.splitlines() if line.startswith('define ') and '@unused_wide(' in line)
+        assert definition.count('ptr ')==1 and definition.count(',')==4,definition
+        assert 'ebpfos.source.value-abi' in definition,definition
+    print(json.dumps(dict(controls=16,typed_parameters=result['typed_object_parameters'],source_bodies_unchanged=7,
+                         unused_inputs_untagged=True,wide_packet_checked=bool(a.packet_plugin))))
 
 if __name__=='__main__':main()

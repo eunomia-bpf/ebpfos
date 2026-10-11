@@ -455,6 +455,13 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types) {
       if (!index || index>function.arg_size() || variable->getScope()!=scope ||
           !variable->getAnnotations().empty()) {retained.push_back(node);continue;}
       auto *argument=function.getArg(index-1);
+      // An unobserved input needs no object contract. Keep its source pointer
+      // description available to the existing zero-word argument lowering;
+      // a declaration tag here would pin an otherwise unused memory input to
+      // a register and can make an over-five-input body impossible to emit.
+      if (all_of(argument->users(),[](User *user) {
+            return isa<DbgInfoIntrinsic>(user);
+          })) {retained.push_back(node);continue;}
       auto *source=dyn_cast_or_null<DIType>(signature[index]);
       unsigned id=types.image.strip(btf_params(proto)[index-1].type,false);
       auto *pointer=types.image.type(id);
