@@ -77,3 +77,9 @@ WK supplied feedback,WK selected regression recovery,207,docs/history/wk-runs/wk
 WK supplied feedback,WK selected regression denominator,214,docs/history/wk-runs/wk-early-losses-20261011T0630.md and wk-early-losses-20261011T0634.md
 WK supplied feedback,WK selected pointer rejections held,6,docs/history/wk-runs/wk-early-losses-20261011T0630.md and wk-early-losses-20261011T0634.md
 WK supplied feedback,WK selected missing-BTF unchecked,1,docs/history/wk-runs/wk-early-losses-20261011T0630.md and wk-early-losses-20261011T0634.md
+WK mounted tail,bpf_prog_load_check_attach selected named root,admitted,docs/history/wk-runs/wk-early-losses-20261011T0642.csv; results/wk-early-losses-20261011T0642/per-function.jsonl.gz
+WK mounted tail,bpf_prog_load_check_attach selected closure lower bound,True,docs/history/wk-runs/wk-early-losses-20261011T0642.csv; results/wk-early-losses-20261011T0642/per-function.jsonl.gz
+WK mounted tail,bpf_dynptr_from_skb_rdonly selected named root,admitted,docs/history/wk-runs/wk-early-losses-20261011T0642.csv; results/wk-early-losses-20261011T0642/per-function.jsonl.gz
+WK mounted tail,bpf_dynptr_from_skb_rdonly selected closure lower bound,True,docs/history/wk-runs/wk-early-losses-20261011T0642.csv; results/wk-early-losses-20261011T0642/per-function.jsonl.gz
+WK mounted tail,pointer rejections held,2,docs/history/wk-runs/wk-early-losses-20261011T0642.csv
+WK mounted same-object check,set_sched_topology,not_checked -> admitted,docs/history/wk-runs/wk-guest-sysfs-20261011.csv; results/wk-guest-sysfs-20261011/comparison.json.gz

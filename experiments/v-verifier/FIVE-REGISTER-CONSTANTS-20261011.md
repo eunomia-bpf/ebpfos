@@ -30,7 +30,13 @@ name produce the final comparison; these are not additional compiler rules.
 `results/v-five-register-constants-20261011/`, compressed as its adjacent
 `.tar.gz`: source snapshots, scoped inputs, compiler tools, executed artifacts,
 recipes and guest logs. Canonical IR/BTF/images remain references.
-WK's [two selected regression cohorts](../../docs/history/wk-runs/wk-early-losses-20261011T0634.md)
-recover 207/214 prior losses without isolated rule attribution; six pointer
-rejections remain held for U's field/phase evidence and one root is unchecked
-because guest BTF is unavailable. Whole-image credit awaits WK's full table.
+WK's [mounted regression tail](../../docs/history/wk-runs/wk-early-losses-20261011T0642.md)
+confirms named admission and selected closure for the earlier V repairs to
+`bpf_prog_load_check_attach` and `bpf_dynptr_from_skb_rdonly`; this does not
+measure the new constant rule. Its two pointer rejections and the six in the
+[earlier cohorts](../../docs/history/wk-runs/wk-early-losses-20261011T0634.md)
+remain held for U's field/phase evidence. The previously unchecked
+`set_sched_topology` admits after WK's
+[same-object sysfs repair](../../docs/history/wk-runs/wk-guest-sysfs-20261011.md).
+These selected checks use different guest protocols; whole-image credit and
+counts await WK's full table.
