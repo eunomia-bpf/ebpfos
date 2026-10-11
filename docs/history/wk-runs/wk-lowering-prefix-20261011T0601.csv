@@ -288,3 +288,10 @@ timing-scheduler-startup,actual_argv,"[""/usr/bin/python3"", ""/workspaces/repos
 timing-scheduler-startup,current_observation,"{""controller_pid"": 2549854, ""kernel_build"": ""/workspaces/repository/.build/wk-typed-store-9aa2fda47/image"", ""observed_unix"": 1791698418.5875573, ""state"": ""waiting for next descriptor-image baseline""}",timing-scheduler-startup.json.gz
 timing-scheduler-startup,production_timing_marker_present,false,timing-scheduler-startup.json.gz
 timing-scheduler-startup,observed_unix,1791698447.5265288,timing-scheduler-startup.json.gz
+timing-scheduler-final,state,"""queued for next baseline completed audit""",timing-scheduler-final.json.gz
+timing-scheduler-final,baseline,"""results/wk-20261011T081925Z""",timing-scheduler-final.json.gz
+timing-scheduler-final,kernel_build,"""/workspaces/repository/.build/wk-typed-store-a79e8e343/image""",timing-scheduler-final.json.gz
+timing-scheduler-final,replacement_sha256,"""87d2925b66827b7f2bae5f3d089c838d95b340268aa3b6ecad0076d60f54c0cb""",timing-scheduler-final.json.gz
+timing-scheduler-final,baseline_plugin,"""fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a""",timing-scheduler-final.json.gz
+timing-scheduler-final,request,"{""plugin"": ""loop-counts.so"", ""purpose"": ""repeat the saved single-plugin artifact control after successful-prefix cache population in the next descriptor-image baseline; not a typical-rule distribution or isolated heuristic"", ""replacement"": ""/workspaces/repository/.build/wk-whole-kernel/prefix-timing/loop-counts.so""}",timing-scheduler-final.json.gz
+timing-scheduler-final,observed_unix,1791706852.4882324,timing-scheduler-final.json.gz
