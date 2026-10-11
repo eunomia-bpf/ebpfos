@@ -244,6 +244,15 @@ The checkpoint remains explicitly diagnostic and selected; WK owns the complete 
 
 ## Notice it early
 
+The [final matching-L1 regression/CSV](../history/wk-runs/wk-20261011T175901Z-regression-inat-tail.md)
+retains another selection-recipe failure: renaming the diagnostic output cohort
+also changed its preceding input path. Reading the nonexistent selection file
+stopped before KVM; correcting only that path then measured the one remaining
+root once. Raw `results/wk-20261011T175901Z/regression-inat-tail/`
+keeps `inat-tail.initial.py.gz` and the actual `inat-tail-preload.log.gz`.
+Keep prior selection inputs distinct from new output destinations when adapting
+a checkpoint; a failed observer invocation supplies no verdict.
+
 The [175901 compiler delta/CSV](../history/wk-runs/wk-20261011T175901Z-compiler-delta.md) catches a retention readback variant: testing only for summary and per-function files selects six raw directories, including four old stock diagnostic cohorts. Its initial publication control also guesses a nonexistent denominator field and falls back to that broad selection. The corrected readback uses the runner's canonical timestamped full-run names and `diagnostic=false`, yielding exactly two completed full roots (`115921`, `145603`); `175901` is still active. Raw failed recipe/return and corrected recipe/readback: `results/wk-20261011T175901Z/compiler-delta/publication-verification{.initial.py.gz,.initial.log.gz,.py.gz,.json.gz}`. No directory was deleted and no additional compiler/KVM call ran. Completed cohort tables do not imply completed full-run scope.
 
 Include a root pending in either comparison arm beside a genuinely changed completed root. Keep the complete canonical table while excluding unknown rows from the change count; report how many roots could actually be compared. These are the retained October 5 controls, not new guest results. [Repair and fixture](https://github.com/eunomia-bpf/ebpfos/commit/74d852dd13fbac5128a2b459d1965873bc2c467e).

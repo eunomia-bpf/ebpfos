@@ -1,0 +1,64 @@
+scope,metric,value,raw_source
+selected final regression tail,pending_population,1,regression-inat-tail/result.json.gz
+selected final regression tail,selected_compiled,1,regression-inat-tail/result.json.gz
+selected final regression tail,selected_own_body_admitted,1,regression-inat-tail/result.json.gz
+selected final regression tail,selected_closure_complete,1,regression-inat-tail/result.json.gz
+selected final regression tail,gained,[],regression-inat-tail/result.json.gz
+selected final regression tail,lost,[],regression-inat-tail/result.json.gz
+selected final regression tail,all_source_bodies_compiled,1,regression-inat-tail/result.json.gz
+selected final regression tail,all_named_source_bodies_admitted,1,regression-inat-tail/result.json.gz
+selected final regression tail,selected_closed_names,['inat_get_avx_attribute'],regression-inat-tail/result.json.gz
+selected final regression tail,all_source_closed_names,['inat_get_avx_attribute'],regression-inat-tail/result.json.gz
+selected final regression tail,compiler_calls,0,regression-inat-tail/result.json.gz
+selected final regression tail,preparation_calls,0,regression-inat-tail/result.json.gz
+selected final regression tail,fresh_kvm_loads,1,regression-inat-tail/result.json.gz
+selected final regression tail,reused_verdicts,0,regression-inat-tail/result.json.gz
+selected final regression tail,machine_receipts_migrated,1,regression-inat-tail/result.json.gz
+selected final regression tail,load_phase_seconds,6.337655012495816,regression-inat-tail/result.json.gz
+selected final regression tail,control_seconds,15.839929366484284,regression-inat-tail/result.json.gz
+selected final regression tail,image,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1,regression-inat-tail/result.json.gz
+selected final regression tail,btf,f1a04c50800327f51d1561e35b6e0b0c2bf3bda99b15324f5c9020d8d17e3491,regression-inat-tail/result.json.gz
+selected final regression tail,loader,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea,regression-inat-tail/result.json.gz
+selected final regression tail,entries_executed,False,regression-inat-tail/result.json.gz
+selected final regression tail,whole_parent_rows_changed,False,regression-inat-tail/result.json.gz
+pre-verdict selection,inat_get_avx_attribute,ready complete source graph,regression-inat-tail/selection.json.gz
+normalized cause only,codegen: unimplemented opcode,0,regression-inat-tail/result.json.gz
+normalized cause only,dependency not compiled,0,regression-inat-tail/result.json.gz
+normalized cause only,inline assembly,0,regression-inat-tail/result.json.gz
+named source inat_get_avx_attribute,compiled,True,regression-inat-tail/per-function.jsonl.gz
+named source inat_get_avx_attribute,admitted,True,regression-inat-tail/per-function.jsonl.gz
+named source inat_get_avx_attribute,own_body_verdict,admitted,regression-inat-tail/per-function.jsonl.gz
+named source inat_get_avx_attribute,verification,admitted,regression-inat-tail/per-function.jsonl.gz
+named source closure,inat_get_avx_attribute,True,regression-inat-tail/result.json.gz
+load 20907 named func#1,inat_get_avx_attribute,admitted,regression-inat-tail/per-function.jsonl.gz
+load 20907 named func#2,__ebpfos_read_32_a4,admitted,regression-inat-tail/per-function.jsonl.gz
+real body inat_get_avx_attribute in inat_get_avx_attribute,instruction_bytes,384,regression-inat-tail/body-inputs.json.gz
+real body inat_get_avx_attribute in inat_get_avx_attribute,independently_compiled_instruction_bytes,384,regression-inat-tail/body-inputs.json.gz
+real body inat_get_avx_attribute in inat_get_avx_attribute,independent_body_bytes_identical,True,regression-inat-tail/body-inputs.json.gz
+real body inat_get_avx_attribute in inat_get_avx_attribute,ELF_global_binding,1,regression-inat-tail/body-inputs.json.gz
+actual receipt inat_get_avx_attribute,object_sha256,11b4b8407056d5bbf046059d1e228ffd415e1f1af23e918654494517033865e9,regression-inat-tail/result.json.gz
+actual receipt inat_get_avx_attribute,active_batch_key,e3721f9653d5675da032a3d58fc07d07355f1dd099f47146a5df20a238304408,regression-inat-tail/result.json.gz
+actual receipt inat_get_avx_attribute,machine_key,d88fbf74906cb2ce8d6186695e309fb1d68b06dfe572adec58705f79ad494900,regression-inat-tail/result.json.gz
+actual guest protocol,verifier_log_level,2,regression-inat-tail/result.json.gz
+actual guest protocol,section_layout,ordinary BPF sections,regression-inat-tail/result.json.gz
+actual guest protocol,guest_sysfs,mounted before loading,regression-inat-tail/result.json.gz
+actual guest protocol,field_authority_sha256,62687c96e5262fd187c901ed0ef41bd755445d08bd37d47622625bfd6baff63b,regression-inat-tail/result.json.gz
+actual guest protocol,guest_cpus,4,regression-inat-tail/result.json.gz
+actual guest protocol,guest_memory_mb,4096,regression-inat-tail/result.json.gz
+independent readback,seconds,1.9900438841432333,regression-inat-tail/audit.json.gz
+independent readback,complete_triplets,1,regression-inat-tail/audit.json.gz
+independent readback,matching_cache_receipts,2,regression-inat-tail/audit.json.gz
+independent readback,named_checks,2,regression-inat-tail/audit.json.gz
+independent readback,source_verdict,admitted,regression-inat-tail/audit.json.gz
+independent readback,actual_rc,0,regression-inat-tail/audit.json.gz
+independent readback,actual_errno,22,regression-inat-tail/audit.json.gz
+independent readback,load_instructions,57,regression-inat-tail/audit.json.gz
+independent readback,global_functions,3,regression-inat-tail/audit.json.gz
+independent readback,actual_stage,load,regression-inat-tail/audit.json.gz
+real generated helper __ebpfos_read_32_a4,ELF_binding,2,regression-inat-tail/audit.json.gz
+real generated helper __ebpfos_read_32_a4,instruction_bytes,16,regression-inat-tail/audit.json.gz
+seven tracked regressions across disjoint checkpoints,selected_compiled,7,regression-inat-tail/tracked-regressions.json.gz
+seven tracked regressions across disjoint checkpoints,selected_own_body_admitted,4,regression-inat-tail/tracked-regressions.json.gz
+seven tracked regressions across disjoint checkpoints,selected_closure_complete,2,regression-inat-tail/tracked-regressions.json.gz
+seven tracked regressions across disjoint checkpoints,fresh_kvm_loads,7,regression-inat-tail/tracked-regressions.json.gz
+seven tracked regressions across disjoint checkpoints,reused_verdicts,0,regression-inat-tail/tracked-regressions.json.gz
