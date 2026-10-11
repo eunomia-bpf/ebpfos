@@ -1,0 +1,13 @@
+run,mode,policy,trials,source_entries,count_reservations,successful_publications,running_record_replacements,continuations_completed,reservations,releases,migrations,copies_refused,changed_old_delta,wrong_counter_sums,count_underflows,changed_markers,timeouts,controller_expectation_failures,unexpected_errors
+proto-migration-access-map-storage-reuse-20261011-01,native,preallocated_late_read,16,224,32,48,32,48,16,16,16,64,0,0,0,0,0,0,0
+proto-migration-access-map-storage-reuse-20261011-01,native,allocated_late_read,16,224,32,48,32,48,16,16,16,64,0,0,0,0,0,0,0
+proto-migration-access-map-storage-reuse-20261011-01,native,preallocated_saved_fields,16,224,32,48,32,48,16,16,16,64,0,0,0,0,0,0,0
+proto-migration-access-map-storage-reuse-20261011-01,compiled,preallocated_late_read,16,224,32,48,32,48,16,16,16,64,16,16,0,0,0,0,0
+proto-migration-access-map-storage-reuse-20261011-01,compiled,allocated_late_read,16,224,32,48,32,48,16,16,16,64,16,16,0,0,0,16,0
+proto-migration-access-map-storage-reuse-20261011-01,compiled,preallocated_saved_fields,16,224,32,48,32,48,16,16,16,64,0,0,0,0,0,0,0
+proto-migration-access-map-storage-reuse-20261011-02,native,preallocated_late_read,16,224,32,48,32,48,16,16,16,64,0,0,0,0,0,0,0
+proto-migration-access-map-storage-reuse-20261011-02,native,allocated_late_read,16,224,32,48,32,48,16,16,16,64,0,0,0,0,0,0,0
+proto-migration-access-map-storage-reuse-20261011-02,native,preallocated_saved_fields,16,224,32,48,32,48,16,16,16,64,0,0,0,0,0,0,0
+proto-migration-access-map-storage-reuse-20261011-02,compiled,preallocated_late_read,16,224,32,48,32,48,16,16,16,64,16,16,0,0,0,0,0
+proto-migration-access-map-storage-reuse-20261011-02,compiled,allocated_late_read,16,224,32,48,32,48,16,16,16,64,16,16,0,0,0,0,0
+proto-migration-access-map-storage-reuse-20261011-02,compiled,preallocated_saved_fields,16,224,32,48,32,48,16,16,16,64,0,0,0,0,0,0,0

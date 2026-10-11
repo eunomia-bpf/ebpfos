@@ -1,0 +1,5 @@
+run,mode,controller_rc,trials,stage_rows,actor_reports,source_entries,successful_loads,count_reservations,successful_publications,running_record_replacements,continuations_completed,reservations,releases,migrations,copy_attempts,copies_refused,changed_old_delta,wrong_counter_sums,count_underflows,changed_markers,timeouts,recursion_misses,controller_expectation_failures,unexpected_errors
+proto-migration-access-map-storage-reuse-20261011-01,native,0,48,720,96,672,0,96,144,96,144,48,48,48,240,192,0,0,0,0,0,0,0,0
+proto-migration-access-map-storage-reuse-20261011-01,compiled,10,48,720,96,672,48,96,144,96,144,48,48,48,240,192,32,32,0,0,0,0,16,0
+proto-migration-access-map-storage-reuse-20261011-02,native,0,48,720,96,672,0,96,144,96,144,48,48,48,240,192,0,0,0,0,0,0,0,0
+proto-migration-access-map-storage-reuse-20261011-02,compiled,0,48,720,96,672,48,96,144,96,144,48,48,48,240,192,32,32,0,0,0,0,0,0
