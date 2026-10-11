@@ -26,6 +26,8 @@ The active whole-image compiler analysis later measured 23 original pointer-exch
 
 WK's October 11 [committed descriptor image readback and CSV](../history/wk-runs/wk-typed-store-image-675d31bd1.md) initially expected `ebpfos_kprog_percpu_read*` and cache-operation names as ELF function symbols. Its six-name assertion failed although the build succeeded. The source uses that prefix for registration sets/descriptors; the actual kfuncs are `bpf_ebpfos_kop_percpu_read8/16/32/64`, `bpf_ebpfos_kop_wbinvd` and `bpf_ebpfos_kop_wbnoinvd`, all present in the completed ELF. Both the failed host check and corrected source-derived lookup are compressed beside the analysis, with complete symbol output. This is a diagnostic namespace error, not an absent image binding, compiler refusal or guest verdict. Match the source declaration and actual descriptor/BTF lookup rather than inferring a missing operation from a registration-name spelling.
 
+The [October 11 FS-base descriptor-image readback and CSV](../history/wk-runs/wk-typed-store-image-600dcfda3.md) builds committed pin `600dcfda3` with unchanged configuration and verifier budgets. Its actual ELF contains all four original-per-CPU read, both cache-control and both FS-base read descriptor symbols. The completed host build took 389.872 seconds; it supplies no guest verdict. U's GS-store commit `10cd39cd2` landed during this build and is absent from that pin. Neither its source-level rule nor this completed image can grant a verdict for the later descriptors: the next applicable snapshot needs its matching image/BTF. The current complete stock/L1 pair and sole frozen full controller remain separate.
+
 ## Root cause
 
 The immediate-port check on 2026-10-10 found a second missing-binding source:
