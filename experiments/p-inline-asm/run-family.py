@@ -30,6 +30,7 @@ parser.add_argument('--bit-descriptor',action='store_true',help='LOCK BTS/BTR64 
 parser.add_argument('--local-bit-carry',action='store_true',help='local-bits family: bind the unlocked carry descriptor and test CF and inverted CF')
 parser.add_argument('--inline-call-alternatives',action='store_true',help='caller-registers: configured inline arithmetic replaces the original calls and keeps native-proved upper bits')
 parser.add_argument('--native-integer-definitions',action='store_true',help='caller-registers: prove upper halves after unconditional 32-bit integer writes')
+parser.add_argument('--register-widths',action='store_true',help='arithmetic: constraint widths, decoded 32-bit definitions and subsequent full-register reads')
 parser.add_argument('--retired-source-objects',action='store_true',help='configured-cfg: recover missing census objects from exact linked image extents')
 parser.add_argument('--linked-entry-tails',action='store_true',help='configured-cfg: stripped linked entries and separate tail-callee prototypes')
 parser.add_argument('--constant-tables',action='store_true',help='configured-cfg: file-backed RIP-relative literals and indexed table addresses from assembled objects')
@@ -148,6 +149,9 @@ def inline_control(name,define,rejection_fragment):
 try:
     source=HERE/('combined_cr3_driver.c' if args.family=='combined-cr3' else 'rep_word_driver.c' if args.family=='rep-words' else 'ntstore_driver.c' if args.family=='ntstores' else 'c_caller_register_driver.c' if args.family=='c-caller-registers' else 'port_io_driver.c' if args.family=='port-io' else 'random_driver.c' if args.family=='random' else 'memory_logical_driver.c' if args.family=='memory-logical' else 'fault_prefetch_driver.c' if args.family=='fault-prefetch' else 'fault_movzx_driver.c' if args.family=='fault-movzx' else 'constant_call_driver.c' if args.family=='constant-calls' else 'caller_register_driver.c' if args.family=='caller-registers' else 'cfg_driver.c' if args.family=='configured-cfg' else 'shared_fixup_driver.c' if args.family=='shared-fixups' else 'local_bit_driver.c' if args.family=='local-bits' else 'addsub_driver.c' if args.family=='locked-addsub' else 'incdec_driver.c' if args.family=='locked-incdec' else 'locked_compare_driver.c' if args.family=='locked-compare' else 'xadd_driver.c' if args.family=='xadd' else 'following_paths_driver.c' if args.family=='following-paths' else 'pointer_cmp_driver.c' if args.family=='pointer-compare' else 'cmov_driver.c' if args.family=='conditional-moves' else 'merged_exchange_driver.c' if args.family=='merged-exchanges' else 'exchange_driver.c' if args.family=='memory-exchange' else 'late_arithmetic_driver.c' if args.family=='late-arithmetic' else 'private_bits_driver.c' if args.family=='private-bit-updates' else 'indexed_gs_driver.c' if args.family=='indexed-gs' else 'module_writes_driver.c' if args.family=='module-writes' else 'logical_driver.c' if args.family=='locked-logical' else 'narrow_array_driver.c' if args.family=='narrow-arrays' else 'narrow_bits_driver.c' if args.family=='narrow-bits' else 'move_choices_driver.c' if args.family=='memory-choices' else 'sha256_driver.c' if args.family=='sha256' else 'memory_compare_driver.c' if args.family=='memory-compare' else 'vector_driver.c' if args.family=='avx2' else 'frame_driver.c' if args.family=='indexed-frames' else 'cache_driver.c' if args.family=='cache' else 'fence_driver.c' if args.family=='fences' else 'string_driver.c' if args.family=='strings' else 'memory_driver.c' if args.family=='memory-writes' else 'branch_driver.c' if args.family=='branches' else 'query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family in ('atomics','local-arithmetic','local-exchanges') else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
     defines=['-DPOPULATION_DRIVER'] if args.family=='population' else ['-DLOCAL_ARITHMETIC_DRIVER'] if args.family=='local-arithmetic' else ['-DLOCAL_EXCHANGE_DRIVER'] if args.family=='local-exchanges' else []
+    if args.register_widths:
+        if args.family!='arithmetic':raise ValueError('--register-widths requires arithmetic')
+        source=HERE/'register_width_driver.c'
     if args.phase_frames:source=HERE/'phase_frame_driver.c'
     if args.string_ports:
         if args.family!='port-io':raise ValueError('--string-ports requires port-io')
@@ -396,6 +400,14 @@ try:
             'calls':['JMP_4','CALL64pcrel32','PUSH64r','POP64r','INC64m','DEC64m','MOV64rm']}[args.family],
         canonical_stock_load=not bool(args.admission_kernel_build),stock_load=True,
         admission_btf=str(admission_btf),admission_image=str(admission_image),execution_image=str(args.test_image.resolve())),indent=2)+'\n')
+    if args.register_widths:
+        if any(int(line.split()[4]) for line in bpf+native):
+            raise RuntimeError('decoded register-width invariant failed; raw cases retained')
+        summary=json.loads((out/'summary.json').read_text())
+        summary['register_widths']=True
+        summary['instructions']=['MOV64rr','MOV32rr','ADD32rr','SHR32ri','NOT64r']
+        summary['observables']='full 64-bit outputs after MOV32/ADD32/masked-zero SHR32, with nonzero incoming high halves; narrow input widened only after its decoded MOV32; native/BPF run separately'
+        (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='combined-cr3':
         summary=json.loads((out/'summary.json').read_text())
         summary['native_oracle']='unchanged native Linux bpf_ebpfos_x86_read_cr3/reload_cr3 through a BPF transport, in a separate native Linux KVM guest; no instruction-descriptor lowering in oracle'

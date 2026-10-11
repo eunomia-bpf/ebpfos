@@ -14,6 +14,7 @@ input, raw result, compiler rule or admission count changed.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| Respect incoming constraint widths in the register fast path; only decoded 32-bit definitions clear high halves | **No image gain claimed; WK pending.** Six controls previously invented zero high bits. Unknown inputs now retain their MC refusal; native-proved inputs still lift | **1,024/1,024 separate native/BPF KVM pairs**, MOV32/64, ADD32, masked-zero SHR32 and full NOT64 results. Four host methods pass; valid family objects identical in both compiler arms |
 | Diagnose the configured opcode and actual exception-lifting refusal | **0.** `_copy_from_user`'s selected CALL was reported as the original MOVSB; executable IR is unchanged | Nine host refusal controls, three REP controls and one legacy diagnostic control pass; no new KVM or differential execution |
 | Select focused source units by function name in the C++ reader | **0.** Fixes observed wrong-body extraction from prepared-module IDs; three named IRQ units match corrected numeric units byte for byte | Two host selection controls pass across changed ordering and text/bitcode; no new KVM or differential execution |
 | Accept consecutive assembly verdict CSVs as the comparison baseline | **0.** Reporting repair: all 120 retained WK rows round-trip, preserving 10 admissions and zero losses; legacy comparison retains the two safe-MSR gains | One host regression control checks named gains/losses under both CSV formats; no new KVM or differential execution |
@@ -31,6 +32,20 @@ input, raw result, compiler rule or admission count changed.
 | Withheld VPSHUFB trials: shared IR helper; constant-mask byte selection/BSWAP | **0 gains.** SHA RORX still exceeds 512 bytes; spills 66 → 106/97/95. All-120 MC counts unchanged: 29 definitions/47 aliases/44 unavailable | No execution or retained rule; scoped scheduling checks also fail (65–67 spills) |
 | Withheld SIMD representation trials: packed XOR/OR; paired memory words | **0 compiled or admitted gains.** SHA RORX still exceeds the 512-byte stack limit; spill slots 66 → 78 and 66 → 72. Both all-120 MC runs retain 29 definitions/47 aliases/44 unavailable, no lost definitions | No execution: neither trial is published as a product rule |
 | Residual diagnostics retain the object decoder's refusal when assembler byte directives produce no recording-parser instructions | **0.** Two original failures now name `TPAUSE` and `XSHA256`; their instruction effects still need lowerings. The TPAUSE hub blocks 8,565 compiled closures in WK `110731` (overlapping count) | Diagnostic-only: seven host methods pass, including encoded opcodes, truncated bytes and unknown entry state. Both originals' intermediate IR is byte-identical; no new instruction semantics or KVM execution |
+
+[Register-width CSV](register-widths-20261011.csv), raw
+`results/p-register-width-20261011.tar.gz`: LLVM 18.1.3; two frozen compiler
+snapshots differ only in `asm_lifter.h`. The old fast path turned an i32
+constraint read through `${1:q}` into an unjustified zero extension. The
+repair defers unknown high bits to the common MC state; decoded definitions
+still establish them. Six baseline controls fail, all four candidate host
+methods pass. Raw retains the initial test's incorrect SSA-name assertion
+and its correction. The valid family remains byte-identical, passes its
+independent value checks and admits with 57 processed instructions on WK's
+configured L1 image `094d11884`, limits unchanged. Native Linux #10 and BPF
+Linux #1 ran separately. Unbound-high controls are compiler refusals, not
+executed differential cases. No original body or whole-image batch ran;
+WK alone supplies any image delta. The core context failures remain open.
 
 [Configured refusal CSV](configured-refusal-20261011.csv), raw
 `results/p-configured-refusal-20261011.tar.gz`: LLVM 18.1.3; only the named

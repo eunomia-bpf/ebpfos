@@ -18,6 +18,18 @@ The recovered [October 9 REP family record](../history/data/p-rep-20261009.tar.g
 
 ## Root cause
 
+The [2026-10-11 register fast-path repair](../../experiments/p-asm-files/BATCH.md)
+found the same mistake in ordinary scalar lifting: an i32 `r` input read
+through `${1:q}` became `zext i32` with no decoded definition. Six host
+controls expose that choice. The fast path now tracks the constraint's
+available bits and the complete bank defined by each decoded 32/64-bit write;
+unknown wider reads defer to the common MC state and its native caller facts.
+Four host methods pass, and 1,024 separate native/BPF KVM pairs check decoded
+MOV32/ADD32/masked-zero SHR32 followed by full-register reads. Both compiler
+arms emit identical objects for that valid family; unbound inputs are refusal
+controls and were not executed. No image gain is claimed. Raw:
+`results/p-register-width-20261011.tar.gz`; [key CSV](../../experiments/p-asm-files/register-widths-20261011.csv).
+
 The report directly identifies register coalescing and the invalid widening assumption. Inference: the LLVM operand's declared width was mistaken for the architectural contents of its complete constraint-bound register.
 
 ## Options and trade-offs

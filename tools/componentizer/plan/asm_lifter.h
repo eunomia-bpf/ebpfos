@@ -2136,8 +2136,12 @@ static bool lift(CallBase *call, InlineAsm *assembly) {
   // Validate the whole stream before mutating IR. Only bound registers may
   // participate; unsupported opcodes leave the original call untouched.
   std::set<std::string> initialized;
+  std::map<std::string, unsigned> knownBits;
   for (const auto &[reg, value] : registers)
-    if (value) initialized.insert(reg);
+    if (value) {
+      initialized.insert(reg);
+      knownBits[reg] = value->getType()->getIntegerBitWidth();
+    }
   bool carryReady = false;
   for (const MCInst &instruction : instructions) {
     StringRef opcode = instructionInfo->getName(instruction.getOpcode());
@@ -2152,12 +2156,22 @@ static bool lift(CallBase *call, InlineAsm *assembly) {
         return false;
     for (unsigned i = 1; i < instruction.getNumOperands(); ++i) {
       const MCOperand &operand = instruction.getOperand(i);
-      if (operand.isReg() && !initialized.count(
-          registerKey(registerInfo->getName(operand.getReg()))))
-        return false;
+      if (operand.isReg()) {
+        StringRef name = registerInfo->getName(operand.getReg());
+        std::string key = registerKey(name);
+        // A constraint binds only its declared bits. Reading the full bank
+        // before an actual definition needs the common MC register state,
+        // including any proved native caller facts; it is not a zero extend.
+        unsigned readBits = name.ends_with("D") ? 32 : 64;
+        if (!initialized.count(key) || knownBits[key] < readBits) return false;
+      }
     }
-    initialized.insert(registerKey(
-        registerInfo->getName(instruction.getOperand(0).getReg())));
+    std::string destination = registerKey(
+        registerInfo->getName(instruction.getOperand(0).getReg()));
+    initialized.insert(destination);
+    // Supported destinations are 32/64 bits: a decoded 32-bit write really
+    // does clear the upper half, unlike an incoming i32 constraint.
+    knownBits[destination] = 64;
     if (opcode.starts_with("ADD") || opcode.starts_with("SUB") ||
         opcode.starts_with("ADC") || opcode.starts_with("AND") ||
         opcode.starts_with("OR") || opcode.starts_with("XOR"))

@@ -1,0 +1,10 @@
+arm,check,verdict,count,raw_member
+baseline,unbound_high_controls,fail,6,baseline-controls.log
+candidate,host_methods,pass,4,candidate-controls.log
+baseline_candidate,valid_family_objects,identical,1,family-comparison.json
+native_bpf_kvm,paired_inputs,match,1024,differential/summary.json
+native_bpf_kvm,different_outputs,none,0,differential/summary.json
+l1_kvm,family_admission,admitted,1,differential/admission-verifier.log
+l1_kvm,processed_instructions,count,57,differential/admission-verifier.log
+candidate,original_admission_gain,unmeasured,0,differential/summary.json
+candidate,full_image_batches,not_run,0,differential/commands.json
