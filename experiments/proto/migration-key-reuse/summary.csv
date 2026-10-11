@@ -1,0 +1,9 @@
+run,mode,policy,trials,source_entries,counter_calls,migrations,failed_insertions,undo_applied,undo_skipped,migrated_object_retired_before_undo,incorrect_new_records,matches_new_record_history,errors
+proto-migration-key-reuse-20261011-01,native,no_migration,16,128,32,0,16,0,0,0,0,16,0
+proto-migration-key-reuse-20261011-01,native,key_only,16,144,32,16,16,16,0,16,16,0,0
+proto-migration-key-reuse-20261011-01,native,identity_checked,16,144,32,16,16,0,16,16,0,16,0
+proto-migration-key-reuse-20261011-01,native,reuse_after_undo,16,144,32,16,16,16,0,0,0,16,0
+proto-migration-key-reuse-20261011-01,compiled,no_migration,16,128,32,0,16,0,0,0,0,16,0
+proto-migration-key-reuse-20261011-01,compiled,key_only,16,144,32,16,16,16,0,16,16,0,0
+proto-migration-key-reuse-20261011-01,compiled,identity_checked,16,144,32,16,16,0,16,16,0,16,0
+proto-migration-key-reuse-20261011-01,compiled,reuse_after_undo,16,144,32,16,16,16,0,0,0,16,0

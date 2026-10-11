@@ -891,6 +891,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Entry replay duplicates effects of a sleeping pipe write](lessons/px1-entry-restart-partial-effects.md) — The sleeping write had already published part of its source effect before interruption.
 - [Retaining field values does not retain pointers into relocated objects](lessons/px1-migration-interior-pointers.md) — Scalar field copying left aliases referring to the old allocation.
 - [Partial migrations require unpublished storage or undo](lessons/px1-migration-rollback-storage.md) — The in-place negative control made partial writes visible before a failed migration could commit.
+- [A migration undo key can name a different object](lessons/migration-key-reuse.md) — Hash-key reuse redirected an inverse field swap into an unmigrated replacement; identity and delayed-reuse controls preserved its history.
 - [Object operation rebinding transfers code ownership as well as dispatch](lessons/px1-object-ops-reference.md) — Replacing the operations table transferred the code reference without acquiring its owning module reference.
 - [Publishing a binding is not retiring the old version](lessons/px1-rcu-publication-retirement.md) — publishing a new pointer and waiting until no old reader can execute are different events.
 - [User thread join did not establish kernel exit quiescence](lessons/px1-user-thread-join-kernel-exit.md) — Four post-join task samples retained on_cpu=1 after poll returned; native exit notification precedes final kernel cleanup.
