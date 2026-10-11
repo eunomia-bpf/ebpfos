@@ -67,7 +67,7 @@ raw outputs compressed.
 | M2 | - | Merged into DA on 2026-10-11 (operator: 7-8 lanes) | - |
 | LS | - | Merged into DA on 2026-10-11 (operator: 7-8 lanes) | - |
 | PX1 | - | Merged into PX2 on 2026-10-11 (operator: 7-8 lanes) | - |
-| PX2 | assistant (assistant model) | The one prototype lane: critical-path questions first (verifier limits, nullability phases), then machine state and entry (switch_to, page tables, NMI, per-CPU base), then remaining run-time replacement questions | `experiments/proto/<name>/README.md` per prototype |
+| PX2 | assistant (assistant model) | The one prototype lane: critical-path questions first (verifier limits, nullability phases), then machine state and entry (switch_to, page tables, NMI, per-CPU base), then remaining run-time replacement questions. GCD complete-source JIT execution published; pointer-loop execution next. | [GCD steps](../experiments/proto/gcd-compiled-steps/README.md): three stock admissions, 29,184 separate-native completion matches / 303,330 JIT calls, zero measured errors. Canonical admission and NET-enabled execution image remain distinct. `experiments/proto/<name>/README.md` per prototype |
 | PX3 | - | Merged into PX2 on 2026-10-11 (operator: 7-8 lanes) | - |
 | H1 | - | Finished: docs/history/*-problems.md | - |
 | H2 | - | Finished: docs/history/*-problems.md | - |

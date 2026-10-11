@@ -1,0 +1,16 @@
+attempt,guest,quantum,function
+attempt-3,execution,1,gcd_step
+attempt-3,execution,4,gcd_group_4
+attempt-3,execution,4,gcd_step
+attempt-3,execution,16,gcd_group_16
+attempt-3,execution,16,gcd_step
+final,stock,1,gcd_step
+final,stock,4,gcd_group_4
+final,stock,4,gcd_step
+final,stock,16,gcd_group_16
+final,stock,16,gcd_step
+final,execution,1,gcd_step
+final,execution,4,gcd_group_4
+final,execution,4,gcd_step
+final,execution,16,gcd_group_16
+final,execution,16,gcd_step

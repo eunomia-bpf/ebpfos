@@ -19,6 +19,21 @@ The [whole v2 serial](https://github.com/eunomia-bpf/ebpfos/blob/a6af0532ae8d679
 
 ## Root cause
 
+The October 11 [complete GCD steps](../../experiments/proto/gcd-compiled-steps/README.md)
+repeat both configured-interface failures. Raw
+`results/proto-gcd-compiled-steps-20261011/attempt-1/` and `attempt-2/`
+retain four socket-type loads each failing with EINVAL before source
+verification on canonical NET-disabled Linux 7.1.8 #10. Debug output confirms
+both global maps were created. Changing only the entry to the configured
+syscall type in `attempt-3/` independently admits all three steps/groups, but
+the absent userspace test-run driver prevents execution. Their comparison
+errors are failed setup, not compiled GCD mismatches. `final/` keeps canonical
+stock admission and a separate native source guest, then executes identical
+BPF objects on the existing NET-enabled test Linux #63: 29,184 completions /
+303,330 JIT entry calls with zero measured errors. Image/configuration and
+the earlier failed stages remain explicit in the adjacent CSVs; this does
+not establish canonical test-run availability or a product admission gain.
+
 On October 10 the [configured MC handoff](../../experiments/p-asm-files/BATCH.md)
 and [small CSV](../../experiments/p-asm-files/configured-inputs-20261010.csv)
 retained both loader failures on a NET-disabled image. Rebuilding libbpf with

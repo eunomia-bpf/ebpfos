@@ -1,0 +1,20 @@
+attempt,guest,quantum,load_rc,verdict,loaded_slots,jit_bytes,processed,total_states,peak_states
+attempt-1,original,0,-22,pre-verifier EINVAL,319,0,,,
+attempt-1,execution,1,-22,pre-verifier EINVAL,0,0,,,
+attempt-1,execution,4,-22,pre-verifier EINVAL,0,0,,,
+attempt-1,execution,16,-22,pre-verifier EINVAL,0,0,,,
+attempt-2,original,0,-22,pre-verifier EINVAL,319,0,,,
+attempt-2,execution,1,-22,pre-verifier EINVAL,0,0,,,
+attempt-2,execution,4,-22,pre-verifier EINVAL,0,0,,,
+attempt-2,execution,16,-22,pre-verifier EINVAL,0,0,,,
+attempt-3,original,0,-22,infinite loop,319,0,407,40,40
+attempt-3,execution,1,0,admitted,404,1820,728,62,62
+attempt-3,execution,4,0,admitted,419,1897,743,64,64
+attempt-3,execution,16,0,admitted,467,2098,791,70,70
+final,stock,0,-22,infinite loop,319,0,407,40,40
+final,stock,1,0,admitted,404,0,728,62,62
+final,stock,4,0,admitted,419,0,743,64,64
+final,stock,16,0,admitted,467,0,791,70,70
+final,execution,1,0,admitted,404,1828,728,62,62
+final,execution,4,0,admitted,419,1909,743,64,64
+final,execution,16,0,admitted,467,2113,791,70,70

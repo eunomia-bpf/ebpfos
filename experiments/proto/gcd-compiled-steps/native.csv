@@ -1,0 +1,9 @@
+kind,key,cases,mismatches
+u5-grid,0,1024,0
+u5-grid,1,1024,0
+width-edges,0,1024,0
+width-edges,1,1024,0
+random-u64,0,256,0
+random-u64,1,256,0
+common-three,0,128,0
+common-three,1,128,0
