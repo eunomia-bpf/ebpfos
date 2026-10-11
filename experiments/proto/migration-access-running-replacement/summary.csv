@@ -1,0 +1,7 @@
+run,mode,policy,trials,source_entries,count_reservations,successful_publications,running_record_replacements,withdrawn_running_contributions,old_continuations_completed,new_continuations_completed,reservations,releases,migrations,copies_refused,count_underflows,changed_markers,missing_published_updates,timeouts,unexpected_errors
+proto-migration-access-running-replacement-20261011-01,native,drop_running_contribution,16,176,16,32,16,16,16,16,16,16,16,48,16,16,16,0,0
+proto-migration-access-running-replacement-20261011-01,native,retain_running_contribution,16,176,16,32,16,0,16,16,16,16,16,48,0,0,0,0,0
+proto-migration-access-running-replacement-20261011-01,native,distinct_keys,16,176,16,32,0,0,16,16,16,16,16,48,0,0,0,0,0
+proto-migration-access-running-replacement-20261011-01,compiled,drop_running_contribution,16,176,16,32,16,16,16,16,16,16,16,48,16,16,16,0,0
+proto-migration-access-running-replacement-20261011-01,compiled,retain_running_contribution,16,176,16,32,16,0,16,16,16,16,16,48,0,0,0,0,0
+proto-migration-access-running-replacement-20261011-01,compiled,distinct_keys,16,176,16,32,0,0,16,16,16,16,16,48,0,0,0,0,0

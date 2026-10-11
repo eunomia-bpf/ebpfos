@@ -1033,3 +1033,48 @@ owner death, source lock/RCU discipline, generated continuations, Linux workqueu
 drain, whole-call quiescence and retirement remain open. Counts are diagnostic,
 not a product per-call charge. This extends the existing publication/access
 trap; no compiler, kernel or verifier rule changes. Safety remains in design.md.
+
+## Replacing a HASH binding did not stop its already-claimed entry
+
+[Migration access running replacement](../../experiments/proto/migration-access-running-replacement/README.md)
+measures successful replacement while an old admitted entry still holds the
+original kernel map value pointer. A returned parent holds one access reservation
+and publishes key 0. Admission closes. CPU 2 claims active 1→0 and holds before
+reading its offset/increment or updating the counter. CPU 1 reserves pending
+1→2 and really publishes a successor at key 0 with BPF_ANY. The new record is
+active at the key while the old claimed entry remains held.
+
+All 32 same-key replacements per separate native/stock-JIT KVM guest succeed,
+yet every old entry finishes using the old record after replacement. The bad
+policy removes the old contribution 2→1 on publication. In all sixteen cases,
+old completion reduces 1→0 and releases access; copying succeeds before the
+successor runs. Its old offset then updates the marker rather than the migrated
+counter, and its count subtraction sees zero and wraps to UINT64_MAX. Final
+reading succeeds but misses the successor's accepted counter update. All sixteen
+retained-count controls complete 2→1→0 before copying; all sixteen distinct-key
+controls do likewise. Both controls preserve both accepted updates and the marker.
+One reservation/release balances in every case, including the corrupting policy.
+
+Native/JIT match 96 cases / 1,152 snapshots / 192 reports / 1,056 entries.
+Each guest executes 96 successful publications, 48 count reservations and
+96 completed continuations. Sixteen running contributions are withdrawn,
+causing sixteen marker changes, missing accepted updates and underflows.
+All 48 stock loads admit at unchanged budgets. First builds, guests and extraction
+pass; timeouts, recursion misses and unexpected execution errors are zero.
+Native invocations own independent record snapshots and publish their active-zero
+claim before the hold; the adapter never writes a detached old snapshot over the
+successor after return. Those adapter writes are not source publications.
+Compiled entries use the actual old kernel HASH value pointer. This oracle checks
+the explicit fixture's retained-record semantics and schedule, not native Linux
+workqueue execution or general allocation lifetime. Compressed raw remains.
+
+Updating the current key binding does not join an entry already using the old
+record. Its remaining field access must stay covered until it finishes.
+Publication success and balanced final reservation totals do not establish that
+old work stopped. The finite controls retain both contributions. Repeated
+replacement, preallocated element reuse, arbitrary map allocation lifetime,
+cancellation/deletion, intentional source coalescing, owner death, source lock/RCU
+discipline, generated continuations, actual workqueue drain, whole-call
+quiescence and code retirement remain open. Counts are diagnostic, not a product
+per-call charge. This extends the existing publication/access trap; no compiler,
+kernel or verifier rule changes. Safety remains in design.md.
