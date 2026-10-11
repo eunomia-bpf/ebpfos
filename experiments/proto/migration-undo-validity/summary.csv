@@ -1,0 +1,15 @@
+run,mode,policy,trials,source_entries,writes,reads,claims,prefix_failures,busy_reads_deferred,aborts,undos_applied,undos_skipped,wrong_after_abort_reads,wrong_following_writes,final_states_matching_baseline,errors
+proto-migration-undo-validity-20261011-01,native,no_migration,16,80,32,48,0,0,0,0,0,0,0,0,16,0
+proto-migration-undo-validity-20261011-01,native,blind_before_save,16,128,32,48,16,16,16,16,16,0,16,16,0,0
+proto-migration-undo-validity-20261011-01,native,valid_before_save,16,128,32,48,16,16,16,16,0,16,0,0,16,0
+proto-migration-undo-validity-20261011-01,native,blind_after_save,16,128,32,48,16,16,16,16,16,0,0,0,16,0
+proto-migration-undo-validity-20261011-01,native,valid_after_save,16,128,32,48,16,16,16,16,16,0,0,0,16,0
+proto-migration-undo-validity-20261011-01,native,blind_after_store,16,128,32,48,16,16,16,16,16,0,0,0,16,0
+proto-migration-undo-validity-20261011-01,native,valid_after_store,16,128,32,48,16,16,16,16,16,0,0,0,16,0
+proto-migration-undo-validity-20261011-01,compiled,no_migration,16,80,32,48,0,0,0,0,0,0,0,0,16,0
+proto-migration-undo-validity-20261011-01,compiled,blind_before_save,16,128,32,48,16,16,16,16,16,0,16,16,0,0
+proto-migration-undo-validity-20261011-01,compiled,valid_before_save,16,128,32,48,16,16,16,16,0,16,0,0,16,0
+proto-migration-undo-validity-20261011-01,compiled,blind_after_save,16,128,32,48,16,16,16,16,16,0,0,0,16,0
+proto-migration-undo-validity-20261011-01,compiled,valid_after_save,16,128,32,48,16,16,16,16,16,0,0,0,16,0
+proto-migration-undo-validity-20261011-01,compiled,blind_after_store,16,128,32,48,16,16,16,16,16,0,0,0,16,0
+proto-migration-undo-validity-20261011-01,compiled,valid_after_store,16,128,32,48,16,16,16,16,16,0,0,0,16,0

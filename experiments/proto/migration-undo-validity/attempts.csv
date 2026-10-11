@@ -1,0 +1,3 @@
+run,mode,status,trials,source_entries,writes,reads,claims,prefix_failures,aborts,undos_applied,undos_skipped,wrong_after_abort_reads,wrong_following_writes,controller_rc,errors
+proto-migration-undo-validity-20261011-01,native,completed_and_extracted,112,848,224,336,96,96,96,80,16,16,16,0,0
+proto-migration-undo-validity-20261011-01,compiled,completed_and_extracted,112,848,224,336,96,96,96,80,16,16,16,0,0
