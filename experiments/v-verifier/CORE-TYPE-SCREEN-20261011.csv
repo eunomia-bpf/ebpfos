@@ -1,0 +1,240 @@
+scope,function,argument_or_id,before,after,evidence
+WK145603,is_x86_event,210,,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+WK145603,get_kernel_gp_address,784,,not_checked,libbpf: failed to find BTF for extern 'copy_from_kernel_nofault' [28] section: -2
+WK145603,init_scattered_cpuid_features,1474,,admitted,
+WK145603,ns_tree_from_type,3932,,rejected,At subprogram exit the register R0 is not a scalar value (map_value)
+WK145603,stack_trace_consume_entry,6196,,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+WK145603,regsafe,9523,,admitted,
+WK145603,scalar_reg_for_stack,9524,,rejected,At subprogram exit the register R0 is not a scalar value (map_value)
+WK145603,regs_exact,9525,,admitted,
+WK145603,copy_from_kernel_nofault,11050,,not_compiled,
+WK145603,stop_on_next,16405,,not_checked,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+WK145603,default_pointer,20809,,not_checked,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+WK145603,inat_get_avx_attribute,20919,,admitted,
+WK145603,insn_decode,20954,,not_checked,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+WK115921 source numeric census,text_poke_memcpy,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,text_poke_memcpy,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,text_poke_memset,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,text_poke_memset,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__copy_xstate_to_uabi_buf,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__copy_xstate_to_uabi_buf,2,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,copy_xstate_to_uabi_buf,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,copy_xstate_to_uabi_buf,2,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,clflush_cache_range,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,arch_invalidate_pmem,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,sighand_ctor,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,stack_trace_consume_entry,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__g_next,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,copy_map_value,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,copy_map_value,2,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,copy_map_value,3,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,check_and_init_map_value,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,check_and_init_map_value,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,bpf_refcount_acquire,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,bpf_refcount_acquire,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,bpf_refcount_acquire_impl,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,bpf_refcount_acquire_impl,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,pcpu_freelist_populate,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,pcpu_freelist_populate,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,bpf_lru_populate,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,bpf_lru_populate,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,bpf_prog_update_insn_ptrs,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,bpf_prog_update_insn_ptrs,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,bpf_prog_update_insn_ptrs,2,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,task_storage_ptr,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,bpf_mem_alloc_set_dtor,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,bpf_mem_alloc_set_dtor,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,bpf_mem_alloc_set_dtor,2,1,1,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,bpf_mem_alloc_set_dtor,3,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,apply_range_clear_cb,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,apply_range_clear_cb,2,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,bpf_struct_ops_get,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,uprobe_copy_from_page,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,uprobe_copy_from_page,2,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,shmem_init_inode,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,vmstat_show,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,vmstat_show,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,anon_vma_ctor,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__kmem_obj_info,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__kmem_obj_info,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__kmem_obj_info,2,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,exact_lock,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,path_check_mount,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,path_check_mount,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,find_submount,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,find_submount,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,init_once,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,memory_read_from_buffer,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,memory_read_from_buffer,2,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,memory_read_from_buffer,3,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,init_once.15498,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,init_once.16116,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,prandom_bytes_state,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,prandom_bytes_state,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,import_ubuf,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,import_ubuf,3,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__kfifo_out_r,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__kfifo_out_r,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,kfifo_out_copy_r,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,kfifo_out_copy_r,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,kfifo_out_copy_r,4,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__kfifo_out_peek_r,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__kfifo_out_peek_r,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__kfifo_out_peek,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__kfifo_out_peek,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__kfifo_out,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__kfifo_out,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,memcpy_and_pad,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,memcpy_and_pad,2,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,iowrite8_rep,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,iowrite8_rep,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,iowrite8,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,iowrite32be,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,iowrite32_rep,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,iowrite32_rep,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,iowrite32,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,iowrite16be,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,iowrite16_rep,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,iowrite16_rep,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,iowrite16,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ioread8_rep,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ioread8_rep,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ioread8,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ioread32be,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ioread32_rep,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ioread32_rep,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ioread32,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ioread16be,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ioread16_rep,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ioread16_rep,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ioread16,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__iowrite64be_lo_hi,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__iowrite64be_hi_lo,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__iowrite64_lo_hi,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__iowrite64_hi_lo,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__ioread64be_lo_hi,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__ioread64be_hi_lo,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__ioread64_lo_hi,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__ioread64_hi_lo,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__iowrite64_copy,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__iowrite64_copy,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__ioread32_copy,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__ioread32_copy,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,xxh64_update,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,xxh64_update,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,zstd_init_dstream,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,zstd_init_dctx,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,zstd_find_frame_compressed_size,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress1X2_usingDTable_internal,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress1X2_usingDTable_internal,2,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress1X2_usingDTable_internal,4,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress1X2_usingDTable_internal_bmi2,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress1X2_usingDTable_internal_bmi2,2,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress1X2_usingDTable_internal_bmi2,4,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress1X1_usingDTable_internal,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress1X1_usingDTable_internal,2,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress1X1_usingDTable_internal,4,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress1X1_usingDTable_internal_bmi2,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress1X1_usingDTable_internal_bmi2,2,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress1X1_usingDTable_internal_bmi2,4,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress1X_usingDTable,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress1X_usingDTable,2,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress1X_usingDTable,4,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress4X1_usingDTable_internal,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress4X1_usingDTable_internal,2,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress4X1_usingDTable_internal,4,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress4X1_usingDTable_internal_bmi2,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress4X1_usingDTable_internal_bmi2,2,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress4X1_usingDTable_internal_bmi2,4,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,BIT_initDStream,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,BIT_initDStream,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress4X1_usingDTable_internal_fast,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress4X1_usingDTable_internal_fast,2,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress4X1_usingDTable_internal_fast,4,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_DecompressFastArgs_init,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_DecompressFastArgs_init,1,1,1,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_DecompressFastArgs_init,3,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_DecompressFastArgs_init,5,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress4X2_usingDTable_internal_bmi2,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress4X2_usingDTable_internal_bmi2,2,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,HUF_decompress4X2_usingDTable_internal_bmi2,4,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ZSTD_readSkippableFrame,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ZSTD_readSkippableFrame,2,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ZSTD_readSkippableFrame,3,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ZSTD_findDecompressedSize,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ZSTD_findFrameSizeInfo,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ZSTD_findFrameSizeInfo,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ZSTD_findFrameCompressedSize,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ZSTD_decompressBound,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ZSTD_decompressionMargin,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ZSTD_insertBlock,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ZSTD_insertBlock,1,1,1,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ZSTD_buildFSETable,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ZSTD_buildFSETable,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ZSTD_buildFSETable,3,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ZSTD_buildFSETable,4,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ZSTD_buildFSETable,6,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ZSTD_buildFSETable_body_bmi2,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ZSTD_buildFSETable_body_bmi2,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ZSTD_buildFSETable_body_bmi2,3,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ZSTD_buildFSETable_body_bmi2,4,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ZSTD_buildFSETable_body_bmi2,6,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ZSTD_checkContinuity,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ZSTD_checkContinuity,1,1,1,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,FSE_buildDTable_wksp,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,FSE_buildDTable_wksp,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,FSE_buildDTable_wksp,4,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,FSE_buildDTable_internal,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,FSE_buildDTable_internal,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,FSE_buildDTable_internal,4,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,BIT_initDStream.16695,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,BIT_initDStream.16695,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,memset_io,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,memcpy_toio,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,memcpy_toio,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,memcpy_fromio,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,memcpy_fromio,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,get_acpi_device,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,stop_on_next,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,stop_on_next,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,acpi_ev_get_gpe_device,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,acpi_ev_get_gpe_device,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,acpi_ev_get_gpe_device,2,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,acpi_rs_move_data,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,acpi_rs_move_data,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,pnpacpi_type_resources,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,pnpacpi_type_resources,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,vc_uniscr_copy_line,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,vc_uniscr_copy_line,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,mc146818_get_time_callback,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,acpi_pmtmr_register_suspend_resume_callback,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,acpi_pmtmr_register_suspend_resume_callback,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,radix_tree_node_ctor,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__siphash_unaligned,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__siphash_unaligned,2,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__hsiphash_unaligned,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__hsiphash_unaligned,2,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,default_pointer,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,default_pointer,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,default_pointer,2,0,1,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,ip_compute_csum,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,csum_partial,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,csum_partial_copy_nocheck,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,csum_partial_copy_nocheck,1,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,insn_decode,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,insn_decode,1,1,1,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,arch_wb_cache_pmem,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__memcpy_flushcache,0,0,0,numeric-old.csv; numeric-new.csv
+WK115921 source numeric census,__memcpy_flushcache,1,0,0,numeric-old.csv; numeric-new.csv
+six-body complete preparation,number,old-final,,"pointer_result=True,numeric_descriptor=False",prepared-headers.json
+six-body complete preparation,default_pointer,old-final,,"pointer_result=True,numeric_descriptor=False",prepared-headers.json
+six-body complete preparation,put_dec,old-final,,"pointer_result=True,numeric_descriptor=False",prepared-headers.json
+six-body complete preparation,number,new,,"pointer_result=True,numeric_descriptor=False",prepared-headers.json
+six-body complete preparation,default_pointer,new,,"pointer_result=True,numeric_descriptor=False",prepared-headers.json
+six-body complete preparation,put_dec,new,,"pointer_result=True,numeric_descriptor=False",prepared-headers.json
+six-body complete preparation,number,joined,,"pointer_result=True,numeric_descriptor=False",prepared-headers.json
+six-body complete preparation,default_pointer,joined,,"pointer_result=True,numeric_descriptor=True",prepared-headers.json
+six-body complete preparation,put_dec,joined,,"pointer_result=True,numeric_descriptor=False",prepared-headers.json
+constant-address call census,get_kernel_gp_address,insn_decode:1,0,1,constant-calls.csv; unresolved copy_from_kernel_nofault
+NULL-guard sinking census,443 WK115921 nullable load-message rows,,0,0,guarded-geps.csv has no body matches
+raw archive,v-core-types-screen-20261011.tar.gz,sha256,,f23d7d30afab9360de5c8474de71ba6e75ff7b12c839515d1b858f7cce1af36a,all scoped diagnostics; no KVM

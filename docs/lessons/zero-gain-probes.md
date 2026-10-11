@@ -34,6 +34,15 @@ arguments unchanged: they carry `arg:untrusted`, while the candidate handles
 argument changes; neither original was loaded. Check the actual failing
 argument's tag and pointee before treating a control's success as recovery.
 
+V's [core type screen/CSV](../../experiments/v-verifier/CORE-TYPE-SCREEN-20261011.md)
+finds one extra numeric source match among 214 pointer formals, but complete
+preparation still leaves pointer-return formatter bodies. The candidate is
+withheld before production edits, a fixture or KVM: clearing a first prototype
+failure does not clear its later independent-result obligation. The same
+screen finds one stack-buffer specialization behind an unresolved callee and
+zero matching GEP-before-NULL-guard shapes. WK's next containing run remains
+the acceptance measurement; this source diagnostic has no admission credit.
+
 V's [October 11 unsized-prototype diagnostic/CSV](../../experiments/v-verifier/PROTOTYPE-JOINS-20261011.md)
 checks only WK's 121 unsized failures: 227 source pointer formals, ten
 numeric-address matches before and after adding PHI/select traversal, zero

@@ -37,6 +37,12 @@ completeness repair, with no WK admission or KVM execution credit. Raw:
 `results/sc-core-call-contracts-20261011.tar.gz`. Fully materialized WK input
 needs no additional source reading, and the sole full watcher remains WK's.
 
+The [V core type screen/CSV](../../experiments/v-verifier/CORE-TYPE-SCREEN-20261011.md)
+initially found no unsized call matches because referenced lazy callees had no
+materialized debug attachments. Materializing the actual callees recovers one
+stack-buffer call; its unresolved dependency still prevents admission credit.
+This repeats the existing reader ordering requirement, not a new rule.
+
 ## Root cause
 
 The eager IR reader performed work for unselected bodies before the member list took effect. LLVM's lazy reader permits body materialization to follow selection, but alias discovery and cloning still require every selected definition; declarations alone would lose actual calls or storage. Metadata must retain the source prototypes outside that selection. Those ordering requirements appear explicitly in the [C++ patch](https://github.com/eunomia-bpf/ebpfos/commit/6dbf45b2). The scoped timing establishes this reader comparison, not a general memory reduction or whole-image speedup.
