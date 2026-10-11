@@ -5,6 +5,9 @@ the selected driver at four boot probe/installer loads using exact linker
 sections and source initializers. APIC read/write are the current priority;
 their known two-member sets remain open for writer/key and NULL-phase work.
 WK admission and separate differential remain pending; clock read follows.
+[Guarded-copy effects/CSV](APIC-GUARDED-COPIES-20261011.md) remove known NULL
+producers from the two guarded APIC read/write copies. Unknown writes/updates
+and the static-call initial NULL states remain; dispatch is still incomplete.
 [Assembly closure repair/CSV](APIC-REGISTRY-ASSEMBLY-20261011.md) keeps
 symbolic writes outside LLVM use graphs as explicit registry obligations.
 

@@ -1,0 +1,35 @@
+scope,variant,kind,function,instruction,field,nullable,targets,unknown,guard,exit_code
+canonical,before,field,,,struct apic.write,1,,unattributed_memory_writes;,,
+canonical,before,store,restore_override_callbacks,19,struct apic.write,1,,unattributed_memory_writes;,nonnull=1,
+canonical,before,field,,,struct apic.read,1,,unattributed_memory_writes;,,
+canonical,before,store,restore_override_callbacks,26,struct apic.read,1,,unattributed_memory_writes;,nonnull=1,
+generic,before,field,,,struct input_ops.run,1,guarded_add,,,
+generic,before,field,,,struct guarded_ops.run,1,guarded_add;guarded_xor,,,
+generic,before,field,,,struct unguarded_ops.run,1,guarded_add;guarded_xor,,,
+generic,before,field,,,struct mixed_ops.run,1,guarded_add;guarded_xor,,,
+generic,before,field,,,struct wrong_guard_ops.run,1,guarded_add;guarded_xor,,,
+generic,before,field,,,struct reloaded_ops.run,1,guarded_add;guarded_xor,,,
+generic,before,field,,,struct unknown_ops.run,1,guarded_add,parameter_flow,,
+generic,before,field,,,struct unknown_guarded_ops.run,1,guarded_add;guarded_xor,parameter_flow,,
+canonical,after,field,,,struct apic.write,0,,unattributed_memory_writes;,,
+canonical,after,store,restore_override_callbacks,19,struct apic.write,0,,unattributed_memory_writes;,nonnull=1,
+canonical,after,field,,,struct apic.read,0,,unattributed_memory_writes;,,
+canonical,after,store,restore_override_callbacks,26,struct apic.read,0,,unattributed_memory_writes;,nonnull=1,
+generic,after,field,,,struct input_ops.run,1,guarded_add,,,
+generic,after,field,,,struct guarded_ops.run,0,guarded_add;guarded_xor,,,
+generic,after,field,,,struct unguarded_ops.run,1,guarded_add;guarded_xor,,,
+generic,after,field,,,struct mixed_ops.run,1,guarded_add;guarded_xor,,,
+generic,after,field,,,struct wrong_guard_ops.run,1,guarded_add;guarded_xor,,,
+generic,after,field,,,struct reloaded_ops.run,1,guarded_add;guarded_xor,,,
+generic,after,field,,,struct unknown_ops.run,1,guarded_add,parameter_flow,,
+generic,after,field,,,struct unknown_guarded_ops.run,0,guarded_add;guarded_xor,parameter_flow,,
+compiler_check,before_query,check,,,,,,,,0
+compiler_check,after_query,check,,,,,,,,0
+compiler_check,before_build,check,,,,,,,,0
+compiler_check,after_build,check,,,,,,,,0
+compiler_check,before_plugin,check,,,,,,,,0
+compiler_check,after_plugin,check,,,,,,,,0
+compiler_check,old_compiler_new_control_expected_failure,check,,,,,,,,1
+compiler_check,candidate_static_suite,check,,,,,,,,0
+compiler_check,candidate_indirect_suite,check,,,,,,,,0
+compiler_check,final_eight_field_paired_control,check,,,,,,,,0

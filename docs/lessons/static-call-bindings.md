@@ -56,6 +56,19 @@ WK admission or KVM execution. Raw: `results/sc-stored-code-20261011.tar.gz`.
 
 ## Root cause
 
+The [APIC guarded-copy check/CSV](../../experiments/sc-static-calls/APIC-GUARDED-COPIES-20261011.md)
+found another distinction on October 11: a field's NULL initializer is not
+a NULL producer of a copy guarded on that exact loaded value. The old
+compiler propagated it through both `restore_override_callbacks` stores,
+despite LLVM proving their values non-NULL. Filtering only the immediate
+summary would let field fixpoint propagation reintroduce NULL; the repair
+retains the filter per dependency edge. Targets and unknown effects still
+cross every edge, and an unguarded edge still carries NULL. The old compiler
+fails the new control; both candidate suites and an eight-field paired
+check pass. These are source/compiler diagnostics, not closed APIC storage
+or admission: initial binding NULL states and unknown updates/writers remain.
+Raw: `results/sc-apic-guarded-effects-20261011.tar.gz`.
+
 Inference: source-byte availability was conflated with target-set closure. A trampoline’s initial jump cannot encode future registered callbacks.
 
 The [core registration span check](../../experiments/sc-static-calls/CORE-REGISTRATION-SPANS-20261010.md)

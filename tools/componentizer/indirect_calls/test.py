@@ -33,6 +33,18 @@ def main():
              '-passes=ebpfos-indirect-discovery,verify', out/(stem+'.bc'), '-o', out/'after.bc'], env=env)
         assert (out/'before.bc').read_bytes() == (out/'after.bc').read_bytes()
         return json.loads((out/(stem+'.json')).read_text())
+    guarded = discover('guarded_copy_fixture')
+    guarded_fields = {r['name']: r for r in guarded['fields']}
+    for record, nullable in [('input_ops', True), ('guarded_ops', False),
+                             ('unguarded_ops', True), ('mixed_ops', True),
+                             ('wrong_guard_ops', True), ('reloaded_ops', True)]:
+        field = guarded_fields['struct '+record+'.run']
+        assert field['closed'] and field['nullable'] == nullable, (record, field)
+        expected = {'guarded_add'} if record == 'input_ops' else {'guarded_add', 'guarded_xor'}
+        assert {r['function'] for r in field['targets']} == expected
+    unknown = guarded_fields['struct unknown_guarded_ops.run']
+    assert not unknown['nullable'] and 'parameter_flow' in unknown['unknown']
+    assert {r['function'] for r in unknown['targets']} == {'guarded_add', 'guarded_xor'}
     data = discover('fixture')
     flags = subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags', '--libs',
         'core', 'analysis', 'passes', 'transformutils', 'irreader', 'mc', 'mcparser', 'x86'], text=True).split()

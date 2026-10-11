@@ -34,6 +34,9 @@ struct IndirectAnalysis {
     std::set<Function *> targets;
     std::set<std::string> unknown;
     std::set<Residence> dependencies;
+    // Targets and uncertainty cross every copy edge. NULL crosses only
+    // edges whose actual stored value lacks a dominating non-null proof.
+    std::set<Residence> nullableDependencies;
     bool nullable=false;
   };
   std::map<Residence,Effects> effects;
@@ -2606,11 +2609,18 @@ struct IndirectAnalysis {
     };
     return a.effectFlow(v,context,&loads);
   }
+  bool sourceNonNull(const Source &source) {
+    if(!source.instruction || !source.value || !source.value->getType()->isPointerTy())return false;
+    auto &dominance=a.sourceDominators[source.instruction->getFunction()];
+    if(!dominance)dominance=std::make_unique<DominatorTree>(*source.instruction->getFunction());
+    return isKnownNonZero(source.value,a.m.getDataLayout(),0,nullptr,source.instruction,dominance.get());
+  }
   Flow sourceEffects(Source &source) {
     if(!source.instruction)return sourceValues(source,nullptr,nullptr);
     Flow out;std::set<Function *> path;unsigned count=0;
     a.contexts(source.instruction->getFunction(),path,count,[&](const Analysis::CallContext *context) {
       auto values=sourceValues(source,nullptr,context);
+      if(sourceNonNull(source))values.null=false;
       out.targets.insert(values.targets.begin(),values.targets.end());
       out.unknown.insert(values.unknown.begin(),values.unknown.end());out.null|=values.null;
       for(auto &origin:values.origins)out.origins.push_back(std::move(origin));
@@ -2728,9 +2738,13 @@ struct IndirectAnalysis {
           if(source.destinationAddress)destination=sourceObject(source.destinationAddress,context);
           // Atomic destinations stay conservative when not an initializer.
           if(node.second && destination && node.second!=destination)return;
-          auto values=sourceValues(source,&out.dependencies,context);
+          std::set<Residence> dependencies;
+          auto values=sourceValues(source,&dependencies,context);
+          bool nonnull=sourceNonNull(source);
+          out.dependencies.insert(dependencies.begin(),dependencies.end());
+          if(!nonnull)out.nullableDependencies.insert(dependencies.begin(),dependencies.end());
           out.targets.insert(values.targets.begin(),values.targets.end());
-          out.nullable|=values.null;out.unknown.insert(values.unknown.begin(),values.unknown.end());
+          out.nullable|=values.null && !nonnull;out.unknown.insert(values.unknown.begin(),values.unknown.end());
         };
         if(source.instruction) {
           std::set<Function *> path;unsigned count=0;
@@ -2752,7 +2766,8 @@ struct IndirectAnalysis {
         auto &out=effects.at(user);auto beforeTargets=out.targets.size(),beforeUnknown=out.unknown.size();
         bool beforeNull=out.nullable;
         out.targets.insert(input.targets.begin(),input.targets.end());
-        out.unknown.insert(input.unknown.begin(),input.unknown.end());out.nullable|=input.nullable;
+        out.unknown.insert(input.unknown.begin(),input.unknown.end());
+        out.nullable|=input.nullable && out.nullableDependencies.count(node);
         if(beforeTargets!=out.targets.size() || beforeUnknown!=out.unknown.size() || beforeNull!=out.nullable)work.insert(user);
       }
     }
