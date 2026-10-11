@@ -70,3 +70,18 @@ Adding the missing native pointers corrects the control, without relaxing the
 matcher. Missing/late anchors, unknown inputs, erased code, callback overlays
 and overruns refuse. Raw `results/sc-source-merge-effects-20261011.tar.gz`
 retains the failed and corrected controls; no KVM or admission gain is claimed.
+
+## October 11: selected native fields and tree backedges
+
+The [SC finite-field rule/CSV](../../experiments/sc-static-calls/FINITE-FIELD-POINTEES-20261011.md)
+recovers one unresolved data store in the actual CORE `reclaim_list_global`
+body in canonical and WK-prepared IR. A pointer load selects offsets 8 or 16
+of a native tree record; both fields point to the same native record, but
+a single-field lookup lost the backedge type. Enumerating every literal SSA
+alternative recovers the common pointee without choosing a callback field.
+Unknown indices, unaligned/scalar fields, different native pointees, overruns
+and seedless cycles still refuse; the original instructions remain identical.
+Raw `results/sc-core-native-flows-20261011.tar.gz` retains paired source checks
+and existing compiler boundary suites. Other unknown writes keep APIC/clock
+open. This is host compiler evidence; WK admission and KVM differential are
+pending. Check source-field identity separately from a common pointee type.

@@ -3935,5 +3935,65 @@ int main(int argc,char **argv) {
     }
     outs()<<"Wrapped erased stores and assembly outputs retain native callback formals, literal code values and instruction displacements: pass\n";
   }
+  {
+    Module choices("finite-native-fields",context);choices.setDataLayout(module->getDataLayout());
+    choices.setTargetTriple(module->getTargetTriple());Analysis native(choices,argv[2],false);
+    int word=btf__add_int(native.btf.data,"finite_field_word",8,0);
+    unsigned node=btf__type_cnt(native.btf.data)+1;
+    int pointer=btf__add_ptr(native.btf.data,node);
+    int record=btf__add_struct(native.btf.data,"finite_field_node",24);
+    if(word<0 || pointer<0 || record!=int(node) ||
+       btf__add_field(native.btf.data,"bits",word,0,0)<0 ||
+       btf__add_field(native.btf.data,"left",pointer,64,0)<0 ||
+       btf__add_field(native.btf.data,"right",pointer,128,0)<0)return 2;
+    int other=btf__add_struct(native.btf.data,"finite_field_other",8);
+    if(other<0 || btf__add_field(native.btf.data,"value",word,0,0)<0)return 2;
+    int different=btf__add_ptr(native.btf.data,other);
+    int table=btf__add_struct(native.btf.data,"finite_field_table",32);
+    if(different<0 || table<0 || btf__add_field(native.btf.data,"a",pointer,0,0)<0 ||
+       btf__add_field(native.btf.data,"b",pointer,64,0)<0 ||
+       btf__add_field(native.btf.data,"other",different,128,0)<0 ||
+       btf__add_field(native.btf.data,"scalar",word,192,0)<0)return 2;
+    IRBuilder<> build(context);
+    auto *physical=StructType::get(context,{build.getPtrTy(),build.getPtrTy(),build.getPtrTy(),build.getInt64Ty()});
+    auto *object=new GlobalVariable(choices,physical,false,GlobalValue::InternalLinkage,
+      ConstantAggregateZero::get(physical),"finite_field_object");
+    native.sourceStorage[object]={unsigned(table),0};
+    auto *f=Function::Create(FunctionType::get(build.getVoidTy(),{build.getInt1Ty(),build.getInt64Ty()},false),
+      GlobalValue::InternalLinkage,"finite_field_choices",choices);
+    build.SetInsertPoint(BasicBlock::Create(context,"entry",f));
+    auto load=[&](Value *index) {
+      auto *address=build.CreateGEP(build.getInt8Ty(),object,index);
+      return build.CreateLoad(build.getPtrTy(),address);
+    };
+    auto *selected=build.CreateSelect(f->getArg(0),build.getInt64(0),build.getInt64(8));
+    auto *same=load(selected),*frozen=load(build.CreateFreeze(selected));
+    if(native.objectType(same)!=node || native.objectType(frozen)!=node ||
+       native.addressField(same->getPointerOperand()).first)return 1;
+    for(int64_t offset:std::initializer_list<int64_t>{-8,4,16,24,32,INT64_MAX}) {
+      auto *mixed=load(build.CreateSelect(f->getArg(0),build.getInt64(0),build.getInt64(offset)));
+      if(native.objectType(mixed)){errs()<<"finite native field refusal failed at "<<offset<<"\n";return 1;}
+    }
+    if(native.objectType(load(f->getArg(1))) ||
+       native.objectType(load(build.CreateAdd(selected,f->getArg(1)))))return 1;
+    build.CreateRetVoid();
+    auto *cycle=Function::Create(FunctionType::get(build.getVoidTy(),{build.getInt1Ty()},false),
+      GlobalValue::InternalLinkage,"finite_field_cycle",choices);
+    auto *entry=BasicBlock::Create(context,"entry",cycle),*header=BasicBlock::Create(context,"header",cycle);
+    auto *back=BasicBlock::Create(context,"back",cycle),*exit=BasicBlock::Create(context,"exit",cycle);
+    build.SetInsertPoint(entry);auto *seed=build.CreateLoad(build.getPtrTy(),object);build.CreateBr(header);
+    build.SetInsertPoint(header);auto *phi=build.CreatePHI(build.getPtrTy(),2);
+    auto *offset=build.CreateSelect(cycle->getArg(0),build.getInt64(8),build.getInt64(16));
+    auto *next=build.CreateLoad(build.getPtrTy(),build.CreateGEP(build.getInt8Ty(),phi,offset));
+    build.CreateCondBr(cycle->getArg(0),back,exit);
+    build.SetInsertPoint(back);build.CreateBr(header);phi->addIncoming(seed,entry);phi->addIncoming(next,back);
+    build.SetInsertPoint(exit);build.CreateRetVoid();
+    if(native.objectType(phi)!=node || native.objectType(next)!=node ||
+       native.addressField(next->getPointerOperand()).first || verifyModule(choices,&errs()))return 1;
+    // Remove the independent seed: a pointer cycle alone supplies no type.
+    phi->setIncomingValue(0,UndefValue::get(build.getPtrTy()));
+    if(native.objectType(phi) || native.objectType(next))return 1;
+    outs()<<"Finite native pointer fields retain only common pointees; mixed/unaligned/scalar/unknown/overrun fields and seedless cycles refuse: pass\n";
+  }
 
 }

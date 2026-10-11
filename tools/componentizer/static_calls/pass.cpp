@@ -661,6 +661,49 @@ struct Analysis {
     }
     return std::nullopt;
   }
+  // A finite address selection may name several native pointer fields with
+  // one pointee type. Preserve that type without choosing a field or its
+  // callback producers. Check every literal offset; unknown indices, scalar
+  // members, changed pointees and incomplete spans retain their uncertainty.
+  unsigned finitePointerLoadType(Value *address,unsigned depth) {
+    if(depth>24 || !address->getType()->isPointerTy() ||
+       address->getType()->getPointerAddressSpace() || m.getDataLayout().isNonIntegralPointerType(address->getType()) ||
+       m.getDataLayout().getPointerSizeInBits(0)!=64 ||
+       m.getDataLayout().getIndexTypeSizeInBits(address->getType())!=64)return 0;
+    int64_t displacement=0;
+    auto *base=GetPointerBaseWithConstantOffset(address,displacement,m.getDataLayout());
+    auto *gep=dyn_cast<GEPOperator>(base);if(!gep || gep->getPointerAddressSpace())return 0;
+    MapVector<Value *,APInt> indices;APInt constant(64,0);
+    if(!gep->collectOffset(m.getDataLayout(),64,indices,constant) || indices.size()!=1)return 0;
+    std::set<Value *> pending{indices.front().first},seen;std::set<int64_t> values;
+    while(!pending.empty()) {
+      auto *value=*pending.begin();pending.erase(pending.begin());
+      if(!seen.insert(value).second)continue;
+      if(seen.size()>512 || !value->getType()->isIntegerTy() || value->getType()->getIntegerBitWidth()>64)return 0;
+      if(auto *number=dyn_cast<ConstantInt>(value))values.insert(number->getValue().sextOrTrunc(64).getSExtValue());
+      else if(auto *phi=dyn_cast<PHINode>(value))for(auto &input:phi->incoming_values())pending.insert(input);
+      else if(auto *select=dyn_cast<SelectInst>(value)) {
+        pending.insert(select->getTrueValue());pending.insert(select->getFalseValue());
+      } else if(auto *freeze=dyn_cast<FreezeInst>(value))pending.insert(freeze->getOperand(0));
+      else return 0;
+    }
+    unsigned root=objectType(gep->getPointerOperand(),depth+1),result=0;
+    auto *native=btf.type(root);auto extent=root ? btf__resolve_size(btf.data,root) : -1;
+    if(values.empty() || !native || (!btf_is_struct(native) && !btf_is_array(native)) || extent<0)return 0;
+    for(auto value:values) {
+      auto at=APInt(64,value).sext(128)*indices.front().second.sext(128)+
+        constant.sext(128)+APInt(64,displacement).sext(128);
+      if(at.isNegative() || at.ugt(APInt(128,uint64_t(extent))))return 0;
+      auto offset=at.getZExtValue();auto width=m.getDataLayout().getPointerSize();
+      if(width>uint64_t(extent)-offset)return 0;
+      auto *pointer=btf.type(btf.strip(atOffset(root,offset)));
+      if(!pointer || !btf_is_ptr(pointer))return 0;
+      unsigned child=btf.strip(pointer->type);auto *pointee=btf.type(child);
+      if(!pointee || (!btf_is_struct(pointee) && !btf_is_union(pointee)) || (result && result!=child))return 0;
+      result=child;
+    }
+    return result;
+  }
   unsigned objectTypeImpl(Value *v,unsigned depth) {
     if(depth>24)return 0;
     v=v->stripPointerCasts();
@@ -747,7 +790,8 @@ struct Analysis {
       }
       return result;
     }
-    if(auto *l=dyn_cast<LoadInst>(v)){auto *t=btf.type(btf.strip(addressType(l->getPointerOperand(),depth+1,l)));return t && btf_is_ptr(t) ? btf.strip(t->type) : 0;}
+    if(auto *l=dyn_cast<LoadInst>(v)){auto *t=btf.type(btf.strip(addressType(l->getPointerOperand(),depth+1,l)));return t && btf_is_ptr(t) ? btf.strip(t->type) :
+      l->getType()->isPointerTy() ? finitePointerLoadType(l->getPointerOperand(),depth+1) : 0;}
     if(auto *call=dyn_cast<CallBase>(v)) {
       if(call->isInlineAsm()) {
         // Retain the native pointee of the loaded slot, just as for an IR

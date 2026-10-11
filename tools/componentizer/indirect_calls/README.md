@@ -414,3 +414,10 @@ source view and every callback overlay; absent/late anchors and incomplete
 spans refuse. Neither the container nor the child becomes a pointer type or
 call-field identity.
 [Scoped source-merge evidence](../../../experiments/sc-static-calls/SOURCE-MERGE-EFFECTS-20261011.md).
+
+A pointer load through a finite SSA selection of native field offsets retains
+the common BTF pointee type only when every complete pointer field agrees.
+Scalar, unaligned, unknown, out-of-record and differently typed alternatives
+refuse. This supports seeded tree backedges without selecting one source
+field or its callback producers; call target sets still follow all stores
+and registrations, and erased code and containing overlays remain checked.
