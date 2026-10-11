@@ -75,3 +75,12 @@ raw retirement still waits for pushed analysis/CSV and complete verification.
 ## Expanded failed-build retirement, 2026-10-11
 
 The [WK setup recovery analysis/CSV](../history/wk-runs/wk-20261011T114649Z-source-input-recovery.md) verifies expanded artifacts from 17 abandoned attempts against compressed raw before retirement. Its first assertion mistakenly treated `build/abi.so.gz` as an executable; that member is the build command log. `compiler/abi.so.gz` holds the actual executable, and matches the expanded file. The failed assertion stopped before publication or deletion; a retained minimal host control reproduces both outcomes. Preserve unfinished tools and generated listings separately when the normal snapshot was not reached. All failed-attempt analyses and the inventory are pushed before removal; active run inputs remain. This concerns host artifact retention, with no compiler or verifier verdict change.
+
+P's [build retirement extract](../../experiments/p-asm-files/build-retirement-20261011.csv)
+records four superseded build directories and 306,233,344 reclaimed allocated
+bytes. An initial archive-presence assertion stopped before deletion: the
+string-port raw archive had already been retired, while its published CSV and
+canonical source objects remained. The corrected housekeeping preserves all
+published extracts and the three remaining raw archives; the recorded false
+`raw_present` value identifies the unavailable old archive honestly. No active
+WK input, authored source, compiler run or verifier verdict changes.

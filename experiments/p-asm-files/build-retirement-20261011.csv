@@ -1,0 +1,5 @@
+path,files,logical_bytes,allocated_bytes,published_csv,raw_archive,raw_present,removed
+.build/p-canonical-kops-20261010,5,72458934,72491008,experiments/p-asm-files/configured-inputs-20261010.csv,results/p-configured-handoff-20261010.tar.gz,True,True
+.build/p-string-port-kernel-20261010,32,86552807,86675456,experiments/p-asm-files/string-ports-20261010.csv,results/p-string-ports-20261010.tar.gz,False,True
+.build/p-locked-xor-20261011,10,74322677,74371072,experiments/p-asm-files/locked-xor-20261011.csv,results/p-locked-xor-20261011.tar.gz,True,True
+.build/p-narrow-exchange-contract-20261011,5,72665066,72695808,experiments/p-asm-files/narrow-exchange-contract-20261011.csv,results/p-narrow-exchange-contract-20261011.tar.gz,True,True

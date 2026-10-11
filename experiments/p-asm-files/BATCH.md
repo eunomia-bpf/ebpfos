@@ -7,6 +7,13 @@ All 18 compiled exchange/XOR bodies stop at missing callee BTF before checks;
 the other four retain the stack limit. P gains no admissions in these cohorts.
 Image/compiler contexts changed; known qualified-global safety failures remain.
 
+[Build retirement CSV](build-retirement-20261011.csv): four superseded P build
+directories removed, reclaiming 306,233,344 allocated bytes (292 MiB).
+Host filesystem housekeeping only; no compiler or KVM run. Published extracts,
+the three still-present raw archives and canonical assembly-source objects remain.
+Build paths in older handoff notes below are historical; WK uses its published
+L1 images and `/workspaces/canonical/20261006-2d3e88d9f/assembly-source-objects.tar.gz`.
+
 [Core WK compiler readback/CSV](wk-core-compiler-115921-20261011.md): both
 spin-lock slowpaths and 16/20 prior LOCK-XOR stops now compile in WK
 `115921Z`. Four retain the BPF stack limit; all selected verifier verdicts
