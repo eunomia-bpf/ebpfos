@@ -1,0 +1,20 @@
+key,value,raw_evidence
+scope,"""host-only committed-kernel image preparation; no KVM or whole-image verdict""",state.json.gz
+pin,"""675d31bd142f281315f74a6dde133548b4b98e2c""",state.json.gz
+source,"""/workspaces/repository/.build/wk-typed-store-675d31bd1/source""",state.json.gz
+kernel_build,"""/workspaces/repository/.build/wk-typed-store-675d31bd1/image""",state.json.gz
+jobs,4,state.json.gz
+canonical_configuration,"""/workspaces/canonical/20261006-2d3e88d9f/kernel.config""",state.json.gz
+configuration_delta,{},state.json.gz
+state,"""built""",state.json.gz
+queued,true,state.json.gz
+canonical_assets_copied,false,state.json.gz
+private_fixture_source,false,state.json.gz
+refresh,true,state.json.gz
+controller_pid,2717239,state.json.gz
+image_sha256,"""6f399f94dfb155fa70ad35f9a55a927eff237766a6a452291970abc59fb0bfd6""",state.json.gz
+btf_sha256,"""42b287d3c709204e098917ee9e44307d306a5de7782aad97e92ab68245f5f99b""",state.json.gz
+elapsed_seconds,474.7512783501297,state.json.gz
+command_0,"[""git"", ""-C"", ""/workspaces/repository/kernel"", ""archive"", ""675d31bd142f281315f74a6dde133548b4b98e2c""]",commands.json.gz
+command_1,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-675d31bd1/source"", ""O=/workspaces/repository/.build/wk-typed-store-675d31bd1/image"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-j4"", ""olddefconfig""]",commands.json.gz
+command_2,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-675d31bd1/source"", ""O=/workspaces/repository/.build/wk-typed-store-675d31bd1/image"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-j4"", ""bzImage""]",commands.json.gz
