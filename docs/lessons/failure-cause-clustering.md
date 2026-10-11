@@ -28,6 +28,19 @@ changing Linux execution or stock verifier semantics, and serves
 
 ## Root cause
 
+The October 11 [SC ranked-source check and CSV](../../experiments/sc-static-calls/CORE-FIELD-PREREQUISITES-20261011.md)
+found every absent body attributed to SC even when WK retained its assembly
+failure. `__switch_to_asm` blocked 10,588 compiled closures with an unbound
+incoming RSP register, not an unresolved target set. The report now joins the
+saved ABI/decode/lifting stage and its actual diagnostic. Three saved roots
+retain all 2,411 dependency counts, examples and order; six owners change.
+Fifty-eight host controls pass. Raw
+`results/sc-core-field-prerequisites-20261011.tar.gz` retains this readback;
+no new compiler/verifier round or admission gain occurred. Stage evidence
+also prevents a lifting message mentioning its caller ABI from being assigned
+as an ABI-stage failure. Keep the missing dependency and its own recorded
+failure together before assigning a lane.
+
 The October 11 [completed L1 delta and CSV](../history/wk-runs/wk-l1-delta-20261011T003008Z.md)
 exposes a display recurrence: the full `222602` failure partition contains no
 unimplemented-opcode failures, so selecting only existing mandatory categories

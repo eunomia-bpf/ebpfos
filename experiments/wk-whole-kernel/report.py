@@ -147,6 +147,8 @@ def cause(row):
 def owner(cause, candidates):
     if cause.startswith('blocked_subprogram: '): return owner(cause.split(': ',1)[1],candidates)
     category = cause.split(':',1)[0]
+    if category == 'assembly_decode': return 'P'
+    if category == 'assembly_abi': return 'V'
     if category in {'batch_process','batch_timeout'}: return 'WK'
     if category == 'no_diagnostic_store': return 'U'
     if 'Named registers not implemented for this target' in cause: return 'P'
@@ -159,6 +161,7 @@ def owner(cause, candidates):
     if 'typed CPU/context storage' in cause: return 'U'
     if 'atomic memory update requires typed storage or instruction-result binding' in cause: return 'U'
     if 'pointer exchange requires source alignment and typed pointer storage' in cause: return 'V'
+    if category == 'assembly_lifting': return 'P'
     if re.search(r'CTTZ|CTLZ|CTPOP', cause, re.I): return 'U'
     if 'abi' in cause.lower(): return 'V'
     if any(s in cause for s in ['assembly', 'inline asm', 'inline assembly', 'Cannot select', 'instruction']): return 'P'
@@ -257,9 +260,11 @@ def refresh_preparation_failures(run, rows):
                 break
 
 
-def dependency_rank(rows, graph, root_names=None):
+def dependency_rank(rows, graph, root_names=None, assembly=()):
     """Rank selected callers against the complete compilation inventory."""
     by_name = {r['function']:r for r in rows}
+    unavailable_assembly = {r['function']:r for r in assembly
+                            if r.get('status') == 'unavailable' and not r.get('lifted')}
     groups = defaultdict(set)
     for row in rows:
         if root_names is not None and row['function'] not in root_names: continue
@@ -292,11 +297,26 @@ def dependency_rank(rows, graph, root_names=None):
             if missing: row['dependency_status'] = 'dependency not compiled'
             elif row['unresolved_compiled_callees']: row['dependency_status'] = 'dependency binding unresolved'
         for dependency in missing: groups[dependency].add(row['function'])
-    return [dict(callee=name, functions=len(callers), examples=sorted(callers)[:3],
-                 state='not compiled' if name in by_name else 'unavailable body or binding',
-                 compiler_cause=by_name[name].get('compiler_cause') if name in by_name else None,
-                 owner=owner(by_name[name].get('compiler_cause',''),[]) if name in by_name else 'SC')
-            for name,callers in sorted(groups.items(),key=lambda x:(-len(x[1]),x[0]))]
+    ranked = []
+    for name,callers in sorted(groups.items(),key=lambda x:(-len(x[1]),x[0])):
+        state = 'not compiled' if name in by_name else 'unavailable body or binding'
+        failure = by_name[name].get('compiler_cause') if name in by_name else None
+        lane = owner(failure or '',[]) if name in by_name else 'SC'
+        # An absent IR body can have a concrete failure in the assembly
+        # preparation. It is a dependency on that failed body, not evidence
+        # of an open call binding. Keep the actual failing stage and message;
+        # mentioning the caller ABI in a lifting failure is not an ABI failure.
+        if name not in by_name and name in unavailable_assembly:
+            source = unavailable_assembly[name]
+            stage, diagnostic = next(((stage,source[key]) for stage,key in
+                [('assembly_abi','abi_failure'),('assembly_decode','decode_failure'),
+                 ('assembly_lifting','failure')] if source.get(key)), (None,None))
+            if diagnostic:
+                state, failure = 'unavailable assembly body', stage+': '+diagnostic
+                lane = owner(failure,[])
+        ranked.append(dict(callee=name,functions=len(callers),examples=sorted(callers)[:3],
+                           state=state,compiler_cause=failure,owner=lane))
+    return ranked
 
 
 def compiled_binding_rank(rows):
@@ -471,7 +491,11 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     refresh_failure_diagnostics(run, [*rows, *auxiliary])
     refresh_preparation_failures(run, [*rows, *auxiliary])
     enrich_compiler_failures(run, [*rows, *auxiliary])
-    dependencies = dependency_rank([*rows, *auxiliary], graph)
+    assembly = []
+    if (run/'assembly-report.json.gz').exists():
+        with gzip.open(run/'assembly-report.json.gz','rt') as stream:
+            assembly = json.load(stream).get('functions',[])
+    dependencies = dependency_rank([*rows, *auxiliary], graph, assembly=assembly)
     compiled_bindings = compiled_binding_rank([*rows, *auxiliary])
     complete = complete_functions([*rows, *auxiliary], graph) & {r['function'] for r in rows}
     for row in rows:

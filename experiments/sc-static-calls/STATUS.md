@@ -1,16 +1,17 @@
 # SC: whole-image call target sets
 
-Latest completed WK `162136`: **2,910 own-body / 2,699 closure-complete** (net
-**+6 / +3**, no per-rule attribution or admission losses); **2,168
-indirect-call** compiler barriers remain. Open blockers: `__switch_to_asm`
-stack-register binding (8,639 closures), APIC read (9,146), sorting helpers
-(9,146 / 9,144), clock read (9,142); both target sets retain unknown source
-effects. [Ranking](PRIORITY.md); no SC-owned regression.
+Latest completed WK `020934`: **15,578 compiled / 2,545 own-body / 2,398
+closure-complete** out of 20,965. No per-rule attribution; the published loss
+partition names no SC-owned regression. APIC read/write and clock remain open,
+blocking **10,601 / 10,600 / 10,597** overlapping compiled closures.
+[Source prerequisites and corrected failure owners](CORE-FIELD-PREREQUISITES-20261011.md).
 
 Rule ledger (rule → functions newly admitted → differential test):
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Rank unavailable assembly dependencies by their recorded preparation failure | 0; [reporting correction](CORE-FIELD-PREREQUISITES-20261011.md), no compiler change | Three saved roots retain all 2,411 dependency counts/examples/order; 58 report controls pass; no new KVM |
+| Preserve actual global source contracts through extraction and dead-global cleanup | Pending WK; [three CORE bodies retain instruction structure and two CPU-selection identities return](GLOBAL-CONTRACTS-20261011.md) | Existing metadata and eight lazy/eager compiler controls pass; KVM pending |
 | Expose private callback helpers lacking native prototypes, then simplify switches over complete literal source flows | Pending WK; [two existing sorting specializations lose `do_swap` and contain no indirect calls](PRIVATE-CALLBACK-HELPERS-20261010.md) | Ten helper and eight switch compiler controls, prior seven local-record controls and both suites pass; KVM pending |
 | Expose typed local callback records through private helpers before actual-callback specialization | Pending WK; [four real sorting callers retain direct callbacks instead of unresolved helper dependencies](LOCAL-CALLBACK-RECORDS-20261010.md) | Seven compiler boundary controls and existing suites pass; KVM pending |
 | Retain bounded variable addresses within complete private allocations when classifying source writes | Pending WK; [204 false unknown writes removed in 604 scoped stores](PRIVATE-INDEXED-EFFECTS-20261010.md), APIC/clock remain open | Thirteen indexed-storage and fifteen private-writer compiler controls, plus existing suites, pass; KVM pending |
@@ -47,9 +48,10 @@ Rule ledger (rule → functions newly admitted → differential test):
 
 ## Open problems
 
-- `__switch_to_asm` lacks its stack-register binding (8,639 closures blocked);
-  its unavailable effects cannot be discarded. APIC and clock still have
-  unknown updates/writes; no immediate closure gain is predicted.
+- `__switch_to_asm` lacks its incoming RSP binding (**10,588** compiled
+  closures blocked in WK `020934`); the saved assembly failure belongs to P.
+  Its unavailable effects remain. APIC/clock still require eight unresolved
+  key updates and 20,272 unattributed writes to be resolved; counts overlap.
 - The source type walk follows fixed-array record elements and the first record
   in a flexible tail. The canonical tracepoint registration writer gains two
   stores to `struct callback_head.func`, both `rcu_free_old_probes`; eight other

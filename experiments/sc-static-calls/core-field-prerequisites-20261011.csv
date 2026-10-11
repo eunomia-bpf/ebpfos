@@ -1,0 +1,78 @@
+kind,function,count,detail
+WK_compiled_closures_blocked,__ebpfos_bound_apic_call_read,10601,unavailable body or binding
+WK_compiled_closures_blocked,__ebpfos_bound_apic_call_write,10600,unavailable body or binding
+WK_compiled_closures_blocked,ktime_get_with_offset,10597,not compiled
+WK_headline,compiled,15578,wk-20261011T020934Z; originals
+WK_headline,admitted,2545,wk-20261011T020934Z; originals
+WK_headline,closure_complete,2398,wk-20261011T020934Z; originals
+WK_headline,denominator,20965,wk-20261011T020934Z; originals
+static_target_set,__SCK__apic_call_read,2,unassociated_update_sites;unattributed_memory_writes;nullable=True
+static_target_set,__SCK__apic_call_write,2,unassociated_update_sites;unattributed_memory_writes;nullable=True
+field_target_set,struct clocksource.read,5,unattributed_memory_writes
+unassociated_updates,whole_image,8,reused WK discovery
+unattributed_writes,whole_image,20272,reused WK discovery
+scoped_source_prototype,dequeue_entities,17587,BTF source contract; partial caller contexts
+scoped_unresolved_store,dequeue_entities,294,base=dequeue_entities:instruction:290 offset=152 native=0 erased=0 views=0 effectviews=0
+scoped_unresolved_store,dequeue_entities,405,base=dequeue_entities:instruction:401 offset=152 native=0 erased=0 views=0 effectviews=0
+scoped_unresolved_store,dequeue_entities,542,base=dequeue_entities:instruction:522 offset=32 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,dequeue_entities,557,base=dequeue_entities:instruction:522 offset=32 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,dequeue_entities,574,base=dequeue_entities:instruction:522 offset=32 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,dequeue_entities,579,base=dequeue_entities:instruction:522 offset=40 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,dequeue_entities,588,base=dequeue_entities:instruction:522 offset=40 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,dequeue_entities,599,base=dequeue_entities:instruction:522 offset=40 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,dequeue_entities,602,base=dequeue_entities:instruction:522 offset=48 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,dequeue_entities,611,base=dequeue_entities:instruction:522 offset=48 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,dequeue_entities,622,base=dequeue_entities:instruction:522 offset=48 native=0 erased=0 views=1 effectviews=0
+scoped_source_prototype,__dequeue_entity,13677,BTF source contract; partial caller contexts
+scoped_unresolved_store,__dequeue_entity,170,base=__dequeue_entity:instruction:148 offset=32 native=50719 erased=0 views=2 effectviews=0
+scoped_unresolved_store,__dequeue_entity,195,base=__dequeue_entity:instruction:175 offset=32 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,__dequeue_entity,210,base=__dequeue_entity:instruction:175 offset=32 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,__dequeue_entity,227,base=__dequeue_entity:instruction:175 offset=32 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,__dequeue_entity,232,base=__dequeue_entity:instruction:175 offset=40 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,__dequeue_entity,241,base=__dequeue_entity:instruction:175 offset=40 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,__dequeue_entity,252,base=__dequeue_entity:instruction:175 offset=40 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,__dequeue_entity,255,base=__dequeue_entity:instruction:175 offset=48 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,__dequeue_entity,264,base=__dequeue_entity:instruction:175 offset=48 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,__dequeue_entity,275,base=__dequeue_entity:instruction:175 offset=48 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,__dequeue_entity,377,base=__dequeue_entity:instruction:357 offset=32 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,__dequeue_entity,392,base=__dequeue_entity:instruction:357 offset=32 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,__dequeue_entity,409,base=__dequeue_entity:instruction:357 offset=32 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,__dequeue_entity,414,base=__dequeue_entity:instruction:357 offset=40 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,__dequeue_entity,423,base=__dequeue_entity:instruction:357 offset=40 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,__dequeue_entity,434,base=__dequeue_entity:instruction:357 offset=40 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,__dequeue_entity,437,base=__dequeue_entity:instruction:357 offset=48 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,__dequeue_entity,446,base=__dequeue_entity:instruction:357 offset=48 native=0 erased=0 views=1 effectviews=0
+scoped_unresolved_store,__dequeue_entity,457,base=__dequeue_entity:instruction:357 offset=48 native=0 erased=0 views=1 effectviews=0
+scoped_source_prototype,__schedule,14320,BTF source contract; partial caller contexts
+scoped_unresolved_store,__schedule,251,base=__schedule:instruction:40 offset=24 native=0 erased=0 views=3 effectviews=2
+scoped_unresolved_store,__schedule,271,base=__schedule:instruction:40 offset=1680 native=0 erased=0 views=3 effectviews=2
+scoped_unresolved_store,__schedule,497,base=__schedule:instruction:463 offset=0 native=0 erased=0 views=0 effectviews=0
+scoped_unresolved_store,__schedule,570,base=__schedule:instruction:464 offset=52 native=0 erased=0 views=0 effectviews=2
+scoped_unresolved_store,__schedule,591,base=__schedule:instruction:464 offset=992 native=0 erased=0 views=0 effectviews=2
+scoped_unresolved_store,__schedule,603,base=__schedule:instruction:40 offset=992 native=0 erased=0 views=3 effectviews=2
+scoped_unresolved_store,__schedule,613,base=__schedule:instruction:40 offset=992 native=0 erased=0 views=3 effectviews=2
+scoped_source_prototype,ktime_get_with_offset,19874,BTF source contract; partial caller contexts
+scoped_source_prototype,tracepoint_probe_unregister,22519,BTF source contract; partial caller contexts
+scoped_unresolved_store,tracepoint_probe_unregister,196,base=tracepoint_probe_unregister:instruction:195 offset=0 native=0 erased=0 views=0 effectviews=0
+scoped_unresolved_store,tracepoint_probe_unregister,209,base=tracepoint_probe_unregister:instruction:199 offset=0 native=56706 erased=0 views=0 effectviews=0
+scoped_source_prototype,tracepoint_update_call,22521,BTF source contract; partial caller contexts
+scoped_source_prototype,bpf_dispatcher_change_prog,16265,BTF source contract; partial caller contexts
+scoped_unresolved_store,bpf_dispatcher_change_prog,289,base=bpf_dispatcher_change_prog:instruction:277 offset=0 native=0 erased=0 views=0 effectviews=0
+scoped_unresolved_store_count,dequeue_entities,11,source diagnostic only; not a whole-image count
+scoped_unresolved_store_count,__dequeue_entity,19,source diagnostic only; not a whole-image count
+scoped_unresolved_store_count,__schedule,7,source diagnostic only; not a whole-image count
+scoped_unresolved_store_count,tracepoint_probe_unregister,2,source diagnostic only; not a whole-image count
+scoped_unresolved_store_count,bpf_dispatcher_change_prog,1,source diagnostic only; not a whole-image count
+selected_rank_owner,__WARN_trap,3,SC -> V;assembly_abi: unsupported declared ABI;3 saved roots only
+selected_rank_owner,__switch_to_asm,3,SC -> P;assembly_lifting: function reads incoming state not bound by its caller ABI: unbound.register.4;3 saved roots only
+selected_rank_owner,asm_load_gs_index,3,"SC -> P;assembly_decode: exception recovery required at offset 3: type/data 1, fixup section .entry.text offset 5196;3 saved roots only"
+selected_rank_owner,ftrace_caller,3,SC -> P;assembly_lifting: symbolic data relocation requires typed data binding;3 saved roots only
+selected_rank_owner,ftrace_regs_caller,3,SC -> P;assembly_lifting: symbolic data relocation requires typed data binding;3 saved roots only
+selected_rank_owner,ibt_selftest,3,SC -> P;assembly_lifting: symbolic data relocation requires typed data binding;3 saved roots only
+WK_compiled_closures_blocked,__switch_to_asm,10588,"saved WK count; old owner SC, saved assembly lifting failure"
+selected_rank_check,ranked_dependencies,2411,3 saved roots; no new compilation or verifier run
+selected_rank_check,same_counts_examples_order,1,3 saved roots; no new compilation or verifier run
+selected_rank_check,unchanged_other_rows,1,3 saved roots; no new compilation or verifier run
+selected_rank_check,unchanged_compilation_admission,1,3 saved roots; no new compilation or verifier run
+host_test_count,test_batch.py,58,"all pass; orchestration controls, not KVM"
+host_test_count,test_evidence.py,7,"all pass; report publication controls, not KVM"

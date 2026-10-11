@@ -585,6 +585,42 @@ processed 12 insns (limit 1000000)
         self.assertEqual(other['dependency_status'],'unchanged outside cohort')
         self.assertNotIn('blocking_dependencies',rows[3])
 
+    def test_unavailable_assembly_dependency_keeps_its_failure_owner(self):
+        def caller(name, blockers):
+            return dict(function=name,compiled=True,admitted=False,
+                        blocking_callees=blockers,verifier_class='unresolved_symbol')
+        rows = [caller('a',['saved_stack','bad_abi','bad_decode','typed_cpu','bound','lifted','no_failure','ir']),
+                caller('b',['saved_stack']),
+                dict(function='ir',compiled=False,admitted=False,
+                     compiler_cause='codegen: unimplemented opcode')]
+        assembly = [dict(function=name,status='unavailable',lifted=False,**failure)
+                    for name,failure in [
+                        ('saved_stack',dict(failure='function reads incoming state not bound by its caller ABI: unbound.register.4')),
+                        ('bad_abi',dict(abi_failure='physical result disagrees',failure='later failure')),
+                        ('bad_decode',dict(decode_failure='unknown encoding',failure='later failure')),
+                        ('typed_cpu',dict(failure='typed CPU/context storage binding required')),
+                        ('no_failure',dict()),
+                        ('ir',dict(failure='an assembly failure cannot replace the IR compiler failure'))]]
+        assembly.append(dict(function='lifted',status='lifted',lifted=True,failure='stale'))
+        control = dependency_rank(rows,{})
+        candidate = dependency_rank(rows,{},assembly=assembly)
+        self.assertEqual([(r['callee'],r['functions'],r['examples']) for r in control],
+                         [(r['callee'],r['functions'],r['examples']) for r in candidate])
+        ranked = {r['callee']:r for r in candidate}
+        self.assertEqual(ranked['saved_stack']['owner'],'P')
+        self.assertEqual(ranked['saved_stack']['state'],'unavailable assembly body')
+        self.assertEqual(ranked['saved_stack']['compiler_cause'],
+                         'assembly_lifting: '+assembly[0]['failure'])
+        self.assertEqual(ranked['bad_abi']['owner'],'V')
+        self.assertEqual(ranked['bad_decode']['owner'],'P')
+        self.assertEqual(ranked['typed_cpu']['owner'],'U')
+        self.assertEqual(ranked['ir']['owner'],'U')
+        self.assertEqual(ranked['ir']['compiler_cause'],'codegen: unimplemented opcode')
+        for name in ['bound','lifted','no_failure']:
+            self.assertEqual(ranked[name]['state'],'unavailable body or binding')
+            self.assertEqual(ranked[name]['owner'],'SC')
+            self.assertIsNone(ranked[name]['compiler_cause'])
+
     def test_named_uncompiled_callee_ranking(self):
         rows = [dict(function=n,compiled=True,admitted=False,blocking_callees=['bad'],
                      verifier_class='unresolved_symbol',verification='libbpf_failure',

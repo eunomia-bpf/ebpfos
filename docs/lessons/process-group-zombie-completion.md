@@ -10,6 +10,15 @@ The August 2 [W5 attempt-4 result](https://github.com/eunomia-bpf/ebpfos/blob/d8
 
 ## Root cause
 
+The October 11 [SC source/ranking check](../../experiments/sc-static-calls/CORE-FIELD-PREREQUISITES-20261011.md)
+records a related completion mistake: a Python `Popen` returned a build PID,
+then the tool session ended without a completion status or executable. The
+query invocation returned 127. A foreground tool session retained the build's
+zero exit status and produced the executable used by the final check. Raw
+`results/sc-core-field-prerequisites-20261011.tar.gz` keeps both attempts.
+The disappearance's cause is not established; a launch PID alone proves
+neither successful compilation nor a surviving application.
+
 A zombie can retain process-group membership. The old predicate could not distinguish that state; the record does not prove the exact remaining PID was a zombie.
 
 ## Options and trade-offs
