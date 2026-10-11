@@ -28,6 +28,15 @@ struct oversized { unsigned long long word[6]; };
 struct sret { unsigned long long word[3]; };
 unsigned long long pointer_scalar(void *p) { return 0; }
 volatile unsigned long long diagnostic_word;
+struct scalar_wrapper { struct { unsigned int counter; } key; };
+volatile struct scalar_wrapper wrapped_scalar;
+struct scalar_pair { unsigned int first, second; };
+volatile struct scalar_pair multiple_scalars;
+struct padded_scalar { unsigned int counter; } __attribute__((aligned(64)));
+volatile struct padded_scalar padded_scalar;
+unsigned long long wrapped_read(void) { return wrapped_scalar.key.counter; }
+unsigned long long multiple_read(void) { return multiple_scalars.first + multiple_scalars.second; }
+unsigned long long padded_read(void) { return padded_scalar.counter; }
 unsigned long long global_bit(unsigned int bit) { return (diagnostic_word >> (bit & 63)) & 1; }
 __attribute__((noinline)) struct sret sret_result(unsigned long long x, unsigned long long y) {
   return (struct sret){{x,y,x^y}};
@@ -109,12 +118,27 @@ for label, options in [('unknown_global', ['missing=1']),
     run(label, [args.driver, '--native', '--input', args.out / 'source.bc',
                 '--entry', 'global_bit', *['--scalar-global-word=' + x for x in options],
                 '--out', args.out / (label + '.bc')], expected=1)
+for name,global_name in [('multiple_read','multiple_scalars'),('padded_read','padded_scalar')]:
+    run(name, [args.driver, '--native', '--input', args.out/'source.bc',
+               '--entry', name, '--scalar-global-word='+global_name+'=1',
+               '--out', args.out/(name+'.bc')], expected=1)
+run('wrapped_scalar', [args.driver, '--native', '--input', args.out/'source.bc',
+                      '--entry', 'wrapped_read', '--scalar-global-word=wrapped_scalar=1',
+                      '--out', args.out/'wrapped.bc'])
+run('wrapped_build', ['clang-18','-O2','-shared','-fPIC',args.out/'wrapped.bc','-o',args.out/'wrapped.so'])
+wrapped_call=ctypes.CDLL(str((args.out/'wrapped.so').resolve())).__v_scalar_driver
+wrapped_call.argtypes=[ctypes.POINTER(ctypes.c_uint64)];wrapped_call.restype=ctypes.c_int
+for word in (0,1,0xffffffff,0xffffffffffffffff,0x0123456789abcdef):
+    request=(ctypes.c_uint64*6)(0,word,0,0,0,0)
+    assert wrapped_call(request)==0 and list(request)==[0,word,0,0,0,word&0xffffffff]
+    pairs += 1
 (args.out / 'summary.json').write_text(json.dumps({
     'host_diagnostic_pairs': pairs, 'differences': 0,
     'rejected_result_kinds': ['pointer', 'floating', 'over_five_output_words'],
     'controls': ['union_and_bitfield_payload_with_padding', 'two_integer_words', 'existing_sret_result', 'existing_scalar_result', 'masked_scalar_domain'],
     'rejected_mask_options': ['unknown_argument', 'duplicate_argument', 'pointer_argument'],
-    'scalar_global_pairs': 512,
+    'scalar_global_pairs': 517,
+    'rejected_aggregate_globals': ['multiple_fields', 'padded_singleton'],
     'rejected_global_options': ['unknown_global', 'bad_global_word', 'duplicate_global'],
 }, indent=2) + '\n')
 print(f'{pairs} host diagnostic pairs; zero differences; three unsupported result kinds refused')

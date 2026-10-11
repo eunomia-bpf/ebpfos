@@ -301,7 +301,17 @@ int main(int argc, char **argv) {
     auto [name, wordText] = StringRef(description).split('=');
     unsigned index;
     auto *global = unit->getGlobalVariable(name, true);
-    auto *integer = global ? dyn_cast<IntegerType>(global->getValueType()) : nullptr;
+    // A singleton wrapper has the same scalar storage at offset zero.
+    Type *leaf = global ? global->getValueType() : nullptr;
+    while (auto *record = dyn_cast_or_null<StructType>(leaf)) {
+      if (record->isOpaque() || record->getNumElements()!=1) break;
+      auto *child=record->getElementType(0);
+      auto &layout=unit->getDataLayout();
+      if (layout.getStructLayout(record)->getElementOffset(0)!=0 ||
+          layout.getTypeAllocSize(record)!=layout.getTypeAllocSize(child)) break;
+      leaf=child;
+    }
+    auto *integer = dyn_cast_or_null<IntegerType>(leaf);
     if (wordText.getAsInteger(10, index) || index >= 5 || !integer ||
         integer->getBitWidth() > 64 || integer->getBitWidth() < 8 ||
         !isPowerOf2_32(integer->getBitWidth()) || !global->hasInitializer() ||

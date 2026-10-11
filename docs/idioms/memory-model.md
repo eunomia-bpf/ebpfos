@@ -195,3 +195,11 @@ only source conditions, exact BTF offsets and existing write authority.
 Canonical `account_system_time` and its real callee independently admit on
 matching L1; 1,024 separate-native family records match. Arbitrary/out-of-object
 indices still reject; no NULL, lifetime or phase fact is inferred. Annotations +0.
+
+
+[Unsigned pair progress/control and CSV](../../experiments/u-imports/scalar-pair-progress-20261011.md):
+source integer ranks and pure contracted scans give **one focused `gcd` gain**
+and **4,466** separate-native KVM matches. Their scalar helpers grant no
+pointer, NULL, allocation, lifetime, field phase or write-authority fact.
+Annotations +0; both remote CPU-offset regressions and the core zone producer
+remain open. Next containing WK full run pending.

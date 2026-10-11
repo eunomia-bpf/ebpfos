@@ -11,8 +11,8 @@ def optimizer_stages():
     # extension-point plugins: returns at pipeline start; memory and cttz at
     # optimizer-last. Later refinements have no O2 callbacks.
     return [
-        ('optimize', ['memory', 'bounds', 'cttz', 'returns', 'offsets'],
-         'ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>'),
+        ('optimize', ['memory', 'bounds', 'cttz', 'returns', 'offsets', 'loop-counts'],
+         'function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>'),
         ('memory-lowering', ['assembly'], 'p-x86-memory-lower'),
         ('refine', ['induction', 'loop-counts', 'scaled', 'rounded', 'identities', 'roundtrips', 'tables', 'scalar-switches'],
          'function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify'),

@@ -160,3 +160,22 @@ owns these obligations. Pending must retain the source-selected state until
 completion, rather than becoming a source Boolean or a fresh call.
 
 The [implicit-result ABI control/CSV](../../experiments/v-verifier/IMPLICIT-INTEGER-RESULTS-20261011.md) retains two million-instruction-limit refusals: an unrestricted decrement loop and the same loop guarded to four reads still lose the relation in `count -= min(step, count)`. A separate iteration-bounded generic API admits and executes; it supplies no completion proof for the unrestricted Linux source. The ABI repair changes metadata, never Linux's count or verifier budget.
+
+
+## A product rank still needed independent scalar scans, 2026-10-11
+
+[The pair-progress control and CSV](../../experiments/u-imports/scalar-pair-progress-20261011.md),
+raw `results/u-pair-progress-20261011/`, retain the complete source recurrence:
+the positive pair product halves, giving fewer than 2w backedges. A pure
+masked logical shift reaches an all-zero, permanent suffix after w shifts;
+only its existing source `llvm.loop.mustprogress` excludes that suffix.
+Without that contract, or with observable effects, the scan is left intact.
+This proves an integer bound; it supplies no pointer/lifetime fact.
+
+Counters alone still hit **1,000,001** processed instructions. Extracting the
+proved scans as independently checked ordinary scalar helpers admits actual
+canonical `gcd` and every helper in **20,278**; **4,466** separate-native KVM
+pairs retain both mutable source branches and all input words. The final
+rebuilt source and execution objects match their measured bytes. One
+incorrect authority-table path refuses before verification and is corrected;
+that failure is retained. Full-image WK acceptance remains pending.

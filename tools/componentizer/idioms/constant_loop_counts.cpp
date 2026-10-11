@@ -19,6 +19,7 @@
 #include "subtraction_loops.h"
 #include "halving_loop_bounds.h"
 #include "scalar_shift_counts.h"
+#include "scalar_pair_progress.h"
 using namespace llvm;
 namespace {
 struct FiniteEffectCleanup : PassInfoMixin<FiniteEffectCleanup> {
@@ -138,6 +139,9 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
       passes.addPass(ebpfos::ScalarShiftCounts()); return true;
     });
     builder.registerPipelineParsingCallback([](StringRef name,FunctionPassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
+      if (name=="ebpfos-scalar-pair-progress") {
+        passes.addPass(ebpfos::ScalarPairProgress()); return true;
+      }
       if (name=="ebpfos-subtraction-loops") {
         passes.addPass(ebpfos::SubtractionLoops()); return true;
       }

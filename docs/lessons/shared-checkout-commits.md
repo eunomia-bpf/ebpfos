@@ -198,3 +198,12 @@ whitespace check refused it. The checked Python sequence stopped before
 commit/push; LF extraction then passed. Foreign staged paths were preserved,
 and the commit selected only SC’s explicit paths. Raw
 `results/sc-pointer-freeze-20261011.tar.gz` retains the first CSV and refusal.
+
+
+The [U pair-progress analysis/CSV](../../experiments/u-imports/scalar-pair-progress-20261011.md)
+repeats the same guarded publication sequence: the then-untracked CSV used
+Python's default CRLF, so the staged whitespace check stopped before commit.
+LF extraction preserves all **4,552** parsed records; only the two repaired
+publication paths are restaged after checking the existing explicit index.
+Raw `results/u-pair-progress-20261011/publication-crlf.csv.gz` and
+`publication-whitespace-refusal.log.gz` retain the original extract and refusal.

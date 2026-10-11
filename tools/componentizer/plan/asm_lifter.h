@@ -424,10 +424,10 @@ static Value *populationCount(IRBuilder<> &builder, Value *value) {
 }
 
 static Value *trailingCount(IRBuilder<> &builder, Value *input) {
-  unsigned bits = input->getType()->getIntegerBitWidth();
-  Value *lowest = builder.CreateAnd(input, builder.CreateNeg(input));
-  return populationCount(builder,
-      builder.CreateSub(lowest, builder.getIntN(bits, 1)));
+  // Retain the decoded instruction's integer semantics for source progress
+  // proofs. The existing zero-count pass expands this before BPF codegen.
+  return builder.CreateIntrinsic(Intrinsic::cttz, {input->getType()},
+                                  {input, builder.getFalse()});
 }
 
 static Value *leadingCount(IRBuilder<> &builder, Value *input) {

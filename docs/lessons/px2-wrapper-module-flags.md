@@ -33,3 +33,15 @@ Compare module flags and calling conventions before linking wrapper IR.
 ## Related lessons
 
 [bpf call abi](bpf-call-abi.md), [debug type recovery](debug-type-recovery.md).
+
+
+## Native PIC flags also belong to source emission, 2026-10-11
+
+The [unsigned pair control/CSV](../../experiments/u-imports/scalar-pair-progress-20261011.md)
+records a host fixture emitted without PIC. Passing `-fPIC` while compiling
+that existing LLVM IR still fails with `R_X86_64_PC32` against `observation`;
+source emission with `-fPIC` fixes the same fixture. Raw:
+`results/u-pair-progress-20261011/host-pic-refusal.log.gz` and
+`pair-proof-host-test.log.gz`. Preserve the source module's actual flags;
+linker arguments do not retroactively rebuild its IR. This is a host
+linking diagnostic; the separate KVM differential remains separately recorded.

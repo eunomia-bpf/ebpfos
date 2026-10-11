@@ -7,7 +7,7 @@ admission losses. The two historical remote CPU-offset regressions remain open.
 [Matching-L1 regression replay](remote-regressions-matching-L1-20261011.md)
 retains both exact failures in two fresh focused KVM loads; no execution.
 Active `175901Z` uses matching L1 `3fde97bea` and its libbpf; the four halving
-gains are included, full verdicts pending. The new scalar outlining rule needs
+gains are included, full verdicts pending. The scalar outlining, nested CPU-index and unsigned pair rules need
 WK's next containing full run. No full batch launched by U.
 
 [Source upper-bound candidate](source-loop-bounds-20261011.md): **0 gains**
@@ -17,6 +17,7 @@ remain as recorded below.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| [Unsigned pair progress](scalar-pair-progress-20261011.md) | **1 focused original gain:** `gcd`, both source branches and every scalar helper independently admitted. **Next containing WK run pending.** | **4,466/4,466** separate-native canonical results and unchanged input/guard words. Annotations +0. |
 | [Nested source CPU indices](cpu-finite-indices-20261011.md) | **1 focused original gain:** `account_system_time`; its real `account_guest_time` callee also admits independently on matching L1. **Next containing WK run pending.** | **1,024/1,024** separate-native GS family records; three source slots, zero flags, wrapping additions and neighboring bytes. Existing carrier reused; annotations +0. |
 | [Pure scalar shift-count boundaries](scalar-shift-counts-20261011.md) | **1 focused original gain:** `int_sqrt`; source and scalar helper independently admit. **Containing WK run pending**. | **4,446/4,446** canonical source results and packet guards match separate stock Linux; no counter or source check added. |
 | [Proved source halving bounds](halving-loops-20261011.md), [core follow-up](halving-core-followup-20261011.md) | **4 focused original own-body gains:** `search_extable`, `cp_in_range16`, `cp_in_range32`, `btf_record_find`; **containing WK run pending**. | **1,632/1,632** canonical core lookups and buffers match separate stock Linux; no installed exception-table or BTF-record execution. |
