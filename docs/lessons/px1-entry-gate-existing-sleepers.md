@@ -57,3 +57,28 @@ Close entries while an old reader sleeps and measure when it actually becomes qu
 ## Related lessons
 
 [switching proof scope](switching-proof-scope.md), [px1 entry restart partial effects](px1-entry-restart-partial-effects.md).
+
+## A pre-permit owner can write after a zero-count copy, October 11
+
+The [owned-counter write control](../../experiments/proto/entry-object-write/analysis.md)
+adds a write consequence to the existing entry-accounting gap. In
+`results/proto-entry-object-write-20261011-01/`, all 16 closed, zero-permit
+copies per guest occur while a caller still owns an old reference before its
+permit. After reopening, that caller increments the old object and runs both
+new helpers. The published counter and a fresh fetch/add's returned old value
+omit exactly that increment compared with the no-publication history. All
+16 controls that finish and join the entire caller before closing and copying
+preserve both updates and fetch/add results. This control's join precedes
+closure; it is not a general algorithm for draining a closed entry.
+
+Separate native and stock-JIT boots match 96 calls / 192 helper calls each
+and 672 stage rows across both boots, with 65 unchanged-budget admissions
+and zero final errors. The old write remains memory safe through its owned
+reference; copying an earlier value does not transport its later update.
+These are legitimate separate object histories, not a compiler bug. A permit
+count does not cover the reference-acquisition prelude. Arbitrary acquisition
+races, references exported after return, migration and physical reclamation
+remain unmeasured. This recurrence adds no product gate or epoch rule; the
+[reference](../../experiments/proto/entry-object-reference/README.md) and
+[field-read](../../experiments/proto/entry-object-fields/README.md) controls
+retain the corresponding lifetime and consistency observations.

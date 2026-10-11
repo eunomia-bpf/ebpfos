@@ -1,0 +1,7 @@
+run,mode,policy,trials,waiting_old_object_writes,waiting_new_helpers,waiting_original_helpers,published_omits_waiting_write,matches_unchanged_final,completed_calls,helper_calls,errors,timeouts
+proto-entry-object-write-20261011-01,native,no_publication,16,16,0,16,0,16,32,64,0,0
+proto-entry-object-write-20261011-01,native,permit_count_only,16,16,16,0,16,0,32,64,0,0
+proto-entry-object-write-20261011-01,native,join_caller_first,16,16,0,16,0,16,32,64,0,0
+proto-entry-object-write-20261011-01,compiled,no_publication,16,16,0,16,0,16,32,64,0,0
+proto-entry-object-write-20261011-01,compiled,permit_count_only,16,16,16,0,16,0,32,64,0,0
+proto-entry-object-write-20261011-01,compiled,join_caller_first,16,16,0,16,0,16,32,64,0,0
