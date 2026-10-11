@@ -1,0 +1,9 @@
+run,mode,policy,sample_timing,trials,waiting_permits,waiting_original_helpers,waiting_new_helpers,waiting_stale_state,fresh_stale_state,completed_calls,helper_calls,active_before_release,successful_candidate_links,local_errors,timeouts,errors
+proto-entry-state-order-20261011-01,native,unchanged_open,before_permit,16,16,16,0,0,0,32,64,0,,0,0,0
+proto-entry-state-order-20261011-01,native,unchanged_open,after_permit,16,16,16,0,0,0,32,64,0,,0,0,0
+proto-entry-state-order-20261011-01,native,closed_then_reopened,before_permit,16,16,0,16,16,0,32,64,0,,0,0,0
+proto-entry-state-order-20261011-01,native,closed_then_reopened,after_permit,16,16,0,16,0,0,32,64,0,,0,0,0
+proto-entry-state-order-20261011-01,compiled,unchanged_open,before_permit,16,16,16,0,0,0,32,64,0,,0,0,0
+proto-entry-state-order-20261011-01,compiled,unchanged_open,after_permit,16,16,16,0,0,0,32,64,0,,0,0,0
+proto-entry-state-order-20261011-01,compiled,closed_then_reopened,before_permit,16,16,0,16,16,0,32,64,0,32,0,0,0
+proto-entry-state-order-20261011-01,compiled,closed_then_reopened,after_permit,16,16,0,16,0,0,32,64,0,32,0,0,0

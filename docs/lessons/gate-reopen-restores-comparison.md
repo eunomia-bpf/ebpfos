@@ -23,8 +23,10 @@ was still executing on another CPU while the helper bindings changed.
 Its code and map stayed loaded; no retirement claim follows.
 
 Version-specific state obtained before a permit needs its own lifetime and
-consistency argument. Selecting it after a successful permit could avoid that
-earlier-state obligation, but that comparison remains unmeasured. No epoch
+consistency argument. The subsequent [state-read control](state-read-before-permit.md)
+measures a scalar sample: 16 early reads supply old state to new helpers,
+while 16 after-permit reads supply new state. Pointer lifetime and layout
+migration remain unmeasured. No epoch
 counter, gate rule or product change is adopted by this prototype. Existing
 switching obligations remain in [Design Safety](../design.md); prototype
 scope remains in [AGENTS.md](../../AGENTS.md).
