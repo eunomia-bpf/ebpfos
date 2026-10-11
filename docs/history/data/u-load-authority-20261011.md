@@ -1,0 +1,13 @@
+# u-load-authority-20261011: evolving field-authority load control
+
+Raw `results/u-load-authority-20261011/` captures C++/libbpf compiler-side field-declaration loading, host scalar/pointer/array controls and actual KVM verifier controls. The [observed verdicts](u-load-authority-20261011.observed-verdicts.csv) preserve admission, rejection, untested prerequisites, named globals and actual execution fields without converting load success into execution. The [summary](u-load-authority-20261011.observed-summary.csv) records the producer's read comparison and unsafe-admission assessment at inspection; the [host controls](u-load-authority-20261011.host-controls.csv) preserve source stability and deterministic metadata checks separately.
+
+Among the retained failures, the real LRU writer lacks authority for a scalar member; an unchecked nullable insertion rejects while the checked insertion admits and reports executed test calls. Missing or unrelated function authority, incompatible values/address spaces, partial pointers, expired or escaping lifetime and source-nonnull NULL writes remain explicit negatives. A missing cgroups prerequisite is not a verifier rejection. The approved typed-pointer-store extension and its real image contract apply; these results do not describe a new verifier or raised budget.
+
+This run is still evolving and the compiler/loader assessment was not complete at inspection. The generic extracts retain selected commands, table observations and guest diagnostics, with their larger-log limits; no complete current-WK gain or final rollout result is inferred. Final producer image identities and assessment must be read and published before releasing this review hold. No compiler or guest ran for DA, and canonical inputs were not copied. The observed finite outcomes remain evidence for these controls, not a general proof of writer coverage, pointer safety or eBPF kernel execution.
+
+CSV extracts: [u-load-authority-20261011.001.csv](u-load-authority-20261011.001.csv), [u-load-authority-20261011.002.csv](u-load-authority-20261011.002.csv), [u-load-authority-20261011.observed-verdicts.csv](u-load-authority-20261011.observed-verdicts.csv), [u-load-authority-20261011.observed-summary.csv](u-load-authority-20261011.observed-summary.csv), [u-load-authority-20261011.host-controls.csv](u-load-authority-20261011.host-controls.csv).
+
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
+
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
