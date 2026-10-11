@@ -1,0 +1,766 @@
+member,line_in_preview,record,key,value
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,.length,7
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[0].label,driver
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[0].argv.length,11
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[0].argv[0],clang-18
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[0].argv[1],-target
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[0].argv[2],x86_64-linux-gnu
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[0].argv[3],-O2
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[0].argv[4],-g
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[0].argv[5],-DLATE_MEMORY_DRIVER
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[0].argv[6],-emit-llvm
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[0].argv[7],-c
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[0].argv[8],/workspaces/repository/experiments/p-inline-asm/unsigned_multiply_driver.c
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[0].argv[9],-o
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[0].argv[10],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/driver.bc
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[1].label,lift
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[1].argv.length,6
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[1].argv[0],opt-18
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/assembly.so
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[1].argv[2],"-passes=p-x86-lower,default<O2>,p-x86-memory-lower,verify"
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[1].argv[3],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/driver.bc
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[1].argv[4],-o
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[1].argv[5],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/lifted.bc
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[2].label,codegen
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[2].argv.length,7
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[2].argv[0],llc-18
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[2].argv[1],-mtriple=bpf
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[2].argv[2],-mcpu=v3
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[2].argv[3],-filetype=obj
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/lifted.bc
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[2].argv[5],-o
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/closure.o
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[3].label,native
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[3].argv.length,9
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[3].argv[0],clang-18
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[3].argv[1],-O2
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[3].argv[2],-g
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[3].argv[3],-static
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[3].argv[4],-DNATIVE_ORACLE
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[3].argv[5],-DLATE_MEMORY_DRIVER
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[3].argv[6],/workspaces/repository/experiments/p-inline-asm/unsigned_multiply_driver.c
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[3].argv[7],-o
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[3].argv[8],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/oracle
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[4].label,runner
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[4].argv.length,14
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[4].argv[0],clang-18
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[4].argv[1],-O2
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[4].argv[2],-static
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[4].argv[3],-I
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[4].argv[4],/workspaces/repository/kernel/tools/lib
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[4].argv[5],-I
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[4].argv[6],/workspaces/repository/kernel/tools/include
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[4].argv[7],/workspaces/repository/experiments/u-imports/write_closure_runner.c
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[4].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[4].argv[9],-lelf
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[4].argv[10],-lz
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[4].argv[11],-lzstd
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[4].argv[12],-o
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[4].argv[13],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/runner
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[5].label,native-kvm
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[5].argv.length,16
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[5].argv[0],qemu-system-x86_64
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[5].argv[1],-enable-kvm
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[5].argv[2],-cpu
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[5].argv[3],host
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[5].argv[4],-smp
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[5].argv[5],4
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[5].argv[6],-m
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[5].argv[7],2048
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[5].argv[8],-kernel
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[5].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[5].argv[10],-initrd
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[5].argv[11],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/native-initramfs.gz
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[5].argv[12],-append
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[5].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[5].argv[14],-nographic
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[5].argv[15],-no-reboot
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[6].label,bpf-kvm
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[6].argv.length,16
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[6].argv[0],qemu-system-x86_64
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[6].argv[1],-enable-kvm
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[6].argv[2],-cpu
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[6].argv[3],host
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[6].argv[4],-smp
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[6].argv[5],4
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[6].argv[6],-m
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[6].argv[7],2048
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[6].argv[8],-kernel
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[6].argv[10],-initrd
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[6].argv[11],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/bpf-initramfs.gz
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[6].argv[12],-append
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[6].argv[14],-nographic
+p-unsigned-multiply-20261011/canonical-load-only-family/commands.json,0,json,[6].argv[15],-no-reboot
+p-unsigned-multiply-20261011/canonical-load-only-family/bpf-execution.log,6,observation,text,WRITE_RUN_ERROR function=0 seed=0 error=-524 result=0 errno=524
+p-unsigned-multiply-20261011/canonical-load-only-family/bpf-execution.log,6,field,function,0
+p-unsigned-multiply-20261011/canonical-load-only-family/bpf-execution.log,6,field,seed,0
+p-unsigned-multiply-20261011/canonical-load-only-family/bpf-execution.log,6,field,error,-524
+p-unsigned-multiply-20261011/canonical-load-only-family/bpf-execution.log,6,field,result,0
+p-unsigned-multiply-20261011/canonical-load-only-family/bpf-execution.log,6,field,errno,524
+p-unsigned-multiply-20261011/canonical-load-only-family/bpf-verifier.log,1,observation,text,processed 536 insns (limit 1000000) max_states_per_insn 1 total_states 29 peak_states 29 mark_read 0
+p-unsigned-multiply-20261011/family/commands.json,0,json,.length,8
+p-unsigned-multiply-20261011/family/commands.json,0,json,[0].label,driver
+p-unsigned-multiply-20261011/family/commands.json,0,json,[0].argv.length,11
+p-unsigned-multiply-20261011/family/commands.json,0,json,[0].argv[0],clang-18
+p-unsigned-multiply-20261011/family/commands.json,0,json,[0].argv[1],-target
+p-unsigned-multiply-20261011/family/commands.json,0,json,[0].argv[2],x86_64-linux-gnu
+p-unsigned-multiply-20261011/family/commands.json,0,json,[0].argv[3],-O2
+p-unsigned-multiply-20261011/family/commands.json,0,json,[0].argv[4],-g
+p-unsigned-multiply-20261011/family/commands.json,0,json,[0].argv[5],-DLATE_MEMORY_DRIVER
+p-unsigned-multiply-20261011/family/commands.json,0,json,[0].argv[6],-emit-llvm
+p-unsigned-multiply-20261011/family/commands.json,0,json,[0].argv[7],-c
+p-unsigned-multiply-20261011/family/commands.json,0,json,[0].argv[8],/workspaces/repository/experiments/p-inline-asm/unsigned_multiply_driver.c
+p-unsigned-multiply-20261011/family/commands.json,0,json,[0].argv[9],-o
+p-unsigned-multiply-20261011/family/commands.json,0,json,[0].argv[10],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/driver.bc
+p-unsigned-multiply-20261011/family/commands.json,0,json,[1].label,lift
+p-unsigned-multiply-20261011/family/commands.json,0,json,[1].argv.length,6
+p-unsigned-multiply-20261011/family/commands.json,0,json,[1].argv[0],opt-18
+p-unsigned-multiply-20261011/family/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/assembly.so
+p-unsigned-multiply-20261011/family/commands.json,0,json,[1].argv[2],"-passes=p-x86-lower,default<O2>,p-x86-memory-lower,verify"
+p-unsigned-multiply-20261011/family/commands.json,0,json,[1].argv[3],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/driver.bc
+p-unsigned-multiply-20261011/family/commands.json,0,json,[1].argv[4],-o
+p-unsigned-multiply-20261011/family/commands.json,0,json,[1].argv[5],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/lifted.bc
+p-unsigned-multiply-20261011/family/commands.json,0,json,[2].label,codegen
+p-unsigned-multiply-20261011/family/commands.json,0,json,[2].argv.length,7
+p-unsigned-multiply-20261011/family/commands.json,0,json,[2].argv[0],llc-18
+p-unsigned-multiply-20261011/family/commands.json,0,json,[2].argv[1],-mtriple=bpf
+p-unsigned-multiply-20261011/family/commands.json,0,json,[2].argv[2],-mcpu=v3
+p-unsigned-multiply-20261011/family/commands.json,0,json,[2].argv[3],-filetype=obj
+p-unsigned-multiply-20261011/family/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/lifted.bc
+p-unsigned-multiply-20261011/family/commands.json,0,json,[2].argv[5],-o
+p-unsigned-multiply-20261011/family/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/closure.o
+p-unsigned-multiply-20261011/family/commands.json,0,json,[3].label,native
+p-unsigned-multiply-20261011/family/commands.json,0,json,[3].argv.length,9
+p-unsigned-multiply-20261011/family/commands.json,0,json,[3].argv[0],clang-18
+p-unsigned-multiply-20261011/family/commands.json,0,json,[3].argv[1],-O2
+p-unsigned-multiply-20261011/family/commands.json,0,json,[3].argv[2],-g
+p-unsigned-multiply-20261011/family/commands.json,0,json,[3].argv[3],-static
+p-unsigned-multiply-20261011/family/commands.json,0,json,[3].argv[4],-DNATIVE_ORACLE
+p-unsigned-multiply-20261011/family/commands.json,0,json,[3].argv[5],-DLATE_MEMORY_DRIVER
+p-unsigned-multiply-20261011/family/commands.json,0,json,[3].argv[6],/workspaces/repository/experiments/p-inline-asm/unsigned_multiply_driver.c
+p-unsigned-multiply-20261011/family/commands.json,0,json,[3].argv[7],-o
+p-unsigned-multiply-20261011/family/commands.json,0,json,[3].argv[8],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/oracle
+p-unsigned-multiply-20261011/family/commands.json,0,json,[4].label,runner
+p-unsigned-multiply-20261011/family/commands.json,0,json,[4].argv.length,14
+p-unsigned-multiply-20261011/family/commands.json,0,json,[4].argv[0],clang-18
+p-unsigned-multiply-20261011/family/commands.json,0,json,[4].argv[1],-O2
+p-unsigned-multiply-20261011/family/commands.json,0,json,[4].argv[2],-static
+p-unsigned-multiply-20261011/family/commands.json,0,json,[4].argv[3],-I
+p-unsigned-multiply-20261011/family/commands.json,0,json,[4].argv[4],/workspaces/repository/kernel/tools/lib
+p-unsigned-multiply-20261011/family/commands.json,0,json,[4].argv[5],-I
+p-unsigned-multiply-20261011/family/commands.json,0,json,[4].argv[6],/workspaces/repository/kernel/tools/include
+p-unsigned-multiply-20261011/family/commands.json,0,json,[4].argv[7],/workspaces/repository/experiments/u-imports/write_closure_runner.c
+p-unsigned-multiply-20261011/family/commands.json,0,json,[4].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+p-unsigned-multiply-20261011/family/commands.json,0,json,[4].argv[9],-lelf
+p-unsigned-multiply-20261011/family/commands.json,0,json,[4].argv[10],-lz
+p-unsigned-multiply-20261011/family/commands.json,0,json,[4].argv[11],-lzstd
+p-unsigned-multiply-20261011/family/commands.json,0,json,[4].argv[12],-o
+p-unsigned-multiply-20261011/family/commands.json,0,json,[4].argv[13],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/runner
+p-unsigned-multiply-20261011/family/commands.json,0,json,[5].label,native-kvm
+p-unsigned-multiply-20261011/family/commands.json,0,json,[5].argv.length,16
+p-unsigned-multiply-20261011/family/commands.json,0,json,[5].argv[0],qemu-system-x86_64
+p-unsigned-multiply-20261011/family/commands.json,0,json,[5].argv[1],-enable-kvm
+p-unsigned-multiply-20261011/family/commands.json,0,json,[5].argv[2],-cpu
+p-unsigned-multiply-20261011/family/commands.json,0,json,[5].argv[3],host
+p-unsigned-multiply-20261011/family/commands.json,0,json,[5].argv[4],-smp
+p-unsigned-multiply-20261011/family/commands.json,0,json,[5].argv[5],4
+p-unsigned-multiply-20261011/family/commands.json,0,json,[5].argv[6],-m
+p-unsigned-multiply-20261011/family/commands.json,0,json,[5].argv[7],2048
+p-unsigned-multiply-20261011/family/commands.json,0,json,[5].argv[8],-kernel
+p-unsigned-multiply-20261011/family/commands.json,0,json,[5].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+p-unsigned-multiply-20261011/family/commands.json,0,json,[5].argv[10],-initrd
+p-unsigned-multiply-20261011/family/commands.json,0,json,[5].argv[11],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/native-initramfs.gz
+p-unsigned-multiply-20261011/family/commands.json,0,json,[5].argv[12],-append
+p-unsigned-multiply-20261011/family/commands.json,0,json,[5].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-unsigned-multiply-20261011/family/commands.json,0,json,[5].argv[14],-nographic
+p-unsigned-multiply-20261011/family/commands.json,0,json,[5].argv[15],-no-reboot
+p-unsigned-multiply-20261011/family/commands.json,0,json,[6].label,bpf-kvm
+p-unsigned-multiply-20261011/family/commands.json,0,json,[6].argv.length,16
+p-unsigned-multiply-20261011/family/commands.json,0,json,[6].argv[0],qemu-system-x86_64
+p-unsigned-multiply-20261011/family/commands.json,0,json,[6].argv[1],-enable-kvm
+p-unsigned-multiply-20261011/family/commands.json,0,json,[6].argv[2],-cpu
+p-unsigned-multiply-20261011/family/commands.json,0,json,[6].argv[3],host
+p-unsigned-multiply-20261011/family/commands.json,0,json,[6].argv[4],-smp
+p-unsigned-multiply-20261011/family/commands.json,0,json,[6].argv[5],4
+p-unsigned-multiply-20261011/family/commands.json,0,json,[6].argv[6],-m
+p-unsigned-multiply-20261011/family/commands.json,0,json,[6].argv[7],2048
+p-unsigned-multiply-20261011/family/commands.json,0,json,[6].argv[8],-kernel
+p-unsigned-multiply-20261011/family/commands.json,0,json,[6].argv[9],.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+p-unsigned-multiply-20261011/family/commands.json,0,json,[6].argv[10],-initrd
+p-unsigned-multiply-20261011/family/commands.json,0,json,[6].argv[11],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/bpf-initramfs.gz
+p-unsigned-multiply-20261011/family/commands.json,0,json,[6].argv[12],-append
+p-unsigned-multiply-20261011/family/commands.json,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-unsigned-multiply-20261011/family/commands.json,0,json,[6].argv[14],-nographic
+p-unsigned-multiply-20261011/family/commands.json,0,json,[6].argv[15],-no-reboot
+p-unsigned-multiply-20261011/family/commands.json,0,json,[7].label,admission-kvm
+p-unsigned-multiply-20261011/family/commands.json,0,json,[7].argv.length,16
+p-unsigned-multiply-20261011/family/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+p-unsigned-multiply-20261011/family/commands.json,0,json,[7].argv[1],-enable-kvm
+p-unsigned-multiply-20261011/family/commands.json,0,json,[7].argv[2],-cpu
+p-unsigned-multiply-20261011/family/commands.json,0,json,[7].argv[3],host
+p-unsigned-multiply-20261011/family/commands.json,0,json,[7].argv[4],-smp
+p-unsigned-multiply-20261011/family/commands.json,0,json,[7].argv[5],4
+p-unsigned-multiply-20261011/family/commands.json,0,json,[7].argv[6],-m
+p-unsigned-multiply-20261011/family/commands.json,0,json,[7].argv[7],2048
+p-unsigned-multiply-20261011/family/commands.json,0,json,[7].argv[8],-kernel
+p-unsigned-multiply-20261011/family/commands.json,0,json,[7].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+p-unsigned-multiply-20261011/family/commands.json,0,json,[7].argv[10],-initrd
+p-unsigned-multiply-20261011/family/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/admission-initramfs.gz
+p-unsigned-multiply-20261011/family/commands.json,0,json,[7].argv[12],-append
+p-unsigned-multiply-20261011/family/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-unsigned-multiply-20261011/family/commands.json,0,json,[7].argv[14],-nographic
+p-unsigned-multiply-20261011/family/commands.json,0,json,[7].argv[15],-no-reboot
+p-unsigned-multiply-20261011/family/admission-verifier.log,1,observation,text,processed 536 insns (limit 1000000) max_states_per_insn 1 total_states 29 peak_states 29 mark_read 0
+p-unsigned-multiply-20261011/family/bpf-verifier.log,1,observation,text,processed 536 insns (limit 1000000) max_states_per_insn 1 total_states 29 peak_states 29 mark_read 0
+p-unsigned-multiply-20261011/family/summary.json,0,json,paired_cases,1024
+p-unsigned-multiply-20261011/family/summary.json,0,json,differences,0
+p-unsigned-multiply-20261011/family/summary.json,0,json,family,unsigned-multiply
+p-unsigned-multiply-20261011/family/summary.json,0,json,comparison,paired output values
+p-unsigned-multiply-20261011/family/summary.json,0,json,inline_call_alternatives,false
+p-unsigned-multiply-20261011/family/summary.json,0,json,late_memory,true
+p-unsigned-multiply-20261011/family/summary.json,0,json,following_alignment,false
+p-unsigned-multiply-20261011/family/summary.json,0,json,atomic_witness,false
+p-unsigned-multiply-20261011/family/summary.json,0,json,plain_offsets,false
+p-unsigned-multiply-20261011/family/summary.json,0,json,instructions.length,8
+p-unsigned-multiply-20261011/family/summary.json,0,json,instructions[0],MUL8r
+p-unsigned-multiply-20261011/family/summary.json,0,json,instructions[1],MUL8m
+p-unsigned-multiply-20261011/family/summary.json,0,json,instructions[2],MUL16r
+p-unsigned-multiply-20261011/family/summary.json,0,json,instructions[3],MUL16m
+p-unsigned-multiply-20261011/family/summary.json,0,json,instructions[4],MUL32r
+p-unsigned-multiply-20261011/family/summary.json,0,json,instructions[5],MUL32m
+p-unsigned-multiply-20261011/family/summary.json,0,json,instructions[6],MUL64r
+p-unsigned-multiply-20261011/family/summary.json,0,json,instructions[7],MUL64m
+p-unsigned-multiply-20261011/family/summary.json,0,json,canonical_stock_load,true
+p-unsigned-multiply-20261011/family/summary.json,0,json,stock_load,true
+p-unsigned-multiply-20261011/family/summary.json,0,json,admission_btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+p-unsigned-multiply-20261011/family/summary.json,0,json,admission_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+p-unsigned-multiply-20261011/family/summary.json,0,json,execution_image,/workspaces/repository/.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+p-unsigned-multiply-20261011/scoped/20891.json.gz,0,json,id,20891
+p-unsigned-multiply-20261011/scoped/20891.json.gz,0,json,function,__const_udelay
+p-unsigned-multiply-20261011/scoped/20891.json.gz,0,json,compiled,false
+p-unsigned-multiply-20261011/scoped/20891.json.gz,0,json,compiler_stage,assembly-requirements
+p-unsigned-multiply-20261011/scoped/20891.json.gz,0,json,compiler_message,error: unlowered x86 assembly: opcode=MUL32r; unsupported opcode (semantics or KOperation required): MUL32r in __const_udelay at line 4760
+p-unsigned-multiply-20261011/scoped/20891.json.gz,0,json,instructions,null
+p-unsigned-multiply-20261011/scoped/20891.json.gz,0,json,admitted,false
+p-unsigned-multiply-20261011/scoped/20891.json.gz,0,json,verification,pending
+p-unsigned-multiply-20261011/scoped/20891.json.gz,0,json,shared_state_external,true
+p-unsigned-multiply-20261011/scoped/20891.json.gz,0,json,input_ir_hash,4d3796d0ef5ec7e076a043a6c0d116d7505d9a14768050b99414b158ea132b49
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,.length,15
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[0].arm,previous
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[0].stage,idioms
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[0].rc,0
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[0].argv.length,8
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[0].argv[0],opt-18
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/sections.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[0].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/clamp.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[0].argv[3],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/fences.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[0].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[0].argv[5],/workspaces/repository/.build/p-unsigned-multiply-20261011/original.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[0].argv[6],-o
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[0].argv[7],/workspaces/repository/.build/p-unsigned-multiply-20261011/previous/idioms.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[0].detail,"user_pointer_clamps lowered=0
+hardware_full_fences lowered=0 decoded_templates=0 functions_scanned=1
+"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[1].arm,previous
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[1].stage,assembly
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[1].rc,0
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[1].argv.length,7
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[1].argv[0],opt-18
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/kop-bindings.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[1].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/assembly.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[1].argv[4],/workspaces/repository/.build/p-unsigned-multiply-20261011/previous/idioms.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[1].argv[5],-o
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[1].argv[6],/workspaces/repository/.build/p-unsigned-multiply-20261011/previous/assembly.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[1].detail,"KOperation bindings: 163 matching image descriptors
+Per-CPU original symbols: 1 matching storage layouts
+Per-CPU typed selections: 0
+U_GS_LOCAL_ARITHMETIC sites=0
+U_LOCAL_BITS sites=0
+U_FRAME_ADDRESSES sites=0
+P_X86_LOWER changed=1 unmapped=1
+"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[2].arm,previous
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[2].stage,optimize
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[2].rc,0
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[2].argv.length,10
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[2].argv[0],opt-18
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/memory.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[2].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/bounds.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[2].argv[3],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/cttz.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[2].argv[4],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/returns.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[2].argv[5],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/offsets.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[2].argv[6],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/p-unsigned-multiply-20261011/previous/assembly.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[2].argv[8],-o
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[2].argv[9],/workspaces/repository/.build/p-unsigned-multiply-20261011/previous/optimize.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[2].detail,"MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[3].arm,previous
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[3].stage,memory-lowering
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[3].rc,0
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[3].argv.length,6
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[3].argv[0],opt-18
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/assembly.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[3].argv[2],-passes=p-x86-memory-lower
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[3].argv[3],/workspaces/repository/.build/p-unsigned-multiply-20261011/previous/optimize.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[3].argv[4],-o
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/p-unsigned-multiply-20261011/previous/memory-lowering.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[3].detail,"P_X86_MEMORY_LOWER changed=0
+"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[4].arm,previous
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[4].stage,refine
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[4].rc,0
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[4].argv.length,13
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[4].argv[0],opt-18
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[4].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/induction.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[4].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/loop-counts.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[4].argv[3],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/scaled.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[4].argv[4],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/rounded.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[4].argv[5],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/identities.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[4].argv[6],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/roundtrips.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[4].argv[7],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/tables.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[4].argv[8],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/scalar-switches.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[4].argv[9],"-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[4].argv[10],/workspaces/repository/.build/p-unsigned-multiply-20261011/previous/memory-lowering.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[4].argv[11],-o
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[4].argv[12],/workspaces/repository/.build/p-unsigned-multiply-20261011/previous/refine.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[4].detail,"{""finite_global_reads"":0,""functions"":0,""integer_table_loads"":0,""pointer_table_loads"":0}
+"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[5].arm,previous
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[5].stage,types
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[5].rc,0
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[5].argv.length,11
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[5].argv[0],opt-18
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[5].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/types.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[5].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/abi.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[5].argv[3],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/arg-packets.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[5].argv[4],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/subprograms.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[5].argv[5],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/fences.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[5].argv[6],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/wide-integers.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[5].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[5].argv[8],/workspaces/repository/.build/p-unsigned-multiply-20261011/previous/refine.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[5].argv[9],-o
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[5].argv[10],/workspaces/repository/.build/p-unsigned-multiply-20261011/previous/types.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[5].detail,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[6].arm,previous
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[6].stage,assembly-requirements
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[6].rc,1
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[6].argv.length,6
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[6].argv[0],opt-18
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[6].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/assembly.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[6].argv[2],"-passes=p-x86-require-lowered,verify"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[6].argv[3],/workspaces/repository/.build/p-unsigned-multiply-20261011/previous/types.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[6].argv[4],-o
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/p-unsigned-multiply-20261011/previous/assembly-requirements.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[6].detail,"error: unlowered x86 assembly: opcode=MUL32r; unsupported opcode (semantics or KOperation required): MUL32r in __const_udelay at line 4760
+"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[7].arm,candidate
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[7].stage,idioms
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[7].rc,0
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[7].argv.length,8
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[7].argv[0],opt-18
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[7].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/sections.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[7].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/clamp.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[7].argv[3],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/fences.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[7].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[7].argv[5],/workspaces/repository/.build/p-unsigned-multiply-20261011/original.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[7].argv[6],-o
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[7].argv[7],/workspaces/repository/.build/p-unsigned-multiply-20261011/candidate/idioms.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[7].detail,"user_pointer_clamps lowered=0
+hardware_full_fences lowered=0 decoded_templates=0 functions_scanned=1
+"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[8].arm,candidate
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[8].stage,assembly
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[8].rc,0
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[8].argv.length,7
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[8].argv[0],opt-18
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[8].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/kop-bindings.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[8].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/assembly.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[8].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[8].argv[4],/workspaces/repository/.build/p-unsigned-multiply-20261011/candidate/idioms.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[8].argv[5],-o
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[8].argv[6],/workspaces/repository/.build/p-unsigned-multiply-20261011/candidate/assembly.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[8].detail,"KOperation bindings: 163 matching image descriptors
+Per-CPU original symbols: 1 matching storage layouts
+Per-CPU typed selections: 0
+U_GS_LOCAL_ARITHMETIC sites=0
+U_LOCAL_BITS sites=0
+U_FRAME_ADDRESSES sites=0
+P_X86_LOWER changed=2 unmapped=0
+"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[9].arm,candidate
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[9].stage,optimize
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[9].rc,0
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[9].argv.length,10
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[9].argv[0],opt-18
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[9].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/memory.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[9].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/bounds.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[9].argv[3],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/cttz.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[9].argv[4],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/returns.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[9].argv[5],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/offsets.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[9].argv[6],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[9].argv[7],/workspaces/repository/.build/p-unsigned-multiply-20261011/candidate/assembly.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[9].argv[8],-o
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[9].argv[9],/workspaces/repository/.build/p-unsigned-multiply-20261011/candidate/optimize.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[9].detail,"MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[10].arm,candidate
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[10].stage,memory-lowering
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[10].rc,0
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[10].argv.length,6
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[10].argv[0],opt-18
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[10].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/assembly.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[10].argv[2],-passes=p-x86-memory-lower
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[10].argv[3],/workspaces/repository/.build/p-unsigned-multiply-20261011/candidate/optimize.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[10].argv[4],-o
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[10].argv[5],/workspaces/repository/.build/p-unsigned-multiply-20261011/candidate/memory-lowering.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[10].detail,"P_X86_MEMORY_LOWER changed=0
+"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[11].arm,candidate
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[11].stage,refine
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[11].rc,0
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[11].argv.length,13
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[11].argv[0],opt-18
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[11].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/induction.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[11].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/loop-counts.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[11].argv[3],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/scaled.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[11].argv[4],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/rounded.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[11].argv[5],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/identities.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[11].argv[6],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/roundtrips.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[11].argv[7],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/tables.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[11].argv[8],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/scalar-switches.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[11].argv[9],"-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[11].argv[10],/workspaces/repository/.build/p-unsigned-multiply-20261011/candidate/memory-lowering.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[11].argv[11],-o
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[11].argv[12],/workspaces/repository/.build/p-unsigned-multiply-20261011/candidate/refine.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[11].detail,"{""finite_global_reads"":0,""functions"":0,""integer_table_loads"":0,""pointer_table_loads"":0}
+"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[12].arm,candidate
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[12].stage,types
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[12].rc,0
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[12].argv.length,11
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[12].argv[0],opt-18
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[12].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/types.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[12].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/abi.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[12].argv[3],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/arg-packets.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[12].argv[4],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/subprograms.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[12].argv[5],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/fences.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[12].argv[6],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/tools/wide-integers.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[12].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[12].argv[8],/workspaces/repository/.build/p-unsigned-multiply-20261011/candidate/refine.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[12].argv[9],-o
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[12].argv[10],/workspaces/repository/.build/p-unsigned-multiply-20261011/candidate/types.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[12].detail,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[13].arm,candidate
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[13].stage,assembly-requirements
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[13].rc,0
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[13].argv.length,6
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[13].argv[0],opt-18
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[13].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/assembly.so
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[13].argv[2],"-passes=p-x86-require-lowered,verify"
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[13].argv[3],/workspaces/repository/.build/p-unsigned-multiply-20261011/candidate/types.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[13].argv[4],-o
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[13].argv[5],/workspaces/repository/.build/p-unsigned-multiply-20261011/candidate/assembly-requirements.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[13].detail,
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[14].arm,candidate
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[14].stage,codegen
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[14].rc,0
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[14].argv.length,7
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[14].argv[0],llc-18
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[14].argv[1],-mtriple=bpf
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[14].argv[2],-mcpu=v3
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[14].argv[3],-filetype=obj
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[14].argv[4],/workspaces/repository/.build/p-unsigned-multiply-20261011/candidate/assembly-requirements.bc
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[14].argv[5],-o
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[14].argv[6],/workspaces/repository/.build/p-unsigned-multiply-20261011/candidate/original.o
+p-unsigned-multiply-20261011/scoped/commands.json,0,json,[14].detail,
+p-unsigned-multiply-20261011/scoped/assembly-inputs.json.gz,0,json,original_elf_archive,results/p-asm-files-20261007.tar.gz
+p-unsigned-multiply-20261011/scoped/assembly-inputs.json.gz,0,json,elf_sha256,6fd788c7198253fb35302a571326f4990274b97eafbde2c6642ad769b7c7a0c4
+p-unsigned-multiply-20261011/scoped/assembly-inputs.json.gz,0,json,catalog_sha256,8ffad261e26048c9d2848ec08d4cd22938c25ef84f0870814152a6c8800b87da
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,source_key,dcdfbba6e0ef029ed48e704b7618d3e00ca152d718a35dcf087852235bd76e30
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,input.vmlinux.btf,f1a04c50800327f51d1561e35b6e0b0c2bf3bda99b15324f5c9020d8d17e3491
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,input.image.bzImage,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,input.linker.map,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.types.so,71f8d8548fd6844321eb85650ab62f6574fe4b8bd08faa52decf5551c2dc010c
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.memory.so,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.returns.so,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.kop-bindings.so,c93edf2ba98dac4e098673933dfd3d03e2d0d7bc1df6e1f5485b9822354af443
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.loader,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.linker,fead01f48d54a8de2e7ec37fb30258ccb603e0a6ff474e45f461cf47760584ce
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.asm-files.so,9e591616dd01198461e4c1ae95dde89f0cd71949278e099090bc34eef9247f36
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.field_authority_load.o,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.loop-counts.so,4b3f56f1209d7ab93dde09e48b35d285e0dd787455d29f3d7347609e8b699e22
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.bindings.so,63c9436e8259855c7cf277b92e5cf3f1a7952b542371cc77bf9f9322bfc3f1df
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.arg-packets.so,9c58a2a4f8f3eda01e95c2f535e2e429bff733f9bb9042ebed2f2e87cc485dff
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.subprograms.so,569abdc6d16e65c85db36e6031f57348ec85c23ae0933aafdfe50f3566ddc905
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.abi.so,a1c9fc61894d377dd7d8a0224fab76826e98882d224c920a4660e811c4c832e4
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.field_authority.o,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.units,990745765aeda4ea50ca04d49922ce75d254747dcf5bae607d82b7dc2ab93b02
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.driver,86614b5b57c77396749ddfb734a1c4f75fd7761ae82980bc81930eca1e71ff3a
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.assembly.so,14f924ec257f3b06a1314f3b10847204ba937a5f814cb7a8167debad44018a51
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.field-tool,98b7b2208aaee012cc90fd424f2e3aa76260d792c28901eb401ac81d868fb9ce
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,kernel_build,/workspaces/repository/.build/wk-typed-store-3fde97bea/image
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,git,f8da74f50a1715aa37422986fa012f94b5dc6014
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,measurement_protocol.verifier_log_level,2
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,measurement_protocol.section_layout,ordinary BPF sections
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,compiler_snapshot,null
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,stock_baseline,null
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages.length,7
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[0].length,3
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[0][0],idioms
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[0][1].length,3
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[0][1][0],sections
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[0][1][1],clamp
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[0][1][2],fences
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[1].length,3
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[1][0],assembly
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[1][1].length,2
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[1][1][0],kop-bindings
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[1][1][1],assembly
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[2].length,3
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[2][0],optimize
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[2][1].length,5
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[2][1][0],memory
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[2][1][1],bounds
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[2][1][2],cttz
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[2][1][3],returns
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[2][1][4],offsets
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[3].length,3
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[3][0],memory-lowering
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[3][1].length,1
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[3][1][0],assembly
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[3][2],p-x86-memory-lower
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[4].length,3
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[4][0],refine
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[4][1].length,8
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[4][1][0],induction
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[4][1][1],loop-counts
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[4][1][2],scaled
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[4][1][3],rounded
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[4][1][4],identities
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[4][1][5],roundtrips
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[4][1][6],tables
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[4][1][7],scalar-switches
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[5].length,3
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[5][0],types
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[5][1].length,6
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[5][1][0],types
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[5][1][1],abi
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[5][1][2],arg-packets
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[5][1][3],subprograms
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[5][1][4],fences
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[5][1][5],wide-integers
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[6].length,3
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[6][0],assembly-requirements
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[6][1].length,1
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[6][1][0],assembly
+p-unsigned-multiply-20261011/scoped/identity.json.gz,0,json,lowering_stages[6][2],"p-x86-require-lowered,verify"
+p-unsigned-multiply-20261011/scoped/previous/assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: opcode=MUL32r; unsupported opcode (semantics or KOperation required): MUL32r in __const_udelay at line 4760
+p-unsigned-multiply-20261011/scoped/previous/assembly-requirements.log.gz,1,field,opcode,MUL32r;
+p-unsigned-multiply-20261011/scoped/previous/types.log.gz,4,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-unsigned-multiply-20261011/scoped/previous/types.log.gz,4,json_log_field,call_parameters,0
+p-unsigned-multiply-20261011/scoped/previous/types.log.gz,4,json_log_field,container_relations,0
+p-unsigned-multiply-20261011/scoped/previous/types.log.gz,4,json_log_field,field_accesses,0
+p-unsigned-multiply-20261011/scoped/previous/types.log.gz,4,json_log_field,fixed_memory_equalities,0
+p-unsigned-multiply-20261011/scoped/previous/types.log.gz,4,json_log_field,forward_enums,0
+p-unsigned-multiply-20261011/scoped/previous/types.log.gz,4,json_log_field,global_storage_roots,0
+p-unsigned-multiply-20261011/scoped/previous/types.log.gz,4,json_log_field,import_prototypes,0
+p-unsigned-multiply-20261011/scoped/previous/types.log.gz,4,json_log_field,integer_pointer_values,0
+p-unsigned-multiply-20261011/scoped/previous/types.log.gz,4,json_log_field,koperation_pointer_results,0
+p-unsigned-multiply-20261011/scoped/previous/types.log.gz,4,json_log_field,loop_pointer_values,0
+p-unsigned-multiply-20261011/scoped/previous/types.log.gz,4,json_log_field,pointer_exchanges,0
+p-unsigned-multiply-20261011/scoped/previous/types.log.gz,4,json_log_field,pointer_values,0
+p-unsigned-multiply-20261011/scoped/previous/types.log.gz,4,json_log_field,prototypes,0
+p-unsigned-multiply-20261011/scoped/previous/types.log.gz,4,json_log_field,read_chain_loads,0
+p-unsigned-multiply-20261011/scoped/previous/types.log.gz,4,json_log_field,same_object_pointer_differences,0
+p-unsigned-multiply-20261011/scoped/previous/types.log.gz,4,json_log_field,typed_object_parameters,0
+p-unsigned-multiply-20261011/scoped/previous/types.log.gz,4,json_log_field,unused_pointer_operands,0
+p-unsigned-multiply-20261011/scoped/previous/types.log.gz,4,json_log_field,user_address_copies,0
+p-unsigned-multiply-20261011/scoped/candidate/types.log.gz,4,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-unsigned-multiply-20261011/scoped/candidate/types.log.gz,4,json_log_field,call_parameters,0
+p-unsigned-multiply-20261011/scoped/candidate/types.log.gz,4,json_log_field,container_relations,0
+p-unsigned-multiply-20261011/scoped/candidate/types.log.gz,4,json_log_field,field_accesses,0
+p-unsigned-multiply-20261011/scoped/candidate/types.log.gz,4,json_log_field,fixed_memory_equalities,0
+p-unsigned-multiply-20261011/scoped/candidate/types.log.gz,4,json_log_field,forward_enums,0
+p-unsigned-multiply-20261011/scoped/candidate/types.log.gz,4,json_log_field,global_storage_roots,0
+p-unsigned-multiply-20261011/scoped/candidate/types.log.gz,4,json_log_field,import_prototypes,0
+p-unsigned-multiply-20261011/scoped/candidate/types.log.gz,4,json_log_field,integer_pointer_values,0
+p-unsigned-multiply-20261011/scoped/candidate/types.log.gz,4,json_log_field,koperation_pointer_results,0
+p-unsigned-multiply-20261011/scoped/candidate/types.log.gz,4,json_log_field,loop_pointer_values,0
+p-unsigned-multiply-20261011/scoped/candidate/types.log.gz,4,json_log_field,pointer_exchanges,0
+p-unsigned-multiply-20261011/scoped/candidate/types.log.gz,4,json_log_field,pointer_values,0
+p-unsigned-multiply-20261011/scoped/candidate/types.log.gz,4,json_log_field,prototypes,0
+p-unsigned-multiply-20261011/scoped/candidate/types.log.gz,4,json_log_field,read_chain_loads,0
+p-unsigned-multiply-20261011/scoped/candidate/types.log.gz,4,json_log_field,same_object_pointer_differences,0
+p-unsigned-multiply-20261011/scoped/candidate/types.log.gz,4,json_log_field,typed_object_parameters,0
+p-unsigned-multiply-20261011/scoped/candidate/types.log.gz,4,json_log_field,unused_pointer_operands,0
+p-unsigned-multiply-20261011/scoped/candidate/types.log.gz,4,json_log_field,user_address_copies,0
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,.length,3
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[0].label,driver
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[0].argv.length,10
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[0].argv[0],clang-18
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[0].argv[1],-target
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[0].argv[2],x86_64-linux-gnu
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[0].argv[3],-O2
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[0].argv[4],-g
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[0].argv[5],-emit-llvm
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[0].argv[6],-c
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[0].argv[7],/workspaces/repository/experiments/p-inline-asm/unsigned_multiply_driver.c
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[0].argv[8],-o
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[0].argv[9],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/driver.bc
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[1].label,lift
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[1].argv.length,6
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[1].argv[0],opt-18
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/assembly.so
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[1].argv[2],"-passes=p-x86-lower,default<O2>,verify"
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[1].argv[3],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/driver.bc
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[1].argv[4],-o
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[1].argv[5],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/lifted.bc
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[2].label,codegen
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[2].argv.length,7
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[2].argv[0],llc-18
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[2].argv[1],-mtriple=bpf
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[2].argv[2],-mcpu=v3
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[2].argv[3],-filetype=obj
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/lifted.bc
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[2].argv[5],-o
+p-unsigned-multiply-20261011/initial-family/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/closure.o
+p-unsigned-multiply-20261011/initial-family/codegen.log,1,observation,text,error: couldn't allocate output register for constraint '{ax}' at line 2147499727
+p-unsigned-multiply-20261011/initial-family/codegen.log,2,observation,text,error: couldn't allocate output register for constraint '{ax}' at line 2147499244
+p-unsigned-multiply-20261011/initial-family/codegen.log,3,observation,text,error: couldn't allocate output register for constraint '{ax}' at line 2147498762
+p-unsigned-multiply-20261011/initial-family/codegen.log,4,observation,text,error: couldn't allocate output register for constraint '{ax}' at line 2147500204
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,.length,3
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[0].label,driver
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[0].argv.length,11
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[0].argv[0],clang-18
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[0].argv[1],-target
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[0].argv[2],x86_64-linux-gnu
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[0].argv[3],-O2
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[0].argv[4],-g
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[0].argv[5],-DLATE_MEMORY_DRIVER
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[0].argv[6],-emit-llvm
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[0].argv[7],-c
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[0].argv[8],/workspaces/repository/experiments/p-inline-asm/unsigned_multiply_driver.c
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[0].argv[9],-o
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[0].argv[10],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/driver.bc
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[1].label,lift
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[1].argv.length,6
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[1].argv[0],opt-18
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-unsigned-multiply-20261011/assembly.so
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[1].argv[2],"-passes=p-x86-lower,default<O2>,p-x86-memory-lower,verify"
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[1].argv[3],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/driver.bc
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[1].argv[4],-o
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[1].argv[5],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/lifted.bc
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[2].label,codegen
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[2].argv.length,7
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[2].argv[0],llc-18
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[2].argv[1],-mtriple=bpf
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[2].argv[2],-mcpu=v3
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[2].argv[3],-filetype=obj
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/lifted.bc
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[2].argv[5],-o
+p-unsigned-multiply-20261011/memory-gate-family/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/p-unsigned-multiply-family-20261011/closure.o
+p-unsigned-multiply-20261011/memory-gate-family/codegen.log,1,observation,text,error: couldn't allocate output register for constraint '{ax}' at line 2147499756
+p-unsigned-multiply-20261011/memory-gate-family/codegen.log,2,observation,text,error: couldn't allocate output register for constraint '{ax}' at line 2147499273
+p-unsigned-multiply-20261011/memory-gate-family/codegen.log,3,observation,text,error: couldn't allocate output register for constraint '{ax}' at line 2147498791
+p-unsigned-multiply-20261011/memory-gate-family/codegen.log,4,observation,text,error: couldn't allocate output register for constraint '{ax}' at line 2147500233
+p-unsigned-multiply-20261011:artifact-counts,0,json,regular_files,70
+p-unsigned-multiply-20261011:artifact-counts,0,json,member_bytes,773489
+p-unsigned-multiply-20261011:artifact-counts,0,json,extensions..gz,22
+p-unsigned-multiply-20261011:artifact-counts,0,json,extensions..bc,9
+p-unsigned-multiply-20261011:artifact-counts,0,json,extensions..log,29
+p-unsigned-multiply-20261011:artifact-counts,0,json,extensions..json,6
+p-unsigned-multiply-20261011:artifact-counts,0,json,extensions..o,3
+p-unsigned-multiply-20261011:artifact-counts,0,json,extensions..py,1
+p-unsigned-multiply-20261011:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,3

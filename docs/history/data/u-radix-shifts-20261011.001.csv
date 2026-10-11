@@ -1,0 +1,197 @@
+member,line_in_preview,record,key,value
+u-radix-shifts-20261011/sqrt-load-command.json.gz,0,json,argv.length,16
+u-radix-shifts-20261011/sqrt-load-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-radix-shifts-20261011/sqrt-load-command.json.gz,0,json,argv[1],-enable-kvm
+u-radix-shifts-20261011/sqrt-load-command.json.gz,0,json,argv[2],-cpu
+u-radix-shifts-20261011/sqrt-load-command.json.gz,0,json,argv[3],host
+u-radix-shifts-20261011/sqrt-load-command.json.gz,0,json,argv[4],-smp
+u-radix-shifts-20261011/sqrt-load-command.json.gz,0,json,argv[5],4
+u-radix-shifts-20261011/sqrt-load-command.json.gz,0,json,argv[6],-m
+u-radix-shifts-20261011/sqrt-load-command.json.gz,0,json,argv[7],1024
+u-radix-shifts-20261011/sqrt-load-command.json.gz,0,json,argv[8],-kernel
+u-radix-shifts-20261011/sqrt-load-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+u-radix-shifts-20261011/sqrt-load-command.json.gz,0,json,argv[10],-initrd
+u-radix-shifts-20261011/sqrt-load-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-radix-shifts/sqrt-load-initramfs.gz
+u-radix-shifts-20261011/sqrt-load-command.json.gz,0,json,argv[12],-append
+u-radix-shifts-20261011/sqrt-load-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-radix-shifts-20261011/sqrt-load-command.json.gz,0,json,argv[14],-nographic
+u-radix-shifts-20261011/sqrt-load-command.json.gz,0,json,argv[15],-no-reboot
+u-radix-shifts-20261011/sqrt-load-command.json.gz,0,json,image_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+u-radix-shifts-20261011/native-native-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-shared"", ""-fPIC"", ""-Wno-override-module"", "".build/u-radix-shifts/units/15426.bc"", "".build/u-radix-shifts/host-wrap.c"", ""-o"", "".build/u-radix-shifts/native.so""], ""rc"": 0}"
+u-radix-shifts-20261011/native-native-build.log.gz,1,json_log_field,rc,0
+u-radix-shifts-20261011/completion.json.gz,0,json,original_own_gain,1
+u-radix-shifts-20261011/completion.json.gz,0,json,containing_WK,pending
+u-radix-shifts-20261011/completion.json.gz,0,json,differential_matches,4446
+u-radix-shifts-20261011/completion.json.gz,0,json,host_generic_comparisons,6095
+u-radix-shifts-20261011/completion.json.gz,0,json,counter_extension_landed,false
+u-radix-shifts-20261011/completion.json.gz,0,json,annotations_added,0
+u-radix-shifts-20261011/completion.json.gz,0,json,annotations_total,1
+u-radix-shifts-20261011/completion.json.gz,0,json,final_object_sha256,b52d6626e9a0c2485be1c6964344b52403ef6b3a304cbff868c49dc92f007e3d
+u-radix-shifts-20261011/rule.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+u-radix-shifts-20261011/rule.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+u-radix-shifts-20261011/rule.log.gz,5,observation,text,libbpf: failed to load object '/rule.o'
+u-radix-shifts-20261011/base-native-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-shared"", ""-fPIC"", ""-Wno-override-module"", "".build/u-radix-shifts/base/types.bc"", "".build/u-radix-shifts/host-wrap.c"", ""-o"", "".build/u-radix-shifts/base.so""], ""rc"": 0}"
+u-radix-shifts-20261011/base-native-build.log.gz,1,json_log_field,rc,0
+u-radix-shifts-20261011/integrated-missing-cu.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-radix-shifts/products/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-radix-shifts/products/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-radix-shifts/products/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-radix-shifts/products/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-radix-shifts/products/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-radix-shifts/products/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-radix-shifts/products/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-radix-shifts/products/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/.build/u-radix-shifts/integrated/memory-lowering.bc"", ""-o"", ""/workspaces/repository/.build/u-radix-shifts/integrated/refine.bc""], ""rc"": -6}"
+u-radix-shifts-20261011/integrated-missing-cu.log.gz,1,json_log_field,rc,-6
+u-radix-shifts-20261011/integrated-missing-cu.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-radix-shifts/products/induction.so"","
+u-radix-shifts-20261011/integrated-missing-cu.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-radix-shifts/products/loop-counts.so"","
+u-radix-shifts-20261011/integrated-missing-cu.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-radix-shifts/products/scaled.so"","
+u-radix-shifts-20261011/integrated-missing-cu.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-radix-shifts/products/rounded.so"","
+u-radix-shifts-20261011/integrated-missing-cu.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-radix-shifts/products/identities.so"","
+u-radix-shifts-20261011/integrated-missing-cu.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-radix-shifts/products/roundtrips.so"","
+u-radix-shifts-20261011/integrated-missing-cu.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-radix-shifts/products/tables.so"","
+u-radix-shifts-20261011/integrated-missing-cu.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-radix-shifts/products/scalar-switches.so"","
+u-radix-shifts-20261011/integrated-missing-cu.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+u-radix-shifts-20261011/integrated-missing-cu.log.gz,5,observation,text,"LLVM ERROR: Broken module found, compilation aborted!"
+u-radix-shifts-20261011/integrated-missing-cu.log.gz,8,observation,text,"0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/u-radix-shifts/products/induction.so -load-pass-plugin=/workspaces/repository/.build/u-radix-shifts/products/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/u-radix-shifts/products/scaled.so -load-pass-plugin=/workspaces/repository/.build/u-radix-shifts/products/rounded.so -load-pass-plugin=/workspaces/repository/.build/u-radix-shifts/products/identities.so -load-pass-plugin=/workspaces/repository/.build/u-radix-shifts/products/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/u-radix-shifts/products/tables.so -load-pass-plugin=/workspaces/repository/.build/u-radix-shifts/products/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify /workspaces/repository/.build/u-radix-shifts/integrated/memory-lowering.bc -o /workspaces/repository/.build/u-radix-shifts/integrated/refine.bc"
+u-radix-shifts-20261011/integrated-missing-cu.log.gz,8,field,load-pass-plugin,/workspaces/repository/.build/u-radix-shifts/products/induction.so
+u-radix-shifts-20261011/integrated-missing-cu.log.gz,8,field,load-pass-plugin,/workspaces/repository/.build/u-radix-shifts/products/loop-counts.so
+u-radix-shifts-20261011/integrated-missing-cu.log.gz,8,field,load-pass-plugin,/workspaces/repository/.build/u-radix-shifts/products/scaled.so
+u-radix-shifts-20261011/integrated-missing-cu.log.gz,8,field,load-pass-plugin,/workspaces/repository/.build/u-radix-shifts/products/rounded.so
+u-radix-shifts-20261011/integrated-missing-cu.log.gz,8,field,load-pass-plugin,/workspaces/repository/.build/u-radix-shifts/products/identities.so
+u-radix-shifts-20261011/integrated-missing-cu.log.gz,8,field,load-pass-plugin,/workspaces/repository/.build/u-radix-shifts/products/roundtrips.so
+u-radix-shifts-20261011/integrated-missing-cu.log.gz,8,field,load-pass-plugin,/workspaces/repository/.build/u-radix-shifts/products/tables.so
+u-radix-shifts-20261011/integrated-missing-cu.log.gz,8,field,load-pass-plugin,/workspaces/repository/.build/u-radix-shifts/products/scalar-switches.so
+u-radix-shifts-20261011/integrated-missing-cu.log.gz,8,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"
+u-radix-shifts-20261011/final-host-test-complete.log.gz,3,observation,text,Ran 1 test in 10.341s
+u-radix-shifts-20261011/final-host-test-complete.log.gz,5,observation,text,OK
+u-radix-shifts-20261011/final-plugin-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-shared"", ""-fPIC"", ""/workspaces/repository/tools/componentizer/idioms/constant_loop_counts.cpp"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-o"", ""/workspaces/repository/.build/u-radix-shifts/loop-counts.so""], ""rc"": 0}"
+u-radix-shifts-20261011/final-plugin-build.log.gz,1,json_log_field,rc,0
+u-radix-shifts-20261011/final-plugin-build.log.gz,1,field,std,"c++17"","
+u-radix-shifts-20261011/final-plugin-build.log.gz,1,field,std,"c++17"","
+u-radix-shifts-20261011/outline.json.gz,0,json,rc,0
+u-radix-shifts-20261011/outline.json.gz,0,json,errno,22
+u-radix-shifts-20261011/outline.json.gz,0,json,stage,load
+u-radix-shifts-20261011/outline.json.gz,0,json,load_instructions,75
+u-radix-shifts-20261011/outline.json.gz,0,json,global_functions,3
+u-radix-shifts-20261011/rule.json.gz,0,json,rc,-28
+u-radix-shifts-20261011/rule.json.gz,0,json,errno,28
+u-radix-shifts-20261011/rule.json.gz,0,json,stage,load
+u-radix-shifts-20261011/rule.json.gz,0,json,load_instructions,79
+u-radix-shifts-20261011/rule.json.gz,0,json,global_functions,0
+u-radix-shifts-20261011/sqrt-outline-load-command.json.gz,0,json,argv.length,16
+u-radix-shifts-20261011/sqrt-outline-load-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-radix-shifts-20261011/sqrt-outline-load-command.json.gz,0,json,argv[1],-enable-kvm
+u-radix-shifts-20261011/sqrt-outline-load-command.json.gz,0,json,argv[2],-cpu
+u-radix-shifts-20261011/sqrt-outline-load-command.json.gz,0,json,argv[3],host
+u-radix-shifts-20261011/sqrt-outline-load-command.json.gz,0,json,argv[4],-smp
+u-radix-shifts-20261011/sqrt-outline-load-command.json.gz,0,json,argv[5],4
+u-radix-shifts-20261011/sqrt-outline-load-command.json.gz,0,json,argv[6],-m
+u-radix-shifts-20261011/sqrt-outline-load-command.json.gz,0,json,argv[7],1024
+u-radix-shifts-20261011/sqrt-outline-load-command.json.gz,0,json,argv[8],-kernel
+u-radix-shifts-20261011/sqrt-outline-load-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+u-radix-shifts-20261011/sqrt-outline-load-command.json.gz,0,json,argv[10],-initrd
+u-radix-shifts-20261011/sqrt-outline-load-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-radix-shifts/sqrt-outline-load-initramfs.gz
+u-radix-shifts-20261011/sqrt-outline-load-command.json.gz,0,json,argv[12],-append
+u-radix-shifts-20261011/sqrt-outline-load-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-radix-shifts-20261011/sqrt-outline-load-command.json.gz,0,json,argv[14],-nographic
+u-radix-shifts-20261011/sqrt-outline-load-command.json.gz,0,json,argv[15],-no-reboot
+u-radix-shifts-20261011/sqrt-outline-load-command.json.gz,0,json,image_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+u-radix-shifts-20261011/host-native.json.gz,0,json,cases,4446
+u-radix-shifts-20261011/host-native.json.gz,0,json,arms,5
+u-radix-shifts-20261011/host-native.json.gz,0,json,pairs,17784
+u-radix-shifts-20261011/host-native.json.gz,0,json,matched,true
+u-radix-shifts-20261011/host-native.json.gz,0,json,native,diagnostic only; host original canonical IR
+u-radix-shifts-20261011/host-native.json.gz,0,json,inputs.length,4446
+u-radix-shifts-20261011/both-native-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-shared"", ""-fPIC"", ""-Wno-override-module"", "".build/u-radix-shifts/both/types.bc"", "".build/u-radix-shifts/host-wrap.c"", ""-o"", "".build/u-radix-shifts/both.so""], ""rc"": 0}"
+u-radix-shifts-20261011/both-native-build.log.gz,1,json_log_field,rc,0
+u-radix-shifts-20261011/final-llc.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-radix-shifts/final/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-radix-shifts/final/driver.o""], ""rc"": 0}"
+u-radix-shifts-20261011/final-llc.log.gz,1,json_log_field,rc,0
+u-radix-shifts-20261011/final-llc.log.gz,1,field,mtriple,"bpf"","
+u-radix-shifts-20261011/final-llc.log.gz,1,field,mcpu,"v3"","
+u-radix-shifts-20261011/final-llc.log.gz,1,field,filetype,"obj"","
+u-radix-shifts-20261011/rule-native-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-shared"", ""-fPIC"", ""-Wno-override-module"", "".build/u-radix-shifts/rule/types.bc"", "".build/u-radix-shifts/host-wrap.c"", ""-o"", "".build/u-radix-shifts/rule.so""], ""rc"": 0}"
+u-radix-shifts-20261011/rule-native-build.log.gz,1,json_log_field,rc,0
+u-radix-shifts-20261011/final-object-identity.json.gz,0,json,integrated_executed_driver_sha256,b52d6626e9a0c2485be1c6964344b52403ef6b3a304cbff868c49dc92f007e3d
+u-radix-shifts-20261011/final-object-identity.json.gz,0,json,final_driver_sha256,b52d6626e9a0c2485be1c6964344b52403ef6b3a304cbff868c49dc92f007e3d
+u-radix-shifts-20261011/final-object-identity.json.gz,0,json,same,true
+u-radix-shifts-20261011/sqrt-execute-bpf-normalized-command.json.gz,0,json,argv.length,16
+u-radix-shifts-20261011/sqrt-execute-bpf-normalized-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-radix-shifts-20261011/sqrt-execute-bpf-normalized-command.json.gz,0,json,argv[1],-enable-kvm
+u-radix-shifts-20261011/sqrt-execute-bpf-normalized-command.json.gz,0,json,argv[2],-cpu
+u-radix-shifts-20261011/sqrt-execute-bpf-normalized-command.json.gz,0,json,argv[3],host
+u-radix-shifts-20261011/sqrt-execute-bpf-normalized-command.json.gz,0,json,argv[4],-smp
+u-radix-shifts-20261011/sqrt-execute-bpf-normalized-command.json.gz,0,json,argv[5],4
+u-radix-shifts-20261011/sqrt-execute-bpf-normalized-command.json.gz,0,json,argv[6],-m
+u-radix-shifts-20261011/sqrt-execute-bpf-normalized-command.json.gz,0,json,argv[7],1024
+u-radix-shifts-20261011/sqrt-execute-bpf-normalized-command.json.gz,0,json,argv[8],-kernel
+u-radix-shifts-20261011/sqrt-execute-bpf-normalized-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+u-radix-shifts-20261011/sqrt-execute-bpf-normalized-command.json.gz,0,json,argv[10],-initrd
+u-radix-shifts-20261011/sqrt-execute-bpf-normalized-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-radix-shifts/sqrt-execute-bpf-normalized-initramfs.gz
+u-radix-shifts-20261011/sqrt-execute-bpf-normalized-command.json.gz,0,json,argv[12],-append
+u-radix-shifts-20261011/sqrt-execute-bpf-normalized-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-radix-shifts-20261011/sqrt-execute-bpf-normalized-command.json.gz,0,json,argv[14],-nographic
+u-radix-shifts-20261011/sqrt-execute-bpf-normalized-command.json.gz,0,json,argv[15],-no-reboot
+u-radix-shifts-20261011/sqrt-execute-bpf-normalized-command.json.gz,0,json,image_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+u-radix-shifts-20261011/base.json.gz,0,json,rc,-28
+u-radix-shifts-20261011/base.json.gz,0,json,errno,28
+u-radix-shifts-20261011/base.json.gz,0,json,stage,load
+u-radix-shifts-20261011/base.json.gz,0,json,load_instructions,70
+u-radix-shifts-20261011/base.json.gz,0,json,global_functions,0
+u-radix-shifts-20261011/sqrt-execute-bpf-command.json.gz,0,json,argv.length,16
+u-radix-shifts-20261011/sqrt-execute-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-radix-shifts-20261011/sqrt-execute-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-radix-shifts-20261011/sqrt-execute-bpf-command.json.gz,0,json,argv[2],-cpu
+u-radix-shifts-20261011/sqrt-execute-bpf-command.json.gz,0,json,argv[3],host
+u-radix-shifts-20261011/sqrt-execute-bpf-command.json.gz,0,json,argv[4],-smp
+u-radix-shifts-20261011/sqrt-execute-bpf-command.json.gz,0,json,argv[5],4
+u-radix-shifts-20261011/sqrt-execute-bpf-command.json.gz,0,json,argv[6],-m
+u-radix-shifts-20261011/sqrt-execute-bpf-command.json.gz,0,json,argv[7],1024
+u-radix-shifts-20261011/sqrt-execute-bpf-command.json.gz,0,json,argv[8],-kernel
+u-radix-shifts-20261011/sqrt-execute-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+u-radix-shifts-20261011/sqrt-execute-bpf-command.json.gz,0,json,argv[10],-initrd
+u-radix-shifts-20261011/sqrt-execute-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-radix-shifts/sqrt-execute-bpf-initramfs.gz
+u-radix-shifts-20261011/sqrt-execute-bpf-command.json.gz,0,json,argv[12],-append
+u-radix-shifts-20261011/sqrt-execute-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-radix-shifts-20261011/sqrt-execute-bpf-command.json.gz,0,json,argv[14],-nographic
+u-radix-shifts-20261011/sqrt-execute-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-radix-shifts-20261011/sqrt-execute-bpf-command.json.gz,0,json,image_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+u-radix-shifts-20261011/base.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+u-radix-shifts-20261011/base.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+u-radix-shifts-20261011/base.log.gz,5,observation,text,libbpf: failed to load object '/base.o'
+u-radix-shifts-20261011/both.json.gz,0,json,rc,0
+u-radix-shifts-20261011/both.json.gz,0,json,errno,22
+u-radix-shifts-20261011/both.json.gz,0,json,stage,load
+u-radix-shifts-20261011/both.json.gz,0,json,load_instructions,84
+u-radix-shifts-20261011/both.json.gz,0,json,global_functions,3
+u-radix-shifts-20261011/sqrt-execute-native-command.json.gz,0,json,argv.length,16
+u-radix-shifts-20261011/sqrt-execute-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-radix-shifts-20261011/sqrt-execute-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-radix-shifts-20261011/sqrt-execute-native-command.json.gz,0,json,argv[2],-cpu
+u-radix-shifts-20261011/sqrt-execute-native-command.json.gz,0,json,argv[3],host
+u-radix-shifts-20261011/sqrt-execute-native-command.json.gz,0,json,argv[4],-smp
+u-radix-shifts-20261011/sqrt-execute-native-command.json.gz,0,json,argv[5],4
+u-radix-shifts-20261011/sqrt-execute-native-command.json.gz,0,json,argv[6],-m
+u-radix-shifts-20261011/sqrt-execute-native-command.json.gz,0,json,argv[7],1024
+u-radix-shifts-20261011/sqrt-execute-native-command.json.gz,0,json,argv[8],-kernel
+u-radix-shifts-20261011/sqrt-execute-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-radix-shifts-20261011/sqrt-execute-native-command.json.gz,0,json,argv[10],-initrd
+u-radix-shifts-20261011/sqrt-execute-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-radix-shifts/sqrt-execute-native-initramfs.gz
+u-radix-shifts-20261011/sqrt-execute-native-command.json.gz,0,json,argv[12],-append
+u-radix-shifts-20261011/sqrt-execute-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-radix-shifts-20261011/sqrt-execute-native-command.json.gz,0,json,argv[14],-nographic
+u-radix-shifts-20261011/sqrt-execute-native-command.json.gz,0,json,argv[15],-no-reboot
+u-radix-shifts-20261011/sqrt-execute-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-radix-shifts-20261011/outline-native-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-shared"", ""-fPIC"", ""-Wno-override-module"", "".build/u-radix-shifts/outline/types.bc"", "".build/u-radix-shifts/host-wrap.c"", ""-o"", "".build/u-radix-shifts/outline.so""], ""rc"": 0}"
+u-radix-shifts-20261011/outline-native-build.log.gz,1,json_log_field,rc,0
+u-radix-shifts-20261011/final-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-radix-shifts/products/driver"", ""--input"", ""/workspaces/repository/.build/u-radix-shifts/final/types.bc"", ""--entry"", ""int_sqrt"", ""--btf"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-radix-shifts/final/driver.bc""], ""rc"": 0}"
+u-radix-shifts-20261011/final-driver.log.gz,1,json_log_field,rc,0
+u-radix-shifts-20261011/execution/bpf/integrated.json.gz,0,json,rc,0
+u-radix-shifts-20261011/execution/bpf/integrated.json.gz,0,json,errno,22
+u-radix-shifts-20261011/execution/bpf/integrated.json.gz,0,json,stage,load
+u-radix-shifts-20261011/execution/bpf/integrated.json.gz,0,json,load_instructions,75
+u-radix-shifts-20261011/execution/bpf/integrated.json.gz,0,json,global_functions,3
+u-radix-shifts-20261011/execution/bpf-before-normalization/integrated.json.gz,0,json,rc,0
+u-radix-shifts-20261011/execution/bpf-before-normalization/integrated.json.gz,0,json,errno,22
+u-radix-shifts-20261011/execution/bpf-before-normalization/integrated.json.gz,0,json,stage,load
+u-radix-shifts-20261011/execution/bpf-before-normalization/integrated.json.gz,0,json,load_instructions,75
+u-radix-shifts-20261011/execution/bpf-before-normalization/integrated.json.gz,0,json,global_functions,3
+u-radix-shifts-20261011/execution/bpf-before-normalization/execute.log.gz,3,observation,text,libbpf: BTF loading error: -EINVAL
+u-radix-shifts-20261011/execution/bpf-before-normalization/execute.log.gz,4,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+u-radix-shifts-20261011/execution/bpf-before-normalization/execute.log.gz,5,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -E2BIG
+u-radix-shifts-20261011/execution/bpf-before-normalization/execute.log.gz,6,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -E2BIG
+u-radix-shifts-20261011/execution/bpf-before-normalization/execute.log.gz,7,observation,text,libbpf: failed to load object '/source.o'
+u-radix-shifts-20261011:artifact-counts,0,json,regular_files,137
+u-radix-shifts-20261011:artifact-counts,0,json,member_bytes,3677784
+u-radix-shifts-20261011:artifact-counts,0,json,extensions..gz,137
