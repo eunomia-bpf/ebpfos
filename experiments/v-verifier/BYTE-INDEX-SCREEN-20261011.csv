@@ -1,0 +1,137 @@
+kind,wk_run,wk_id,function,metric,value,scope
+probe,020934,1390,setup_xstate_cache,byte_addresses,8,host-only post-lowering diagnostic
+probe,020934,1390,setup_xstate_cache,normalized_addresses,1,host-only post-lowering diagnostic
+probe,020934,1390,setup_xstate_cache,instruction_bytes,2216,host-only post-lowering diagnostic
+probe,020934,1390,setup_xstate_cache,instruction_slots,277,host-only post-lowering diagnostic
+probe,020934,1390,setup_xstate_cache,instruction_sha256,bf0f61318043bad70e3cfe26d7180da632b3adc8efd3c20d69918eae9f9f5b8a,host-only post-lowering diagnostic
+probe,020934,1390,setup_xstate_cache,instruction_bytes_equal,True,host-only post-lowering diagnostic
+probe,020934,1390,setup_xstate_cache,relocation_bytes_equal,True,host-only post-lowering diagnostic
+probe,020934,1390,setup_xstate_cache,relocation_bytes,400,host-only post-lowering diagnostic
+probe,020934,1390,setup_xstate_cache,kvm_runs,0,host-only post-lowering diagnostic
+probe,020934,1390,setup_xstate_cache,new_admissions,0,host-only post-lowering diagnostic
+probe,020934,1390,setup_xstate_cache,product_rule,withheld,host-only post-lowering diagnostic
+saved_verdict,002309,1390,setup_xstate_cache,own_body_verdict,not_checked,saved WK; no new load
+saved_verdict,002309,1390,setup_xstate_cache,wk_verifier_class,load_entry,saved WK; no new load
+saved_verdict,002309,1390,setup_xstate_cache,wk_verifier_message,"invalid access to map value, value_size=240 off=240 size=4",saved WK; no new load
+initial_diagnostic,020934,1390,setup_xstate_cache,empty_text_bytes,0,discarded comparison; defining section is .init.text
+saved_prototype_failure,002309,1192,text_poke_memcpy,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,1194,text_poke_memset,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,1409,__copy_xstate_to_uabi_buf,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,1410,copy_xstate_to_uabi_buf,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,2585,clflush_cache_range,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,2587,arch_invalidate_pmem,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,2778,sighand_ctor,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,6199,stack_trace_consume_entry,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,7021,__g_next,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,8528,copy_map_value,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,8529,check_and_init_map_value,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,8912,bpf_refcount_acquire,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,8913,bpf_refcount_acquire_impl,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,9023,bpf_dynptr_init,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,9350,pcpu_freelist_populate,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,9359,bpf_lru_populate,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,9436,bpf_prog_update_insn_ptrs,diagnostic,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,9477,task_storage_ptr,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,9824,bpf_mem_alloc_set_dtor,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,9852,apply_range_clear_cb,diagnostic,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,9921,bpf_struct_ops_get,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,10405,static_call_site_swap,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,10780,uprobe_copy_from_page,diagnostic,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,11470,shmem_init_inode,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,11581,vmstat_show,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,12242,anon_vma_ctor,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,12710,__kmem_obj_info,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,13000,exact_lock,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,13359,path_check_mount,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,13397,find_submount,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,13545,init_once,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,13948,memory_read_from_buffer,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,14515,init_once.15498,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15048,init_once.16116,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15133,prandom_bytes_state,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15242,import_ubuf,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15293,__kfifo_out_r,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15294,kfifo_out_copy_r,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15295,__kfifo_out_peek_r,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15296,__kfifo_out_peek,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15299,__kfifo_out,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15302,__kfifo_init,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15404,memcpy_and_pad,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15509,iowrite8_rep,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15510,iowrite8,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15511,iowrite32be,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15512,iowrite32_rep,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15513,iowrite32,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15514,iowrite16be,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15515,iowrite16_rep,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15516,iowrite16,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15517,ioread8_rep,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15518,ioread8,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15519,ioread32be,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15520,ioread32_rep,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15521,ioread32,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15522,ioread16be,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15523,ioread16_rep,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15524,ioread16,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15527,__iowrite64be_lo_hi,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15528,__iowrite64be_hi_lo,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15529,__iowrite64_lo_hi,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15530,__iowrite64_hi_lo,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15531,__ioread64be_lo_hi,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15532,__ioread64be_hi_lo,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15533,__ioread64_lo_hi,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15534,__ioread64_hi_lo,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15535,__iowrite64_copy,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15536,__ioread32_copy,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15556,xxh64_update,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15587,zstd_init_dstream,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15588,zstd_init_dctx,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15594,zstd_find_frame_compressed_size,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15606,HUF_decompress1X2_usingDTable_internal,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15607,HUF_decompress1X2_usingDTable_internal_bmi2,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15611,HUF_decompress1X1_usingDTable_internal,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15612,HUF_decompress1X1_usingDTable_internal_bmi2,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15613,HUF_decompress1X_usingDTable,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15616,HUF_decompress4X1_usingDTable_internal,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15617,HUF_decompress4X1_usingDTable_internal_bmi2,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15618,BIT_initDStream,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15619,HUF_decompress4X1_usingDTable_internal_fast,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15620,HUF_DecompressFastArgs_init,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15621,HUF_decompress4X2_usingDTable_internal_bmi2,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15651,ZSTD_readSkippableFrame,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15652,ZSTD_findDecompressedSize,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15653,ZSTD_findFrameSizeInfo,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15654,ZSTD_findFrameCompressedSize,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15656,ZSTD_decompressBound,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15657,ZSTD_decompressionMargin,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15658,ZSTD_insertBlock,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15709,ZSTD_buildFSETable,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15710,ZSTD_buildFSETable_body_bmi2,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15724,ZSTD_checkContinuity,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15739,FSE_buildDTable_wksp,diagnostic,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15740,FSE_buildDTable_internal,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15744,BIT_initDStream.16695,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15843,memset_io,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15844,memcpy_toio,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,15845,memcpy_fromio,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,16147,get_acpi_device,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,16420,stop_on_next,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,16563,acpi_ev_get_gpe_device,diagnostic,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,16963,acpi_rs_move_data,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,17597,pnpacpi_type_resources,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,18056,vc_uniscr_copy_line,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,19661,mc146818_get_time_callback,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,20284,acpi_pmtmr_register_suspend_resume_callback,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,20437,freader_init_from_file,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,20497,swap_ex,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,20720,radix_tree_node_ctor,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,20756,__siphash_unaligned,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,20757,__hsiphash_unaligned,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,20829,default_pointer,diagnostic,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,20916,ip_compute_csum,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,20917,csum_partial,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,20918,csum_partial_copy_nocheck,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,20962,insn_init,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,20974,insn_decode,diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,20977,arch_wb_cache_pmem,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
+saved_prototype_failure,002309,20978,__memcpy_flushcache,diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,saved WK; no new memory contract
