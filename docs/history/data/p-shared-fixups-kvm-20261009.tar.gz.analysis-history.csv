@@ -1,0 +1,33 @@
+member,coordinate,record,key,value
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,1,prior_analysis,text,# p-shared-fixups-kvm-20261009.tar.gz
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,2,prior_analysis,text,
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,3,prior_analysis,text,"Recorded 2026-10-10 from `results/p-shared-fixups-kvm-20261009.tar.gz`. Run date 2026-10-09 (name); lane P; stored allocation 102,400 bytes."
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,4,prior_analysis,text,
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,5,prior_analysis,text,"No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p shared fixups kvm 20261009. The commands, tables and diagnostics below define the recoverable scope."
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,6,prior_analysis,text,
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,7,prior_analysis,text,No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,8,prior_analysis,text,
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,9,prior_analysis,text,"Observed results (source statements, including failed attempts):"
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,10,prior_analysis,text,
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,11,prior_analysis,text,- `p-shared-fixups-kvm-20261009/assembly-report.json`: functions[0].abi_failure=
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,12,prior_analysis,text,- `p-shared-fixups-kvm-20261009/assembly-report.json`: functions[0].decode_failure=
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,13,prior_analysis,text,- `p-shared-fixups-kvm-20261009/admission-verifier.log`: processed 5859 insns (limit 1000000) max_states_per_insn 20 total_states 164 peak_states 56 mark_read 0
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,14,prior_analysis,text,- `p-shared-fixups-kvm-20261009.tar.gz:artifact-counts`: regular_files=23
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,15,prior_analysis,text,- `p-shared-fixups-kvm-20261009.tar.gz:artifact-counts`: member_bytes=295636
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,16,prior_analysis,text,- `p-shared-fixups-kvm-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=1
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,17,prior_analysis,text,
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,18,prior_analysis,text,The extract contains 261 observation/field/table rows from 4 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,19,prior_analysis,text,
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,20,prior_analysis,text,"Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence."
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,21,prior_analysis,text,
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,22,prior_analysis,text,"Inspection listed 23 regular files and read 20 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs."
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,23,prior_analysis,text,
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,24,prior_analysis,text,Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,25,prior_analysis,text,
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,26,prior_analysis,text,"Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied."
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,27,prior_analysis,text,
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,28,prior_analysis,text,Reader inspection version: 9.
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,29,prior_analysis,text,
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,30,prior_analysis,text,"This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here."
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,31,prior_analysis,text,
+docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md,32,prior_analysis,text,CSV extracts: [p-shared-fixups-kvm-20261009.tar.gz.001.csv](p-shared-fixups-kvm-20261009.tar.gz.001.csv).
