@@ -61,6 +61,14 @@ the typed body. Correct source offsets alone cannot repair that missing
 obligation. No new execution, annotation or pointer contract is introduced;
 the regression remains open under the approved model and pointer-work hold.
 
+The same regression's writer-table readback finds a real NULL assignment to
+`perf_event.pmu` in `perf_try_init_event`'s error path (source line 13118).
+U's archived accounting records two writes, one NULL and one maybe-NULL,
+with `effective_nullable=1`. This defeats a blanket field annotation;
+correct recovery must distinguish a checked use phase from initialization
+failure. The existing regression report/CSV cite the saved writer tables;
+this is host evidence, with no new compiler rule or guest execution.
+
 At fixed source `a554703c`, the 2026-10-10
 [list/tree phase record](../history/data/proto-list-tree-writer-phases-20261010.md)
 adds a native KVM counterexample to a blanket field invariant. A single-vCPU,

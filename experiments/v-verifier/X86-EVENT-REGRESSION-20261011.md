@@ -18,6 +18,15 @@ not establish that evidence. No product rule, field annotation, pointer/write
 contract or per-CPU code changed. New rules are deferred while this regression
 is unresolved; the earlier `bad_inode_rename2` repair is pushed and awaits WK.
 
+U's saved all-writer table records two `perf_event.pmu` writes: one NULL and
+one maybe-NULL, both in `perf_try_init_event`; its effective fact is nullable.
+The source resets `event->pmu` to NULL on the initialization error path
+(`kernel/kernel/events/core.c:13118`). A blanket field annotation would
+contradict that writer; recovery needs a checked phase fact. This readback
+uses `results/u-nullable-store-20261010.tar.gz`'s `image-nullability.tsv` and
+`image-pointer-authority.tsv`, already covered by U's
+[analysis/CSV](../u-imports/pointer-field-facts-20261010.md); no new run.
+
 Evidence: `results/wk-early-ready-20261011T0326/` (prior verifier/verdict,
 `kvm/0.tar.gz`, selected per-function table), and WK `020934`'s
 `units/210.bc.gz`. These are existing WK results, already published with its

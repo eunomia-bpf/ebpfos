@@ -27,3 +27,12 @@ lowering_diagnosis,source_capabilities_offset,92,V,results/wk-20261011T020934Z/u
 lowering_diagnosis,prior_interface,scalar-address readers,V,results/wk-early-ready-20261011T0326/is_x86_event-prior.verifier.gz
 lowering_diagnosis,current_reload_type,untrusted_ptr_or_null_pmu,V,results/wk-early-ready-20261011T0326/kvm/0.tar.gz:210.verifier
 lowering_diagnosis,product_change,False,V,no candidate implemented
+perf_event.pmu,saved_writer_offset,152,U saved accounting,results/u-nullable-store-20261010.tar.gz:u-nullable-store-20261010/image-nullability.tsv
+perf_event.pmu,saved_writer_writes,2,U saved accounting,results/u-nullable-store-20261010.tar.gz:u-nullable-store-20261010/image-nullability.tsv
+perf_event.pmu,saved_writer_nulls,1,U saved accounting,results/u-nullable-store-20261010.tar.gz:u-nullable-store-20261010/image-nullability.tsv
+perf_event.pmu,saved_writer_maybe,1,U saved accounting,results/u-nullable-store-20261010.tar.gz:u-nullable-store-20261010/image-nullability.tsv
+perf_event.pmu,saved_writer_candidate_nonnull,0,U saved accounting,results/u-nullable-store-20261010.tar.gz:u-nullable-store-20261010/image-nullability.tsv
+perf_event.pmu,saved_writer_effective_nullable,1,U saved accounting,results/u-nullable-store-20261010.tar.gz:u-nullable-store-20261010/image-nullability.tsv
+perf_event.pmu,saved_writer_0,perf_try_init_event:maybe_null,U saved accounting,results/u-nullable-store-20261010.tar.gz:u-nullable-store-20261010/image-pointer-authority.tsv
+perf_event.pmu,saved_writer_1,perf_try_init_event:null,U saved accounting,results/u-nullable-store-20261010.tar.gz:u-nullable-store-20261010/image-pointer-authority.tsv
+perf_event.pmu,source_null_store,event->pmu = NULL,source inspection,kernel/kernel/events/core.c:13118
