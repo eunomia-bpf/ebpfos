@@ -216,6 +216,15 @@ also admits a generic backedge cut: all 748 separate-native/JIT comparisons
 match through 8,191 bytes, with a 160-byte record. The first fixture-overlap
 failure is retained and repaired. No whole-image gain claimed.
 
+The [fixed-selector dispatch prototype](../experiments/proto/boot-selected-dispatch/README.md)
+fills sizes 2–8 with every selected target: fifteen stock loads admit and
+1,085 timed direct/switch pairs match separate native results. Switches occupy
+222–501 JIT bytes versus 121 for direct; selector medians add 5.96–9.97
+hardware cycles/call in this fixture. The initial nondiscriminating checksum
+is retained and corrected. U's existing 1,024-pair typed per-CPU arithmetic
+measurement is reused and rechecked rather than rerun; source-context and
+concurrent CPU-exclusion obligations remain open.
+
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed
 LEA does not select the object. Eight landed-rule load controls admit two and

@@ -1,0 +1,16 @@
+program,rc,instructions,jit_bytes,processed,limit,total_states,peak_states,max_states_per_insn,raw
+direct_0,0,19,121,28684,1000000,589,589,4,results/proto-boot-selected-dispatch-20261011-02
+direct_1,0,19,121,28684,1000000,589,589,4,results/proto-boot-selected-dispatch-20261011-02
+direct_2,0,19,121,28684,1000000,589,589,4,results/proto-boot-selected-dispatch-20261011-02
+direct_3,0,19,121,28684,1000000,589,589,4,results/proto-boot-selected-dispatch-20261011-02
+direct_4,0,19,121,28684,1000000,589,589,4,results/proto-boot-selected-dispatch-20261011-02
+direct_5,0,19,121,28684,1000000,589,589,4,results/proto-boot-selected-dispatch-20261011-02
+direct_6,0,19,121,28684,1000000,589,589,4,results/proto-boot-selected-dispatch-20261011-02
+direct_7,0,19,121,28684,1000000,589,589,4,results/proto-boot-selected-dispatch-20261011-02
+switch_2,0,32,222,32793,1000000,591,589,4,results/proto-boot-selected-dispatch-20261011-02
+switch_3,0,38,267,32802,1000000,592,589,4,results/proto-boot-selected-dispatch-20261011-02
+switch_4,0,47,321,32813,1000000,593,589,4,results/proto-boot-selected-dispatch-20261011-02
+switch_5,0,53,366,32820,1000000,594,589,4,results/proto-boot-selected-dispatch-20261011-02
+switch_6,0,59,411,32829,1000000,595,589,4,results/proto-boot-selected-dispatch-20261011-02
+switch_7,0,65,456,32837,1000000,596,589,4,results/proto-boot-selected-dispatch-20261011-02
+switch_8,0,71,501,32845,1000000,597,589,4,results/proto-boot-selected-dispatch-20261011-02

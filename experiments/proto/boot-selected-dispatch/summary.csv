@@ -1,0 +1,8 @@
+targets,instructions,jit_bytes,processed,states,minimum_selector_median_added_cycles,maximum_selector_median_added_cycles,timed_pairs,timed_batches,errors,raw
+2,32,222,32793,591,6.31494140625,7.09228515625,62,124,0,results/proto-boot-selected-dispatch-20261011-02
+3,38,267,32802,592,6.971923828125,8.946533203125,93,186,0,results/proto-boot-selected-dispatch-20261011-02
+4,47,321,32813,593,7.05029296875,9.0712890625,124,248,0,results/proto-boot-selected-dispatch-20261011-02
+5,53,366,32820,594,6.069091796875,9.256591796875,155,310,0,results/proto-boot-selected-dispatch-20261011-02
+6,59,411,32829,595,5.955810546875,9.012939453125,186,372,0,results/proto-boot-selected-dispatch-20261011-02
+7,65,456,32837,596,6.030517578125,9.96630859375,217,434,0,results/proto-boot-selected-dispatch-20261011-02
+8,71,501,32845,597,7.84375,9.9736328125,248,496,0,results/proto-boot-selected-dispatch-20261011-02
