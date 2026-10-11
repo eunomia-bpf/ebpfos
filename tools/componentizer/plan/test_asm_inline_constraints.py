@@ -263,7 +263,7 @@ bad: ret i{dest} %v
             for control in (body.replace('i32 101','i32 0'),
                     body.replace(f'fault_movzx{dest}rm{memory}',f'fault_mov{memory}'),
                     body.replace('.long 3\\0A','.long 20\\0A'),
-                    body.replace(',0,~{flags}',',r,~{flags}')):
+                    body.replace('"=r,','"=&r,').replace(',0,~{flags}',',r,~{flags}')):
                 retained,_=self.lower(control)
                 self.assertIn('callbr',retained)
 
@@ -286,7 +286,8 @@ bad: ret i{bits} -42
             for control in (body.replace('i32 101','i32 0'),
                             body.replace('fault_mov'+str(bits),'load32'),
                             body.replace('.long 3\\0A','.long 20\\0A'),
-                            body.replace('bad: ret i'+str(bits)+' -42','bad: ret i'+str(bits)+' %v')):
+                            body.replace('"=r,','"=&r,').replace(
+                                'bad: ret i'+str(bits)+' -42','bad: ret i'+str(bits)+' %v')):
                 retained,_=self.lower(control)
                 self.assertIn('callbr',retained)
                 self.assertNotIn('!ebpfos.koperation.func !',retained)
@@ -294,11 +295,11 @@ bad: ret i{bits} -42
             # path. The shared MC emitter still preserves the first load's
             # fault edge without inventing a result on its unused successor.
             sequence=body.replace('1: mov'+suffix+' $1,$0',
-                '1: mov'+suffix+' $1,$0; mov'+suffix+' $1,$0')
+                '1: mov'+suffix+' $1,$0; mov'+suffix+' $1,$0').replace('"=r,','"=&r,')
             lifted,_=self.lower(sequence)
             self.assertNotIn('callbr',lifted)
             self.assertIn('!ebpfos.koperation.func !',lifted)
-            direct=body.replace('ok: ret i'+str(bits)+' %v\nbad: ret i'+str(bits)+' -42',
+            direct=body.replace('"=r,','"=&r,').replace('ok: ret i'+str(bits)+' %v\nbad: ret i'+str(bits)+' -42',
                 'ok: ret i'+str(bits)+' %v\nbad: %edge=phi i'+str(bits)+' [ %v, %0 ]\nret i'+str(bits)+' %edge')
             retained,_=self.lower(direct)
             self.assertIn('callbr',retained)
@@ -323,6 +324,48 @@ ret i64 %v
         self.assertIn('i64 0, ptr %p',lifted)
         self.assertNotIn('ptrtoint',lifted)
         self.assertEqual(lifted.count('!ebpfos.koperation.func !'),1)
+
+    def test_late_memory_output_binds_recovery_state_without_an_extra_input(self):
+        for bits,suffix in ((8,'b'),(16,'w'),(32,'l'),(64,'q')):
+            text=f'1: mov{suffix} $1,$0\\0A.pushsection __ex_table, \\22aM\\22, @progbits, 12\\0A.balign 4\\0A.long 1b-.\\0A.long ${{2:l}}-.\\0A.long 3\\0A.popsection'
+            body=f'''define i{bits} @load(ptr %p) {{
+%v=callbr i{bits} asm sideeffect "{text}", "=r,*m,!i,~{{flags}}"(ptr elementtype(i{bits}) %p) to label %ok [label %bad]
+ok: ret i{bits} %v
+bad: ret i{bits} %v
+}}
+!ebpfos.koperation.bindings=!{{!0}}
+!0=!{{!"fault_mov{bits}",i32 101}}
+'''
+            lifted,_=self.lower(body)
+            self.assertNotIn('callbr',lifted)
+            self.assertIn('ptrtoint ptr %p to i64',lifted)
+            self.assertIn('!ebpfos.koperation.func !',lifted)
+            self.assertNotIn('unbound.register',lifted)
+            # An early write forbids address/output overlap. Its unknown
+            # incoming result still cannot be observed on recovery.
+            retained,_=self.lower(body.replace('"=r,','"=&r,'))
+            self.assertIn('callbr',retained)
+            self.assertNotIn('!ebpfos.koperation.func !',retained)
+
+    def test_late_output_reuses_only_one_distinct_memory_address(self):
+        body='''define i64 @load(ptr %p,ptr %q) {
+%v=call i64 asm sideeffect "movq $1,$0; addq $2,$0", "=r,*m,*m,~{flags}"(ptr elementtype(i64) %p,ptr elementtype(i64) %q)
+ret i64 %v
+}'''
+        lifted,_=self.lower(body)
+        self.assertNotIn('movq $1',lifted)
+        self.assertIn('load volatile i64, ptr %p',lifted)
+        self.assertIn('load volatile i64, ptr %q',lifted)
+
+    def test_late_output_does_not_reuse_an_indirect_output_address(self):
+        body='''define i64 @load(ptr %p,ptr %out) {
+%v=call i64 asm sideeffect "movq $2,$0; movq $0,$1", "=r,=*m,*m,~{memory}"(ptr elementtype(i64) %out,ptr elementtype(i64) %p)
+ret i64 %v
+}'''
+        lifted,_=self.lower(body)
+        self.assertNotIn('movq $2',lifted)
+        self.assertIn('load volatile i64, ptr %p',lifted)
+        self.assertIn('ptr %out, align 1',lifted)
 
     def test_required_lowering_reports_linux_faults_before_bpf_codegen(self):
         prefix='1: mov $1,$0\\0A2: .pushsection __ex_table, "aM", @progbits, 12\\0A.balign 4\\0A.long 1b-.\\0A.long 2b-.\\0A.long 20\\0A.popsection'

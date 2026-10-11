@@ -1,0 +1,29 @@
+kind,name,baseline,candidate,evidence
+rule,late output/memory-input register sharing,pending,pending,WK sole admission measurement; next containing run
+source,copy_from_kernel_nofault,not emitted,emitted,named canonical source unit 11053; WK prepared id 11038; matched plugin source delta two headers
+source,assembly sites,5 lowered / 3 remain,8 lowered / 0 remain,exact decoded recovery and incoming address; no per-CPU edit
+source,assembly-requirements,rc 1,rc 0,baseline unbound.register.8; candidate complete original passes
+source,BPF object slots,0,89,copy_from_kernel_nofault ELF symbol size 712 bytes; no original load
+WK,compiled original roots blocked by this callee,12277,not measured,"WK175901 frozen graph; overlapping source reach, not admission gain"
+host,focused affected methods,not run,6 pass,three new boundary tests plus existing fault MOV/MOVZX/random controls
+host,full constraint methods,78,79,"baseline 13 failure instances including new positive; final candidate 12 shared preexisting instances, zero candidate-only failures"
+KVM,paired cases,,8192,separate native canonical Linux and L1 3fde97bea; 4 vCPUs each
+KVM,six-word differences,,0,exact CASE rows independently joined
+KVM,distinct six-word result tuples,,8000,six output words; excludes CASE ordinal
+KVM,loaded global functions,,5,driver and four read widths; independent prototype verification
+KVM,translated instruction slots,,106,representative object
+KVM,processed verifier instructions,,119,unchanged 1000000 instruction budget
+scope,memory contract,,source NULL guard and 8-byte scalar object,bounded mapped reads only; fault-result/register binding checked by host boundaries
+failed attempt,fault result reconstruction,,LLVM select pointer/integer mismatch,fixed ptrtoint of actual bound address; no guest on that attempt
+failed attempt,unguarded representative input,,trusted-arg NULL rejection,native 8192 complete; BPF rejected before execution; source guard added to both arms
+failed attempt,guarded root query,,MISSING_GLOBAL_ROOT read64,all five globals admitted; no execution before corrected emitted BTF name
+KVM width,read8,,independently admitted,__wk_btf_7265616438
+KVM width,read16,,independently admitted,__wk_btf_726561643136
+KVM width,read32,,independently admitted,__wk_btf_726561643332
+KVM width,read64,,independently admitted,__wk_btf_726561643634
+identity,.build/v-nofault-abi/baseline.so,,0f5f5a1ce545480116be1b3764c330f8bdca6497f87344fdf2310c920d7267be,SHA-256
+identity,.build/v-nofault-abi/candidate.so,,b85a22afb82453ca0a274a75949db5ef423fdec3c40b4273068eb8cea6c603b9,SHA-256
+identity,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,SHA-256
+identity,.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage,,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1,SHA-256
+identity,.build/v-nofault-abi/final.bpf.o,,cf1dda210185ab96fb766c10ad6b16e415d711253ff76a25eb744993e48788ab,SHA-256
+identity,.build/v-nofault-abi/control.c,,017a67722236baa9f1606917368c935c79675a3f2df377f5abf9f6b3dcfb32b0,SHA-256

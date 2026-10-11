@@ -28,6 +28,7 @@ struct InlineBindings {
     unsigned argument=0,output=0;
     std::set<unsigned> reserved,allocated;
     std::map<std::string,Value *> incoming;
+    std::optional<unsigned> lateOutputBank;
     auto fixed=[](StringRef code)->std::optional<MachineRegister> {
       if (!code.starts_with("{") || !code.ends_with("}")) return {};
       std::string name=code.drop_front().drop_back().upper();
@@ -109,7 +110,14 @@ struct InlineBindings {
           flag=*condition;selected=true;
         } else if (constraint.isIndirect && (code=="m" || code=="o" || code=="V")) {
           if (!type->isPointerTy()) return fail("memory operand is not a pointer");
-          auto bank=scratch();if (!bank) return fail("register allocation exhausted");
+          // A non-early-clobber register output may share an input address:
+          // the constraints promise that inputs are consumed before it is
+          // written. Bind the real incoming address, so a fault before the
+          // write preserves that register rather than inventing its value.
+          auto bank=constraint.Type==InlineAsm::isInput && lateOutputBank &&
+              !incoming.count("R"+std::to_string(*lateOutputBank))?
+              lateOutputBank:scratch();
+          if (!bank) return fail("register allocation exhausted");
           assign(bound,*bank,64);bound.address=bound.text;bound.text="("+bound.text+")";selected=true;
         } else if (auto reg=fixed(code)) {
           if (reg->shift) return fail("high-byte fixed constraint");
@@ -117,6 +125,8 @@ struct InlineBindings {
         } else if (code=="r" || code=="q" || code=="R" || code=="l") {
           auto bank=scratch();if (!bank) return fail("register allocation exhausted");
           assign(bound,*bank,bits);selected=true;
+          if (result && !constraint.isEarlyClobber && !constraint.hasMatchingInput())
+            lateOutputBank=bank;
         }
       }
       if (!selected) return fail("unsupported operand constraint");

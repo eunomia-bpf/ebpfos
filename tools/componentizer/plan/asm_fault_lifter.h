@@ -92,7 +92,8 @@ inline bool liftFaultLoad(CallBase *source,InlineAsm *assembly) {
   if (scale!=1 && scale!=2 && scale!=4 && scale!=8) return false;
   Value *previous=incoming(instruction.getOperand(0).getReg());
   if (branch && resultObservedFrom(*branch,branch->getIndirectDest(recovery-1)) &&
-      (!previous || previous->getType()!=source->getType())) return false;
+      (!previous || (previous->getType()!=source->getType() &&
+          !(width==64 && previous->getType()->isPointerTy())))) return false;
   unsigned descriptor=koperation_data::descriptorId(*source->getModule(),
       load.descriptor);
   if (!descriptor) return false;
@@ -112,7 +113,7 @@ inline bool liftFaultLoad(CallBase *source,InlineAsm *assembly) {
   if (!branch) {source->replaceAllUsesWith(value);source->eraseFromParent();return true;}
   Value *fault=builder.CreateICmpNE(builder.CreateLoad(builder.getInt32Ty(),status),builder.getInt32(0));
   value=builder.CreateTruncOrBitCast(value,source->getType());
-  if (previous) value=builder.CreateSelect(fault,previous,value);
+  if (previous) value=builder.CreateSelect(fault,integer(previous),value);
   source->replaceAllUsesWith(value);
   auto *choice=builder.CreateSwitch(builder.CreateSelect(fault,builder.getInt32(recovery),builder.getInt32(0)),
       branch->getDefaultDest(),binding.labels);

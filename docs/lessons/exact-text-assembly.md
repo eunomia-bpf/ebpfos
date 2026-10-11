@@ -61,3 +61,21 @@ choice. An empty template alone does not justify discarding its output
 storage. Seven actual timekeeping bodies lose eight false callback writers
 with identical IR; callback, overrun and incomplete-width controls retain
 unknown effects. This is host effect analysis, with no KVM or admission credit.
+
+
+## Late register outputs and memory operand roles, 2026-10-11
+
+V's [late-output ABI analysis/CSV](../../experiments/v-verifier/LATE-OUTPUT-ABI-20261011.md),
+raw `results/v-late-output-abi-20261011/raw.tar.gz`, records two constraint traps.
+A non-early-clobber, untied register output can share an input memory address;
+its fault recovery preserves that actual incoming register. An indirect
+memory **output** address stays live after the register write and cannot
+share it. The first candidate broke the existing random-result/store control;
+input-only sharing and a new output-address control repair it. A 64-bit
+incoming address also needs `ptrtoint` before selecting an integer recovery
+result: the first fast-path control generated an invalid pointer/integer
+LLVM select. Both failures remain raw. Six affected host methods pass; the
+complete 79-method suite has the same twelve existing failure instances as
+baseline, with no candidate-only failure. Four-width bounded reads match
+8,192 separate-native KVM pairs across six words; this does not establish
+arbitrary-address fault behavior or original-kernel admission.
