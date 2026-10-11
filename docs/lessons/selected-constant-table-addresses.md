@@ -77,3 +77,5 @@ into `llvm.load.relative`; a finite return-graph rule leaves that load alone.
 The canonical `-fno-jump-tables` option exposes the constant branches used by
 the positive control. Keep those recipes separate rather than interpreting
 the unchanged relative-table form as a failure of branch decoding.
+
+The October 11 [index-table handoff/CSV](../../experiments/v-verifier/CONSTANT-INDEX-ARGUMENTS-20261011.md) shows why affected callers come from WK's graph: the same two UUID helper specializations reach both public parsers and `acpi_run_osc` / `acpi_osc_handshake`. WK `210138` emits all four originals and both helpers, while the preceding ACPI failures were unresolved-helper bindings, unlike the parsers' buffer bounds. A successful specialization emission does not imply either caller admission or a shared first failure; keep the named WK verdicts distinct.

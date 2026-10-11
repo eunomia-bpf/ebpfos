@@ -190,3 +190,27 @@ scalar_reg_for_stack,WK_175901_admitted,True,saved WK row,diagnostics/wk-finite-
 scalar_reg_for_stack,WK_175901_closure_complete,True,saved WK row,diagnostics/wk-finite-result-gains.json
 scalar_reg_for_stack,WK_175901_own_body_verdict,admitted,saved WK row,diagnostics/wk-finite-result-gains.json
 scalar_reg_for_stack,WK_175901_diagnostic,,saved WK row,diagnostics/wk-finite-result-gains.json
+uuid_parse,WK_210138_callees,__ebpfos_constant_args___uuid_parse_2_1,compiler graph,results/wk-20261011T210138Z/functions.tsv.gz
+uuid_parse,WK_210138_types_rc,0,compiler only,results/wk-20261011T210138Z/compile.zip!15174/types.gz
+uuid_parse,WK_210138_codegen_rc,0,compiler only,results/wk-20261011T210138Z/compile.zip!15174/codegen.gz
+uuid_parse,WK_210138_admission,pending,unmeasured,results/wk-20261011T210138Z/
+guid_parse,WK_210138_callees,__ebpfos_constant_args___uuid_parse_2_0,compiler graph,results/wk-20261011T210138Z/functions.tsv.gz
+guid_parse,WK_210138_types_rc,0,compiler only,results/wk-20261011T210138Z/compile.zip!15178/types.gz
+guid_parse,WK_210138_codegen_rc,0,compiler only,results/wk-20261011T210138Z/compile.zip!15178/codegen.gz
+guid_parse,WK_210138_admission,pending,unmeasured,results/wk-20261011T210138Z/
+acpi_run_osc,WK_210138_callees,"__ebpfos_constant_args___uuid_parse_2_0,__kmalloc_node_track_caller_noprof,acpi_eval_osc,kfree",compiler graph,results/wk-20261011T210138Z/functions.tsv.gz
+acpi_run_osc,WK_210138_types_rc,0,compiler only,results/wk-20261011T210138Z/compile.zip!16057/types.gz
+acpi_run_osc,WK_210138_codegen_rc,0,compiler only,results/wk-20261011T210138Z/compile.zip!16057/codegen.gz
+acpi_run_osc,WK_210138_admission,pending,unmeasured,results/wk-20261011T210138Z/
+acpi_osc_handshake,WK_210138_callees,"__ebpfos_constant_args___uuid_parse_2_0,__ebpfos_direct_varargs_acpi_handle_printk,acpi_eval_osc,acpi_evaluate_object,kfree",compiler graph,results/wk-20261011T210138Z/functions.tsv.gz
+acpi_osc_handshake,WK_210138_types_rc,0,compiler only,results/wk-20261011T210138Z/compile.zip!16092/types.gz
+acpi_osc_handshake,WK_210138_codegen_rc,0,compiler only,results/wk-20261011T210138Z/compile.zip!16092/codegen.gz
+acpi_osc_handshake,WK_210138_admission,pending,unmeasured,results/wk-20261011T210138Z/
+__ebpfos_constant_args___uuid_parse_2_0,WK_210138_callees,,compiler graph,results/wk-20261011T210138Z/functions.tsv.gz
+__ebpfos_constant_args___uuid_parse_2_0,WK_210138_types_rc,0,compiler only,results/wk-20261011T210138Z/compile.zip!21359/types.gz
+__ebpfos_constant_args___uuid_parse_2_0,WK_210138_codegen_rc,0,compiler only,results/wk-20261011T210138Z/compile.zip!21359/codegen.gz
+__ebpfos_constant_args___uuid_parse_2_0,WK_210138_admission,pending,unmeasured,results/wk-20261011T210138Z/
+__ebpfos_constant_args___uuid_parse_2_1,WK_210138_callees,,compiler graph,results/wk-20261011T210138Z/functions.tsv.gz
+__ebpfos_constant_args___uuid_parse_2_1,WK_210138_types_rc,0,compiler only,results/wk-20261011T210138Z/compile.zip!21360/types.gz
+__ebpfos_constant_args___uuid_parse_2_1,WK_210138_codegen_rc,0,compiler only,results/wk-20261011T210138Z/compile.zip!21360/codegen.gz
+__ebpfos_constant_args___uuid_parse_2_1,WK_210138_admission,pending,unmeasured,results/wk-20261011T210138Z/
