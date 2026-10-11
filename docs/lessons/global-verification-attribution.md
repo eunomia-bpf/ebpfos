@@ -137,3 +137,11 @@ The corrected encoded-name run executes 4,096 matching pairs. Separately,
 the actual Linux register lookup gains named independent success while its
 whole load rejects later in `strcmp`. Both distinctions are retained in
 `results/v-record-sentinel-20261010.tar.gz`.
+
+The [constant-pointer ABI control/CSVs](../../experiments/v-verifier/CONSTANT-POINTER-ABI-20261011.md)
+first asked for independent global success for its syscall driver. That load
+succeeded, but `MISSING_GLOBAL_ROOT` prevented eBPF execution. Checking the
+actual encoded `constant_first` export fixes attribution: the final separate
+guests execute 8,192 matching pairs. Both attempts remain in the archive;
+six ordinary exports have independent success and four private bound helpers
+are checked in caller context.

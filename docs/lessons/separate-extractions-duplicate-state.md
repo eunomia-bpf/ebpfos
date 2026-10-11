@@ -29,3 +29,11 @@ Inspect definitions in every extracted fragment before linking and distinguish a
 ## Related lessons
 
 [Missing extracted definition](extracted-global-definition.md), [private storage identity](compiler-private-storage-identity.md), [separate LLVM unit types](llvm-unit-type-identity.md), [per-CPU instance arrays](percpu-instance-arrays.md).
+
+The [constant-pointer ABI checks/CSVs](../../experiments/v-verifier/CONSTANT-POINTER-ABI-20261011.md)
+repeat this trap with `alternative_instructions` and
+`alternatives_smp_module_add`: separate fragments duplicate
+`uniproc_patched`. The final baseline/candidate comparison extracts both
+source bodies together through the component linker, retaining one source
+object. It compiles only the two touched callers; this host check is not a
+whole-image admission measurement.

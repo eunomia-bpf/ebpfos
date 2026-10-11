@@ -2,22 +2,37 @@
 #pragma once
 #include "../debug_linkage.h"
 #include "../component_link/parameter_debug.h"
+#include "numeric_address_uses.h"
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/IR/IRBuilder.h"
 #include <map>
 #include <vector>
 
 namespace ebpfos {
-// Bind constant NULL inputs at ordinary direct calls whose pointer registers
+inline bool immutableArgumentAddress(llvm::Constant *value) {
+  using namespace llvm;
+  // Preserve exactly the source global and constant byte offset. Do not bind
+  // poison/undef offsets, integer-address expressions or external storage.
+  while (auto *expression = dyn_cast_or_null<ConstantExpr>(value)) {
+    if (expression->getOpcode() == Instruction::GetElementPtr) {
+      for (unsigned index = 1; index < expression->getNumOperands(); ++index)
+        if (!isa<ConstantInt>(expression->getOperand(index))) return false;
+    } else if (expression->getOpcode() != Instruction::BitCast) return false;
+    value = dyn_cast<Constant>(expression->getOperand(0));
+  }
+  auto *global = dyn_cast_or_null<GlobalVariable>(value);
+  return global && global->isConstant() && global->hasInitializer();
+}
+// Bind NULL and immutable global inputs at ordinary direct calls whose pointer registers
 // would otherwise exceed BPF's ABI. Each specialized body is the real source
 // body with those inputs substituted; other calls and the original interface
 // remain. No pointer is converted to bits or recovered from an argument slot.
-inline unsigned specializeNullPointerArguments(llvm::Module &module) {
+inline unsigned specializeConstantPointerArguments(llvm::Module &module) {
   using namespace llvm;
   SmallVector<CallInst *, 64> pending;
   for (Function &function : module) for (Instruction &instruction : instructions(function))
     if (auto *call = dyn_cast<CallInst>(&instruction)) pending.push_back(call);
-  std::map<std::pair<Function *, std::vector<unsigned>>, Function *> copies;
+  std::map<std::pair<Function *, std::vector<std::pair<unsigned, Constant *>>>, Function *> copies;
   unsigned changed = 0;
   while (!pending.empty()) {
     CallInst *call = pending.pop_back_val();
@@ -29,6 +44,7 @@ inline unsigned specializeNullPointerArguments(llvm::Module &module) {
         original->hasFnAttribute(Attribute::AllocSize)) continue;
     unsigned pointers = 0;
     std::vector<unsigned> bound;
+    std::vector<std::pair<unsigned, Constant *>> constants;
     for (Argument &argument : original->args()) {
       if (!argument.getType()->isPointerTy()) continue;
       unsigned index = argument.getArgNo();
@@ -38,10 +54,15 @@ inline unsigned specializeNullPointerArguments(llvm::Module &module) {
       if (descriptor.isStringAttribute() && (descriptor.getValueAsString() == "unused" ||
           descriptor.getValueAsString() == "read" || descriptor.getValueAsString() == "i64")) continue;
       ++pointers;
-      if (!argument.getType()->getPointerAddressSpace() &&
-          isa<ConstantPointerNull>(call->getArgOperand(index)) &&
+      auto *value = dyn_cast<Constant>(call->getArgOperand(index));
+      bool fixed = value && (isa<ConstantPointerNull>(value) ||
+          immutableArgumentAddress(value));
+      if (!argument.getType()->getPointerAddressSpace() && fixed &&
           !argument.hasByValAttr() && !argument.hasStructRetAttr() &&
-          !argument.hasInAllocaAttr() && !argument.hasPreallocatedAttr()) bound.push_back(index);
+          !argument.hasInAllocaAttr() && !argument.hasPreallocatedAttr()) {
+        bound.push_back(index);
+        constants.emplace_back(index, value);
+      }
     }
     if (pointers <= 4 || bound.empty() || pointers - bound.size() > 4) continue;
     if (llvm::any_of(instructions(*original), [](Instruction &instruction) {
@@ -56,18 +77,24 @@ inline unsigned specializeNullPointerArguments(llvm::Module &module) {
       described &= component_link::parameterTypeMatches(signature[argument.getArgNo()+1],
           argument.getType(), module.getDataLayout());
     if (!described) continue;
-    auto key = std::make_pair(original, bound);
+    // Equal bound positions with different globals or offsets need different
+    // bodies. Keep the actual constants, including their GEPs, in the key.
+    auto key = std::make_pair(original, constants);
     Function *copy = nullptr;
     if (auto found = copies.find(key); found != copies.end()) copy = found->second;
     else {
       ValueToValueMapTy values;
       std::string suffix;
       for (unsigned index : bound) {
-        values[original->getArg(index)] = ConstantPointerNull::get(cast<PointerType>(original->getArg(index)->getType()));
+        values[original->getArg(index)] = cast<Constant>(call->getArgOperand(index));
         suffix += "_" + std::to_string(index);
       }
       copy = CloneFunction(original, values);
-      copy->setName("__ebpfos_null_args_" + original->getName() + suffix);
+      bool nullOnly = llvm::all_of(constants, [](const auto &entry) {
+        return isa<ConstantPointerNull>(entry.second);
+      });
+      copy->setName((nullOnly ? "__ebpfos_null_args_" : "__ebpfos_constant_args_") +
+          original->getName() + suffix + (nullOnly ? "" : "_" + std::to_string(copies.size())));
       copy->setLinkage(GlobalValue::InternalLinkage);
       copy->setComdat(nullptr);
       SmallVector<AttributeSet, 8> parameters;
@@ -119,9 +146,17 @@ inline unsigned specializeNullPointerArguments(llvm::Module &module) {
       // types. It is not interchangeable with the original full prototype.
       copy->setMetadata("ebpfos.source.value-abi", MDNode::get(module.getContext(), {type}));
       debug.finalize();
+      // Binding changes the use graph (including paths made constant-dead).
+      // Retain copied scalar summaries only when this body's uses justify them.
+      for (Argument &argument : copy->args())
+        if (copy->getAttributes().getParamAttr(argument.getArgNo(),
+                "ebpfos.numeric.graph").isStringAttribute() &&
+            !numericAddressUses(argument))
+          copy->removeParamAttr(argument.getArgNo(), "ebpfos.numeric.graph");
       copies.emplace(std::move(key), copy);
       ++changed;
-      errs() << "NULL_ARGUMENT_SPECIALIZATION " << original->getName() << " -> " << copy->getName()
+      errs() << (nullOnly ? "NULL_ARGUMENT_SPECIALIZATION " : "CONSTANT_ARGUMENT_SPECIALIZATION ")
+             << original->getName() << " -> " << copy->getName()
              << " arguments=" << bound.size() << '\n';
     }
     SmallVector<Value *, 8> arguments;

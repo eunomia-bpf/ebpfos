@@ -1,0 +1,39 @@
+scope,subject,metric,value,raw_evidence
+whole_image,WK next source snapshot,newly_admitted,pending,experiments/wk-whole-kernel/STATUS.md
+scoped_compile,alternative_instructions baseline,stage,codegen,scoped-results.json
+scoped_compile,alternative_instructions candidate,stage,compiled,scoped-results.json
+scoped_compile,proc_doulongvec_minmax_conv baseline,stage,codegen,scoped-results.json
+scoped_compile,proc_doulongvec_minmax_conv candidate,stage,compiled,scoped-results.json
+KVM,constant pointer ABI,paired_cases,8192,differential-final/comparison.json
+KVM,constant pointer ABI,differences,0,differential-final/comparison.json
+KVM,constant pointer ABI,vcpus,4,differential-final/comparison.json
+KVM,constant pointer ABI,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,differential-final/comparison.json
+KVM,constant pointer ABI,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential-final/comparison.json
+KVM,constant pointer ABI,plugin_sha256,9a83140330cf68253d63a56b8612d8828c7305159e0c29f3d0612e111aed2db0,differential-final/comparison.json
+KVM,constant pointer ABI,distinct_results,7938,differential-final/comparison.json
+independent_global,constant_configure,verdict,safe for prototype,differential-final/stock-verifier.log
+independent_global,constant_first,verdict,safe for prototype,differential-final/stock-verifier.log
+independent_global,constant_second,verdict,safe for prototype,differential-final/stock-verifier.log
+independent_global,constant_first_offset,verdict,safe for prototype,differential-final/stock-verifier.log
+independent_global,constant_second_offset,verdict,safe for prototype,differential-final/stock-verifier.log
+independent_global,constant_observe,verdict,safe for prototype,differential-final/stock-verifier.log
+host,preparation,distinct_global_and_interior_addresses_preserved,True,host-final/summary.json
+host,preparation,idempotent,True,host-final/summary.json
+host,preparation,original_interface_preserved,True,host-final/summary.json
+host,preparation,source_parameter_indices_and_types_preserved,True,host-final/summary.json
+host,preparation,extracted_contract_retained,True,host-final/summary.json
+host,preparation,linker_refuses_remaining_source_type_mismatch,True,host-final/summary.json
+host,preparation,dynamic_binding_and_musttail_preserved,True,host-final/summary.json
+host,preparation,recursive_specialization_reused,True,host-final/summary.json
+host,preparation,stock_admission_claim,False,host-final/summary.json
+host,immutable,bound_bodies,4,host-final/summary.json
+host,poison,bound_bodies,3,host-final/summary.json
+host,undef,bound_bodies,3,host-final/summary.json
+host,inttoptr,bound_bodies,3,host-final/summary.json
+host,mutable,bound_bodies,0,host-final/summary.json
+host,external,bound_bodies,0,host-final/summary.json
+compiler_source,constant_pointer_arguments.h,sha256,3f081bab2b5c02368b7bdc253aebdf5c968ad1db2698d4950f598497f2359557,compiler-source.tar.gz
+compiler_source,fixtures/constant_pointer_inputs.c,sha256,8e22d4bec6aff9720a10f1a746702294ab5bd4a0da0cd4de5a6cf0467e838345,compiler-source.tar.gz
+compiler,units,sha256,205f07576bdb542ad872f1b8a96c8b50e90e50bde2fb8a28b6fbf1abe969e9c9,units-build-final-command.json
+compiler,LLVM,version,18.1.3,differential-final/comparison.json
+scope,is_x86_event,repair,held for checked field/phase evidence,experiments/v-verifier/X86-EVENT-REGRESSION-20261011.md

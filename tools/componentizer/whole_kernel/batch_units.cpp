@@ -222,8 +222,8 @@ int main(int argc, char **argv) {
     errs() << "SCALAR_INDEX_ARGUMENTS arguments=" << ebpfos::markScalarIndexArguments(*source) << '\n';
     unsigned addresses = 0;
     while (unsigned count = ebpfos::lowerAddressValueArguments(*source, true)) addresses += count;
-    unsigned specializations = ebpfos::specializeNullPointerArguments(*source);
-    errs() << "NULL_ARGUMENT_SPECIALIZATIONS functions=" << specializations << '\n';
+    unsigned specializations = ebpfos::specializeConstantPointerArguments(*source);
+    errs() << "CONSTANT_POINTER_SPECIALIZATIONS functions=" << specializations << '\n';
     while (unsigned count = ebpfos::lowerAddressValueArguments(*source, true)) addresses += count;
     errs() << "ADDRESS_VALUE_ABI arguments=" << addresses << '\n';
   }

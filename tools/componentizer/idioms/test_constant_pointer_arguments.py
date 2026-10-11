@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Known NULL binding preserves real bodies, source types and other call sites."""
+"""Constant address binding preserves real bodies, source types and other call sites."""
 import argparse
 import csv
 import json
@@ -145,7 +145,75 @@ define i64 @tail_caller(ptr %a, ptr %b, ptr %c, ptr %d, ptr %e, i64 %seed, i1 %a
         result = run('recursive-ir', ['llvm-dis-18', out / 'linked.bc', '-o', '-'])
         assert result.count('define internal i64 @' + clone + '(') == 1
         assert 'call i64 @' + clone + '(' in result
-    summary = dict(cases=summaries, idempotent=True, original_interface_preserved=True,
+    # Different globals and different offsets at the same bound positions
+    # must not reuse one specialized body. Exercise the production preparation
+    # order, rather than binding before its existing address-argument rules.
+    constant_fixture = fixture.with_name('constant_pointer_inputs.c')
+    constant_source = constant_fixture.read_text()
+    constant_cases = {}
+    for variant in ('immutable', 'mutable', 'external'):
+        source = args.out / ('constant-' + variant + '.c')
+        text = constant_source
+        if variant == 'mutable':
+            text = text.replace('static const word first', 'static word first').replace(
+                'static const word second', 'static word second')
+        elif variant == 'external':
+            text = re.sub(r'static const word (first|second)\[8\] = .*?;',
+                          r'extern const word \1[8];', text)
+        source.write_text(text)
+        bitcode = source.with_suffix('.bc')
+        run('constant-' + variant + '-source', ['clang-18', '-O2', '-g', '-emit-llvm',
+                                               '-c', source, '-o', bitcode])
+        prepared = args.out / ('constant-' + variant + '-prepared')
+        run('constant-' + variant + '-prepare', [args.units.resolve(), '--prepare',
+                                                '--input', bitcode, '--out', prepared])
+        run('constant-' + variant + '-verify', ['opt-18', '-passes=verify',
+                                               prepared / 'linked.bc', '-disable-output'])
+        text = run('constant-' + variant + '-ir', ['llvm-dis-18',
+                                                  prepared / 'linked.bc', '-o', '-'])
+        bodies = re.findall(r'(?ms)^define[^\n]*@(__ebpfos_constant_args_constant_step[^ (]*)[^\n]*\n(.*?)^}', text)
+        assert len(bodies) == (4 if variant == 'immutable' else 0), (variant, bodies)
+        constant_cases[variant] = dict(bound_bodies=len(bodies))
+        if variant != 'immutable':
+            continue
+        addresses = set()
+        for name, body in bodies:
+            prototype = next(line for line in text.splitlines()
+                             if line.startswith('define') and '@' + name + '(' in line)
+            assert prototype.count('ptr ') == 4 and 'i64 noundef' in prototype
+            table = 'first' if '@first' in body else 'second'
+            assert '@' + table in body
+            offset = 2 if 'i64 0, i64 2)' in body else 0
+            addresses.add((table, offset))
+        assert addresses == {('first', 0), ('second', 0), ('first', 2), ('second', 2)}
+        original = next(line for line in text.splitlines()
+                        if line.startswith('define') and '@constant_step(' in line)
+        assert original.count('ptr ') == 6
+        again = args.out / 'constant-repeat-prepared'
+        run('constant-repeat-prepare', [args.units.resolve(), '--prepare', '--input',
+                                        prepared / 'linked.bc', '--out', again])
+        repeated = run('constant-repeat-ir', ['llvm-dis-18', again / 'linked.bc', '-o', '-'])
+        assert text.splitlines()[1:] == repeated.splitlines()[1:]
+        base = run('constant-unprepared-ir', ['llvm-dis-18', bitcode, '-o', '-'])
+        assert 'ptr noundef nonnull @first' in base
+        for invalid in ('poison', 'undef', 'inttoptr (i64 7 to ptr)'):
+            label = invalid.split()[0]
+            invalid_source = args.out / ('constant-' + label + '.ll')
+            invalid_source.write_text(base.replace('ptr noundef nonnull @first',
+                                                   'ptr ' + invalid, 1))
+            invalid_out = args.out / ('constant-' + label + '-prepared')
+            run('constant-' + label + '-verify', ['opt-18', '-passes=verify',
+                                                 invalid_source, '-disable-output'])
+            run('constant-' + label + '-prepare', [args.units.resolve(), '--prepare',
+                                                   '--input', invalid_source, '--out', invalid_out])
+            lowered = run('constant-' + label + '-ir', ['llvm-dis-18',
+                                                       invalid_out / 'linked.bc', '-o', '-'])
+            assert len(re.findall(r'^define[^\n]*@__ebpfos_constant_args_constant_step',
+                                  lowered, re.MULTILINE)) == 3
+            constant_cases[label] = dict(bound_bodies=3, invalid_address_not_bound=True)
+    summary = dict(cases=summaries, constant_cases=constant_cases,
+                   distinct_global_and_interior_addresses_preserved=True,
+                   idempotent=True, original_interface_preserved=True,
                    source_parameter_indices_and_types_preserved=True, extracted_contract_retained=True,
                    linker_refuses_remaining_source_type_mismatch=True,
                    dynamic_binding_and_musttail_preserved=True, recursive_specialization_reused=True,

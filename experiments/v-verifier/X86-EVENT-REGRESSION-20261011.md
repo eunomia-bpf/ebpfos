@@ -15,7 +15,7 @@ changed; this identifies the changed lowering, not exclusive commit attribution.
 Recovery needs the approved model's checked field/phase evidence. A local
 nonnull assertion, inserted check, or return to scalar-address readers would
 not establish that evidence. No product rule, field annotation, pointer/write
-contract or per-CPU code changed. New rules are deferred while this regression
+contract or per-CPU code changed. Pointer rules are deferred while this regression
 is unresolved; the earlier `bad_inode_rename2` repair is pushed and awaits WK.
 
 U's saved all-writer table records two `perf_event.pmu` writes: one NULL and

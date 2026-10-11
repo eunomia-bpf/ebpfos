@@ -63,3 +63,11 @@ Keep the call-count check and independently compare the caller's return/NULL/ali
 
 
 The separate [returned-argument recovery](../history/data/lk-import-returned-20261005.tar.gz.md) preserves the original identity-to-increment defect from [d3d7c33ae](https://github.com/eunomia-bpf/ebpfos/commit/d3d7c33aec5b5fb56a3acaa4a428fe5882119e99). Calls and effects remained present, but stale `returned` facts on definitions, transitive members and call sites folded the caller's equality result to true. The [host values](../history/data/lk-import-returned-20261005.tar.gz.host-differentials.csv) show the original source defect, the already-correct native-cut control and repaired results. The [stock observations](../history/data/lk-import-returned-20261005.tar.gz.stock-observations.csv) retain successful bounded scalar-fixture execution after ordinary provider linking following O2. That later fixture is not an installed L1 import or current composed Linux execution. Matching typed prototypes do not establish implementation-specific result equality; keep native-only summaries when their original implementation still supplies them.
+
+The [constant-pointer ABI repair/CSVs](../../experiments/v-verifier/CONSTANT-POINTER-ABI-20261011.md)
+exposed a copied `ebpfos.numeric.graph` annotation that disappeared on a
+second preparation of the existing NULL-only fixture. Binding NULL changes
+the use graph, including a store in a constant-dead path. Revalidate copied
+summaries against each new body's actual uses, rather than copying the old
+proof or dropping unrelated annotations. The repaired host suite is
+idempotent; the executed control's prepared IR is unchanged.
