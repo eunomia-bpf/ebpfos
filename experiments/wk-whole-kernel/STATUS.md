@@ -4,9 +4,9 @@ Last completed run: compiled **14198/20,965**; own-body admitted **2958/20,965**
 
 Delta from previous full run on the same IR/BTF/guest image: compiled +0 (0 gained/0 lost); own-body admitted +0 (0 gained/0 lost); closure-complete +0 (0 gained/0 lost). No per-rule attribution.
 
-Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `2c01257669ea` KVM, limits unchanged. Own-body admission is this verifier’s named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
+Paired stock→L1: +263 compiled/+25 admitted/+17 closure (34 admissions gained/9 lost; other L1 changes included), already published with both verdict arms. Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `2c01257669ea` KVM, limits unchanged. Own-body admission is this verifier’s named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
-Content-addressed rerun: 5249.0s before reporting/audit; 14354 reused stock loads, 0 new KVM loads. Cached raw logs undergo the same named-body/closure audit.
+Content-addressed rerun: all 21,330 terminal compile results and 14,354 stock loads reused; 0 new KVM loads. 5,249.0s before report/audit, 5,689.6s through a repaired publication failure; the interrupted clock excludes recovery. [Audited delta and CSV](../../docs/history/wk-runs/wk-20261011T002309Z-delta.md). Prior completed single-plugin time: 25.34min; minutes target unmet. Next baseline adopts split optimizer stages, stable assembly locations and lazy scratch; its sequential one-plugin timing is queued.
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|
