@@ -8,6 +8,19 @@ On 2026-10-10 [dd62a596](https://github.com/eunomia-bpf/ebpfos/commit/dd62a596) 
 
 The nested public-helper control matched 4,096 separate native/eBPF KVM pairs, including volatile writes. Its scalar containing global admitted at 38 processed instructions. Host eligibility/effect controls also passed. Evidence: [rule table](../../experiments/v-verifier/WHOLE-IMAGE.md), `results/v-pure-results-20261010.tar.gz`, and the commit's `register_results.h` and tests. Full-image admission gains remained pending WK.
 
+On 2026-10-11 the same LLVM path also handled small bound direct helpers
+whose five memory pointers plus scalar inputs exceed the BPF call registers.
+Inlining all three real `init_header` calls lets `__register_sysctl_table` and
+`insert_header` emit with WK `020934`'s frozen lowering; both baselines fail
+at argument-count code generation. The original helper interface, source
+write declarations and remaining calls survive. This is scoped compilation,
+with Linux admission awaiting WK. The generic aliased-memory control and
+host eligibility/effect checks are recorded in the
+[analysis and CSVs](../../experiments/v-verifier/MEMORY-CALL-ABI-20261011.md),
+raw `results/v-memory-call-abi-20261011/`. The source `noinline` hint does not
+make the native six-argument interface callable by BPF; choosing whole-body
+inlining changes code size and proof work, never source completion or budgets.
+
 ## Root cause
 
 The earlier eligibility rule used local linkage as the only evidence that a call named its definition. A `dso_local`, noninterposable strong definition can also establish binding; a weak or preemptable symbol cannot. The unsupported ABI concerned the retained call, not the mere existence of an unchanged public export.

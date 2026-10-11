@@ -13,8 +13,35 @@ namespace component_link {
 // hint cannot make this source ABI callable on BPF; admission still checks the
 // resulting body and stack against the unchanged verifier limits. No return buffer,
 // pointer permission, different callee implementation or BPF bytecode is made.
-inline bool inlineRegisterResults(llvm::Module &module) {
+inline bool inlineRegisterBodies(llvm::Module &module, bool memoryInputs) {
   using namespace llvm;
+  auto selectedABI=[&](Function &function) {
+    if (!memoryInputs)return function.getReturnType()->isAggregateType();
+    // Five memory capabilities leave no register for a scalar tail record.
+    // Existing value/unused descriptions are transported by the scalar ABI.
+    if (function.arg_size()<=5 || !function.hasFnAttribute(Attribute::NoRecurse) ||
+        function.size()>16)return false;
+    unsigned pointers=0, operations=0;
+    for (Argument &argument:function.args()) {
+      if (argument.hasByValAttr() || argument.hasStructRetAttr() ||
+          argument.hasInAllocaAttr() || argument.hasPreallocatedAttr())return false;
+      if (!argument.getType()->isPointerTy())continue;
+      auto value=function.getAttributes().getParamAttr(argument.getArgNo(),"ebpfos.address.value");
+      if (value.isStringAttribute() && (value.getValueAsString()=="unused" ||
+          value.getValueAsString()=="i64" || value.getValueAsString()=="read" ||
+          value.getValueAsString()=="read-result" || value.getValueAsString()=="exchange" ||
+          value.getValueAsString()=="code" || value.getValueAsString()=="user"))continue;
+      ++pointers;
+    }
+    if (pointers<5)return false;
+    for (Instruction &instruction:instructions(function)) {
+      if (isa<DbgInfoIntrinsic>(instruction))continue;
+      if (++operations>128)return false; // Choose a full body; never truncate it.
+      auto *call=dyn_cast<CallBase>(&instruction);
+      if (call && call->isInlineAsm())return false;
+    }
+    return true;
+  };
   // A public definition can be inlined at its real calls without changing its
   // exported prototype or removing the definition. Require a bound, strong
   // definition: a preemptable/weak symbol may name a different implementation.
@@ -35,7 +62,7 @@ inline bool inlineRegisterResults(llvm::Module &module) {
         // effects and verification obligations are unchanged. Only a cycle
         // among inlineable aggregate helpers can repeat this transformation.
         if (callee && !callee->isDeclaration() && bound(*callee) &&
-            callee->getReturnType()->isAggregateType() &&
+            selectedABI(*callee) &&
             !callee->hasFnAttribute(Attribute::OptimizeNone) && !visit(callee))return false;
       }
       active.erase(function);complete.insert(function);return true;
@@ -47,7 +74,7 @@ inline bool inlineRegisterResults(llvm::Module &module) {
     SmallVector<CallInst *,8> selected;
     for (Function &function:module) {
       if (function.isDeclaration() || !bound(function) ||
-          !function.getReturnType()->isAggregateType() || function.isVarArg() ||
+          !selectedABI(function) || function.isVarArg() ||
           function.hasFnAttribute(Attribute::OptimizeNone) ||
           !isInlineViable(function).isSuccess() || !acyclicAggregateCalls(&function))continue;
       bool direct=true;
@@ -55,7 +82,10 @@ inline bool inlineRegisterResults(llvm::Module &module) {
         auto *call=dyn_cast<CallInst>(user);
         direct &= call && call->getCalledFunction()==&function &&
             call->getFunctionType()==function.getFunctionType() &&
-            !call->isMustTailCall() && call->getFunction()!=&function;
+            !call->isMustTailCall() && call->getFunction()!=&function &&
+            (!memoryInputs || (!call->hasOperandBundles() &&
+              !call->getMetadata("ebpfos.binding") &&
+              call->getCallingConv()==function.getCallingConv()));
       }
       if (!direct)continue; // Escaping/indirect interfaces need a linked ABI.
       for (User *user:function.users())selected.push_back(cast<CallInst>(user));
@@ -82,11 +112,22 @@ inline bool inlineRegisterResults(llvm::Module &module) {
       std::string name=callee->getName().str();
       InlineFunctionInfo information;
       if (!InlineFunction(*call,information).isSuccess())continue;
-      errs()<<"REGISTER_RESULT_INLINE "<<name<<'\n';++inlined;
+      errs()<<(memoryInputs ? "REGISTER_ARGUMENT_INLINE " : "REGISTER_RESULT_INLINE ")
+            <<name<<'\n';++inlined;
     }
     if (!inlined)break;
     changed=true;
   }
   return changed;
+}
+inline bool inlineRegisterResults(llvm::Module &module) {
+  return inlineRegisterBodies(module,false);
+}
+// Inline real, bound, small direct-call bodies whose memory arguments cannot
+// use the BPF register/scalar-tail ABI. Keep the original exported definition
+// and its source prototype; source writes/debug scopes survive the same path
+// as aggregate-result inlining. Admission still checks the full caller.
+inline bool inlineRegisterInputs(llvm::Module &module) {
+  return inlineRegisterBodies(module,true);
 }
 } // namespace component_link

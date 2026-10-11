@@ -225,6 +225,11 @@ int main(int argc, char **argv) {
     unsigned specializations = ebpfos::specializeConstantPointerArguments(*source);
     errs() << "CONSTANT_POINTER_SPECIALIZATIONS functions=" << specializations << '\n';
     while (unsigned count = ebpfos::lowerAddressValueArguments(*source, true)) addresses += count;
+    if (component_link::inlineRegisterInputs(*source)) {
+      // Inlining changes the source-use graphs, not parameter permissions.
+      ebpfos::markNumericGraphContracts(*source);
+      while (unsigned count = ebpfos::lowerAddressValueArguments(*source, true)) addresses += count;
+    }
     errs() << "ADDRESS_VALUE_ABI arguments=" << addresses << '\n';
   }
   if (Prepare)

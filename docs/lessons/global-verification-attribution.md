@@ -145,3 +145,12 @@ actual encoded `constant_first` export fixes attribution: the final separate
 guests execute 8,192 matching pairs. Both attempts remain in the archive;
 six ordinary exports have independent success and four private bound helpers
 are checked in caller context.
+
+The [memory-call ABI control/CSVs](../../experiments/v-verifier/MEMORY-CALL-ABI-20261011.md)
+repeat the opposite name mismatch: its retained ordinary global is
+`memory_step`, without the encoded spelling used by other prepared controls.
+The first stock load independently accepts all three ordinary exports but
+`MISSING_GLOBAL_ROOT` stops execution. Supplying the actually emitted name
+allows the final separate native/eBPF comparison. Both attempts are retained
+under `results/v-memory-call-abi-20261011/`; successful loading alone is not
+an executed case, and naming conventions are not BTF evidence.

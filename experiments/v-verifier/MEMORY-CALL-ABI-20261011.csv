@@ -1,0 +1,44 @@
+scope,subject,metric,value,raw_evidence
+whole_image,WK next source snapshot,newly_admitted,pending,experiments/wk-whole-kernel/STATUS.md
+scoped_compile,__register_sysctl_table baseline,stage,codegen,scoped-compilation.json
+scoped_compile,insert_header baseline,stage,codegen,scoped-compilation.json
+scoped_compile,__register_sysctl_table candidate,stage,compiled,scoped-compilation.json
+scoped_compile,insert_header candidate,stage,compiled,scoped-compilation.json
+scoped_compile,__register_sysctl_table,BPF_instruction_slots,597,final-0/program.o
+scoped_compile,insert_header,BPF_instruction_slots,352,final-2/program.o
+compiler,init_header,complete_calls_inlined,3,sysctl-prepare.log
+KVM,memory call ABI,paired_cases,8192,differential-final/comparison.json
+KVM,memory call ABI,differences,0,differential-final/comparison.json
+KVM,memory call ABI,independent_ordinary_exports,3,differential-final/stock-verifier.log
+KVM,memory call ABI,processed_instructions,158,differential-final/stock-verifier.log
+KVM,memory call ABI,vcpus,4,differential-final/comparison.json
+KVM,memory call ABI,input_seed_stride,1009,differential-final/comparison.json
+KVM,memory call ABI,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,differential-final/comparison.json
+KVM,memory call ABI,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential-final/comparison.json
+KVM,memory call ABI,plugin_sha256,ef41e508da09ae72b6400ae591cd9cc27651fe7af637e4381eaab218b4b300e4,differential-final/comparison.json
+KVM,memory call ABI,compiler,Ubuntu LLVM version 18.1.3,differential-final/comparison.json
+KVM,memory_configure,independent_global,admitted,differential-final/stock-verifier.log
+KVM,memory_step,independent_global,admitted,differential-final/stock-verifier.log
+KVM,memory_observe,independent_global,admitted,differential-final/stock-verifier.log
+KVM,initial encoded-name query,BPF_cases,0,differential/bpf-kvm.log
+KVM,intermediate name-corrected run,paired_cases,8192,differential-name-corrected/comparison.json
+KVM,intermediate name-corrected run,differences,0,differential-name-corrected/comparison.json
+host,normal,inlined,1,host/summary.json
+host,weak,inlined,0,host/summary.json
+host,preemptable,inlined,0,host/summary.json
+host,escaped,inlined,0,host/summary.json
+host,optnone,inlined,0,host/summary.json
+host,binding,inlined,0,host/summary.json
+host,musttail,inlined,0,host/summary.json
+host,large,inlined,0,host/summary.json
+host,assembly,inlined,0,host/summary.json
+host,four-capabilities,inlined,0,host/summary.json
+host,no-norecurse,inlined,0,host/summary.json
+host,open-leaf,inlined,1,host/summary.json
+host,aggregate-regression-check.json,returncode,0,aggregate-regression-check.json
+host,aggregate-final-check.json,returncode,0,aggregate-final-check.json
+host,constant-pointer ABI regression,verdict,pass,constant-regression/summary.json
+source,tools/componentizer/idioms/fixtures/memory_call_arguments.c,sha256,0122e7bc6d0db860db6872dfe454f52649094160e2c252102498be99254cba23,compiler-source/ or committed source
+source,tools/componentizer/component_link/register_results.h,sha256,9ac58e08fb7cb01a5332173cafcc7b13dcc55be9af05c53544934ebb9dad0356,compiler-source/ or committed source
+source,tools/componentizer/whole_kernel/batch_units.cpp,sha256,8d2751eb4e2b57eac6f488d5b06737d770863bfe23da82426be77e38251e6816,compiler-source/ or committed source
+source,tools/componentizer/idioms/test_memory_call_arguments.py,sha256,70936cf6f156ec5cc0f5efbae86fff9a587801314b10dd20d50fd73bba51e124,compiler-source/ or committed source
