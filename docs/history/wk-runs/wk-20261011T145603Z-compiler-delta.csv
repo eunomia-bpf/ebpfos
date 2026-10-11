@@ -460,3 +460,103 @@ overlapping compiled source roots blocked,return_to_handler (unavailable body or
 overlapping compiled source roots blocked,__apply_microcode (not compiled),12251,compiler-checkpoint.json.gz
 overlapping compiled source roots blocked,__irq_disable (not compiled),12251,compiler-checkpoint.json.gz
 overlapping compiled source roots blocked,__irq_domain_activate_irq (not compiled),12251,compiler-checkpoint.json.gz
+normalized compiler cause previous,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2189,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,305,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,1,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=STAC; effect instruction requires its lowering: STAC,150,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=STAC; effect instruction requires its lowering: STAC,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: typed CPU/context storage binding required,497,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: typed CPU/context storage binding required,-380,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",97,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=CLI; effect instruction requires its lowering: CLI,86,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=CLI; effect instruction requires its lowering: CLI,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,70,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",61,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",1,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=STI; effect instruction requires its lowering: STI,43,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=STI; effect instruction requires its lowering: STI,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,codegen: unsupported argument ABI,40,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,codegen: unsupported argument ABI,1,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,codegen: BPF stack limit exceeded,34,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,codegen: BPF stack limit exceeded,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,22,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,17,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,13,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,12,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,9,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,codegen: unsupported LLVM opcode,7,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,codegen: unsupported LLVM opcode,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,6,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,6,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=LIDT64m; effect instruction requires its lowering: LIDT64m,5,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=LIDT64m; effect instruction requires its lowering: LIDT64m,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,4,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,4,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,codegen: aggregate returns are not supported,4,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,codegen: aggregate returns are not supported,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=LGDT64m; effect instruction requires its lowering: LGDT64m,3,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=LGDT64m; effect instruction requires its lowering: LGDT64m,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",3,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=SGDT64m; effect instruction requires its lowering: SGDT64m,2,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=SGDT64m; effect instruction requires its lowering: SGDT64m,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",2,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",2,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,2,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: function reads incoming state not bound by its caller ABI: unbound.register.8,1,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: function reads incoming state not bound by its caller ABI: unbound.register.8,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,1,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=HLT; effect instruction requires its lowering: HLT,1,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=HLT; effect instruction requires its lowering: HLT,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,1,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,1,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,1,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",1,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",0,compiler-delta/cause-migrations.json.gz
+normalized compiler cause previous,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,compiler-delta/cause-migrations.json.gz
+normalized compiler cause delta,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,0,compiler-delta/cause-migrations.json.gz
+uncompiled cause migration previous,__do_trace_devres_log,assembly: typed CPU/context storage binding required,compiler-delta/remaining-migrations.json.gz
+uncompiled cause migration current,__do_trace_devres_log,codegen: unsupported argument ABI,compiler-delta/remaining-migrations.json.gz
+uncompiled cause migration previous,do_task_dead,assembly: typed CPU/context storage binding required,compiler-delta/remaining-migrations.json.gz
+uncompiled cause migration current,do_task_dead,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,compiler-delta/remaining-migrations.json.gz
+uncompiled cause migration previous,msr_update_perf,assembly: typed CPU/context storage binding required,compiler-delta/remaining-migrations.json.gz
+uncompiled cause migration current,msr_update_perf,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",compiler-delta/remaining-migrations.json.gz

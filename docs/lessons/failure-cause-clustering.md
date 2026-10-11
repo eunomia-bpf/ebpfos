@@ -123,6 +123,8 @@ new compiler or verifier success. The same readback separates all 29 newly
 uncompiled bodies into 16 indirect-call type errors, nine CPU/context bindings
 and four TRAP lowerings, rather than attributing their net count to one rule.
 
+The [repaired-image compiler delta and CSV](../history/wk-runs/wk-20261011T145603Z-compiler-delta.md) repeat the distinction between first-barrier shrinkage and successful emission. Across the same 20,965 original names, CPU/context failures fall 497→117 (380 removed), but only 377 gain compilation. Saved before/after rows show the other three still fail: `__do_trace_devres_log` at argument ABI, `do_task_dead` at TRAP and `msr_update_perf` at WRMSR recovery. Those causes each rise by one; all other counts are unchanged. The complete first-failure partition reconciles 3,717→3,340 total failures without labeling later stops as compiler losses or admissions. Raw: `results/wk-20261011T145603Z/compiler-delta/{cause-migrations.json.gz,remaining-migrations.json.gz,cause-migrations-control.py.gz}`. This is a host readback of completed compiler outcomes; KVM admission and closure remain pending, and multiple compiler/image artifacts changed.
+
 Inference: a source pattern annotation was used as part of the causal key although the actual first failure already identified a common compiler barrier.
 
 ## Options and trade-offs
