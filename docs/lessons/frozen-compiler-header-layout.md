@@ -11,6 +11,14 @@ failures; an unexplained retry remains unexplained.
 
 ## What happened
 
+The [October 11 V type-cluster check/CSV](../../experiments/v-verifier/TYPE-CLUSTER-PREREQUISITES-20261011.md)
+repeats this dependency trap with environment inputs: frozen plugins alone
+left cache assembly unlowered without WK's feature and assembly tables.
+Binding the complete four-variable WK environment restores the five scoped
+compilations. Both attempts remain in
+`results/v-type-cluster-prerequisites-20261011.tar.gz`; no candidate, KVM run
+or admission gain follows from this replay repair.
+
 SC's 2026-10-10 [34b00807 host control](https://github.com/eunomia-bpf/ebpfos/commit/34b00807de487d19cadf1e92c2e9ab71965c60bf)
 also reported invalid UTF-8/null bytes in `tools/lib/bpf/libbpf.h`, then aborted
 Clang. Afterward the physical header matched the pinned kernel commit; retry

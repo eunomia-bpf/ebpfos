@@ -1,0 +1,97 @@
+scope,function,property,value,evidence
+WK111520,collect_event,id,191,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,collect_event,own_body_admitted,False,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,collect_event,verifier_message,R1 invalid mem access 'mem_or_null',/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,collect_event,load_verifier_message,R1 invalid mem access 'mem_or_null',/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,is_x86_event,id,210,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,is_x86_event,own_body_admitted,False,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,is_x86_event,verifier_message,R1 invalid mem access 'untrusted_ptr_or_null_',/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,is_x86_event,load_verifier_message,R1 invalid mem access 'untrusted_ptr_or_null_',/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,init_scattered_cpuid_features,id,1474,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,init_scattered_cpuid_features,own_body_admitted,True,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,init_scattered_cpuid_features,verifier_message,,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,init_scattered_cpuid_features,load_verifier_message,,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,clflush_cache_range,id,2585,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,clflush_cache_range,own_body_admitted,False,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,clflush_cache_range,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,clflush_cache_range,load_verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,arch_invalidate_pmem,id,2587,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,arch_invalidate_pmem,own_body_admitted,False,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,arch_invalidate_pmem,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,arch_invalidate_pmem,load_verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,set_task_stack_end_magic,id,2738,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,set_task_stack_end_magic,own_body_admitted,False,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,set_task_stack_end_magic,verifier_message,R1 invalid mem access 'mem_or_null',/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,set_task_stack_end_magic,load_verifier_message,R1 invalid mem access 'mem_or_null',/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,sighand_ctor,id,2778,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,sighand_ctor,own_body_admitted,False,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,sighand_ctor,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,sighand_ctor,load_verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,flush_signal_handlers,id,3209,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,flush_signal_handlers,own_body_admitted,False,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,flush_signal_handlers,verifier_message,R1 invalid mem access 'mem_or_null',/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,flush_signal_handlers,load_verifier_message,R1 invalid mem access 'mem_or_null',/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,set_worker_dying,id,3403,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,set_worker_dying,own_body_admitted,False,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,set_worker_dying,verifier_message,R1 invalid mem access 'mem_or_null',/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,set_worker_dying,load_verifier_message,R1 invalid mem access 'mem_or_null',/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,find_pid_ns,id,3556,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,find_pid_ns,own_body_admitted,False,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,find_pid_ns,verifier_message,R3 invalid mem access 'mem_or_null',/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,find_pid_ns,load_verifier_message,R3 invalid mem access 'mem_or_null',/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,exchange_tids,id,3576,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,exchange_tids,own_body_admitted,False,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,exchange_tids,verifier_message,R1 invalid mem access 'mem_or_null',/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,exchange_tids,load_verifier_message,R1 invalid mem access 'mem_or_null',/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,stack_trace_consume_entry,id,6199,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,stack_trace_consume_entry,own_body_admitted,False,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,stack_trace_consume_entry,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,stack_trace_consume_entry,load_verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,regsafe,id,9529,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,regsafe,own_body_admitted,True,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,regsafe,verifier_message,,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,regsafe,load_verifier_message,access beyond struct bpf_idmap at off 4812 size 4,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,regs_exact,id,9531,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,regs_exact,own_body_admitted,True,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,regs_exact,verifier_message,,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,regs_exact,load_verifier_message,access beyond struct bpf_idmap at off 4812 size 4,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,inat_get_avx_attribute,id,20939,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,inat_get_avx_attribute,own_body_admitted,True,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,inat_get_avx_attribute,verifier_message,,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,inat_get_avx_attribute,load_verifier_message,,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,insn_init,id,20962,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,insn_init,own_body_admitted,False,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,insn_init,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+WK111520,insn_init,load_verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,/workspaces/repository/results/wk-20261011T111520Z/per-function.jsonl.gz
+scoped compiler,clflush_cache_range,nine frozen stages return zero,True,results/v-type-cluster-prerequisites-20261011/scoped-summary.json
+scoped compiler,clflush_cache_range,ELF SHA256,45814b04b29460c41c4635340a7873cb7b8dc8c323c3fda4d0757ae23cfbeff8,results/v-type-cluster-prerequisites-20261011/diagnostics/corrected-stages/2585/program.o
+emitted BTF,clflush_cache_range,parameter 0 kind/target,2/0,results/v-type-cluster-prerequisites-20261011/scoped-summary.json
+emitted BTF,clflush_cache_range,parameter 1 kind/target,1/4,results/v-type-cluster-prerequisites-20261011/scoped-summary.json
+scoped compiler,insn_init,nine frozen stages return zero,True,results/v-type-cluster-prerequisites-20261011/scoped-summary.json
+scoped compiler,insn_init,ELF SHA256,0b873ffd0fbd81ebbce0582725d33dc7fe0f00a6e885bef7c202c025c1bf3ae9,results/v-type-cluster-prerequisites-20261011/diagnostics/corrected-stages/20942/program.o
+emitted BTF,insn_init,parameter 0 kind/target,2/2,results/v-type-cluster-prerequisites-20261011/scoped-summary.json
+emitted BTF,insn_init,parameter 1 kind/target,1/4,results/v-type-cluster-prerequisites-20261011/scoped-summary.json
+emitted BTF,insn_init,parameter 2 kind/target,1/4,results/v-type-cluster-prerequisites-20261011/scoped-summary.json
+emitted BTF,insn_init,parameter 3 kind/target,2/19,results/v-type-cluster-prerequisites-20261011/scoped-summary.json
+scoped compiler,arch_invalidate_pmem,nine frozen stages return zero,True,results/v-type-cluster-prerequisites-20261011/scoped-summary.json
+scoped compiler,arch_invalidate_pmem,ELF SHA256,69b60f42ca7c359fffcde8a743a4adf8eed5a67a66df767964b18980f2391717,results/v-type-cluster-prerequisites-20261011/diagnostics/corrected-stages/2587/program.o
+emitted BTF,arch_invalidate_pmem,parameter 0 kind/target,2/0,results/v-type-cluster-prerequisites-20261011/scoped-summary.json
+emitted BTF,arch_invalidate_pmem,parameter 1 kind/target,1/8,results/v-type-cluster-prerequisites-20261011/scoped-summary.json
+scoped compiler,sighand_ctor,nine frozen stages return zero,True,results/v-type-cluster-prerequisites-20261011/scoped-summary.json
+scoped compiler,sighand_ctor,ELF SHA256,fcdb6f1e4a0f5e65bd5aa7cc10cf8215f8edff37e6cdd1f5bbdb7c04d4ad5fd3,results/v-type-cluster-prerequisites-20261011/diagnostics/corrected-stages/2778/program.o
+emitted BTF,sighand_ctor,parameter 0 kind/target,2/0,results/v-type-cluster-prerequisites-20261011/scoped-summary.json
+scoped compiler,stack_trace_consume_entry,nine frozen stages return zero,True,results/v-type-cluster-prerequisites-20261011/scoped-summary.json
+scoped compiler,stack_trace_consume_entry,ELF SHA256,46b63aea8b50cba3ab7a00c3a525134f68b5c7f1e09f3effcdee71ed08c0d525,results/v-type-cluster-prerequisites-20261011/diagnostics/corrected-stages/6196/program.o
+emitted BTF,stack_trace_consume_entry,parameter 0 kind/target,2/0,results/v-type-cluster-prerequisites-20261011/scoped-summary.json
+emitted BTF,stack_trace_consume_entry,parameter 1 kind/target,1/8,results/v-type-cluster-prerequisites-20261011/scoped-summary.json
+identity,,/workspaces/repository/.build/wk-whole-kernel/20261011T115921Z/prepared/linked.bc,f5292203d213344fdb431badfbb9c6e2d3572723c8835c0fb291bad7bd42a4e7,results/v-type-cluster-prerequisites-20261011/identities.json
+identity,,/workspaces/repository/.build/wk-typed-store-c6e040983/image/vmlinux,d1d15503aa4ee98300389b80f28fc823a24c50298fcf5208516e4b3ba198f77e,results/v-type-cluster-prerequisites-20261011/identities.json
+identity,,/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321,results/v-type-cluster-prerequisites-20261011/identities.json
+identity,,/workspaces/canonical/20261006-2d3e88d9f/p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f,results/v-type-cluster-prerequisites-20261011/identities.json
+identity,,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,results/v-type-cluster-prerequisites-20261011/identities.json
+identity,,results/v-address-join-abi-20261011.tar.gz,94ab2b64fd850aab5c581fa817e5b2bedeaa61dd3df527b6d8c641235c9fba0d,results/v-type-cluster-prerequisites-20261011/identities.json
+scope,,KVM runs,0,No new verifier or execution claim
+scope,,product rules added,0,Typed writers need producer and nullable-phase evidence
+retention,,archive SHA256,96331e2a9b42df33b9565f1635c74aabf3a760b1b80bf586ceff3ffe7eee4de5,results/v-type-cluster-prerequisites-20261011.tar.gz
+retention,,verified payloads,185,results/v-type-cluster-prerequisites-20261011.tar.gz
+retention,,archive bytes,1159565,results/v-type-cluster-prerequisites-20261011.tar.gz
