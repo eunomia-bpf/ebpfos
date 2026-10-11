@@ -25,3 +25,26 @@ Inspect range-bearing IR after the complete recipe and the actual emitted arithm
 ## Related lessons
 
 [Bit-count backend reformation](bit-count-backend-reformation.md), [zero-gain probes](zero-gain-probes.md), [pending jumps](px2-paired-byte-counter.md), [log capacity](px2-verifier-log-capacity.md), [guarded subtraction](guarded-subtraction-loops.md).
+
+## A late acyclic representation admitted the same mask walk
+
+The [2026-10-11 unfolding prototype](../../experiments/proto/core-mask-unfold/README.md)
+uses the earlier experiment's preserved baseline unit and manually establishes
+its maximum from 32-bit selected-bit removal. A generic C++ CFG cloner unfolds
+32 visits after the normal recipe, retaining early exits and all memory/call
+effects. Both controls admit in canonical stock KVM: 2,717 slots/21,908 processed
+instructions/1,259 states, or 2,693/20,170/1,380 after CFG/SSA cleanup. Original
+139-slot control still rejects at instruction 68 after 151 processed instructions.
+All retain a 24-byte stack. No budget, verifier or emitted-bytecode repair changes.
+
+This positive result has a different trade-off from count arithmetic: about
+19 times the original code size, but no backedge whose mask progress needs
+verification. It is one scoped body, not a current WK gain or an automatic
+product rule. The cloner accepts an externally justified bound; a future pass
+must recognize and prove the complete source rank relation before applying it.
+It supplies no bound for external retry or tree-pointer loops. The same objects
+complete 4,096 native/BPF comparisons each with zero differences on the existing
+L1 test image, separately identified from stock admission. Canonical test-run
+returns `-524` and executes neither control. [Analysis and five CSVs](../../experiments/proto/core-mask-unfold/analysis.md)
+retain those failed attempts and the successful bounded comparison; compressed
+raw is `results/proto-core-mask-unfold-20261011/`.

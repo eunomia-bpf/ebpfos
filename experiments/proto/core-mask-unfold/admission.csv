@@ -1,0 +1,4 @@
+variant,body_slots,load_slots,rc,loader_errno_observed,admitted,processed,instruction_limit,max_states_per_instruction,total_states,peak_states,stack_bytes,first_failure,verifier_bytes,named_body_safe,object_sha256,raw_json,raw_verifier
+baseline,139,156,-22,22,0,151,1000000,0,12,12,24,infinite loop at insn 68,73982,0,03885149f8267a96f979c7dd597079bf11952c6a29b936eadb3b271e9d934c86,loads/0.json.gz,loads/0.verifier.gz
+unfold,2717,2734,0,22,1,21908,1000000,4,1259,925,24,,9653225,1,fbae5d79bf9a84f20dc5232150a7e10bbafd5ed28de4a33ba029a1e1c68e56cf,loads/1.json.gz,loads/1.verifier.gz
+unfold-clean,2693,2710,0,22,1,20170,1000000,4,1380,933,24,,9888758,1,8027a9cc8a8723c06a2a8b136ad98004887f0394f94af1caf1ef601dd4f17fe9,loads/2.json.gz,loads/2.verifier.gz

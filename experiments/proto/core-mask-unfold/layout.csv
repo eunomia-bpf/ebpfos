@@ -1,0 +1,7 @@
+field,offset_or_size
+cpu_bytes,640
+clock_start,64
+clock_stride,64
+expires_next,24
+offset,56
+next_timer,48
