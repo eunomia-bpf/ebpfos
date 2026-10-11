@@ -199,3 +199,17 @@ Raw `results/sc-core-atomic-sources-20261011.tar.gz` retains the completed C++
 query and its corrected diagnostic build failure. No KVM or admission gain.
 
 [failure cause clustering](failure-cause-clustering.md), [barrier dependency closure](barrier-dependency-closure.md), [whole image course correction](whole-image-course-correction.md).
+
+## Scheduler source-domain recurrence, 2026-10-11
+
+SC's [CORE source-span check/CSV](../../experiments/sc-static-calls/CORE-SOURCE-SPANS-20261011.md)
+retains five actual bodies and both withheld C++ candidates. Validating an
+explicit enclosing view against a surviving child declaration changes no
+unmatched store identity; recovering `DISPFlagLocalToUnit` on hidden globals
+also leaves all 47 unchanged. Those flags describe source linkage, not the
+complete storage reached through decoded tree parents or CPU-offset tables.
+The scoped extract's declarations also differ from full-image initializers;
+its counts cannot replace WK's linked-image counts. No compiler control
+fixture, guest or product rule follows. Raw
+`results/sc-core-source-spans-20261011.tar.gz` retains all three outputs and
+LLVM-verification scope; current clock/APIC closure remains pending.

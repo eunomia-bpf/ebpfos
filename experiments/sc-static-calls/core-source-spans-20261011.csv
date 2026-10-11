@@ -1,0 +1,11 @@
+kind,subject,baseline_or_core,enclosing_view_or_image,source_local,scope
+unmapped_store,__dequeue_entity,19,19,19,same exact store identities; extracted declarations retain no initializer
+unmapped_store,__schedule,7,7,7,same exact store identities; extracted declarations retain no initializer
+unmapped_store,dequeue_entities,11,11,11,same exact store identities; extracted declarations retain no initializer
+unmapped_store,setup_arch,10,10,10,same exact store identities; extracted declarations retain no initializer
+scope,register_refined_jiffies,0,0,0,no unmatched stores in this extract
+scope,all,47,47,47,five actual bodies LLVM-verified; not a whole-image pass
+admission,newly_admitted,,,,0; both candidates withheld
+differential,native/eBPF,,,,not run
+priority,clocksource.read,1491,14389,,saved CORE/image roots; overlapping
+priority,__SCK__apic_call_read,1485,14368,,saved CORE/image roots; overlapping
