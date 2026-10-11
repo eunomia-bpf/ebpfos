@@ -40,7 +40,10 @@ inline bool inlineRegisterBodies(llvm::Module &module, bool memoryInputs) {
     if (pointers<5)return false;
     for (Instruction &instruction:instructions(function)) {
       if (isa<DbgInfoIntrinsic>(instruction))continue;
-      if (++operations>128)return false; // Choose a full body; never truncate it.
+      // A body with one use has no repeated call-site expansion. Keep the
+      // size cutoff for shared helpers; the full single-call body is still
+      // checked against the ordinary verifier instruction and stack limits.
+      if (++operations>128 && !function.hasOneUse())return false;
       auto *call=dyn_cast<CallBase>(&instruction);
       if (call && call->isInlineAsm())return false;
     }
@@ -133,7 +136,7 @@ inline bool inlineRegisterBodies(llvm::Module &module, bool memoryInputs) {
 inline bool inlineRegisterResults(llvm::Module &module) {
   return inlineRegisterBodies(module,false);
 }
-// Inline real, bound, small direct-call bodies whose memory arguments cannot
+// Inline real, bound, small or single-use bodies whose memory arguments cannot
 // use the BPF register/scalar-tail ABI. Keep the original exported definition
 // and its source prototype; source writes/debug scopes survive the same path
 // as aggregate-result inlining. Admission still checks the full caller.

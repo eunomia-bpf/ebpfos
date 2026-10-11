@@ -18,16 +18,16 @@ def main():
     signature='ptr %a,ptr %b,ptr %c,ptr %d,ptr %e,i64 %seed,i64 %flags'
     actual='ptr @a,ptr @b,ptr @c,ptr @d,ptr @e,i64 %seed,i64 7'
     for name in ('normal','weak','preemptable','escaped','optnone','binding','mixed-binding',
-                 'musttail','large','many-blocks','assembly','four-capabilities','no-norecurse','open-leaf',
+                 'musttail','large','large-shared','large-addressed','many-blocks','assembly','four-capabilities','no-norecurse','open-leaf',
                  'self-recursive','mutual-recursive'):
         linkage='weak dso_local' if name=='weak' else '' if name=='preemptable' else 'dso_local'
         attrs='noinline' + ('' if name in ('no-norecurse','self-recursive','mutual-recursive') else ' norecurse') + (' optnone' if name=='optnone' else '')
-        extra='@escape=global ptr @apply\n' if name=='escaped' else 'declare i64 @open_leaf(i64)\n' if name=='open-leaf' else ''
+        extra='@escape=global ptr @apply\n' if name in ('escaped','large-addressed') else 'declare i64 @open_leaf(i64)\n' if name=='open-leaf' else ''
         body='%v=load volatile i64,ptr %a\n'
         body+=''.join(f'%read{n}=load volatile i64,ptr %{n}\n' for n in 'bcd')
         body+=('%reade=ptrtoint ptr %e to i64\n' if name=='four-capabilities' else '%reade=load volatile i64,ptr %e\n')
         body+='%sum0=add i64 %v,%readb\n%sum1=add i64 %sum0,%readc\n%sum2=add i64 %sum1,%readd\n%sum3=add i64 %sum2,%reade\n%next=add i64 %sum3,%seed\nstore volatile i64 %next,ptr %a\n'
-        if name=='large':body+=''.join(f'%extra{i}=add i64 %seed,{i}\n' for i in range(140))
+        if name.startswith('large'):body+=''.join(f'%extra{i}=load volatile i64,ptr %a\nstore volatile i64 %extra{i},ptr %b\n' for i in range(140))
         if name=='assembly':body+='call void asm sideeffect "nop", ""()\n'
         if name=='open-leaf':body+='%leaf=call i64 @open_leaf(i64 %seed)\n'
         if name in ('self-recursive','mutual-recursive'):
@@ -46,6 +46,8 @@ def main():
         call_actual=signature if name=='musttail' else actual
         binding=', !ebpfos.binding !0' if name=='binding' else ''
         ir+=f'define dso_local i64 @entry({entry_formals}) {{\n%value={"musttail " if name=="musttail" else ""}call i64 @apply({call_actual}){binding}\nret i64 %value\n}}\n'
+        if name=='large-shared':
+            ir+=f'define dso_local i64 @second_entry(i64 %seed) {{\n%value=call i64 @apply({actual})\nret i64 %value\n}}\n'
         if name=='mixed-binding':
             ir+=f'define dso_local i64 @bound_entry(i64 %seed) {{\n%value=call i64 @apply({actual}), !ebpfos.binding !0\nret i64 %value\n}}\n'
         ir+='!0=!{}\n!1=!{!"source-ranges"}\n!2=!{!"source-globals"}\n!3=!{!"source-bitfields"}\n'
@@ -54,10 +56,10 @@ def main():
         prepared=a.out/(name+'-prepared');run(name+'-prepare',[a.units.resolve(),'--prepare','--input',source,'--out',prepared])
         text=run(name+'-ir',['llvm-dis-18',prepared/'linked.bc','-o','-'])
         entry=re.search(r'(?ms)^define[^\n]*@entry\([^\n]*\n(.*?)^}',text)[1]
-        wanted=name in ('normal','open-leaf','no-norecurse','escaped','mixed-binding','many-blocks')
+        wanted=name in ('normal','open-leaf','no-norecurse','escaped','mixed-binding','many-blocks','large')
         assert ('call i64 @apply(' not in entry)==wanted,(name,entry)
         assert re.search(r'^define[^\n]*@apply\(',text,re.M),name
-        if name=='escaped':assert '@escape = global ptr @apply' in text
+        if name in ('escaped','large-addressed'):assert '@escape = global ptr @apply' in text
         if name=='mixed-binding':
             blocked=re.search(r'(?ms)^define[^\n]*@bound_entry\([^\n]*\n(.*?)^}',text)[1]
             assert 'call i64 @apply(' in blocked and '!ebpfos.binding' in blocked
@@ -65,6 +67,9 @@ def main():
             assert 'load volatile i64' in entry and 'store volatile i64' in entry
             assert '!ebpfos.source.write.function' in entry
             assert all(x in text for x in ('source-ranges','source-globals','source-bitfields'))
+        if name=='large':
+            assert entry.count('load volatile i64')==145
+            assert entry.count('store volatile i64')==141
         if name=='open-leaf':assert 'call i64 @open_leaf' in entry
         if name=='normal':
             again=a.out/'repeat-prepared';run('repeat-prepare',[a.units.resolve(),'--prepare','--input',prepared/'linked.bc','--out',again])

@@ -1,0 +1,35 @@
+scope,item,before,after,evidence_relative_to_raw_unless_repo_path
+WK 052645Z,init_scattered_cpuid_features,compiled,admitted,wk-selected-rows.json
+WK 052645Z,check_kfunc_call,codegen,not_compiled,wk-selected-rows.json
+WK 052645Z,regsafe,compiled,admitted,wk-selected-rows.json
+WK 052645Z,regs_exact,compiled,admitted,wk-selected-rows.json
+WK 052645Z,__register_sysctl_table,codegen,not_compiled,wk-selected-rows.json
+WK 052645Z,insert_header,codegen,not_compiled,wk-selected-rows.json
+WK 052645Z,inat_get_avx_attribute,compiled,admitted,wk-selected-rows.json
+WK full headline,compiled,15578,16029,docs/history/wk-runs/wk-20261011T052645Z-descriptor-delta.md
+WK full headline,own body admitted,2545,2948,docs/history/wk-runs/wk-20261011T052645Z-descriptor-delta.md
+WK full headline,closure complete,2398,2729,docs/history/wk-runs/wk-20261011T052645Z-descriptor-delta.md
+WK full headline,own body losses,,0,docs/history/wk-runs/wk-20261011T052645Z-descriptor-delta.md
+scoped compiler,check_kfunc_call:baseline,baseline-codegen,1,kfunc-commands.json
+scoped diagnostic,baseline,,"error: kernel-src/kernel/bpf/verifier.c:13863:9: in function check_kfunc_call i32 (ptr, i32, ptr): 0x622f9c6235e0: i64 = GlobalAddress<ptr @check_special_kfunc> 0, kernel-src/kernel/bpf/verifier.c:13863:9 too many arguments",kfunc-baseline-codegen.log
+scoped compiler,check_kfunc_call:candidate,candidate-codegen,0,kfunc-commands.json
+scoped diagnostic,candidate,,,kfunc-candidate-codegen.log
+scoped compiler,candidate object bytes,,1054016,candidate-kfunc-lower/body.bpf.o
+core helper,instruction count,,367,core-body.log
+core helper,direct uses,,1,core-body.log
+core helper,original definition retained,,True,candidate-kfunc-prepared/linked.bc
+control helper,instruction count,,267,control-body.log
+control helper,volatile stores in caller,0,48,control-baseline/linked.bc;control-candidate/linked.bc
+host,eligibility controls,,18,host-final/summary.json
+host,complete volatile loads/stores,,145/141,host-final/large-prepare.log;compiler/tools/componentizer/idioms/test_memory_call_arguments.py
+separate KVM,paired cases,,8192,differential/comparison.json
+separate KVM,differences,,0,differential/comparison.json
+stock verifier,independent safe globals,,3,differential/stock-verifier.log
+stock verifier,processed instructions,,977,differential/stock-verifier.log
+toolchain,LLVM,,18.1.3,differential/comparison.json
+KVM image,BPF stock image,,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,differential/comparison.json
+KVM image,separate native image,,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential/comparison.json
+executed artifact,BPF ELF sha256,,060255ad15d354933fad22ff717555f79331f056c6f4061a5b3632f82934beca,executed-artifacts/program.o
+rule admission,functions newly admitted,,pending WK next containing run,experiments/wk-whole-kernel/STATUS.md
+raw archive,bytes,,26256727,results/v-single-call-abi-20261011.tar.gz
+raw archive,sha256,,9a73912a39c82041b201c03cb131a47851f7dac4941dbfe39fc8b9f78ea26951,results/v-single-call-abi-20261011.tar.gz
