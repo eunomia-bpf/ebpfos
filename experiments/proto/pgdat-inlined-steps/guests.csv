@@ -1,0 +1,4 @@
+guest,uname,kvm,vcpus,memory_mib,image,loads,native_cases,bpf_entry_executions,raw
+native,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,1,4,4096,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,0,6720,0,results/proto-pgdat-inlined-steps-20261011/attempt-3/native-serial.log.gz
+original,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,1,4,4096,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,2,0,0,results/proto-pgdat-inlined-steps-20261011/attempt-3/original-serial.log.gz
+stock,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,1,4,4096,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,3,0,0,results/proto-pgdat-inlined-steps-20261011/attempt-3/stock-serial.log.gz

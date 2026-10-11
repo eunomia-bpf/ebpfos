@@ -39,3 +39,31 @@ Inspect the first block after ABI cloning and again after inlining. Pair origina
 ## Related lessons
 
 [Assembly stack and vectors](assembly-stack-and-vectors.md), [BPF call ABI](bpf-call-abi.md), [stack diagnostic boundary](px2-stack-diagnostic-boundary.md).
+
+## A resumable prologue displaced a fixed argument array, 2026-10-11
+
+The [real caller/callee cut prototype](../../experiments/proto/pgdat-inlined-steps/analysis.md)
+reencountered entry placement while cloning saved `pgdat_balanced`. Cutting
+only its loops retained the original `[2 x i64]` scalar argument array for
+the actual `__zone_watermark_ok` call. The new guard/dispatch became the
+entry, while the fixed array was moved into dispatch. LLVM verification
+passed, but BPF emission rejected `pgdat_step` with `unsupported dynamic
+stack allocation`. Attempt 2 ended on the host; no guest ran.
+
+Moving this originally static entry allocation to the new first entry
+repairs emission. Stock KVM then reaches the next real failure: the
+caller-only closure rejects at 8,193 jumps after 324,061 processed
+instructions. The separate combined control LLVM-inlines the actual callee,
+SROA removes the argument array, and cutting all four source backedges
+admits at 787/750/798 instructions for one-/four-/sixteen-step groups.
+Its measured backend frame remains 16 bytes. All 6,720 native KVM
+comparisons match source answers and reads. Raw
+`results/proto-pgdat-inlined-steps-20261011/attempt-{2,3}/`, adjacent attempt,
+command, state, function and admission CSVs preserve both boundaries.
+
+This is the same placement obligation as an ABI clone's new prologue.
+Inspect the first block after adding a resumable entry; LLVM validity and
+fixed byte size do not establish backend-static placement. Preserve only
+proven original-entry static storage. This control provides no permission
+to hoist conditional/dynamic allocations or evidence that a repaired
+allocation alone admits the linked closure. No BPF entry executes.

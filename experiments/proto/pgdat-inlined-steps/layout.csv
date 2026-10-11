@@ -1,0 +1,13 @@
+type,field,offset,size
+struct.zone,1,32,1216
+struct.zone,3,48,1216
+struct.zone,4,56,1216
+struct.zone,7,96,1216
+struct.zone,12,128,1216
+struct.zone,19,192,1216
+struct.zone,25,1024,1216
+struct.zone,29,1088,1216
+struct.free_area,0,0,72
+struct.free_area,1,64,72
+struct.list_head,0,0,16
+struct.list_head,1,8,16

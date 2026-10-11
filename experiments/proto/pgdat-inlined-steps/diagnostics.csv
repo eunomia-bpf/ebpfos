@@ -1,0 +1,4 @@
+object,message,raw
+2,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-pgdat-inlined-steps-20261011/attempt-3/loads/2.verifier.gz
+3,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-pgdat-inlined-steps-20261011/attempt-3/loads/3.verifier.gz
+4,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-pgdat-inlined-steps-20261011/attempt-3/loads/4.verifier.gz

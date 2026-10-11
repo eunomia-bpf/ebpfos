@@ -1,0 +1,11 @@
+profile,populated_mask,global_counter_0,global_counter_1,drift,cpu_counter_0,cpu_counter_1,nonempty_order,nonempty_migration_type,mark,boost,highatomic,reserve,raw
+0,0,4096,0,0,0,-3,10,0,128,0,5,0;64;128,results/proto-pgdat-inlined-steps-20261011/attempt-3/native.cpp.gz
+1,1,4096,0,0,0,-3,10,0,128,0,5,0;64;128,results/proto-pgdat-inlined-steps-20261011/attempt-3/native.cpp.gz
+2,2,4096,0,0,0,-3,10,0,128,0,5,0;64;128,results/proto-pgdat-inlined-steps-20261011/attempt-3/native.cpp.gz
+3,4,4096,0,0,0,-3,10,0,128,0,5,0;64;128,results/proto-pgdat-inlined-steps-20261011/attempt-3/native.cpp.gz
+4,7,0,0,0,0,-3,10,0,128,0,5,0;64;128,results/proto-pgdat-inlined-steps-20261011/attempt-3/native.cpp.gz
+5,7,4096;0;0,0,0,0,-3,1,0,128,0,5,0;64;128,results/proto-pgdat-inlined-steps-20261011/attempt-3/native.cpp.gz
+6,7,0;4096;0,0,0,0,-3,5,0,128,0,5,0;64;128,results/proto-pgdat-inlined-steps-20261011/attempt-3/native.cpp.gz
+7,7,0;0;4096,0,0,0,-3,10,0,128,0,5,0;64;128,results/proto-pgdat-inlined-steps-20261011/attempt-3/native.cpp.gz
+8,7,150,512,512,20,-3,10,0,128,0,5,0;64;128,results/proto-pgdat-inlined-steps-20261011/attempt-3/native.cpp.gz
+9,7,-1,0,512,-2,-3,10,0,128,0,5,0;64;128,results/proto-pgdat-inlined-steps-20261011/attempt-3/native.cpp.gz

@@ -1,0 +1,6 @@
+variant,object,quantum,log_level,rc,errno,stage,load_instructions,global_functions,processed,max_states_per_insn,total_states,peak_states,mark_read,jumps,verdict,message,raw
+saved pgdat_balanced,0,0,4,-7,7,load,445,0,143376,4,1560,1560,0,8193,rejected,The sequence of 8193 jumps is too complex.,results/proto-pgdat-inlined-steps-20261011/attempt-3/loads/0.verifier.gz
+caller-only,1,1,4,-7,7,load,565,0,324061,4,3897,3897,0,8193,rejected,The sequence of 8193 jumps is too complex.,results/proto-pgdat-inlined-steps-20261011/attempt-3/loads/1.verifier.gz
+bpf,2,1,2,0,22,load,492,8,787,1,51,51,0,,admitted,,results/proto-pgdat-inlined-steps-20261011/attempt-3/loads/2.verifier.gz
+bpf,3,4,2,0,22,load,507,9,750,0,48,48,0,,admitted,,results/proto-pgdat-inlined-steps-20261011/attempt-3/loads/3.verifier.gz
+bpf,4,16,2,0,22,load,555,9,798,0,54,54,0,,admitted,,results/proto-pgdat-inlined-steps-20261011/attempt-3/loads/4.verifier.gz

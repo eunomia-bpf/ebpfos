@@ -1,0 +1,7 @@
+attempt,command,slots,bytes,source_loops,step_loops,cuts,spill_values,raw
+attempt-1,native-1-shape,59,472,4,0,4,54,results/proto-pgdat-inlined-steps-20261011/attempt-1/native-1-shape.log.gz
+attempt-2,native-1-shape,59,472,4,0,4,54,results/proto-pgdat-inlined-steps-20261011/attempt-2/native-1-shape.log.gz
+attempt-2,1-shape,49,392,2,0,2,44,results/proto-pgdat-inlined-steps-20261011/attempt-2/1-shape.log.gz
+attempt-3,native-1-shape,59,472,4,0,4,54,results/proto-pgdat-inlined-steps-20261011/attempt-3/native-1-shape.log.gz
+attempt-3,1-shape,49,392,2,0,2,44,results/proto-pgdat-inlined-steps-20261011/attempt-3/1-shape.log.gz
+attempt-3,2-shape,59,472,4,0,4,54,results/proto-pgdat-inlined-steps-20261011/attempt-3/2-shape.log.gz

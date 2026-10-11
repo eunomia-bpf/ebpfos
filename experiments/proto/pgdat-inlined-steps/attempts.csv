@@ -1,0 +1,4 @@
+attempt,execution,rc,result,raw
+attempt-1,host only,1,phase report parser did not decode debug origin names; no KVM,results/proto-pgdat-inlined-steps-20261011/attempt-1-launch.log.gz
+attempt-2,host only,1,caller-only static argument array outside first entry: unsupported dynamic stack allocation,results/proto-pgdat-inlined-steps-20261011/attempt-2/1-codegen.log.gz
+attempt-3,KVM,0,6720 native matches; two rejected and three admitted stock loads,results/proto-pgdat-inlined-steps-20261011/attempt-3/completion.json.gz

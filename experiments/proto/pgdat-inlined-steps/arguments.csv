@@ -1,0 +1,6 @@
+slot,offset,value
+0,0,order (u32)
+1,8,highest zone (i32)
+2,16,encoded first zone address
+3,24,phase: 0 fresh;1 zone;2 CPU;3 order;4 migration;5 complete
+4,32,answer valid only with status 1
