@@ -33,6 +33,16 @@ admission/closure remain pending at fixed source `4f47def8`. Reused exact
 verdicts save load effort; combining them with an old full denominator would
 still misstate coverage. The completed headline remains 13,964/2,910/2,699.
 
+The [October 11 complete compiler checkpoint/CSV](../history/wk-runs/wk-20261011T052645Z-compiler-checkpoint.md)
+records 16,029/20,965 originals compiled, 451 gains and zero losses, plus
+276/403 auxiliaries. All 21,368 prepared functions have terminal rows and
+5,063 failed stages match raw diagnostics; source-graph dependency counts
+are separate from verifier verdicts. The changed descriptor image/BTF and
+multiple compiler artifacts prevent single-rule attribution. Its 2,210.599456s
+setup/compile clock excludes load preparation, KVM and final publication;
+whole-image own-body admission and closure remain pending. Raw:
+`results/wk-20261011T052645Z/compiler-checkpoint/`.
+
 ## What happened
 
 On 2026-10-05 the [incomplete combined checkpoint](../history/m2-busybox-unified-rounds.md#20556063ed76--incomplete-combined-checkpoint), frozen at `20556063ed76`, had 101 completed compiler outcomes and 930 pending roots in its 1,031-root cohort. The first comparison counted 990 changed outcomes by including those 930 unknowns. The reporter correction excluded a comparison when either compiler outcome was pending: 60 known changes remained, all 1,031 rows stayed in `end-to-end.tsv`, and compiler totals, admission and running deltas remained unknown. Evidence: `results/m2-unified-combined-20261005/combined-partial/report/{summary.json,changes.tsv,end-to-end.tsv}` and `report-tests.log` (18 host reporting tests). The snapshot identifies the frozen compiler; the exact reporting correction is [74d852dd](https://github.com/eunomia-bpf/ebpfos/commit/74d852dd13fbac5128a2b459d1965873bc2c467e), committed at 03:54:54 UTC. Its actual `compare_rounds` change skips a root if either arm has `pending_stage=build`, counts compared and pending roots separately, and leaves incomplete candidate sets and running deltas unknown. The two host controls retain the case where neither arm is comparable and the case with one known change plus one pending root. [Whole patch and controls](https://github.com/eunomia-bpf/ebpfos/commit/74d852dd13fbac5128a2b459d1965873bc2c467e), [then-current reporting interface](https://github.com/eunomia-bpf/ebpfos/blob/74d852dd13fbac5128a2b459d1965873bc2c467e/experiments/m2-busybox-set/README.md). No guest result was claimed for that checkpoint.

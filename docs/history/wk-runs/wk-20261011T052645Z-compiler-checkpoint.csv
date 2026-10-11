@@ -1,0 +1,604 @@
+scope,metric,value,unit,raw_source
+complete compiler checkpoint,original_denominator,20965,functions,compiler-checkpoint/result.json.gz
+complete compiler checkpoint,inventory,21368,functions,compiler-checkpoint/result.json.gz
+complete compiler checkpoint,compiled_originals,16029,functions,compiler-checkpoint/result.json.gz
+complete compiler checkpoint,compiled_auxiliary,276,functions,compiler-checkpoint/result.json.gz
+complete compiler checkpoint,auxiliary_total,403,functions,compiler-checkpoint/result.json.gz
+complete compiler checkpoint,compiled_total,16305,functions,compiler-checkpoint/result.json.gz
+complete compiler checkpoint,original_input_hash_matches,15729,functions,compiler-checkpoint/result.json.gz
+complete compiler checkpoint,raw_failed_stage_exits,5063,functions,compiler-checkpoint/result.json.gz
+complete compiler checkpoint,source_graph_roots_with_uncompiled_callees,10984,functions,compiler-checkpoint/result.json.gz
+complete compiler checkpoint,source_graph_roots_with_unavailable_bindings,10743,functions,compiler-checkpoint/result.json.gz
+compiler delta,net,451,functions,compiler-checkpoint/result.json.gz
+compiler gained,ZSTD_decodeSeqHeaders,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__alloc_pages_slowpath,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__amd_pmu_enable_all,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__bts_event_start,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__cancel_work_sync,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__clockevents_unbind,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__cond_resched_lock,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__cond_resched_rwlock_read,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__cond_resched_rwlock_write,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__cpa_flush_all,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__flush_tlb_all,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__flush_workqueue,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__fput_deferred,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__free_percpu_irq,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__get_current_cr3_fast,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__hrtimer_setup,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__initstub__kmod_core__1269_8858_migration_initearly,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__intel_pmu_pebs_disable,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__intel_pmu_pebs_enable,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__mod_timer,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__nbcon_atomic_flush_pending_con,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__note_gp_changes,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__perf_event_enable,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__perf_event_exit_context,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__perf_event_read_cpu,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__perf_install_in_context,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__perf_remove_from_context,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__pmu_ctx_sched_in,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__power_supply_register,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__printk_cpu_sync_try_get,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__queue_delayed_work,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__sched_clock_gtod_offset,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__schedule_bug,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__srcu_check_read_flavor,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__sysvec_error_interrupt,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__trace_set_need_resched,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__update_prog_stats,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__wbinvd,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,__wbnoinvd,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,_prb_read_valid,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,account_idle_ticks,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,account_idle_time,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,account_steal_time,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,acpi_handle_path,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,acpi_idle_enter,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,acpi_idle_enter_s2idle,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,acpi_idle_lpi_enter,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,acpi_processor_ffh_cstate_probe,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,acpi_processor_ffh_play_dead,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,add_input_randomness,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,add_interrupt_randomness,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,alloc_buffer,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,alloc_utask,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,allocate_fake_cpuc,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,alps_disconnect,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,alps_set_protocol,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,alternative_instructions,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,amd_core_pmu_init,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,amd_pmu_check_overflow,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,amd_pmu_disable_virt,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,amd_pmu_enable_event,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,amd_pmu_enable_virt,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,amd_pmu_handle_irq,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,amd_pmu_lbr_add,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,amd_pmu_lbr_del,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,amd_pmu_lbr_sched_task,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,amd_set_dr_addr_mask,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,ap_calibrate_delay,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,ap_starting,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,apic_ack_edge,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,apic_force_complete_move,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,apply_microcode_late,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,arch_cpu_finalize_init,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,arch_cpu_idle_enter,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,arch_ftrace_trampoline_free,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,arch_ftrace_update_trampoline,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,arch_scale_freq_tick,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,array_map_update_elem,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,atkbd_connect,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bad_inode_rename2,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bdi_init,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,boot_cpu_hotplug_init,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,boot_cpu_init,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_async_cancel_and_free,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_async_schedule_op,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_cpumask_create,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_cpumask_release,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_get_raw_cpu_id,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_get_smp_processor_id,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_jit_free_exec,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_map_alloc_pages,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_mem_alloc,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_mem_cache_alloc,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_mem_cache_alloc_flags,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_mem_cache_free,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_mem_cache_free_rcu,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_mem_free,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_mem_free_rcu,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_perf_event_read,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_perf_event_read_value,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_perf_link_show_fdinfo,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_probe_write_user,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_prog_inc_misses_counter,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_prog_put,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_send_signal_common,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_stream_stage_dump_stack,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_this_cpu_ptr,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_timer_cancel,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_timer_cancel_async,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_timer_start,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bpf_wq_start,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bts_event_add,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bts_event_start,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bts_event_stop,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,bts_update,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,byd_init,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,cache_ap_register,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,cache_rendezvous_handler,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,calibrate_delay,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,calibrate_delay_is_known,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,call_function_init,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,call_rcu,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,check_cpufeature_deps,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,check_deadlock_AA,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,check_deadlock_ABBA,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,check_flush_dependency,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,check_tsc_sync_source,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,cleanup_srcu_struct,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,clockevent_i8253_init,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,clockevents_register_device,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,clocksource_select_watchdog,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,con_flush_chars,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,cond_tick_broadcast_enter,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,cond_tick_broadcast_exit,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,console_lock,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,console_trylock,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,core_pmu_enable_all,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,core_pmu_enable_event,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,cpu_disable_common,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,cpu_emergency_stop_pt,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,cpu_parse_topology,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,cpufreq_this_cpu_can_update,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,cpuhp_ap_report_dead,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,cpuhp_ap_sync_alive,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,cpuhp_online_idle,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,cpuhp_should_run,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,cpumask_any_and_distribute,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,cpumask_any_distribute,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,cr4_init,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,cr4_read_shadow,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,cr4_update_irqsoff,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,cr4_update_pce,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,crng_make_state,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,ct_kernel_enter,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,ct_kernel_enter_state,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,ct_kernel_exit,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,ct_kernel_exit_state,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,ct_nmi_enter,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,ct_nmi_exit,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,ctx_event_to_rotate,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,ctx_sched_in,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,ctx_sched_out,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,current_is_async,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,current_is_workqueue_rescuer,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,current_work,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,cyc2ns_init_boot_cpu,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,cyc2ns_init_secondary_cpus,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,default_init_apic_ldr,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,default_send_IPI_mask_allbutself_phys,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,drain_local_pages,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,dump_cpu_task,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,dump_stack_print_info,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,enable_lass,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,execmem_free,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,flush_smp_call_function_queue,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,flush_tlb_local,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,fn_show_ptregs,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,folio_end_dropbehind,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,fpu__init_disable_system_xstate,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,free_percpu,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,ftrace_dump_one,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,ftrace_init,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,function_trace_init,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,get_callchain_entry,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,get_perf_callchain,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,get_random_u16,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,get_random_u32,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,get_random_u64,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,get_random_u8,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,get_stack_info_noinstr,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,get_trace_buf,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,gfp_pfmemalloc_allowed,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,gp_try_fixup_and_notify,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,graph_trace_open,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,group_sched_out,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,housekeeping_any_cpu,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,housekeeping_setup,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,hrtimer_reprogram,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,hrtimer_run_softirq,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,hrtimer_start_range_ns,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,hrtimer_try_to_cancel,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,hrtimers_cpu_starting,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,hrtimers_init,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,htab_elem_free,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,htab_lru_percpu_map_lookup_elem,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,htab_percpu_map_lookup_elem,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,idle_thread_set_boot_cpu,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,idle_threads_init,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,in_entry_stack,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,init_srcu_struct_fields,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,init_worker_pool,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,input_allocate_device,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,input_dev_poller_queue_work,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,input_setup_polling,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,intel_bts_disable_local,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,intel_bts_enable_local,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,intel_bts_interrupt,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,intel_ds_pebs_init,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,intel_get_arch_pebs_data_config,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,intel_guest_get_msrs,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,intel_perf_event_update_pmc,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,intel_pmu_add_event,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,intel_pmu_arch_lbr_init,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,intel_pmu_del_event,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,intel_pmu_drain_pebs_core,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,intel_pmu_drain_pebs_nhm,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,intel_pmu_enable_event,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,intel_pmu_late_setup,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,intel_pmu_lbr_init_hsw,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,intel_pmu_lbr_init_skl,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,intel_pmu_pebs_add,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,intel_pmu_pebs_del,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,intel_pmu_pebs_sched_task,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,intel_pstate_hwp_enable,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,intel_pt_interrupt,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,intel_set_masks,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,intel_tfa_pmu_enable_all,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,invoke_rcu_core,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,io_check_error,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,ioapic_ack_level,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,irq_affinity_setup,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,irq_can_handle_pm,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,irq_complete_move,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,irq_fpu_usable,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,irq_matrix_allocated,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,irq_matrix_assign,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,irq_matrix_available,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,irq_matrix_offline,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,irq_work_needs_cpu,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,irq_work_run,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,irq_work_tick,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,irqhandler_duration_check,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,is_printk_cpu_sync_owner,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,is_printk_legacy_deferred,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,kd_mksound,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,kernel_fpu_end,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,ksoftirqd_should_run,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,kthread_cancel_delayed_work_timer,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,ktimerd_should_run,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,ladder_select_state,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,lapic_can_unplug_cpu,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,lapic_offline,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,leave_mm,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,load_ucode_amd_ap,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,load_ucode_ap,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,local_clock_noinstr,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,local_touch_nmi,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,lru_add_drain_cpu,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,misrouted_irq,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,native_send_call_func_ipi,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,native_smp_prepare_boot_cpu,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,nbcon_allow_unsafe_takeover,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,nbcon_context_can_proceed,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,nbcon_context_release,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,nbcon_context_try_acquire,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,nbcon_context_try_acquire_requested,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,nbcon_get_cpu_emergency_nesting,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,nbcon_get_default_prio,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,nmi_cpu_backtrace,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,nmi_panic,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,nmi_uaccess_okay,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,notify_hwp_interrupt,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,objpool_fini,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,osq_lock,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,p4_pmu_disable_all,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,p4_pmu_enable_all,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,p4_pmu_enable_event,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,p4_pmu_schedule_events,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,panic_on_other_cpu,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,panic_on_this_cpu,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,panic_try_start,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,pci_serr_error,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,pcpu_copy_value,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,pcpu_init_value,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,percpu_array_map_lookup_elem,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,perf_arch_instruction_pointer,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,perf_cpu_task_ctx,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,perf_event_disable_local,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,perf_event_exit_task_context,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,perf_event_init,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,perf_event_nmi_handler,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,perf_ftrace_event_register,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,perf_get_regs_user,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,perf_ibs_add,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,perf_ibs_del,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,perf_pending_disable,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,perf_pmu_resched,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,perf_prepare_sample,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,perf_remove_from_context,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,perf_sample_event_took,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,perf_swevent_add,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,perf_swevent_get_recursion_context,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,perf_trace_buf_alloc,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,preempt_schedule,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,prepare_uprobe_buffer,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,printk_get_console_flush_type,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,printk_get_console_flush_type.5635,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,probe_page_size_mask,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,proc_do_large_bitmap,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,proc_doulongvec_minmax_conv,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,proc_sched_show_task,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,pt_buffer_setup_aux,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,pt_event_add,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,pt_event_snapshot_aux,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,pt_event_stop,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,put_callchain_entry,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,put_unbound_pool,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,queue_oom_reaper,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,queue_work_node,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,queued_read_lock_slowpath,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,quiet_vmstat,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,raw_irqentry_exit_cond_resched,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,rb_irq_work_queue,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,rcu_barrier_handler,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,rcu_boot_init_percpu_data,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,rcu_cpu_kthread_should_run,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,rcu_force_quiescent_state,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,rcu_gp_cleanup,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,rcu_gp_kthread_wake,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,rcu_init,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,rcu_is_cpu_rrupt_from_idle,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,rcu_momentary_eqs,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,rcu_needs_cpu,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,rcu_note_context_switch,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,rcu_preempt_deferred_qs,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,rcu_qs,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,rcu_read_unlock_strict,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,rcu_report_qs_rdp,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,rcu_spawn_gp_kthread,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,rcu_tasks_kthread,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,rcu_tasks_postscan,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,rcutree_report_cpu_dead,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,read_hpet,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,remove_hrtimer,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,restricted_pointer,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,retrigger_next_event,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,ring_buffer_empty,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,ring_buffer_empty_cpu,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,ring_buffer_event_time_stamp,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,ring_buffer_peek,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,round_jiffies,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,round_jiffies_relative,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,round_jiffies_up,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,round_jiffies_up_relative,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,rto_next_cpu,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,sched_clock_idle_sleep_event,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,sched_clock_tick,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,sched_idle_set_state,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,schedule_timeout,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,select_task_rq_fair,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,serial8250_setup_port,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,set_cyc2ns_scale,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,set_worker_desc,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,setup_APIC_eilvt,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,setup_arch_pebs_sample_data,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,setup_pebs_adaptive_sample_data,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,setup_pebs_fixed_sample_data,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,single_task_running,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,smp_stop_nmi_callback,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,smpcfd_dying_cpu,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,spec_ctrl_current,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,speculative_store_bypass_ht_init,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,stack_map_get_build_id_offset,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,start_dirtytime_writeback,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,start_poll_synchronize_rcu_expedited,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,start_shepherd_timer,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,start_sync_check_timer,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,sugov_should_update_freq,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,switch_hrtimer_base,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,sync_regs,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,synchronize_rcu,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,synchronize_rcu_expedited,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tasklet_action,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tasklet_hi_action,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tasklet_kill,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,therm_throt_process,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,thermal_pm_complete,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,thermal_throttle_online,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,thermal_zone_device_init,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,thermal_zone_device_set_polling,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,throttle_active_work,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tick_assert_timekeeping_handover,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tick_broadcast_enter,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tick_broadcast_exit,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tick_broadcast_oneshot_control,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tick_check_new_device,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tick_check_replacement,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tick_handle_periodic,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tick_install_replacement,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tick_is_oneshot_available,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tick_nohz_user_enter_prepare,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tick_nohz_user_enter_prepare.6673,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tick_nohz_user_enter_prepare.841,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tick_periodic,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tick_resume_check_broadcast,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tick_shutdown,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tick_suspend,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tick_suspend_local,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,timer_delete_sync,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,timer_init_key,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,timer_shutdown_sync,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,trace_clock_global,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tracing_gen_ctx_irq_test,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tracing_record_cmdline,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tracing_record_taskinfo,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tracing_record_taskinfo_sched_switch,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tsc_restore_sched_clock_state,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,tsc_sync_check_timer_fn,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,ttwu_queue_wakelist,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,univ8250_release_irq,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,unregister_nmi_handler,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,unuse_temporary_mm,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,unwind_deferred_request,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,update_saved_topdown_regs,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,update_tfa_sched,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,uprobe_free_utask,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,va_alloc,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,vmstat_update,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,warn_alloc,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,watchdog_check_skew_remote,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,wb_domain_init,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,worker_thread,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,workqueue_softirq_action,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,x86_pmu_add,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,x86_pmu_del,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,x86_pmu_disable,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,x86_pmu_enable_all,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,x86_pmu_enable_event,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,x86_pmu_start,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,x86_pmu_stop,1,functions,compiler-checkpoint/result.json.gz
+compiler gained,zenbleed_check_cpu,1,functions,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/induction.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/sections.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/subprograms.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/abi.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/cttz.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/bounds.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/returns.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/memory.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/arg-packets.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/types.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/clamp.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/loop-counts.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/fences.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/kop-bindings.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/assembly.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/bindings.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/offsets.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/scaled.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/rounded.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/identities.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/roundtrips.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/tables.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/scalar-switches.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/wide-integers.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/asm-files.so_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/units_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/driver_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/field_authority_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/field_authority_load_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/field-tool_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/loader_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/result-codec_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,build/linker_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,image/source-names_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,image/original-inventory_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,image/assembly_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,image/bindings_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,image/prepare_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,image/prepared-inventory_executed,1,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,function_result_executed,21368,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,lower/idioms_executed,21368,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,lower/assembly_executed,21368,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,lower/optimize_executed,21368,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,lower/memory-lowering_executed,21368,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,lower/refine_executed,21368,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,lower/types_executed,21368,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,lower/assembly-requirements_executed,19136,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,lower/codegen_executed,16421,calls,compiler-checkpoint/result.json.gz
+actual compile/setup cache operation,extraction_executed,1,calls,compiler-checkpoint/result.json.gz
+setup and compilation only,cache_elapsed_seconds,2210.5994559479877,seconds,compiler-checkpoint/result.json.gz
+saved-output observer,elapsed_seconds,51.83399987407029,seconds,compiler-checkpoint/result.json.gz
+normalized compiler cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2180,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: typed CPU/context storage binding required,1625,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,292,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=STAC; effect instruction requires its lowering: STAC,143,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",89,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,79,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,codegen: unsupported argument ABI,77,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=CLI; effect instruction requires its lowering: CLI,75,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,64,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",60,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,46,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=STI; effect instruction requires its lowering: STI,36,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,codegen: BPF stack limit exceeded,23,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding,18,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,16,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,14,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,13,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,9,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,8,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,codegen: unsupported LLVM opcode,7,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,6,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,6,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=LIDT64m; effect instruction requires its lowering: LIDT64m,5,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,4,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,4,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=LGDT64m; effect instruction requires its lowering: LGDT64m,3,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",3,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,codegen: aggregate returns are not supported,3,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=SGDT64m; effect instruction requires its lowering: SGDT64m,2,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=XCHG16rm; memory instruction requires its lowering: XCHG16rm,2,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",2,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,2,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: function reads incoming state not bound by its caller ABI: unbound.register.8,1,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: locked opcode=XOR8mr; atomic memory update requires typed storage or instruction-result binding,1,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,1,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,1,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,1,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=MOV32rs; missing KOperation descriptor: MOV32rs,1,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,1,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,functions,compiler-checkpoint/result.json.gz
+normalized compiler cause,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),_copy_from_user,10750,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),copy_from_kernel_nofault,10725,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),__ebpfos_bound_apic_call_read,10723,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),__ebpfos_bound_apic_call_write,10722,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),__mod_zone_page_state,10719,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),fwnode_property_read_int_array,10718,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),ktime_get_with_offset,10718,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),mod_node_page_state,10716,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),native_write_cr4,10716,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),strncpy_from_user,10716,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),ktime_get_real_ts64,10714,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),simple_read_from_buffer,10714,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),fwnode_get_next_child_node,10713,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),ktime_get,10713,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),strnlen_user,10713,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),__next_mem_range,10712,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),__ns_ref_active_get,10712,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),__ns_ref_active_put,10712,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),__wake_up_common,10712,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),check_zeroed_user,10712,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),emulate_push_stack,10712,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),return_to_handler,10712,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),__apply_microcode,10711,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),__irq_disable,10711,functions,compiler-checkpoint/result.json.gz
+source-graph missing dependency (overlapping sets),__irq_domain_activate_irq,10711,functions,compiler-checkpoint/result.json.gz
+independent reverse rank check,_copy_from_user,1,checks,compiler-checkpoint/result.json.gz
+independent reverse rank check,copy_from_kernel_nofault,1,checks,compiler-checkpoint/result.json.gz
+independent reverse rank check,__ebpfos_bound_apic_call_read,1,checks,compiler-checkpoint/result.json.gz
+independent reverse rank check,__ebpfos_bound_apic_call_write,1,checks,compiler-checkpoint/result.json.gz
+independent reverse rank check,__mod_zone_page_state,1,checks,compiler-checkpoint/result.json.gz
+independent reverse rank check,fwnode_property_read_int_array,1,checks,compiler-checkpoint/result.json.gz
+independent reverse rank check,ktime_get_with_offset,1,checks,compiler-checkpoint/result.json.gz
+independent reverse rank check,mod_node_page_state,1,checks,compiler-checkpoint/result.json.gz
+independent reverse rank check,native_write_cr4,1,checks,compiler-checkpoint/result.json.gz
+independent reverse rank check,strncpy_from_user,1,checks,compiler-checkpoint/result.json.gz
+independent reverse rank check,ktime_get_real_ts64,1,checks,compiler-checkpoint/result.json.gz
+independent reverse rank check,simple_read_from_buffer,1,checks,compiler-checkpoint/result.json.gz
+independent reverse rank check,fwnode_get_next_child_node,1,checks,compiler-checkpoint/result.json.gz
+independent reverse rank check,ktime_get,1,checks,compiler-checkpoint/result.json.gz
+independent reverse rank check,strnlen_user,1,checks,compiler-checkpoint/result.json.gz
+normalized compiler cause explicit total,unimplemented opcode,0,functions,compiler-checkpoint/result.json.gz
