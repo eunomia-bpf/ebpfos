@@ -61,6 +61,16 @@ assertions and paired scoped objects remain in the cited archive. The existing
 8,192-pair bounded-reader differential does not execute arbitrary-address
 faults or the complete original copy.
 
+The subsequent source-ABI screen finds a separate constraint: decoded MOV
+read footprints describe accesses, not the extent of the advancing source
+object. Existing [KOperation reader controls](../../tools/componentizer/test_btf_koperation_readers.py)
+retain a bounded pointee and decline void-input promotion; zero-byte
+untrusted memory cannot satisfy the typed MOV proof. The copy's observed
+fault-address bits also reach an opaque advancing destination rather than
+the complete scalar output slot required by the numeric-use profile.
+[Handoff and CSV](../../experiments/v-verifier/NOFAULT-HUB-20261011.md)
+record this source inspection, with no new execution or caller rejection.
+
 Run 02 records native status explicitly and checks copy data only on success.
 All 1,536 native and 3,072 compiled reads then satisfy their separate contracts.
 The BPF helper returns zero/error because `bpf_probe_read_kernel_common` in

@@ -34,3 +34,7 @@ existing differential,,paired_cases,8192,results/v-late-output-abi-20261011/raw.
 existing differential,,differences,0,results/v-late-output-abi-20261011/raw.tar.gz
 existing differential,,scope,four bounded load widths; actual faults untested,results/v-late-output-abi-20261011/raw.tar.gz
 acceptance,copy_from_kernel_nofault,newly_admitted,unmeasured; WK linked CPU/context preparation stop,results/wk-20261011T210138Z/nofault-preparation/per-function.jsonl.gz
+source inspection,copy_from_kernel_nofault,source_extent,unestablished; const-void cursor advances with runtime size,kernel/mm/maccess.c
+source inspection,fault_mov8/16/32/64,proof_source_bytes,1/2/4/8; primitive readable pointee required,kernel/kernel/ebpfos/fault_loads.c
+source inspection,KOperation reader controls,void_input_promotion,excluded; bounded pointee retained; controls inspected only,tools/componentizer/test_btf_koperation_readers.py
+source inspection,fault address observations,numeric_output_profile,opaque advancing destination has no established scalar output slot,tools/componentizer/idioms/numeric_address_uses.h
