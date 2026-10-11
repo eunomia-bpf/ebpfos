@@ -30,6 +30,18 @@ No new KVM execution, semantics, original admission or WK gain was measured.
 
 ## Root cause
 
+On 2026-10-11 the file-batch integration still discarded the decoder and
+emitter's `InstructionRefusal`. Its new prefix control initially reported
+`LOCK_PREFIX` with flags zero for `lock addq`, rather than `ADD64mr` with
+LOCK. The batch now retains the actual failed attempt and shares inline
+lifting's contiguous-prefix attribution; ABI and whole-function proofs
+remain without an opcode. Three new host methods, seventeen batch methods
+and nine inline refusal methods pass. The paired all-120 overlays are
+byte-identical, with 20 instruction refusals and 18 unassigned ABI/frame/state
+failures in the [analysis and CSV](../../experiments/p-asm-files/BATCH.md);
+raw `results/p-batch-refusals-20261011/` retains the initial failed control.
+This is reporting repair, with no new instruction semantics or KVM claim.
+
 Selecting the first source site answers diagnostic order, not which instruction
 inside that site failed. Post-emission whole-function checks also left a stale
 current-instruction cursor that could blame the last RET. The compiler repair
@@ -55,7 +67,9 @@ cursor before whole-function proofs. [Emitter and requirement patch](https://git
 The [function emitter](../../tools/componentizer/plan/asm_function_lifter.h),
 [inline lifter](../../tools/componentizer/plan/asm_inline_lifter.h) and
 [requirement query](../../tools/componentizer/plan/asm_inline_requirements.h)
-own refusal metadata and its interpretation. [Implementation](../implementation.md)
+own refusal metadata and its interpretation. The
+[file batch](../../tools/componentizer/plan/asm_file_batch.h) carries the same
+facts into WK's assembly report. [Implementation](../implementation.md)
 owns first-failure ranking and expected gain; [AGENTS.md](../../AGENTS.md)
 keeps diagnostic corrections separate from real compiler/verifier outcomes.
 

@@ -47,6 +47,23 @@ struct InstructionRefusal {
   unsigned flags=0;
 };
 
+inline InstructionRefusal instructionRefusal(const FunctionInstruction &item,
+    const FunctionInstruction *following,const ObjectDecoder &decoder) {
+  InstructionRefusal result{decoder.opcodes->getName(item.inst.getOpcode()).str(),
+                            item.inst.getFlags()};
+  // MC can decode LOCK separately. Attribute the refused atomic operation
+  // to its contiguous memory update, retaining the prefix's semantics.
+  if (result.opcode=="LOCK_PREFIX" && !item.rangeEnd && !result.flags &&
+      !item.inst.getNumOperands() && following &&
+      following->offset==item.offset+item.size) {
+    const auto &description=decoder.opcodes->get(following->inst.getOpcode());
+    if (description.mayLoad() && description.mayStore())
+      result={decoder.opcodes->getName(following->inst.getOpcode()).str(),
+              following->inst.getFlags()|0x10U};
+  }
+  return result;
+}
+
 // UD2 (MC TRAP) is an invalid-opcode exception, not a memory access.
 // Linux decides whether to resume in its compiled
 // exception handler, using the trap PC, register frame and, where present,
@@ -673,7 +690,8 @@ public:
     auto fail=[&](Twine why) {
       failure=why.str();
       if (refusal && current)
-        *refusal={decoder.opcodes->getName(current->inst.getOpcode()).str(),current->inst.getFlags()};
+        *refusal=instructionRefusal(*current,
+            current+1<instructions.end()?current+1:nullptr,decoder);
       function.deleteBody();return false;
     };
     if (abi.inputs.size()!=function.arg_size() || function.isVarArg())

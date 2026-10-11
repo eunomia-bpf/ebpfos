@@ -6,6 +6,21 @@ IR-body denominator; full-run changes have no per-rule attribution.
 Execution rows compare native/BPF separately in KVM. Retired CPU arrays violate design;
 U owns routing.
 
+[Batch-refusal CSV](batch-refusals-20261011.csv) cites
+[`results/p-batch-refusals-20261011.tar.gz`](../../results/p-batch-refusals-20261011.tar.gz)
+(expanded `results/p-batch-refusals-20261011/`). LLVM 18.1.3; paired MC-only
+runs over all 120 extents, with canonical inputs referenced in place.
+
+| Rule | Functions newly admitted | Differential test |
+|---|---:|---|
+| File batch retains the actual decoder/emitter refusal opcode and prefixes; share contiguous LOCK attribution with inline lifting | 0; 20 instruction refusals now identified, 18 ABI/frame/entry-state failures retain no opcode | Diagnostics only: both complete overlays are byte-identical; 29 host methods pass. No new semantics or KVM execution |
+
+Both arms retain **35 lifted / 47 aliases / 38 unavailable**, five caller
+variants and zero named changes. The archive retains frozen compiler sources,
+tools, both reports and the initial LOCK control failure. STAC/user-access,
+cross-call IRQ state and exception frames remain P7/P8 requirements; this
+report field supplies no operation binding. WK owns full admission measurement.
+
 [Trap-context CSV](trap-context-20261011.csv) cites
 [`results/p-trap-context-20261011.tar.gz`](../../results/p-trap-context-20261011.tar.gz)
 (expanded `results/p-trap-context-20261011/`). LLVM 18.1.3; diagnostic change

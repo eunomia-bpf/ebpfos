@@ -1,0 +1,141 @@
+kind,function,status,opcode,prefixes,value,evidence
+assembly,copy_mc_enhanced_fast_string,unavailable,,,function reads incoming state not bound by its caller ABI: unbound.register.2,candidate-report.json
+assembly,__switch_to_asm,unavailable,,,function reads incoming state not bound by its caller ABI: unbound.register.4,candidate-report.json
+assembly,blake2s_compress_avx512,lifted,,,,candidate-report.json
+assembly,blake2s_compress_ssse3,lifted,,,,candidate-report.json
+assembly,asm_load_gs_index,unavailable,MOV32sr,0,"exception recovery required at offset 3: type/data 1, fixup section .entry.text offset 5196",candidate-report.json
+assembly,ibt_selftest,unavailable,LEA64r,0,symbolic data relocation requires typed data binding,candidate-report.json
+assembly,int3_selftest_asm,unavailable,INT3,0,unsupported opcode (semantics or KOperation required): INT3,candidate-report.json
+assembly,copy_to_nontemporal,lifted,,,,candidate-report.json
+assembly,csum_partial_copy_generic,lifted,,,,candidate-report.json
+assembly,asm_acpi_mp_play_dead,unavailable,JMP64r,0,unresolved external/indirect branch: ,candidate-report.json
+assembly,rdmsr_safe_regs,lifted,,,,candidate-report.json
+assembly,wrmsr_safe_regs,lifted,,,,candidate-report.json
+assembly,__memcpy,lifted,,,,candidate-report.json
+assembly,__pi_startup_64_load_idt,unavailable,LEA64r,0,non-general-purpose memory base requires typed data binding,candidate-report.json
+assembly,copy_page,lifted,,,,candidate-report.json
+assembly,sha256_ni_finup2x,unavailable,,,indexed local memory access lacks a proved frame bound at pc.2042,candidate-report.json
+assembly,sha256_ni_transform,lifted,,,,candidate-report.json
+assembly,sha256_transform_avx,lifted,,,,candidate-report.json
+assembly,sha256_transform_rorx,lifted,,,,candidate-report.json
+assembly,sha256_transform_ssse3,lifted,,,,candidate-report.json
+assembly,write_ibpb,unavailable,MOV32rm,0,symbolic data relocation requires typed data binding,candidate-report.json
+assembly,__WARN_trap,unavailable,,,unsupported declared ABI,candidate-report.json
+assembly,__clear_pages_unrolled,lifted,,,,candidate-report.json
+assembly,__fentry__,lifted,,,,candidate-report.json
+assembly,__get_user_1,unavailable,STAC,0,unsupported opcode (semantics or KOperation required): STAC,candidate-report.json
+assembly,__get_user_2,unavailable,STAC,0,unsupported opcode (semantics or KOperation required): STAC,candidate-report.json
+assembly,__get_user_4,unavailable,STAC,0,unsupported opcode (semantics or KOperation required): STAC,candidate-report.json
+assembly,__get_user_8,unavailable,STAC,0,unsupported opcode (semantics or KOperation required): STAC,candidate-report.json
+assembly,__get_user_nocheck_1,unavailable,STAC,0,unsupported opcode (semantics or KOperation required): STAC,candidate-report.json
+assembly,__get_user_nocheck_2,unavailable,,,no observed caller ABI,candidate-report.json
+assembly,__get_user_nocheck_4,unavailable,STAC,0,unsupported opcode (semantics or KOperation required): STAC,candidate-report.json
+assembly,__get_user_nocheck_8,unavailable,STAC,0,unsupported opcode (semantics or KOperation required): STAC,candidate-report.json
+assembly,__memmove,lifted,,,,candidate-report.json
+assembly,__memset,lifted,,,,candidate-report.json
+assembly,__pi___startup_64,unavailable,,,no observed caller ABI,candidate-report.json
+assembly,__pi_memcpy,lifted,,,,candidate-report.json
+assembly,__pi_memset,lifted,,,,candidate-report.json
+assembly,__pi_startup_64_setup_gdt_idt,unavailable,,,no observed caller ABI,candidate-report.json
+assembly,__put_user_1,unavailable,STAC,0,unsupported opcode (semantics or KOperation required): STAC,candidate-report.json
+assembly,__put_user_2,unavailable,STAC,0,unsupported opcode (semantics or KOperation required): STAC,candidate-report.json
+assembly,__put_user_4,unavailable,STAC,0,unsupported opcode (semantics or KOperation required): STAC,candidate-report.json
+assembly,__put_user_8,unavailable,,,incompatible single-call register ABIs,candidate-report.json
+assembly,__put_user_nocheck_1,unavailable,,,no observed caller ABI,candidate-report.json
+assembly,__put_user_nocheck_2,unavailable,,,no observed caller ABI,candidate-report.json
+assembly,__put_user_nocheck_4,unavailable,STAC,0,unsupported opcode (semantics or KOperation required): STAC,candidate-report.json
+assembly,__put_user_nocheck_8,unavailable,,,incompatible single-call register ABIs,candidate-report.json
+assembly,__static_call_return,lifted,,,,candidate-report.json
+assembly,__sw_hweight32,lifted,,,,candidate-report.json
+assembly,__sw_hweight64,lifted,,,,candidate-report.json
+assembly,arch_bpf_timed_may_goto,unavailable,,,local frame call requires stack argument and escape analysis,candidate-report.json
+assembly,clear_bhb_loop,unavailable,CALL64pcrel32,0,call requires a linked scalar C register ABI,candidate-report.json
+assembly,compat_sys_epoll_pwait,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_epoll_pwait2,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_fadvise64_64,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_fanotify_mark,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_get_robust_list,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_getitimer,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_getsockopt,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_io_pgetevents,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_io_pgetevents_time64,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_io_setup,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_io_submit,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_ipc,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_kexec_load,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_keyctl,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_mq_getsetattr,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_mq_notify,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_mq_open,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_msgctl,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_msgrcv,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_msgsnd,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_old_msgctl,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_old_semctl,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_old_shmctl,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_open_by_handle_at,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_ppoll_time32,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_process_vm_readv,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_process_vm_writev,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_pselect6_time32,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_recv,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_recvfrom,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_recvmmsg_time32,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_recvmmsg_time64,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_recvmsg,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_rt_sigtimedwait_time32,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_s390_ipc,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_semctl,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_sendmmsg,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_sendmsg,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_set_robust_list,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_setitimer,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_setsockopt,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_shmat,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_shmctl,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_signalfd,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_signalfd4,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_socketcall,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,compat_sys_timer_create,assembly alias,,,alias requires prototype-compatible linking to existing IR body,candidate-report.json
+assembly,copy_page_regs,lifted,,,,candidate-report.json
+assembly,ftrace_caller,unavailable,MOV64rm,0,symbolic data relocation requires typed data binding,candidate-report.json
+assembly,ftrace_regs_caller,unavailable,MOV64rm,0,symbolic data relocation requires typed data binding,candidate-report.json
+assembly,ftrace_stub,lifted,,,,candidate-report.json
+assembly,ftrace_stub_direct_tramp,unavailable,,,no observed caller ABI,candidate-report.json
+assembly,ftrace_stub_graph,lifted,,,,candidate-report.json
+assembly,int3_selftest_callee,lifted,,,,candidate-report.json
+assembly,memcpy,lifted,,,,candidate-report.json
+assembly,memcpy_orig,lifted,,,,candidate-report.json
+assembly,memmove,lifted,,,,candidate-report.json
+assembly,memset,lifted,,,,candidate-report.json
+assembly,memset_orig,lifted,,,,candidate-report.json
+assembly,native_save_fl,unavailable,,,no observed caller ABI,candidate-report.json
+assembly,nop_func,lifted,,,,candidate-report.json
+assembly,preempt_schedule_notrace_thunk,lifted,,,,candidate-report.json
+assembly,preempt_schedule_thunk,lifted,,,,candidate-report.json
+assembly,rep_movs_alternative,lifted,,,,candidate-report.json
+assembly,rep_stos_alternative,lifted,,,,candidate-report.json
+assembly,sev_verify_cbit,unavailable,,,no observed caller ABI,candidate-report.json
+assembly,this_cpu_cmpxchg16b_emu,unavailable,,,no observed caller ABI,candidate-report.json
+assembly,verify_cpu,unavailable,,,no observed caller ABI,candidate-report.json
+assembly,warn_thunk_thunk,unavailable,,,no observed caller ABI,candidate-report.json
+metric,selected,,,,120,all-assembly-summary.json
+metric,lifted,,,,35,all-assembly-summary.json
+metric,assembly_aliases,,,,47,all-assembly-summary.json
+metric,unavailable,,,,38,all-assembly-summary.json
+metric,caller_variants,,,,5,all-assembly-summary.json
+metric,named_outcome_changes,,,,0,all-assembly-summary.json
+metric,overlay_bitcode_identical,,,,True,all-assembly-summary.json
+metric,overlay_sha256,,,,41a6d9232bc30589d2bcd22236e0113e0ec644e6773191c5f39914f811ea0688,all-assembly-summary.json
+metric,without_instruction,,,,18,all-assembly-summary.json
+metric,instruction_refusals,,,,20,all-assembly-summary.json
+metric,new_host_methods,,,,3,candidate-refusal-tests.log
+metric,new_host_cases,,,,7,test_asm_batch_refusals.py
+metric,existing_batch_methods,,,,17,batch-tests.log
+metric,existing_inline_methods,,,,9,inline-tests.log
+metric,baseline_missing_fields,,,,3,baseline-refusal-tests.log
+metric,initial_candidate_lock_failure,,,,1,candidate-refusal-tests-first-failure.log
+metric,new_kvm_runs,,,,0,all-assembly-commands.json
+metric,new_original_compilations,,,,0,all-assembly-summary.json
+metric,new_admissions,,,,0,all-assembly-summary.json
+source,compiler_pin,,,,d35d89b45a0bd3aa5f430ae5b99a742a193784ad,compiler-source.tar

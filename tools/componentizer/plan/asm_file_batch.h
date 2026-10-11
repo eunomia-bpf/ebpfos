@@ -686,16 +686,17 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
       }
     }
     std::vector<FunctionInstruction> instructions;
+    InstructionRefusal refusal;
     if (decodeFailure.empty() && object) {
       Expected<std::vector<FunctionInstruction>> decoded=createStringError(inconvertibleErrorCode(),"image extent not in a code section");
       if (symbol) {
-        consumeError(decoded.takeError());decoded=decodeObjectFunction(*object,*symbol,decoder,&features);
+        consumeError(decoded.takeError());decoded=decodeObjectFunction(*object,*symbol,decoder,&features,&refusal);
       } else {
         uint64_t address=0;auto text=row->getString("address");
         if (text && !text->getAsInteger(16,address)) for (auto section:object->sections()) {
           if (!section.isText() || address<section.getAddress() || address-section.getAddress()>=section.getSize()) continue;
           consumeError(decoded.takeError());
-          decoded=decodeObjectExtent(*object,{section,address-section.getAddress()},*row->getInteger("size"),decoder,&features);break;
+          decoded=decodeObjectExtent(*object,{section,address-section.getAddress()},*row->getInteger("size"),decoder,&features,true,&refusal);break;
         }
       }
       if (!decoded) decodeFailure=toString(decoded.takeError());else instructions=std::move(*decoded);
@@ -715,7 +716,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     if (failure.empty()) {
       auto *declarationDebug=binding.function->getSubprogram();binding.function->setSubprogram(nullptr);
       FunctionEmitter emitter(*binding.function,decoder,*object);
-      success=emitter.emit(instructions,binding.abi,failure);
+      success=emitter.emit(instructions,binding.abi,failure,&refusal);
       // A register convention need not impose DF=0 on all callers. First
       // translate without it. If the body needs the C DF precondition, retry
       // under the fact proved at specific source sites and bind only those
@@ -724,7 +725,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
         binding.abi.directionFlagClear=true;
         failure.clear();
         FunctionEmitter conditioned(*binding.function,decoder,*object);
-        success=conditioned.emit(instructions,binding.abi,failure);
+        success=conditioned.emit(instructions,binding.abi,failure,&refusal);
         if (success) {
           binding.function->addFnAttr("ebpfos.asm.requires-clear-df");
           auto end=std::remove_if(binding.calls.begin(),binding.calls.end(),[&](CallInst *call) {
@@ -811,6 +812,12 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
       }
     }
     outcome["lifted"]=success;outcome["failure"]=failure;
+    // Use the actual failed decode/emission, not the first opcode in the
+    // extent. ABI and whole-function proofs have no instruction attribution.
+    if (!success && !refusal.opcode.empty() &&
+        (!decodeFailure.empty() || binding.failure.empty()))
+      outcome["refused_instruction"]=json::Object{{"opcode",refusal.opcode},
+          {"prefixes",int64_t(refusal.flags)}};
     outcome["status"]=success?"lifted":"unavailable";
     outcome["direction_flag_clear_on_entry"]=binding.abi.directionFlagClear;
     outcome["rebound_single_call_sites"]=int64_t(success?binding.calls.size():0);

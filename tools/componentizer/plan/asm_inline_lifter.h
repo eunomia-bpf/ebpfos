@@ -108,20 +108,10 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
   for (const auto &item:*decoded) {
     const auto &desc=decoder.opcodes->get(item.inst.getOpcode());
     StringRef opcode=decoder.opcodes->getName(item.inst.getOpcode());
-    checkedInstruction={opcode.str(),item.inst.getFlags()};
+    checkedInstruction=instructionRefusal(item,
+        &item+1<decoded->data()+decoded->size()?&item+1:nullptr,decoder);
     if (opcode=="TRAP") return refuseInstruction(trapContextRequirement(object));
     if (opcode=="LOCK_PREFIX") {
-      // LLVM's disassembler can return the standalone prefix separately.
-      // Report its contiguous memory update, retaining LOCK. This does not
-      // grant the update a lowering or change decoded instruction boundaries.
-      const auto *next=&item+1;
-      if (!item.rangeEnd && !item.inst.getFlags() && !item.inst.getNumOperands() &&
-          next<decoded->data()+decoded->size() && next->offset==item.offset+item.size) {
-        const auto &following=decoder.opcodes->get(next->inst.getOpcode());
-        if (following.mayLoad() && following.mayStore())
-          checkedInstruction={decoder.opcodes->getName(next->inst.getOpcode()).str(),
-                              next->inst.getFlags()|0x10U};
-      }
       return refuseInstruction("locked instruction requires its atomic effect lowering");
     }
     for (unsigned n=0;n<desc.getNumDefs();++n) {
