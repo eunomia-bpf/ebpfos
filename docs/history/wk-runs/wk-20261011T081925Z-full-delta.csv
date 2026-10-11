@@ -1412,3 +1412,9 @@ saved-output observer,elapsed_seconds,,22.354611547663808,,0 compiler calls; 0 K
 retained original phase clock,pre_report_seconds,,10117.349645284005,,saved reparse preserves the original phase snapshot,full-delta/timing-scope-correction.json.gz
 host regression diagnostics,tests_passed,,195,,3.268 seconds; mocks do not establish KVM execution,full-delta/host-tests-final.log.gz
 calculation interruption,admitted-row cause lookup,,TypeError,,full audit already passed; corrected continuation performs no new compile or KVM,full-delta/failed-observer.log.gz
+private payload retirement,.build/wk-whole-kernel/full-delta-081925.py,,7770,,compressed equality; publication pushed first,full-delta/observer.py.gz
+private payload retirement,.build/wk-whole-kernel/full-delta-complete-081925.py,,8406,,compressed equality; publication pushed first,full-delta/observer-complete.py.gz
+private payload retirement,.build/wk-whole-kernel/full-delta-tests.log,,1403,,compressed equality; publication pushed first,full-delta/host-tests.log.gz
+private payload retirement,.build/wk-whole-kernel/full-delta-final-tests.log,,1405,,compressed equality; publication pushed first,full-delta/host-tests-final.log.gz
+private payload retirement,.build/wk-whole-kernel/full-delta-readback.log,,557,,compressed equality; publication pushed first,full-delta/observer.log.gz
+private payload retirement,.build/wk-whole-kernel/full-delta-complete.log,,2208,,compressed equality; publication pushed first,full-delta/observer-complete.log.gz
