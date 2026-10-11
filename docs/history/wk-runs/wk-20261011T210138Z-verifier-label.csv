@@ -1,0 +1,19 @@
+run_or_scope,metric,value,raw_source_suffix
+wk-20261011T145603Z,denominator,20965,summary.json.gz
+wk-20261011T145603Z,compiled,17625,summary.json.gz
+wk-20261011T145603Z,own_body_admitted,2978,summary.json.gz
+wk-20261011T145603Z,closure_complete,2753,summary.json.gz
+wk-20261011T145603Z,image_sha256,750abad6919b553f298197f0fa4ce35362e7ad268b8957472342c1198fd3e89c,identity.json.gz
+wk-20261011T145603Z,kernel_build,/workspaces/repository/.build/wk-typed-store-5c4c21634/image,identity.json.gz
+wk-20261011T145603Z,rendered_csv_unchanged,True,render-key-data.csv.gz
+wk-20261011T145603Z,only_four_label_replacements,True,render-before.md.gz / render-after.md.gz
+wk-20261011T175901Z,denominator,20965,summary.json.gz
+wk-20261011T175901Z,compiled,17638,summary.json.gz
+wk-20261011T175901Z,own_body_admitted,3012,summary.json.gz
+wk-20261011T175901Z,closure_complete,2784,summary.json.gz
+wk-20261011T175901Z,image_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1,identity.json.gz
+wk-20261011T175901Z,kernel_build,/workspaces/repository/.build/wk-typed-store-3fde97bea/image,identity.json.gz
+wk-20261011T175901Z,rendered_csv_unchanged,True,render-key-data.csv.gz
+wk-20261011T175901Z,only_four_label_replacements,True,render-before.md.gz / render-after.md.gz
+host rendering control,compiler_calls,0,control.py.gz
+host rendering control,kvm_calls,0,control.py.gz

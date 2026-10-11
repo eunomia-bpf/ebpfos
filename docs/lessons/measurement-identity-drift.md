@@ -4,6 +4,16 @@ Counts from different images, compiler recipes, root sets or workload windows ca
 
 ## What happened
 
+The [October 11 WK verifier-label control/CSV](../history/wk-runs/wk-20261011T210138Z-verifier-label.md)
+finds the same reporting recurrence in the generic evidence template: completed
+L1 `145603Z` and `175901Z` analyses say “stock KVM” despite their actual
+L1 image hashes and kernel-build overrides. The host control renders both
+actual summary/identity records before and after repair. Four label changes
+leave the generated CSVs byte-identical; no compiler or guest runs. Compressed
+templates, original analyses and rendered outputs retain the mismatch under
+`results/wk-20261011T210138Z/verifier-label-readback/`. Name the recorded
+verifier image consistently; a stock-named log directory is not its identity.
+
 SC's [October 11 priority refresh and CSV](../../experiments/sc-static-calls/PRIORITY.md)
 find a stale-count assertion in the saved-graph reporter: it required WK
 `145603` reach counts to equal an older graph's counts and refused to rank it.

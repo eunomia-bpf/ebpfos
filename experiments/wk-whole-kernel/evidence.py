@@ -97,7 +97,7 @@ def render(name, data):
             else:
                 text+='No completed production baseline matches this canonical IR and descriptor image/BTF; no compiler delta is inferred. '
             text+=('The named gains/losses, cause-only ranks, overlapping source blockers and actual cache operations are extracted beside this analysis; '
-                   'stock loads and closure results remain pending. '
+                   'KVM loads and closure results remain pending. '
                    'The compiler-checkpoint script and compressed compilation-only table retain the calculation. '
                    'Source dependency reach is not a verifier verdict or predicted admission gain. '
                    'The setup/compile cache clock excludes preparation, KVM and final reporting/publication; it is not complete incremental latency.\n\n')
@@ -173,14 +173,14 @@ def render(name, data):
     admitted = summary.get('own_body_admitted',summary.get('admitted'))
     text = (f'# {name}\n\n'
         f'This {scope} compiled every recorded IR function independently and loaded '
-        'real compiled callees in stock KVM. It measures per-subprogram admission '
+        'real compiled callees with the recorded kernel in KVM. It measures per-subprogram admission '
         'and derives closure-complete from the recorded source/auxiliary graph; '
         'test entries are not executed. Missing bodies and bindings remain unmeasured.\n\n'
         f'Raw: `{raw}` (or its root-level `.tar.gz` archive); retained compact '
         f'comparisons: `results/wk-history/{name}.tar.gz`. '
         f'[CSV extract]({name}.csv) records counts, normalized causes, overlapping '
         'callee ranks and cache operations. Full idiom/diagnostic breakdowns remain '
-        'in `summary.json.gz`, with compressed per-function and stock logs alongside.\n\n'
+        'in `summary.json.gz`, with compressed per-function and KVM logs alongside.\n\n'
         f'Originals: {summary.get("compiled")} compiled, {admitted} own-body admitted, '
         f'{summary.get("closure_complete")} closure-complete out of '
         f'{summary.get("denominator",summary.get("measured"))}. '
@@ -188,9 +188,9 @@ def render(name, data):
     if identity:
         llvm = identity.get('llvm','not recorded').splitlines()[0]
         image = identity.get('input',{}).get('image.bzImage','not recorded')
-        text += f'Compiler: {llvm}. Recorded stock image SHA256: `{image}`; '
+        text += f'Compiler: {llvm}. Recorded verifier image SHA256: `{image}`; '
         text += f'kernel build override: `{identity.get("kernel_build")}`. '
-        text += 'The raw identity and stock logs record the actual measurement inputs.\n\n'
+        text += 'The raw identity and KVM logs record the actual measurement inputs.\n\n'
     if limitation:
         text += 'Known verifier limitation from saved focused controls: '+analysis_limitation_text(limitation['text'])+' These controls are separate from the original-function counts above.\n\n'
     if comparison:
