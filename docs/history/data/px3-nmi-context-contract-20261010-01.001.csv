@@ -1,0 +1,17 @@
+member,line_in_preview,record,key,value
+px3-nmi-context-contract-20261010-01/commands.json.gz,0,json,.length,1
+px3-nmi-context-contract-20261010-01/commands.json.gz,0,json,[0].length,11
+px3-nmi-context-contract-20261010-01/commands.json.gz,0,json,[0][0],git
+px3-nmi-context-contract-20261010-01/commands.json.gz,0,json,[0][1],-C
+px3-nmi-context-contract-20261010-01/commands.json.gz,0,json,[0][2],/workspaces/repository/kernel
+px3-nmi-context-contract-20261010-01/commands.json.gz,0,json,[0][3],archive
+px3-nmi-context-contract-20261010-01/commands.json.gz,0,json,[0][4],b809cfaaf37b
+px3-nmi-context-contract-20261010-01/commands.json.gz,0,json,[0][5],Makefile
+px3-nmi-context-contract-20261010-01/commands.json.gz,0,json,[0][6],Kbuild
+px3-nmi-context-contract-20261010-01/commands.json.gz,0,json,[0][7],include
+px3-nmi-context-contract-20261010-01/commands.json.gz,0,json,[0][8],arch/x86
+px3-nmi-context-contract-20261010-01/commands.json.gz,0,json,[0][9],scripts
+px3-nmi-context-contract-20261010-01/commands.json.gz,0,json,[0][10],mm/vmalloc.c
+px3-nmi-context-contract-20261010-01:artifact-counts,0,json,regular_files,4
+px3-nmi-context-contract-20261010-01:artifact-counts,0,json,member_bytes,8857
+px3-nmi-context-contract-20261010-01:artifact-counts,0,json,extensions..gz,4

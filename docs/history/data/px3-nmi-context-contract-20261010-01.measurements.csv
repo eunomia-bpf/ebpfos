@@ -1,0 +1,2 @@
+run,record,admitted,attach_attempted,attach_errno,attached,calls,case,changed_state,compiled_calls,cpu,cpu_errors,delivered,elapsed_ns,errno,error,errors,executed,failures,fires,insns,irq_enabled,jited_bytes,last_cpu,last_ns,last_pid,local_errors,missing_regs,mode,native_calls,not_nmi,other_cpu_changes,pid,pid_errors,recursion_misses,status,timeouts
+px3-nmi-context-contract-20261010-01,error,,,,,,,,,,,,,,Runner ended during header preparation; no live process or guest output remains; termination cause unobserved,,,,,,,,,,,,,,,,,,,,,
