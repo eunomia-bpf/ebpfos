@@ -1,0 +1,21 @@
+wk_id,source_id,function,compiled,stage,instructions,message,load,load_detail,admitted
+10881,10872,__filemap_get_folio_mpol,True,compiled,197,,not attempted,,0
+10912,10903,filemap_fault,True,compiled,468,,not attempted,,0
+10932,10923,folio_unlock,True,compiled,10,,libbpf open failure,missing extern BTF for folio_wake_bit; stock verification not reached,0
+10936,10927,folio_end_read,True,compiled,15,,libbpf open failure,missing extern BTF for folio_wake_bit; stock verification not reached,0
+11083,11074,folio_mark_dirty_lock,True,compiled,25,,not attempted,,0
+11128,11119,unlock_page,True,compiled,17,,not attempted,,0
+11222,11213,truncate_inode_pages_range,False,codegen,,"error: kernel-src/mm/truncate.c:388:6: in function truncate_inode_pages_range void (ptr, i64, i64): Looks like the BPF stack limit is exceeded.",not attempted,,0
+11230,11221,mapping_try_invalidate,False,codegen,,"error: kernel-src/mm/truncate.c:0:0: in function mapping_try_invalidate i64 (ptr, i64, i64, ptr): Looks like the BPF stack limit is exceeded.",not attempted,,0
+11233,11224,invalidate_inode_pages2_range,False,codegen,,"error: kernel-src/mm/truncate.c:691:8: in function invalidate_inode_pages2_range i32 (ptr, i64, i64): Looks like the BPF stack limit is exceeded.",not attempted,,0
+11388,11379,shmem_undo_range,False,codegen,,"error: kernel-src/mm/shmem.c:0:0: in function shmem_undo_range void (ptr, i64, i64, i1): Looks like the BPF stack limit is exceeded.",not attempted,,0
+11390,11381,shmem_get_partial_folio,True,compiled,52,,not attempted,,0
+11394,11385,shmem_get_folio_gfp,False,assembly-requirements,,error: unlowered x86 assembly: opcode=CALL64pcrel32; configured machine features required for alternatives in shmem_get_folio_gfp at line 2149128827,not attempted,,0
+11401,11392,shmem_read_folio_gfp,True,compiled,26,,not attempted,,0
+11407,11398,shmem_file_read_iter,True,compiled,163,,not attempted,,0
+11411,11402,shmem_file_splice_read,True,compiled,174,,not attempted,,0
+11426,11417,shmem_symlink,True,compiled,199,,not attempted,,0
+11434,11425,shmem_get_link,True,compiled,68,,not attempted,,0
+12012,12002,fault_dirty_shared_page,True,compiled,108,,not attempted,,0
+14205,14195,page_cache_pipe_buf_try_steal,True,compiled,57,,not attempted,,0
+14373,14363,vfs_dedupe_file_range_compare,True,compiled,204,,not attempted,,0

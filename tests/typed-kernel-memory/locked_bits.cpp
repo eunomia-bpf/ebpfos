@@ -52,7 +52,8 @@ int main() {
     unsigned offset=code.size();
     if(other){code.push_back(I(BPF_ALU|BPF_MOV|BPF_K,0));code.push_back(I(BPF_JMP|BPF_EXIT));}
     bpf_func_info functions[2]={{0,fn},{offset,fn+2}};std::vector<char> log(4<<20);bpf_attr a={};
-    a.prog_type=BPF_PROG_TYPE_SYSCALL;a.prog_flags=BPF_F_SLEEPABLE|BPF_F_EBPFOS_COMPONENT;
+    a.prog_type=name=="unmarked_raw_xor" ? BPF_PROG_TYPE_RAW_TRACEPOINT : BPF_PROG_TYPE_SYSCALL;
+    a.prog_flags=name=="unmarked_raw_xor" ? 0 : BPF_F_SLEEPABLE|BPF_F_EBPFOS_COMPONENT;
     a.prog_btf_fd=btf__fd(types);a.func_info=(unsigned long)functions;a.func_info_cnt=other?2:1;a.func_info_rec_size=sizeof(functions[0]);
     a.ebpfos_field_accesses=(unsigned long)fields.data();a.ebpfos_field_access_cnt=fields.size();
     a.insns=(unsigned long)code.data();a.insn_cnt=code.size();a.license=(unsigned long)"GPL";
@@ -70,16 +71,21 @@ int main() {
       }
       close(fd);}
   };
-  unsigned or8=0;
-  for(unsigned width:{8u,16u})for(const char *op:{"and","or"}) {
+  unsigned or8=0,xor8=0;
+  for(unsigned width:{8u,16u})for(const char *op:{"and","or","xor"}) {
     int id=btf__find_by_name_kind(native,(std::string("bpf_ebpfos_kop_locked_")+op+std::to_string(width)).c_str(),BTF_KIND_FUNC);if(id<1)return 3;
     if(width==8&&!strcmp(op,"or"))or8=id;
+    if(width==8&&!strcmp(op,"xor"))xor8=id;
     auto stack=std::vector<bpf_insn>{I(BPF_ST|BPF_DW|BPF_MEM,10,0,-8,-1),I(BPF_ALU64|BPF_MOV|BPF_X,1,10),I(BPF_ALU64|BPF_ADD|BPF_K,1,0,0,-8)};
     test(std::string("stack_")+op+std::to_string(width),stack,id,{},true);
     auto code=symbol(cpu);code.push_back(I(BPF_ALU64|BPF_MOV|BPF_X,1,0));
     test(std::string("typed_")+op+std::to_string(width),code,id,{{cpuType,0,width/8,0}},true);
   }
   auto dest=[&](unsigned var,int off=0){auto code=symbol(var);code.push_back(I(BPF_ALU64|BPF_MOV|BPF_X,1,0));if(off)code.push_back(I(BPF_ALU64|BPF_ADD|BPF_K,1,0,0,off));return code;};
+  test("missing_field_xor",dest(cpu),xor8,{},false);
+  test("partial_pointer_xor",dest(rcu,pointerOffset),xor8,{{rcuType,pointerOffset,1,0}},false);
+  test("unmarked_raw_xor",{I(BPF_ST|BPF_DW|BPF_MEM,10,0,-8,-1),I(BPF_ALU64|BPF_MOV|BPF_X,1,10),
+      I(BPF_ALU64|BPF_ADD|BPF_K,1,0,0,-8)},xor8,{},false);
   test("missing_field",dest(cpu),or8,{},false);
   test("another_function_authority",dest(cpu),or8,{{cpuType,0,1,1}},false);
   test("scalar_destination",{I(BPF_ALU64|BPF_MOV|BPF_K,1,0,0,7)},or8,{},false);

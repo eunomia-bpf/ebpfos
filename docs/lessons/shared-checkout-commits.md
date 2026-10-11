@@ -162,3 +162,12 @@ recurs on default CSV CRLF: the staged whitespace check stopped the dependent
 commit. All five extracts were normalized to LF; parsed values are unchanged.
 The reproduced failed check is compressed under
 `results/u-percpu-arithmetic-20261011/final-source/csv-crlf-check.log.gz`.
+
+P's [locked-XOR publication/CSVs](../../experiments/p-asm-files/locked-xor-20261011.md)
+exposed a submodule push-target recurrence: using the parent's `HEAD:main`
+created a new remote kernel branch rather than advancing its configured
+`ebpfos/v7.1.8` upstream. The owned commit was pushed to that upstream before
+the parent gitlink; the extra branch was removed after checking it still named
+only that owned commit. Raw `publication-correction.json` records the commands
+and final remote ref. A shared parent and pinned kernel need their own push
+ref checks; this correction changes no measured compiler or guest result.

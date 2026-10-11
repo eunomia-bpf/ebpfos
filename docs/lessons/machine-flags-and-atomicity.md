@@ -200,3 +200,17 @@ Decoded `%b`/`%w` register slices may come from wider scalar inputs. Narrow
 proofs must truncate before ZF/SF, and byte native emission needs REX to select
 SIL rather than DH. The final 37 host diagnostics cover the observed omissions;
 the finite native comparison retains the scope above.
+
+## Locked narrow XOR recurrence, 2026-10-11
+
+[P's locked-XOR analysis and CSVs](../../experiments/p-asm-files/locked-xor-20261011.md)
+retain 1,024 separate-native/eBPF KVM matches and 27 memory/context controls.
+A void-only candidate passed its initial host controls but did not bind the
+original `folio_unlock` SF output; source inspection caught this before guest
+publication. The family then exposed literal immediates with no scalar input
+constraint: MC must supply their value. SF and inverted SF now come from the
+same locked instruction, avoiding a racing reload; proof and native scratch
+results agree. The initial code-generation failure remains in
+`results/p-locked-xor-20261011/family/`; final execution and corrected runner
+metadata are in `family-published/`. Fifteen of twenty selected original bodies
+compile; this is no contention proof or whole-image admission measurement.

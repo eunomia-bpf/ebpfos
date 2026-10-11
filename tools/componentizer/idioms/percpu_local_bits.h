@@ -8,17 +8,18 @@
 namespace x86_effects {
 // A bitwise memory update is one unlocked instruction. A load/store pair permits
 // a local interrupt between the accesses; LOCK adds remote ordering. Neither
-// is the source operation. Flag results need a separate descriptor contract.
+// is the source operation. Locked XOR descriptors return SF from that same
+// instruction; other flag outputs require their own descriptor contract.
 inline bool lowerLocalBits(llvm::CallBase &call) {
   using namespace llvm;
   auto *assembly = dyn_cast<InlineAsm>(call.getCalledOperand());
-  if (!assembly || !isa<CallInst>(call) || !call.getType()->isVoidTy() ||
+  if (!assembly || !isa<CallInst>(call) || (!call.getType()->isVoidTy() && !call.getType()->isIntegerTy(8)) ||
       call.getNumOperandBundles() || assembly->canThrow() ||
       assembly->getDialect() != InlineAsm::AD_ATT) return false;
   std::vector<asm_lifter::BoundOperand> operands;
   Value *memory = nullptr, *mask = nullptr;
   unsigned argument = 0, bits = 0, memoryUses = 0;
-  bool output = false;
+  bool output = false, signOutput = false, invertSign = false;
   for (auto constraint : assembly->ParseConstraints()) {
     if (constraint.isMultipleAlternative) return false;
     if (constraint.Type == InlineAsm::isClobber) {
@@ -27,6 +28,12 @@ inline bool lowerLocalBits(llvm::CallBase &call) {
            constraint.Codes[0] != "{cc}" && constraint.Codes[0] != "{dirflag}" &&
            constraint.Codes[0] != "{fpsr}")) return false;
       continue;
+    }
+    if (constraint.Type == InlineAsm::isOutput && !constraint.isIndirect) {
+      if (signOutput || !call.getType()->isIntegerTy(8) || constraint.Codes.size()!=1 ||
+          (constraint.Codes[0]!="{@ccs}" && constraint.Codes[0]!="{@ccns}")) return false;
+      signOutput=true;invertSign=constraint.Codes[0]=="{@ccns}";
+      operands.emplace_back();continue;
     }
     if (argument == call.arg_size()) return false;
     auto *value = call.getArgOperand(argument);
@@ -69,7 +76,8 @@ inline bool lowerLocalBits(llvm::CallBase &call) {
     }
     ++argument; operands.push_back(std::move(bound));
   }
-  if (!output || memoryUses != 2 || !mask || argument != call.arg_size()) return false;
+  if (!output || memoryUses != 2 || argument != call.arg_size() ||
+      signOutput != call.getType()->isIntegerTy(8)) return false;
   std::string expanded;
   if (!asm_lifter::expand(assembly->getAsmString(), operands, expanded, true)) return false;
   SmallVector<MCInst, 2> instructions;
@@ -78,9 +86,15 @@ inline bool lowerLocalBits(llvm::CallBase &call) {
   if (!asm_lifter::parse(expanded, instructions, registers, info, {}, false, true) || instructions.size() != 1) return false;
   auto &instruction = instructions.front();
   StringRef opcode = info->getName(instruction.getOpcode());
-  StringRef operation = opcode.starts_with("AND") ? "and" : opcode.starts_with("OR") ? "or" : "";
+  StringRef operation = opcode.starts_with("AND") ? "and" : opcode.starts_with("OR") ? "or" :
+      opcode.starts_with("XOR") ? "xor" : "";
   std::string stem = operation.upper() + std::to_string(bits);
   bool locked = instruction.getFlags() == 0x10;
+  // XOR uses the same exact-width remote-atomic memory contract. The
+  // unlocked family has no XOR descriptor; retain that separate obligation.
+  if (operation == "xor" && !locked) return false;
+  if (!mask && operation != "xor") return false;
+  if (signOutput && (operation != "xor" || !locked)) return false;
   if (!locked && getKnownAlignment(memory,call.getModule()->getDataLayout(),&call).value()<bits/8) return false;
   if (operation.empty() || (instruction.getFlags() && !locked) ||
       (locked && bits > 16) || instruction.getNumOperands() != 6 ||
@@ -101,10 +115,10 @@ inline bool lowerLocalBits(llvm::CallBase &call) {
   auto &encoded = instruction.getOperand(5);
   if (encoded.isReg()) {
     StringRef name = bits == 8 ? "R12B" : bits == 16 ? "R12W" : bits == 32 ? "R12D" : "R12";
-    if (!reg(5, name)) return false;
+    if (!mask || !reg(5, name)) return false;
     if (mask->getType()->getIntegerBitWidth()<bits) return false;
-  } else if (!encoded.isImm() || !isa<ConstantInt>(mask) ||
-      APInt(bits, encoded.getImm()) != cast<ConstantInt>(mask)->getValue().sextOrTrunc(bits)) return false;
+  } else if (!encoded.isImm() || (mask && (!isa<ConstantInt>(mask) ||
+      APInt(bits, encoded.getImm()) != cast<ConstantInt>(mask)->getValue().sextOrTrunc(bits)))) return false;
   // MC validates the low register slice or narrow immediate modifier;
   // Linux passes i32 masks to ORB. Only those decoded bits participate.
   unsigned id = koperation_data::descriptorId(*call.getModule(),
@@ -115,11 +129,17 @@ inline bool lowerLocalBits(llvm::CallBase &call) {
   if (!selected) return false;
   // Narrow masks use the scalar u32 ABI; the checked store span retains the
   // original byte/halfword width, including neighboring fields.
-  Value *narrow = builder.CreateZExtOrTrunc(mask, builder.getIntNTy(bits));
+  Value *narrow = mask ? builder.CreateZExtOrTrunc(mask, builder.getIntNTy(bits)) :
+      builder.getIntN(bits,encoded.getImm());
   Value *input = bits < 32 ? builder.CreateZExt(narrow, builder.getInt32Ty()) : narrow;
   // The descriptor returns i32 even for byte/halfword updates. Describe the
   // decoded memory width, not that return width, for source access checks.
-  koperation_data::emitKoperation(builder, id, id, {selected, input}, 32, true, bits / 8, true);
+  Value *result=koperation_data::emitKoperation(builder, id, id, {selected, input}, 32, true, bits / 8, true);
+  if (signOutput) {
+    Value *sign=builder.CreateTrunc(result,builder.getInt1Ty());
+    if (invertSign) sign=builder.CreateNot(sign);
+    call.replaceAllUsesWith(builder.CreateZExt(sign,call.getType()));
+  }
   call.eraseFromParent(); return true;
 }
 inline unsigned lowerLocalBits(llvm::Module &module) {

@@ -54,3 +54,15 @@ retain `results/u-percpu-area-effects-20261011/{first,registration,repaired-regi
 Duplicating compatible descriptor generations is inexpensive in source but
 consumes the finite table; selecting the metadata ABI avoids that cost while
 requiring compiler and inventory migration together.
+
+## Locked narrow effects recurrence, 2026-10-11
+
+[P's locked-XOR analysis/controls](../../experiments/p-asm-files/locked-xor-20261011.md)
+repair the previously recorded `locked_bits_init=-7` by registering each
+AND/OR/XOR descriptor once in the common hook, with an ID-scoped filter that
+retains the previous syscall/marked non-sleeping component contexts. All 27
+KVM controls pass, including old AND/OR, new XOR and an unmarked-entry refusal;
+the capacity is unchanged. Raw `results/p-locked-xor-20261011/` retains the
+built two-file kernel patch and matrix serial/verifier output. Duplicate
+registration consumes capacity even when each individual instruction contract
+is sound; selecting one hook avoids that cost without widening permissions.

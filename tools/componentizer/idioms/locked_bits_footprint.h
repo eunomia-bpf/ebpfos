@@ -5,7 +5,7 @@
 
 namespace ebpfos {
 struct LockedBitsFootprint { llvm::Value *address,*mask; unsigned bytes; };
-// Destination authority for the decoded locked AND/OR, not a stored-value
+// Destination authority for the decoded locked AND/OR/XOR, not a stored-value
 // fact. The proof computes and checks the actual updated value itself.
 inline std::optional<LockedBitsFootprint> lockedBitsFootprint(
     llvm::Instruction &instruction,const BTF &image) {
@@ -20,7 +20,8 @@ inline std::optional<LockedBitsFootprint> lockedBitsFootprint(
   if (!access || !access->writes || (access->bytes!=1 && access->bytes!=2)) return {};
   std::string suffix=std::to_string(access->bytes*8),name=image.name(function);
   if (name!="bpf_ebpfos_kop_locked_and"+suffix &&
-      name!="bpf_ebpfos_kop_locked_or"+suffix) return {};
+      name!="bpf_ebpfos_kop_locked_or"+suffix &&
+      name!="bpf_ebpfos_kop_locked_xor"+suffix) return {};
   return LockedBitsFootprint{call->getArgOperand(0),call->getArgOperand(1),access->bytes};
 }
 }

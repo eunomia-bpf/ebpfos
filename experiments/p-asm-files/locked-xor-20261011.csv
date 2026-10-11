@@ -1,0 +1,17 @@
+metric,value
+selected_originals,20
+compiled_originals,15
+stack_stops,4
+unbound_call_result_stops,1
+scoped_loads,2
+scoped_original_admitted,0
+paired_cases,1024
+differences,0
+matrix_controls,27
+matrix_failures,0
+host_checks,34
+all_assembly_extents,120
+lifted,35
+aliases,47
+unavailable,38
+caller_variants,5
