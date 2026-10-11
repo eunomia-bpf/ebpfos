@@ -1,0 +1,32 @@
+scope,metric,value
+original_ir,denominator,20965
+original_ir,measured,20965
+original_ir,compiled,14198
+original_ir,admitted,2958
+original_ir,closure_complete,2737
+auxiliary,measured,365
+auxiliary,compiled,234
+auxiliary,admitted,13
+frozen_core_132432,total,1928
+frozen_core_132432,compiled,795
+frozen_core_132432,admitted,73
+frozen_core_132432,closure_complete,59
+frozen_core_132432,measured,1926
+delta_vs_201109,compiled,-29
+delta_vs_201109,admitted,11
+delta_vs_201109,closure_complete,9
+failure_stage,admitted,2958
+failure_stage,not_compiled,6767
+failure_stage,libbpf_failure,9608
+failure_stage,verifier_failure,1142
+failure_stage,not_checked,420
+failure_stage,not_global,1
+failure_stage,link_failure,69
+inputs,linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+inputs,vmlinux.btf,e13e42b7c001378deba22f098e7eebb65dafe11b3553434631d55e79017c8caf
+inputs,image.bzImage,2c01257669eaa8e031f08b74790628626bd6a1b57a1f5248620a2f4911e3ca58
+inputs,source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+inputs,kernel_build,/workspaces/repository/.build/wk-typed-store-094d11884/image
+inputs,compiler_git,4e1ab6a4ac259502ac2342382157062d11458506
+measurement,stock_baseline,none recorded in this run
+measurement,execution,test entries never executed

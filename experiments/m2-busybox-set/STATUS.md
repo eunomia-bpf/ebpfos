@@ -1,29 +1,24 @@
 # BusyBox kernel: completed WK measurement
 
-**WK `162136`: own-body admitted 2,910/20,965; closure-complete 2,699/20,965.** All-eBPF boot/BusyBox untested.
+**L1 WK `222602`: 2,958/20,965 own-body admitted; 2,737/20,965 closure-complete.** All-eBPF boot/BusyBox untested; test entries never executed.
 
-| Metric | Previous `132432` | Completed `162136` | Prior-plugin replay `155611` |
+| Metric | Historical stock `162136` | L1 previous `201109` | L1 completed `222602` |
 | --- | ---: | ---: | ---: |
-| Original IR measured / compiled | 20,965 / 13,932 | 20,965 / 13,964 | 20,965 / 13,932 |
-| Own-body admitted / closure-complete | 2904 / 2696 | 2910 / 2699 | 2909 / 2695 |
-| Frozen CORE measured / compiled / admitted / closed (of 1928) | 1926 / 779 / 73 / 59 | 1926 / 782 / 73 / 59 | 1926 / 779 / 73 / 59 |
+| Original IR measured / compiled | 20,965 / 13,964 | 20,965 / 14,227 | 20,965 / 14,198 |
+| Own-body admitted / closure-complete | 2910 / 2699 | 2947 / 2728 | 2958 / 2737 |
+| Frozen CORE measured / compiled / admitted / closed | 1926 / 782 / 73 / 59 | 1926 / 796 / 73 / 59 | 1926 / 795 / 73 / 59 |
 
-Canonical LLVM 18.1.3 IR/BTF and stock Linux `2d3e88d9f`; image `b068d04e3e74`, BTF `2148e80a7b61`, unchanged limits. Inputs remain at `/workspaces/canonical/20261006-2d3e88d9f/`. Current auxiliary measured/compiled/admitted: 355/228/11. No canonical copies.
+LLVM 18.1.3 canonical native IR `d391012a6ba4`; source BTF `2148e80a7b61`. The two L1 arms share descriptor BTF `e13e42b7c001` and KVM image `2c01257669ea`, built from generic typed-store kernel `094d11884` with canonical configuration and unchanged limits. Historical stock `162136` uses Linux `2d3e88d9f`, BTF `2148e80a7b61`, image `b068d04e3e74`; it is a separate compiler/image cohort. This run records no matching stock baseline, so these totals do not isolate the verifier extension. [Build evidence/CSV](../../docs/history/wk-runs/wk-typed-store-image-094d11884.md).
 
 | Rule / comparison | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| Completed current-source change versus `132432` | 6 gained, 0 lost; closures +3; multiple rules | [WK analysis/CSV](../../docs/history/wk-runs/wk-20261010T162136Z.md); load only; no per-rule attribution |
-| Prior-plugin replay versus `132432` | 6 gained, 1 lost; net +5; closures −1 | [Separate WK cohort/CSV](../../docs/history/wk-runs/wk-20261010T155611Z-delta.md); no entry execution |
-| Separate physical SRet measurement-entry repair | `rtc_ktime_to_tm` / `rtc_time64_to_tm` admitted/closed | [WK repair/CSV](../../docs/history/wk-runs/wk-20261010T162136Z-driver-sret-storage.md); unchanged Linux instructions; parent rows untouched |
+| Combined compiler changes on the same L1 image, versus `201109` | 11 gained, 0 lost; closures +9; compilation loses 29 | [WK analysis/CSV](../../docs/history/wk-runs/wk-20261010T222602Z.md); named loads only; no per-rule attribution or entry execution |
+| M2 frozen CORE verdict join | 0; CORE remains 73 admitted / 59 closed | Saved original/auxiliary rows and summary agreement; no new execution |
 
-Completed admission gains: `acpi_is_pnp_device`, `build_open_how`, `copy_cpu_funcs`, `in_gate_area`, `set_sched_topology`, `topology_reset_possible_cpus_up`. Closure gains: `build_open_how`, `copy_cpu_funcs`, `topology_reset_possible_cpus_up`. All six lie outside frozen CORE. [Named changes CSV](STATUS-162136-changes.csv) retains compilation gains too.
+Admission gains: `acpi_ps_get_opcode_name`, `cache_ap_offline`, `cpuidle_governor_latency_req`, `get_idle_time`, `ntp_adjtimex`, `ntp_clear`, `regs_query_register_offset`, `set_cpu_online`, `set_cpu_possible`, `sysctl_is_alias`, `test_taint`. All lie outside frozen CORE; the register-offset and alias-query gains are not newly closed. [Named changes CSV](STATUS-222602-changes.csv) retains every compilation loss, including the CORE member. No source-equivalence or Linux execution follows from these loads.
 
-[Audited WK delta/CSV](../../docs/history/wk-runs/wk-20261010T162136Z-delta.md) retains the final 117.46-minute controller window, including report/audit/publication; the few-minute target remains unmet. Active [WK `181917` compilation/CSV](../../docs/history/wk-runs/wk-20261010T181917Z-compiler-checkpoint.md) keeps original compilation unchanged; full admission/closure remain pending. [Selected stock feedback/CSV](../../docs/history/wk-runs/wk-20261010T181917Z-early-ready-stock.md) gains `rtc_ktime_to_tm` and `inat_get_xop_attribute` admission/closure; entries are never executed. This subset stays outside completed totals and does not rerank CORE.
+Current auxiliary measured/compiled/admitted: 365/234/13. Main normalized barriers: dependency not compiled 9607; typed CPU/context assembly 3705; unresolved indirect targets 2204. [WK STATUS](../wk-whole-kernel/STATUS.md) retains current cause/callee rankings. [Counts CSV](STATUS-222602-counts.csv) retains input and stage scope.
 
-The parent RTC entry still stops before its named-body check; the separate repair is not added to these full-run totals. [V separate native/eBPF oracle/CSV](../v-verifier/INTEGER-SRET-ABI-20261010.md) preserves all open-how return bytes. Other owners' representative differential obligations remain; stock admission is not source equivalence or execution.
+The saved 5729.7-second cache clock excludes report/audit/publication; no complete single-rule timing is recorded, and the few-minute target remains unmet. [CORE](CORE.md) joins the frozen `132432` membership to current per-function rows and full-graph closure flags without reranking. [Frozen CORE verdicts](CORE-222602-verdicts.csv). Raw: `results/wk-20261010T222602Z/`.
 
-Main normalized barriers: dependency not compiled 9490; typed CPU/context storage assembly 3711; unresolved indirect target set 2168. [WK STATUS](../wk-whole-kernel/STATUS.md) retains cause/callee rankings; [counts CSV](STATUS-162136-counts.csv) preserves stages and input context.
-
-[CORE](CORE.md) joins WK's saved original/auxiliary per-function rows to its frozen `132432` membership; no reranking. Current row closure flags are WK's full-graph result; missing/open bodies add no admission. [Frozen CORE verdict CSV](CORE-162136-verdicts.csv). Raw: `results/wk-20261010T162136Z/`. [Previous reports/history](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#core-and-status-before-completed-wk-162136-join).
-
-[IDIOMS](IDIOMS.md) and [switching obligations](../../docs/idioms/component-switching.md) remain frozen; P10/VIEWS/model extensions deferred. M2 read saved records only, with no compiler, verifier or guest run.
+[Prior STATUS/CORE](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#core-and-status-before-completed-wk-222602-join) preserve historical stock, prior-plugin and selected-stock scope. [IDIOMS](IDIOMS.md) and [switching obligations](../../docs/idioms/component-switching.md) stay frozen. M2 read saved records only; no compiler, verifier, guest or canonical copy.
