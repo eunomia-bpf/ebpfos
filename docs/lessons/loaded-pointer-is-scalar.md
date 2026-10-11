@@ -77,3 +77,33 @@ For a chain transformation, inspect the initial null edge and the terminal next-
 ## Related lessons
 
 [typed memory model](typed-memory-model.md), [debug type recovery](debug-type-recovery.md), [arena confinement](arena-confinement.md).
+
+## Scalar spills lost a continuation record's interior address, 2026-10-11
+
+The [compiled allocation-step prototype](../../experiments/proto/zone-compiled-steps/analysis.md),
+raw `results/proto-zone-compiled-steps-20261011/`, reencounters this distinction
+inside compiler-generated transport. Its first LLVM pass stores the original
+argument-cell address, `record + 32`, in a u64 record field. Stock KVM logs
+show `mem(sz=280,imm=32)` at the store, `scalar()` at the reload and
+`R1 invalid mem access 'scalar'` at the next argument load. The step and
+four/sixteen-step callers reject after 141/156/204 processed instructions,
+although all 45,864 native saved-source/step comparisons pass.
+
+This address names the current continuation record. Keeping its known
+constant GEP out of scalar spill selection and deriving it after the record's
+NULL guard preserves the incoming pointer's bounds. The corrected 272-byte
+record has one fewer spill; the three ordinary compiled step/group objects
+admit at 342/357/405 processed instructions with unchanged stock semantics
+and budgets. Both native runs retain identical case and mutation data;
+three input-cell mutations still distinguish captured arguments from fresh
+entry. Adjacent admission, case, state and mutation CSVs retain successes
+and failures. No BPF entry executes or WK gain is credited.
+
+Rematerializing this pure current-record address avoids inventing pointer
+rights from reloaded integer bytes. Recomputing a kernel object address from
+mutable inputs would instead lose source capture; those values remain
+full-width source snapshots here, with typed lifetime and authority still
+unproved. Inspect both source fidelity and the register kind at each generated
+reload. Native equality supplies the former tested observation and cannot
+predict the latter stock verdict. The [design's typed memory and Execution
+requirements](../design.md) own the general transport obligation.

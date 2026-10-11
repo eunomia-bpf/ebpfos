@@ -1,0 +1,4 @@
+stage,execution,rc,result,raw
+attempt-1,KVM,0,45864 native matches plus three mutations; original jump-sequence reject; three scalar-pointer reload rejects,results/proto-zone-compiled-steps-20261011/attempt-1/completion.json.gz
+attempt-2,KVM,0,derive argument-cell address from current record; native data unchanged; three steps admitted,results/proto-zone-compiled-steps-20261011/attempt-2/completion.json.gz
+initial extraction,host_report,1,report variant stage collided with loader stage key; use variant field,results/proto-zone-compiled-steps-20261011/extract-initial.log.gz

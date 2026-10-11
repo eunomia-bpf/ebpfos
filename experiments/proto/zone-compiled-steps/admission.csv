@@ -1,0 +1,8 @@
+variant,object,quantum,log_level,rc,errno,stage,load_instructions,global_functions,processed,max_states_per_insn,total_states,peak_states,mark_read,verdict,message,raw
+scalar spill,0,0,4,-7,7,load,178,0,323447,4,3854,3854,0,jump_sequence,The sequence of 8193 jumps is too complex.,results/proto-zone-compiled-steps-20261011/attempt-1/loads/0.verifier.gz
+scalar spill,1,1,2,-13,13,load,266,0,141,0,9,9,0,scalar_reload,R1 invalid mem access 'scalar',results/proto-zone-compiled-steps-20261011/attempt-1/loads/1.verifier.gz
+scalar spill,2,4,2,-13,13,load,281,0,156,0,11,11,0,scalar_reload,R1 invalid mem access 'scalar',results/proto-zone-compiled-steps-20261011/attempt-1/loads/2.verifier.gz
+scalar spill,3,16,2,-13,13,load,329,0,204,0,17,17,0,scalar_reload,R1 invalid mem access 'scalar',results/proto-zone-compiled-steps-20261011/attempt-1/loads/3.verifier.gz
+corrected,1,1,2,0,22,load,259,5,342,0,18,18,0,admitted,,results/proto-zone-compiled-steps-20261011/attempt-2/loads/1.verifier.gz
+corrected,2,4,2,0,22,load,274,6,357,0,20,20,0,admitted,,results/proto-zone-compiled-steps-20261011/attempt-2/loads/2.verifier.gz
+corrected,3,16,2,0,22,load,322,6,405,0,26,26,0,admitted,,results/proto-zone-compiled-steps-20261011/attempt-2/loads/3.verifier.gz

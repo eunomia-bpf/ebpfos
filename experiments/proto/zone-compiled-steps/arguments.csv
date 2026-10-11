@@ -1,0 +1,9 @@
+slot,offset,value
+0,0,order (i32)
+1,8,mark (i64)
+2,16,highest_zoneidx (i32)
+3,24,alloc_flags (i32)
+4,32,encoded zone address
+5,40,free_pages (i64)
+6,48,phase: 0 fresh;1 outer order;2 inner migration;3 complete
+7,56,answer valid only with status 1

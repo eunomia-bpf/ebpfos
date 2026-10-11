@@ -58,3 +58,34 @@ bug and interrupted transfer separately. No BPF entry executes or WK gain is
 credited; the frozen fast-branch premise excludes the complete source key's
 mutable alternative. A finite bound plus reusable scalar proof boundaries can
 help this source shape, while smaller functions alone leave its loop unresolved.
+
+## Actual allocation loops become acyclic steps, 2026-10-11
+
+The [compiled zone-watermark prototype](../../experiments/proto/zone-compiled-steps/analysis.md),
+raw `results/proto-zone-compiled-steps-20261011/`, cuts both actual source
+backedges rather than imposing the earlier caller's 0–10 order premise.
+Stock Linux 7.1.8 #10 rejects the saved original at 8,193 jumps after 323,447
+processed instructions and 3,854 total states. Corrected separately verified
+step/group functions admit at 342/357/405 instructions and 18/20/26 states.
+The generated step has 229 instruction slots and zero stack bytes, versus
+156/24 for the original, plus a conservative 272-byte continuation record.
+These are admission and code/transport costs, not cycle measurements.
+
+Two native KVM runs of the saved and transformed LLVM bodies match all
+45,864 final answers, a separate allocation predicate and every read's
+address/value/width. The main matrix re-enters from distinct record
+allocations over 52,787 pending returns, at most thirty one-step calls.
+Three further controls change all input cells after pending; captured-source
+and correct steps return true while fresh-entry restart returns false.
+The first native run already passed but three BPF cuts rejected after a
+record-interior pointer became scalar on reload. Deriving that constant
+address from the current checked record repairs the independently measured
+admission defect; see [loaded pointer provenance](loaded-pointer-is-scalar.md).
+
+The adjacent CSVs cite the original, failed cuts and corrected admissions.
+Private counter/head shapes deliberately exercise fall-through and establish
+no allocator-wide consistency, live-zone concurrency or kernel-context proof.
+No BPF entry executes, product rule is installed or WK gain is credited.
+This demonstrates one source-preserving work partition in tested inputs;
+[Design Execution/P3/P4/P7](../design.md) still requires the actual compiled
+runtime, source pointer lifetime/authority and legal same-context completion.

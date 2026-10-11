@@ -1,0 +1,40 @@
+stage,object,name,slots,stack_bytes,static_memory_loads,static_memory_stores,raw
+scalar spill,0,__zone_watermark_ok,156,24,11,8,results/proto-zone-compiled-steps-20261011/attempt-1/0.o.gz
+scalar spill,0,__ebpfos_read_64_a16_volatile,2,0,1,0,results/proto-zone-compiled-steps-20261011/attempt-1/0.o.gz
+scalar spill,0,__ebpfos_read_64_a8,2,0,1,0,results/proto-zone-compiled-steps-20261011/attempt-1/0.o.gz
+scalar spill,0,__ebpfos_read_64_a8_volatile,2,0,1,0,results/proto-zone-compiled-steps-20261011/attempt-1/0.o.gz
+scalar spill,0,__wk_load_test,16,0,4,0,results/proto-zone-compiled-steps-20261011/attempt-1/0.o.gz
+scalar spill,1,__ebpfos_read_64_a16_volatile,2,0,1,0,results/proto-zone-compiled-steps-20261011/attempt-1/1.o.gz
+scalar spill,1,__ebpfos_read_64_a8,2,0,1,0,results/proto-zone-compiled-steps-20261011/attempt-1/1.o.gz
+scalar spill,1,__ebpfos_read_64_a8_volatile,2,0,1,0,results/proto-zone-compiled-steps-20261011/attempt-1/1.o.gz
+scalar spill,1,__wk_load_test,29,0,6,6,results/proto-zone-compiled-steps-20261011/attempt-1/1.o.gz
+scalar spill,1,zone_step,231,0,41,44,results/proto-zone-compiled-steps-20261011/attempt-1/1.o.gz
+scalar spill,2,__ebpfos_read_64_a16_volatile,2,0,1,0,results/proto-zone-compiled-steps-20261011/attempt-1/2.o.gz
+scalar spill,2,__ebpfos_read_64_a8,2,0,1,0,results/proto-zone-compiled-steps-20261011/attempt-1/2.o.gz
+scalar spill,2,__ebpfos_read_64_a8_volatile,2,0,1,0,results/proto-zone-compiled-steps-20261011/attempt-1/2.o.gz
+scalar spill,2,__wk_load_test,29,0,6,6,results/proto-zone-compiled-steps-20261011/attempt-1/2.o.gz
+scalar spill,2,zone_group_4,15,0,0,0,results/proto-zone-compiled-steps-20261011/attempt-1/2.o.gz
+scalar spill,2,zone_step,231,0,41,44,results/proto-zone-compiled-steps-20261011/attempt-1/2.o.gz
+scalar spill,3,__ebpfos_read_64_a16_volatile,2,0,1,0,results/proto-zone-compiled-steps-20261011/attempt-1/3.o.gz
+scalar spill,3,__ebpfos_read_64_a8,2,0,1,0,results/proto-zone-compiled-steps-20261011/attempt-1/3.o.gz
+scalar spill,3,__ebpfos_read_64_a8_volatile,2,0,1,0,results/proto-zone-compiled-steps-20261011/attempt-1/3.o.gz
+scalar spill,3,__wk_load_test,29,0,6,6,results/proto-zone-compiled-steps-20261011/attempt-1/3.o.gz
+scalar spill,3,zone_group_16,63,0,0,0,results/proto-zone-compiled-steps-20261011/attempt-1/3.o.gz
+scalar spill,3,zone_step,231,0,41,44,results/proto-zone-compiled-steps-20261011/attempt-1/3.o.gz
+corrected,1,__ebpfos_read_64_a16_volatile,2,0,1,0,results/proto-zone-compiled-steps-20261011/attempt-2/1.o.gz
+corrected,1,__ebpfos_read_64_a8,2,0,1,0,results/proto-zone-compiled-steps-20261011/attempt-2/1.o.gz
+corrected,1,__ebpfos_read_64_a8_volatile,2,0,1,0,results/proto-zone-compiled-steps-20261011/attempt-2/1.o.gz
+corrected,1,__wk_load_test,29,0,6,6,results/proto-zone-compiled-steps-20261011/attempt-2/1.o.gz
+corrected,1,zone_step,229,0,40,43,results/proto-zone-compiled-steps-20261011/attempt-2/1.o.gz
+corrected,2,__ebpfos_read_64_a16_volatile,2,0,1,0,results/proto-zone-compiled-steps-20261011/attempt-2/2.o.gz
+corrected,2,__ebpfos_read_64_a8,2,0,1,0,results/proto-zone-compiled-steps-20261011/attempt-2/2.o.gz
+corrected,2,__ebpfos_read_64_a8_volatile,2,0,1,0,results/proto-zone-compiled-steps-20261011/attempt-2/2.o.gz
+corrected,2,__wk_load_test,29,0,6,6,results/proto-zone-compiled-steps-20261011/attempt-2/2.o.gz
+corrected,2,zone_group_4,15,0,0,0,results/proto-zone-compiled-steps-20261011/attempt-2/2.o.gz
+corrected,2,zone_step,229,0,40,43,results/proto-zone-compiled-steps-20261011/attempt-2/2.o.gz
+corrected,3,__ebpfos_read_64_a16_volatile,2,0,1,0,results/proto-zone-compiled-steps-20261011/attempt-2/3.o.gz
+corrected,3,__ebpfos_read_64_a8,2,0,1,0,results/proto-zone-compiled-steps-20261011/attempt-2/3.o.gz
+corrected,3,__ebpfos_read_64_a8_volatile,2,0,1,0,results/proto-zone-compiled-steps-20261011/attempt-2/3.o.gz
+corrected,3,__wk_load_test,29,0,6,6,results/proto-zone-compiled-steps-20261011/attempt-2/3.o.gz
+corrected,3,zone_group_16,63,0,0,0,results/proto-zone-compiled-steps-20261011/attempt-2/3.o.gz
+corrected,3,zone_step,229,0,40,43,results/proto-zone-compiled-steps-20261011/attempt-2/3.o.gz

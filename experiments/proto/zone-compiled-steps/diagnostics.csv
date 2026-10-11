@@ -1,0 +1,7 @@
+stage,object,message,raw
+scalar spill,1,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-zone-compiled-steps-20261011/attempt-1/loads/1.verifier.gz
+scalar spill,2,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-zone-compiled-steps-20261011/attempt-1/loads/2.verifier.gz
+scalar spill,3,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-zone-compiled-steps-20261011/attempt-1/loads/3.verifier.gz
+corrected,1,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-zone-compiled-steps-20261011/attempt-2/loads/1.verifier.gz
+corrected,2,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-zone-compiled-steps-20261011/attempt-2/loads/2.verifier.gz
+corrected,3,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/proto-zone-compiled-steps-20261011/attempt-2/loads/3.verifier.gz

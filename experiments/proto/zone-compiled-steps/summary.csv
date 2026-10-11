@@ -1,0 +1,7 @@
+stage,quantum,cases,answer_errors,read_trace_errors,pending,outer_pending,inner_pending,pending_eventual_true,true_results,max_calls,max_reads,source_reads,done_errors,invalid_errors,null_errors,canary_errors,relocation_errors,raw
+corrected,1,15288,0,0,42305,13177,29128,1317,1769,30,51,84305,0,0,0,0,0,results/proto-zone-compiled-steps-20261011/attempt-2/native/0.csv.gz
+corrected,4,15288,0,0,9321,2241,7080,1088,1769,8,51,84305,0,0,0,0,0,results/proto-zone-compiled-steps-20261011/attempt-2/native/0.csv.gz
+corrected,16,15288,0,0,1161,0,1161,436,1769,2,51,84305,0,0,0,0,0,results/proto-zone-compiled-steps-20261011/attempt-2/native/0.csv.gz
+scalar spill,1,15288,0,0,42305,13177,29128,1317,1769,30,51,84305,0,0,0,0,0,results/proto-zone-compiled-steps-20261011/attempt-1/native/0.csv.gz
+scalar spill,4,15288,0,0,9321,2241,7080,1088,1769,8,51,84305,0,0,0,0,0,results/proto-zone-compiled-steps-20261011/attempt-1/native/0.csv.gz
+scalar spill,16,15288,0,0,1161,0,1161,436,1769,2,51,84305,0,0,0,0,0,results/proto-zone-compiled-steps-20261011/attempt-1/native/0.csv.gz

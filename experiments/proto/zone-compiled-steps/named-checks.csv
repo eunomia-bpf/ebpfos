@@ -1,0 +1,20 @@
+stage,object,name,number,independent_safe,raw
+scalar spill,1,zone_step,1,0,results/proto-zone-compiled-steps-20261011/attempt-1/loads/1.verifier.gz
+scalar spill,2,zone_group_4,1,1,results/proto-zone-compiled-steps-20261011/attempt-1/loads/2.verifier.gz
+scalar spill,2,zone_step,2,0,results/proto-zone-compiled-steps-20261011/attempt-1/loads/2.verifier.gz
+scalar spill,3,zone_group_16,1,1,results/proto-zone-compiled-steps-20261011/attempt-1/loads/3.verifier.gz
+scalar spill,3,zone_step,2,0,results/proto-zone-compiled-steps-20261011/attempt-1/loads/3.verifier.gz
+corrected,1,zone_step,1,1,results/proto-zone-compiled-steps-20261011/attempt-2/loads/1.verifier.gz
+corrected,1,__wk_btf_5f5f656270666f735f726561645f36345f6138,2,1,results/proto-zone-compiled-steps-20261011/attempt-2/loads/1.verifier.gz
+corrected,1,__wk_btf_5f5f656270666f735f726561645f36345f61385f766f6c6174696c65,3,1,results/proto-zone-compiled-steps-20261011/attempt-2/loads/1.verifier.gz
+corrected,1,__wk_btf_5f5f656270666f735f726561645f36345f6131365f766f6c6174696c65,4,1,results/proto-zone-compiled-steps-20261011/attempt-2/loads/1.verifier.gz
+corrected,2,zone_group_4,1,1,results/proto-zone-compiled-steps-20261011/attempt-2/loads/2.verifier.gz
+corrected,2,zone_step,2,1,results/proto-zone-compiled-steps-20261011/attempt-2/loads/2.verifier.gz
+corrected,2,__wk_btf_5f5f656270666f735f726561645f36345f6138,3,1,results/proto-zone-compiled-steps-20261011/attempt-2/loads/2.verifier.gz
+corrected,2,__wk_btf_5f5f656270666f735f726561645f36345f61385f766f6c6174696c65,4,1,results/proto-zone-compiled-steps-20261011/attempt-2/loads/2.verifier.gz
+corrected,2,__wk_btf_5f5f656270666f735f726561645f36345f6131365f766f6c6174696c65,5,1,results/proto-zone-compiled-steps-20261011/attempt-2/loads/2.verifier.gz
+corrected,3,zone_group_16,1,1,results/proto-zone-compiled-steps-20261011/attempt-2/loads/3.verifier.gz
+corrected,3,zone_step,2,1,results/proto-zone-compiled-steps-20261011/attempt-2/loads/3.verifier.gz
+corrected,3,__wk_btf_5f5f656270666f735f726561645f36345f6138,3,1,results/proto-zone-compiled-steps-20261011/attempt-2/loads/3.verifier.gz
+corrected,3,__wk_btf_5f5f656270666f735f726561645f36345f61385f766f6c6174696c65,4,1,results/proto-zone-compiled-steps-20261011/attempt-2/loads/3.verifier.gz
+corrected,3,__wk_btf_5f5f656270666f735f726561645f36345f6131365f766f6c6174696c65,5,1,results/proto-zone-compiled-steps-20261011/attempt-2/loads/3.verifier.gz
