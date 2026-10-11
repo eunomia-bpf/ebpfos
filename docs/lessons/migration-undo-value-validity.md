@@ -150,3 +150,33 @@ with deferred competitors; no extra journal storage or performance claim.
 Owner death, phase reuse and general retirement remain open. This extends the
 existing recovery lesson rather than adding a separate rule; design replacement
 safety and AGENTS.md retain the requirements.
+
+## Old cleanup cleared a reused journal's new validity flag
+
+[Migration journal reuse](../../experiments/proto/migration-journal-reuse/README.md)
+reserves exclusive undo ownership and restores the counter before its hold.
+The failing policy reopens original-layout access with its last journal-validity
+clear still pending. A normal write finishes and a second migration saves the
+updated counter in the same journal, sets valid=1, overwrites the field and
+returns an injected error. All 16 early-reopening trials per separate
+native/stock-JIT KVM guest then let the old undo clear that new flag. Second
+recovery reads the updated saved counter but valid=0, skips restoration and
+leaves the marker as the counter. Both undos return busy tag 1 successfully;
+final tag, phase, validity, sum and call count miss the incorrect field value.
+
+All 16 cleanup-before-reopening controls finish journal writes before exposing
+reuse; all 16 return-before-reuse controls finish the actual first call before
+the next migration. Both preserve original-access results and final state.
+Native and JIT match 128 trials, 1,536 shared snapshots and 256 actor reports;
+all 64 stock loads admit. Each guest completes 592 entries and 48 held first
+undos with zero diagnostic timeouts, unexpected errors or recursion misses.
+The first builds, guests and extraction succeed; compressed raw is retained.
+
+The restored object's fields can be correct while an old recovery call still
+has authority to change reusable journal storage. The no-remaining-writes
+boundary above must include those journal fields. Moving the final clear
+before reopening needs no extra storage here; actual-return ordering also
+works. This measures two migrations on one unchanged object, not arbitrary
+epoch reuse, owner-death recovery or code retirement. No performance or
+production wait bound is established. This extends the same recovery lesson;
+design replacement safety and AGENTS.md retain the rules.
