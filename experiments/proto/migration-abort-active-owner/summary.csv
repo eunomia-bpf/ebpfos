@@ -1,0 +1,7 @@
+run,mode,policy,trials,source_entries,writes,reads,claims,prefixes,prefix_failures,aborts,valid_undos,undos_while_owner_active,layout_stores_after_abort,release_calls,correct_following_write_returns,wrong_final_reads,final_states_matching_baseline,unchanged_sum_and_call_count,held_prefixes,timeouts,errors
+proto-migration-abort-active-owner-20261011-01,native,no_migration,16,64,32,32,0,0,0,0,0,0,0,0,16,0,16,16,0,0,0
+proto-migration-abort-active-owner-20261011-01,native,abort_while_held,16,128,32,32,16,16,16,16,16,16,16,16,16,16,0,16,16,0,0
+proto-migration-abort-active-owner-20261011-01,native,abort_after_return,16,128,32,32,16,16,16,16,16,0,0,16,16,0,16,16,16,0,0
+proto-migration-abort-active-owner-20261011-01,compiled,no_migration,16,64,32,32,0,0,0,0,0,0,0,0,16,0,16,16,0,0,0
+proto-migration-abort-active-owner-20261011-01,compiled,abort_while_held,16,128,32,32,16,16,16,16,16,16,16,16,16,16,0,16,16,0,0
+proto-migration-abort-active-owner-20261011-01,compiled,abort_after_return,16,128,32,32,16,16,16,16,16,0,0,16,16,0,16,16,16,0,0

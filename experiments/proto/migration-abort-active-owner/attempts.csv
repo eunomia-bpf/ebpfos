@@ -1,0 +1,5 @@
+run,mode,status,trials,shared_snapshots,actor_reports,source_entries,writes,reads,claims,prefix_failures,aborts,valid_undos,release_calls,held_prefixes,wrong_final_reads,timeouts,controller_rc,errors,extraction_rc
+proto-migration-abort-active-owner-20261011-01,native,completed_and_extracted,48,480,96,320,96,96,32,32,32,32,32,32,16,0,0,0,
+proto-migration-abort-active-owner-20261011-01,compiled,completed_and_extracted,48,480,96,320,96,96,32,32,32,32,32,32,16,0,0,0,
+proto-migration-abort-active-owner-20261011-01,host_extraction,initial_failed_caller_marker,0,,,0,,,,,,,,,,,,,1
+proto-migration-abort-active-owner-20261011-01,host_extraction,corrected_and_extracted,0,,,0,,,,,,,,,,,,,0

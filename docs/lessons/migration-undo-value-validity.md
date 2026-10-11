@@ -36,3 +36,30 @@ scope. This finding adds no product rule or verifier check. Notice it by
 injecting errors on both sides of journal initialization and checking old
 results and state after reopening access, rather than checking only that the
 reservation was cleared or that the undo returned successfully.
+
+## Undo while the reserved owner remained active
+
+[Active-owner abort](../../experiments/proto/migration-abort-active-owner/README.md)
+held the prefix after saving a valid counter but before changing its source
+word. All 16 early undos per separate native/stock-JIT KVM guest restored that
+valid value and cleared the tag and phase while the owner was still running.
+A normal read and write completed through the reopened old layout. Releasing
+the owner then let it overwrite the completed update with the marker and
+return the injected error. The final read and counter were wrong although
+both normal write returns, the sum and call count matched unchanged history.
+
+All 16 controls that joined the actual owner return before undo preserved
+results and final state. Native and JIT matched 96 trials, 960 shared snapshots
+and 192 actor reports; all 48 stock loads admitted, with 32 held prefixes per
+guest and zero timeouts or unexpected execution errors. The analysis retains
+the first host extraction marker error and its correction; no guest changed.
+
+A valid undo value does not establish that it is safe to use while the owner
+can still mutate the recovered field. Clearing a reservation changes shared
+state, not the control flow already executing in that owner. This extends
+the recovery obligation above: recovery needs both usable saved data and an
+account of remaining writes before reopening access. The return-first
+control waits for the actual invocation and retains exclusion until recovery
+finishes. It establishes no cancellation generation protocol, recovery after
+owner death, repeated aborts or general latency bound. Design replacement
+safety and AGENTS.md remain the rule locations; no product rule is added.
