@@ -1,0 +1,188 @@
+member,line_in_preview,record,key,value
+v-record-sentinel-guards-20261011/summary.json,0,json,.length,2
+v-record-sentinel-guards-20261011/summary.json,0,json,[0].id,14240
+v-record-sentinel-guards-20261011/summary.json,0,json,[0].function,regs_query_register_name
+v-record-sentinel-guards-20261011/summary.json,0,json,[0].variant,before
+v-record-sentinel-guards-20261011/summary.json,0,json,[0].slots,14
+v-record-sentinel-guards-20261011/summary.json,0,json,[0].rc,-13
+v-record-sentinel-guards-20261011/summary.json,0,json,[0].error,null
+v-record-sentinel-guards-20261011/summary.json,0,json,[0].named_safe,false
+v-record-sentinel-guards-20261011/summary.json,0,json,[0].terminal,"umin32=1) R2=map_value(ks=4,vs=352,imm=360) R10=fp0
+11: R1=scalar(smin=0x8000000000000001,umin=umin32=1) R2=map_value(ks=4,vs=352,imm=360) R10=fp0
+11: (b7) r0 = 0                       ; R0=0
+;  @ ptrace.c:144
+12: (79) r3 = *(u64 *)(r2 -8)
+invalid access to map value, value_size=352 off=352 size=8
+R2 min value is outside of the allowed memory range
+processed 178 insns (limit 1000000) max_states_per_insn 2 total_states 5 peak_states 5 mark_read 0
+"
+v-record-sentinel-guards-20261011/summary.json,0,json,[1].id,14241
+v-record-sentinel-guards-20261011/summary.json,0,json,[1].function,regs_query_register_name
+v-record-sentinel-guards-20261011/summary.json,0,json,[1].variant,after
+v-record-sentinel-guards-20261011/summary.json,0,json,[1].slots,14
+v-record-sentinel-guards-20261011/summary.json,0,json,[1].rc,-13
+v-record-sentinel-guards-20261011/summary.json,0,json,[1].error,null
+v-record-sentinel-guards-20261011/summary.json,0,json,[1].named_safe,false
+v-record-sentinel-guards-20261011/summary.json,0,json,[1].terminal,"umin32=1) R2=map_value(ks=4,vs=352,imm=360) R10=fp0
+11: R1=scalar(smin=0x8000000000000001,umin=umin32=1) R2=map_value(ks=4,vs=352,imm=360) R10=fp0
+11: (b7) r0 = 0                       ; R0=0
+;  @ ptrace.c:144
+12: (79) r3 = *(u64 *)(r2 -8)
+invalid access to map value, value_size=352 off=352 size=8
+R2 min value is outside of the allowed memory range
+processed 178 insns (limit 1000000) max_states_per_insn 2 total_states 5 peak_states 5 mark_read 0
+"
+v-record-sentinel-guards-20261011/verdicts/14241.json.gz,0,json,rc,-13
+v-record-sentinel-guards-20261011/verdicts/14241.json.gz,0,json,errno,13
+v-record-sentinel-guards-20261011/verdicts/14241.json.gz,0,json,stage,load
+v-record-sentinel-guards-20261011/verdicts/14241.json.gz,0,json,load_instructions,19
+v-record-sentinel-guards-20261011/verdicts/14241.json.gz,0,json,global_functions,0
+v-record-sentinel-guards-20261011/verdicts/14241.json.gz,0,json,verifier_log,"invalid access to map value, value_size=352 off=352 size=8
+processed 178 insns (limit 1000000) max_states_per_insn 2 total_states 5 peak_states 5 mark_read 0"
+v-record-sentinel-guards-20261011/verdicts/14241.json.gz,0,json,libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data.rel.ro for section(6) .data.rel.ro
+libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/14241.o'
+"
+v-record-sentinel-guards-20261011/verdicts/14240.json.gz,0,json,rc,-13
+v-record-sentinel-guards-20261011/verdicts/14240.json.gz,0,json,errno,13
+v-record-sentinel-guards-20261011/verdicts/14240.json.gz,0,json,stage,load
+v-record-sentinel-guards-20261011/verdicts/14240.json.gz,0,json,load_instructions,19
+v-record-sentinel-guards-20261011/verdicts/14240.json.gz,0,json,global_functions,0
+v-record-sentinel-guards-20261011/verdicts/14240.json.gz,0,json,verifier_log,"invalid access to map value, value_size=352 off=352 size=8
+processed 178 insns (limit 1000000) max_states_per_insn 2 total_states 5 peak_states 5 mark_read 0"
+v-record-sentinel-guards-20261011/verdicts/14240.json.gz,0,json,libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data.rel.ro for section(6) .data.rel.ro
+libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/14240.o'
+"
+v-record-sentinel-guards-20261011/logs/before/1424/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/before/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/before/1424/types.bc"", ""-o"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/before/1424/assembly-requirements.bc""], ""rc"": 0}"
+v-record-sentinel-guards-20261011/logs/before/1424/assembly-requirements.gz,1,json_log_field,rc,0
+v-record-sentinel-guards-20261011/logs/before/1424/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/before/assembly.so"","
+v-record-sentinel-guards-20261011/logs/before/1424/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+v-record-sentinel-guards-20261011/logs/before/1424/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/before/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/before/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/before/1424/idioms.bc"", ""-o"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/before/1424/assembly.bc""], ""rc"": 0}"
+v-record-sentinel-guards-20261011/logs/before/1424/assembly.gz,1,json_log_field,rc,0
+v-record-sentinel-guards-20261011/logs/before/1424/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/before/kop-bindings.so"","
+v-record-sentinel-guards-20261011/logs/before/1424/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/before/assembly.so"","
+v-record-sentinel-guards-20261011/logs/before/1424/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+v-record-sentinel-guards-20261011/logs/before/1424/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/before/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/before/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/before/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/before/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/before/offsets.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/before/1424/assembly.bc"", ""-o"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/before/1424/optimize.bc""], ""rc"": 0}"
+v-record-sentinel-guards-20261011/logs/before/1424/optimize.gz,1,json_log_field,rc,0
+v-record-sentinel-guards-20261011/logs/before/1424/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/before/memory.so"","
+v-record-sentinel-guards-20261011/logs/before/1424/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/before/bounds.so"","
+v-record-sentinel-guards-20261011/logs/before/1424/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/before/cttz.so"","
+v-record-sentinel-guards-20261011/logs/before/1424/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/before/returns.so"","
+v-record-sentinel-guards-20261011/logs/before/1424/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/before/offsets.so"","
+v-record-sentinel-guards-20261011/logs/before/1424/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+v-record-sentinel-guards-20261011/logs/before/1424/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/v-record-sentinel-guards-20261011/compiler/driver"", ""--input"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/selected/1424.bc"", ""--entry"", ""regs_query_register_name"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/before/1424/driver.bc""], ""rc"": 0}"
+v-record-sentinel-guards-20261011/logs/before/1424/driver.gz,1,json_log_field,rc,0
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/before/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/before/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/before/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/before/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/before/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/before/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/before/1424/refine.bc"", ""-o"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/before/1424/types.bc""], ""rc"": 0}"
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,1,json_log_field,rc,0
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/before/types.so"","
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/before/abi.so"","
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/before/arg-packets.so"","
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/before/subprograms.so"","
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/before/fences.so"","
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/before/wide-integers.so"","
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,3,observation,text,pointer_result_abi regs_query_register_name
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,7,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":1,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,7,json_log_field,call_parameters,1
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,7,json_log_field,container_relations,0
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,7,json_log_field,field_accesses,0
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,7,json_log_field,fixed_memory_equalities,0
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,7,json_log_field,forward_enums,0
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,7,json_log_field,global_storage_roots,1
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,7,json_log_field,import_prototypes,0
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,7,json_log_field,integer_pointer_values,0
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,7,json_log_field,koperation_pointer_results,0
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,7,json_log_field,loop_pointer_values,0
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,7,json_log_field,pointer_exchanges,0
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,7,json_log_field,pointer_values,1
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,7,json_log_field,prototypes,0
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,7,json_log_field,read_chain_loads,0
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,7,json_log_field,same_object_pointer_differences,0
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,7,json_log_field,unused_pointer_operands,0
+v-record-sentinel-guards-20261011/logs/before/1424/types.gz,7,json_log_field,user_address_copies,0
+v-record-sentinel-guards-20261011/logs/before/1424/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/before/1424/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/before/1424/program.o""], ""rc"": 0}"
+v-record-sentinel-guards-20261011/logs/before/1424/codegen.gz,1,json_log_field,rc,0
+v-record-sentinel-guards-20261011/logs/before/1424/codegen.gz,1,field,mtriple,"bpf"","
+v-record-sentinel-guards-20261011/logs/before/1424/codegen.gz,1,field,mcpu,"v3"","
+v-record-sentinel-guards-20261011/logs/before/1424/codegen.gz,1,field,filetype,"obj"","
+v-record-sentinel-guards-20261011/logs/before/1424/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/before/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/before/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/before/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/before/1424/driver.bc"", ""-o"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/before/1424/idioms.bc""], ""rc"": 0}"
+v-record-sentinel-guards-20261011/logs/before/1424/idioms.gz,1,json_log_field,rc,0
+v-record-sentinel-guards-20261011/logs/before/1424/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/before/sections.so"","
+v-record-sentinel-guards-20261011/logs/before/1424/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/before/clamp.so"","
+v-record-sentinel-guards-20261011/logs/before/1424/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/before/fences.so"","
+v-record-sentinel-guards-20261011/logs/before/1424/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+v-record-sentinel-guards-20261011/logs/after/1424/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/after/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/after/1424/types.bc"", ""-o"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/after/1424/assembly-requirements.bc""], ""rc"": 0}"
+v-record-sentinel-guards-20261011/logs/after/1424/assembly-requirements.gz,1,json_log_field,rc,0
+v-record-sentinel-guards-20261011/logs/after/1424/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/after/assembly.so"","
+v-record-sentinel-guards-20261011/logs/after/1424/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+v-record-sentinel-guards-20261011/logs/after/1424/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/after/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/after/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/after/1424/idioms.bc"", ""-o"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/after/1424/assembly.bc""], ""rc"": 0}"
+v-record-sentinel-guards-20261011/logs/after/1424/assembly.gz,1,json_log_field,rc,0
+v-record-sentinel-guards-20261011/logs/after/1424/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/after/kop-bindings.so"","
+v-record-sentinel-guards-20261011/logs/after/1424/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/after/assembly.so"","
+v-record-sentinel-guards-20261011/logs/after/1424/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+v-record-sentinel-guards-20261011/logs/after/1424/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/after/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/after/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/after/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/after/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/after/offsets.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/after/1424/assembly.bc"", ""-o"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/after/1424/optimize.bc""], ""rc"": 0}"
+v-record-sentinel-guards-20261011/logs/after/1424/optimize.gz,1,json_log_field,rc,0
+v-record-sentinel-guards-20261011/logs/after/1424/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/after/memory.so"","
+v-record-sentinel-guards-20261011/logs/after/1424/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/after/bounds.so"","
+v-record-sentinel-guards-20261011/logs/after/1424/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/after/cttz.so"","
+v-record-sentinel-guards-20261011/logs/after/1424/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/after/returns.so"","
+v-record-sentinel-guards-20261011/logs/after/1424/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/after/offsets.so"","
+v-record-sentinel-guards-20261011/logs/after/1424/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+v-record-sentinel-guards-20261011/logs/after/1424/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/v-record-sentinel-guards-20261011/compiler/driver"", ""--input"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/selected/1424.bc"", ""--entry"", ""regs_query_register_name"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/after/1424/driver.bc""], ""rc"": 0}"
+v-record-sentinel-guards-20261011/logs/after/1424/driver.gz,1,json_log_field,rc,0
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/after/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/after/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/after/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/after/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/after/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/after/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/after/1424/refine.bc"", ""-o"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/after/1424/types.bc""], ""rc"": 0}"
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,1,json_log_field,rc,0
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/after/types.so"","
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/after/abi.so"","
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/after/arg-packets.so"","
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/after/subprograms.so"","
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/after/fences.so"","
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/after/wide-integers.so"","
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,3,observation,text,pointer_result_abi regs_query_register_name
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,7,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":1,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,7,json_log_field,call_parameters,1
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,7,json_log_field,container_relations,0
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,7,json_log_field,field_accesses,0
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,7,json_log_field,fixed_memory_equalities,0
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,7,json_log_field,forward_enums,0
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,7,json_log_field,global_storage_roots,1
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,7,json_log_field,import_prototypes,0
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,7,json_log_field,integer_pointer_values,0
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,7,json_log_field,koperation_pointer_results,0
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,7,json_log_field,loop_pointer_values,0
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,7,json_log_field,pointer_exchanges,0
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,7,json_log_field,pointer_values,1
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,7,json_log_field,prototypes,0
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,7,json_log_field,read_chain_loads,0
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,7,json_log_field,same_object_pointer_differences,0
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,7,json_log_field,unused_pointer_operands,0
+v-record-sentinel-guards-20261011/logs/after/1424/types.gz,7,json_log_field,user_address_copies,0
+v-record-sentinel-guards-20261011/logs/after/1424/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/after/1424/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/after/1424/program.o""], ""rc"": 0}"
+v-record-sentinel-guards-20261011/logs/after/1424/codegen.gz,1,json_log_field,rc,0
+v-record-sentinel-guards-20261011/logs/after/1424/codegen.gz,1,field,mtriple,"bpf"","
+v-record-sentinel-guards-20261011/logs/after/1424/codegen.gz,1,field,mcpu,"v3"","
+v-record-sentinel-guards-20261011/logs/after/1424/codegen.gz,1,field,filetype,"obj"","
+v-record-sentinel-guards-20261011/logs/after/1424/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/after/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/after/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-sentinel-cursor-20261011/after/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/after/1424/driver.bc"", ""-o"", ""/workspaces/repository/.build/v-sentinel-cursor-20261011/after/1424/idioms.bc""], ""rc"": 0}"
+v-record-sentinel-guards-20261011/logs/after/1424/idioms.gz,1,json_log_field,rc,0
+v-record-sentinel-guards-20261011/logs/after/1424/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/after/sections.so"","
+v-record-sentinel-guards-20261011/logs/after/1424/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/after/clamp.so"","
+v-record-sentinel-guards-20261011/logs/after/1424/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-sentinel-cursor-20261011/after/fences.so"","
+v-record-sentinel-guards-20261011/logs/after/1424/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+v-record-sentinel-guards-20261011:artifact-counts,0,json,regular_files,210
+v-record-sentinel-guards-20261011:artifact-counts,0,json,member_bytes,20244561
+v-record-sentinel-guards-20261011:artifact-counts,0,json,extensions..json,1
+v-record-sentinel-guards-20261011:artifact-counts,0,json,extensions..gz,26
+v-record-sentinel-guards-20261011:artifact-counts,0,json,extensions..so,27
+v-record-sentinel-guards-20261011:artifact-counts,0,json,extensions.[no suffix],5
+v-record-sentinel-guards-20261011:artifact-counts,0,json,extensions..h,149
+v-record-sentinel-guards-20261011:artifact-counts,0,json,extensions..cpp,1
+v-record-sentinel-guards-20261011:artifact-counts,0,json,extensions..py,1
+v-record-sentinel-guards-20261011:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,27
