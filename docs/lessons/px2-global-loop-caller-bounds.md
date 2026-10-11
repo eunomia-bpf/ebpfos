@@ -121,3 +121,33 @@ establish independent root admission or an all-Linux-caller extent. Six loads,
 zero executions, no valid backing-object proof. Raw
 `results/proto-bitmap-word-loop-20261011/retry/loads/`; adjacent analysis/CSVs
 retain all verdicts and the preceding host failure.
+
+## Real memcmp word and byte loops, 2026-10-11
+
+The [memcmp length prototype](../../experiments/proto/memcmp-length-proof/analysis.md)
+loads ten controls of one saved WK body in canonical stock KVM. All ten
+compiler-emitted roots are byte-identical at 51 BPF slots and zero stack.
+Unchanged static caller ranges 0–7, 0–8, 0–64, 0–512 and 0–4,096 admit at
+185, 416, 2,918, 25,430 and 205,526 processed instructions respectively.
+Both the word scan and byte fallback are tractable with these caller facts;
+ordinary loop/induction cleanup changes neither bytes nor counts.
+
+Global unrestricted, global caller-bounded 0–64 and static unrestricted
+reject at the 8,193-jump limit, processing 155,827, 155,828 and 155,818
+instructions with 1,653 total/peak states. The 0–4,096 static admission
+processes more instructions but peaks at 141 states. Processed work, total
+states and pending-path limits are distinct; this finite grid establishes
+neither a maximum admissible length nor a scaling theorem. The two globals
+have named independent root failures; static success supplies no such proof.
+
+The below-word range also demonstrates verifier dead-code elimination:
+its successful translated program is 39 slots and has two globals, versus
+81 slots and three globals once the word path is reachable. The source root
+remains 51 emitted slots. Loaded/translated counts must not be mistaken for
+uniform compiler body size or a measured speedup. The original read helpers
+and scalar-tail ABI remain present; no BPF entry executes, kernel-object
+authority or all-Linux-caller length fact is established, and no source cap
+or product transformation is installed. Raw:
+`results/proto-memcmp-length-proof-20261011/`, with adjacent analysis and CSVs.
+Splitting still needs facts that survive independent verification under
+Design P3/P4; changing the caller in a diagnostic cannot supply them.

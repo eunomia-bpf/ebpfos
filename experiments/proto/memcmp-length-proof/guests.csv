@@ -1,0 +1,4 @@
+attempt,uname,vcpus,memory_mib,kvm,image,completed_bundle,raw
+initial,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,4096,1,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,0,results/proto-memcmp-length-proof-20261011/interrupted-stock-serial.log.gz
+second,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,4096,1,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,0,results/proto-memcmp-length-proof-20261011/interrupted-second-serial.log.gz
+final,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,4096,1,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,1,results/proto-memcmp-length-proof-20261011/stock-final-serial.log.gz

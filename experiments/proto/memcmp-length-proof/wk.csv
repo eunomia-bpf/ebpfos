@@ -1,0 +1,2 @@
+function,id,instructions,load_instructions,rc,errno,own_body_verdict,verifier_message,load_verifier_message,verdict_cache_measurement_limit,compilation_cache_key,verdict_cache_key
+memcmp,20759,51,83,-28,28,not_checked,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,verifier log capacity (ENOSPC),3286d5c2466b9e5ac536f994d72fb5c77b718c292bab0ce9e988315f64983dff,23babf6c4629957b01e6f5665fa2f17960a879d7723ca167bedba2476aa33f25

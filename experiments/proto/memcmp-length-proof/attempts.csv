@@ -1,0 +1,4 @@
+attempt,stage,complete_triplets,recovered_json_results,load_commands_returned,result_transport_began,bpf_entry_executions,cause,raw
+initial,interrupted startup,0,0,unknown,0,0,runner and qemu absent; termination cause unobserved,results/proto-memcmp-length-proof-20261011/interrupted-stock-serial.log.gz
+second,interrupted result transfer,0,1,10,1,0,runner and qemu absent; termination cause unobserved,results/proto-memcmp-length-proof-20261011/interrupted-second-serial.log.gz
+final,completed ten-load bundle,10,10,10,1,0,completed,results/proto-memcmp-length-proof-20261011/stock-final-serial.log.gz

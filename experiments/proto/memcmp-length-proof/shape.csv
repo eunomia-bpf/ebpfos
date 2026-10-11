@@ -1,0 +1,11 @@
+object,linkage,caller_length,root_ir_instructions
+0,global,unbounded,88
+1,global,64,88
+2,static,unbounded,88
+3,static,7,88
+4,static,8,88
+5,static,64,88
+6,static,512,88
+7,static,4096,88
+8,static,512,88
+9,static,4096,88

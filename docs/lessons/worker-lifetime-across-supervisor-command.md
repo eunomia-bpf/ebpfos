@@ -29,3 +29,29 @@ The historical launch was repaired and observed beyond command exit. The origina
 ## Notice it early
 
 A worker that ceases producing actual progress without a completion event needs investigation before its previous PID is treated as delivery. Observe lifetime after the boundary the launch must cross and preserve existing task/session events on recovery. A post-command PID observation establishes that boundary only; future-turn survival and completed compiler output need their own evidence. These observations follow the recorded failure and recovery, not a newly executed durability test. [September 9 record](https://github.com/eunomia-bpf/ebpfos/blob/a1b3779e587a9142364741b4ec5e139d73b966a8/docs/implementation.md).
+
+## Selected verifier guest recovery, 2026-10-11
+
+The [memcmp prototype](../../experiments/proto/memcmp-length-proof/analysis.md)
+recurs with an experiment runner rather than a compiler agent. Two attached
+runners and their QEMU processes disappear without a completion bundle: one
+after guest uname, one during compressed result transfer. Continuation messages
+occur between launch and inspection; neither termination cause nor causal
+connection is observed. The second prefix contains the marker emitted after
+all ten loader commands return and recovers one complete JSON result, but no
+complete JSON/verifier-log triplet. Partial evidence is retained separately.
+
+Recovery reuses the compiled objects in one fresh guest. Its Python runner
+starts in an independent process session with detached stdin and file-backed
+output. PID 2816097 is observed with PPID 1 and its own session; it subsequently
+publishes all ten completed stock load triplets and the compressed scratch
+archive. Its final three rejects and seven admissions are the measured curve;
+no BPF entry executes. Raw `results/proto-memcmp-length-proof-20261011/` and
+adjacent `attempts.csv`, `partial.csv` and `guests.csv` retain the distinctions.
+
+This completed recovery is stronger evidence than a live PID after launch,
+but proves no general survival across future supervisor/user boundaries and
+does not diagnose the earlier losses. Reusing selected objects avoids needless
+compiler work; retaining incomplete outputs avoids silently counting them as
+complete runs. AGENTS.md owns persistence and honest execution evidence;
+this recurrence introduces no worker scheduler, timeout policy or admission gate.
