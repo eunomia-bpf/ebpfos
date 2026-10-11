@@ -1,0 +1,254 @@
+member,line_in_preview,record,key,value
+proto-strcmp-verified-steps-20261011-01/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/1.o""], ""rc"": 0}"
+proto-strcmp-verified-steps-20261011-01/codegen-1.log.gz,1,json_log_field,rc,0
+proto-strcmp-verified-steps-20261011-01/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-strcmp-verified-steps-20261011-01/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-strcmp-verified-steps-20261011-01/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-strcmp-verified-steps-20261011-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-strcmp-verified-steps-20261011-01/qemu.log.gz,1,json_log_field,rc,0
+proto-strcmp-verified-steps-20261011-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/shape"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/source.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/0.bc""], ""rc"": 0}"
+proto-strcmp-verified-steps-20261011-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-strcmp-verified-steps-20261011-01/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/0.o""], ""rc"": 0}"
+proto-strcmp-verified-steps-20261011-01/stack-0.log.gz,1,json_log_field,rc,0
+proto-strcmp-verified-steps-20261011-01/stack-0.log.gz,3,observation,text,File: /workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/0.o
+proto-strcmp-verified-steps-20261011-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/strcmp-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/control""], ""rc"": 0}"
+proto-strcmp-verified-steps-20261011-01/control-build.log.gz,1,json_log_field,rc,0
+proto-strcmp-verified-steps-20261011-01/control-build.log.gz,1,field,std,"c++17"","
+proto-strcmp-verified-steps-20261011-01/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/shape"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/source.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/1.bc""], ""rc"": 0}"
+proto-strcmp-verified-steps-20261011-01/shape-1.log.gz,1,json_log_field,rc,0
+proto-strcmp-verified-steps-20261011-01/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/16.o""], ""rc"": 0}"
+proto-strcmp-verified-steps-20261011-01/stack-16.log.gz,1,json_log_field,rc,0
+proto-strcmp-verified-steps-20261011-01/stack-16.log.gz,3,observation,text,File: /workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/16.o
+proto-strcmp-verified-steps-20261011-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-strcmp-verified-steps-20261011-01/compiler.log.gz,1,json_log_field,rc,0
+proto-strcmp-verified-steps-20261011-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-strcmp-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv.length,16
+proto-strcmp-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-strcmp-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-strcmp-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-strcmp-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[3],host
+proto-strcmp-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[4],-smp
+proto-strcmp-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[5],4
+proto-strcmp-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[6],-m
+proto-strcmp-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[7],1024
+proto-strcmp-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-strcmp-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-strcmp-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-strcmp-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/compiled-guest/initramfs.gz
+proto-strcmp-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[12],-append
+proto-strcmp-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-strcmp-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-strcmp-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-strcmp-verified-steps-20261011-01/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-strcmp-verified-steps-20261011-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/0.o""], ""rc"": 0}"
+proto-strcmp-verified-steps-20261011-01/codegen-0.log.gz,1,json_log_field,rc,0
+proto-strcmp-verified-steps-20261011-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-strcmp-verified-steps-20261011-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-strcmp-verified-steps-20261011-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-strcmp-verified-steps-20261011-01/disassembly-16.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/16.o""], ""rc"": 0}"
+proto-strcmp-verified-steps-20261011-01/disassembly-16.log.gz,1,json_log_field,rc,0
+proto-strcmp-verified-steps-20261011-01/disassembly-16.log.gz,3,observation,text,/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/16.o:	file format elf64-bpf
+proto-strcmp-verified-steps-20261011-01/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/native.o""], ""rc"": 0}"
+proto-strcmp-verified-steps-20261011-01/native-codegen.log.gz,1,json_log_field,rc,0
+proto-strcmp-verified-steps-20261011-01/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-strcmp-verified-steps-20261011-01/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-strcmp-verified-steps-20261011-01/disassembly-1.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/1.o""], ""rc"": 0}"
+proto-strcmp-verified-steps-20261011-01/disassembly-1.log.gz,1,json_log_field,rc,0
+proto-strcmp-verified-steps-20261011-01/disassembly-1.log.gz,3,observation,text,/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/1.o:	file format elf64-bpf
+proto-strcmp-verified-steps-20261011-01/native-command.json.gz,0,json,argv.length,16
+proto-strcmp-verified-steps-20261011-01/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-strcmp-verified-steps-20261011-01/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-strcmp-verified-steps-20261011-01/native-command.json.gz,0,json,argv[2],-cpu
+proto-strcmp-verified-steps-20261011-01/native-command.json.gz,0,json,argv[3],host
+proto-strcmp-verified-steps-20261011-01/native-command.json.gz,0,json,argv[4],-smp
+proto-strcmp-verified-steps-20261011-01/native-command.json.gz,0,json,argv[5],4
+proto-strcmp-verified-steps-20261011-01/native-command.json.gz,0,json,argv[6],-m
+proto-strcmp-verified-steps-20261011-01/native-command.json.gz,0,json,argv[7],1024
+proto-strcmp-verified-steps-20261011-01/native-command.json.gz,0,json,argv[8],-kernel
+proto-strcmp-verified-steps-20261011-01/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-strcmp-verified-steps-20261011-01/native-command.json.gz,0,json,argv[10],-initrd
+proto-strcmp-verified-steps-20261011-01/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/native-guest/initramfs.gz
+proto-strcmp-verified-steps-20261011-01/native-command.json.gz,0,json,argv[12],-append
+proto-strcmp-verified-steps-20261011-01/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-strcmp-verified-steps-20261011-01/native-command.json.gz,0,json,argv[14],-nographic
+proto-strcmp-verified-steps-20261011-01/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-strcmp-verified-steps-20261011-01/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-strcmp-verified-steps-20261011-01/source-extraction.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--func=strcmp"", ""/workspaces/repository/.build/wk-whole-kernel/20261011T210138Z/prepared/linked.bc"", ""-o"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/source.bc""], ""rc"": 0}"
+proto-strcmp-verified-steps-20261011-01/source-extraction.log.gz,1,json_log_field,rc,0
+proto-strcmp-verified-steps-20261011-01/source-extraction.log.gz,1,field,func,"strcmp"","
+proto-strcmp-verified-steps-20261011-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-strcmp-verified-steps-20261011-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-strcmp-verified-steps-20261011-01/source-ir.log.gz,67,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-strcmp-verified-steps-20261011-01/source-ir.log.gz,70,observation,text,"!3 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-strcmp-verified-steps-20261011-01/source-ir.log.gz,384,observation,text,"!317 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !318}"
+proto-strcmp-verified-steps-20261011-01/source-ir.log.gz,1184,observation,text,"!1117 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1118}"
+proto-strcmp-verified-steps-20261011-01/source-ir.log.gz,1280,observation,text,"!1213 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1214}"
+proto-strcmp-verified-steps-20261011-01/source-ir.log.gz,1298,observation,text,"!1231 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1232}"
+proto-strcmp-verified-steps-20261011-01/source-ir.log.gz,1412,observation,text,"!1345 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-strcmp-verified-steps-20261011-01/source-ir.log.gz,1679,observation,text,"!1612 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-strcmp-verified-steps-20261011-01/source-ir.log.gz,1711,observation,text,"!1644 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-strcmp-verified-steps-20261011-01/source-ir.log.gz,1717,observation,text,"!1650 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-strcmp-verified-steps-20261011-01/source-ir.log.gz,5595,observation,text,"!5528 = !{i32 0, i32 4133, !""struct rc.error"", !1675}"
+proto-strcmp-verified-steps-20261011-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/strcmp-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/shape""], ""rc"": 0}"
+proto-strcmp-verified-steps-20261011-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-strcmp-verified-steps-20261011-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-strcmp-verified-steps-20261011-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-strcmp-verified-steps-20261011-01/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/experiments/proto/strcmp-verified-steps/shape.cpp:4:
+proto-strcmp-verified-steps-20261011-01/shape-build.log.gz,3,observation,text,/workspaces/repository/experiments/proto/strcmp-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-strcmp-verified-steps-20261011-01/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/16.o""], ""rc"": 0}"
+proto-strcmp-verified-steps-20261011-01/codegen-16.log.gz,1,json_log_field,rc,0
+proto-strcmp-verified-steps-20261011-01/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-strcmp-verified-steps-20261011-01/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-strcmp-verified-steps-20261011-01/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-strcmp-verified-steps-20261011-01/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-strcmp-verified-steps-20261011-01/native-serial.log.gz,212,observation,text,PROTO_RESULTS_END
+proto-strcmp-verified-steps-20261011-01/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-strcmp-verified-steps-20261011-01/compiled-serial.log.gz,507,observation,text,PROTO_RESULTS_END
+proto-strcmp-verified-steps-20261011-01/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/shape"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/source.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/16.bc""], ""rc"": 0}"
+proto-strcmp-verified-steps-20261011-01/shape-16.log.gz,1,json_log_field,rc,0
+proto-strcmp-verified-steps-20261011-01/disassembly-0.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/0.o""], ""rc"": 0}"
+proto-strcmp-verified-steps-20261011-01/disassembly-0.log.gz,1,json_log_field,rc,0
+proto-strcmp-verified-steps-20261011-01/disassembly-0.log.gz,3,observation,text,/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/0.o:	file format elf64-bpf
+proto-strcmp-verified-steps-20261011-01/failure.log.gz,2,observation,text,"File ""/workspaces/repository/experiments/proto/strcmp-verified-steps/run.py"", line 39, in main"
+proto-strcmp-verified-steps-20261011-01/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/shape"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/native.bc""], ""rc"": 0}"
+proto-strcmp-verified-steps-20261011-01/native-shape.log.gz,1,json_log_field,rc,0
+proto-strcmp-verified-steps-20261011-01/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/1.o""], ""rc"": 0}"
+proto-strcmp-verified-steps-20261011-01/stack-1.log.gz,1,json_log_field,rc,0
+proto-strcmp-verified-steps-20261011-01/stack-1.log.gz,3,observation,text,File: /workspaces/repository/results/proto-strcmp-verified-steps-20261011-01/work/1.o
+proto-strcmp-verified-steps-20261011-01/compiled/1-verifier.log.gz,544,observation,text,processed 142 insns (limit 1000000) max_states_per_insn 1 total_states 11 peak_states 11 mark_read 0
+proto-strcmp-verified-steps-20261011-01/compiled/0-verifier.log.gz,468,observation,text,infinite loop detected at insn 20
+proto-strcmp-verified-steps-20261011-01/compiled/0-verifier.log.gz,471,observation,text,processed 151 insns (limit 1000000) max_states_per_insn 2 total_states 12 peak_states 12 mark_read 0
+proto-strcmp-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,rows,749
+proto-strcmp-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns.length,14
+proto-strcmp-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-strcmp-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-strcmp-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-strcmp-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-strcmp-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-strcmp-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-strcmp-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-strcmp-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-strcmp-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-strcmp-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-strcmp-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-strcmp-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-strcmp-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-strcmp-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-strcmp-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-strcmp-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-strcmp-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,preface.length,0
+proto-strcmp-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,schema_known,false
+proto-strcmp-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-strcmp-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-strcmp-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,small_rows.length,749
+proto-strcmp-verified-steps-20261011-01/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-strcmp-verified-steps-20261011-01/compiled/kernel.log.gz,351,observation,text,[    1.524815] kwatchdog (68) used greatest stack depth: 15080 bytes left
+proto-strcmp-verified-steps-20261011-01/compiled/kernel.log.gz,352,observation,text,"[    1.558511] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-strcmp-verified-steps-20261011-01/compiled/kernel.log.gz,359,observation,text,[    1.571750] busybox (69) used greatest stack depth: 13848 bytes left
+proto-strcmp-verified-steps-20261011-01/compiled/kernel.log.gz,360,observation,text,[    1.580247] busybox (70) used greatest stack depth: 13840 bytes left
+proto-strcmp-verified-steps-20261011-01/compiled/kernel.log.gz,365,observation,text,[    2.953474] control (74) used greatest stack depth: 13032 bytes left
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,rows,4
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,columns.length,7
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,columns[6],column_7
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,preface.length,0
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,schema_known,false
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[0].length,7
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[0][6],record_slots
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[1].length,7
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[1][6],0
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[2].length,7
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[2][3],97
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[2][4],541
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[2][5],16552
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[2][6],20
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[3].length,7
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[3][3],160
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[3][4],826
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[3][5],16552
+proto-strcmp-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[3][6],20
+proto-strcmp-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,rows,2
+proto-strcmp-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,columns.length,2
+proto-strcmp-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-strcmp-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-strcmp-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-strcmp-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-strcmp-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-strcmp-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-strcmp-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-strcmp-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-strcmp-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-strcmp-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,small_rows[0].length,2
+proto-strcmp-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-strcmp-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,small_rows[0][1],errors
+proto-strcmp-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,small_rows[1].length,2
+proto-strcmp-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,small_rows[1][0],748
+proto-strcmp-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-strcmp-verified-steps-20261011-01/compiled/control.log.gz,42,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-strcmp-verified-steps-20261011-01/compiled/control.log.gz,49,observation,text,libbpf: prog 'strcmp_entry': BPF program load failed: -EINVAL
+proto-strcmp-verified-steps-20261011-01/compiled/control.log.gz,50,observation,text,libbpf: prog 'strcmp_entry': failed to load: -EINVAL
+proto-strcmp-verified-steps-20261011-01/compiled/control.log.gz,51,observation,text,libbpf: failed to load object '/0.o'
+proto-strcmp-verified-steps-20261011-01/compiled/control.log.gz,93,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-strcmp-verified-steps-20261011-01/compiled/control.log.gz,158,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-strcmp-verified-steps-20261011-01/compiled/16-verifier.log.gz,4382,observation,text,processed 2010 insns (limit 1000000) max_states_per_insn 3 total_states 146 peak_states 146 mark_read 0
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,rows,374
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,columns.length,6
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,columns[0],id
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,columns[1],a_bytes
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,columns[2],b_bytes
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,columns[3],result
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,columns[4],reference
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,columns[5],errors
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,malformed_rows,0
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,header_recognized,true
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,preface.length,0
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,schema_known,true
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,schema_source,named header
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.result.0,12
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.result.-1,173
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.result.1,189
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,outcomes.length,374
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,numeric.a_bytes.count,374
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,numeric.a_bytes.min,0.0
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,numeric.a_bytes.max,8192.0
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,numeric.a_bytes.sum,386971.0
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,numeric.b_bytes.count,374
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,numeric.b_bytes.min,0.0
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,numeric.b_bytes.max,8192.0
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,numeric.b_bytes.sum,386971.0
+proto-strcmp-verified-steps-20261011-01/native/cases.csv.gz,0,json,small_rows.length,374
+proto-strcmp-verified-steps-20261011-01/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-strcmp-verified-steps-20261011-01/native/kernel.log.gz,351,observation,text,"[    1.356909] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-strcmp-verified-steps-20261011-01/native/kernel.log.gz,358,observation,text,[    1.373387] busybox (68) used greatest stack depth: 13848 bytes left
+proto-strcmp-verified-steps-20261011-01/native/kernel.log.gz,359,observation,text,[    1.387973] busybox (71) used greatest stack depth: 13808 bytes left
+proto-strcmp-verified-steps-20261011-01:artifact-counts,0,json,regular_files,63
+proto-strcmp-verified-steps-20261011-01:artifact-counts,0,json,member_bytes,18315194
+proto-strcmp-verified-steps-20261011-01:artifact-counts,0,json,extensions..gz,63

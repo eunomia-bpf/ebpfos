@@ -1,0 +1,213 @@
+member,line_in_preview,record,key,value
+u-core-cpu-20261011/compiled-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-pointer-stores/products/driver"", ""--input"", ""/workspaces/repository/.build/u-core-cpu/compiled/linked.bc"", ""--entry"", ""_prb_read_valid"", ""--btf"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-core-cpu/compiled/driver.bc""], ""rc"": 0}"
+u-core-cpu-20261011/compiled-driver.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/narrow-kernel.log.gz,844270,repeated_observation,occurrences,30
+u-core-cpu-20261011/narrow-kernel.log.gz,844270,repeated_observation,last_source_line,845541
+u-core-cpu-20261011/narrow-kernel.log.gz,845791,repeated_observation,occurrences,10
+u-core-cpu-20261011/narrow-kernel.log.gz,845791,repeated_observation,last_source_line,847222
+u-core-cpu-20261011/narrow-kernel.log.gz,1408342,repeated_observation,occurrences,42
+u-core-cpu-20261011/narrow-kernel.log.gz,1408342,repeated_observation,last_source_line,1410590
+u-core-cpu-20261011/narrow-kernel.log.gz,68395,observation,text,"tati   14c | #  _de_failnwea y_s__citxn_lbitfn_ea ccqluaisrse_s#(.#._.n)a m_e_#a#t_ttr icbluatse_s__(#(#b_tnfa_mdee#c#l__ctaog(n""csontterxut_cactqouri(r_et:""y p#e_ _*VlA)_ A\R"
+u-core-cpu-20261011/narrow-kernel.log.gz,72249,observation,text,"3 | c  la561s | s___lDoEcFaIlN_El_oUcNkL_OiCrKq__GcUonAsRtDr(u_nacmteo,r"
+u-core-cpu-20261011/narrow-kernel.log.gz,141738,observation,text,"500 |   s561t | at_ic_ D_E_FaIlNwEa_yUsN_LiOnClKi_nGeU AcRlDa(_snsa_m#e#,_ n_atmyep#e#,_ t_ ucnllaoscsk_, #_#__VnAa_mAeR#G#S__c_o)n       s        t\r"
+u-core-cpu-20261011/narrow-kernel.log.gz,239946,observation,text,500 | s  t168a | t#i cd _e_failnwea y_s__aicnqluiinree sc_lctaxs_slo_ck#(.#.._)n a_me##_t class_##__ncatmxe_#b#t_fco_nasctqruuicrteosr((___tVyAp_eA R*GlS)_ _\)
+u-core-cpu-20261011/narrow-kernel.log.gz,321757,observation,text,"500 | sta   t14i | c#  _d_efailnwea y_s__citnxl_ibntef _acclqasusi_r#e#s_(n.a.m.e)## __t_ actltarsisb_u#t#e__n_a(m(bet#f#__dceoncslt_rtuacgt(o""rc(o_nttyepxet _*alc) q\u"
+u-core-cpu-20261011/narrow-kernel.log.gz,345107,observation,text,"500 | s  t107at | iDc E__FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a(slso_c#a#l__nlaomcek#_#i_nti tc,l alsosc_a#l#__lnoacmke_#t#,_ cloocnals_ltocrku_citnoirt((__tTy-p>el o*clk)) ,\"
+u-core-cpu-20261011/narrow-kernel.log.gz,456504,observation,text,"294 | s  ta561t | i_c_ D_E_FaIlNwaEy_sU_NiLnOlCiKne_ clGaUssA_R#D#(__nnaamem#e#,_ t _ctylpea,s _su_n#l#o_cnka,me #_#_eVxAt_##_AcRoGnSs_tr_u)c       to        r\("
+u-core-cpu-20261011/narrow-kernel.log.gz,522890,observation,text,"294 | st   a14t | i#c  d_e_failnwea y_s__citnxl_ibntef _calcqausisre_s#(#._.n.a)m e_#_#a_ttt rcilbaustse__#_#(_(nbatmfe_#d#eecxlt_#t#a_gc(o""ncsotnrtuecxtto_ra(c_qiuniitre_:a""r g#s_)_ V\A"
+u-core-cpu-20261011/narrow-kernel.log.gz,731877,observation,text,294 | st  at301i | c# d_e_failnwea y_s__aicnqluiiner eclass(s._.#.#)_ na        m_e_##_atc qculiarsess__#c#t_xn_almoec##ke(x_t_#V#A__cAoRnGsSt_r_u)c
+u-core-cpu-20261011/narrow-kernel.log.gz,822051,observation,text,"75 | cl  a561s | s___lDoEcFaIlN_El_UoNLcOCkK__GUiARnD(i_ntam_e,c _otynpes, t_urnluocckt, o__rV"
+u-core-cpu-20261011/narrow-kernel.log.gz,843256,observation,text,CC      kernel/panic.o
+u-core-cpu-20261011/narrow-kernel.log.gz,844270,observation,text,In file included from /workspaces/repository/.build/u-core-cpu/kernel-source/kernel/panic.c:14:
+u-core-cpu-20261011/narrow-kernel.log.gz,844313,observation,text,/workspaces/repository/.build/u-core-cpu/kernel-source/kernel/panic.c:14:
+u-core-cpu-20261011/narrow-kernel.log.gz,845263,observation,text,/workspaces/repository/.build/u-core-cpu/kernel-source/include/linux/cleanup.h/workspaces/repository/.build/u-core-cpu/kernel-source/kernel/panic.c:14:
+u-core-cpu-20261011/narrow-kernel.log.gz,845750,observation,text,"120 | DEFINE_LOCK_GUARD_1(local_trylock_init, local_tryIn file included from lock_t,/workspaces/repository/.build/u-core-cpu/kernel-source/kernel/panic.c :loc15a:"
+u-core-cpu-20261011/narrow-kernel.log.gz,845791,observation,text,In file included from /workspaces/repository/.build/u-core-cpu/kernel-source/kernel/panic.c:15:
+u-core-cpu-20261011/narrow-kernel.log.gz,1046156,observation,text,294 | sta  t301i | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_# #        __n_aamceq#u#i_rte sc_lcatsxs__l#o#c_kn(a_m_eV#A#_eAxRtG#S#___c)o
+u-core-cpu-20261011/narrow-kernel.log.gz,1094974,observation,text,"500 | st   at26i | c# d_e_failnwea yCsO_NiCnAlTiEnNeA cTlaEs(sa_,# #b_)n a_m_eC#O#N_CtA Tc(laa,s sb_)#"
+u-core-cpu-20261011/narrow-kernel.log.gz,1128059,observation,text,"500 | stat  i647c |  D_E_FaIlNwEa_yLsO_CiKn_liGnUAeRD _1c(lraesasd__#l#o_ncamke_##i_tr qcslaavses,_# #rw_lnoackm_et#,#"
+u-core-cpu-20261011/narrow-kernel.log.gz,1136617,observation,text,500 | st  a585t | ic# d_e_failnweay sDE_FIiNnEl_iLnOe CclKa_ss_G##U_nAamRe#D#__t c1la_ssC_##O_naNme#D#_(coXns.tr.uc.to)r( C_ONtCATyEpNATeE (*DlE)FI NE\_
+u-core-cpu-20261011/narrow-kernel.log.gz,1231411,observation,text,500 | sta  t301i | c# d_e_failnwea y_s__aicnlqiunier ecsl(a.s.s._)#         #___ancqauimrees#_c#tx__tl occlka(_s_sV_A#_#A_nRaGmSe_#_#)_
+u-core-cpu-20261011/narrow-kernel.log.gz,1328515,observation,text,"ses(  561* | (__lDoEcFaIlN_El_ocUkN_LtO C_K__GpeUrAcRDp(u _*n*a)_mTe,) )_t"
+u-core-cpu-20261011/narrow-kernel.log.gz,1365498,observation,text,294 | sta  t301i | c# d_e_failnweay s__i_nalciqneu icrlaesss(_.#.#._)n a        m_e_#a#c_qtu icrleass_sc_t#x#__lnoacmke(#_#_eVxAt_#A#R_GcSo_n_s)t
+u-core-cpu-20261011/narrow-kernel.log.gz,1407637,observation,text,CC      arch/x86/boot/compressed/error.o
+u-core-cpu-20261011/narrow-kernel.log.gz,1408342,observation,text,In file included from /workspaces/repository/.build/u-core-cpu/kernel-source/arch/x86/boot/compressed/error.c:7:
+u-core-cpu-20261011/narrow-kernel.log.gz,1418086,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#1)
+u-core-cpu-20261011/narrow-kernel.log.gz,1418089,observation,text,"{""rc"": 0}"
+u-core-cpu-20261011/narrow-kernel.log.gz,1418089,json_log_field,rc,0
+u-core-cpu-20261011/initial-compile.json.gz,0,json,.length,2
+u-core-cpu-20261011/initial-compile.json.gz,0,json,[0].id,11514
+u-core-cpu-20261011/initial-compile.json.gz,0,json,[0].stage,assembly-requirements
+u-core-cpu-20261011/initial-compile.json.gz,0,json,[0].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV8rm; typed CPU/context storage binding required in __mod_zone_page_state
+unlowered x86 assembly: segmented opcode=MOV8mr; typed CPU/context storage binding required in __mod_zone_page_state at line 2157002496
+"
+u-core-cpu-20261011/initial-compile.json.gz,0,json,[1].id,5300
+u-core-cpu-20261011/initial-compile.json.gz,0,json,[1].stage,compiled
+u-core-cpu-20261011/initial-compile.json.gz,0,json,[1].diagnostic,
+u-core-cpu-20261011/narrow-kernel.json.gz,0,json,base,3fde97bea1f6caa057d169fe10f92594981e3775
+u-core-cpu-20261011/narrow-kernel.json.gz,0,json,private_family_storage,true
+u-core-cpu-20261011/narrow-kernel.json.gz,0,json,elapsed,406.0278345355764
+u-core-cpu-20261011/build-field-tool.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/.build/u-core-cpu/compiler-source/tools/componentizer/idioms/field_write_table.cpp"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/products/field-tool""], ""rc"": 0}"
+u-core-cpu-20261011/build-field-tool.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/build-field-tool.log.gz,1,field,std,"c++17"","
+u-core-cpu-20261011/build-field-tool.log.gz,1,field,std,"c++17"","
+u-core-cpu-20261011/build-assembly.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-core-cpu/compiler-source/tools/componentizer/plan/x86_ir_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/products/assembly.so""], ""rc"": 0}"
+u-core-cpu-20261011/build-assembly.so.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/build-assembly.so.log.gz,1,field,std,"c++17"","
+u-core-cpu-20261011/build-assembly.so.log.gz,1,field,std,"c++17"","
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv.length,16
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[1],-enable-kvm
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[2],-cpu
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[3],host
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[4],-smp
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[5],4
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[6],-m
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[7],1024
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[8],-kernel
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[10],-initrd
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-core-cpu/prb-initramfs.gz
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[12],-append
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[14],-nographic
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[15],-no-reboot
+u-core-cpu-20261011/prb-command.json.gz,0,json,image_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+u-core-cpu-20261011/build-kop-bindings.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-core-cpu/compiler-source/tools/componentizer/idioms/koperation_bindings.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so""], ""rc"": 0}"
+u-core-cpu-20261011/build-kop-bindings.so.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-core-cpu-20261011/build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-core-cpu-20261011/narrow-config.log.gz,23,observation,text,"{""rc"": 0}"
+u-core-cpu-20261011/narrow-config.log.gz,23,json_log_field,rc,0
+u-core-cpu-20261011/compiled-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/.build/u-core-cpu/compiled/5300.bc"", ""/workspaces/repository/.build/u-core-cpu/compiled/5291.bc"", ""/workspaces/repository/.build/u-core-cpu/compiled/5293.bc"", ""/workspaces/repository/.build/u-core-cpu/compiled/5301.bc"", ""/workspaces/repository/.build/u-core-cpu/compiled/5302.bc"", ""/workspaces/repository/.build/u-core-cpu/compiled/5303.bc"", ""/workspaces/repository/.build/u-core-cpu/compiled/20752.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/compiled/linked.bc""], ""rc"": 0}"
+u-core-cpu-20261011/compiled-link.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/compiled-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-pointer-stores/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-core-cpu/prb-compiled/types.bc"", ""--btf"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-core-cpu/prb-compiled/scalar.tsv"", ""--load-table"", ""/workspaces/repository/.build/u-core-cpu/prb-compiled/fields"", ""--report"", ""/workspaces/repository/.build/u-core-cpu/prb-compiled/sites""], ""rc"": 0}"
+u-core-cpu-20261011/compiled-fields.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/prb-load/prb.json.gz,0,json,rc,-13
+u-core-cpu-20261011/prb-load/prb.json.gz,0,json,errno,13
+u-core-cpu-20261011/prb-load/prb.json.gz,0,json,stage,load
+u-core-cpu-20261011/prb-load/prb.json.gz,0,json,load_instructions,829
+u-core-cpu-20261011/prb-load/prb.json.gz,0,json,global_functions,0
+u-core-cpu-20261011/narrow/arithmetic-host.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_arithmetic.py"", ""--plugin"", ""/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""--btf"", ""/workspaces/repository/.build/u-core-cpu/kernel-family/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-core-cpu/host-narrow""], ""rc"": 0}"
+u-core-cpu-20261011/narrow/arithmetic-host.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv.length,16
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[2],-cpu
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[3],host
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[4],-smp
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[5],4
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[6],-m
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[7],1024
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[8],-kernel
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[10],-initrd
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-core-cpu/narrow-native-initramfs.gz
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[12],-append
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[14],-nographic
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[15],-no-reboot
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-core-cpu-20261011/narrow/native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-DNARROW_ARITHMETIC_CONTROL"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DNATIVE_ORACLE"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_pointer_stores.cpp"", ""/workspaces/repository/.build/u-core-cpu/narrow-control/native.o"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/narrow-control/native""], ""rc"": 0}"
+u-core-cpu-20261011/narrow/native-build.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/narrow/native-build.log.gz,1,field,std,"c++17"","
+u-core-cpu-20261011/narrow/differential.json.gz,0,json,records,2048
+u-core-cpu-20261011/narrow/differential.json.gz,0,json,differences,0
+u-core-cpu-20261011/narrow/differential.json.gz,0,json,annotations_added,0
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv.length,16
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[2],-cpu
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[3],host
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[4],-smp
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[5],4
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[6],-m
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[7],1024
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[8],-kernel
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-core-cpu/kernel-family/arch/x86/boot/bzImage
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[10],-initrd
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-core-cpu/narrow-bpf-initramfs.gz
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[12],-append
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[14],-nographic
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,image_sha256,4898535a7e661158213594cf428096dab9bbd7000453d4e8336dfae4444300a7
+u-core-cpu-20261011/narrow/lower.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-core-cpu/narrow-control/source.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/narrow-control/lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/narrow/lower.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/narrow/lower.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/narrow/lower.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/assembly.so"","
+u-core-cpu-20261011/narrow/lower.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-core-cpu-20261011/narrow/native-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-core-cpu/narrow-control/source.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/narrow-control/native.o""], ""rc"": 0}"
+u-core-cpu-20261011/narrow/native-object.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/narrow/native-object.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-core-cpu-20261011/narrow/native-object.log.gz,1,field,filetype,"obj"","
+u-core-cpu-20261011/narrow/llc.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-core-cpu/narrow-control/lower.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/narrow-control/source.o""], ""rc"": 0}"
+u-core-cpu-20261011/narrow/llc.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/narrow/llc.log.gz,1,field,mtriple,"bpf"","
+u-core-cpu-20261011/narrow/llc.log.gz,1,field,mcpu,"v3"","
+u-core-cpu-20261011/narrow/llc.log.gz,1,field,filetype,"obj"","
+u-core-cpu-20261011/narrow/source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-DNARROW_ARITHMETIC_CONTROL"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_pointer_stores.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/narrow-control/source.bc""], ""rc"": 0}"
+u-core-cpu-20261011/narrow/source.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/narrow/bpf-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-DNARROW_ARITHMETIC_CONTROL"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_pointer_stores.cpp"", ""/workspaces/repository/.build/u-gs-field-updates/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/narrow-control/bpf""], ""rc"": 0}"
+u-core-cpu-20261011/narrow/bpf-build.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/narrow/bpf-build.log.gz,1,field,std,"c++17"","
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,rows,2048
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,columns.length,6
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,columns[0],cpu
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,columns[1],case
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,columns[2],contract
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,columns[3],return
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,columns[4],errors
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,columns[5],bytes
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,malformed_rows,0
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,header_recognized,true
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,preface.length,0
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,schema_known,true
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,schema_source,named header
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,outcomes.length,0
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,small_rows.length,0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,3,observation,text,CONTROL static admitted=1 errno=0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,3,field,admitted,1
+u-core-cpu-20261011/narrow/bpf/control.log.gz,3,field,errno,0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,4,observation,text,CONTROL trusted admitted=1 errno=0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,4,field,admitted,1
+u-core-cpu-20261011/narrow/bpf/control.log.gz,4,field,errno,0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,5,observation,text,CONTROL untrusted admitted=0 errno=13
+u-core-cpu-20261011/narrow/bpf/control.log.gz,5,field,admitted,0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,5,field,errno,13
+u-core-cpu-20261011/narrow/bpf/control.log.gz,6,observation,text,CONTROL missing admitted=0 errno=13
+u-core-cpu-20261011/narrow/bpf/control.log.gz,6,field,admitted,0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,6,field,errno,13
+u-core-cpu-20261011/narrow/bpf/control.log.gz,7,observation,text,CONTROL other admitted=0 errno=13
+u-core-cpu-20261011/narrow/bpf/control.log.gz,7,field,admitted,0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,7,field,errno,13
+u-core-cpu-20261011/narrow/bpf/control.log.gz,8,observation,text,CONTROL null admitted=0 errno=13
+u-core-cpu-20261011/narrow/bpf/control.log.gz,8,field,admitted,0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,8,field,errno,13
+u-core-cpu-20261011/narrow/bpf/control.log.gz,9,observation,text,CONTROL scalar admitted=0 errno=22
+u-core-cpu-20261011/narrow/bpf/control.log.gz,9,field,admitted,0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,9,field,errno,22
+u-core-cpu-20261011/narrow/bpf/control.log.gz,10,observation,text,CONTROL selected admitted=0 errno=22
+u-core-cpu-20261011/narrow/bpf/control.log.gz,10,field,admitted,0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,10,field,errno,22
+u-core-cpu-20261011/narrow/bpf/control.log.gz,11,observation,text,CONTROL pointer_value admitted=0 errno=22
+u-core-cpu-20261011/narrow/bpf/control.log.gz,11,field,admitted,0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,11,field,errno,22
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,rows,2048
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,columns.length,6
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,columns[0],cpu
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,columns[1],case
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,columns[2],contract
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,columns[3],return
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,columns[4],errors
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,columns[5],bytes
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,malformed_rows,0
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,header_recognized,true
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,preface.length,0
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,schema_known,true
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,schema_source,named header
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,outcomes.length,0
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,small_rows.length,0
+u-core-cpu-20261011:artifact-counts,0,json,regular_files,77
+u-core-cpu-20261011:artifact-counts,0,json,member_bytes,5238225
+u-core-cpu-20261011:artifact-counts,0,json,extensions..gz,77

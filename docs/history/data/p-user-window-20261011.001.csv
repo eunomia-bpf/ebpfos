@@ -1,0 +1,471 @@
+member,line_in_preview,record,key,value
+p-user-window-20261011/initial-window-registration-debug.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct 11 22:47:39 UTC 2026"
+p-user-window-20261011/initial-window-registration-debug.log,370,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-user-window-20261011/initial-window-registration-debug.log,372,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-user-window-20261011/initial-window-registration-debug.log,762,observation,text,VFS: Failed to pivot into new rootfs
+p-user-window-20261011/initial-window-registration-debug.log,791,observation,text,Kernel panic - not syncing: No working init found.  Try passing init= option to kernel. See Linux Documentation/admin-guide/init.rst for guidance.
+p-user-window-20261011/host-controls-initial-command.json.gz,0,json,argv.length,6
+p-user-window-20261011/host-controls-initial-command.json.gz,0,json,argv[0],python3
+p-user-window-20261011/host-controls-initial-command.json.gz,0,json,argv[1],tools/componentizer/plan/test_asm_user_windows.py
+p-user-window-20261011/host-controls-initial-command.json.gz,0,json,argv[2],--plugin
+p-user-window-20261011/host-controls-initial-command.json.gz,0,json,argv[3],.build/p-user-window-20261011/assembly.so
+p-user-window-20261011/host-controls-initial-command.json.gz,0,json,argv[4],--out
+p-user-window-20261011/host-controls-initial-command.json.gz,0,json,argv[5],results/p-user-window-20261011/host-controls-initial
+p-user-window-20261011/host-controls-initial-command.json.gz,0,json,rc,1
+p-user-window-20261011/kernel-bzImage.result.json.gz,0,json,rc,0
+p-user-window-20261011/kernel-bzImage.result.json.gz,0,json,argv.length,8
+p-user-window-20261011/kernel-bzImage.result.json.gz,0,json,argv[0],make
+p-user-window-20261011/kernel-bzImage.result.json.gz,0,json,argv[1],-C
+p-user-window-20261011/kernel-bzImage.result.json.gz,0,json,argv[2],/workspaces/repository/.build/p-user-window-20261011/source
+p-user-window-20261011/kernel-bzImage.result.json.gz,0,json,argv[3],O=/workspaces/repository/.build/p-user-window-20261011/image
+p-user-window-20261011/kernel-bzImage.result.json.gz,0,json,argv[4],LLVM=-18
+p-user-window-20261011/kernel-bzImage.result.json.gz,0,json,argv[5],PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole
+p-user-window-20261011/kernel-bzImage.result.json.gz,0,json,argv[6],-j4
+p-user-window-20261011/kernel-bzImage.result.json.gz,0,json,argv[7],bzImage
+p-user-window-20261011/kernel-build-commands.json.gz,0,json,.length,2
+p-user-window-20261011/kernel-build-commands.json.gz,0,json,[0].length,8
+p-user-window-20261011/kernel-build-commands.json.gz,0,json,[0][0],make
+p-user-window-20261011/kernel-build-commands.json.gz,0,json,[0][1],-C
+p-user-window-20261011/kernel-build-commands.json.gz,0,json,[0][2],/workspaces/repository/.build/p-user-window-20261011/source
+p-user-window-20261011/kernel-build-commands.json.gz,0,json,[0][3],O=/workspaces/repository/.build/p-user-window-20261011/image
+p-user-window-20261011/kernel-build-commands.json.gz,0,json,[0][4],LLVM=-18
+p-user-window-20261011/kernel-build-commands.json.gz,0,json,[0][5],PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole
+p-user-window-20261011/kernel-build-commands.json.gz,0,json,[0][6],-j4
+p-user-window-20261011/kernel-build-commands.json.gz,0,json,[0][7],olddefconfig
+p-user-window-20261011/kernel-build-commands.json.gz,0,json,[1].length,8
+p-user-window-20261011/kernel-build-commands.json.gz,0,json,[1][0],make
+p-user-window-20261011/kernel-build-commands.json.gz,0,json,[1][1],-C
+p-user-window-20261011/kernel-build-commands.json.gz,0,json,[1][2],/workspaces/repository/.build/p-user-window-20261011/source
+p-user-window-20261011/kernel-build-commands.json.gz,0,json,[1][3],O=/workspaces/repository/.build/p-user-window-20261011/image
+p-user-window-20261011/kernel-build-commands.json.gz,0,json,[1][4],LLVM=-18
+p-user-window-20261011/kernel-build-commands.json.gz,0,json,[1][5],PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole
+p-user-window-20261011/kernel-build-commands.json.gz,0,json,[1][6],-j4
+p-user-window-20261011/kernel-build-commands.json.gz,0,json,[1][7],bzImage
+p-user-window-20261011/data-generation-command.json.gz,0,json,argv.length,5
+p-user-window-20261011/data-generation-command.json.gz,0,json,argv[0],opt-18
+p-user-window-20261011/data-generation-command.json.gz,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly.so
+p-user-window-20261011/data-generation-command.json.gz,0,json,argv[2],-passes=p-x86-koperation-data
+p-user-window-20261011/data-generation-command.json.gz,0,json,argv[3],.build/p-user-window-20261011/empty.ll
+p-user-window-20261011/data-generation-command.json.gz,0,json,argv[4],-disable-output
+p-user-window-20261011/data-generation-command.json.gz,0,json,rc,0
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv.length,24
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[0],clang++-18
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[1],-fPIC
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[2],-shared
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[3],-O2
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[4],.build/p-user-window-20261011/compiler/tools/componentizer/idioms/koperation_bindings.cpp
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[5],-o
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[6],.build/p-user-window-20261011/kop-bindings.so
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[7],-Ikernel/tools/lib
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[8],-Ikernel/tools/include
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[9],-I/usr/lib/llvm-18/include
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[10],-std=c++17
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[11],-fno-exceptions
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[12],-funwind-tables
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[13],-D_GNU_SOURCE
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[14],-D__STDC_CONSTANT_MACROS
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[15],-D__STDC_FORMAT_MACROS
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[16],-D__STDC_LIMIT_MACROS
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[17],-L/usr/lib/llvm-18/lib
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[18],-lLLVM-18
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[19],-std=c++17
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[20],-l:libbpf.so.1
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[21],-lelf
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[22],-lz
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,argv[23],-lzstd
+p-user-window-20261011/bindings-build-dynamic-command.json.gz,0,json,rc,0
+p-user-window-20261011/host-controls-initial.log.gz,5,observation,text,"AssertionError: ('source_ret', 2, 0)"
+p-user-window-20261011/initial-window-registration-command.json.gz,0,json,argv.length,14
+p-user-window-20261011/initial-window-registration-command.json.gz,0,json,argv[0],qemu-system-x86_64
+p-user-window-20261011/initial-window-registration-command.json.gz,0,json,argv[1],-enable-kvm
+p-user-window-20261011/initial-window-registration-command.json.gz,0,json,argv[2],-cpu
+p-user-window-20261011/initial-window-registration-command.json.gz,0,json,argv[3],host
+p-user-window-20261011/initial-window-registration-command.json.gz,0,json,argv[4],-smp
+p-user-window-20261011/initial-window-registration-command.json.gz,0,json,argv[5],4
+p-user-window-20261011/initial-window-registration-command.json.gz,0,json,argv[6],-m
+p-user-window-20261011/initial-window-registration-command.json.gz,0,json,argv[7],1024
+p-user-window-20261011/initial-window-registration-command.json.gz,0,json,argv[8],-kernel
+p-user-window-20261011/initial-window-registration-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-user-window-20261011/image/arch/x86/boot/bzImage
+p-user-window-20261011/initial-window-registration-command.json.gz,0,json,argv[10],-append
+p-user-window-20261011/initial-window-registration-command.json.gz,0,json,argv[11],console=ttyS0 loglevel=7 initcall_debug panic=-1
+p-user-window-20261011/initial-window-registration-command.json.gz,0,json,argv[12],-nographic
+p-user-window-20261011/initial-window-registration-command.json.gz,0,json,argv[13],-no-reboot
+p-user-window-20261011/initial-window-registration-command.json.gz,0,json,rc,0
+p-user-window-20261011/kernel-olddefconfig.result.json.gz,0,json,rc,0
+p-user-window-20261011/kernel-olddefconfig.result.json.gz,0,json,argv.length,8
+p-user-window-20261011/kernel-olddefconfig.result.json.gz,0,json,argv[0],make
+p-user-window-20261011/kernel-olddefconfig.result.json.gz,0,json,argv[1],-C
+p-user-window-20261011/kernel-olddefconfig.result.json.gz,0,json,argv[2],/workspaces/repository/.build/p-user-window-20261011/source
+p-user-window-20261011/kernel-olddefconfig.result.json.gz,0,json,argv[3],O=/workspaces/repository/.build/p-user-window-20261011/image
+p-user-window-20261011/kernel-olddefconfig.result.json.gz,0,json,argv[4],LLVM=-18
+p-user-window-20261011/kernel-olddefconfig.result.json.gz,0,json,argv[5],PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole
+p-user-window-20261011/kernel-olddefconfig.result.json.gz,0,json,argv[6],-j4
+p-user-window-20261011/kernel-olddefconfig.result.json.gz,0,json,argv[7],olddefconfig
+p-user-window-20261011/initial-window-registration-debug-command.json.gz,0,json,argv.length,14
+p-user-window-20261011/initial-window-registration-debug-command.json.gz,0,json,argv[0],qemu-system-x86_64
+p-user-window-20261011/initial-window-registration-debug-command.json.gz,0,json,argv[1],-enable-kvm
+p-user-window-20261011/initial-window-registration-debug-command.json.gz,0,json,argv[2],-cpu
+p-user-window-20261011/initial-window-registration-debug-command.json.gz,0,json,argv[3],host
+p-user-window-20261011/initial-window-registration-debug-command.json.gz,0,json,argv[4],-smp
+p-user-window-20261011/initial-window-registration-debug-command.json.gz,0,json,argv[5],4
+p-user-window-20261011/initial-window-registration-debug-command.json.gz,0,json,argv[6],-m
+p-user-window-20261011/initial-window-registration-debug-command.json.gz,0,json,argv[7],1024
+p-user-window-20261011/initial-window-registration-debug-command.json.gz,0,json,argv[8],-kernel
+p-user-window-20261011/initial-window-registration-debug-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-user-window-20261011/image/arch/x86/boot/bzImage
+p-user-window-20261011/initial-window-registration-debug-command.json.gz,0,json,argv[10],-append
+p-user-window-20261011/initial-window-registration-debug-command.json.gz,0,json,argv[11],console=ttyS0 loglevel=8 initcall_debug=1 panic=-1
+p-user-window-20261011/initial-window-registration-debug-command.json.gz,0,json,argv[12],-nographic
+p-user-window-20261011/initial-window-registration-debug-command.json.gz,0,json,argv[13],-no-reboot
+p-user-window-20261011/initial-window-registration-debug-command.json.gz,0,json,rc,0
+p-user-window-20261011/bindings-build.log.gz,2,observation,text,/usr/bin/ld: failed to set dynamic section sizes: bad value
+p-user-window-20261011/bindings-build.log.gz,3,observation,text,clang++-18: error: linker command failed with exit code 1 (use -v to see invocation)
+p-user-window-20261011/initial-image-sha256.json.gz,0,json,.build/p-user-window-20261011/image/vmlinux,cd4e1bffffd7c0daf680af21d0ea67f8093116f7364796bb3f09e1a5422ba04b
+p-user-window-20261011/initial-image-sha256.json.gz,0,json,.build/p-user-window-20261011/image/arch/x86/boot/bzImage,8f5f1245d1687a040370e0a609fbed68ae85abad21afe87dbd410bfb8881b400
+p-user-window-20261011/initial-window-registration.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct 11 22:47:39 UTC 2026"
+p-user-window-20261011/initial-window-registration.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-user-window-20261011/initial-window-registration.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-user-window-20261011/initial-window-registration.log,179,observation,text,VFS: Failed to pivot into new rootfs
+p-user-window-20261011/initial-window-registration.log,188,observation,text,Kernel panic - not syncing: No working init found.  Try passing init= option to kernel. See Linux Documentation/admin-guide/init.rst for guidance.
+p-user-window-20261011/kernel-bzImage.log,676331,repeated_observation,occurrences,32
+p-user-window-20261011/kernel-bzImage.log,676331,repeated_observation,last_source_line,677386
+p-user-window-20261011/kernel-bzImage.log,677480,repeated_observation,occurrences,11
+p-user-window-20261011/kernel-bzImage.log,677480,repeated_observation,last_source_line,679059
+p-user-window-20261011/kernel-bzImage.log,1409416,repeated_observation,occurrences,42
+p-user-window-20261011/kernel-bzImage.log,1409416,repeated_observation,last_source_line,1411434
+p-user-window-20261011/kernel-bzImage.log,122337,observation,text,500 | st  a168t | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#o#c_kn(a.m.e.#)# __t_ cctlxa_sbst_f#_#a_cnqaumier#e#s_(c_o_nVsAt_rAuRcGtSo_r_()_
+p-user-window-20261011/kernel-bzImage.log,195118,observation,text,"| stat  i551c |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a(srsa_w#_#s_pnianmleo#c#k__ti rcql,a srsa_w#_#s_pnianmleo#c#ke_xtt,#"
+p-user-window-20261011/kernel-bzImage.log,350042,observation,text,"_GUAR  D561_ | 1_(_lDoEcFaIlN_El_oUcNkL_OiCnKi_tG,U AlRoDc(a_ln_almoec,k __tt,y pleo,c a_lu_nlloocckk_,i n_i_tV(A__TA-R>GlSo_c_k))       ,         \/"
+p-user-window-20261011/kernel-bzImage.log,432681,observation,text,"294 | s   t14a | t#i c d_e_failnwea y_s__citnxl_ibnet fc_laacssq_u#i#r_ensa(m.e.#.#)_ t_ _caltatsrsi_b#u#t_en_am_e(#(#betxtf#_#d_ecconls_ttraugc(t""ocro(n_tienxitt__aarcgqsu)i r\e"
+p-user-window-20261011/kernel-bzImage.log,465226,observation,text,"sta   t26i | c# d_e_failnwea yCsO_NiCnAlTiEnNeA TcEl(aas,s _b#)# __n_aCmOeN#C#A_Tt( ac,l abs)s"
+p-user-window-20261011/kernel-bzImage.log,676093,observation,text,CC      kernel/panic.o
+p-user-window-20261011/kernel-bzImage.log,676331,observation,text,In file included from /workspaces/repository/.build/p-user-window-20261011/source/kernel/panic.c:14:
+p-user-window-20261011/kernel-bzImage.log,677480,observation,text,In file included from /workspaces/repository/.build/p-user-window-20261011/source/kernel/panic.c:15:
+p-user-window-20261011/kernel-bzImage.log,959319,observation,text,500 | sta  t301i | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_ #        #___naacmqeu#i#r_ets _ccltaxs_sl_o#c#k_(n_a_mVeA#_#A_RcGoSn_s_t)r
+p-user-window-20261011/kernel-bzImage.log,1045528,observation,text,"sta   t26i | c# d_e_failnwea yCsO_NiCnAlTiEnNeA TcEl(aas,s _b#)# __n_aCmOeN#C#A_Tt( ac, b)"
+p-user-window-20261011/kernel-bzImage.log,1119296,observation,text,500 | st   a14t | i#c  d_e_failnwea y_s__citnxl_ibntef _calcaqsusi_r#e#s_(n.a.m.e)# #___ta tctlraisbsu_t#e#___n(a(mbet#f#__dceAocnRlsG_tStr_au_gc)(t
+p-user-window-20261011/kernel-bzImage.log,1121853,observation,text,"500 | st  a561t | i_c_ D_E_FaIlNwEa_yUsN_LiOnClKi_nGeU AcRlDa(s_sn_a#m#e_,n a_mtey#p#e_,t  _culnalsosc_k#,# __n_aVmAe_#A#R_GcSo_n_s)t       r        u\c"
+p-user-window-20261011/kernel-bzImage.log,1408481,observation,text,CC      arch/x86/boot/compressed/error.o
+p-user-window-20261011/kernel-bzImage.log,1409416,observation,text,In file included from /workspaces/repository/.build/p-user-window-20261011/source/arch/x86/boot/compressed/error.c:7:
+p-user-window-20261011/kernel-bzImage.log,1418935,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#1)
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv.length,23
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv[0],clang++-18
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv[1],-fPIC
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv[2],-shared
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv[3],-O2
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv[4],.build/p-user-window-20261011/compiler/tools/componentizer/idioms/koperation_bindings.cpp
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv[5],-o
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv[6],.build/p-user-window-20261011/kop-bindings.so
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv[7],-I.build/wk-typed-store-3fde97bea/image/tools/bpf/resolve_btfids/libbpf/include
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv[8],-I/usr/lib/llvm-18/include
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv[9],-std=c++17
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv[10],-fno-exceptions
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv[11],-funwind-tables
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv[12],-D_GNU_SOURCE
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv[13],-D__STDC_CONSTANT_MACROS
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv[14],-D__STDC_FORMAT_MACROS
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv[15],-D__STDC_LIMIT_MACROS
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv[16],-L/usr/lib/llvm-18/lib
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv[17],-lLLVM-18
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv[18],-std=c++17
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv[19],.build/wk-typed-store-3fde97bea/image/tools/bpf/resolve_btfids/libbpf/libbpf.a
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv[20],-lelf
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv[21],-lz
+p-user-window-20261011/bindings-build-command.json.gz,0,json,argv[22],-lzstd
+p-user-window-20261011/bindings-build-command.json.gz,0,json,rc,1
+p-user-window-20261011/assembly-final-build-command.json.gz,0,json,argv.length,18
+p-user-window-20261011/assembly-final-build-command.json.gz,0,json,argv[0],clang++-18
+p-user-window-20261011/assembly-final-build-command.json.gz,0,json,argv[1],-fPIC
+p-user-window-20261011/assembly-final-build-command.json.gz,0,json,argv[2],-shared
+p-user-window-20261011/assembly-final-build-command.json.gz,0,json,argv[3],-O2
+p-user-window-20261011/assembly-final-build-command.json.gz,0,json,argv[4],.build/p-user-window-20261011/compiler/tools/componentizer/plan/x86_ir_pass.cpp
+p-user-window-20261011/assembly-final-build-command.json.gz,0,json,argv[5],-o
+p-user-window-20261011/assembly-final-build-command.json.gz,0,json,argv[6],.build/p-user-window-20261011/assembly.so
+p-user-window-20261011/assembly-final-build-command.json.gz,0,json,argv[7],-I/usr/lib/llvm-18/include
+p-user-window-20261011/assembly-final-build-command.json.gz,0,json,argv[8],-std=c++17
+p-user-window-20261011/assembly-final-build-command.json.gz,0,json,argv[9],-fno-exceptions
+p-user-window-20261011/assembly-final-build-command.json.gz,0,json,argv[10],-funwind-tables
+p-user-window-20261011/assembly-final-build-command.json.gz,0,json,argv[11],-D_GNU_SOURCE
+p-user-window-20261011/assembly-final-build-command.json.gz,0,json,argv[12],-D__STDC_CONSTANT_MACROS
+p-user-window-20261011/assembly-final-build-command.json.gz,0,json,argv[13],-D__STDC_FORMAT_MACROS
+p-user-window-20261011/assembly-final-build-command.json.gz,0,json,argv[14],-D__STDC_LIMIT_MACROS
+p-user-window-20261011/assembly-final-build-command.json.gz,0,json,argv[15],-L/usr/lib/llvm-18/lib
+p-user-window-20261011/assembly-final-build-command.json.gz,0,json,argv[16],-lLLVM-18
+p-user-window-20261011/assembly-final-build-command.json.gz,0,json,argv[17],-std=c++17
+p-user-window-20261011/assembly-final-build-command.json.gz,0,json,rc,0
+p-user-window-20261011/host-controls-initial/unclosed.requirements.log.gz,1,observation,text,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in window_family
+p-user-window-20261011/host-controls-initial/unclosed.requirements.log.gz,1,field,opcode,STAC;
+p-user-window-20261011/host-controls-initial/nested.requirements.log.gz,1,observation,text,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in window_family
+p-user-window-20261011/host-controls-initial/nested.requirements.log.gz,1,field,opcode,STAC;
+p-user-window-20261011/host-controls-initial/real_call.requirements.log.gz,1,observation,text,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in window_family
+p-user-window-20261011/host-controls-initial/real_call.requirements.log.gz,1,field,opcode,STAC;
+p-user-window-20261011/host-controls-initial/close_only.requirements.log.gz,1,observation,text,error: unlowered x86 assembly: opcode=CLAC; effect instruction requires its lowering: CLAC in window_family
+p-user-window-20261011/host-controls-initial/close_only.requirements.log.gz,1,field,opcode,CLAC;
+p-user-window-20261011/family/commands.json,0,json,.length,6
+p-user-window-20261011/family/commands.json,0,json,[0].label,driver
+p-user-window-20261011/family/commands.json,0,json,[0].argv.length,10
+p-user-window-20261011/family/commands.json,0,json,[0].argv[0],clang-18
+p-user-window-20261011/family/commands.json,0,json,[0].argv[1],-target
+p-user-window-20261011/family/commands.json,0,json,[0].argv[2],x86_64-linux-gnu
+p-user-window-20261011/family/commands.json,0,json,[0].argv[3],-O2
+p-user-window-20261011/family/commands.json,0,json,[0].argv[4],-g
+p-user-window-20261011/family/commands.json,0,json,[0].argv[5],-emit-llvm
+p-user-window-20261011/family/commands.json,0,json,[0].argv[6],-c
+p-user-window-20261011/family/commands.json,0,json,[0].argv[7],/workspaces/repository/experiments/p-inline-asm/user_window_driver.c
+p-user-window-20261011/family/commands.json,0,json,[0].argv[8],-o
+p-user-window-20261011/family/commands.json,0,json,[0].argv[9],/workspaces/repository/.build/p-user-window-20261011/family/driver.bc
+p-user-window-20261011/family/commands.json,0,json,[1].label,lift
+p-user-window-20261011/family/commands.json,0,json,[1].argv.length,7
+p-user-window-20261011/family/commands.json,0,json,[1].argv[0],opt-18
+p-user-window-20261011/family/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/kop-bindings.so
+p-user-window-20261011/family/commands.json,0,json,[1].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly.so
+p-user-window-20261011/family/commands.json,0,json,[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"
+p-user-window-20261011/family/commands.json,0,json,[1].argv[4],/workspaces/repository/.build/p-user-window-20261011/family/driver.bc
+p-user-window-20261011/family/commands.json,0,json,[1].argv[5],-o
+p-user-window-20261011/family/commands.json,0,json,[1].argv[6],/workspaces/repository/.build/p-user-window-20261011/family/lifted.bc
+p-user-window-20261011/family/commands.json,0,json,[2].label,codegen
+p-user-window-20261011/family/commands.json,0,json,[2].argv.length,7
+p-user-window-20261011/family/commands.json,0,json,[2].argv[0],llc-18
+p-user-window-20261011/family/commands.json,0,json,[2].argv[1],-mtriple=bpf
+p-user-window-20261011/family/commands.json,0,json,[2].argv[2],-mcpu=v3
+p-user-window-20261011/family/commands.json,0,json,[2].argv[3],-filetype=obj
+p-user-window-20261011/family/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/p-user-window-20261011/family/lifted.bc
+p-user-window-20261011/family/commands.json,0,json,[2].argv[5],-o
+p-user-window-20261011/family/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/p-user-window-20261011/family/closure.o
+p-user-window-20261011/family/commands.json,0,json,[3].label,runner
+p-user-window-20261011/family/commands.json,0,json,[3].argv.length,14
+p-user-window-20261011/family/commands.json,0,json,[3].argv[0],clang-18
+p-user-window-20261011/family/commands.json,0,json,[3].argv[1],-O2
+p-user-window-20261011/family/commands.json,0,json,[3].argv[2],-static
+p-user-window-20261011/family/commands.json,0,json,[3].argv[3],-I
+p-user-window-20261011/family/commands.json,0,json,[3].argv[4],/workspaces/repository/kernel/tools/lib
+p-user-window-20261011/family/commands.json,0,json,[3].argv[5],-I
+p-user-window-20261011/family/commands.json,0,json,[3].argv[6],/workspaces/repository/kernel/tools/include
+p-user-window-20261011/family/commands.json,0,json,[3].argv[7],/workspaces/repository/experiments/u-imports/write_closure_runner.c
+p-user-window-20261011/family/commands.json,0,json,[3].argv[8],.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a
+p-user-window-20261011/family/commands.json,0,json,[3].argv[9],-lelf
+p-user-window-20261011/family/commands.json,0,json,[3].argv[10],-lz
+p-user-window-20261011/family/commands.json,0,json,[3].argv[11],-lzstd
+p-user-window-20261011/family/commands.json,0,json,[3].argv[12],-o
+p-user-window-20261011/family/commands.json,0,json,[3].argv[13],/workspaces/repository/.build/p-user-window-20261011/family/runner
+p-user-window-20261011/family/commands.json,0,json,[4].label,native-kvm
+p-user-window-20261011/family/commands.json,0,json,[4].argv.length,16
+p-user-window-20261011/family/commands.json,0,json,[4].argv[0],qemu-system-x86_64
+p-user-window-20261011/family/commands.json,0,json,[4].argv[1],-enable-kvm
+p-user-window-20261011/family/commands.json,0,json,[4].argv[2],-cpu
+p-user-window-20261011/family/commands.json,0,json,[4].argv[3],host
+p-user-window-20261011/family/commands.json,0,json,[4].argv[4],-smp
+p-user-window-20261011/family/commands.json,0,json,[4].argv[5],4
+p-user-window-20261011/family/commands.json,0,json,[4].argv[6],-m
+p-user-window-20261011/family/commands.json,0,json,[4].argv[7],2048
+p-user-window-20261011/family/commands.json,0,json,[4].argv[8],-kernel
+p-user-window-20261011/family/commands.json,0,json,[4].argv[9],.build/p-user-window-20261011/image/arch/x86/boot/bzImage
+p-user-window-20261011/family/commands.json,0,json,[4].argv[10],-initrd
+p-user-window-20261011/family/commands.json,0,json,[4].argv[11],/workspaces/repository/.build/p-user-window-20261011/family/native-initramfs.gz
+p-user-window-20261011/family/commands.json,0,json,[4].argv[12],-append
+p-user-window-20261011/family/commands.json,0,json,[4].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init p_user_window_native
+p-user-window-20261011/family/commands.json,0,json,[4].argv[14],-nographic
+p-user-window-20261011/family/commands.json,0,json,[4].argv[15],-no-reboot
+p-user-window-20261011/family/commands.json,0,json,[5].label,bpf-kvm
+p-user-window-20261011/family/commands.json,0,json,[5].argv.length,16
+p-user-window-20261011/family/commands.json,0,json,[5].argv[0],qemu-system-x86_64
+p-user-window-20261011/family/commands.json,0,json,[5].argv[1],-enable-kvm
+p-user-window-20261011/family/commands.json,0,json,[5].argv[2],-cpu
+p-user-window-20261011/family/commands.json,0,json,[5].argv[3],host
+p-user-window-20261011/family/commands.json,0,json,[5].argv[4],-smp
+p-user-window-20261011/family/commands.json,0,json,[5].argv[5],4
+p-user-window-20261011/family/commands.json,0,json,[5].argv[6],-m
+p-user-window-20261011/family/commands.json,0,json,[5].argv[7],2048
+p-user-window-20261011/family/commands.json,0,json,[5].argv[8],-kernel
+p-user-window-20261011/family/commands.json,0,json,[5].argv[9],.build/p-user-window-20261011/image/arch/x86/boot/bzImage
+p-user-window-20261011/family/commands.json,0,json,[5].argv[10],-initrd
+p-user-window-20261011/family/commands.json,0,json,[5].argv[11],/workspaces/repository/.build/p-user-window-20261011/family/bpf-initramfs.gz
+p-user-window-20261011/family/commands.json,0,json,[5].argv[12],-append
+p-user-window-20261011/family/commands.json,0,json,[5].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-user-window-20261011/family/commands.json,0,json,[5].argv[14],-nographic
+p-user-window-20261011/family/commands.json,0,json,[5].argv[15],-no-reboot
+p-user-window-20261011/family/bpf-execution.log,3,observation,text,libbpf: prog 'write_closure_driver': BPF program load failed: -ENOENT
+p-user-window-20261011/family/bpf-execution.log,4,observation,text,libbpf: prog 'write_closure_driver': failed to load: -ENOENT
+p-user-window-20261011/family/bpf-execution.log,5,observation,text,libbpf: failed to load object '/closure.o'
+p-user-window-20261011/family/bpf-verifier.log,2,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-user-window-20261011/host-controls/unclosed.requirements.log.gz,1,observation,text,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in window_family
+p-user-window-20261011/host-controls/unclosed.requirements.log.gz,1,field,opcode,STAC;
+p-user-window-20261011/host-controls/nested.requirements.log.gz,1,observation,text,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in window_family
+p-user-window-20261011/host-controls/nested.requirements.log.gz,1,field,opcode,STAC;
+p-user-window-20261011/host-controls/real_call.requirements.log.gz,1,observation,text,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in window_family
+p-user-window-20261011/host-controls/real_call.requirements.log.gz,1,field,opcode,STAC;
+p-user-window-20261011/host-controls/close_only.requirements.log.gz,1,observation,text,error: unlowered x86 assembly: opcode=CLAC; effect instruction requires its lowering: CLAC in window_family
+p-user-window-20261011/host-controls/close_only.requirements.log.gz,1,field,opcode,CLAC;
+p-user-window-20261011/host-controls-final/unclosed.requirements.log.gz,1,observation,text,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in window_family
+p-user-window-20261011/host-controls-final/unclosed.requirements.log.gz,1,field,opcode,STAC;
+p-user-window-20261011/host-controls-final/nested.requirements.log.gz,1,observation,text,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in window_family
+p-user-window-20261011/host-controls-final/nested.requirements.log.gz,1,field,opcode,STAC;
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,.length,8
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[0].control,balanced
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[0].pairs,1
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[0].proof_calls,2
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[0].lower_rc,0
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[0].requirements_rc,0
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[0].argv.length,7
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[0].argv[0],opt-18
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly.so
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[0].argv[2],"-passes=p-x86-lower,verify"
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[0].argv[3],-S
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[0].argv[4],results/p-user-window-20261011/host-controls-final/balanced.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[0].argv[5],-o
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[0].argv[6],results/p-user-window-20261011/host-controls-final/balanced.out.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[0].requirements_argv.length,5
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[0].requirements_argv[0],opt-18
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[0].requirements_argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly.so
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[0].requirements_argv[2],"-passes=p-x86-require-lowered,verify"
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[0].requirements_argv[3],results/p-user-window-20261011/host-controls-final/balanced.out.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[0].requirements_argv[4],-disable-output
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[1].control,sequential
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[1].pairs,2
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[1].proof_calls,4
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[1].lower_rc,0
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[1].requirements_rc,0
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[1].argv.length,7
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[1].argv[0],opt-18
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly.so
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[1].argv[2],"-passes=p-x86-lower,verify"
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[1].argv[3],-S
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[1].argv[4],results/p-user-window-20261011/host-controls-final/sequential.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[1].argv[5],-o
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[1].argv[6],results/p-user-window-20261011/host-controls-final/sequential.out.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[1].requirements_argv.length,5
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[1].requirements_argv[0],opt-18
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[1].requirements_argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly.so
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[1].requirements_argv[2],"-passes=p-x86-require-lowered,verify"
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[1].requirements_argv[3],results/p-user-window-20261011/host-controls-final/sequential.out.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[1].requirements_argv[4],-disable-output
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[2].control,unclosed
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[2].pairs,0
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[2].proof_calls,0
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[2].lower_rc,0
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[2].requirements_rc,1
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[2].argv.length,7
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[2].argv[0],opt-18
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly.so
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[2].argv[2],"-passes=p-x86-lower,verify"
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[2].argv[3],-S
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[2].argv[4],results/p-user-window-20261011/host-controls-final/unclosed.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[2].argv[5],-o
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[2].argv[6],results/p-user-window-20261011/host-controls-final/unclosed.out.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[2].requirements_argv.length,5
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[2].requirements_argv[0],opt-18
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[2].requirements_argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly.so
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[2].requirements_argv[2],"-passes=p-x86-require-lowered,verify"
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[2].requirements_argv[3],results/p-user-window-20261011/host-controls-final/unclosed.out.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[2].requirements_argv[4],-disable-output
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[3].control,close_only
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[3].pairs,0
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[3].proof_calls,0
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[3].lower_rc,0
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[3].requirements_rc,1
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[3].argv.length,7
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[3].argv[0],opt-18
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly.so
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[3].argv[2],"-passes=p-x86-lower,verify"
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[3].argv[3],-S
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[3].argv[4],results/p-user-window-20261011/host-controls-final/close_only.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[3].argv[5],-o
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[3].argv[6],results/p-user-window-20261011/host-controls-final/close_only.out.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[3].requirements_argv.length,5
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[3].requirements_argv[0],opt-18
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[3].requirements_argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly.so
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[3].requirements_argv[2],"-passes=p-x86-require-lowered,verify"
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[3].requirements_argv[3],results/p-user-window-20261011/host-controls-final/close_only.out.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[3].requirements_argv[4],-disable-output
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[4].control,nested
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[4].pairs,0
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[4].proof_calls,0
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[4].lower_rc,0
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[4].requirements_rc,1
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[4].argv.length,7
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[4].argv[0],opt-18
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[4].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly.so
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[4].argv[2],"-passes=p-x86-lower,verify"
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[4].argv[3],-S
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[4].argv[4],results/p-user-window-20261011/host-controls-final/nested.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[4].argv[5],-o
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[4].argv[6],results/p-user-window-20261011/host-controls-final/nested.out.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[4].requirements_argv.length,5
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[4].requirements_argv[0],opt-18
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[4].requirements_argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly.so
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[4].requirements_argv[2],"-passes=p-x86-require-lowered,verify"
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[4].requirements_argv[3],results/p-user-window-20261011/host-controls-final/nested.out.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[4].requirements_argv[4],-disable-output
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[5].control,real_call
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[5].pairs,0
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[5].proof_calls,0
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[5].lower_rc,0
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[5].requirements_rc,1
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[5].argv.length,7
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[5].argv[0],opt-18
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[5].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly.so
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[5].argv[2],"-passes=p-x86-lower,verify"
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[5].argv[3],-S
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[5].argv[4],results/p-user-window-20261011/host-controls-final/real_call.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[5].argv[5],-o
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[5].argv[6],results/p-user-window-20261011/host-controls-final/real_call.out.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[5].requirements_argv.length,5
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[5].requirements_argv[0],opt-18
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[5].requirements_argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly.so
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[5].requirements_argv[2],"-passes=p-x86-require-lowered,verify"
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[5].requirements_argv[3],results/p-user-window-20261011/host-controls-final/real_call.out.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[5].requirements_argv[4],-disable-output
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[6].control,source_ret
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[6].pairs,0
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[6].proof_calls,0
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[6].lower_rc,0
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[6].requirements_rc,1
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[6].argv.length,7
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[6].argv[0],opt-18
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[6].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly.so
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[6].argv[2],"-passes=p-x86-lower,verify"
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[6].argv[3],-S
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[6].argv[4],results/p-user-window-20261011/host-controls-final/source_ret.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[6].argv[5],-o
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[6].argv[6],results/p-user-window-20261011/host-controls-final/source_ret.out.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[6].requirements_argv.length,5
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[6].requirements_argv[0],opt-18
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[6].requirements_argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly.so
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[6].requirements_argv[2],"-passes=p-x86-require-lowered,verify"
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[6].requirements_argv[3],results/p-user-window-20261011/host-controls-final/source_ret.out.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[6].requirements_argv[4],-disable-output
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[7].control,separate_blocks
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[7].pairs,0
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[7].proof_calls,0
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[7].lower_rc,0
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[7].requirements_rc,1
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[7].argv.length,7
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[7].argv[0],opt-18
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[7].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly.so
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[7].argv[2],"-passes=p-x86-lower,verify"
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[7].argv[3],-S
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[7].argv[4],results/p-user-window-20261011/host-controls-final/separate_blocks.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[7].argv[5],-o
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[7].argv[6],results/p-user-window-20261011/host-controls-final/separate_blocks.out.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[7].requirements_argv.length,5
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[7].requirements_argv[0],opt-18
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[7].requirements_argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly.so
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[7].requirements_argv[2],"-passes=p-x86-require-lowered,verify"
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[7].requirements_argv[3],results/p-user-window-20261011/host-controls-final/separate_blocks.out.ll
+p-user-window-20261011/host-controls-final/controls.json.gz,0,json,[7].requirements_argv[4],-disable-output
+p-user-window-20261011/host-controls-final/separate_blocks.requirements.log.gz,1,observation,text,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in window_family
+p-user-window-20261011/host-controls-final/separate_blocks.requirements.log.gz,1,field,opcode,STAC;
+p-user-window-20261011/host-controls-final/source_ret.requirements.log.gz,1,observation,text,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in window_family
+p-user-window-20261011/host-controls-final/source_ret.requirements.log.gz,1,field,opcode,STAC;
+p-user-window-20261011/host-controls-final/real_call.requirements.log.gz,1,observation,text,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in window_family
+p-user-window-20261011/host-controls-final/real_call.requirements.log.gz,1,field,opcode,STAC;
+p-user-window-20261011/host-controls-final/close_only.requirements.log.gz,1,observation,text,error: unlowered x86 assembly: opcode=CLAC; effect instruction requires its lowering: CLAC in window_family
+p-user-window-20261011/host-controls-final/close_only.requirements.log.gz,1,field,opcode,CLAC;
+p-user-window-20261011:artifact-counts,0,json,regular_files,125
+p-user-window-20261011:artifact-counts,0,json,member_bytes,125627302
+p-user-window-20261011:artifact-counts,0,json,extensions..gz,64
+p-user-window-20261011:artifact-counts,0,json,extensions..log,13
+p-user-window-20261011:artifact-counts,0,json,extensions..ll,44
+p-user-window-20261011:artifact-counts,0,json,extensions..bc,2
+p-user-window-20261011:artifact-counts,0,json,extensions..json,1
+p-user-window-20261011:artifact-counts,0,json,extensions..o,1
+p-user-window-20261011:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1
