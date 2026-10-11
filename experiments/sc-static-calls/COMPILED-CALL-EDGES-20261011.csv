@@ -1,0 +1,9 @@
+kind,function,metric,before,after,scope,evidence
+dependency,acpi_ut_get_expected_return_types,callees,strcat,"strcat,strlen",saved WK 175901 object,selected.json
+dependency,acpi_ut_get_expected_return_types,recorded_members,2,3,selected source graph,selected.json
+compiler,acpi_ut_get_expected_return_types,object_unchanged,true,true,host artifact only,selected.json
+control,artifact_controls,tests,0,8,host compiler tests,controls.log
+control,WK_host_controls,tests,0,67,host orchestration tests,wk-host-tests.log
+acceptance,whole_image,newly_admitted,0,pending,WK only,no new KVM run
+ranking,__ebpfos_bound_apic_call_read,blocked_compiled_closures,12617,12617,completed WK 145603,experiments/wk-whole-kernel/STATUS.md
+ranking,__ebpfos_bound_apic_call_write,blocked_compiled_closures,12616,12616,completed WK 145603,experiments/wk-whole-kernel/STATUS.md

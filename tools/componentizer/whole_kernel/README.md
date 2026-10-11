@@ -23,6 +23,14 @@ cycles are visited completely before caching. Non-interposable aliases resolve
 to their bodies. This supplies bodies for code references and does not close
 an unresolved mutable callback target set.
 Unresolved indirect calls and external implementations remain obligations.
+WK's `compiled_calls.cpp` reads executable BPF direct-call relocations after
+code generation. Its emitted external targets augment the source inventory
+before linking and closure measurement; local helpers and data relocations
+do not add external call edges. `source-functions.tsv.gz` retains the original
+graph and `compiled-calls.tsv.gz` the emitted edges. This includes ordinary
+callees introduced by LLVM's library optimizations without closing mutable
+bindings or substituting unavailable definitions. Cached and archived objects
+use the same analysis; older frozen compilers retain their captured interface.
 File assembly and source data are retained for subsequent component assembly
 and lifting; extracting a unit is not an admission or execution proof.
 

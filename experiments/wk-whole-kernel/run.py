@@ -307,6 +307,7 @@ def build_all(build, run, jobs):
         ('loader', TOOLS/'whole_kernel/batch_load.cpp', '', False, True),
         ('field-tool', TOOLS/'idioms/field_write_table.cpp', 'core irreader analysis', False, False),
         ('result-codec', TOOLS/'whole_kernel/result_codec.cpp', '', False, True),
+        ('compiled-calls', TOOLS/'whole_kernel/compiled_calls.cpp', '', False, False),
         ('linker', TOOLS/'component_link/link.cpp', 'core irreader bitwriter transformutils ipo linker passes', False, False),
     ]
     # The existing linker includes the ownership BTF implementation separately.
@@ -1084,6 +1085,8 @@ def run_once(args):
 
 
 def finish_run(args, run, build, prepared, original, inventory, rows, key):
+    from compiled_calls import retain
+    inventory = retain(sys.modules[__name__], build, run, inventory, rows)
     # Compilation has joined every worker. Publish its own feedback before
     # source-authority generation and load preparation/KVM can delay it.
     from retention import bundle_raw

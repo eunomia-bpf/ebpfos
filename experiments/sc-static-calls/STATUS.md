@@ -18,6 +18,7 @@ Rule ledger (rule → functions newly admitted → differential test):
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Retain actual emitted direct-call targets alongside source dependencies before linking and closure measurement | 0 claimed; [saved ACPI caller gains its missing real `strlen` dependency](COMPILED-CALL-EDGES-20261011.md), WK pending | Same saved object bytes; eight artifact and 67 WK host controls pass; no KVM differential |
 | Require defined pointer-freeze operands before retaining callable/key/object sets, field identities or data spans | 0 claimed; [safety repair](POINTER-FREEZES-20261011.md), WK pending; six leading source bodies contain no freezes | Old compiler fails new control; repaired boundaries and both compiler suites pass; no KVM |
 | Retain NULL and adjusted tree-node inputs while checking every incoming storage domain | 0; [remaining scheduler input obligations](CORE-MERGED-INPUTS-20261011.md); no product relaxation | Actual call lacks a known-nonzero proof and nonnull contract; unchanged-body LLVM checks; no KVM |
 | Retain known callers' storage domains after export or address escape, independently of callable value closure | 0 claimed; [21 dropped checks restored in a CORE scheduler body](CALLER-STORAGE-EFFECTS-20261011.md); APIC/clock stay open, WK pending | Old compiler fails new export control; repaired compiler suites and paired actual-body checks; no KVM |

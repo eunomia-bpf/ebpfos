@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Retain real direct-call dependencies introduced after source extraction.
+#include <elf.h>
+#include <gelf.h>
+#include <libelf.h>
+#include <zlib.h>
+#include <cstring>
+#include <fstream>
+#include <filesystem>
+#include <iostream>
+#include <set>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+static std::set<std::string> calls(const std::string &path) {
+  // gzopen also reads uncompressed files; canonical inputs are never copied.
+  gzFile input=gzopen(path.c_str(),"rb");
+  if(!input)throw std::runtime_error("cannot open object: "+path);
+  std::vector<char> bytes;char buffer[32768];int n;
+  while((n=gzread(input,buffer,sizeof(buffer)))>0)bytes.insert(bytes.end(),buffer,buffer+n);
+  int error=gzclose(input);
+  if(n<0 || error!=Z_OK)throw std::runtime_error("cannot read object: "+path);
+  Elf *elf=elf_memory(bytes.data(),bytes.size());
+  if(!elf)throw std::runtime_error("invalid ELF object: "+path);
+  struct End {Elf *value;~End(){elf_end(value);}} end{elf};
+  GElf_Ehdr header;
+  if(!gelf_getehdr(elf,&header) || header.e_machine!=EM_BPF || header.e_type!=ET_REL)
+    throw std::runtime_error("expected relocatable BPF object: "+path);
+  std::set<std::string> targets;
+  Elf_Scn *section=nullptr;
+  while((section=elf_nextscn(elf,section))) {
+    GElf_Shdr relocation;
+    if(!gelf_getshdr(section,&relocation))throw std::runtime_error("invalid ELF section");
+    if(relocation.sh_type!=SHT_REL && relocation.sh_type!=SHT_RELA)continue;
+    auto *codeSection=elf_getscn(elf,relocation.sh_info);
+    auto *symbolSection=elf_getscn(elf,relocation.sh_link);
+    GElf_Shdr code,symbols;
+    if(!codeSection || !symbolSection || !gelf_getshdr(codeSection,&code) ||
+       !gelf_getshdr(symbolSection,&symbols))throw std::runtime_error("invalid relocation sections");
+    if(!(code.sh_flags&SHF_EXECINSTR))continue;
+    auto *entries=elf_getdata(section,nullptr),*table=elf_getdata(symbolSection,nullptr);
+    auto *instructions=elf_getdata(codeSection,nullptr);
+    if(!entries || !table || !instructions || !relocation.sh_entsize)
+      throw std::runtime_error("invalid relocation contents");
+    for(size_t i=0;i<relocation.sh_size/relocation.sh_entsize;++i) {
+      GElf_Addr offset;GElf_Xword info;
+      if(relocation.sh_type==SHT_REL) {
+        GElf_Rel row;if(!gelf_getrel(entries,i,&row))throw std::runtime_error("invalid REL row");
+        offset=row.r_offset;info=row.r_info;
+      } else {
+        GElf_Rela row;if(!gelf_getrela(entries,i,&row))throw std::runtime_error("invalid RELA row");
+        offset=row.r_offset;info=row.r_info;
+      }
+      // R_BPF_64_32 is the direct-call relocation. Debug/data relocations
+      // and function values do not acquire guessed call edges here.
+      if(GELF_R_TYPE(info)!=R_BPF_64_32)continue;
+      if(offset>instructions->d_size || instructions->d_size-offset<8 ||
+         static_cast<unsigned char *>(instructions->d_buf)[offset]!=0x85)
+        throw std::runtime_error("direct-call relocation does not name a BPF call");
+      GElf_Sym symbol;
+      if(!gelf_getsym(table,GELF_R_SYM(info),&symbol))throw std::runtime_error("invalid call symbol");
+      // Calls to local compiled helpers are already in this object. Only
+      // unresolved direct targets require another real source definition.
+      if(symbol.st_shndx!=SHN_UNDEF)continue;
+      auto *name=elf_strptr(elf,symbols.sh_link,symbol.st_name);
+      if(!name || !*name || std::strpbrk(name,"\t\r\n,"))
+        throw std::runtime_error("invalid call symbol name");
+      targets.insert(name);
+    }
+  }
+  return targets;
+}
+
+int main(int argc,char **argv) {
+  if(argc!=3){std::cerr<<"usage: compiled_calls OBJECTS_TSV CALLS_TSV\n";return 2;}
+  try {
+    if(elf_version(EV_CURRENT)==EV_NONE)throw std::runtime_error("libelf initialization failed");
+    std::ifstream input(argv[1]);std::ofstream output(argv[2]);
+    if(!input || !output)throw std::runtime_error("cannot open call tables");
+    output<<"id\tcallees\n";
+    std::string line;
+    while(std::getline(input,line)) {
+      auto at=line.find('\t');
+      if(at==std::string::npos || at==0 || at+1==line.size())throw std::runtime_error("invalid object row");
+      auto id=line.substr(0,at);
+      if(id.find_first_not_of("0123456789")!=std::string::npos)throw std::runtime_error("invalid object ID");
+      std::filesystem::path path=line.substr(at+1);
+      if(path.is_relative())path=std::filesystem::path(argv[1]).parent_path()/path;
+      auto targets=calls(path.string());output<<id<<'\t';
+      bool first=true;for(auto &target:targets){if(!first)output<<',';output<<target;first=false;}
+      output<<'\n';
+    }
+    if(!input.eof() || !output)throw std::runtime_error("call table I/O failed");
+    return 0;
+  } catch(const std::exception &error){std::cerr<<error.what()<<'\n';return 1;}
+}

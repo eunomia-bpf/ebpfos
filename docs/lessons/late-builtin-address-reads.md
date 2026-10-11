@@ -53,4 +53,23 @@ Include defined libc-named targets, declarations, disabled builtins and observed
 
 ## Related lessons
 
+On 2026-10-11 the same late-builtin boundary also lost a direct dependency.
+WK `wk-20261011T175901Z` records only `strcat` for
+`acpi_ut_get_expected_return_types`, but its saved BPF object has executable
+direct-call relocations to both `strcat` and `strlen`. WK's completed ranking
+attributes one unresolved compiled binding to `strlen`. The generic C++
+`whole_kernel/compiled_calls.cpp` scanner now augments source edges with
+actual emitted calls before linking/reporting, preserving the original graph,
+open bindings and missing-target obligations. The selected graph changes
+from two bodies to three with byte-identical object evidence; eight artifact
+controls and 67 related WK host controls pass. No KVM execution or admission
+gain is claimed: [analysis and CSV](../../experiments/sc-static-calls/COMPILED-CALL-EDGES-20261011.md),
+raw `results/sc-compiled-call-edges-20261011.tar.gz`.
+An initial LLVM 18 library-simplifier diagnostic also asserted when querying
+`CallBase::hasFnAttr(Attribute::NoBuiltin)`; use `CallBase::isNoBuiltin()`.
+The corrected diagnostic leaves this actual dynamic call unchanged, so early
+simplifier invocation alone would not repair the dependency. Both logs are
+retained in the same raw archive. Inspect emitted dependencies as well as
+emitted reads; a source graph alone misses later ordinary calls.
+
 [Physical void result](physical-void-result-btf.md), [native retargeting](bpf-specific-ir-native-retarget.md), [regressions before new rules](regressions-before-new-rules.md), [source read effects](nofault-reader-effect-order.md).
