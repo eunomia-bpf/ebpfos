@@ -3,6 +3,7 @@
 | Rule | Functions newly admitted | Differential test |
 |---|---:|---|
 | Extend scalar-reader ABI to decoded KOperation reads: withdrawn | 0; three real prototype changes, no WK admission credit | Existing bounded ABI: 8,192 separate native/eBPF pairs, zero differences. Candidate: rejected before execution. |
+| MC-derived input-extent regression controls | 0; repeated candidate withdrawn | Retained bounded ABI: 8,192 separate native/eBPF pairs match all six words; size-zero candidate rejects before execution. |
 
 WK `111520` reports unsized first arguments for `csum_partial`,
 `__siphash_unaligned` and `__hsiphash_unaligned`. Focused `115921` stages
@@ -28,3 +29,12 @@ selected source units, commands, KVM logs, selected WK rows and payload hashes.
 Canonical IR, BTF and images are referenced in place.
 
 Archive SHA-256 `d812d92a92a98dab4eceef8b66e698060a0644799e581922d1b89846313312ed`; 455 payloads, 23555333 bytes. Frozen WK stage plugins are referenced by their retained archive in `identities.json`.
+
+The repeat uses `results/v-koperation-read-profile-20261011/`, compressed as
+`results/v-koperation-read-profile-20261011.tar.gz`. Two scoped hash bodies
+again change only prototype tags; no original-body loads or WK gains are
+claimed. The existing regression now includes two actual MC-lifter controls
+(15 host cases total), retaining the eight-byte pointee and excluding a void
+promotion. The withdrawn candidate fails the suite. Final KVM control: 8,000
+distinct six-word tuples, 28 processed verifier instructions. Same LLVM/L1
+and separate-native image identities as above; key data joins the adjacent CSV.

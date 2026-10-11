@@ -15,7 +15,12 @@ def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument('--plugin', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--assembly', type=Path)
+    parser.add_argument('--bindings', type=Path)
+    parser.add_argument('--image-btf', type=Path)
     args = parser.parse_args()
+    if any((args.assembly,args.bindings,args.image_btf)) and not all((args.assembly,args.bindings,args.image_btf)):
+        parser.error('MC controls require --assembly, --bindings and --image-btf together')
     args.out.mkdir(parents=True, exist_ok=True)
     commands = []
 
@@ -115,6 +120,48 @@ def main():
     summary = dict(bounded_input_bytes=8, void_inputs_not_promoted=2, excluded=10,
                    idempotent=True, instructions_unchanged=True,
                    executable_bytes_unchanged=True, stock_admission_claim=False)
+    if args.assembly:
+        # Also check the actual MC-produced operand and tied-output metadata,
+        # rather than only the deliberately fabricated shapes above. Read
+        # effects alone cannot erase the callee's eight-byte input footprint.
+        assembly = r'''__asm__ volatile("1: mov %1,%0\n2:\n"
+            ".pushsection __ex_table,\"a\"\n.balign 4\n"
+            ".long (1b)-.\n.long (2b)-.\n.long 20\n.popsection\n"
+            : "=r"(value) : "m"(*(const unsigned long *)p));'''
+        source = ''.join('unsigned long '+name+'('+pointer+'p) {\n'
+                         'if (!p) return 13; unsigned long value;\n'+assembly+'\nreturn value;}\n'
+                         for name,pointer in (('mc_bounded','const unsigned long *'),
+                                              ('mc_void','const void *')))
+        (args.out/'mc.c').write_text(source)
+        run('mc-source',['clang-18','-O1','-g','-fno-delete-null-pointer-checks','-emit-llvm','-c',
+                         args.out/'mc.c','-o',args.out/'mc.bc'])
+        run('mc-lift',['opt-18','-load-pass-plugin='+str(args.assembly.resolve()),
+                       '-load-pass-plugin='+str(args.bindings.resolve()),
+                       '-passes=ebpfos-koperation-bindings,p-x86-lower,verify',args.out/'mc.bc',
+                       '-o',args.out/'mc-lifted.bc'],dict(os.environ,EBPFOS_TYPE_BTF=str(args.image_btf.resolve())))
+        text=run('mc-lifted-ir',['llvm-dis-18',args.out/'mc-lifted.bc','-o','-'])
+        assert text.count('!ebpfos.koperation.memory !')==2
+        assert text.count('!ebpfos.koperation.func !')==2
+        run('mc-before',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',
+                         args.out/'mc-lifted.bc','-o',args.out/'mc-before.o'])
+        run('mc-types',[*lower,args.out/'mc-lifted.bc','-o',args.out/'mc-typed.bc'],
+            dict(os.environ,EBPFOS_TYPE_BTF=str((args.out/'mc-before.o').resolve())))
+        run('mc-unchanged',['llvm-diff-18',args.out/'mc-lifted.bc',args.out/'mc-typed.bc'])
+        run('mc-after',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',
+                        args.out/'mc-typed.bc','-o',args.out/'mc-after.o'])
+        types=btf_types(args.out/'mc-after.o')
+        functions={t['name']:i for i,t in types.items() if t['kind']==12}
+        tagged={t['target'] for t in types.values() if t['kind']==17 and t['name']=='arg:untrusted'}
+        assert not any(identity in tagged for identity in functions.values())
+        prototype=types[types[functions['mc_bounded']]['target']]
+        pointer=types[struct.unpack_from('<II',prototype['payload'])[1]]
+        assert pointer['kind']==2
+        pointee=types[pointer['target']]
+        while pointee['kind'] in (8,9,10,11):pointee=types[pointee['target']]
+        assert pointee['kind']==1 and pointee['target']==8
+        before,after=[sections((args.out/name).read_bytes())[1] for name in ('mc-before.o','mc-after.o')]
+        assert all(payload==after[name][1] for name,(header,payload) in before.items() if header[2]&4)
+        summary.update(mc_read_operands=2,mc_bounded_input_bytes=8,mc_void_not_promoted=True)
     (args.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
 

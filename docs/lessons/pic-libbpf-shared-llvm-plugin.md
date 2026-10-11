@@ -64,3 +64,10 @@ repeats both failures: the canonical executable archive rejects with
 The unchanged WK recipe, `-l:libbpf.so.1`, builds the type plugin. Raw
 `results/v-dynptr-unused-20261011.tar.gz` retains both failed commands/logs
 separately from the later independent Linux admission and differential run.
+
+The [KOperation read-profile repeat/CSV](../../experiments/v-verifier/KOPERATION-READ-BOUNDS-20261011.md)
+again hit `R_X86_64_TPOFF32` with the canonical static archive; both coherent
+plugins built with the existing `-l:libbpf.so.1` recipe. The terminal-only
+linker failures are explicitly identified in `preparation-notes.txt` under
+`results/v-koperation-read-profile-20261011.tar.gz`; later host and KVM logs
+are retained separately. The effect-only compiler candidate was withdrawn.

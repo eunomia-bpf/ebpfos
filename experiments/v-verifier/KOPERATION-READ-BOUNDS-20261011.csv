@@ -26,3 +26,27 @@ host_control,,host-readers,,,,,,,,"{""excluded"": 10, ""executable_bytes_unchang
 host_control,,host-memory,,,,,,,,"{""active_and_inactive_null_calls_refused"": false, ""addresses_and_null_calls_preserved"": true, ""atomic_operations_and_ordering_preserved"": true, ""closed_writer_calls_preserved"": true, ""conditional_stores_preserved"": true, ""executable_bytes_unchanged"": true, ""idempotent"": true, ""mismatched_and_offset_callees_excluded"": true, ""module_order_independent"": true, ""no_IR_nonnull_inference"": true, ""null_sensitive_outputs_excluded"": true, ""readonly_primitive_inputs"": 6, ""required_ABI_survives_one_body_extraction"": false, ""source_pointees_and_widths_retained"": true, ""stock_admission_claim"": false, ""writable_scalar_outputs"": 15, ""writes_escapes_and_tags_excluded"": true}",
 host_mutation,,host-counterfactual,,,,,,,,expected rejection: candidate emits 3 read-only void contracts,
 acceptance,,withdrawn scalar KOperation read ABI,,,,,,,,0 functions newly admitted; no compiler rule pushed,
+repeat_scoped_candidate,__siphash_unaligned,,True,True,,,,,,withdrawn; 1 to 2 read-only tags; executable bytes unchanged,
+repeat_scoped_candidate,__hsiphash_unaligned,,True,True,,,,,,withdrawn; 1 to 2 read-only tags; executable bytes unchanged,
+repeat_WK115921,is_x86_event,,True,,False,,,,,,R1 invalid mem access 'untrusted_ptr_or_null_'
+repeat_WK115921,init_scattered_cpuid_features,,True,,True,,,,,,
+repeat_WK115921,regsafe,,True,,True,,,,,,
+repeat_WK115921,regs_exact,,True,,True,,,,,,
+repeat_WK115921,__siphash_unaligned,,True,,False,,,,,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+repeat_WK115921,__hsiphash_unaligned,,True,,False,,,,,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+repeat_WK115921,inat_get_avx_attribute,,True,,True,,,,,,
+repeat_host_control,,retained-existing-plus-MC,,,,,,,,"{""bounded_input_bytes"": 8, ""excluded"": 10, ""executable_bytes_unchanged"": true, ""idempotent"": true, ""instructions_unchanged"": true, ""mc_bounded_input_bytes"": 8, ""mc_read_operands"": 2, ""mc_void_not_promoted"": true, ""stock_admission_claim"": false, ""void_inputs_not_promoted"": 2}",
+repeat_host_mutation,,withdrawn-candidate,,,,,,,,expected refusal; call_parameters=6; existing regression fails before MC controls,
+repeat_KVM,fault_read,withdrawn-size-zero-void,,,,8192,0,0,,rejected before eBPF execution,"invalid access to memory, mem_size=0 off=0 size=8"
+repeat_KVM,fault_read,retained-bounded-guarded,,,,8192,8192,8192,0,PASS; 8000 distinct six-word tuples; 5444 distinct result words; 28 processed verifier instructions,
+repeat_identity,,.build/v-kop-reader/types.so,,,,,,,,acff87f8529736adf60231d01a8205dd90c446be3ccaa20ae82ca9a2c5cc598c,
+repeat_identity,,.build/v-kop-reader/types-baseline.so,,,,,,,,5bb140d8046ac314505460f9d36403f9e8ce6c6dd85433a28e7046bf038986c4,
+repeat_identity,,.build/v-finite-results/assembly.so,,,,,,,,14f924ec257f3b06a1314f3b10847204ba937a5f814cb7a8167debad44018a51,
+repeat_identity,,.build/v-finite-results/kop-bindings.so,,,,,,,,48e335c98078c0e67afd253b68d0a3b764a2e13a0ac4542b8770ac6ac8b735fd,
+repeat_identity,,.build/v-hidden-result/abi.so,,,,,,,,1e4a93010d0ea762b29a51d2c8ce8da64b61542595e695ad632369147c849f58,
+repeat_identity,,.build/v-hidden-result/subprograms.so,,,,,,,,f195ad2f8485f5fe08e168386cbbdd82094d496311e96f997cffe8e2db4e33df,
+repeat_identity,,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,,,,,,,,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,
+repeat_identity,,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,,,,,,,,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,
+repeat_identity,,.build/wk-typed-store-abcf8e9b6/image/arch/x86/boot/bzImage,,,,,,,,771929831cd8cc1fc56c16ba05817365b7571be914a2a869861559c1087a458c,
+repeat_raw,,results/v-koperation-read-profile-20261011.tar.gz,,,,,,,,raw references canonical IR/BTF/images in place; no whole-image batch or load loop,
+repeat_raw_identity,,results/v-koperation-read-profile-20261011.tar.gz,,,,,,,,SHA256 2896791ad6e26a70d548b8dee0ab8c6df62162158488158a2febbbd352197a63; bytes 18185854,
