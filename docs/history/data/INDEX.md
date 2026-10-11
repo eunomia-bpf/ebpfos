@@ -1,8 +1,8 @@
 # Retained result records
 
-Inventory updated 2026-10-11T01:30:54.241443+00:00. 3177 entries.
+Inventory updated 2026-10-11T01:31:38.038225+00:00. 3177 entries.
 
-Recorded retained storage: 23,719,243,776 allocated bytes (22.090 GiB). Raw storage freed and recorded in this inventory: 65,376,522,240 allocated bytes (60.887 GiB).
+Recorded retained storage: 23,719,231,488 allocated bytes (22.090 GiB). Raw storage freed and recorded in this inventory: 65,376,534,528 allocated bytes (60.887 GiB).
 
 Coverage and remaining evidence limits: [review](REVIEW.md), [totals](review.csv).
 
@@ -2871,7 +2871,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | px3-syscall-machine-handoff-20261010-01 | 69,632 | 2026-10-10 | PX3: px3-syscall-machine-handoff-20261010-01 | [px3-syscall-machine-handoff-20261010-01.md](../../../docs/history/data/px3-syscall-machine-handoff-20261010-01.md) | [px3-syscall-machine-handoff-20261010-01.001.csv](../../../docs/history/data/px3-syscall-machine-handoff-20261010-01.001.csv) | retained directory (further review retained) |
 | px3-syscall-task-registers-20261010-01 | 2,547,712 | 2026-10-10 | PX3: px3-syscall-task-registers-20261010-01 | [px3-syscall-task-registers-20261010-01.md](../../../docs/history/data/px3-syscall-task-registers-20261010-01.md) | [px3-syscall-task-registers-20261010-01.001.csv](../../../docs/history/data/px3-syscall-task-registers-20261010-01.001.csv) | retained directory (further review retained) |
 | px3-syscall-task-registers-20261010-02 | 2,478,080 | 2026-10-10 | PX3: px3-syscall-task-registers-20261010-02 | [px3-syscall-task-registers-20261010-02.md](../../../docs/history/data/px3-syscall-task-registers-20261010-02.md) | [px3-syscall-task-registers-20261010-02.001.csv](../../../docs/history/data/px3-syscall-task-registers-20261010-02.001.csv) | retained directory (further review retained) |
-| px3-syscall-user-memory-20261010-01 | 12,288 | 2026-10-10 | PX3: px3-syscall-user-memory-20261010-01 | [px3-syscall-user-memory-20261010-01.md](../../../docs/history/data/px3-syscall-user-memory-20261010-01.md) | [px3-syscall-user-memory-20261010-01.001.csv](../../../docs/history/data/px3-syscall-user-memory-20261010-01.001.csv) | retained directory |
+| px3-syscall-user-memory-20261010-01 | 12,288 | 2026-10-10 | PX3: px3-syscall-user-memory-20261010-01 | [px3-syscall-user-memory-20261010-01.md](../../../docs/history/data/px3-syscall-user-memory-20261010-01.md) | [px3-syscall-user-memory-20261010-01.001.csv](../../../docs/history/data/px3-syscall-user-memory-20261010-01.001.csv) | deleted after analysis/extract push 9a9a3b0f |
 | px3-syscall-user-memory-20261010-02 | 36,864 | 2026-10-10 | PX3: px3-syscall-user-memory-20261010-02 | [px3-syscall-user-memory-20261010-02.md](../../../docs/history/data/px3-syscall-user-memory-20261010-02.md) | [px3-syscall-user-memory-20261010-02.001.csv](../../../docs/history/data/px3-syscall-user-memory-20261010-02.001.csv) | retained directory |
 | px3-syscall-user-memory-20261010-03 | 36,864 | 2026-10-10 | PX3: px3-syscall-user-memory-20261010-03 | [px3-syscall-user-memory-20261010-03.md](../../../docs/history/data/px3-syscall-user-memory-20261010-03.md) | [px3-syscall-user-memory-20261010-03.001.csv](../../../docs/history/data/px3-syscall-user-memory-20261010-03.001.csv) | retained directory |
 | px3-syscall-user-stores-20261010-01 | 2,408,448 | 2026-10-10 | PX3: px3-syscall-user-stores-20261010-01 | [px3-syscall-user-stores-20261010-01.md](../../../docs/history/data/px3-syscall-user-stores-20261010-01.md) | [px3-syscall-user-stores-20261010-01.001.csv](../../../docs/history/data/px3-syscall-user-stores-20261010-01.001.csv) | retained directory (further review retained) |
