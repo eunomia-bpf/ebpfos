@@ -61,7 +61,7 @@ static void checkLiteralSwitchControls() {
   }
 }
 static void checkPrivateCallbackControls(const char *path,const char *btf) {
-  for(StringRef mode:{"direct","select","freeze","represented","unknown","external","contract","bundle","optnone","mutation"}) {
+  for(StringRef mode:{"direct","select","freeze","represented","unknown","open","external","contract","bundle","optnone","assembly","mutation"}) {
     LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(path,diagnostic,context);
     assert(module);auto *helper=module->getFunction("invoke"),*caller=module->getFunction("observe_relay");
     assert(helper && caller);CallInst *forward=nullptr;
@@ -74,10 +74,11 @@ static void checkPrivateCallbackControls(const char *path,const char *btf) {
     if(mode=="contract")helper->setMetadata("ebpfos.source.write.fields",MDNode::get(context,{}));
     if(mode=="optnone")caller->addFnAttr(Attribute::OptimizeNone);
     IRBuilder<> builder(forward);
+    if(mode!="open" && mode!="unknown")forward->setArgOperand(0,module->getFunction("target"));
     if(mode=="select")forward->setArgOperand(0,builder.CreateSelect(
-      builder.CreateICmpNE(caller->getArg(1),builder.getInt64(0)),caller->getArg(0),
+      builder.CreateICmpNE(caller->getArg(1),builder.getInt64(0)),module->getFunction("target"),
       ConstantPointerNull::get(builder.getPtrTy())));
-    if(mode=="freeze")forward->setArgOperand(0,builder.CreateFreeze(caller->getArg(0)));
+    if(mode=="freeze")forward->setArgOperand(0,builder.CreateFreeze(module->getFunction("target")));
     if(mode=="bundle") {
       SmallVector<Value *> arguments;for(auto &argument:forward->args())arguments.push_back(argument);
       OperandBundleDef bundle("deopt",std::vector<Value *>{builder.getInt32(1)});
@@ -90,8 +91,12 @@ static void checkPrivateCallbackControls(const char *path,const char *btf) {
       IRBuilder<> body(&*helper->getEntryBlock().getFirstInsertionPt());
       body.CreateCall(module->getOrInsertFunction("unknown_callback_writer",FunctionType::get(body.getVoidTy(),{},false)),{});
     }
+    if(mode=="assembly") {
+      IRBuilder<> body(&*helper->getEntryBlock().getFirstInsertionPt());
+      body.CreateCall(InlineAsm::get(FunctionType::get(body.getVoidTy(),{},false),"nop","~{memory}",true),{});
+    }
     CallbackSpecialize specialization;specialization.inlineLocalRecords(*module,btf);
-    bool expected=mode=="direct" || mode=="select" || mode=="freeze" || mode=="unknown" || mode=="mutation";
+    bool expected=mode=="direct" || mode=="select" || mode=="freeze" || mode=="mutation";
     // The counter covers the module; other unprotected callers can inline.
     // Refusals below are checked on this actual caller, not the global count.
     if(expected)assert(specialization.privateCallbackInlined);
@@ -101,13 +106,47 @@ static void checkPrivateCallbackControls(const char *path,const char *btf) {
       dependency |= function(call->getCalledOperand())==helper;
       writer |= function(call->getCalledOperand())==module->getFunction("unknown_callback_writer");
     }
-    assert(open==expected && dependency==!expected);
+    assert(dependency==!expected);
+    if(mode!="select")assert(!open);
     if(mode=="mutation")assert(writer);
     assert(!verifyModule(*module,&errs()));
   }
 }
+static void checkPrivateSelectorControls(const char *btf) {
+  for(bool known:{false,true}) {
+    LLVMContext context;Module module("private-selector",context);
+    module.setDataLayout("e-p:64:64");module.setTargetTriple("x86_64-pc-linux-gnu");
+    IRBuilder<> builder(context);auto *integer=builder.getInt64Ty();auto *pointer=builder.getPtrTy();
+    auto *helper=Function::Create(FunctionType::get(integer,{pointer,integer},false),
+      GlobalValue::InternalLinkage,"private_selector",module);
+    auto *entry=BasicBlock::Create(context,"entry",helper);builder.SetInsertPoint(entry);
+    auto *fallback=BasicBlock::Create(context,"fallback",helper);
+    auto *branch=builder.CreateSwitch(builder.CreatePtrToInt(helper->getArg(0),integer),fallback,2);
+    for(unsigned index=0;index<2;++index) {
+      auto *block=BasicBlock::Create(context,"case",helper);branch->addCase(builder.getInt64(index),block);
+      builder.SetInsertPoint(block);builder.CreateRet(builder.CreateAdd(helper->getArg(1),builder.getInt64(index)));
+    }
+    builder.SetInsertPoint(fallback);
+    builder.CreateRet(builder.CreateCall(FunctionType::get(integer,{integer},false),helper->getArg(0),{helper->getArg(1)}));
+    auto *caller=Function::Create(FunctionType::get(integer,{builder.getInt1Ty(),pointer,integer},false),
+      GlobalValue::ExternalLinkage,"selector_caller",module);
+    builder.SetInsertPoint(BasicBlock::Create(context,"entry",caller));
+    Value *actual=caller->getArg(1);
+    if(known)actual=builder.CreateSelect(caller->getArg(0),ConstantPointerNull::get(pointer),
+      ConstantExpr::getIntToPtr(builder.getInt64(1),pointer));
+    builder.CreateRet(builder.CreateCall(helper,{actual,caller->getArg(2)}));
+    CallbackSpecialize pass;pass.inlineLocalRecords(module,btf);
+    bool dependency=false,indirect=false;
+    for(auto &instruction:instructions(caller))if(auto *call=dyn_cast<CallBase>(&instruction)) {
+      dependency |= function(call->getCalledOperand())==helper;
+      indirect |= !function(call->getCalledOperand());
+    }
+    assert(bool(pass.privateCallbackInlined)==known && dependency==!known && !indirect);
+    assert(!verifyModule(module,&errs()));
+  }
+}
 static void checkLocalRecordControls(const char *path,const char *btf) {
-  for(StringRef mode:{"control","mismatch","caller-optnone","contract","bundle","external","mutation"}) {
+  for(StringRef mode:{"control","mismatch","caller-optnone","contract","bundle","external","unmaterialized","mutation"}) {
     LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(path,diagnostic,context);
     assert(module);auto *carrier=module->getFunction("local_carrier");
     auto *middle=module->getFunction("local_middle");assert(carrier && middle);
@@ -121,6 +160,7 @@ static void checkLocalRecordControls(const char *path,const char *btf) {
     if(mode=="caller-optnone")carrier->addFnAttr(Attribute::OptimizeNone);
     if(mode=="contract")middle->setMetadata("ebpfos.source.write.fields",MDNode::get(context,{}));
     if(mode=="external")middle->setLinkage(GlobalValue::ExternalLinkage);
+    if(mode=="unmaterialized") { middle->deleteBody(); middle->setLinkage(GlobalValue::InternalLinkage); middle->setIsMaterializable(true); }
     if(mode=="bundle") {
       SmallVector<Value *> arguments;for(auto &argument:forward->args())arguments.push_back(argument);
       OperandBundleDef bundle("deopt",std::vector<Value *>{ConstantInt::get(Type::getInt32Ty(context),1)});
@@ -178,6 +218,7 @@ int main(int argc,char **argv) {
   auto source=parseIRFile(argv[2],diagnostic,context);if(!source)return 2;
   checkLocalRecordControls(argv[2],argv[3]);
   checkPrivateCallbackControls(argv[2],argv[3]);
+  checkPrivateSelectorControls(argv[3]);
   checkLiteralSwitchControls();
   auto *flow=source->getFunction("singleton_flow");if(!flow)return 2;
   unsigned sourceLoads=0;
@@ -274,6 +315,6 @@ int main(int argc,char **argv) {
   }
   outs()<<json::Value(json::Object{{"code_pointer_stores",stores},{"null_pointer_stores",nullStores},
     {"code_address_observations",observations},{"source_loaded_callback",sourceLoads},
-    {"local_record_controls",7},{"private_callback_controls",10},{"literal_switch_controls",8}})<<'\n';
+    {"local_record_controls",8},{"private_callback_controls",12},{"private_selector_controls",2},{"literal_switch_controls",8}})<<'\n';
   return stores && nullStores && observations && sourceLoads ? 0 : 1;
 }

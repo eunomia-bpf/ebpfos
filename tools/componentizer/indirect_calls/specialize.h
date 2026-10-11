@@ -88,6 +88,27 @@ struct CallbackSpecialize {
     }
     return stored;
   }
+  bool closedPrivateCallbacks(CallInst *call,Function *callee,Analysis &source) {
+    bool found=false;
+    for(auto &operation:instructions(callee))if(auto *invoke=dyn_cast<CallBase>(&operation)) {
+      // Inlining an open helper merely moves its unresolved calls/effects
+      // into an otherwise independently compilable caller. Keep that edge.
+      if(invoke->isInlineAsm())return false;
+      if(function(invoke->getCalledOperand()))continue;
+      found=true;
+      auto *argument=dyn_cast<Argument>(invoke->getCalledOperand()->stripPointerCastsAndAliases());
+      auto *actual=argument && argument->getParent()==callee ? source.actualArgument(call,argument) : nullptr;
+      if(!actual)return false;
+      auto values=source.effectFlow(actual,nullptr);
+      if(values.unknown.empty() && (!values.targets.empty() || values.null))continue;
+      // Some real private helpers interpret literal pointer values as
+      // selectors before making a call. Expose those instructions without
+      // treating these literals as callable targets or inventing a BTF type.
+      std::set<Constant *> literals;std::set<Value *> active;
+      if(!literalInputs(actual,literals,active,source.m.getDataLayout()) || literals.empty())return false;
+    }
+    return found;
+  }
   void inlineLocalRecords(Module &module,const char *btf) {
     PassBuilder builder;LoopAnalysisManager loops;FunctionAnalysisManager functions;
     CGSCCAnalysisManager scc;ModuleAnalysisManager modules;
@@ -103,7 +124,8 @@ struct CallbackSpecialize {
           auto *call=dyn_cast<CallInst>(&instruction);
           auto *callee=call ? function(call->getCalledOperand()) : nullptr;
           if(!callee || callee==&caller || caller.hasFnAttribute(Attribute::OptimizeNone) ||
-             callee->isDeclaration() || !callee->hasLocalLinkage() ||
+             // A lazy definition is not a declaration, but has no body to inline.
+             callee->isDeclaration() || callee->empty() || !callee->hasLocalLinkage() ||
              callee->isVarArg() || callee->hasFnAttribute(Attribute::OptimizeNone) ||
              callee->getMetadata("ebpfos.source.write.fields") ||
              call->isMustTailCall() || call->hasOperandBundles() ||
@@ -117,9 +139,8 @@ struct CallbackSpecialize {
           // A private IR helper may have no native FUNC/prototype after
           // native optimization. Inline its actual body rather than inventing
           // a callback contract for that missing signature.
-          if(!selected && !source.prototype(callee))for(auto &operation:instructions(callee))
-            if(auto *invoke=dyn_cast<CallBase>(&operation);invoke && !invoke->isInlineAsm() &&
-               !function(invoke->getCalledOperand())){calls.emplace_back(call,false);break;}
+          if(!selected && !source.prototype(callee) && closedPrivateCallbacks(call,callee,source))
+            calls.emplace_back(call,false);
         }
       }
       if(calls.empty())break;

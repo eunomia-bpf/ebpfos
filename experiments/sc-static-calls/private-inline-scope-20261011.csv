@@ -1,0 +1,112 @@
+scope,metric,baseline_or_value,candidate_or_status,evidence
+compiler controls,code_address_observations,1,pass,control-body.json
+compiler controls,code_pointer_stores,2,pass,control-body.json
+compiler controls,literal_switch_controls,8,pass,control-body.json
+compiler controls,local_record_controls,8,pass,control-body.json
+compiler controls,null_pointer_stores,1,pass,control-body.json
+compiler controls,private_callback_controls,12,pass,control-body.json
+compiler controls,private_selector_controls,2,pass,control-body.json
+compiler controls,source_loaded_callback,1,pass,control-body.json
+selected caller,__synchronize_srcu indirect,0,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,__synchronize_srcu assembly,17,17,baseline-final.jsonl;candidate-final.jsonl
+selected caller,__synchronize_srcu retained open helpers,,unchanged,baseline-final.jsonl;candidate-final.jsonl
+selected caller,bpf_seq_printf_btf indirect,1,1,baseline-final.jsonl;candidate-final.jsonl
+selected caller,bpf_seq_printf_btf assembly,0,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,bpf_seq_printf_btf retained open helpers,,unchanged,baseline-final.jsonl;candidate-final.jsonl
+selected caller,bpf_snprintf_btf indirect,1,1,baseline-final.jsonl;candidate-final.jsonl
+selected caller,bpf_snprintf_btf assembly,0,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,bpf_snprintf_btf retained open helpers,,unchanged,baseline-final.jsonl;candidate-final.jsonl
+selected caller,bpf_struct_ops_map_seq_show_elem indirect,1,1,baseline-final.jsonl;candidate-final.jsonl
+selected caller,bpf_struct_ops_map_seq_show_elem assembly,1,1,baseline-final.jsonl;candidate-final.jsonl
+selected caller,bpf_struct_ops_map_seq_show_elem retained open helpers,,unchanged,baseline-final.jsonl;candidate-final.jsonl
+selected caller,btf_struct_show indirect,2,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,btf_struct_show assembly,0,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,btf_struct_show retained open helpers,__btf_struct_show,changed,baseline-final.jsonl;candidate-final.jsonl
+selected caller,btf_type_seq_show indirect,1,1,baseline-final.jsonl;candidate-final.jsonl
+selected caller,btf_type_seq_show assembly,0,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,btf_type_seq_show retained open helpers,,unchanged,baseline-final.jsonl;candidate-final.jsonl
+selected caller,btf_type_seq_show_flags indirect,1,1,baseline-final.jsonl;candidate-final.jsonl
+selected caller,btf_type_seq_show_flags assembly,0,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,btf_type_seq_show_flags retained open helpers,,unchanged,baseline-final.jsonl;candidate-final.jsonl
+selected caller,btf_type_snprintf_show indirect,1,1,baseline-final.jsonl;candidate-final.jsonl
+selected caller,btf_type_snprintf_show assembly,0,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,btf_type_snprintf_show retained open helpers,,unchanged,baseline-final.jsonl;candidate-final.jsonl
+selected caller,ftrace_run_stop_machine indirect,0,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,ftrace_run_stop_machine assembly,8,8,baseline-final.jsonl;candidate-final.jsonl
+selected caller,ftrace_run_stop_machine retained open helpers,,unchanged,baseline-final.jsonl;candidate-final.jsonl
+selected caller,kthread_flush_work indirect,0,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,kthread_flush_work assembly,1,1,baseline-final.jsonl;candidate-final.jsonl
+selected caller,kthread_flush_work retained open helpers,,unchanged,baseline-final.jsonl;candidate-final.jsonl
+selected caller,kthread_flush_worker indirect,0,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,kthread_flush_worker assembly,1,1,baseline-final.jsonl;candidate-final.jsonl
+selected caller,kthread_flush_worker retained open helpers,,unchanged,baseline-final.jsonl;candidate-final.jsonl
+selected caller,list_lru_walk_node indirect,1,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,list_lru_walk_node assembly,2,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,list_lru_walk_node retained open helpers,__list_lru_walk_one,changed,baseline-final.jsonl;candidate-final.jsonl
+selected caller,list_lru_walk_one indirect,1,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,list_lru_walk_one assembly,2,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,list_lru_walk_one retained open helpers,__list_lru_walk_one,changed,baseline-final.jsonl;candidate-final.jsonl
+selected caller,list_lru_walk_one_irq indirect,1,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,list_lru_walk_one_irq assembly,2,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,list_lru_walk_one_irq retained open helpers,__list_lru_walk_one,changed,baseline-final.jsonl;candidate-final.jsonl
+selected caller,prune_dcache_sb indirect,0,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,prune_dcache_sb assembly,2,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,prune_dcache_sb retained open helpers,__list_lru_walk_one,changed,baseline-final.jsonl;candidate-final.jsonl
+selected caller,prune_icache_sb indirect,0,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,prune_icache_sb assembly,2,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,prune_icache_sb retained open helpers,__list_lru_walk_one,changed,baseline-final.jsonl;candidate-final.jsonl
+selected caller,redirected_tty_write indirect,2,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,redirected_tty_write assembly,9,1,baseline-final.jsonl;candidate-final.jsonl
+selected caller,redirected_tty_write retained open helpers,file_tty_write,changed,baseline-final.jsonl;candidate-final.jsonl
+selected caller,scan_shadow_nodes indirect,0,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,scan_shadow_nodes assembly,2,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,scan_shadow_nodes retained open helpers,__list_lru_walk_one,changed,baseline-final.jsonl;candidate-final.jsonl
+selected caller,shrink_dcache_sb indirect,0,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,shrink_dcache_sb assembly,2,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,shrink_dcache_sb retained open helpers,__list_lru_walk_one,changed,baseline-final.jsonl;candidate-final.jsonl
+selected caller,smp_call_on_cpu indirect,0,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,smp_call_on_cpu assembly,2,2,baseline-final.jsonl;candidate-final.jsonl
+selected caller,smp_call_on_cpu retained open helpers,,unchanged,baseline-final.jsonl;candidate-final.jsonl
+selected caller,sort indirect,4,4,baseline-final.jsonl;candidate-final.jsonl
+selected caller,sort assembly,0,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,sort retained open helpers,,unchanged,baseline-final.jsonl;candidate-final.jsonl
+selected caller,sort_nonatomic indirect,4,4,baseline-final.jsonl;candidate-final.jsonl
+selected caller,sort_nonatomic assembly,0,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,sort_nonatomic retained open helpers,,unchanged,baseline-final.jsonl;candidate-final.jsonl
+selected caller,stop_core_cpuslocked indirect,0,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,stop_core_cpuslocked assembly,6,6,baseline-final.jsonl;candidate-final.jsonl
+selected caller,stop_core_cpuslocked retained open helpers,,unchanged,baseline-final.jsonl;candidate-final.jsonl
+selected caller,stop_one_cpu indirect,0,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,stop_one_cpu assembly,6,6,baseline-final.jsonl;candidate-final.jsonl
+selected caller,stop_one_cpu retained open helpers,,unchanged,baseline-final.jsonl;candidate-final.jsonl
+selected caller,tty_write indirect,1,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,tty_write assembly,4,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,tty_write retained open helpers,file_tty_write,changed,baseline-final.jsonl;candidate-final.jsonl
+selected caller,update_wall_time indirect,1,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,update_wall_time assembly,4,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,update_wall_time retained open helpers,__timekeeping_advance,changed,baseline-final.jsonl;candidate-final.jsonl
+selected caller,walk_zones_in_node indirect,1,1,baseline-final.jsonl;candidate-final.jsonl
+selected caller,walk_zones_in_node assembly,0,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,walk_zones_in_node retained open helpers,,unchanged,baseline-final.jsonl;candidate-final.jsonl
+selected caller,work_on_cpu_key indirect,0,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,work_on_cpu_key assembly,13,13,baseline-final.jsonl;candidate-final.jsonl
+selected caller,work_on_cpu_key retained open helpers,,unchanged,baseline-final.jsonl;candidate-final.jsonl
+selected caller,workqueue_softirq_dead indirect,0,0,baseline-final.jsonl;candidate-final.jsonl
+selected caller,workqueue_softirq_dead assembly,1,1,baseline-final.jsonl;candidate-final.jsonl
+selected caller,workqueue_softirq_dead retained open helpers,,unchanged,baseline-final.jsonl;candidate-final.jsonl
+scope,selected compile losses,29,host only,summary.json
+scope,changed callers,11,host only,summary.json
+scope,callers avoiding added indirects,7,host only,summary.json
+scope,unmodified record-route callers,18,host only,summary.json
+wk-20261010T201109Z,compiled,14227,completed KVM,results/wk-20261010T201109Z/summary.json.gz
+wk-20261010T201109Z,admitted,2947,completed KVM,results/wk-20261010T201109Z/summary.json.gz
+wk-20261010T201109Z,closure_complete,2728,completed KVM,results/wk-20261010T201109Z/summary.json.gz
+wk-20261010T222602Z,compiled,14198,completed KVM,results/wk-20261010T222602Z/summary.json.gz
+wk-20261010T222602Z,admitted,2958,completed KVM,results/wk-20261010T222602Z/summary.json.gz
+wk-20261010T222602Z,closure_complete,2737,completed KVM,results/wk-20261010T222602Z/summary.json.gz
+query status,initial baseline,139,exit code,commands.md
+query status,initial candidate,139,exit code,commands.md
+query status,metadata baseline,139,exit code,commands.md
+query status,metadata candidate,139,exit code,commands.md
+query status,final baseline,0,exit code,commands.md
+query status,final candidate,0,exit code,commands.md

@@ -28,6 +28,17 @@ also retains the failed counter-scope control, harness compile failures and
 the interrupted declaration-printing diagnostic. These are compiler checks;
 WK admission and KVM differential results remain pending.
 
+The [2026-10-11 scope repair](../../experiments/sc-static-calls/PRIVATE-INLINE-SCOPE-20261011.md)
+checks 29 completed-WK compilation losses. Restricting missing-prototype
+helper inlining to complete actual callback inputs preserves open helper
+edges in eleven caller graphs; seven avoid newly exposed indirect calls.
+Eighteen still take the record route. SC source is identical across the two
+WK revisions, so this bounded comparison does not attribute their combined
+compiler delta or establish admission recovery. Thirty compiler controls
+pass; WK and KVM differential acceptance remain pending. Inlining moves a
+callee's obligations into its caller; a matching callback type alone cannot
+justify that expansion for an open interface.
+
 The [local-record continuation](../../experiments/sc-static-calls/LOCAL-CALLBACK-RECORDS-20261010.md)
 found closed callback values hidden behind private helpers receiving a stack
 record. Inlining alone left eight indirect calls in `sort_extable`; forwarding

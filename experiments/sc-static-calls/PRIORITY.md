@@ -51,6 +51,14 @@ retains unregistration's copy and terminator as unknown writes in canonical
 and prepared IR. Its allocation/index relation and the unavailable scheduler
 effects remain prerequisites; no compiler change or admission gain is claimed.
 
+Completed WK `222602`: **2,958 own-body / 2,737 closure-complete**, no
+admission losses; compilation loses 29 in a combined compiler delta. The
+[private-inlining scope repair](PRIVATE-INLINE-SCOPE-20261011.md) changes
+eleven selected caller graphs; seven avoid added indirect calls. Recovery
+is pending WK, and eighteen record-route callers remain unchanged. APIC read
+blocks **9,314** compiled closures and clock read **9,310**. These overlap;
+the CORE table above retains its saved graph scope. Both sets remain open.
+
 Raw: `results/sc-code-dependencies-20261010.tar.gz` (`priority.json`,
 `rank_saved.py`), reading WK `132432` in place and
 [CORE-132432.csv](../m2-busybox-set/CORE-132432.csv). Earlier

@@ -1,7 +1,10 @@
 # Calls through source fields
 
 Private IR helpers whose callback bodies have no recoverable native prototype
-can inline at ordinary direct calls before callback specialization. Their
+can inline at ordinary direct calls before callback specialization when their
+actual callback inputs have complete value flows. Unknown inputs retain the
+helper dependency, and helpers with assembly are excluded from this route.
+A lazy definition must have its actual IR body available before inlining. Their
 actual instructions and guards supply the behavior; no replacement prototype
 is invented. Cleanup removes switch cases outside a complete finite flow of
 literal integer/pointer constants through casts, selects and acyclic PHIs.
