@@ -18,6 +18,9 @@ def main():
            ('two_instructions',64,'inc','',None,'r',0),('carry',64,'dec','c',None,'r',0),
            ('boolean_index',64,'add','','!!amount','re',1),
            ('source_select',64,'add','','amount ? 7 : 1','re',1),
+           ('nested_select',64,'add','','(amount & 1) ? ((amount & 2) ? 2 : 3) : 4','re',1),
+           ('nested_unknown',64,'add','','(amount & 1) ? ((amount & 2) ? 2 : amount) : 4','re',0),
+           ('nested_outside',64,'add','','(amount & 1) ? ((amount & 2) ? 2 : 10) : 4','re',0),
            ('unchecked_index',64,'add','','amount','re',0)]
  cases += [('logical_zero',32,'xor','z',None,'r',1),
            ('logical_sign',64,'or','s',None,'r',1),
@@ -56,7 +59,7 @@ def main():
   match=re.search(rb'U_GS_LOCAL_ARITHMETIC sites=(\d+)',log);sites=int(match[1]) if match else -1
   ir=subprocess.check_output(['llvm-dis-18',str(lower),'-o','-']);(a.out/(name+'.ll')).write_bytes(ir)
   count=sum(b'!ebpfos.koperation.percpu-rmw' in line for line in ir.splitlines())
-  wanted_calls=2 if index and expected else expected
+  wanted_calls=3 if name=='nested_select' else 2 if index and expected else expected
   assert sites==expected and count==wanted_calls,(name,sites,count,expected)
   if index and expected:assert b'br i1' in ir and b'@llvm.assume' not in ir
   rows.append(dict(case=name,source_sites=sites,operations=count,expected=expected,llvm_verified=True))

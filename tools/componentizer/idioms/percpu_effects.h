@@ -14,6 +14,8 @@
 #include "llvm/IR/Operator.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "llvm/Transforms/Utils/BasicBlockUtils.h"
+#include <functional>
+#include <memory>
 
 namespace x86_effects {
 using namespace llvm;
@@ -246,8 +248,8 @@ inline bool cpuNativeRegisterStore(IRBuilder<> &builder, Value *address,
 }
 
 // Keep GS selection and arithmetic at the source instruction. A source
-// boolean/select index has two exact addresses: branch on that existing
-// value here, not on a synthesized bounds/NULL condition or an earlier CPU
+// boolean/select index has exact addresses: branch on those existing
+// conditions here, not on a synthesized bounds/NULL condition or an earlier CPU
 // selection. Each path still executes one native GS memory instruction.
 inline Value *cpuNativeArithmetic(CallInst &source,Value *address,unsigned bits,
                                   Value *amount,StringRef operation,unsigned flag) {
@@ -271,31 +273,48 @@ inline Value *cpuNativeArithmetic(CallInst &source,Value *address,unsigned bits,
   unsigned id=koperation_data::descriptorId(*module,(area?"percpu_area_":"percpu_")+operation.str()+std::to_string(bits));
   if (!id || field->last+cpuAreaNumber(*field->global,2)>(area?0xffffff:32767) || flag>2 ||
       !field->global->getMetadata("ebpfos.percpu.symbol"))return nullptr;
-  Value *condition=nullptr;
-  uint64_t offsets[2]={field->first,field->first};
+  struct Choice {
+    Value *condition=nullptr;
+    uint64_t offset=0;
+    std::unique_ptr<Choice> no,yes;
+  };
+  unsigned choices=0;
+  std::function<std::unique_ptr<Choice>(Value *,const APInt &)> choose;
+  choose=[&](Value *index,const APInt &scale)->std::unique_ptr<Choice> {
+    // Expansion cost only; no source iteration or verifier budget changes.
+    if (++choices>31)return {};
+    auto result=std::make_unique<Choice>();
+    if (auto *constant=dyn_cast<ConstantInt>(index)) {
+      APInt offset=field->constant+scale*constant->getValue().sextOrTrunc(64);
+      if (offset.isNegative() || offset.getZExtValue()<field->first ||
+          offset.getZExtValue()>field->last)return {};
+      result->offset=offset.getZExtValue();return result;
+    }
+    if (auto *extension=dyn_cast<ZExtInst>(index);
+        extension && extension->getOperand(0)->getType()->isIntegerTy(1)) {
+      result->condition=extension->getOperand(0);
+      result->no=choose(ConstantInt::get(index->getType(),0),scale);
+      result->yes=choose(ConstantInt::get(index->getType(),1),scale);
+    } else if (index->getType()->isIntegerTy(1)) {
+      result->condition=index;
+      result->no=choose(ConstantInt::get(index->getType(),0),scale);
+      result->yes=choose(ConstantInt::get(index->getType(),1),scale);
+    } else if (auto *select=dyn_cast<SelectInst>(index)) {
+      result->condition=select->getCondition();
+      result->no=choose(select->getFalseValue(),scale);
+      result->yes=choose(select->getTrueValue(),scale);
+    } else return {};
+    if (!result->no || !result->yes)return {};
+    if (!result->no->condition && !result->yes->condition &&
+        result->no->offset==result->yes->offset)return std::move(result->no);
+    return result;
+  };
+  auto choice=std::make_unique<Choice>();choice->offset=field->first;
   if (!field->indices.empty()) {
     if (field->indices.size()!=1)return nullptr;
     auto [index,scale]=*field->indices.begin();
-    APInt values[2]={APInt(64,0),APInt(64,1)};
-    if (auto *extension=dyn_cast<ZExtInst>(index);
-        extension && extension->getOperand(0)->getType()->isIntegerTy(1))
-      condition=extension->getOperand(0);
-    else if (index->getType()->isIntegerTy(1)) {
-      condition=index;values[1]=APInt(64,-1,true); // GEP sign-extends an i1 index.
-    }
-    else if (auto *select=dyn_cast<SelectInst>(index)) {
-      auto *left=dyn_cast<ConstantInt>(select->getFalseValue());
-      auto *right=dyn_cast<ConstantInt>(select->getTrueValue());
-      if (!left || !right)return nullptr;
-      values[0]=left->getValue().sextOrTrunc(64);values[1]=right->getValue().sextOrTrunc(64);
-      condition=select->getCondition();
-    } else return nullptr;
-    for (unsigned n=0;n<2;++n) {
-      APInt offset=field->constant+scale*values[n];
-      if (offset.isNegative() || offset.getZExtValue()<field->first ||
-          offset.getZExtValue()>field->last)return nullptr;
-      offsets[n]=offset.getZExtValue();
-    }
+    choice=choose(index,scale);
+    if (!choice)return nullptr;
   }
   exposeCpuSymbol(*field->global);
   auto *root=cpuTemplate(*field->global);if (!root)return nullptr;
@@ -311,13 +330,18 @@ inline Value *cpuNativeArithmetic(CallInst &source,Value *address,unsigned bits,
     retainCpuEffectSource(*call,*field->global,sourceOffset);
     return result;
   };
-  if (!condition || offsets[0]==offsets[1])return emit(&source,offsets[0]);
-  Instruction *yes,*no;
-  SplitBlockAndInsertIfThenElse(condition,&source,&yes,&no);
-  auto *left=emit(no,offsets[0]),*right=emit(yes,offsets[1]);
-  auto *result=PHINode::Create(Type::getInt64Ty(module->getContext()),2,"cpu.arithmetic.flag",&source);
-  result->addIncoming(left,no->getParent());result->addIncoming(right,yes->getParent());
-  return result;
+  std::function<Value *(Choice &,Instruction *)> dispatch;
+  dispatch=[&](Choice &choice,Instruction *point)->Value * {
+    if (!choice.condition)return emit(point,choice.offset);
+    Instruction *yes,*no;
+    SplitBlockAndInsertIfThenElse(choice.condition,point,&yes,&no);
+    auto *left=dispatch(*choice.no,no),*right=dispatch(*choice.yes,yes);
+    // Nested dispatch moves each original terminator into its merge block.
+    auto *result=PHINode::Create(Type::getInt64Ty(module->getContext()),2,"cpu.arithmetic.flag",point);
+    result->addIncoming(left,no->getParent());result->addIncoming(right,yes->getParent());
+    return result;
+  };
+  return dispatch(*choice,&source);
 }
 
 inline unsigned cpuInstances(const Module &module) {

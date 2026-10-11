@@ -80,6 +80,13 @@ int main(int argc,char **argv) {
     for(unsigned n=0;n<256;++n) {
       alignas(8) unsigned char io[64];
       for(unsigned j=0;j<64;++j)io[j]=static_cast<unsigned char>(j*17+n*13+cpu*19);
+#ifdef FINITE_CHOICE_CONTROL
+      if((n&31)<3) {
+        uint64_t before=(n&31)==0 ? 0 : (n&31)==1 ? 1 : 3;
+        uint64_t full=(n&31)==2 ? ~0ULL : 0,after=~0ULL;
+        memcpy(io,&before,8);memcpy(io+16,&full,8);memcpy(io+24,&after,8);
+      }
+#endif
 #if defined(ARITHMETIC_CONTROL) || defined(LOGICAL_CONTROL) || defined(XADD_CONTROL)
       if((n&15)<3) {
         uint64_t full=(n&15)==0 ? 0 : (n&15)==1 ? 0x7fffffffffffffffULL : ~0ULL;
@@ -98,7 +105,15 @@ int main(int argc,char **argv) {
       memcpy(io,frame+176,64);
 #endif
       unsigned char expected[32];memcpy(expected,io,32);
-#ifdef XADD_CONTROL
+#ifdef FINITE_CHOICE_CONTROL
+      uint64_t before,full,value;
+      memcpy(&before,io,8);memcpy(&full,io+16,8);
+      unsigned index=before&1 ? (before&2 ? 2 : 3) : 0;
+      memcpy(&value,expected+8*index,8);value+=before^full;
+      memcpy(expected+8*index,&value,8);
+      memcpy(&full,expected+16,8);
+      unsigned expectedAnswer=static_cast<unsigned>(full)^(value==0);
+#elif defined(XADD_CONTROL)
       uint64_t before,full;uint32_t word;
       memcpy(&before,io,8);memcpy(&full,io+16,8);memcpy(&word,io+12,4);
       uint64_t amount=before^full;

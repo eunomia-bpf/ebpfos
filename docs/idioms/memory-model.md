@@ -188,3 +188,10 @@ retains a sentinel. Valid-object differentials do not resolve that semantic
 difference. WK `001808Z` screened 4,216/20,965 potentially relevant first failures
 (20.1%), **not predicted admissions**; overlapping blocked closures cannot be added.
 [Earlier options](../history/2026-10-10-memory-model-before-store-control.md).
+
+[Nested source CPU indices/control and CSV](../../experiments/u-imports/cpu-finite-indices-20261011.md):
+finite boolean/select trees dispatch at the original GS instruction using
+only source conditions, exact BTF offsets and existing write authority.
+Canonical `account_system_time` and its real callee independently admit on
+matching L1; 1,024 separate-native family records match. Arbitrary/out-of-object
+indices still reject; no NULL, lifetime or phase fact is inferred. Annotations +0.

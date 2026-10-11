@@ -15,7 +15,7 @@ unsigned long this_cpu_off __attribute__((section(".data..percpu")));
 #endif
 
 __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
-#if defined(REGISTER_STORE_CONTROL) || defined(IMMEDIATE_STORE_CONTROL) || defined(LOCKED_BITS_CONTROL) || defined(ARITHMETIC_CONTROL) || defined(LOGICAL_CONTROL) || defined(READ_CHOICE_CONTROL) || defined(AREA_CONTROL) || defined(XADD_CONTROL)
+#if defined(REGISTER_STORE_CONTROL) || defined(IMMEDIATE_STORE_CONTROL) || defined(LOCKED_BITS_CONTROL) || defined(ARITHMETIC_CONTROL) || defined(LOGICAL_CONTROL) || defined(READ_CHOICE_CONTROL) || defined(AREA_CONTROL) || defined(XADD_CONTROL) || defined(FINITE_CHOICE_CONTROL)
   // The diagnostic interface accepts NULL; the source performs its check.
   if (!io) return 0;
 #endif
@@ -42,7 +42,15 @@ __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
   selected->word=io->input.word;
   selected->full=io->input.full;
   selected->after=io->input.after;
-#ifdef XADD_CONTROL
+#ifdef FINITE_CHOICE_CONTROL
+  unsigned char zero;
+  unsigned long amount=io->input.before ^ io->input.full;
+  unsigned long index=(io->input.before & 1) ?
+      ((io->input.before & 2) ? 2 : 3) : 0;
+  asm volatile("addq %2,%%gs:%0":
+      "=m"(((unsigned long *)&ebpfos_percpu_store_sample)[index]),"=@ccz"(zero):
+      "re"(amount),"m"(((unsigned long *)&ebpfos_percpu_store_sample)[index]));
+#elif defined(XADD_CONTROL)
   unsigned long old64=io->input.before ^ io->input.full;
   unsigned old32=(unsigned)old64;
   asm volatile("xaddl %0,%%gs:%1":"+r"(old32),"+m"(ebpfos_percpu_store_sample.word): :"memory","cc");
@@ -101,7 +109,9 @@ __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
   io->output.word=observe->word;
   io->output.full=observe->full;
   io->output.after=observe->after;
-#ifdef XADD_CONTROL
+#ifdef FINITE_CHOICE_CONTROL
+  return (unsigned)io->output.full ^ zero;
+#elif defined(XADD_CONTROL)
   return old32 ^ (unsigned)old64 ^ (unsigned)(old64>>32);
 #elif defined(READ_CHOICE_CONTROL)
   io->output.full=read;

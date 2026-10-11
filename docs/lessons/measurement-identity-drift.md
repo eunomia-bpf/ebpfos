@@ -4,6 +4,16 @@ Counts from different images, compiler recipes, root sets or workload windows ca
 
 ## What happened
 
+U's [nested CPU-index control/CSV](../../experiments/u-imports/cpu-finite-indices-20261011.md)
+reused a carrier path whose image had since been rebuilt without its private
+storage. Binding reported **0 matching layouts** and refused MOV/ADD before
+any guest ran. The original carrier image was available at a separate path;
+its actual BTF bindings supported the successful family differential. Both
+attempts and actual image hashes are retained in
+`results/u-cpu-finite-indices-20261011/`. A path from an earlier recipe does
+not establish unchanged image contents. The canonical gain uses the separate,
+fixture-free matching L1 image; the carrier supplies only family execution.
+
 The later [WK `103220Z` timing comparison](../history/wk-runs/wk-20261010T103220Z.md) deliberately replays a prior loop artifact: six admissions gained, `tk_xtime_add` lost, net +5 admissions/-1 closure. [U's two-row registration check](../../experiments/u-imports/wk-loop-plugin-replay-20261010.csv) records the exact saved plugin hashes: the admitted `073245Z` artifact registers `ebpfos-subtraction-loops`; the replacement reports `unknown function pass` under LLVM 18. This is a host diagnostic on saved artifacts, not another verifier run. Current source retains the summary; the old-artifact loss must not be presented as a regression of that current rule. [U scope and differential](../../experiments/u-imports/subtraction-loops-20261010.md).
 
 The October 10 [frozen WK loop-plugin comparison](../history/wk-runs/wk-20261010T065157Z-comparison.md), raw `results/wk-20261010T065157Z/`, exposed the reverse scope error: the generic analysis template said “Multiple compiler changes prevent per-rule attribution” even though only `loop-counts.so` differed from its frozen baseline. Canonical inputs and pass order were unchanged. The saved before/after rendering control removes that false caveat while keeping the extracted count CSV identical; four host reporting tests pass. The repaired report describes one changed plugin artifact without claiming that it isolates every heuristic inside that plugin. Actual stock admission and closure counts still come from the separate complete KVM audit, not the rendering control.
