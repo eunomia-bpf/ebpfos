@@ -1,0 +1,5 @@
+run,language,placement,kptr_type_tags,ignored_attribute_warning,execution_claim
+proto-entry-object-reference-20261011-08,c,before_pointer,1,0,0
+proto-entry-object-reference-20261011-08,c,after_field,0,0,0
+proto-entry-object-reference-20261011-08,c++,before_pointer,1,1,0
+proto-entry-object-reference-20261011-08,c++,after_field,0,1,0

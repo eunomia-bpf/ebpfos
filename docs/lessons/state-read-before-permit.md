@@ -26,11 +26,31 @@ Reading this scalar after successful acquisition avoids the stale input in
 the forced schedule, assuming publication stays excluded during the permitted
 body. Tracking the earlier reader could instead require waiting for it to
 return; that alternative was not measured. Neither observation justifies an
-extra product gate or epoch check. Pointer lifetime, actual layout migration,
-retirement and arbitrary concurrency remain unmeasured. All storage and code
+extra product gate or epoch check. General pointer-lifetime safety, actual layout
+migration, retirement and arbitrary concurrency remain unmeasured. All storage and code
 stayed resident, with one unchanged BTF layout.
 
 The switching obligations belong to [Design Safety](../design.md), and
 prototype scope belongs to [AGENTS.md](../../AGENTS.md). Related:
 [reopening restores comparisons](gate-reopen-restores-comparison.md),
 [closure does not drain callers](px1-entry-gate-existing-sleepers.md).
+
+## Owning-reference control, October 11
+
+The [object-reference control](../../experiments/proto/entry-object-reference/analysis.md)
+reads through an owning pointer after permit acquisition. In final
+`results/proto-entry-object-reference-20261011-08/`, all 16 references obtained
+before the permit retain the old object across slot-owner removal: count two
+at removal, then final release only after the caller resumes and drops its
+reference. Both new helpers consume the old object's payload. All 16
+after-permit acquisitions select the new object. Separate native/stock-JIT
+boots match all 128 calls / 256 helper calls each, plus 704 state rows and
+704 lifetime rows across both boots, with zero final errors. There are 130
+admissions and one expected unreleased-reference rejection.
+
+This measures a local, unchanged-layout reference protocol, with RCU scope
+also retained. It does not establish physical reclamation, general reference
+acquisition races or migration compatibility. Lifetime preservation and
+selection of current state remain distinct. The combined run-time choice of
+acquisition order still rejects at its pointer join; independently fixed
+fixture orders are not a compiler repair.

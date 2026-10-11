@@ -1,0 +1,15 @@
+run,mode,insmod_rc,controller_rc,trials,completed_calls,helper_calls,stale_waiting_calls,base_recursion_misses,execution_errors,timeouts,status,build_error
+proto-entry-object-reference-20261011-01,host,,,0,0,0,,,,,build_failure,misleading_indentation
+proto-entry-object-reference-20261011-02,native,0,0,64,128,256,16,,0,0,completed,
+proto-entry-object-reference-20261011-02,compiled,0,4,0,0,0,0,,0,0,controller_failure,
+proto-entry-object-reference-20261011-03,native,0,0,64,128,256,16,,0,0,completed,
+proto-entry-object-reference-20261011-03,compiled,0,4,0,0,0,0,,0,0,controller_failure,
+proto-entry-object-reference-20261011-04,native,0,20,64,127,254,15,,1,1,controller_failure,
+proto-entry-object-reference-20261011-05,native,0,20,64,127,254,15,,1,1,controller_failure,
+proto-entry-object-reference-20261011-05,compiled,0,4,0,0,0,0,,0,0,controller_failure,
+proto-entry-object-reference-20261011-06,native,0,0,64,128,256,16,,0,0,completed,
+proto-entry-object-reference-20261011-06,compiled,0,4,0,0,0,0,,0,0,controller_failure,
+proto-entry-object-reference-20261011-07,native,0,0,64,128,256,16,,0,0,completed,
+proto-entry-object-reference-20261011-07,compiled,0,0,64,128,256,16,0,0,0,missing_drop_observations,
+proto-entry-object-reference-20261011-08,native,0,0,64,128,256,16,,0,0,completed_and_extracted,
+proto-entry-object-reference-20261011-08,compiled,0,0,64,128,256,16,0,0,0,completed_and_extracted,

@@ -100,3 +100,18 @@ the real image identity. Avoid treating initcall order as a proven dependency.
 [instruction format](native-bpf-instruction-array.md).
 
 [Failed producer retention](failed-producer-object-retention.md), [mixed compiler snapshot headers](frozen-compiler-header-layout.md#partial-source-snapshot-mixed-headers), [configured feature probes](feature-probe-configuration-mismatch.md).
+
+## Existing-image hook filter, October 11
+
+The [reference prototype](../../experiments/proto/entry-object-reference/analysis.md)
+rejected `bpf_obj_new_impl` in raw and typed tracepoint attempts `-02`/`-03`.
+The old #63 image's project component filter ignored the function ID and
+rejected unrelated generic services in the shared tracing hook. The source
+hook is shared by tracing and raw tracepoint programs; these observations do
+not establish that stock raw tracepoints categorically lack object allocation.
+Switching to the separate stock TC hook reaches allocation/reference checks
+without changing the image, registration sets or verifier. After independent
+fixture repairs, final `-08` admits 130 programs and rejects the deliberately
+unreleased reference for ownership, then executes native and compiled boots
+separately. BTF presence, actual hook availability and ownership remain
+separate facts. No new product permission flag or context rule follows.
