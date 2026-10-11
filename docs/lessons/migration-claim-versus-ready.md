@@ -215,3 +215,34 @@ objects, one helper and one migration are measured. Arbitrary object graphs,
 source locks/RCU, owner death, count overflow, automatic lowering, general
 quiescence and retirement remain open. Design replacement safety and AGENTS.md
 retain the requirements; no product or verifier rule is added.
+
+## Transferred access outlived its parent entry
+
+[Migration access handoff](../../experiments/proto/migration-access-handoff/README.md)
+measures a parent that returns after its first counter update, leaving a second
+update in a continuation record. Releasing the reservation on return and
+attempting ordinary admission in the later continuation makes all 16
+continuations per separate native/stock-JIT KVM guest reject after closure.
+Copying and subsequent calls succeed, but the second updates are absent.
+
+All 16 controls transfer the original reservation to the continuation. Closure
+keeps that reservation, every early copy rejects, and the continuation updates
+the original field and releases access before copying succeeds. All 16
+completion-before-close controls also preserve both updates. All 48 independent
+late writers reject. Native/JIT match 128 final trials, 1,536 full state snapshots
+and 960 source entries; 64 loads admit with unchanged budgets. Each guest has
+144 successful reservations/releases, zero recursion misses or unexpected
+errors. The first native guest completes all trials but an incorrect expected
+entry count flags 48 cases; correcting only that count preserves identical
+source history and BPF bytes. All three actual boots and their extraction are
+recorded, with compressed evidence retained.
+
+The earlier nested helper remained inside its active outer invocation. This
+fixture transfers one scalar reservation across an actual parent return to a
+separate invocation. Ending that parent does not end its already admitted work;
+fresh admission after closure can change the operation. Retaining the
+reservation covers the demonstrated gap without admitting independent callers.
+It is an ordered protocol diagnostic, not a workqueue, product per-call charge,
+general continuation ownership rule or proof of quiescence. Replay, cancellation,
+owner death, source lock/RCU discipline, overflow and code retirement remain
+open. Replacement safety stays in design.md; no product or verifier rule changes.

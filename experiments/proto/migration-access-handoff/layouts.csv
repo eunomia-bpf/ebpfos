@@ -1,0 +1,16 @@
+run,programs,record,member,record_bytes,offset,member_bytes
+proto-migration-access-handoff-20261011-02,64,continuation,completed,32,24,8
+proto-migration-access-handoff-20261011-02,64,continuation,delta,32,8,8
+proto-migration-access-handoff-20261011-02,64,continuation,offset,32,0,8
+proto-migration-access-handoff-20261011-02,64,continuation,token,32,16,8
+proto-migration-access-handoff-20261011-02,64,observations,acquired,64,32,8
+proto-migration-access-handoff-20261011-02,64,observations,deferred,64,48,8
+proto-migration-access-handoff-20261011-02,64,observations,execution_cpu,64,8,8
+proto-migration-access-handoff-20261011-02,64,observations,operation,64,0,8
+proto-migration-access-handoff-20261011-02,64,observations,previous,64,24,8
+proto-migration-access-handoff-20261011-02,64,observations,released,64,40,8
+proto-migration-access-handoff-20261011-02,64,observations,returned,64,16,8
+proto-migration-access-handoff-20261011-02,64,observations,writes,64,56,8
+proto-migration-access-handoff-20261011-02,64,shared_state,version,24,16,8
+proto-migration-access-handoff-20261011-02,64,shared_state,word0,24,0,8
+proto-migration-access-handoff-20261011-02,64,shared_state,word1,24,8,8

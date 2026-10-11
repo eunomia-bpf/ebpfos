@@ -1,0 +1,4 @@
+run,mode,controller_rc,trials,stage_rows,source_entries,failed_count_checks,successful_loads
+proto-migration-access-handoff-20261011-01,native,10,64,768,480,48,0
+proto-migration-access-handoff-20261011-02,native,0,64,768,480,0,0
+proto-migration-access-handoff-20261011-02,compiled,0,64,768,480,0,64

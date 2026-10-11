@@ -1,0 +1,9 @@
+run,mode,policy,trials,source_entries,parent_returns,continuations_completed,continuations_rejected,late_external_rejections,copies_rejected,reservations,releases,wrong_final_counters,changed_markers,errors
+proto-migration-access-handoff-20261011-02,native,no_migration,16,80,16,16,0,0,0,32,32,0,0,0
+proto-migration-access-handoff-20261011-02,native,release_then_acquire,16,128,16,0,16,16,0,32,32,16,0,0
+proto-migration-access-handoff-20261011-02,native,transfer_reservation,16,144,16,16,0,16,16,32,32,0,0,0
+proto-migration-access-handoff-20261011-02,native,continue_before_close,16,128,16,16,0,16,0,48,48,0,0,0
+proto-migration-access-handoff-20261011-02,compiled,no_migration,16,80,16,16,0,0,0,32,32,0,0,0
+proto-migration-access-handoff-20261011-02,compiled,release_then_acquire,16,128,16,0,16,16,0,32,32,16,0,0
+proto-migration-access-handoff-20261011-02,compiled,transfer_reservation,16,144,16,16,0,16,16,32,32,0,0,0
+proto-migration-access-handoff-20261011-02,compiled,continue_before_close,16,128,16,16,0,16,0,48,48,0,0,0
