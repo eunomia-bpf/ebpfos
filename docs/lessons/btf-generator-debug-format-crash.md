@@ -66,3 +66,9 @@ host warnings alone do not establish malformed in-kernel BTF or a verifier
 rejection. WK retains the unchanged configuration and actual descriptor BTF
 for the pending compiler/loader and KVM measurements, without removing tags
 or weakening their contracts.
+
+The [ef7172974 readback/CSV](../history/wk-runs/wk-typed-store-image-ef7172974.md)
+reproduces the same two display counts on the later completed caller-repair
+image, with both selected-structure displays and zero exits retained. WK keeps
+these warnings separate from the pending KVM verdicts on that image; changing
+the verifier's literal-NULL check did not resolve the display diagnostics.

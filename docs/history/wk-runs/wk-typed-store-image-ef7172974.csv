@@ -18,3 +18,53 @@ elapsed_seconds,390.00791202299297,state.json.gz
 command_0,"[""git"", ""-C"", ""/workspaces/repository/kernel"", ""archive"", ""ef71729749fd4c67a415bb4ba023e4de1187bfba""]",commands.json.gz
 command_1,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-ef7172974/source"", ""O=/workspaces/repository/.build/wk-typed-store-ef7172974/image"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-j4"", ""olddefconfig""]",commands.json.gz
 command_2,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-ef7172974/source"", ""O=/workspaces/repository/.build/wk-typed-store-ef7172974/image"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-j4"", ""bzImage""]",commands.json.gz
+readback/scope,"""host image/configuration/symbol readback only; zero KVM calls""",image-readback.json.gz
+readback/kernel_pin,"""ef71729749fd4c67a415bb4ba023e4de1187bfba""",image-readback.json.gz
+readback/image_sha256,"""25bdda0d5955e67dae4159e0c75267857a4171f764514529fbcb37f6144decf5""",image-readback.json.gz
+readback/btf_sha256,"""dc948cae3a083ad2e254898d6bbb489d8d30d7a6abfe729777dd8acd8680af88""",image-readback.json.gz
+readback/configuration_delta,{},image-readback.json.gz
+readback/limits,"[{""l1"": 1000000, ""macro"": ""BPF_COMPLEXITY_LIMIT_INSNS"", ""source"": ""include/linux/bpf.h"", ""stock"": 1000000}, {""l1"": 512, ""macro"": ""MAX_BPF_STACK"", ""source"": ""include/linux/filter.h"", ""stock"": 512}, {""l1"": 4096, ""macro"": ""BPF_MAXINSNS"", ""source"": ""include/uapi/linux/bpf_common.h"", ""stock"": 4096}]",image-readback.json.gz
+readback/private_fixture_symbols,[],image-readback.json.gz
+readback/completed_build_log_decoded_bytes,126319579,image-readback.json.gz
+readback/build_log_footer_complete,true,image-readback.json.gz
+readback/queued_same_completed_image,true,image-readback.json.gz
+readback/host_build_seconds,390.00791202299297,image-readback.json.gz
+readback/selected_descriptor_symbols,34,image-readback.json.gz
+readback/original_area_descriptor_symbols,32,image-readback.json.gz
+readback/locked_xor_descriptor_symbols,2,image-readback.json.gz
+readback/pahole_displays,"[{""argv"": [""/usr/bin/pahole"", ""-F"", ""btf"", ""-C"", ""__percpu_layout"", ""/workspaces/repository/.build/wk-typed-store-ef7172974/image/vmlinux""], ""label"": ""system"", ""layout_displayed"": true, ""returncode"": 0, ""stderr_bytes"": 16104, ""stdout_bytes"": 27306, ""unknown_decl_tag_target"": 0, ""unknown_kind_17"": 488, ""version"": ""v1.25""}, {""argv"": [""/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-F"", ""btf"", ""-C"", ""__percpu_layout"", ""/workspaces/repository/.build/wk-typed-store-ef7172974/image/vmlinux""], ""label"": ""build"", ""layout_displayed"": true, ""returncode"": 0, ""stderr_bytes"": 6812, ""stdout_bytes"": 28344, ""unknown_decl_tag_target"": 131, ""unknown_kind_17"": 0, ""version"": ""v1.31""}]",image-readback.json.gz
+readback/canonical_assets_copied,false,image-readback.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_read8,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_read16,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_read32,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_read64,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_store8,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_store16,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_store32,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_store64,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_regstore8,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_regstore16,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_regstore32,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_regstore64,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_add32,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_add64,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_sub32,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_sub64,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_inc32,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_inc64,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_dec32,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_dec64,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_and8,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_and16,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_and32,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_and64,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_or8,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_or16,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_or32,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_or64,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_xor8,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_xor16,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_xor32,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_xor64,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_locked_xor8,True,descriptor-symbols.json.gz
+selected_descriptor_symbol/bpf_ebpfos_kop_locked_xor16,True,descriptor-symbols.json.gz
