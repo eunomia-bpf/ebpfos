@@ -22,7 +22,7 @@ def packed(path,data):
 def main():
     global RAW
     if len(sys.argv)>1:
-        if sys.argv[1] not in ("--retry-sysfs","--retry-context","--retry-context-fixed","--retry-debug","--retry-authority","--retry-libbpf","--final-fields"):raise ValueError(sys.argv[1])
+        if sys.argv[1] not in ("--retry-sysfs","--retry-context","--retry-context-fixed","--retry-debug","--retry-authority","--retry-libbpf","--final-fields","--source-null-check"):raise ValueError(sys.argv[1])
         RAW=RAW/sys.argv[1][2:]
     RAW.mkdir()
     source=ROOT/'experiments/u-imports/atomic-retry-20261011.py'

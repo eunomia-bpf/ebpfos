@@ -1,0 +1,4 @@
+attempt,kvm,matrix,source,raw
+initial setup,0,not run,missing object before guest,results/u-percpu-register-stores-20261011
+final-fields,2,6 admitted/12 rejected,global rejected: unchecked nullable IO; native 1024,results/u-percpu-register-stores-20261011/final-fields
+source-null-check,2,6 admitted/12 rejected,global admitted: source NULL check; native/BPF 1024 exact matches,results/u-percpu-register-stores-20261011/source-null-check

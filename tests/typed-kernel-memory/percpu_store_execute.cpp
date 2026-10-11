@@ -88,10 +88,19 @@ int main(int argc,char **argv) {
       memcpy(io,frame+176,64);
 #endif
       unsigned char expected[32];memcpy(expected,io,32);
+#ifdef REGISTER_STORE_CONTROL
+      uint64_t full;memcpy(&full,io,8);full^=0x55;
+      expected[8]=static_cast<unsigned char>(full);
+      uint16_t half=full;uint32_t word=full;
+      memcpy(expected+10,&half,2);memcpy(expected+12,&word,4);memcpy(expected+16,&full,8);
+      unsigned expectedAnswer=static_cast<unsigned char>(full)+half+word;
+#else
       expected[8]=255;expected[10]=255;expected[11]=255;
       memset(expected+12,255,4);
       uint64_t full=0xffffffff80000000ULL;memcpy(expected+16,&full,8);
-      errors+=memcmp(expected,io+32,32)!=0;errors+=answer!=65789;
+      unsigned expectedAnswer=65789;
+#endif
+      errors+=memcmp(expected,io+32,32)!=0;errors+=answer!=expectedAnswer;
       printf("%u,%u,%u,%u,",cpu,n,answer,errors);
       for(unsigned char byte:io)printf("%02x",byte);putchar('\n');
     }

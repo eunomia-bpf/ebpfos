@@ -1735,11 +1735,11 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
       bound.text = "$" + std::to_string(cast<ConstantInt>(value)->getSExtValue());
     } else if (constraint.Type == InlineAsm::isInput &&
                !returnsRegister && !constraint.isIndirect && !source &&
-               value->getType()->isIntegerTy() &&
+               (value->getType()->isPointerTy() || (value->getType()->isIntegerTy() &&
                (value->getType()->getIntegerBitWidth() == 8 ||
                 value->getType()->getIntegerBitWidth() == 16 ||
                 value->getType()->getIntegerBitWidth() == 32 ||
-                value->getType()->getIntegerBitWidth() == 64) &&
+                value->getType()->getIntegerBitWidth() == 64))) &&
                !constraint.Codes.empty() && constraint.Codes.size() <= 2 &&
                llvm::all_of(constraint.Codes, [](StringRef code) {
                  return code == "r" || code == "q" || code == "i" || code == "e";
@@ -1756,7 +1756,8 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
               return code == "r" || code == "q";
             }))
           return false;
-        bound.text = registerText(12, value->getType()->getIntegerBitWidth());
+        bound.text = registerText(12, value->getType()->isPointerTy() ? 64 :
+                                      value->getType()->getIntegerBitWidth());
       }
     } else {
       return false;
@@ -1780,7 +1781,8 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
   unsigned bits = opcode.starts_with("MOV8") ? 8 :
                   opcode.starts_with("MOV16") ? 16 :
                   opcode.starts_with("MOV32") ? 32 : 64;
-  if (source && source->getType()->getIntegerBitWidth() != bits &&
+  if (source && source->getType()->isPointerTy() && bits!=64)return false;
+  if (source && !source->getType()->isPointerTy() && source->getType()->getIntegerBitWidth() != bits &&
       !(immediate && bits < 32 &&
         source->getType()->getIntegerBitWidth() > bits))
     return false; // Promoted byte/word immediates are truncated by MOV.
@@ -1819,10 +1821,12 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
   if (liftedOpcode) *liftedOpcode = opcode.str();
   IRBuilder<> builder(call);
   if (gs) {
-    if (!encoded.isImm())return false;
     builder.SetCurrentDebugLocation(call->getDebugLoc());
-    if (!x86_effects::cpuNativeImmediateStore(builder,memory,bits,
-                                            builder.getIntN(bits,encoded.getImm())))return false;
+    bool lowered=encoded.isImm() ?
+        x86_effects::cpuNativeImmediateStore(builder,memory,bits,
+                                             builder.getIntN(bits,encoded.getImm())) :
+        x86_effects::cpuNativeRegisterStore(builder,memory,bits,source);
+    if (!lowered)return false;
     if (memoryClobber)
       builder.CreateCall(InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),"","~{memory}",true));
     if (returnsRegister)call->replaceAllUsesWith(source);

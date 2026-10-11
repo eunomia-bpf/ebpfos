@@ -155,3 +155,20 @@ domain fact grants no pointer origin, bounds or permission. The initial read,
 entry barriers and winning old word remain; failed retry-only compiler barriers
 vanish with the recovered operation. Raw: `results/u-atomic-retry-20261011/`.
 Finite comparisons do not establish general ordering or whole-image gain.
+
+## Register inputs through CPU selection, 2026-10-11
+
+[U's GS-store control and CSVs](../../experiments/u-imports/percpu-register-stores-20261011.md)
+retain 6 admissions/12 refusals and 1,024 complete native/BPF record matches.
+Stock `this_cpu_ptr` overwrites r1-r5: retaining a value for the store needs
+r6 in the proof, the same native register result, and an explicit LLVM r6
+clobber. The existing x86 `detect_reg_usage` also scans descriptor proofs,
+so the JIT preserves this callee-saved register across global calls; merely
+assuming an inline-asm clobber reaches JIT bytecode would be insufficient.
+Width JITs retain one GS memory MOV plus register-only scratch/return MOVs;
+flags are preserved. The initial independent source global also rejected its
+unchecked nullable input; an explicit check in the diagnostic source repairs
+that rejection. Neither a callee's field authority nor a caller's valid test
+input grants the independently checked global a non-null argument. No compiler
+check, lifetime promotion or annotation was introduced. Raw:
+`results/u-percpu-register-stores-20261011/`. WK credit remains pending.

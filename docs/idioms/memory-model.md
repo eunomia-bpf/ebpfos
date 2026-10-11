@@ -113,7 +113,7 @@ now recognizes WK's exact reversible function encoding and rejects ambiguous
 owners: canonical `rq.idle_state` write reaches `stored value is not a BTF
 pointer`; authority assigned only to the caller still rejects `field authority
 missing for func#1`. Neither write executes. Shared deltas, remote/allocation
-producers and register GS stores/RMW remain open; no WK gain claimed.
+producers and GS RMW remain open; no WK gain claimed.
 
 [Immediate GS stores](../../experiments/u-imports/percpu-stores-20261011.md)
 reuse that same field table and generic stored-value check: four widths and
@@ -122,6 +122,15 @@ origins/bounds, malformed immediates and NULL-reload destinations reject.
 The separately executed instruction-family source matches 1,024 native record
 effects; its canonical core caller emits, with WK admission still pending.
 Annotation count remains **0**; no field is promoted to non-null.
+
+[Register GS stores](../../experiments/u-imports/percpu-register-stores-20261011.md),
+kernel **9aa2fda47**, preserve the actual input type through selection in
+explicitly clobbered r6. KVM admits six cases and rejects twelve; the
+[verdicts](../../experiments/u-imports/percpu-register-stores-20261011-verdicts.csv)
+retain every message. The source global's unchecked nullable IO rejected;
+an explicit diagnostic source check repairs it. Its 1,024 separately executed
+native records match; canonical `cr4_init` only emits so far. No pointer fact
+or annotation is added; whole-image gain remains pending.
 
 Typed JIT reads can yield zero where native Linux faults or exception recovery
 retains a sentinel. Valid-object differentials do not resolve that semantic

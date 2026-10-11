@@ -12,6 +12,11 @@
 #include <fstream>
 #include <string>
 #include <vector>
+#ifdef REGISTER_STORE_CONTROL
+#define STORE_FAMILY "bpf_ebpfos_kop_percpu_regstore"
+#else
+#define STORE_FAMILY "bpf_ebpfos_kop_percpu_store"
+#endif
 static bpf_insn I(unsigned c,unsigned d=0,unsigned s=0,short o=0,int v=0) {
   bpf_insn i={};i.code=c;i.dst_reg=d;i.src_reg=s;i.off=o;i.imm=v;return i;
 }
@@ -76,16 +81,22 @@ int main() {
   unsigned type=btf__resolve_type(b,btf__type_by_id(b,sample)->type);
   unsigned rtype=btf__resolve_type(b,btf__type_by_id(b,rcu)->type);
   unsigned pointer=member(b,rtype,"mynode"),failures=0,cases=0;
+  unsigned store32=0,store64=0;
   auto test=[&](const char *name,std::vector<bpf_insn> code,unsigned function,
                 unsigned long long payload,std::vector<bpf_ebpfos_field_access> fields,bool expect) {
+#ifdef REGISTER_STORE_CONTROL
+    auto word=static_cast<int>(payload>>16);
+    code.push_back(I((function==store64 ? BPF_ALU64:BPF_ALU)|BPF_MOV|BPF_K,2,0,0,word));
+    payload&=65535;
+#endif
     kop(code,function,payload);++cases;failures+=load(name,code,types,fn,fields)!=expect;
   };
-  unsigned store32=0,store64=0;
   for(unsigned width:{8u,16u,32u,64u}) {
-    unsigned descriptor=btf__find_by_name_kind(b,("bpf_ebpfos_kop_percpu_store"+std::to_string(width)).c_str(),BTF_KIND_FUNC);
+    unsigned descriptor=btf__find_by_name_kind(b,(std::string(STORE_FAMILY)+std::to_string(width)).c_str(),BTF_KIND_FUNC);
     if(!descriptor||int(descriptor)<0)return 5;
     unsigned offset=member(b,type,width==8?"byte":width==16?"half":width==32?"word":"full");
     unsigned word=width==8?255:width==16?65535:width==32?0xffffffff:0x80000000;
+    if(width==32)store32=descriptor;if(width==64)store64=descriptor;
     test(("width"+std::to_string(width)).c_str(),symbol(sample),descriptor,
          (static_cast<unsigned long long>(word)<<16)|offset,{{type,offset,width/8,0}},true);
     if(width==32)store32=descriptor;if(width==64)store64=descriptor;
@@ -102,10 +113,15 @@ int main() {
   test("null_pointer_field",symbol(rcu),store64,pointer,{{rtype,pointer,8,0}},true);
   // A malformed immediate must not be truncated into a different source effect.
   unsigned store8=btf__find_by_name_kind(b,"bpf_ebpfos_kop_percpu_store8",BTF_KIND_FUNC);
-  test("too_wide_immediate",symbol(sample),store8,(256ULL<<16)|8,{{type,8,1,0}},false);
+  auto bad=symbol(sample);kop(bad,store8,(256ULL<<16)|8);
+  ++cases;failures+=load("too_wide_immediate",bad,types,fn,{{type,8,1,0}});
   test("negative_offset",symbol(sample),store32,65535,{{type,0,4,0}},false);
   // Nullable fields cannot turn NULL into an unchecked write destination.
-  auto code=symbol(rcu);kop(code,store64,pointer);
+  auto code=symbol(rcu);
+#ifdef REGISTER_STORE_CONTROL
+  code.push_back(I(BPF_ALU64|BPF_MOV|BPF_K,2));
+#endif
+  kop(code,store64,pointer);
   auto reload=symbol(rcu);code.insert(code.end(),reload.begin(),reload.end());
   // Reload from original storage; no non-null promotion.
   unsigned read64=btf__find_by_name_kind(b,"bpf_ebpfos_kop_percpu_read64",BTF_KIND_FUNC);
@@ -115,6 +131,24 @@ int main() {
     node=btf__resolve_type(b,btf__type_by_id(b,btf__resolve_type(b,btf_members(rt)[i].type))->type);
   unsigned level=member(b,node,"level");code.push_back(I(BPF_ST|BPF_W|BPF_MEM,0,0,level,1));
   ++cases;failures+=load("nullable_reload_destination",code,types,fn,{{rtype,pointer,8,0},{node,level,4,0}});
+#ifdef REGISTER_STORE_CONTROL
+  // A real walked pointer must retain its BTF type through CPU selection.
+  auto same=symbol(rcu);kop(same,read64,(static_cast<unsigned long long>(read64)<<16)|pointer);
+  same.push_back(I(BPF_ALU64|BPF_MOV|BPF_X,2,0));
+  auto templ=symbol(rcu);same.insert(same.end(),templ.begin(),templ.end());
+  kop(same,store64,pointer);++cases;
+  failures+=!load("loaded_same_pointee",same,types,fn,{{rtype,pointer,8,0}});
+  auto wrong=symbol(sample);
+  wrong.push_back(I(BPF_JMP|BPF_CALL,0,0,0,BPF_FUNC_this_cpu_ptr));
+  wrong.push_back(I(BPF_ALU64|BPF_MOV|BPF_X,2,0));
+  wrong.insert(wrong.end(),templ.begin(),templ.end());kop(wrong,store64,pointer);++cases;
+  failures+=load("incompatible_pointee",wrong,types,fn,{{rtype,pointer,8,0}});
+  auto partial=same; // Rebuild to retain the loaded pointer for a partial store.
+  partial=symbol(rcu);kop(partial,read64,(static_cast<unsigned long long>(read64)<<16)|pointer);
+  partial.push_back(I(BPF_ALU64|BPF_MOV|BPF_X,2,0));
+  partial.insert(partial.end(),templ.begin(),templ.end());kop(partial,store32,pointer);++cases;
+  failures+=load("partial_pointer_store",partial,types,fn,{{rtype,pointer,4,0}});
+#endif
   printf("STORE_COMPLETE cases=%u failures=%u annotations=0\n",cases,failures);
   btf__free(types);btf__free(b);return failures?1:0;
 }

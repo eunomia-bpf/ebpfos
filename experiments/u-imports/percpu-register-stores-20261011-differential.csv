@@ -1,0 +1,5 @@
+cpu,cases,native_bpf_matches,differences,bytes_per_record,raw,native
+0,256,256,0,64,results/u-percpu-register-stores-20261011/source-null-check/candidate/execution.csv.gz,results/u-percpu-register-stores-20261011/source-null-check/native/execution.csv.gz
+1,256,256,0,64,results/u-percpu-register-stores-20261011/source-null-check/candidate/execution.csv.gz,results/u-percpu-register-stores-20261011/source-null-check/native/execution.csv.gz
+2,256,256,0,64,results/u-percpu-register-stores-20261011/source-null-check/candidate/execution.csv.gz,results/u-percpu-register-stores-20261011/source-null-check/native/execution.csv.gz
+3,256,256,0,64,results/u-percpu-register-stores-20261011/source-null-check/candidate/execution.csv.gz,results/u-percpu-register-stores-20261011/source-null-check/native/execution.csv.gz

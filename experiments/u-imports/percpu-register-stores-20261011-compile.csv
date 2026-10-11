@@ -1,0 +1,5 @@
+function,compiled,stage,message,wk_new_admission,raw
+store_test,1,compiled,independent global admitted; native/BPF 1024 complete record matches,pending,results/u-percpu-register-stores-20261011/source-null-check/compile-logs-source-checked
+cr4_init,1,compiled,,pending,results/u-percpu-register-stores-20261011/source-null-check/compile-logs-cr4_init
+update_spec_ctrl,0,assembly-requirements,"error: unlowered x86 assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2 in update_spec_ctrl at line 4011074",pending,results/u-percpu-register-stores-20261011/source-null-check/compile-logs-update_spec_ctrl
+event_filter_pid_sched_switch_probe_pre,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV8mr; typed CPU/context storage binding required in event_filter_pid_sched_switch_probe_pre at line 2159595547,pending,results/u-percpu-register-stores-20261011/source-null-check/compile-logs-event_filter_pid_sched_switch_probe_pre

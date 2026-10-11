@@ -11,7 +11,8 @@ using namespace llvm;
 inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payload,
                              ArrayRef<Value *> arguments, unsigned bits,
                              bool preservesSourceDirection=false,
-                             unsigned memoryBytes=0, bool memoryWrite=false) {
+                             unsigned memoryBytes=0, bool memoryWrite=false,
+                             bool clobbersR6=false) {
   unsigned char bytes[] = {
       0xb7, static_cast<unsigned char>(0x30 | (payload & 15)),
       static_cast<unsigned char>((payload >> 4) & 255),
@@ -55,6 +56,7 @@ inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
     constraints += "," + std::to_string(i);
   for (unsigned i = arguments.size() + 1; i <= 5; ++i)
     constraints += ",~{r" + std::to_string(i) + "}";
+  if (clobbersR6) constraints += ",~{r6}";
   constraints += ",~{memory}";
   InlineAsm *operation = InlineAsm::get(type, body, constraints, true);
   CallInst *call = builder.CreateCall(operation, arguments);

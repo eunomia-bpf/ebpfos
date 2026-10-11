@@ -13,6 +13,10 @@ struct ebpfos_percpu_store_sample ebpfos_percpu_store_sample
 unsigned long this_cpu_off __attribute__((section(".data..percpu")));
 
 __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
+#ifdef REGISTER_STORE_CONTROL
+  // The diagnostic interface accepts NULL; the source performs its check.
+  if (!io) return 0;
+#endif
   unsigned long delta;
   asm volatile("movq %%gs:%1,%0":"=r"(delta):"m"(this_cpu_off));
   struct ebpfos_percpu_store_sample *selected =
@@ -24,10 +28,18 @@ __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
   selected->word=io->input.word;
   selected->full=io->input.full;
   selected->after=io->input.after;
+#ifdef REGISTER_STORE_CONTROL
+  unsigned long value=io->input.before ^ 0x55;
+  asm volatile("movb %1,%%gs:%0":"=m"(ebpfos_percpu_store_sample.byte):"q"((unsigned char)value));
+  asm volatile("movw %1,%%gs:%0":"=m"(ebpfos_percpu_store_sample.half):"r"((unsigned short)value));
+  asm volatile("movl %1,%%gs:%0":"=m"(ebpfos_percpu_store_sample.word):"r"((unsigned int)value));
+  asm volatile("movq %1,%%gs:%0":"=m"(ebpfos_percpu_store_sample.full):"r"(value));
+#else
   asm volatile("movb $255,%%gs:%0":"=m"(ebpfos_percpu_store_sample.byte));
   asm volatile("movw $65535,%%gs:%0":"=m"(ebpfos_percpu_store_sample.half));
   asm volatile("movl $-1,%%gs:%0":"=m"(ebpfos_percpu_store_sample.word));
   asm volatile("movq $-2147483648,%%gs:%0":"=m"(ebpfos_percpu_store_sample.full));
+#endif
   volatile struct ebpfos_percpu_store_sample *observe=selected;
   io->output.before=observe->before;
   io->output.byte=observe->byte;

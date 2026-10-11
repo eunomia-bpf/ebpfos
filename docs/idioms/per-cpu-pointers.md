@@ -16,11 +16,13 @@ stock selection plus the same field load. Scalar slots (`preempt_count`,
 one GS MOV; arbitrary pointer-field reloads remain nullable under the
 [generic memory rule](memory-model.md).
 
-Writes use source field authority and typed-store checks. Immediate GS MOVs
-use a width-specific KOperation: stock selection and the identical field store
-prove one native GS write; a register MOV supplies its scalar return ABI.
-The compiler recovers the exact field footprint for the ordinary write table.
-Register stores, RMW/cmpxchg, scalar writes, remote and allocated-object typing still need
+Writes use source field authority and typed-store checks. Immediate and
+register GS MOVs use width-specific KOperations: stock selection and the
+identical field store prove one native GS write. Register-store proofs retain
+the actual input type in r6 across selection; the compiler declares this
+scratch register clobbered. Register MOVs provide scratch/return bookkeeping.
+Exact field footprints feed the ordinary write table.
+RMW/cmpxchg, scalar writes, remote and allocated-object typing still need
 sound producers preserving the original operation. No split GS store/RMW,
 inserted NULL check, instance array or read-side promotion is adopted.
 Selection is never cached across a source re-selection: retained pointers
@@ -36,3 +38,7 @@ native Linux priority cases. Annotation count **0**; WK gain pending.
 [Immediate-store KVM/CSVs](../../experiments/u-imports/percpu-stores-20261011.md):
 5 valid admissions / 10 refusals; 1,024 separate native record matches;
 untouched canonical `rcu_momentary_eqs` emits, WK credit pending.
+
+[Register-store KVM/CSVs](../../experiments/u-imports/percpu-register-stores-20261011.md):
+6 admits / 12 refusals; 1,024 native record matches; untouched `cr4_init` emits,
+WK credit pending. Annotation count remains **0**.

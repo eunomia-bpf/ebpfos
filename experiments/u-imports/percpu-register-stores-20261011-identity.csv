@@ -1,0 +1,11 @@
+artifact,path,sha256,kernel_commit
+candidate_image,/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage,3ae5111a06a50b3aa8960bf31884395ac621e043a89e957b9980f7a946501e3d,
+candidate_btf,/workspaces/repository/.build/u-percpu-symbols/kernel/vmlinux,d84efaeaaf0340f1e31da2f7076017c36e0be2de33ab29b5cd729f3e7f400246,
+config,/workspaces/repository/.build/u-percpu-symbols/kernel/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,
+canonical_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,
+canonical_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,
+verified_kernel_commit,kernel,,9aa2fda47d8fd7f8ff2fad49ae1c248715062040
+assembly.so,.build/u-gs-register/tools/assembly.so,297dfcd769fa4f5f8e3a67af678ed5949acc731419a901362d75e9eee4388c13,
+bindings.so,.build/u-gs-register/tools/bindings.so,398948971a10254c4cb55a89d256f50008edb10973cf6514f773e7b52224f063,
+field-tool,.build/u-gs-register/tools/field-tool,156747e6abc9f0ca4ce1659111eefd2f7909a327e9cdc0156bba2f6e58efbf3e,
+libbpf.a,.build/u-gs-register/libbpf/libbpf.a,c2084c568bad95429db07ee15747ba2f1b7086208137b293eefb5662ea5fb9db,

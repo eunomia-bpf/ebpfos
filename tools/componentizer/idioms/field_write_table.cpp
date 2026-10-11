@@ -478,7 +478,7 @@ int main(int argc,char **argv) {
     std::set<std::tuple<unsigned,uint64_t,unsigned>> loadDeclarations;
     for (Instruction &instruction:instructions(function)) {
       Value *destination=nullptr,*value=nullptr;
-      bool atomic=false,isVolatile=false;
+      bool atomic=false,isVolatile=false;unsigned sourceBytes=0;
       if (auto *store=dyn_cast<StoreInst>(&instruction)) {
         destination=store->getPointerOperand();value=store->getValueOperand();
         atomic=store->isAtomic();isVolatile=store->isVolatile();
@@ -488,13 +488,14 @@ int main(int argc,char **argv) {
         destination=exchange->getPointerOperand();value=exchange->getNewValOperand();atomic=true;isVolatile=exchange->isVolatile();
       } else if (auto *transfer=dyn_cast<MemIntrinsic>(&instruction)) destination=transfer->getRawDest();
       else if (auto store=ebpfos::percpuStoreFootprint(instruction,image)) {
-        destination=store->first;value=store->second;isVolatile=true;
+        destination=store->first;value=store->second;sourceBytes=store->bytes;isVolatile=true;
       }
       if (!destination) continue;
       unsigned bytes=0,root=0;int argument=-1;int64_t offset=0;
       std::string origin="unknown",status="unresolved",detail="unknown_pointer",typeName;
       TypeSize width=value?module->getDataLayout().getTypeStoreSize(value->getType()):TypeSize::getFixed(0);
       if (!width.isScalable() && width.getFixedValue()<=8) bytes=width.getFixedValue();
+      if (sourceBytes) bytes=sourceBytes;
       // The loading table describes destinations, not stored-value facts.
       // A pointer-typed or integer-representation store may name a pointer
       // field, but L1 still checks its actual value, lifetime and nullability.

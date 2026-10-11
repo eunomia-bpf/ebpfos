@@ -1,0 +1,5 @@
+width,gs_memory_operations,native_instruction,abi_scratch,raw
+8,1,"26:	65 40 88 b7 08 00 00 	mov    %sil,%gs:0x8(%rdi)",r6/rbx copied from r2/rsi; return r0=0; MOV preserves flags,results/u-percpu-register-stores-20261011/source-null-check/candidate/width8.jit.gz
+16,1,"24:	65 66 89 b7 0a 00 00 	mov    %si,%gs:0xa(%rdi)",r6/rbx copied from r2/rsi; return r0=0; MOV preserves flags,results/u-percpu-register-stores-20261011/source-null-check/candidate/width16.jit.gz
+32,1,"24:	65 89 b7 0c 00 00 00 	mov    %esi,%gs:0xc(%rdi)",r6/rbx copied from r2/rsi; return r0=0; MOV preserves flags,results/u-percpu-register-stores-20261011/source-null-check/candidate/width32.jit.gz
+64,1,"26:	65 48 89 b7 10 00 00 	mov    %rsi,%gs:0x10(%rdi)",r6/rbx copied from r2/rsi; return r0=0; MOV preserves flags,results/u-percpu-register-stores-20261011/source-null-check/candidate/width64.jit.gz

@@ -94,6 +94,32 @@ inline bool cpuNativeImmediateStore(IRBuilder<> &builder, Value *address,
   return true;
 }
 
+// Preserve the input's actual verifier type through stock CPU selection.
+// r6 is scratch in both the proof and native emission, explicitly clobbered
+// in the call ABI so LLVM preserves values that were live in that register.
+inline bool cpuNativeRegisterStore(IRBuilder<> &builder, Value *address,
+                                   unsigned bits, Value *value) {
+  if (!value || (!value->getType()->isIntegerTy(bits) &&
+                  !(bits==64 && value->getType()->isPointerTy())) ||
+      (bits!=8 && bits!=16 && bits!=32 && bits!=64))return false;
+  auto *module=builder.GetInsertBlock()->getModule();
+  auto field=cpuFieldAddress(address,bits/8,module->getDataLayout());
+  if (!field || !field->indices.empty() || field->first>32767 ||
+      !field->global->getMetadata("ebpfos.percpu.symbol"))return false;
+  unsigned id=koperation_data::descriptorId(*module,"percpu_regstore"+std::to_string(bits));
+  if (!id)return false;
+  exposeCpuSymbol(*field->global);
+  auto *result=koperation_data::emitKoperation(builder,id,field->first,
+      {field->global,value->getType()->isPointerTy() ? value :
+                     builder.CreateZExtOrBitCast(value,builder.getInt64Ty())},
+      64,true,0,false,true);
+  auto *call=cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
+  call->setMetadata("ebpfos.koperation.percpu-regstore",MDNode::get(module->getContext(),{
+      ConstantAsMetadata::get(builder.getInt32(bits)),
+      ConstantAsMetadata::get(builder.getInt32(field->first))}));
+  return true;
+}
+
 inline unsigned cpuInstances(const Module &module) {
   if (auto *table = module.getNamedMetadata("ebpfos.cpu.instances")) {
     if (table->getNumOperands() == 1 && table->getOperand(0)->getNumOperands() == 1)

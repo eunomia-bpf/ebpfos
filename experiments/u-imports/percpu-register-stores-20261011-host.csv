@@ -1,0 +1,17 @@
+case,passed,execution
+store8,1,host diagnostic
+store16,1,host diagnostic
+store32,1,host diagnostic
+store64,1,host diagnostic
+refuse-outside,1,host diagnostic
+refuse-negative,1,host diagnostic
+refuse-dynamic,1,host diagnostic
+register-store8,1,host diagnostic
+register-store16,1,host diagnostic
+register-store32,1,host diagnostic
+register-store64,1,host diagnostic
+typed-pointer-register-store,1,host diagnostic
+exact-source-fields,1,host diagnostic
+idempotent,1,host diagnostic
+refuse-layout-mismatch,1,host diagnostic
+refuse-missing-descriptor,1,host diagnostic
