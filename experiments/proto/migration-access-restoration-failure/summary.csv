@@ -1,0 +1,7 @@
+run,mode,policy,trials,source_entries,payload_claims,payload_claims_released,pending_reservations,successful_publications,failed_binding_publications,restoration_attempts,failed_restorations,successful_restorations,failed_contributions_removed,continuations_completed,continuations_refused,reservations,releases,migrations,copies_refused,unfinished_accepted_continuations,changed_accepted_increments,wrong_completed_counter_sums,changed_markers,count_underflows,revived_completed_claims,timeouts,unexpected_errors
+proto-migration-access-restoration-failure-20261011-01,native,ignore_restore_failure,16,192,16,16,16,16,16,16,16,0,16,16,32,16,16,16,48,0,16,16,0,0,0,0,0
+proto-migration-access-restoration-failure-20261011-01,native,retain_claim_on_failure,16,192,16,0,16,16,16,16,16,0,16,0,48,16,0,0,64,16,0,0,0,0,0,0,0
+proto-migration-access-restoration-failure-20261011-01,native,successful_restore,16,192,16,16,16,16,16,16,0,16,16,16,32,16,16,16,48,0,0,0,0,0,0,0,0
+proto-migration-access-restoration-failure-20261011-01,compiled,ignore_restore_failure,16,192,16,16,16,16,16,16,16,0,16,16,32,16,16,16,48,0,16,16,0,0,0,0,0
+proto-migration-access-restoration-failure-20261011-01,compiled,retain_claim_on_failure,16,192,16,0,16,16,16,16,16,0,16,0,48,16,0,0,64,16,0,0,0,0,0,0,0
+proto-migration-access-restoration-failure-20261011-01,compiled,successful_restore,16,192,16,16,16,16,16,16,0,16,16,16,32,16,16,16,48,0,0,0,0,0,0,0,0

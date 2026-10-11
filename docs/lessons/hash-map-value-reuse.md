@@ -225,3 +225,31 @@ Original ownership and new-work readiness belong to different records. Releasing
 the former cannot ready a copied private preparation phase in the latter.
 This finite handoff extends the existing lesson; restoration failure, arbitrary
 producer/cancellation schedules and generated ownership protocols remain open.
+
+## Claim release after a real restoration failure (2026-10-11)
+
+[Restoration failure](../../experiments/proto/migration-access-restoration-failure/README.md)
+claims the original payload active 1→2, prepares fields in its bound slot and
+really fails binding insertion (-E2BIG). Rollback using BPF_NOEXIST on the
+existing ARRAY slot then really fails -EEXIST; no saved fields are restored.
+
+All sixteen ignored failures per guest release active 2→1 and let accepted work
+apply the prepared increment. The counter is two high despite pending zero,
+one access release and successful layout copying. All sixteen checked failures
+retain active two and avoid that update, but leave accepted work blocked at
+pending one, with copy/read refusal. All sixteen successful BPF_ANY restorations
+preserve the original increment and finish. Markers stay intact, no count
+underflows and no repeated claim succeeds. Retaining ownership alone is not a
+completed recovery protocol; the saved fields here are local to the producer.
+
+All 96 separate native/stock-JIT cases / 1,248 snapshots / 192 reports / 1,152
+entries match, including wrong sums and blocked work. Each guest records 32
+actual -17 restorations and 48 actual -7 publications. All 48 stock loads admit
+at unchanged budgets; first builds, guests and extraction pass. Timeouts and
+unexpected execution errors are zero. This is a controlled map-flag refusal,
+not an injected error or allocation-failure measurement.
+
+Payload ownership and count cleanup cannot substitute for rollback success.
+Release after failed restoration may expose failed preparation as accepted work;
+refusal prevents that effect here but leaves progress unrecovered. Other error
+classes, retained recovery state and concurrent ownership protocols remain open.
