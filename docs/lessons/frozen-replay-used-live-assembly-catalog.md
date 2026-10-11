@@ -24,6 +24,24 @@ is separate from this interrupted diagnostic.
 
 ## Root cause
 
+The October 11 [stable input-location control and CSV](../history/wk-runs/wk-source-inputs-20261011T004612Z.md)
+records a related ordinary-run failure: `222602` and active `002309` have the
+same actual compiler artifacts and canonical inputs, and all 21,330 compile
+outcomes reuse their keys, but timestamped source-object locations change the
+catalog and full prepared-image hashes. Complete assembly reports differ only
+by that directory prefix. Image assembly/binding/preparation and extraction
+therefore execute again; field-binding report differences are not declared
+equivalent. Automatic restoration now addresses the 29 actual assembled
+objects by sorted relative names and body bytes, publishing them atomically
+under one stable generated-input directory. Two real C++ rebinding/catalog
+controls at different output directories produce identical bytes/hash and
+match the active catalog except for that location; all 496,016 object bytes
+match. Same-size byte and name changes get distinct input locations in two
+host tests. This changes input storage, not source selection/lifting, and
+claims no KVM gain or completed changed-rule speedup. The first new location
+requires a fresh derived-input key; later unchanged preparation can reuse it.
+The sole watcher will adopt the already-watched preparation script next.
+
 The artifact-only comparison omitted an actual input producer. This is an
 observed ablation/measurement error, not stale cache reuse: the compiler
 cache correctly sees the changed prepared IR and recomputes its outcomes.
