@@ -4,6 +4,17 @@ An otherwise complete guest run can emit a structured record split by asynchrono
 
 ## What happened
 
+The October 11 [WK transport checkpoint/CSV](../history/wk-runs/wk-20261011T052645Z-transport-checkpoint.md)
+finds 11,862 complete triplets in 92 fixed archives while the sole full batch
+continues. Its guest 47 reaches result export but returns -9 with no end or
+completion marker; the retained 434,533-byte gzip serial raises binascii
+`Incorrect padding`. No receipt is reconstructed from that prefix, and only
+missing loads are retried. The first host assertion expected the wrong
+exception type; its failure/recipe stay compressed before the corrected
+census. Reaching the export marker after joining loader children does not
+provide an intact archive, named-body verdict or evidence of OOM. Raw:
+`results/wk-20261011T052645Z/transport-checkpoint/` and `kvm/47.serial.gz`.
+
 The 2026-08-17 [signed recovery review](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/tmp/signed-file-recovery-20260817/result-review.md) preserves a guest that completed assertions while stack-depth printk split the retirement marker. [9337b5fa](https://github.com/eunomia-bpf/ebpfos/commit/9337b5fa) moved that marker after cleanup; the next signed/control runs retained intact evidence. On 09-20 [f828df20](https://github.com/eunomia-bpf/ebpfos/commit/f828df20) also records reboot splitting compiler_exit=0 during console drain. These were evidence-transport failures, not provider rejection or proof that a successful guest had failed semantically.
 
 On 2026-08-21 [6fc2bd82](https://github.com/eunomia-bpf/ebpfos/commit/6fc2bd82a53097dc06aad442d4ccd422f3b01d77) replaced the split-repair test's ordinary formatted print with one complete write to /dev/kmsg. It formats into a 512-byte local record, refuses overflow, requires the write to consume the whole record and reports open/write/close errors. This is the specific earlier attempt to keep one diagnostic record intact; it does not make every surrounding marker atomic or change the provider operation. The [whole August 18 result](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/tmp/provider-split-20260818/split-reader-repair-result.md) and [plan](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/tmp/provider-split-20260818/split-reader-repair-plan.md) identify the marker's reader/writer frontiers, pending append and exactly-once scope. Their clean historical KVM run used modified Linux 7.1.8-g99e60ab33538 under a signed test graph, with raw on the then-host at /home/will/workspace/ebpfos/results/split-reader-repair-committed-20260818a. That earlier provider result is not a rerun of the August 21 output repair or current stock-kernel closure credit; the repair commit retains no named new KVM invocation.
