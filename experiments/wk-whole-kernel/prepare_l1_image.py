@@ -142,6 +142,9 @@ def main():
         state['configuration_delta'] = configuration_delta(CANONICAL / 'kernel.config', image / '.config')
         if state['configuration_delta']:
             raise RuntimeError('generic image configuration differs from canonical; request not queued')
+        command(['make', '-C', str(source / 'tools/lib/bpf'), '-j' + str(args.jobs)], 'libbpf-build')
+        state['libbpf_archive'] = str(source / 'tools/lib/bpf/libbpf.a')
+        state['libbpf_sha256'] = digest(Path(state['libbpf_archive']))
         command([*make, 'bzImage'], 'image-build')
         state.update(state='built', image_sha256=digest(image / 'arch/x86/boot/bzImage'),
                      btf_sha256=digest(image / 'vmlinux'))

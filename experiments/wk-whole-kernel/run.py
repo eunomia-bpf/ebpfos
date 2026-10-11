@@ -80,8 +80,14 @@ def image_binary():
 
 
 def libbpf_archive():
-    return Path(os.environ.get('EBPFOS_LIBBPF_ARCHIVE',
-        str(CANONICAL/'libbpf-current-cc0b.a'))).resolve()
+    override = os.environ.get('EBPFOS_LIBBPF_ARCHIVE')
+    if override:
+        return Path(override).resolve()
+    # L1 adds pre-load field-access options. The stock prebuilt archive drops
+    # them even when its callback is compiled with the matching headers.
+    if KERNEL_BUILD:
+        return (KERNEL_BUILD.parent/'source/tools/lib/bpf/libbpf.a').resolve()
+    return (CANONICAL/'libbpf-current-cc0b.a').resolve()
 
 
 def configure_image(args, identity=None):
