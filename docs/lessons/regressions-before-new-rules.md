@@ -54,6 +54,12 @@ first-stop causes and current failures remain in the CSV; recovery cannot
 be inferred from object readiness or a previously removed loader barrier.
 This continues early regression feedback without substituting its selected
 clock or incomplete source-member coverage for whole-image completion.
+The [42-root driver/terminal tail/CSV](../history/wk-runs/wk-early-losses-20261011T073114Z.md)
+recovers 41 more map-stopped bodies, while `screen_glyph` retains its R3
+scalar-pointer rejection. All 42 complete raw triplets, 77 named records
+and the 34-root selected source-closure lower bound pass independent
+readback. This body still rejects after independent compilation and complete
+callee preparation; ready objects do not supply admission or full closure.
 
 ## What happened
 
