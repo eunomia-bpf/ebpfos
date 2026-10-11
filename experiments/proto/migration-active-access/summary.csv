@@ -1,0 +1,9 @@
+run,mode,policy,trials,source_entries,writes,reads,migration_claims,failed_claims_while_access_active,migrations,held_writers,access_reservations,wrong_first_write_returns,wrong_following_reads,wrong_final_counters,wrong_final_markers,wrong_sums,final_states_matching_baseline,timeouts,errors
+proto-migration-active-access-20261011-02,native,no_migration,16,80,32,32,0,0,0,16,0,0,0,0,0,0,16,0,0
+proto-migration-active-access-20261011-02,native,busy_without_access,16,112,32,32,16,0,16,16,0,16,16,16,16,16,0,0,0
+proto-migration-active-access-20261011-02,native,reserved_access,16,128,32,32,32,16,16,16,16,0,0,0,0,0,16,0,0
+proto-migration-active-access-20261011-02,native,return_before_claim,16,112,32,32,16,0,16,16,0,0,0,0,0,0,16,0,0
+proto-migration-active-access-20261011-02,compiled,no_migration,16,80,32,32,0,0,0,16,0,0,0,0,0,0,16,0,0
+proto-migration-active-access-20261011-02,compiled,busy_without_access,16,112,32,32,16,0,16,16,0,16,16,16,16,16,0,0,0
+proto-migration-active-access-20261011-02,compiled,reserved_access,16,128,32,32,32,16,16,16,16,0,0,0,0,0,16,0,0
+proto-migration-active-access-20261011-02,compiled,return_before_claim,16,112,32,32,16,0,16,16,0,0,0,0,0,0,16,0,0

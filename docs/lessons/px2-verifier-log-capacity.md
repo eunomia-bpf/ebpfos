@@ -161,3 +161,28 @@ the missing named starts, independent admissions or any execution result.
 Increasing trace storage again would cost more memory and serial transfer;
 compact diagnostics answered this particular missing-result question without
 changing verifier acceptance.
+
+## A small active-access fixture filled its two-MiB log
+
+[Migration active access](../../experiments/proto/migration-active-access/analysis.md)
+retains the same capacity failure at 6,305 processed instructions. Run
+`results/proto-migration-active-access-20261011-01/` completes 64 native trials,
+then its first BPF load returns -28 / ENOSPC and the controller exits 3 before
+compiled execution. The level-two rolling log contains exactly 2,097,151
+bytes, starts mid-trace and ends with 6,305 processed instructions at the
+unchanged 1,000,000 limit. That syscall supplies no admission.
+
+Only the prototype controller's buffer changes from 2 to 16 MiB. Run
+`results/proto-migration-active-access-20261011-02/` admits the byte-identical
+BPF object on all 64 loads, retaining 3,061,254 bytes per log with the same
+processed count, 304 total states and 358 peak states. Separate native/JIT
+execution matches all 128 final trials; the earlier complete native records
+also match the final native records exactly and remain separately accounted.
+[Attempts CSV](../../experiments/proto/migration-active-access/attempts.csv)
+keeps the failed load, actual errno and both native executions.
+
+This is a recurrence of diagnostic saturation, not exhausted proof budgets.
+A larger per-load buffer retains the complete trace at extra diagnostic memory
+and output cost; no verifier budget, bytecode or source operation changes.
+The first failure remains evidence rather than being relabeled as admission.
+No performance comparison or new acceptance rule is established.

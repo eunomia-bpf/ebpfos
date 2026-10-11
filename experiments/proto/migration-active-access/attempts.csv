@@ -1,0 +1,5 @@
+run,mode,status,controller_rc,trials,shared_snapshots,actor_reports,source_entries,successful_loads,failed_loads,load_errno,verifier_log_bytes
+proto-migration-active-access-20261011-01,native,completed_before_failed_bpf_load,0,64,640,128,432,0,0,0,0
+proto-migration-active-access-20261011-01,compiled,load_failed_saturated_log,3,0,0,0,0,0,1,-28,2097151
+proto-migration-active-access-20261011-02,native,completed_and_extracted,0,64,640,128,432,0,0,0,0
+proto-migration-active-access-20261011-02,compiled,completed_and_extracted,0,64,640,128,432,64,0,0,195920256
