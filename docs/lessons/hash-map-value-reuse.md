@@ -198,3 +198,30 @@ Failed count acquisition can still require releasing an earlier payload claim;
 subtracting a never-acquired contribution would instead damage accepted work.
 This finite schedule extends the existing ownership lesson; publication handoff,
 restoration failure and arbitrary producer/cancellation protocols remain open.
+
+## Successful publication from an owned payload (2026-10-11)
+
+[Publication handoff](../../experiments/proto/migration-access-publication-handoff/README.md)
+claims the original payload active 1→2, reserves pending one to two and really
+publishes a new continuation through a distinct slot/binding. It holds before
+original-claim release. Both policies release that claim 2→1 successfully.
+
+All sixteen ready new records per guest complete during the hold, decrementing
+pending two to one without releasing access. Original completion after claim
+release drains pending one to zero, releases access once and permits layout
+copying. The new completed phase stays zero and all repeated claims refuse.
+All sixteen new records carrying the copied preparation phase two remain
+unclaimable, even after original-claim release. The original completes but
+pending stays one, access stays held and copying/reading refuse. Missing new
+increments are 5, 7, 9 or 11; markers stay intact and counts never underflow.
+
+All 64 separate native/stock-JIT cases / 960 snapshots / 128 reports / 896 entries
+match, including blocked cases. All 32 stock loads admit at unchanged budgets;
+first builds, guests and extraction pass. Timeouts and unexpected execution
+errors are zero. All publications are actual successes, not fixture-injected
+failures or phantom counts.
+
+Original ownership and new-work readiness belong to different records. Releasing
+the former cannot ready a copied private preparation phase in the latter.
+This finite handoff extends the existing lesson; restoration failure, arbitrary
+producer/cancellation schedules and generated ownership protocols remain open.

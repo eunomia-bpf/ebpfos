@@ -1,0 +1,5 @@
+run,mode,policy,trials,source_entries,payload_claims,payload_claims_released,pending_reservations,successful_publications,failed_publications,producer_count_subtractions,held_original_consumers_refused,new_consumers_completed_during_hold,new_consumers_refused_during_hold,continuations_completed,continuations_refused,reservations,releases,migrations,copies_refused,unfinished_new_continuations,incomplete_counter_sums,changed_markers,count_underflows,revived_completed_claims,timeouts,unexpected_errors
+proto-migration-access-publication-handoff-20261011-01,native,ready_new_record,16,224,16,16,16,32,0,0,16,16,0,32,48,16,16,16,32,0,0,0,0,0,0,0
+proto-migration-access-publication-handoff-20261011-01,native,copied_preparation_phase,16,224,16,16,16,32,0,0,16,0,16,16,64,16,0,0,48,16,16,0,0,0,0,0
+proto-migration-access-publication-handoff-20261011-01,compiled,ready_new_record,16,224,16,16,16,32,0,0,16,16,0,32,48,16,16,16,32,0,0,0,0,0,0,0
+proto-migration-access-publication-handoff-20261011-01,compiled,copied_preparation_phase,16,224,16,16,16,32,0,0,16,0,16,16,64,16,0,0,48,16,16,0,0,0,0,0
