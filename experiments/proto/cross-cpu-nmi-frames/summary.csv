@@ -1,0 +1,2 @@
+run,loaded_instances,native_task_calls,native_nmi_calls,compiled_task_calls,compiled_nmi_calls,compiled_four_cpu_groups,errors,slots,jited_bytes,functions,processed,limit,states,peak_states
+proto-cross-cpu-nmi-frames-20261011-01,1,256,768,256,768,256,0,633,3301,3,978,1000000,44,44

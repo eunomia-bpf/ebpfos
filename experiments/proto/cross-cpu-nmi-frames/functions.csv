@@ -1,0 +1,4 @@
+run,frame,name,start_slot,jited_bytes
+proto-cross-cpu-nmi-frames-20261011-01,0,component,0,47
+proto-cross-cpu-nmi-frames-20261011-01,1,frame_body,7,1064
+proto-cross-cpu-nmi-frames-20261011-01,2,frame_child,215,2190

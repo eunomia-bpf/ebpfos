@@ -33,6 +33,22 @@ the measured boundary remained intact. The earlier two runs stopped at an
 stock loading and before compiled entry; they are retained failed controls.
 [Run identities and complete analysis](../../experiments/proto/private-stack-subprogram-nmi/README.md).
 
+The October 11 [cross-CPU follow-up](../../experiments/proto/cross-cpu-nmi-frames/analysis.md)
+loads one compiled instance at both task and NMI entries. A task holds live
+caller/callee words while three remote CPUs enter that same call tree and
+hold their own frames. Each CPU takes the task role for 64 groups. Separate
+native and compiled KVM guests report identical 256 task / 768 NMI calls,
+zero value, caller-pointer, context, timeout or recursion-miss errors. The
+two array-bearing functions have private 328/488-byte frames, distinct
+allocations and distinct selected bases across CPUs. Stock admission is
+633 instructions / 3,301 JIT bytes, 978 processed instructions with unchanged
+limits. Raw `results/proto-cross-cpu-nmi-frames-20261011-01/` and adjacent CSVs
+retain all counts, image-derived observer offsets and exact JIT bodies.
+This measures simultaneous live invocations on different CPUs without
+duplicate program loading; it does not change the same-CPU guard behavior.
+The native delivery/wait function is a bounded test carrier, not an end-state
+entry implementation or KOperation.
+
 ## Root cause
 
 Inference: reasoning from a single source-local array, summed source frame
@@ -80,8 +96,10 @@ relative calls, since concatenated exported bytes omit allocation gaps.
 [Retained observations](../../experiments/proto/private-stack-subprogram-nmi/README.md).
 
 NMI occurred inside the native request kfunc, not at an arbitrary JIT
-instruction. NMI-to-NMI nesting, recursive calls and cross-CPU overlap remain
-unmeasured; no timing, tail-call or arbitrary stack-size result follows.
+instruction. The original control did not measure cross-CPU overlap; the
+follow-up measures only its synchronized four-CPU case. NMI-to-NMI nesting
+and recursive calls remain unmeasured; no timing, tail-call or arbitrary
+stack-size result follows.
 
 ## Related lessons
 

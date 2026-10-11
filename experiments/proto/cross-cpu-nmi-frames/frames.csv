@@ -1,0 +1,5 @@
+run,task_cpu,depth1,depth2,private1,private2,cpu_bases1,cpu_bases2,distinct_frames
+proto-cross-cpu-nmi-frames-20261011-01,0,328,488,1,1,1,1,1
+proto-cross-cpu-nmi-frames-20261011-01,1,328,488,1,1,1,1,1
+proto-cross-cpu-nmi-frames-20261011-01,2,328,488,1,1,1,1,1
+proto-cross-cpu-nmi-frames-20261011-01,3,328,488,1,1,1,1,1
