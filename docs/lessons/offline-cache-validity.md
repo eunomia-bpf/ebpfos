@@ -43,6 +43,18 @@ The October 11 [deferred-stage control and CSV](../history/wk-runs/wk-deferred-s
 
 The October 11 [bounded decoded-blob control and CSV](../history/wk-runs/wk-blob-decode-20261011T030958Z.md) find 301 repeated successful-output references among 1,485 stage records from the earlier 192-unit workload. A bounded 32-MiB LRU reuses already validated raw/compressed bytes while actual cache-file metadata remains unchanged, and reads/checks changed files again. Four fresh-memory, six-worker arms reduce actual decompressions 1,453→1,152 and decoded bytes 537,790,732→429,115,264, with observed clocks 4.092–4.412s before and 3.796–3.919s after. Exact terminal stages, diagnostics, logs and the 160 compiled objects/typed units match. Actual changed compression, corruption after reuse with retained evidence/repair, missing files, eviction and oversized outputs have coverage; 150 host tests pass. These selected warm host costs involve no compiler/KVM call and supply no full incremental clock or new admission. The existing design P9 cache rule remains the rule location.
 
+The [October 11 leaf-symbol control/CSV](../history/wk-runs/wk-leaf-symbol-cache-20261011.md)
+retains actual ELF inspection before warm terminal preparation: 128 queries
+match every stdout/routing decision, reducing 0.49–0.52s to 0.16–0.17s and
+skipping 128 object writes/tool launches per warm arm. Three source-closed
+leaves still have undefined data globals, so graph closure cannot substitute
+for that query. Eight complete prepared ELFs also match the parent, including
+`vdso_fault`'s linked data route. Keys include the existing LLVM context;
+preliminary context-free controls, missing fixture state/context failures
+and corrected readbacks are retained. All 173 host tests pass. This is no
+KVM verdict or full incremental-clock claim. Raw:
+`results/wk-leaf-symbol-cache-20261011/`.
+
 ## Root cause
 
 The October 11 [terminal-input materialization control and CSV](../history/wk-runs/wk-terminal-inputs-20261011T011400Z.md)

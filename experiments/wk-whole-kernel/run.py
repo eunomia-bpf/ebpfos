@@ -198,6 +198,42 @@ def cached_command(kind, argv, log, inputs, outputs, env=None, timeout=180, inpu
                          input_bytes, unchanged, defer_outputs=defer_outputs)
 
 
+def undefined_symbols(object_bytes, object_path, log):
+    """Reuse the real ELF symbol query before materializing a warm leaf."""
+    from cache import content, key
+    tool = Path(shutil.which('llvm-nm-18'))
+    recipe = dict(kind='leaf-undefined-symbols', object=content(object_bytes),
+                  tool=CACHE.file(tool) if CACHE is not None else digest(tool),
+                  context=CACHE.context if CACHE is not None else {},
+                  flags=['--undefined-only'])
+    identity = key(recipe)
+    if CACHE is not None:
+        saved = CACHE.read(identity)
+        if saved is not None:
+            _, payload = saved
+            Path(log).parent.mkdir(parents=True, exist_ok=True)
+            Path(log).write_bytes(payload['log.gz'])
+            CACHE.count('leaf_symbols', True)
+            return payload['stdout'].decode()
+        CACHE.count('leaf_symbols', False)
+    object_path = Path(object_path)
+    object_path.parent.mkdir(parents=True, exist_ok=True)
+    object_path.write_bytes(object_bytes)
+    argv = [str(tool), '--undefined-only', str(object_path)]
+    measured = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    packed(log, (json.dumps(dict(argv=argv, rc=measured.returncode))+'\n').encode()
+           +measured.stdout+measured.stderr)
+    if measured.returncode:
+        raise subprocess.CalledProcessError(measured.returncode, argv,
+                                            measured.stdout, measured.stderr)
+    if CACHE is not None and CACHE.file(tool) == recipe['tool']:
+        CACHE.put(identity, dict(kind='leaf-undefined-symbols', recipe=recipe),
+                  {'stdout': measured.stdout, 'log.gz': Path(log).read_bytes()})
+    # Stderr remains evidence, rather than becoming an apparent undefined
+    # symbol and changing the existing stdout-only leaf-routing decision.
+    return measured.stdout.decode()
+
+
 def flags(libs):
     return shlex.split(subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags',
         '--system-libs', '--libs', *libs.split()], text=True))
@@ -538,10 +574,10 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
             # A closed leaf with no undefined ELF symbols already contains
             # every source dependency. Reuse this run's independently compiled
             # unit; no whole-image parse or repeat lowering is necessary.
-            folder.mkdir(exist_ok=True); created_folder = True
             unit_object = folder/'unit.o'
-            unit_object.write_bytes(gzip.decompress((run/'objects'/f'{index}.o.gz').read_bytes()))
-            standalone = not subprocess.check_output(['llvm-nm-18', '--undefined-only', unit_object], text=True).strip()
+            object_bytes = gzip.decompress((run/'objects'/f'{index}.o.gz').read_bytes())
+            standalone = not undefined_symbols(object_bytes, unit_object, logs/'symbols.gz').strip()
+            created_folder = folder.exists()
         source_bytes = None
         preparation_key = None
         if outcomes is not None:

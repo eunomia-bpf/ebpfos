@@ -1,0 +1,784 @@
+scope,function_or_metric,arm_or_group,value,unit,raw_source
+host symbol query control,IR_reader_calls,,0,value,result.json.gz
+host symbol query control,KVM_calls,,0,value,result.json.gz
+host symbol query control,all_stdout_and_routing_matched,,true,value,result.json.gz
+host symbol query control,cache_context,,"{""btf"": ""e2bce75af19bc3c3f5614db6e28880e7da0c72183748aef5f455a2a3537abea3"", ""features"": ""20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321"", ""image"": ""02f0344391264e5dd7de3d15a8ed600074cfe9f6887c734bbeaa8481accb4e89"", ""ir"": ""d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea"", ""libbpf"": ""cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b"", ""llvm"": ""5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0"", ""source_btf"": ""2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798"", ""source_table"": ""4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f""}",value,result.json.gz
+host symbol query control,cache_operations,,"{""leaf_symbols_executed"": 128, ""leaf_symbols_reused"": 256}",value,result.json.gz
+host symbol query control,compiler_calls,,0,value,result.json.gz
+host symbol query control,parent,,"""results/wk-20261011T052645Z""",value,result.json.gz
+host symbol query control,scope,,"""bounded host ELF-symbol query control only; no compiler, IR reader, load preparation or KVM verdict calls""",value,result.json.gz
+host symbol query control,seed_seconds,,0.6143491612747312,seconds,result.json.gz
+host symbol query control,seed_symbol_tool_calls,,128,value,result.json.gz
+host symbol query control,selected,,128,value,result.json.gz
+host symbol query control,source_groups,,"{""source closed leaf"": 64, ""source open graph"": 64}",value,result.json.gz
+host symbol query control,tool_sha256,,"""3f85dd567c2806f2c031e317871e7145f858072fc9595aba4dc33d2e3a671402""",value,result.json.gz
+host symbol query control,total_actual_symbol_tool_calls,,384,value,result.json.gz
+host symbol query arm,actual_symbol_tool_calls,old-1,128,count,result.json.gz
+host symbol query arm,arm,old-1,old-1,count,result.json.gz
+host symbol query arm,nonempty_symbol_queries,old-1,67,count,result.json.gz
+host symbol query arm,object_bytes_written,old-1,18095864,count,result.json.gz
+host symbol query arm,objects_written,old-1,128,count,result.json.gz
+host symbol query arm,seconds,old-1,0.49283897038549185,seconds,result.json.gz
+host symbol query arm,source_functions,old-1,128,count,result.json.gz
+host symbol query arm,actual_symbol_tool_calls,warm-1,0,count,result.json.gz
+host symbol query arm,arm,warm-1,warm-1,count,result.json.gz
+host symbol query arm,nonempty_symbol_queries,warm-1,67,count,result.json.gz
+host symbol query arm,object_bytes_written,warm-1,0,count,result.json.gz
+host symbol query arm,objects_written,warm-1,0,count,result.json.gz
+host symbol query arm,seconds,warm-1,0.17121959943324327,seconds,result.json.gz
+host symbol query arm,source_functions,warm-1,128,count,result.json.gz
+host symbol query arm,actual_symbol_tool_calls,old-2,128,count,result.json.gz
+host symbol query arm,arm,old-2,old-2,count,result.json.gz
+host symbol query arm,nonempty_symbol_queries,old-2,67,count,result.json.gz
+host symbol query arm,object_bytes_written,old-2,18095864,count,result.json.gz
+host symbol query arm,objects_written,old-2,128,count,result.json.gz
+host symbol query arm,seconds,old-2,0.5171678457409143,seconds,result.json.gz
+host symbol query arm,source_functions,old-2,128,count,result.json.gz
+host symbol query arm,actual_symbol_tool_calls,warm-2,0,count,result.json.gz
+host symbol query arm,arm,warm-2,warm-2,count,result.json.gz
+host symbol query arm,nonempty_symbol_queries,warm-2,67,count,result.json.gz
+host symbol query arm,object_bytes_written,warm-2,0,count,result.json.gz
+host symbol query arm,objects_written,warm-2,0,count,result.json.gz
+host symbol query arm,seconds,warm-2,0.15822673123329878,seconds,result.json.gz
+host symbol query arm,source_functions,warm-2,128,count,result.json.gz
+actual original function,trace_raw_output_initcall_start:object_sha256,source open graph,013e477e32db15a25d4055b6fa0bffc3167f50e900df7550609f8a433cd1edf6,value,per-function.jsonl.gz
+actual original function,trace_raw_output_initcall_start:stdout,source open graph,"                 U trace_event_printf
+                 U trace_raw_output_prep
+",value,per-function.jsonl.gz
+actual original function,trace_raw_output_initcall_start:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,trace_raw_output_initcall_level:object_sha256,source open graph,029074587bb727e633dc2bf265818f2df3400f89bd18f1021ed41decd3b883ab,value,per-function.jsonl.gz
+actual original function,trace_raw_output_initcall_level:stdout,source open graph,"                 U trace_event_printf
+                 U trace_raw_output_prep
+",value,per-function.jsonl.gz
+actual original function,trace_raw_output_initcall_level:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,trace_raw_output_initcall_finish:object_sha256,source open graph,640d0ca01238ce99b1a6abd41800129f5b600914217311c6065ae639afca6ea2,value,per-function.jsonl.gz
+actual original function,trace_raw_output_initcall_finish:stdout,source open graph,"                 U trace_event_printf
+                 U trace_raw_output_prep
+",value,per-function.jsonl.gz
+actual original function,trace_raw_output_initcall_finish:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,__probestub_initcall_start:object_sha256,source closed leaf,f7cc23e0ae4b5bd7520b8995ac3a2c2137188537e9bfaf69610bec9d28898ce0,value,per-function.jsonl.gz
+actual original function,__probestub_initcall_start:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,__probestub_initcall_start:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,__probestub_initcall_level:object_sha256,source closed leaf,697a0eb51796f602448bb8e7362808e1eb2fe3519d20a033b3336809fda63a6a,value,per-function.jsonl.gz
+actual original function,__probestub_initcall_level:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,__probestub_initcall_level:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,__probestub_initcall_finish:object_sha256,source closed leaf,1e0c6d3292f6fab7a49dc3f2f03367869068d21f0d42877c771db2538134922f,value,per-function.jsonl.gz
+actual original function,__probestub_initcall_finish:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,__probestub_initcall_finish:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,warn_bootconfig:object_sha256,source open graph,88f75e812249e19e4f25c63f4fa1d8e268c580aeaaf3163a3414b973bd70f490,value,per-function.jsonl.gz
+actual original function,warn_bootconfig:stdout,source open graph,"                 U _printk
+",value,per-function.jsonl.gz
+actual original function,warn_bootconfig:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,set_reset_devices:object_sha256,source closed leaf,1739788bc1c68b7d91213d93796b35175afad2e36e8c86cd88a468686ca44947,value,per-function.jsonl.gz
+actual original function,set_reset_devices:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,set_reset_devices:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,set_debug_rodata:object_sha256,source open graph,114ab108c3c5bfd63411b754ac0bd250ff9c09b5d2431e8bc8f95e7cb6fad444,value,per-function.jsonl.gz
+actual original function,set_debug_rodata:stdout,source open graph,"                 U _printk
+                 U strcmp
+",value,per-function.jsonl.gz
+actual original function,set_debug_rodata:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,rdinit_setup:object_sha256,source closed leaf,865c16c8b9de9300d50b93c6d64fccafae3677ed96711a9d34dfc4799e864e7f,value,per-function.jsonl.gz
+actual original function,rdinit_setup:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,rdinit_setup:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,quiet_kernel:object_sha256,source closed leaf,56be541bf5aad4dca31e94eceb444b8e54cdb45575bc78d77d3d17107f3195e1,value,per-function.jsonl.gz
+actual original function,quiet_kernel:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,quiet_kernel:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,initcall_blacklist:object_sha256,source open graph,14577897e9dcef3fd5f8f9595ddd25b59660394de1bbe2cb433aea8d1485dc47,value,per-function.jsonl.gz
+actual original function,initcall_blacklist:stdout,source open graph,"                 U __memblock_alloc_or_panic
+                 U _printk
+                 U strcpy
+                 U strlen
+                 U strsep
+",value,per-function.jsonl.gz
+actual original function,initcall_blacklist:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,init_setup:object_sha256,source closed leaf,5e8b905cabd6fb71ffea01f435e073b88e9ad36decfef6ebc9177a2cc844bab3,value,per-function.jsonl.gz
+actual original function,init_setup:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,init_setup:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,debug_kernel:object_sha256,source closed leaf,ff35da270b84d51ef8b5af76814c707f35c35647800ee3988d7ec2fc39903a72,value,per-function.jsonl.gz
+actual original function,debug_kernel:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,debug_kernel:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,__bpf_trace_initcall_start:object_sha256,source open graph,31719c6739d34355d5e224f403d3e684bdafc8414518610f967c78dbad55657a,value,per-function.jsonl.gz
+actual original function,__bpf_trace_initcall_start:stdout,source open graph,"                 U bpf_trace_run1
+",value,per-function.jsonl.gz
+actual original function,__bpf_trace_initcall_start:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,__bpf_trace_initcall_level:object_sha256,source open graph,1210cfe5272042bad783fce538175f89ee1d8b47539aa407bfab8dbb18d2c082,value,per-function.jsonl.gz
+actual original function,__bpf_trace_initcall_level:stdout,source open graph,"                 U bpf_trace_run1
+",value,per-function.jsonl.gz
+actual original function,__bpf_trace_initcall_level:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,__bpf_trace_initcall_finish:object_sha256,source open graph,9fb2694fb7a8e6e2c1cf72b846f321287307f6f161a898840c2d90d47422224d,value,per-function.jsonl.gz
+actual original function,__bpf_trace_initcall_finish:stdout,source open graph,"                 U bpf_trace_run2
+",value,per-function.jsonl.gz
+actual original function,__bpf_trace_initcall_finish:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,cmdline_has_extra_options:object_sha256,source closed leaf,33698868096385e4684bcbc694694cf343f0690c0a28140af2d0b2ca6ea3f346,value,per-function.jsonl.gz
+actual original function,cmdline_has_extra_options:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,cmdline_has_extra_options:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,parse_early_options:object_sha256,source open graph,47ba8c9b27c1a1fd85d98a02d888a1556f032cb5e41b163799a77eb4372fbd3e,value,per-function.jsonl.gz
+actual original function,parse_early_options:stdout,source open graph,"                 U __ebpfos_callback_0
+",value,per-function.jsonl.gz
+actual original function,parse_early_options:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,parse_early_param:object_sha256,source open graph,854e77d36347699ee65d8eb0b1d54be078b3a23c0c1609954fbd1e11dcea679e,value,per-function.jsonl.gz
+actual original function,parse_early_param:stdout,source open graph,"                 U __ebpfos_callback_0
+                 U sized_strscpy
+",value,per-function.jsonl.gz
+actual original function,parse_early_param:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,smp_setup_processor_id:object_sha256,source closed leaf,fa913e885d074395ab3de812ee6cb54dac3d3701db294a11015e458f4480d758,value,per-function.jsonl.gz
+actual original function,smp_setup_processor_id:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,smp_setup_processor_id:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,thread_stack_cache_init:object_sha256,source closed leaf,c88dd1afc533d34b0b1487dcb94fd0058090790f12f2fab85a49f04dd28c65ef,value,per-function.jsonl.gz
+actual original function,thread_stack_cache_init:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,thread_stack_cache_init:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,pgtable_cache_init:object_sha256,source closed leaf,3b483b3f75158b311e8b3eaf2c8100b07e1ad10a46513344aa36a64b461f8275,value,per-function.jsonl.gz
+actual original function,pgtable_cache_init:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,pgtable_cache_init:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,get_boot_config_from_initrd:object_sha256,source open graph,05b841d09bc22c160064ae68e4d2c1a524505a2d65a1ac3b2af55bf238f72436,value,per-function.jsonl.gz
+actual original function,get_boot_config_from_initrd:stdout,source open graph,"                 U _printk
+                 U bcmp
+",value,per-function.jsonl.gz
+actual original function,get_boot_config_from_initrd:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,setup_command_line:object_sha256,source open graph,df8852c33f7ba3cd625611c27a52804bf329180963fc180252694cf2f8386ce6,value,per-function.jsonl.gz
+actual original function,setup_command_line:stdout,source open graph,"                 U __memblock_alloc_or_panic
+                 U strcpy
+                 U strlen
+",value,per-function.jsonl.gz
+actual original function,setup_command_line:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,print_kernel_cmdline:object_sha256,source open graph,7bba82d04ae1999e58c516606d3751aa18b2375529a696d7623875fb6c783594,value,per-function.jsonl.gz
+actual original function,print_kernel_cmdline:stdout,source open graph,"                 U _printk
+                 U strchr
+                 U strlen
+",value,per-function.jsonl.gz
+actual original function,print_kernel_cmdline:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,unknown_bootoption:object_sha256,source open graph,564dac723f3714f189fe8f06f9a882e2e91b451fbc7b4314edbdc74d1c1222b0,value,per-function.jsonl.gz
+actual original function,unknown_bootoption:stdout,source open graph,"                 U obsolete_checksetup
+                 U repair_env_string
+                 U strcmp
+                 U strlen
+                 U strnchr
+                 U strncmp
+",value,per-function.jsonl.gz
+actual original function,unknown_bootoption:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,print_unknown_bootoptions:object_sha256,source open graph,30f23c87e87b12af429c6a063e8cf6a7438ddce58a7e50ab88168d09db63aaca,value,per-function.jsonl.gz
+actual original function,print_unknown_bootoptions:stdout,source open graph,"                 U _printk
+                 U memblock_alloc_try_nid
+                 U memblock_phys_free
+                 U phys_base
+                 U sprintf
+                 U strlen
+",value,per-function.jsonl.gz
+actual original function,print_unknown_bootoptions:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,set_init_arg:object_sha256,source open graph,79cc274fe5584e9da653352bdf8d43064058b97a2dcfedccc7af71d6946a9970,value,per-function.jsonl.gz
+actual original function,set_init_arg:stdout,source open graph,"                 U repair_env_string
+",value,per-function.jsonl.gz
+actual original function,set_init_arg:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,initcall_debug_enable:object_sha256,source open graph,095fae22490c6491df81a0cfa716541c971f023f6b9c85e6fa295f1d9e8b8de5,value,per-function.jsonl.gz
+actual original function,initcall_debug_enable:stdout,source open graph,"                 U __ebpfos_bound_tp_func_initcall_finish
+                 U __ebpfos_bound_tp_func_initcall_level
+                 U __ebpfos_bound_tp_func_initcall_start
+                 U __probestub_initcall_finish
+                 U __probestub_initcall_level
+                 U __probestub_initcall_start
+                 U __traceiter_initcall_finish
+                 U __traceiter_initcall_level
+                 U __traceiter_initcall_start
+                 U trace_initcall_finish_cb
+                 U trace_initcall_level_cb
+                 U trace_initcall_start_cb
+                 U tracepoint_probe_register_prio
+",value,per-function.jsonl.gz
+actual original function,initcall_debug_enable:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,kernel_init:object_sha256,source open graph,ae25434139b7f04bc69f45b4c0f1b3def3c629b500631c9752833702c01e0c3a,value,per-function.jsonl.gz
+actual original function,kernel_init:stdout,source open graph,"                 U __init_begin
+                 U __init_end
+                 U _printk
+                 U async_synchronize_cookie_domain
+                 U do_sysctl_args
+                 U free_initmem
+                 U ftrace_free_mem
+                 U kernel_init_freeable
+                 U mark_rodata_ro
+                 U panic
+                 U run_init_process
+                 U try_to_run_init_process
+                 U wait_for_common
+",value,per-function.jsonl.gz
+actual original function,kernel_init:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,run_init_process:object_sha256,source open graph,b287b8313fd5bc95d8d0af00d413828a92bf5a261d4997b93acc5dd2785cbc00,value,per-function.jsonl.gz
+actual original function,run_init_process:stdout,source open graph,"                 U _printk
+                 U kernel_execve
+",value,per-function.jsonl.gz
+actual original function,run_init_process:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,try_to_run_init_process:object_sha256,source open graph,e39219f4492e3ec59311de79078a1a33567b139c0f250ae1b9a2acebff2e0172,value,per-function.jsonl.gz
+actual original function,try_to_run_init_process:stdout,source open graph,"                 U _printk
+                 U run_init_process
+",value,per-function.jsonl.gz
+actual original function,try_to_run_init_process:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,do_pre_smp_initcalls:object_sha256,source open graph,9fdd6434022c349ede5d23874bd40ad3bc9ed2b3b1532c58cda0ea851e04ea05,value,per-function.jsonl.gz
+actual original function,do_pre_smp_initcalls:stdout,source open graph,"                 U __do_trace_initcall_level
+                 U __ebpfos_bound_tp_func_initcall_level
+                 U __initcall0_start
+                 U __initcall_start
+                 U __probestub_initcall_level
+                 U __traceiter_initcall_level
+                 U do_one_initcall
+",value,per-function.jsonl.gz
+actual original function,do_pre_smp_initcalls:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,do_basic_setup:object_sha256,source open graph,055ede469c5aa5c1fdb31a56859b62338d65d4c49fdaf425511ede9ff509b3f7,value,per-function.jsonl.gz
+actual original function,do_basic_setup:stdout,source open graph,"                 U do_initcalls
+                 U driver_init
+                 U init_irq_proc
+                 U ksysfs_init
+",value,per-function.jsonl.gz
+actual original function,do_basic_setup:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,console_on_rootfs:object_sha256,source open graph,05e2df7b386cc669693dfc4d83e0b749032d7961a78e89b9dcfa3a994612e5a3,value,per-function.jsonl.gz
+actual original function,console_on_rootfs:stdout,source open graph,"                 U _printk
+                 U do_getname_kernel
+                 U file_open_name
+                 U fput
+                 U init_dup
+                 U putname
+",value,per-function.jsonl.gz
+actual original function,console_on_rootfs:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,do_initcalls:object_sha256,source open graph,87358b870703c99594257f1ecb75d1927fee7fe039063687dac641a83eda8555,value,per-function.jsonl.gz
+actual original function,do_initcalls:stdout,source open graph,"                 U __kmalloc_noprof
+                 U do_initcall_level
+                 U kfree
+                 U panic
+                 U strcpy
+",value,per-function.jsonl.gz
+actual original function,do_initcalls:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,do_initcall_level:object_sha256,source open graph,8126d2b62cd5be3885161e7528c2f559a10fce8550fab6d6488d9e1f768fa8af,value,per-function.jsonl.gz
+actual original function,do_initcall_level:stdout,source open graph,"                 U __do_trace_initcall_level
+                 U __ebpfos_bound_tp_func_initcall_level
+                 U __ebpfos_callback_5
+                 U __initcall0_start
+                 U __initcall1_start
+                 U __initcall2_start
+                 U __initcall3_start
+                 U __initcall4_start
+                 U __initcall5_start
+                 U __initcall6_start
+                 U __initcall7_start
+                 U __initcall_end
+                 U __probestub_initcall_level
+                 U __start___param
+                 U __stop___param
+                 U __traceiter_initcall_level
+                 U do_one_initcall
+",value,per-function.jsonl.gz
+actual original function,do_initcall_level:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,ignore_unknown_bootoption:object_sha256,source closed leaf,f685091a68ce47fc5f9b77085532c3aa018c1f4a3a977af52fc3e363173660c3,value,per-function.jsonl.gz
+actual original function,ignore_unknown_bootoption:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,ignore_unknown_bootoption:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,trace_initcall_start_cb:object_sha256,source open graph,fce8efdd13fc0d8487df380ed0e3f862851c4fc8536954652534ca5def642c07,value,per-function.jsonl.gz
+actual original function,trace_initcall_start_cb:stdout,source open graph,"                 U __top_init_kernel_stack
+                 U _printk
+                 U do_no_restart_syscall
+                 U init_stack
+                 U init_top_pgt
+                 U ktime_get
+",value,per-function.jsonl.gz
+actual original function,trace_initcall_start_cb:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,trace_initcall_finish_cb:object_sha256,source open graph,3349525b9c5353e6eeda59f3a894c8165e9012af7f35e76e20e34dfd4f1c9f1a,value,per-function.jsonl.gz
+actual original function,trace_initcall_finish_cb:stdout,source open graph,"                 U _printk
+                 U ktime_get
+",value,per-function.jsonl.gz
+actual original function,trace_initcall_finish_cb:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,trace_initcall_level_cb:object_sha256,source open graph,d001913528f7ea91de8aa6dbfcafa711b7777e18ac66e4103748222de7fee260,value,per-function.jsonl.gz
+actual original function,trace_initcall_level_cb:stdout,source open graph,"                 U _printk
+",value,per-function.jsonl.gz
+actual original function,trace_initcall_level_cb:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,early_hostname:object_sha256,source open graph,98751017f68cfcd5b4bb3fb968b6d806e2856671238a6c15d05b3b758f84144d,value,per-function.jsonl.gz
+actual original function,early_hostname:stdout,source open graph,"                 U _printk
+                 U sized_strscpy
+",value,per-function.jsonl.gz
+actual original function,early_hostname:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,rootwait_timeout_setup:object_sha256,source open graph,ce0d2ac74e2555896ca86797541bf4cc230a2e866ca05e2e3657ac5177d17036,value,per-function.jsonl.gz
+actual original function,rootwait_timeout_setup:stdout,source open graph,"                 U _printk
+                 U kstrtoint
+",value,per-function.jsonl.gz
+actual original function,rootwait_timeout_setup:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,rootwait_setup:object_sha256,source closed leaf,64958cfe20683a29c3c3e4fdd61c70194d9fd5a8c6089cf3e49a93e0f51508fe,value,per-function.jsonl.gz
+actual original function,rootwait_setup:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,rootwait_setup:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,root_data_setup:object_sha256,source closed leaf,09061bc78c0aa8092b4f5c21f83bbdcde1b0a5e400e30a76e4e285422fb209bc,value,per-function.jsonl.gz
+actual original function,root_data_setup:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,root_data_setup:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,readwrite:object_sha256,source closed leaf,7319bc97ccb669530eadcaef2edb1baf7ef2cc156c6325d549234aff8e856dd0,value,per-function.jsonl.gz
+actual original function,readwrite:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,readwrite:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,readonly:object_sha256,source closed leaf,f832986fa8c0feda90f08f6d6dcda8cdd6276a74a9ecfa54fd8656faba2610c9,value,per-function.jsonl.gz
+actual original function,readonly:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,readonly:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,fs_names_setup:object_sha256,source closed leaf,a191bdecb4b67ef6d60758381e5540a9d9491c07f26687ad3aa3e36d89ba8b9e,value,per-function.jsonl.gz
+actual original function,fs_names_setup:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,fs_names_setup:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,mount_root_generic:object_sha256,source open graph,fa3af79f4749d3473b5129c08b45381ca217d3945d4abe5c1d815efa18e8e7fb,value,per-function.jsonl.gz
+actual original function,mount_root_generic:stdout,source open graph,"                 U __alloc_frozen_pages_noprof
+                 U __folio_put
+                 U _printk
+                 U do_mount_root
+                 U list_bdev_fs_names
+                 U panic
+                 U scnprintf
+                 U split_fs_names
+                 U strlen
+",value,per-function.jsonl.gz
+actual original function,mount_root_generic:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,do_mount_root:object_sha256,source open graph,f9929c5f8b332fa27d0954f65f738ce5dc052fac73f2c3b7039d1f37ce4ff7ab,value,per-function.jsonl.gz
+actual original function,do_mount_root:stdout,source open graph,"                 U __alloc_frozen_pages_noprof
+                 U __folio_put
+                 U __top_init_kernel_stack
+                 U _printk
+                 U do_no_restart_syscall
+                 U init_chdir
+                 U init_mount
+                 U init_stack
+                 U init_top_pgt
+                 U sized_strscpy
+",value,per-function.jsonl.gz
+actual original function,do_mount_root:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,mount_root:object_sha256,source open graph,87c360cc9b391eb413b01c154646a6dc7d167b0ca1b4416c334e652d8ac7f4d2,value,per-function.jsonl.gz
+actual original function,mount_root:stdout,source open graph,"                 U mount_nodev_root
+                 U mount_root_generic
+",value,per-function.jsonl.gz
+actual original function,mount_root:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,mount_nodev_root:object_sha256,source open graph,8c7541e6b06e14ff549509d3579a7187b4857d604483b55d5ae57cfd6f4e354c,value,per-function.jsonl.gz
+actual original function,mount_nodev_root:stdout,source open graph,"                 U do_mount_root
+                 U free_pages
+                 U get_free_pages_noprof
+                 U get_fs_type
+                 U split_fs_names
+                 U strlen
+",value,per-function.jsonl.gz
+actual original function,mount_nodev_root:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,prepare_namespace:object_sha256,source open graph,d4360048f071c424fdbbe9349e9e46ad62ed7d7b5d96edb5a2612ad7f8a9ddc3,value,per-function.jsonl.gz
+actual original function,prepare_namespace:stdout,source open graph,"                 U _printk
+                 U devtmpfs_mount
+                 U init_pivot_root
+                 U init_umount
+                 U initrd_load
+                 U mount_root
+                 U parse_root_device
+                 U schedule_timeout_uninterruptible
+                 U wait_for_device_probe
+                 U wait_for_root
+",value,per-function.jsonl.gz
+actual original function,prepare_namespace:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,parse_root_device:object_sha256,source open graph,77583163b986140069b6ede98f729c33b13e98129c25b276fe472a21847cf862,value,per-function.jsonl.gz
+actual original function,parse_root_device:stdout,source open graph,"                 U _printk
+                 U bcmp
+",value,per-function.jsonl.gz
+actual original function,parse_root_device:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,wait_for_root:object_sha256,source open graph,2747bfba5b1498c7e9c443cfe42fca0810541e6d2d384fa864523c3de4d534f8,value,per-function.jsonl.gz
+actual original function,wait_for_root:stdout,source open graph,"                 U _printk
+                 U async_synchronize_cookie_domain
+                 U ktime_get_raw
+                 U schedule_timeout_uninterruptible
+",value,per-function.jsonl.gz
+actual original function,wait_for_root:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,rootfs_init_fs_context:object_sha256,source open graph,da046d880ea439ab113e2979d64432c8447f4726a42555956051841b7627dde5,value,per-function.jsonl.gz
+actual original function,rootfs_init_fs_context:stdout,source open graph,"                 U __kmalloc_cache_noprof
+                 U ramfs_free_fc
+                 U ramfs_get_tree
+                 U ramfs_parse_param
+                 U shmem_init_fs_context
+",value,per-function.jsonl.gz
+actual original function,rootfs_init_fs_context:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,no_initrd:object_sha256,source open graph,c71ff7b409604c0b7bad2769eedfed5fb6b33e13890dd8d7fa5af1d70df5fdf4,value,per-function.jsonl.gz
+actual original function,no_initrd:stdout,source open graph,"                 U _printk
+",value,per-function.jsonl.gz
+actual original function,no_initrd:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,initrd_load:object_sha256,source open graph,604d0723d1bf365dd44dec259ce6ebd3e2cc9c47f239b51200f1221add58bee5,value,per-function.jsonl.gz
+actual original function,initrd_load:stdout,source open graph,"                 U init_mknod
+                 U init_unlink
+",value,per-function.jsonl.gz
+actual original function,initrd_load:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,retain_initrd_param:object_sha256,source closed leaf,abf26b9a01717e1ff5c0bd7c58a3852906157a4e19b633f3d9a6b30e97c20951,value,per-function.jsonl.gz
+actual original function,retain_initrd_param:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,retain_initrd_param:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,wait_for_initramfs:object_sha256,source open graph,2f19e2797407082bf795ab8ff05824711cd18a020be0fcffdbd87f314e495532,value,per-function.jsonl.gz
+actual original function,wait_for_initramfs:stdout,source open graph,"                 U _printk
+                 U async_synchronize_cookie_domain
+",value,per-function.jsonl.gz
+actual original function,wait_for_initramfs:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,__initstub__kmod_initramfs__455_784_populate_rootfsrootfs:object_sha256,source open graph,4c99b0ab18cb9aaf42de26b9fc48ddd6d6eb2c391862fde3270e4e0f63a88d00,value,per-function.jsonl.gz
+actual original function,__initstub__kmod_initramfs__455_784_populate_rootfsrootfs:stdout,source open graph,"                 U populate_rootfs
+",value,per-function.jsonl.gz
+actual original function,__initstub__kmod_initramfs__455_784_populate_rootfsrootfs:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,populate_rootfs:object_sha256,source open graph,d50c4dafcda179e6a882490d00207313461e7324ef1525ab9f0ed9d1e91b2ced,value,per-function.jsonl.gz
+actual original function,populate_rootfs:stdout,source open graph,"                 U __ebpfos_callback_6
+                 U __usermodehelper_set_disable_depth
+                 U wait_for_initramfs
+",value,per-function.jsonl.gz
+actual original function,populate_rootfs:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,do_populate_rootfs:object_sha256,source open graph,db6691bc6ff459957d64f87c95951e5781a5cb41aaf7e41656f1e4cca3248151,value,per-function.jsonl.gz
+actual original function,do_populate_rootfs:stdout,source open graph,"                 U __initramfs_size
+                 U __initramfs_start
+                 U _printk
+                 U flush_delayed_fput
+                 U free_init_pages
+                 U panic
+                 U show_mem
+                 U sysfs_bin_attr_simple_read
+                 U sysfs_create_bin_file
+                 U task_work_run
+                 U unpack_to_rootfs
+",value,per-function.jsonl.gz
+actual original function,do_populate_rootfs:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,show_mem:object_sha256,source open graph,bf0bfab782a6b1fdf9009b351956b424e5dfdd5d0cf13439243883770f8e41f4,value,per-function.jsonl.gz
+actual original function,show_mem:stdout,source open graph,"                 U __show_mem
+",value,per-function.jsonl.gz
+actual original function,show_mem:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,flush_buffer:object_sha256,source open graph,e6816ca39f11fc04061b3078359f4009aaf9abfca21d55de669596acbf56f07f,value,per-function.jsonl.gz
+actual original function,flush_buffer:stdout,source open graph,"                 U __ebpfos_dispatch_1
+",value,per-function.jsonl.gz
+actual original function,flush_buffer:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,error:object_sha256,source closed leaf,e622fb775b8911969af2a96361ae2a766e82dd64990c2d0a154dcdab4a7c0c66,value,per-function.jsonl.gz
+actual original function,error:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,error:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,dir_utime:object_sha256,source open graph,24afab6484615918e9716490c30f737561d720ffe2d5cb4d844d73565578e578,value,per-function.jsonl.gz
+actual original function,dir_utime:stdout,source open graph,"                 U init_utimes
+                 U kfree
+",value,per-function.jsonl.gz
+actual original function,dir_utime:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,free_hash:object_sha256,source open graph,9003abcee0d1bcd789efcc8b5f05176fba31b769cb51215f78ceb80551bd379b,value,per-function.jsonl.gz
+actual original function,free_hash:stdout,source open graph,"                 U kfree
+",value,per-function.jsonl.gz
+actual original function,free_hash:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,do_start:object_sha256,source closed leaf,d54e81c95772568b112b2c18c38b257a6e0d98b59adfa1ca4cb21e1b49d08f19,value,per-function.jsonl.gz
+actual original function,do_start:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,do_start:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,do_collect:object_sha256,source closed leaf,b404ed58f00a00d1fc1eee04ad5cd3ca6af7745a4bc5e02a65566f20d1a45d33,value,per-function.jsonl.gz
+actual original function,do_collect:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,do_collect:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,do_skip:object_sha256,source closed leaf,dfa7e786ee7ab70f671d2dd3212a73acb314263c88b674443d3a14fee76f226d,value,per-function.jsonl.gz
+actual original function,do_skip:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,do_skip:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,do_name:object_sha256,source open graph,b5a91d69729aa6437a78ada02dfaf1f781ee66753dc9add685c5534382f37912,value,per-function.jsonl.gz
+actual original function,do_name:stdout,source open graph,"                 U _printk
+                 U chmod_common
+                 U clean_path
+                 U dir_add
+                 U filp_open
+                 U free_hash
+                 U init_chmod
+                 U init_chown
+                 U init_mkdir
+                 U init_mknod
+                 U init_utimes
+                 U maybe_link
+                 U strcmp
+                 U vfs_fchown
+                 U vfs_truncate
+",value,per-function.jsonl.gz
+actual original function,do_name:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,do_copy:object_sha256,source open graph,d1d4a6f793e9ebdae00e597ba6f756d750a5155eaba7df718ee7f478b3fac575,value,per-function.jsonl.gz
+actual original function,do_copy:stdout,source open graph,"                 U fput
+                 U vfs_utimes
+                 U xwrite
+",value,per-function.jsonl.gz
+actual original function,do_copy:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,do_symlink:object_sha256,source open graph,80e3d4a37532f9a68ce1d3b2eb7ea956de196aea9c607abf466504869c6de900,value,per-function.jsonl.gz
+actual original function,do_symlink:stdout,source open graph,"                 U _printk
+                 U clean_path
+                 U init_chown
+                 U init_symlink
+                 U init_utimes
+",value,per-function.jsonl.gz
+actual original function,do_symlink:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,do_reset:object_sha256,source closed leaf,ee64d07a22963d4858dd67147808b9ab997b18ee016f74c9aac70fe8c87dd156,value,per-function.jsonl.gz
+actual original function,do_reset:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,do_reset:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,clean_path:object_sha256,source open graph,d416760e8cf60196a836eb64f0f2392cc34cee5078bfc8e08d0cd69d9576da88,value,per-function.jsonl.gz
+actual original function,clean_path:stdout,source open graph,"                 U init_rmdir
+                 U init_stat
+                 U init_unlink
+",value,per-function.jsonl.gz
+actual original function,clean_path:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,xwrite:object_sha256,source open graph,44ab005a982208f2677388da20e6492fa5c603ea70b5c05bccc00e76e650ef5b,value,per-function.jsonl.gz
+actual original function,xwrite:stdout,source open graph,"                 U kernel_write
+",value,per-function.jsonl.gz
+actual original function,xwrite:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,maybe_link:object_sha256,source open graph,e4c5c95b6a1a519ef21a83b9920249202a130182e112dd0847335164c03a95e0,value,per-function.jsonl.gz
+actual original function,maybe_link:stdout,source open graph,"                 U clean_path
+                 U find_link
+                 U init_link
+",value,per-function.jsonl.gz
+actual original function,maybe_link:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,dir_add:object_sha256,source open graph,25e7f174656edbc77afb2daf60465041be40f11463ace3e781fb0052d3a2ddc8,value,per-function.jsonl.gz
+actual original function,dir_add:stdout,source open graph,"                 U __kmalloc_noprof
+                 U panic
+                 U show_mem
+                 U sized_strscpy
+",value,per-function.jsonl.gz
+actual original function,dir_add:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,find_link:object_sha256,source open graph,df7018e783acf523b1fdc5a86ff33c208788b93022e644505e205433ba1a27b7,value,per-function.jsonl.gz
+actual original function,find_link:stdout,source open graph,"                 U __kmalloc_cache_noprof
+                 U panic
+                 U show_mem
+                 U sized_strscpy
+",value,per-function.jsonl.gz
+actual original function,find_link:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,reserve_initrd_mem:object_sha256,source open graph,55bea9ee8f17b21f46de3e037ceff0d2b3de7a81576f8edb1104d9b7a42ea320,value,per-function.jsonl.gz
+actual original function,reserve_initrd_mem:stdout,source open graph,"                 U __memblock_reserve
+                 U _printk
+                 U memblock_is_region_memory
+                 U memblock_overlaps_region
+",value,per-function.jsonl.gz
+actual original function,reserve_initrd_mem:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,calibration_delay_done:object_sha256,source closed leaf,5a7438a668e0dac37cc68e6506565d1207dfeebe25c411e561ab9e4e117f992a,value,per-function.jsonl.gz
+actual original function,calibration_delay_done:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,calibration_delay_done:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,calibrate_delay:object_sha256,source open graph,0fa5fa74747b86c787ba7bb9e29168a36bb6819a60d3a25d8d6c01fc109ddb3a,value,per-function.jsonl.gz
+actual original function,calibrate_delay:stdout,source open graph,"                 U __ebpfos_dispatch_2
+                 U __ebpfos_dispatch_3
+                 U _printk
+                 U calibrate_delay_is_known
+                 U calibration_delay_done
+                 U cpu_number
+",value,per-function.jsonl.gz
+actual original function,calibrate_delay:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,ptrace_report_syscall_entry:object_sha256,source open graph,f1728736a4df15e566479cf4aa90a3be76c62204ad42dd68df65c5c62be9191d,value,per-function.jsonl.gz
+actual original function,ptrace_report_syscall_entry:stdout,source open graph,"                 U __top_init_kernel_stack
+                 U do_no_restart_syscall
+                 U do_send_sig_info
+                 U init_stack
+                 U init_top_pgt
+                 U ptrace_notify
+",value,per-function.jsonl.gz
+actual original function,ptrace_report_syscall_entry:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,syscall_get_nr:object_sha256,source closed leaf,1ea4637c27c7f219b836ef2a8e679d2f113a0c7523db22b97006e3f9fbda5ba9,value,per-function.jsonl.gz
+actual original function,syscall_get_nr:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,syscall_get_nr:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,ptrace_report_syscall_exit:object_sha256,source open graph,c3b286f408093b3138d7fd8556a640f3b3536e4c329b2cb2385efcab6daa309d,value,per-function.jsonl.gz
+actual original function,ptrace_report_syscall_exit:stdout,source open graph,"                 U __top_init_kernel_stack
+                 U do_no_restart_syscall
+                 U do_send_sig_info
+                 U init_stack
+                 U init_top_pgt
+                 U ptrace_notify
+                 U user_single_step_report
+",value,per-function.jsonl.gz
+actual original function,ptrace_report_syscall_exit:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,tick_nohz_user_enter_prepare:object_sha256,source closed leaf,15fd043fece89e00d22c3084f4edd59b5aeb476d79163538c63a11f754f1e590,value,per-function.jsonl.gz
+actual original function,tick_nohz_user_enter_prepare:stdout,source closed leaf,"                 U cpu_number
+",value,per-function.jsonl.gz
+actual original function,tick_nohz_user_enter_prepare:standalone,source closed leaf,False,value,per-function.jsonl.gz
+actual original function,arch_exit_to_user_mode_prepare:object_sha256,source open graph,f09f704b45d5253be10e9a853e69747aeb3a857e3e2c4a9ca1c2b8700de18807,value,per-function.jsonl.gz
+actual original function,arch_exit_to_user_mode_prepare:stdout,source open graph,"                 U switch_fpu_return
+",value,per-function.jsonl.gz
+actual original function,arch_exit_to_user_mode_prepare:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,map_vdso_once:object_sha256,source open graph,e607ebc98ba0d9ed27721a0f619c41acaec6266a8300b363fc9cfe1a415271dc,value,per-function.jsonl.gz
+actual original function,map_vdso_once:stdout,source open graph,"                 U __do_trace_mmap_lock_acquire_returned
+                 U __do_trace_mmap_lock_released
+                 U __do_trace_mmap_lock_start_locking
+                 U __ebpfos_bound_tp_func_mmap_lock_acquire_returned
+                 U __ebpfos_bound_tp_func_mmap_lock_released
+                 U __ebpfos_bound_tp_func_mmap_lock_start_locking
+                 U __probestub_mmap_lock_acquire_returned
+                 U __probestub_mmap_lock_released
+                 U __probestub_mmap_lock_start_locking
+                 U __top_init_kernel_stack
+                 U __traceiter_mmap_lock_acquire_returned
+                 U __traceiter_mmap_lock_released
+                 U __traceiter_mmap_lock_start_locking
+                 U do_no_restart_syscall
+                 U down_write
+                 U init_stack
+                 U init_top_pgt
+                 U map_vdso
+                 U mas_find
+                 U special_mapping_close
+                 U special_mapping_fault
+                 U special_mapping_mremap
+                 U special_mapping_name
+                 U special_mapping_split
+                 U up_write
+                 U vdso_fault
+                 U vdso_mremap
+                 U vvar_fault
+                 U vvar_vclock_fault
+",value,per-function.jsonl.gz
+actual original function,map_vdso_once:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,map_vdso:object_sha256,source open graph,55d304a7d865b599b00652f4c9dbaff511c502ef1c5717bdff67d98690dc5782,value,per-function.jsonl.gz
+actual original function,map_vdso:stdout,source open graph,"                 U __do_trace_mmap_lock_acquire_returned
+                 U __do_trace_mmap_lock_released
+                 U __do_trace_mmap_lock_start_locking
+                 U __ebpfos_bound_tp_func_mmap_lock_acquire_returned
+                 U __ebpfos_bound_tp_func_mmap_lock_released
+                 U __ebpfos_bound_tp_func_mmap_lock_start_locking
+                 U __get_unmapped_area
+                 U __probestub_mmap_lock_acquire_returned
+                 U __probestub_mmap_lock_released
+                 U __probestub_mmap_lock_start_locking
+                 U __top_init_kernel_stack
+                 U __traceiter_mmap_lock_acquire_returned
+                 U __traceiter_mmap_lock_released
+                 U __traceiter_mmap_lock_start_locking
+                 U _install_special_mapping
+                 U do_no_restart_syscall
+                 U do_vmi_munmap
+                 U down_write_killable
+                 U init_stack
+                 U init_top_pgt
+                 U up_write
+                 U vdso_fault
+                 U vdso_mremap
+                 U vvar_fault
+                 U vvar_vclock_fault
+",value,per-function.jsonl.gz
+actual original function,map_vdso:standalone,source open graph,False,value,per-function.jsonl.gz
+actual original function,vvar_vclock_fault:object_sha256,source closed leaf,f1b4dd0409de85d63401586361cd8d0d41bbd01f2ba698feabe4da8d1ae6d6e0,value,per-function.jsonl.gz
+actual original function,vvar_vclock_fault:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,vvar_vclock_fault:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,vdso_fault:object_sha256,source closed leaf,d0065755d98e135b8c28790caa6dcc84c7b29f2cfe1069b46c7435b0e1264d34,value,per-function.jsonl.gz
+actual original function,vdso_fault:stdout,source closed leaf,"                 U phys_base
+",value,per-function.jsonl.gz
+actual original function,vdso_fault:standalone,source closed leaf,False,value,per-function.jsonl.gz
+actual original function,__probestub_emulate_vsyscall:object_sha256,source closed leaf,55467bb395b5433ebf5d020e26367b65d8062ead686c9fa7edb8f3b963053382,value,per-function.jsonl.gz
+actual original function,__probestub_emulate_vsyscall:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,__probestub_emulate_vsyscall:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,gate_vma_name:object_sha256,source closed leaf,5c0159e7d5ace96690fb4eddbd1d55ebd6d5ae219cf6d7ef8fbe1e18ac855f4a,value,per-function.jsonl.gz
+actual original function,gate_vma_name:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,gate_vma_name:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,in_gate_area_no_mm:object_sha256,source closed leaf,0f0ab65d85fd5f3797b7a2c5b61c7438701bbcbe325c49e283bc20a034223c6f,value,per-function.jsonl.gz
+actual original function,in_gate_area_no_mm:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,in_gate_area_no_mm:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,set_vsyscall_pgtable_user_bits:object_sha256,source closed leaf,853332812bf4703ce79758700d089c9766e8d6c11b8e27a2ca3c3ff4682f44d4,value,per-function.jsonl.gz
+actual original function,set_vsyscall_pgtable_user_bits:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,set_vsyscall_pgtable_user_bits:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,perf_assign_events:object_sha256,source closed leaf,44f57157e9c37706b12d0a47fb4f2918069f39847bab219c3dfbe3ebbc66b289,value,per-function.jsonl.gz
+actual original function,perf_assign_events:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,perf_assign_events:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,x86_pmu_event_idx:object_sha256,source closed leaf,531dbb179d4cbc1670b3f17863026222b6b38003f1c176b717c3cbdb0fea6bf0,value,per-function.jsonl.gz
+actual original function,x86_pmu_event_idx:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,x86_pmu_event_idx:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,collect_event:object_sha256,source closed leaf,2935abeadad4293881d697a0620e9ffc058d683e5e9dd21c425b0a4279cfb5c5,value,per-function.jsonl.gz
+actual original function,collect_event:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,collect_event:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,x86_pmu_max_precise:object_sha256,source closed leaf,016051794a8fc8956c24518793b7413aae69e66ce2087b423fef962b5143071c,value,per-function.jsonl.gz
+actual original function,x86_pmu_max_precise:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,x86_pmu_max_precise:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,x86_del_exclusive:object_sha256,source closed leaf,223cfbd16e133449b61879d018f14fa9416d31ea664f87d82e6c72abf35acb61,value,per-function.jsonl.gz
+actual original function,x86_del_exclusive:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,x86_del_exclusive:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,x86_pmu_extra_regs:object_sha256,source closed leaf,104eca8296d75ab4d9a11a4f321e06415985e710c1927af97b9e66feb93f26a4,value,per-function.jsonl.gz
+actual original function,x86_pmu_extra_regs:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,x86_pmu_extra_regs:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,is_x86_event:object_sha256,source closed leaf,18b850578c3d11cc522584f81509ee7bcf1b4e60904b900a4274a3e98f35b8ee,value,per-function.jsonl.gz
+actual original function,is_x86_event:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,is_x86_event:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,x86_perf_rdpmc_index:object_sha256,source closed leaf,c94797acb05fdd24aa8d94b744fd4cf21a72b57526189c54f8df7fe3ad819f31,value,per-function.jsonl.gz
+actual original function,x86_perf_rdpmc_index:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,x86_perf_rdpmc_index:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,perf_arch_instruction_pointer:object_sha256,source closed leaf,7793c70584b8e451451ba75c2c48e656d79db60de61dd10531f0a63ddaa1c9df,value,per-function.jsonl.gz
+actual original function,perf_arch_instruction_pointer:stdout,source closed leaf,"                 U this_cpu_off
+",value,per-function.jsonl.gz
+actual original function,perf_arch_instruction_pointer:standalone,source closed leaf,False,value,per-function.jsonl.gz
+actual original function,perf_arch_guest_misc_flags:object_sha256,source closed leaf,14339a4a6f947fa24487081c8ad275d9f7e30885e4d803c47da635a8a708ef6f,value,per-function.jsonl.gz
+actual original function,perf_arch_guest_misc_flags:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,perf_arch_guest_misc_flags:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,perf_arch_misc_flags:object_sha256,source closed leaf,55dce161b6ab70ac23d568aaf3d43ff0cc1a9d27b92e49a0214157692b43f9e4,value,per-function.jsonl.gz
+actual original function,perf_arch_misc_flags:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,perf_arch_misc_flags:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,not_visible:object_sha256,source closed leaf,5c104f1de58ca9670332d9fc8851fb766ab1f81fca74d4bd72ee6a3827dac6dd,value,per-function.jsonl.gz
+actual original function,not_visible:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,not_visible:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,common_branch_type:object_sha256,source closed leaf,383f137dec5430efe7496089f7a8946c489ed9ef68c8370c35296674127a645e,value,per-function.jsonl.gz
+actual original function,common_branch_type:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,common_branch_type:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,amd_get_event_constraints_f15h:object_sha256,source closed leaf,f8a59ee2b7de1be39e5edfd68dd8f5d2293605ccde54bc557e8b187ab6df241c,value,per-function.jsonl.gz
+actual original function,amd_get_event_constraints_f15h:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,amd_get_event_constraints_f15h:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,amd_get_event_constraints_f17h:object_sha256,source closed leaf,48b945673640c5c6a39220d1799743f224a41d24b810fb0081ab0e668cf050f6,value,per-function.jsonl.gz
+actual original function,amd_get_event_constraints_f17h:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,amd_get_event_constraints_f17h:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,amd_put_event_constraints_f17h:object_sha256,source closed leaf,5f92f6ce4c0c17f3767eedf1e302791ee2b66c5558d05edf5fce2c2ba57475ad,value,per-function.jsonl.gz
+actual original function,amd_put_event_constraints_f17h:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,amd_put_event_constraints_f17h:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,amd_get_event_constraints_f19h:object_sha256,source closed leaf,81f5b349e268b1abdb5e44a265ccef6833d6cf87b1d28235db88732b6b4f1c8e,value,per-function.jsonl.gz
+actual original function,amd_get_event_constraints_f19h:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,amd_get_event_constraints_f19h:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,amd_pmu_brs_sched_task:object_sha256,source closed leaf,95d3e4c3caaccc2f385e86250a3b74d53700d32a75b44fdf45862aea2d6c86ff,value,per-function.jsonl.gz
+actual original function,amd_pmu_brs_sched_task:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,amd_pmu_brs_sched_task:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,amd_pmu_limit_period:object_sha256,source closed leaf,ae3aa102fb79fda2d422527315a29c666af763a166f5cf1e5911e1bd8755ca88,value,per-function.jsonl.gz
+actual original function,amd_pmu_limit_period:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,amd_pmu_limit_period:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,amd_brs_hw_config:object_sha256,source closed leaf,1797c9043c70ed2d90661c410ef6044a524dab38274860236c809ebaf8e9a978,value,per-function.jsonl.gz
+actual original function,amd_brs_hw_config:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,amd_brs_hw_config:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,amd_brs_reset:object_sha256,source closed leaf,76a2b92b8c58bf709063629f0e7369316b7819c9acac66c9c64c33c3b051bfd7,value,per-function.jsonl.gz
+actual original function,amd_brs_reset:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,amd_brs_reset:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,amd_pmu_brs_add:object_sha256,source closed leaf,16285625a9b7241b339b6c144b2b72598e313b4b210197602ad566dbf4c124bd,value,per-function.jsonl.gz
+actual original function,amd_pmu_brs_add:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,amd_pmu_brs_add:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,amd_pmu_brs_del:object_sha256,source closed leaf,b35f33d6b2e87b1b48de3696351e289f63fb291d3c80bf67c36f85284e3a0383,value,per-function.jsonl.gz
+actual original function,amd_pmu_brs_del:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,amd_pmu_brs_del:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,amd_branches_is_visible:object_sha256,source closed leaf,f1ac7a1b64ab72320c0349f2d575a9f08428b9ea9be7a5cedcb90f6ea2624f69,value,per-function.jsonl.gz
+actual original function,amd_branches_is_visible:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,amd_branches_is_visible:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,amd_pmu_addr_offset:object_sha256,source closed leaf,f5e012ca75ec9f006bc1e18afe2b0259a974645c5cbe00d3f0535af80d7f823d,value,per-function.jsonl.gz
+actual original function,amd_pmu_addr_offset:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,amd_pmu_addr_offset:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,amd_pmu_event_map:object_sha256,source closed leaf,ae4416b7071110fd6c77b88baa1d8be10c1caf43b8966571093e938542d823ef,value,per-function.jsonl.gz
+actual original function,amd_pmu_event_map:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,amd_pmu_event_map:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,cmask_show:object_sha256,source closed leaf,9c15873e11000a45fc98d638e873f5a59181b807df942e2ccba405ea1f93f43f,value,per-function.jsonl.gz
+actual original function,cmask_show:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,cmask_show:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,inv_show:object_sha256,source closed leaf,5782d36da1f0556f7c69740f7f16665d5c26a3c24427b4be63269011f8f62648,value,per-function.jsonl.gz
+actual original function,inv_show:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,inv_show:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,edge_show:object_sha256,source closed leaf,9d90e6f05752ba8f7cb01bfd91635305739c302a1cef082301e9a82fd0d63966,value,per-function.jsonl.gz
+actual original function,edge_show:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,edge_show:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,umask_show:object_sha256,source closed leaf,fdde5dd7fa37f2b69c243fa943b6da5e52e6d12d402bdea751299b79b45417ed,value,per-function.jsonl.gz
+actual original function,umask_show:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,umask_show:standalone,source closed leaf,True,value,per-function.jsonl.gz
+actual original function,event_show:object_sha256,source closed leaf,bd5ab161865024435e1e1d75a90e1f2a1f2398a0143fca78a4fc39031b64ae0d,value,per-function.jsonl.gz
+actual original function,event_show:stdout,source closed leaf,,value,per-function.jsonl.gz
+actual original function,event_show:standalone,source closed leaf,True,value,per-function.jsonl.gz
+full preparation integration,actual_symbol_tool_calls,integration-old,4,value,integration.json.gz
+full preparation integration,all_parent_objects_matched,integration-old,true,value,integration.json.gz
+full preparation integration,arm,integration-old,"""integration-old""",value,integration.json.gz
+full preparation integration,cache_operations,integration-old,"{""blob_decode_executed"": 8, ""preparation_result_reused"": 8}",value,integration.json.gz
+full preparation integration,compiler_reader_calls,integration-old,0,value,integration.json.gz
+full preparation integration,functions,integration-old,8,value,integration.json.gz
+full preparation integration,seconds,integration-old,1.8725705510005355,seconds,integration.json.gz
+complete loaded ELF,0,integration-old,df8f2b9ea315ebe51f15031b6ca9901f13c9eb2b412e78ba2a7a51f440d2804d,sha256,integration.json.gz
+complete loaded ELF,1,integration-old,fdb20547e72eacb7593e02d9f4b2eef8d75449bbd4eb28bc8044ff6e8c736bde,sha256,integration.json.gz
+complete loaded ELF,10,integration-old,d61fce12dadb4a063ffc9b46d2ddd45104ca688b53de2747d46dafa501e12e1f,sha256,integration.json.gz
+complete loaded ELF,12,integration-old,86acbb1c3de7f4ee4470c0592698a383534675d30371edfb13f0ec9ee9e54357,sha256,integration.json.gz
+complete loaded ELF,129,integration-old,ead41895185229e97da8c810424993fe6d613d283346ca2c70cc0840b5c75751,sha256,integration.json.gz
+complete loaded ELF,14,integration-old,c40a2c4609a860dc7882f07fa72dd8d71cbc9026205e9d88e7bfe2508a4470c9,sha256,integration.json.gz
+complete loaded ELF,15,integration-old,dce9f5bbdeccea49e61196c776b79c9dcbbec4f5c56938cfb6c1635a3b124229,sha256,integration.json.gz
+complete loaded ELF,2,integration-old,6047bf4a3a5b754e1fcc840cbd38532f9ff686022f053070da36257a09adbe49,sha256,integration.json.gz
+full preparation integration,actual_symbol_tool_calls,integration-warm,0,value,integration.json.gz
+full preparation integration,all_parent_objects_matched,integration-warm,true,value,integration.json.gz
+full preparation integration,arm,integration-warm,"""integration-warm""",value,integration.json.gz
+full preparation integration,cache_operations,integration-warm,"{""blob_decode_executed"": 8, ""leaf_symbols_reused"": 4, ""preparation_result_reused"": 8}",value,integration.json.gz
+full preparation integration,compiler_reader_calls,integration-warm,0,value,integration.json.gz
+full preparation integration,functions,integration-warm,8,value,integration.json.gz
+full preparation integration,seconds,integration-warm,1.80628751963377,seconds,integration.json.gz
+complete loaded ELF,0,integration-warm,df8f2b9ea315ebe51f15031b6ca9901f13c9eb2b412e78ba2a7a51f440d2804d,sha256,integration.json.gz
+complete loaded ELF,1,integration-warm,fdb20547e72eacb7593e02d9f4b2eef8d75449bbd4eb28bc8044ff6e8c736bde,sha256,integration.json.gz
+complete loaded ELF,10,integration-warm,d61fce12dadb4a063ffc9b46d2ddd45104ca688b53de2747d46dafa501e12e1f,sha256,integration.json.gz
+complete loaded ELF,12,integration-warm,86acbb1c3de7f4ee4470c0592698a383534675d30371edfb13f0ec9ee9e54357,sha256,integration.json.gz
+complete loaded ELF,129,integration-warm,ead41895185229e97da8c810424993fe6d613d283346ca2c70cc0840b5c75751,sha256,integration.json.gz
+complete loaded ELF,14,integration-warm,c40a2c4609a860dc7882f07fa72dd8d71cbc9026205e9d88e7bfe2508a4470c9,sha256,integration.json.gz
+complete loaded ELF,15,integration-warm,dce9f5bbdeccea49e61196c776b79c9dcbbec4f5c56938cfb6c1635a3b124229,sha256,integration.json.gz
+complete loaded ELF,2,integration-warm,6047bf4a3a5b754e1fcc840cbd38532f9ff686022f053070da36257a09adbe49,sha256,integration.json.gz
+independent raw audit,actual_objects,,128,value,audit.json.gz
+independent raw audit,elapsed_seconds,,0.17034745402634144,seconds,audit.json.gz
+independent raw audit,integration_arms_matched,,2,value,audit.json.gz
+independent raw audit,integration_objects_per_arm,,8,value,audit.json.gz
+independent raw audit,new_KVM_calls,,0,value,audit.json.gz
+independent raw audit,new_compiler_calls,,0,value,audit.json.gz
+independent raw audit,new_tool_calls,,0,value,audit.json.gz
+independent raw audit,query_arms_matched,,4,value,audit.json.gz
+independent raw audit,scope,,"""independent parent ELF, actual cached stdout/routing, all four query arms and both complete load-object arms; no tool/compiler/reader/KVM launches""",value,audit.json.gz
+independent raw audit,source_closed_leaves_with_undefined_globals,,"[""tick_nohz_user_enter_prepare"", ""vdso_fault"", ""perf_arch_instruction_pointer""]",value,audit.json.gz
+independent raw audit,symbol_queries_and_routing_matched,,128,value,audit.json.gz
+host suite,173 tests,after fixture context initialization,passed,diagnostic,tests.log.gz
