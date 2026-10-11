@@ -141,6 +141,55 @@ def main():
     run('native-after', [*opt, native, '-o', a.out / 'native-after.bc'])
     assert (a.out / 'native-before.bc').read_bytes() == (a.out / 'native-after.bc').read_bytes()
 
+    # Clang drops a zero-sized source record even on a public function. Its
+    # surviving physical arguments must all have exact whole source bindings.
+    empty = a.out / 'empty.bc'
+    run('empty-source', ['clang-18', '-target', 'bpf', '-DEMPTY_RECORD_CONTROL',
+        '-O2', '-g', '-emit-llvm', '-c', HERE / 'fixtures/scalar_arg_packets.c', '-o', empty])
+    run('empty-baseline', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+        empty, '-o', a.out / 'empty-before.o'], failure=True)
+    run('empty-lower', [*opt, empty, '-o', a.out / 'empty-fixed.bc'])
+    empty_ir = run('empty-ir', ['llvm-dis-18', a.out / 'empty-fixed.bc', '-o', '-'])
+    empty_prototype = next(line for line in empty_ir.splitlines()
+                           if line.startswith('define') and '@v_empty_arguments(' in line)
+    assert empty_prototype.count(',') == 4 and empty_prototype.count('ptr ') == 5
+    assert 'ebpfos.source.value-abi' in empty_prototype
+    assert 'name: "unused", scope:' in empty_ir  # Removed input is no longer a formal.
+    assert 'name: "empty_record"' in empty_ir  # Original source type stays reachable.
+    run('empty-codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+        a.out / 'empty-fixed.bc', '-o', a.out / 'empty.o'])
+    run('empty-repeat', [*opt, a.out / 'empty-fixed.bc', '-o', a.out / 'empty-twice.bc'])
+    repeated = run('empty-twice-ir', ['llvm-dis-18', a.out / 'empty-twice.bc', '-o', '-'])
+    assert empty_ir.splitlines()[1:] == repeated.splitlines()[1:]
+
+    flags = subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags',
+        '--system-libs', '--libs', 'core', 'irreader', 'bitwriter', 'analysis',
+        'transformutils', 'ipo'], text=True).split()
+    helper = a.out / 'parameter-debug'
+    run('empty-helper', ['clang++-18', *flags, '-O2',
+        HERE.parent / 'component_link/test-parameter-debug.cpp', '-o', helper])
+    for variant in ('missing', 'fragment', 'binding-conflict'):
+        source = a.out / ('empty-' + variant + '.bc')
+        run('empty-' + variant, [helper, '--input', empty, '--parameter=a',
+            '--change=' + variant, '--out', source])
+        run('empty-' + variant + '-lower', [*opt, source,
+            '-o', a.out / ('empty-' + variant + '-fixed.bc')])
+        run('empty-' + variant + '-refusal', ['llc-18', '-mtriple=bpf', '-mcpu=v3',
+            '-filetype=obj', a.out / ('empty-' + variant + '-fixed.bc'),
+            '-o', a.out / ('empty-' + variant + '.o')], failure=True)
+    run('empty-records', [helper, '--input', empty, '--records', '--project',
+        '--public-whole-values', '--out', a.out / 'empty-records.bc'])
+    run('empty-records-lower', [*opt, a.out / 'empty-records.bc', '-o', a.out / 'empty-records-fixed.bc'])
+    records_ir = run('empty-records-ir', ['llvm-dis-18', a.out / 'empty-records-fixed.bc', '-o', '-'])
+    assert records_ir.splitlines()[1:] == empty_ir.splitlines()[1:]
+
+    run('empty-native', ['clang-18', '-DEMPTY_RECORD_CONTROL', '-O2', '-g', '-emit-llvm',
+        '-c', HERE / 'fixtures/scalar_arg_packets.c', '-o', a.out / 'empty-native.bc'])
+    run('empty-native-before', ['opt-18', '-passes=verify', a.out / 'empty-native.bc',
+        '-o', a.out / 'empty-native-before.bc'])
+    run('empty-native-after', [*opt, a.out / 'empty-native.bc', '-o', a.out / 'empty-native-after.bc'])
+    assert (a.out / 'empty-native-before.bc').read_bytes() == (a.out / 'empty-native-after.bc').read_bytes()
+
     # A declaration's uniqued debug scope cannot be mutated like a definition.
     declaration = a.out / 'declaration.ll'
     declaration.write_text('''target triple = "bpf"
@@ -190,6 +239,7 @@ define i64 @root(i64 %x) {
         'late_pointers_retained_in_registers': True,
         'idempotent': True, 'unsupported_shapes_unchanged': True,
         'native_unchanged': True, 'declaration_debug_scope': True,
+        'public_empty_record': True, 'incomplete_public_bindings_refused': True,
         'typed_linker_refuses_tail_width_and_extension_mismatches': True,
         'sequential_and_nested_packets_fit_stock_stack': True,
         'stock_admission_claim': False}

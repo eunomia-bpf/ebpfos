@@ -196,7 +196,7 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
     component_link::PointerSourceDescriptions pointers(module);
     for (Function &f : module)
       if (!f.isIntrinsic() && eligible(f.getFunctionType()))
-        parameters += component_link::normalizePrivateParameters(f, &pointers);
+        parameters += component_link::normalizePrivateParameters(f, &pointers, true);
     unsigned addressValues = 0;
     while (unsigned count = ebpfos::lowerAddressValueArguments(module)) addressValues += count;
     SmallVector<Function *, 32> functions;

@@ -33,13 +33,17 @@ inline bool parameterTypeMatches(llvm::DIType *type, llvm::Type *valueType,
 // DAE and argument promotion change private callables without updating their
 // source prototypes. Retain whole-value source descriptions where available.
 // A promoted integer with no source parameter identity has its exact LLVM bit
-// type; it conveys no native enum identity or pointer authority.
+// type; it conveys no native enum identity or pointer authority. Public
+// callables may opt in only when every physical input has a whole source
+// binding; Clang can omit an empty record argument from their source ABI too.
 inline bool normalizePrivateParameters(llvm::Function &function,
-                                       PointerSourceDescriptions *pointers = nullptr) {
+                                       PointerSourceDescriptions *pointers = nullptr,
+                                       bool allowPublicWholeValues = false) {
   using namespace llvm;
   auto *scope = function.getSubprogram();
+  bool privateCallable = function.hasLocalLinkage() || (scope && scope->isLocalToUnit());
   if (!scope || !scope->getType() || function.isDeclaration() ||
-      (!function.hasLocalLinkage() && !scope->isLocalToUnit()) ||
+      (!privateCallable && !allowPublicWholeValues) ||
       function.isVarArg()) return false;
   auto signature = scope->getType()->getTypeArray();
   if (!signature.size()) return false;
@@ -102,6 +106,7 @@ inline bool normalizePrivateParameters(llvm::Function &function,
     auto *type = variable ? variable->getType() : nullptr;
     if (variable && !matches(type, argument.getType())) return false;
     if (!variable) {
+      if (!privateCallable) return false;
       auto *integer = dyn_cast<IntegerType>(argument.getType());
       if (integer && integer->getBitWidth() <= 64) promoted.push_back(argument.getArgNo());
       else if (pointers && (type = pointers->incoming(argument)))

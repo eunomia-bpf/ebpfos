@@ -32,6 +32,35 @@ __attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input
   p->argument[4] = v_array_read(slot);
   return 0;
 }
+#elif defined(EMPTY_RECORD_CONTROL)
+// Clang omits this source input from the public machine signature. Every
+// surviving input has a whole-value debug binding, including the C bool.
+struct empty_record {};
+static volatile u64 empty_cells[4];
+__attribute__((noinline)) void v_empty_configure(u64 a, u64 b, u64 c, u64 d) {
+  empty_cells[0] = a; empty_cells[1] = b;
+  empty_cells[2] = c; empty_cells[3] = d;
+}
+__attribute__((noinline)) u64 v_empty_arguments(const volatile u64 *a,
+    const volatile u64 *b, const volatile u64 *c, const volatile u64 *d,
+    u64 left, u64 right, struct empty_record unused, _Bool choose) {
+  if (!a || !b || !c || !d) return left ^ right;
+  u64 x = *a ^ (*b + left);
+  u64 y = *c + (*d ^ right);
+  return choose ? x + y : x ^ y;
+}
+__attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input *p) {
+  v_empty_configure(p->argument[0], p->argument[1], p->argument[2], p->argument[4]);
+  p->result = v_empty_arguments(&empty_cells[0], &empty_cells[1],
+      &empty_cells[2], &empty_cells[3], p->argument[0] ^ p->argument[2],
+      p->argument[1] + p->argument[4], (struct empty_record){}, p->argument[3] & 1);
+  p->argument[3] = v_empty_arguments(&empty_cells[3], &empty_cells[2],
+      &empty_cells[1], &empty_cells[0], p->argument[4], p->argument[2],
+      (struct empty_record){}, !(p->argument[3] & 1));
+  p->argument[4] = v_empty_arguments(0, 0, 0, 0, p->argument[0], p->argument[1],
+      (struct empty_record){}, 0);
+  return 0;
+}
 #elif defined(CODE_POINTER_CONTROL)
 typedef u64 word;
 typedef void (*code_pointer)(void);

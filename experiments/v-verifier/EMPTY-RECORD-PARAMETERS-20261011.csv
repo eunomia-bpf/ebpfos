@@ -1,0 +1,85 @@
+group,subject,arm,metric,value,evidence
+focused_compile,vma_modify_flags_uffd,baseline,stage,codegen,logs/baseline/12413/codegen.gz
+focused_compile,vma_modify_flags_uffd,baseline,slots,None,logs/baseline/12413/codegen.gz
+focused_compile,vma_modify_flags_uffd,baseline,diagnostic,"error: <unknown>:0:0: in function vma_modify_flags_uffd ptr (ptr, ptr, ptr, i64, i64, ptr, i1): stack arguments are not supported",logs/baseline/12413/codegen.gz
+focused_compile,init_header,baseline,stage,codegen,logs/baseline/14758/codegen.gz
+focused_compile,init_header,baseline,slots,None,logs/baseline/14758/codegen.gz
+focused_compile,init_header,baseline,diagnostic,"error: <unknown>:0:0: in function init_header void (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported",logs/baseline/14758/codegen.gz
+focused_compile,acpi_ds_init_buffer_field,baseline,stage,codegen,logs/baseline/16501/codegen.gz
+focused_compile,acpi_ds_init_buffer_field,baseline,slots,None,logs/baseline/16501/codegen.gz
+focused_compile,acpi_ds_init_buffer_field,baseline,diagnostic,"error: <unknown>:0:0: in function acpi_ds_init_buffer_field i32 (i16, ptr, ptr, ptr, ptr, ptr): stack arguments are not supported",logs/baseline/16501/codegen.gz
+focused_compile,vma_modify_flags_uffd,candidate,stage,compiled,logs/candidate/12413/codegen.gz
+focused_compile,vma_modify_flags_uffd,candidate,slots,47,logs/candidate/12413/codegen.gz
+focused_compile,vma_modify_flags_uffd,candidate,diagnostic,,logs/candidate/12413/codegen.gz
+focused_compile,init_header,candidate,stage,codegen,logs/candidate/14758/codegen.gz
+focused_compile,init_header,candidate,slots,None,logs/candidate/14758/codegen.gz
+focused_compile,init_header,candidate,diagnostic,"error: <unknown>:0:0: in function init_header void (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported",logs/candidate/14758/codegen.gz
+focused_compile,acpi_ds_init_buffer_field,candidate,stage,codegen,logs/candidate/16501/codegen.gz
+focused_compile,acpi_ds_init_buffer_field,candidate,slots,None,logs/candidate/16501/codegen.gz
+focused_compile,acpi_ds_init_buffer_field,candidate,diagnostic,"error: <unknown>:0:0: in function acpi_ds_init_buffer_field i32 (i16, ptr, ptr, ptr, ptr, ptr): stack arguments are not supported",logs/candidate/16501/codegen.gz
+source_projection,v_empty_arguments,baseline/prepared,actual_arguments,7,preparation/checks.json
+source_projection,v_empty_arguments,baseline/prepared,debug_arguments,8,preparation/checks.json
+source_projection,v_empty_arguments,baseline/extracted,actual_arguments,7,preparation/checks.json
+source_projection,v_empty_arguments,baseline/extracted,debug_arguments,8,preparation/checks.json
+source_projection,v_empty_arguments,baseline/packed-1,arguments,7,preparation/checks.json
+source_projection,v_empty_arguments,baseline/packed-2,arguments,5,preparation/checks.json
+source_projection,v_empty_arguments,candidate/prepared,actual_arguments,7,preparation/checks.json
+source_projection,v_empty_arguments,candidate/prepared,debug_arguments,7,preparation/checks.json
+source_projection,v_empty_arguments,candidate/extracted,actual_arguments,7,preparation/checks.json
+source_projection,v_empty_arguments,candidate/extracted,debug_arguments,7,preparation/checks.json
+source_projection,v_empty_arguments,candidate/packed-1,arguments,5,preparation/checks.json
+source_projection,v_empty_arguments,candidate/packed-2,arguments,5,preparation/checks.json
+host_control,argument ABI,candidate,mixed_width_tail,True,host-final/summary.json
+host_control,argument ABI,candidate,nullable_packet_guard,True,host-final/summary.json
+host_control,argument ABI,candidate,late_pointers_retained_in_registers,True,host-final/summary.json
+host_control,argument ABI,candidate,idempotent,True,host-final/summary.json
+host_control,argument ABI,candidate,unsupported_shapes_unchanged,True,host-final/summary.json
+host_control,argument ABI,candidate,native_unchanged,True,host-final/summary.json
+host_control,argument ABI,candidate,declaration_debug_scope,True,host-final/summary.json
+host_control,argument ABI,candidate,public_empty_record,True,host-final/summary.json
+host_control,argument ABI,candidate,incomplete_public_bindings_refused,True,host-final/summary.json
+host_control,argument ABI,candidate,typed_linker_refuses_tail_width_and_extension_mismatches,True,host-final/summary.json
+host_control,argument ABI,candidate,sequential_and_nested_packets_fit_stock_stack,True,host-final/summary.json
+host_control,argument ABI,candidate,stock_admission_claim,False,host-final/summary.json
+host_control,argument ABI,candidate,commands,52,host-final/commands.json
+differential,v_empty_arguments,native/BPF,paired_cases,8192,differential-verified/comparison.json
+differential,v_empty_arguments,native/BPF,differences,0,differential-verified/comparison.json
+differential,v_empty_arguments,native/BPF,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,differential-verified/comparison.json
+differential,v_empty_arguments,native/BPF,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential-verified/comparison.json
+differential,v_empty_arguments,native/BPF,plugin_sha256,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf,differential-verified/comparison.json
+differential,v_empty_arguments,native/BPF,distinct_results,260,differential-verified/comparison.json
+stock_global,v_empty_arguments,candidate,named_global_verified,True,differential-verified/stock-verifier.log
+stock_global,generic object,candidate,processed_instructions,115,differential-verified/stock-verifier.log
+stock_global,generic object,candidate,emitted_slots,103,differential-verified/bpf-kvm.log
+WK222602,vma_modify,published,compiled,True,results/wk-20261010T222602Z/per-function.jsonl.gz
+WK222602,vma_modify,published,own_body_admitted,False,results/wk-20261010T222602Z/per-function.jsonl.gz
+WK222602,vma_modify,published,own_body_verdict,not_checked,results/wk-20261010T222602Z/per-function.jsonl.gz
+WK222602,vma_modify,published,compiler_message,,results/wk-20261010T222602Z/per-function.jsonl.gz
+WK222602,vma_modify,published,load_verifier_message,libbpf: failed to find BTF for extern 'can_vma_merge_left' [29] section: -2,results/wk-20261010T222602Z/per-function.jsonl.gz
+WK222602,vma_modify,published,input_ir_hash,df6b42c16dfd2311af4d6681b6acbcfacb9713f5a25b3843e45fddae2a4716a9,results/wk-20261010T222602Z/per-function.jsonl.gz
+WK222602,vma_modify_flags_uffd,published,compiled,False,results/wk-20261010T222602Z/per-function.jsonl.gz
+WK222602,vma_modify_flags_uffd,published,own_body_admitted,False,results/wk-20261010T222602Z/per-function.jsonl.gz
+WK222602,vma_modify_flags_uffd,published,own_body_verdict,not_compiled,results/wk-20261010T222602Z/per-function.jsonl.gz
+WK222602,vma_modify_flags_uffd,published,compiler_message,"error: <unknown>:0:0: in function vma_modify_flags_uffd ptr (ptr, ptr, ptr, i64, i64, ptr, i1): stack arguments are not supported",results/wk-20261010T222602Z/per-function.jsonl.gz
+WK222602,vma_modify_flags_uffd,published,load_verifier_message,None,results/wk-20261010T222602Z/per-function.jsonl.gz
+WK222602,vma_modify_flags_uffd,published,input_ir_hash,522c20b4286ec214b2d6e2c1fc49eef26cfaa0c22f098ebeb8221c7c312f50d0,results/wk-20261010T222602Z/per-function.jsonl.gz
+WK222602,init_header,published,compiled,False,results/wk-20261010T222602Z/per-function.jsonl.gz
+WK222602,init_header,published,own_body_admitted,False,results/wk-20261010T222602Z/per-function.jsonl.gz
+WK222602,init_header,published,own_body_verdict,not_compiled,results/wk-20261010T222602Z/per-function.jsonl.gz
+WK222602,init_header,published,compiler_message,"error: <unknown>:0:0: in function init_header void (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported",results/wk-20261010T222602Z/per-function.jsonl.gz
+WK222602,init_header,published,load_verifier_message,None,results/wk-20261010T222602Z/per-function.jsonl.gz
+WK222602,init_header,published,input_ir_hash,ce0da889ffdcfefc255befcdd3c9f448f43adc6a576ce9daa6ce81d141018a15,results/wk-20261010T222602Z/per-function.jsonl.gz
+WK222602,acpi_ds_init_buffer_field,published,compiled,False,results/wk-20261010T222602Z/per-function.jsonl.gz
+WK222602,acpi_ds_init_buffer_field,published,own_body_admitted,False,results/wk-20261010T222602Z/per-function.jsonl.gz
+WK222602,acpi_ds_init_buffer_field,published,own_body_verdict,not_compiled,results/wk-20261010T222602Z/per-function.jsonl.gz
+WK222602,acpi_ds_init_buffer_field,published,compiler_message,"error: <unknown>:0:0: in function acpi_ds_init_buffer_field i32 (i16, ptr, ptr, ptr, ptr, ptr): stack arguments are not supported",results/wk-20261010T222602Z/per-function.jsonl.gz
+WK222602,acpi_ds_init_buffer_field,published,load_verifier_message,None,results/wk-20261010T222602Z/per-function.jsonl.gz
+WK222602,acpi_ds_init_buffer_field,published,input_ir_hash,01b54ee6fcb89878c3c650ec1aa9a0ea7fb945e62fbf4f4b5a088680b528f5fc,results/wk-20261010T222602Z/per-function.jsonl.gz
+compiler_identity,arg-packets.so,baseline,sha256,81210ca7dc27f5e5c43074db76f16a74405413cea0f98e052720e4cdef1351a2,baseline/arg-packets.so
+compiler_identity,units,baseline,sha256,acdd84f688a6b35f63b97e9a45d3d364c84db541d73d2cefe39bb9b7b7572bf5,baseline/units
+compiler_identity,arg-packets.so,candidate,sha256,db840caab4ce182c07a36faac7b2bb839a392405578da9816187875151754231,candidate/arg-packets.so
+compiler_identity,units,candidate,sha256,6b8bede74767cefa69fd1ad66ce5b12f59d2fd61cd84e671eaa05bc71d2ad610,candidate/units
+input_identity,12413,selected,sha256,522c20b4286ec214b2d6e2c1fc49eef26cfaa0c22f098ebeb8221c7c312f50d0,selected/12413.bc
+input_identity,14758,selected,sha256,ce0da889ffdcfefc255befcdd3c9f448f43adc6a576ce9daa6ce81d141018a15,selected/14758.bc
+input_identity,16501,selected,sha256,01b54ee6fcb89878c3c650ec1aa9a0ea7fb945e62fbf4f4b5a088680b528f5fc,selected/16501.bc
+stock_global,v_empty_arguments,candidate,body_slots,27,differential-verified/program.o

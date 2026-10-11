@@ -11,9 +11,10 @@
 #include "llvm/Support/FormatVariadic.h"
 using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required), Reference("reference", cl::init("")),
-    Output("out", cl::init("")), Change("change", cl::init(""));
+    Output("out", cl::init("")), Change("change", cl::init("")),
+    Parameter("parameter", cl::init("ebpfos_result"));
 static cl::opt<bool> Records("records", cl::init(false)), Finalize("finalize", cl::init(false)),
-    Project("project", cl::init(false));
+    Project("project", cl::init(false)), PublicWholeValues("public-whole-values", cl::init(false));
 int main(int argc, char **argv) {
   cl::ParseCommandLineOptions(argc, argv);
   LLVMContext context;
@@ -34,7 +35,7 @@ int main(int argc, char **argv) {
     for (Function &function : *module)
       for (Instruction &instruction : instructions(function))
         if (auto *value = dyn_cast<DbgValueInst>(&instruction))
-          if (value->getVariable()->getName() == "ebpfos_result") values.push_back(value);
+          if (value->getVariable()->getName() == Parameter) values.push_back(value);
     for (auto *value : values) {
       if (Change == "missing") value->eraseFromParent();
       else if (Change == "fragment")
@@ -49,6 +50,13 @@ int main(int argc, char **argv) {
         debug.insertDbgValueIntrinsic(value->getValue(), variable, debug.createExpression(),
             DILocation::get(context, 0, 0, scope), value);
         debug.finalize();
+      } else if (Change == "binding-conflict") {
+        auto *function = value->getFunction();
+        if (function->arg_size() < 2) return 2;
+        DIBuilder debug(*module, true);
+        debug.insertDbgValueIntrinsic(function->getArg(1), value->getVariable(),
+            debug.createExpression(), value->getDebugLoc(), value);
+        debug.finalize();
       } else return 2;
       ++changed;
     }
@@ -58,7 +66,7 @@ int main(int argc, char **argv) {
   if (Project) {
     component_link::PointerSourceDescriptions pointers(*module);
     for (Function &function : *module)
-      component_link::normalizePrivateParameters(function, &pointers);
+      component_link::normalizePrivateParameters(function, &pointers, PublicWholeValues);
   }
   if (Finalize) component_link::finalizeSubprograms(*module);
   if (Records) module->convertFromNewDbgValues();

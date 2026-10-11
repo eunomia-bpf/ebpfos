@@ -196,7 +196,8 @@ int main(int argc, char **argv) {
       cu->replaceGlobalVariables(nullptr); cu->replaceImportedEntities(nullptr);
       cu->replaceMacros(nullptr);
     }
-  // LTO can promote or remove private inputs. Describe that actual value ABI
+  // LTO can promote or remove private inputs, and Clang omits empty source
+  // records even on public functions. Describe that actual value ABI
   // while private linkage and complete parameter identities still exist:
   // per-function extraction exports roots and removes the private debug flag.
   // This changes debug descriptions only, not executable values or contracts.
@@ -209,7 +210,7 @@ int main(int argc, char **argv) {
     for (Function &function : *source)
       if (!function.isIntrinsic()) {
         fragments += component_link::normalizeFragmentParameters(function);
-        projections += component_link::normalizePrivateParameters(function, &pointers);
+        projections += component_link::normalizePrivateParameters(function, &pointers, true);
       }
     errs() << "FRAGMENT_PARAMETER_PROJECTIONS functions=" << fragments << '\n';
     errs() << "PRIVATE_PARAMETER_PROJECTIONS functions=" << projections << '\n';

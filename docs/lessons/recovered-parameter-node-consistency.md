@@ -28,3 +28,29 @@ After signature recovery, inspect every retained argument variable and debug use
 
 
 The earlier [parameter-debug archive](../history/data/lk-parameter-debug-20261005.tar.gz.md) retains stale private formals after dead-argument elimination and return packing. Actual optimized helpers have one result-storage pointer while old debug/BTF retains the removed value argument and an unnamed result; the wide-frame failure additionally gives the removed `next` and generated `ebpfos_result` the same formal index. Projection uses whole-value debug uses of actual SSA arguments before packing and during late finalization, retaining source types and refusing missing, fragment, conflicting and public controls. Named LLVM/BTF extracts separate actual arguments from debug formals, and unchanged executable/non-debug instructions remain host checks. Optional BTF fallback still loads ordinary programs before its inventory fails; corrected metadata enables accurate callable inventory, not a measured admission gain.
+
+## Public empty-record arguments, 2026-10-11
+
+Clang also omits a zero-sized record argument on a public function. In the
+canonical `vma_modify_flags_uffd`, the source/debug signature has eight inputs
+but LLVM has seven: four pointers, two u64 values and a bool. Restricting all
+projection to private functions leaves this valid scalar-packet shape blocked.
+The [repair and CSVs](../../experiments/v-verifier/EMPTY-RECORD-PARAMETERS-20261011.md)
+allow an explicit public projection only when every surviving physical input
+has a matching whole-value source binding. Missing, fragment and conflicting
+bindings still refuse; private fallback stays unchanged. The removed source
+variable becomes a local description and the original logical signature stays
+attached for linking.
+
+Order matters: the first late-only check still rejects after the BTF pass
+describes a pointer result as a scalar register ABI. Projection during
+preparation, before that independent result lowering and before extraction,
+compiles the actual Linux body to 47 instruction slots. Generic extracted
+definitions and callers both pack to five inputs; 8,192 separate native/BPF
+KVM pairs match all six words. WK admission remains pending, with an unresolved
+callee import already recorded. Raw failed/final checks:
+`results/v-abi-shapes-20261011.tar.gz`. A first conflicting-variable control
+was itself invalid LLVM debug information; the final refusal control instead
+binds one source variable to two real SSA arguments. Inspect physical inputs,
+source variables, result lowering and extracted references together; linkage
+alone does not determine whether an argument was omitted.
