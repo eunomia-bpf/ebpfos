@@ -210,6 +210,24 @@ and `attempt-notes.json.gz` remain in `results/u-atomic-retry-20261011/`.
 A failed build must prevent dependent execution; an existing output file is
 not evidence that the intended source compiled.
 
+## Narrow-exchange binding include recurrence, 2026-10-11
+
+P's narrow-exchange binding plugin initially omitted the pinned libbpf include
+paths and failed on `bpf/btf.h`. The checked build stopped before generation
+or KVM; adding the same `kernel/tools/lib` and `kernel/tools/include` paths
+used by WK built the frozen plugin. [Analysis/CSV](../../experiments/p-asm-files/narrow-exchange-contract-20261011.md)
+cites `results/p-narrow-exchange-contract-20261011/`: the initial and corrected
+`compiler-build-1*.log` and exact command files. This repeats the existing
+include-path trap and is a host build repair, separately from guest results.
+
+During the same check, WK retired its completed per-unit `rows/` before P's
+final reload. The initial failed lookup ran no lowering or guest. P reused
+the two already retained input bitcodes and their SHA256/name records, checked
+against the earlier capture; frozen stages and compiler binaries were unchanged.
+Raw `scoped-final.log` and `scoped-final-recovered.log` retain the failure and
+completed two-body check. This repeats the deleted-run-dependency problem;
+the full WK inventory and compact compile flags remain separate graph inputs.
+
 ## GS arithmetic build/helper recurrence, 2026-10-11
 
 The [GS arithmetic control/CSVs](../../experiments/u-imports/percpu-arithmetic-20261011.md)

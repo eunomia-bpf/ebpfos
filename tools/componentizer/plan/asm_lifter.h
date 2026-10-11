@@ -1403,7 +1403,7 @@ static bool liftXchg(CallBase *call, InlineAsm *assembly,
   if (memoryClobber) builder.CreateCall(barrier);
   Value *old;
   if (narrow) {
-    // U supplies u32(u8*/u16*,u32): one implicitly locked XCHG, old value
+    // The descriptor supplies u32(u8*/u16*,u32): one implicitly locked XCHG, old value
     // zero-extended, no flag or DF change. No contract means no emission.
     Value *word = koperation_data::emitKoperation(builder, descriptor,
         descriptor, {memory, builder.CreateZExt(replacement, builder.getInt32Ty())},

@@ -577,6 +577,41 @@ inline void emitBits(StringRef directory) {
 inline std::string macro(StringRef name, StringRef semantic, ArrayRef<uint8_t> bytes, bool prefix=false) {
   return "/* "+semantic.str()+" */\n#define EBPFOS_KOP_"+name.str()+"_SEMANTIC_SHA256 { "+cBytes(digest(semantic))+" }\n#define EBPFOS_KOP_"+name.str()+ (prefix ? "_NATIVE_PREFIX" : "_NATIVE_BYTES")+" { "+cBytes(bytes)+" }\n";
 }
+inline void emitNarrowExchanges(StringRef directory) {
+  std::string text = banner();
+  json::Array manifest;
+  for (unsigned bits : {8U, 16U}) {
+    std::string width = std::to_string(bits);
+    auto instructions = encode(bits == 8
+        ? "movl %esi, %eax\nxchgb %al, (%rdi)\nmovzbl %al, %eax"
+        : "movl %esi, %eax\nxchgw %ax, (%rdi)\nmovzwl %ax, %eax");
+    if (instructions.size() != 3 ||
+        instructions[0].opcode != "MOV32rr" ||
+        instructions[1].opcode != "XCHG" + width + "rm" ||
+        instructions[2].opcode != "MOVZX32rr" + width)
+      report_fatal_error("narrow exchange MC recipe changed");
+    SmallVector<uint8_t> native;
+    json::Array encoded;
+    for (const auto &instruction : instructions) {
+      native.append(instruction.bytes.begin(), instruction.bytes.end());
+      encoded.push_back(json::Object{{"opcode", instruction.opcode},
+                                    {"encoding", hex(instruction.bytes)}});
+    }
+    if (native.size() > 16)
+      report_fatal_error("narrow exchange native exceeds descriptor");
+    std::string semantic = "kop-locked-xchg" + width +
+        "-v1:seqcst:old=atomic_exchange_u" + width +
+        "(ptr,trunc(value));return=zext_u32(old);preserve-r1-r5;preserve-flags-df";
+    text += macro("LOCKED_XCHG" + width, semantic, native);
+    manifest.push_back(json::Object{{"width", bits}, {"native", hex(native)},
+        {"instructions", std::move(encoded)}, {"semantic", semantic},
+        {"semantic_sha256", hex(digest(semantic))},
+        {"signature", "u32(u" + width + "*,u32)"}});
+  }
+  write(directory, "koperation_locked_xchg.generated.h", text);
+  write(directory, "locked-xchg-manifest.json",
+        formatv("{0:2}\n", json::Value(std::move(manifest))).str());
+}
 inline void emitSimple(StringRef directory) {
   for (unsigned bits : {32u, 64u}) {
     std::string width = std::to_string(bits), family = "local_add" + width;
@@ -723,6 +758,7 @@ inline void emitAll(StringRef directory) {
   emitFaultRepData(directory);
   emitFaultStoreData(directory);
   emitBits(directory); emitSimple(directory); emitPointerTags(directory);
+  emitNarrowExchanges(directory);
   emitBtfBindings(directory);
 }
 } // namespace koperation_data

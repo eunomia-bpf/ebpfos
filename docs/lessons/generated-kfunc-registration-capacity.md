@@ -21,3 +21,22 @@ The historical route shared typed accessors and kept failed complete selections 
 ## Notice it early
 
 Count every registered set at the actual hook before building a large generated cohort. Preserve registration errors separately from verifier failures. Exercise the full candidate set and report its unsuccessful selection even if a smaller admitted subset produces matching output.
+
+## Instruction-descriptor registration recurrence, 2026-10-11
+
+The first narrow-exchange image compiled both descriptors but its family load
+reported `kfunc btf_id 28094 is not registered as a KOperation` before checking
+any instruction. A level-8 `initcall_debug` KVM boot records
+`locked_xchg_init` returning `-7` (`E2BIG`); existing `locked_bits_init` also
+returns `-7`. This establishes a per-hook registration-capacity failure,
+without identifying which count check returned it. These are single-instruction
+descriptors, not the retired native function adapters above.
+
+The new pair now registers once in the common hook, with an ID-scoped filter
+allowing exactly the original syscall and non-sleeping component raw-entry
+contexts. Unrelated IDs pass through the filter; no table or verifier limit
+changes. The final family admits and executes 1,024 matching native/eBPF cases;
+short buffers and unmarked raw entries reject. The existing locked-bit
+registration failure remains U's separate issue. [Analysis and CSVs](../../experiments/p-asm-files/narrow-exchange-contract-20261011.md)
+cite `results/p-narrow-exchange-contract-20261011/`: the failed family,
+`registration-debug-level8.log`, rebuilt image and final family triplets.

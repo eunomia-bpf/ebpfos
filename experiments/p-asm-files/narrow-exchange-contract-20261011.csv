@@ -1,0 +1,36 @@
+kind,subject,arm,value,verdict,evidence
+host,narrow XCHG methods,candidate,3,pass,host-narrow-xchg.log
+host,MC refusal methods,candidate,9,pass,host-mc-refusal.log
+host,existing narrow-word methods,candidate,7,pass,host-existing-words.log
+original,queued_spin_lock_slowpath,baseline,0,error: unlowered x86 assembly: opcode=XCHG16rm; KOperation binding missing: locked_xchg16 in queued_spin_lock_slowpath at line 2153769845,scoped-baseline/rows.json
+input,queued_spin_lock_slowpath,baseline,da048c7d59c3d24391bf26d1e480dc7051600d8a31b95bff157f70d7e0cd57d7,sha256,scoped-baseline/rows.json
+original,resilient_queued_spin_lock_slowpath,baseline,0,error: unlowered x86 assembly: opcode=XCHG16rm; KOperation binding missing: locked_xchg16 in resilient_queued_spin_lock_slowpath at line 2157077682,scoped-baseline/rows.json
+input,resilient_queued_spin_lock_slowpath,baseline,e2c5d69375ac0f3868941219a5a2edbc818ec7c6182368aa25d479aa66f22311,sha256,scoped-baseline/rows.json
+original,queued_spin_lock_slowpath,candidate,1,compiled,scoped-candidate/rows.json
+input,queued_spin_lock_slowpath,candidate,da048c7d59c3d24391bf26d1e480dc7051600d8a31b95bff157f70d7e0cd57d7,sha256,scoped-candidate/rows.json
+original instructions,queued_spin_lock_slowpath,candidate,157,codegen,scoped-candidate/rows.json
+original admission,queued_spin_lock_slowpath,candidate,0,libbpf: failed to find BTF for extern '__do_trace_contention_end.5501': -2,scoped-candidate/rows.json
+stock check attempted,queued_spin_lock_slowpath,candidate,False,not checked,scoped-candidate/rows.json
+original,resilient_queued_spin_lock_slowpath,candidate,1,compiled,scoped-candidate/rows.json
+input,resilient_queued_spin_lock_slowpath,candidate,e2c5d69375ac0f3868941219a5a2edbc818ec7c6182368aa25d479aa66f22311,sha256,scoped-candidate/rows.json
+original instructions,resilient_queued_spin_lock_slowpath,candidate,283,codegen,scoped-candidate/rows.json
+original admission,resilient_queued_spin_lock_slowpath,candidate,0,libbpf: failed to find BTF for extern 'check_deadlock_AA' [26] section: -2,scoped-candidate/rows.json
+stock check attempted,resilient_queued_spin_lock_slowpath,candidate,False,not checked,scoped-candidate/rows.json
+family,native/eBPF pairs,final,1024,0 differences,family/summary.json
+family,JIT bytes,final,1645,admitted,family/bpf-execution.log
+family,subprograms,final,7,admitted,family/bpf-execution.log
+family,processed instructions,final,528,admitted,family/bpf-verifier.log
+safety control,short-span,final,1,rejected; never executed,family/admission-short-span-verifier.log
+safety control,unmarked-raw,final,1,rejected; never executed,family/admission-unmarked-raw-verifier.log
+registration,locked_xchg_init,initial,-7,E2BIG,registration-debug-level8.log
+registration,locked_bits_init,initial,-7,E2BIG,registration-debug-level8.log
+identity,image,final,39e3f2084fc35d955fd736966551bc1140cac3c4e5342fb7e2d8d077db142b15,sha256,.build/p-narrow-exchange-contract-20261011/image/arch/x86/boot/bzImage
+identity,descriptor BTF,final,0a7b908c947e588953857e2d0a71a4b64c18e51bd47d30947b79edae05ccb0cf,sha256,.build/p-narrow-exchange-contract-20261011/image/vmlinux
+identity,config,final,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,sha256,.build/p-narrow-exchange-contract-20261011/image/.config
+identity,assembly plugin,final,c766e90e8a617029205e365830af330a69b7e8e708ac27a81f35833de81d2a19,sha256,.build/p-narrow-exchange-contract-20261011/assembly.so
+identity,binding plugin,final,3fcca75521b2f18f79340ea94cd86207bef3a3d9b770a7d8ca32c31c69cf5b33,sha256,.build/p-narrow-exchange-contract-20261011/kop-bindings.so
+artifact,source-head.json,run,retained,host diagnostic,source-head.json
+artifact,scoped-inputs.json,run,retained,host diagnostic,scoped-inputs.json
+artifact,config-comparison.json,run,retained,host diagnostic,config-comparison.json
+artifact,kernel-build-seconds.json,run,retained,host diagnostic,kernel-build-seconds.json
+artifact,registration-rebuild-seconds.json,run,retained,host diagnostic,registration-rebuild-seconds.json

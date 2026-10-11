@@ -1,5 +1,9 @@
 # Assembly batch
 
+Current step: [narrow exchange contracts and CSVs](narrow-exchange-contract-20261011.md).
+The two core spin-lock slowpaths now compile; unresolved callees keep both
+unadmitted. All 1,024 native/eBPF KVM family pairs match; two safety controls reject.
+
 [Narrow-XCHG binding CSV](narrow-xchg-binding-20261011.csv) cites
 `results/p-narrow-xchg-20261011/` (compressed as
 `results/p-narrow-xchg-20261011.tar.gz`). LLVM 18.1.3 host controls only;
