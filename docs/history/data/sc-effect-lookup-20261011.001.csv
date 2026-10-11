@@ -1,0 +1,46 @@
+member,line_in_preview,record,key,value
+sc-effect-lookup-20261011/start.json,0,json,head,ef7bbefe21d38d549db03d4dac817402e75b7889
+sc-effect-lookup-20261011/start.json,0,json,status," M docs/related-work/new-capabilities.md
+ M experiments/m2-busybox-set/joined.md
+ M experiments/m2-busybox-set/report-round.py
+ M experiments/m2-busybox-set/rerun.py
+ M experiments/p-inline-asm/run-family.py
+ M experiments/p-planner/entry-table-output.md
+ m kernel
+ M tests/typed-kernel-memory/prepare.cpp
+ M tools/componentizer/btf_type_pass.cpp
+ M tools/componentizer/idioms/koperation_bindings.cpp
+ M tools/componentizer/idioms/percpu_effects.h
+ M tools/componentizer/idioms/percpu_local_bits.h
+ M tools/componentizer/idioms/percpu_local_effects.h
+ M tools/componentizer/idioms/percpu_sources.h
+ M tools/componentizer/plan/README.md
+ M tools/componentizer/plan/asm_function_lifter.h
+ M tools/componentizer/plan/asm_inline_lifter.h
+ M tools/componentizer/plan/asm_lifter.h
+ M tools/componentizer/plan/koperation_data.h
+ M tools/componentizer/plan/table_output_slots.cpp
+ M tools/componentizer/plan/test_asm_irq_regions.py
+?? experiments/p-inline-asm/cache_control_driver.c
+?? experiments/u-imports/BUSYBOX-MOV32.md
+?? tests/arena-pointer-storage/probe_cast_from_mapvalue.c
+?? tests/arena-pointer-storage/probe_mapvalue.c
+?? tests/arena-pointer-storage/probe_nested_cast.c
+?? tests/arena-pointer-storage/probe_offset.c
+?? tests/arena-pointer-storage/probe_percpu_offset.c
+?? tests/typed-kernel-memory/percpu.cpp
+?? tools/componentizer/btf_object_layout.h
+?? tools/componentizer/idioms/percpu_symbol_types.h
+?? tools/componentizer/idioms/test_percpu_symbols.py
+"
+sc-effect-lookup-20261011/start.json,0,json,input_IR,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+sc-effect-lookup-20261011/start.json,0,json,input_BTF,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-effect-lookup-20261011/start.json,0,json,execution,host compiler diagnostics only
+sc-effect-lookup-20261011:artifact-counts,0,json,regular_files,631
+sc-effect-lookup-20261011:artifact-counts,0,json,member_bytes,5728723
+sc-effect-lookup-20261011:artifact-counts,0,json,extensions..json,1
+sc-effect-lookup-20261011:artifact-counts,0,json,extensions..cpp,130
+sc-effect-lookup-20261011:artifact-counts,0,json,extensions..log,3
+sc-effect-lookup-20261011:artifact-counts,0,json,extensions..py,259
+sc-effect-lookup-20261011:artifact-counts,0,json,extensions..h,151
+sc-effect-lookup-20261011:artifact-counts,0,json,extensions..c,87
