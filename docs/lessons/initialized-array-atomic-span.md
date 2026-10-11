@@ -27,3 +27,19 @@ Inspect actual LLVM aggregate types and DataLayout offsets for unions. Test arra
 ## Related lessons
 
 [Machine flags and atomicity](machine-flags-and-atomicity.md), [source load alignment](source-load-width-and-alignment.md), [padding-control DataLayout](padding-control-target-layout.md), [typed memory model](typed-memory-model.md).
+
+## Whole-aggregate storage recurrence, 2026-10-11
+
+The same `{i64, [88 x i8]}` capability union inside canonical `cpu_info`
+passed complete source debug layout matching but failed whole-object
+`matchesStorage`: the union rule required one full-sized alternative. The
+[focused storage rule and CSV](../../experiments/u-imports/percpu-union-storage-20261011.md)
+retain its exact 336-byte object/96-byte union, a real alternative at offset
+zero and one contiguous byte tail. Every native alternative must recursively
+be scalar storage; pointer-bearing padded alternatives still refuse. Two
+scalar layouts and seven refusals pass; an existing exact pointer array stays
+valid. This matcher describes storage, not pointer/nullability authority.
+The canonical APIC body newly compiles but its KVM open stops at the missing
+clock-event callee. The unchanged GS read family matches 3,072 separate-native
+records; it does not execute the canonical union/APIC body. WK admission remains
+pending. Raw: `results/u-percpu-union-storage-20261011/`.

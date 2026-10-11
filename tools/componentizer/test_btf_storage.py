@@ -40,6 +40,17 @@ struct child *load_negative(void) { return *(struct child **)((char *)source_rec
 struct child *load_component(void) { return component_records[1].p; }
 #endif
 '''
+UNION_SOURCE=r'''
+struct child { unsigned long value; struct child *next; };
+union padded_scalar { unsigned long alignment; unsigned char bytes[32]; };
+union padded_record { struct { unsigned long word; } alignment; unsigned char bytes[32]; };
+union padded_pointer { struct child *alignment; unsigned char bytes[32]; };
+union hidden_pointer { unsigned long alignment; struct child *pointers[4]; };
+union padded_scalar scalar_union;
+union padded_record record_union;
+union padded_pointer pointer_union;
+union hidden_pointer hidden_pointer_union;
+'''
 def main():
  p=argparse.ArgumentParser();p.add_argument('--plugin',type=Path,required=True);a=p.parse_args()
  with tempfile.TemporaryDirectory(prefix='btf-source-storage-') as tmp:
@@ -48,6 +59,10 @@ def main():
   flags=run('llvm-config','--cxxflags','--ldflags','--system-libs','--libs','core','passes','irreader','bitwriter').stdout.split();lib=ROOT/'.build/libbpf-syscall-probe/build'
   run('clang++','-O1',ROOT/'tools/componentizer/test_btf_storage.cpp','-I',ROOT/'kernel/tools/lib','-L',lib,'-lbpf','-Wl,-rpath,'+str(lib),'-o',w/'inspect',*flags)
   run(w/'inspect','--duplicate',w/'image.o',w/'ambiguous.btf')
+  (w/'union-fixture.c').write_text(UNION_SOURCE)
+  run('clang','-O1','-g','-target','bpf','-c',w/'union-fixture.c','-o',w/'union-image.o')
+  run('clang','-O1','-g','-target','bpf','-emit-llvm','-c',w/'union-fixture.c','-o',w/'union-source.bc')
+  print(run(w/'inspect','--padded-unions',w/'union-source.bc',w/'union-image.o').stdout.strip())
   for case,defines,mode,btf,roots,expected in [
    ('precise',[],'precise','image.o',3,'records'),
    ('forward',['-DFORWARD_CHILD'],'precise','image.o',3,'records'),

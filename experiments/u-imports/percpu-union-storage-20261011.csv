@@ -1,0 +1,63 @@
+kind,case,result,message,path,sha256
+host-storage,scalar_union,match,Actual native BTF alternative; padded scalar or unchanged exact pointer representation,,
+host-storage,record_union,match,Actual native BTF alternative; padded scalar or unchanged exact pointer representation,,
+host-storage,precise_pointer_array,match,Actual native BTF alternative; padded scalar or unchanged exact pointer representation,,
+host-storage,padded_pointer,refuse,No pointer representation inferred from a scalar byte tail,,
+host-storage,hidden_pointer_scalar_tail,refuse,No pointer representation inferred from a scalar byte tail,,
+host-storage,wrong_alternative,refuse,No pointer representation inferred from a scalar byte tail,,
+host-storage,non_byte_tail,refuse,No pointer representation inferred from a scalar byte tail,,
+host-storage,wrong_extent,refuse,No pointer representation inferred from a scalar byte tail,,
+host-storage,split_tail,refuse,No pointer representation inferred from a scalar byte tail,,
+host-storage,pointer_reinterpretation,refuse,No pointer representation inferred from a scalar byte tail,,
+host-existing,precise,pass,Metadata idempotence; source BTF and executable sections unchanged,,
+host-existing,forward,pass,Metadata idempotence; source BTF and executable sections unchanged,,
+host-existing,integer_expression,pass,Metadata idempotence; source BTF and executable sections unchanged,,
+host-existing,missing,pass,Metadata idempotence; source BTF and executable sections unchanged,,
+host-existing,extern,pass,Metadata idempotence; source BTF and executable sections unchanged,,
+host-existing,expression,pass,Metadata idempotence; source BTF and executable sections unchanged,,
+host-existing,wrong_source,pass,Metadata idempotence; source BTF and executable sections unchanged,,
+host-existing,wrong_ir,pass,Metadata idempotence; source BTF and executable sections unchanged,,
+host-existing,wrong_bound,pass,Metadata idempotence; source BTF and executable sections unchanged,,
+host-existing,ambiguous,pass,Metadata idempotence; source BTF and executable sections unchanged,,
+canonical-before,__lapic_update_tsc_freq,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in __lapic_update_tsc_freq at line 2160750402,,
+canonical-after,__const_udelay,types,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in __const_udelay: void (i64) line=203
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":1,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",,
+canonical-after,__lapic_update_tsc_freq,compiled,,,
+kvm-original,__lapic_update_tsc_freq,unmeasured,open rc=-2; missing clockevents_update_freq; no verifier entry and no execution,,
+kvm-control,global_chain,admit,Func#1 ('operation') is safe for any args that match its prototype; Func#2 ('second') is safe for any args that match its prototype; processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,,
+kvm-control,global_missing_field,reject,pointer store: field authority missing for func#1 type=23361 off=81960 size=4; processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,,
+kvm-control,global_other_field,reject,pointer store: field authority missing for func#1 type=23361 off=81960 size=4; processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,,
+kvm-control,global_read,admit,Func#1 ('operation') is safe for any args that match its prototype; processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,,
+kvm-control,global_update,admit,Func#1 ('operation') is safe for any args that match its prototype; processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,,
+kvm-control,incompatible_pointee,reject,R1 is of type __percpu_layout but task_struct is expected; Caller passes invalid args into func#1 ('operation'); processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,,
+kvm-control,missing_field,reject,pointer store: field authority missing for func#1 type=23361 off=81960 size=4; processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,,
+kvm-control,null_argument,reject,"R1 type=scalar expected=ptr_, trusted_ptr_, rcu_ptr_; Caller passes invalid args into func#1 ('operation'); processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",,
+kvm-control,offset_argument,reject,R1 is of type __percpu_layout but __percpu_layout is expected; Caller passes invalid args into func#1 ('operation'); processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,,
+kvm-control,other_global_field,reject,pointer store: field authority missing for func#1 type=23361 off=81960 size=4; processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,,
+kvm-control,read,admit,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,,
+kvm-control,scalar_argument,reject,arg#0 has incompatible address space; Caller passes invalid args into func#1 ('operation'); processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,,
+kvm-control,selected_argument,reject,arg#0 has incompatible address space; Caller passes invalid args into func#1 ('operation'); processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,,
+kvm-control,template_dereference,reject,R1 is ptr___percpu_layout access percpu memory: off=0; processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,,
+kvm-control,untrusted_argument,reject,"R1 type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_; processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",,
+kvm-control,update,admit,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,,
+kvm-differential,static/global/global-chain GS reads,3072/3072,"Separate four-CPU L1 and canonical native guests; same source IR; byte-identical CSV; private native GS oracle, no canonical APIC/cpu_info execution",,
+annotation,new field/type proof annotations,0,"Existing total=1; no read promotion, authority or source checks added",,
+identity,vmlinux,sha256,,/workspaces/repository/.build/wk-typed-store-3fde97bea/image/vmlinux,f1a04c50800327f51d1561e35b6e0b0c2bf3bda99b15324f5c9020d8d17e3491
+identity,bzImage,sha256,,/workspaces/repository/.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+identity,linked-ir.bc,sha256,,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+identity,image.bzImage,sha256,,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+identity,types.so,sha256,,/workspaces/repository/.build/u-cpu-core-reads/types.so,6962756de156a7b28439e096635b5ea5eb924e9e4bde5c9fb74e4b66b38c278e
+identity,kop-bindings.so,sha256,,/workspaces/repository/.build/u-cpu-core-reads/kop-bindings.so,d52fac39f75c465180e92346b320c3f22b5681bc546f986279db52262bd0025e
+identity,assembly.so,sha256,,/workspaces/repository/.build/u-cpu-core-reads/products/assembly.so,b7672b29632df87f6ebd16cd75c49c1819788deb75a8f53d85d29e8acce74909
+identity,loader,sha256,,/workspaces/repository/.build/u-cpu-core-reads/products/loader,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea
+identity,driver,sha256,,/workspaces/repository/.build/u-cpu-core-reads/products/driver,86614b5b57c77396749ddfb734a1c4f75fd7761ae82980bc81930eca1e71ff3a
+identity,read-bpf,sha256,,/workspaces/repository/.build/u-cpu-core-reads/read-bpf,b4bfe802446c99451af55378af3f77b60d6c8e560736fdee3a543a4e60885311
+identity,read-native,sha256,,/workspaces/repository/.build/u-cpu-core-reads/read-native,3e196936518d3134858f277df10eb2b7ccfd99bb3e5ae2e2f3043b6054bf79a7
+identity,read.o,sha256,,/workspaces/repository/.build/u-cpu-core-reads/read.o,36adbba969982f34f3cf0c3da94caecb4f421f95c30322a17bd0d2306e7ab9c8
+identity,apic.o,sha256,,/workspaces/repository/.build/u-cpu-core-reads/apic.o,a35fde46fee75ead65f9644082f316ec278b7041f141c22d6c5b1a1fae6c06ca
+host-canonical-layout,inspect,0,cpu_info LLVM/native extent=336; capability union offset=48 size=96; complete source debug layout matches,/workspaces/repository/.build/u-cpu-core-reads/inspect-layout.log,
+host-canonical-layout,inspect-new,1,cpu_info LLVM/native extent=336; capability union offset=48 size=96; complete source debug layout matches,/workspaces/repository/.build/u-cpu-core-reads/inspect-new-layout.log,

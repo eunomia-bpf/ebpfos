@@ -1,0 +1,13 @@
+# U: padded scalar union storage
+
+Raw: `results/u-percpu-union-storage-20261011/` (compressed, retained). [Checks, verifier messages and identities](percpu-union-storage-20261011.csv). WK alone measures full-image admission; no full run was launched here.
+
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| Exact scalar union alternative plus contiguous byte tail | 0 measured; `__lapic_update_tsc_freq` newly compiles, then KVM open stops at missing `clockevents_update_freq`; containing WK pending | Existing GS read family: 16 verifier cases pass (5 admit/11 reject), 3,072/3,072 records match separate native Linux |
+
+Canonical `cpu_info` is 336 bytes in LLVM and native BTF. Its 96-byte capability union uses `{i64, [88 x i8]}`: a real alignment alternative plus a contiguous byte tail. The generic matcher now accepts that representation only when every native alternative recursively contains scalar storage, with exact extent and complete source debug layout retained. Host tests pass two padded scalar layouts, the existing precise pointer-array representation, seven refusals and ten existing storage cases. Pointer-bearing padded unions, wrong alternatives, non-byte tails and wrong extents refuse. No pointer facts, write authority, source guards or annotations are added (**+0**, total **1**).
+
+The same canonical APIC unit moves from an unlowered `MOV64rm` to compiled code with only the two rebuilt storage-consuming plugins changed. Its unresolved callee remains required; no independent admission or APIC execution is claimed. `__const_udelay` binds the CPU object but retains its unresolved indirect delay target. The representative differential reuses the existing instruction-family control unchanged, exercising typed GS selection/read and independent global contracts on L1 3fde97bea against the canonical native image. It executes CPU-number reads, not the canonical `cpu_info`/APIC body; it supports the existing read lowering, while the new union match is checked by host layout controls. The two scalar-delta regressions remain open as recorded in [core readback](percpu-core-readback-20261011.md).
+
+Raw retains compiler sources, the two new plugins, focused units/objects, exact commands, complete guest serial/verifier output and the failed first host tests. One test initially expected a valid precise pointer array to refuse; the corrected negative uses a scalar-plus-tail reinterpretation. The initial Python replay hit `PyInit_types` before any guest because the plugin shadowed the standard-library module; `python3 -P` fixed lookup. Neither failure is counted as a verifier result. Canonical IR/BTF/images are referenced in place.

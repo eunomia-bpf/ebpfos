@@ -13,6 +13,35 @@ int main(int argc,char **argv){
     __u32 bytes;auto*raw=btf__raw_data(image.data,&bytes);std::error_code e;raw_fd_ostream out(argv[3],e);if(e||!raw)return 1;out.write(static_cast<const char*>(raw),bytes);return 0;
   }
   LLVMContext c;SMDiagnostic e;auto m=parseIRFile(argv[2],e,c);if(!m)return 2;
+  if(argc==4 && StringRef(argv[1])=="--padded-unions") {
+    ImageTypes types(argv[3],m->getDataLayout());
+    for (auto entry:{std::pair<StringRef,bool>{"scalar_union",true},
+                    {"record_union",true},{"pointer_union",false},
+                    {"hidden_pointer_union",true}}) {
+      auto *global=m->getGlobalVariable(entry.first);
+      auto ids=types.image.find(BTF_KIND_VAR,entry.first);
+      if(!global || ids.size()!=1)return 1;
+      unsigned id=types.image.type(ids[0])->type;
+      if(matchesStorage(types,global->getValueType(),id)!=entry.second) {
+        errs()<<entry.first<<": unexpected physical union match\n";return 1;
+      }
+    }
+    auto ids=types.image.find(BTF_KIND_VAR,"scalar_union");
+    unsigned id=types.image.type(ids[0])->type;
+    auto *byte=Type::getInt8Ty(c),*word=Type::getInt64Ty(c);
+    auto hidden=types.image.find(BTF_KIND_VAR,"hidden_pointer_union");
+    if(hidden.size()!=1 || matchesStorage(types,
+        StructType::get(c,{word,ArrayType::get(byte,24)}),
+        types.image.type(hidden[0])->type))return 1;
+    for(auto *invalid:{StructType::get(c,{Type::getInt32Ty(c),ArrayType::get(byte,28)}),
+                      StructType::get(c,{word,ArrayType::get(word,3)}),
+                      StructType::get(c,{word,ArrayType::get(byte,16)}),
+                      StructType::get(c,{word,byte,ArrayType::get(byte,23)}),
+                      StructType::get(c,{PointerType::get(c,0),ArrayType::get(byte,24)})})
+      if(matchesStorage(types,invalid,id))return 1;
+    outs()<<"padded union storage: 2 scalar layouts, existing precise pointer array, 7 refusals\n";
+    return 0;
+  }
   if(argc==5 && StringRef(argv[1])=="--debug-roots") {
     // Linking can rename storage independently of its source declaration.
     // Omit this VAR match while retaining the real debug record and layout.

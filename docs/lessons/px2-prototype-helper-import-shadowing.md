@@ -78,3 +78,10 @@ before a guest launch. Running the script through standard input from the
 repository root repaired module lookup. The recorded focused recipe and guest
 commands retain the separate host failure; no product import path changed.
 Raw: `results/u-typed-object-arguments-20261011/`.
+
+The [padded scalar union replay/CSV](../../experiments/u-imports/percpu-union-storage-20261011.md)
+repeated `PyInit_types` with `types.so` beside its scoped script. `python3 -P`
+repaired lookup before the completed KVM load/read controls. Raw retains the
+failed import and corrected recipe under
+`results/u-percpu-union-storage-20261011/focused/`; no compiler/runtime rule
+or verifier result comes from that host failure.
