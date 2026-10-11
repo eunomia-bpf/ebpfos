@@ -14,6 +14,12 @@ checks, the selected fixed point and 451-row partition pass readback. This
 repeats the separation of compilation, body admission and complete closure;
 large overlapping blocker ranks do not predict admission. Raw:
 `results/wk-ready-gains-20261011T0709/`. No entries execute or full count follows.
+The [later ready-gain readback/CSV](../history/wk-runs/wk-ready-gains-20261011T073540Z.md)
+retains the 451-original population and restores 28 exact receipts while
+loading only 5 fresh complete objects. All 33 triplets, 35 named checks,
+source statuses and overlapping blocker ranks match; previous 27 object keys
+and outcomes are unchanged. Cache reuse supplies its recorded named verdict,
+not admission for excluded source graphs or proof of unchanged other units.
 
 
 [8e61b2bb](https://github.com/eunomia-bpf/ebpfos/commit/8e61b2bb) changed the design to per-function units on 2026-10-04. The [999-cohort record](../history/m2-busybox-set-999-cohort.md) counts 671 assembly-blocked roots, only 53 blocked in their own bodies. The [U CLOSURE-CUT archive](../history/2026-10-10-u-imports-rounds.md) records the native-cut intermediate; [ce08e6a5](https://github.com/eunomia-bpf/ebpfos/commit/ce08e6a5) replaced that working loop with independent whole-image compilation and stock admission on 2026-10-07. [WK history](../history/2026-10-10-wk-whole-kernel-rounds.md) requires real callee bodies for loading.

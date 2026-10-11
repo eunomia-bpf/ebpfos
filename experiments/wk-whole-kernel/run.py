@@ -945,7 +945,7 @@ def verifier_failure(text):
             last_instruction = int(match[1])
             break
     pattern = re.compile(r"invalid mem access|invalid access to|access beyond|type=.*expected=|invalid bpf_context|"
-        r"not allowed|prohibited|unsupported|unreleased reference|infinite loop|back-edge|"
+        r"not allowed|prohibited|unsupported|unreleased reference|recursive call|infinite loop|back-edge|"
         r"too (?:many|large|complex)|out of bounds|not a scalar|exceeds|unbounded|must be|expected.*(?:type|pointer)|"
         r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid|"
         r"map is exclusively owned by another BPF program|"

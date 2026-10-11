@@ -38,6 +38,19 @@ image/BTF and several compiler artifacts changed; this saved-output observer
 makes zero compiler/KVM calls. Raw:
 `results/wk-20261011T052645Z/compiler-migrations/`.
 
+The [later ready-gain diagnostic readback/CSV](../history/wk-runs/wk-ready-gains-20261011T073540Z.md)
+finds a recursive self-call in `FSE_readNCount_bmi2` before ZSTD's body is
+checked. The parser missed `recursive call` and took trailing zero-work
+statistics as a verifier-limit cause. Matching the generic actual diagnostic
+corrects that one saved row to call structure, with no new load or admission
+change; 33 triplets and 35 named checks remain audited. Failed initial
+precondition and load-versus-own-field assertions are retained; corrected
+174-test host coverage keeps the unchecked body separate from the load stop.
+Recursive-call keys discard caller/callee names; raw breakdowns retain them,
+so one cause cannot split by encoded function identity.
+Recognizing a diagnostic cannot supply a callee's proof or isolated rule gain.
+Raw: `results/wk-ready-gains-20261011T073540Z/`.
+
 ## Root cause
 
 The October 11 [SC ranked-source check and CSV](../../experiments/sc-static-calls/CORE-FIELD-PREREQUISITES-20261011.md)

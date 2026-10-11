@@ -977,6 +977,26 @@ processed 12 insns (limit 1000000)
         self.assertEqual(classify("libbpf: failed to find BTF for extern 'trace_func': -2"),'unresolved_symbol')
         self.assertEqual(classify('unknown opcode 8d'),'unresolved_indirect_call')
 
+    def test_recursive_call_graph_failure_precedes_zero_work_statistics(self):
+        name = '__wk_btf_4653455f726561644e436f756e745f626d6932'
+        failure = f'recursive call from {name}() to {name}()'
+        raw = (f'func#0 @0\nfunc#1 @11\n{failure}\n'
+               'processed 0 insns (limit 1000000) max_states_per_insn 0 '
+               'total_states 0 peak_states 0 mark_read 0\n')
+        self.assertEqual(verifier_failure(raw), (failure, None))
+        self.assertEqual(classify(failure), 'call_structure')
+        row = dict(function='ZSTD_decodeSeqHeaders', compiled=True)
+        apply_verdict(row, dict(rc=-22, stage='load', global_functions=0), raw,
+                      "libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL\n")
+        self.assertFalse(row['admitted'])
+        self.assertEqual(row['own_body_verdict'], 'not_checked')
+        self.assertEqual(row['verifier_message'], failure)
+        self.assertEqual(row['verifier_class'], 'load_entry')
+        self.assertEqual(row['load_verifier_class'], 'call_structure')
+        self.assertEqual(cause(row), 'call_structure: recursive call')
+        other = dict(row, load_verifier_message='recursive call from other() to third()')
+        self.assertEqual(cause(other), cause(row))
+
     def test_named_global_root_is_required(self):
         raw = "Func#1 ('other') is safe for any args that match its prototype\n"
         row = dict(function='source')

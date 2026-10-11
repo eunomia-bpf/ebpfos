@@ -133,6 +133,7 @@ def cause(row):
     elif stage in {'uncompiled_callee', 'unavailable_body'}: text = ''
     elif stage == 'elf_section': text = 'function or data section cannot be linked by libbpf'
     elif stage == 'unresolved_symbol': text = 'unresolved extern or call binding'
+    elif stage == 'call_structure' and text.startswith('recursive call from '): text = 'recursive call'
     else:
         # Stock messages include our encoded body name (or a legacy debug
         # name). It identifies evidence, not a different prototype failure.
