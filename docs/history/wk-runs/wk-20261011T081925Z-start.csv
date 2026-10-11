@@ -1,0 +1,56 @@
+scope,metric,value,raw_source
+startup,scope,"""host startup observation of sole fresh descriptor baseline; no new compiler/KVM invocation by this observer""",startup-observation.json.gz
+startup,observed_utc,"""2026-10-11T08:24:12.118511+00:00""",startup-observation.json.gz
+startup,run,"""results/wk-20261011T081925Z""",startup-observation.json.gz
+startup,controller_pid,2549854,startup-observation.json.gz
+startup,controller_argv,"[""/usr/bin/python3"", ""/workspaces/repository/experiments/wk-whole-kernel/run.py"", ""--jobs"", ""16"", ""--batch-size"", ""128"", ""--watch"", ""--kernel-build"", ""/workspaces/repository/.build/wk-typed-store-a79e8e343/image"", ""--load-jobs"", ""6""]",startup-observation.json.gz
+startup,source_key,"""6c0f121a0148424c9dc48fe503d88f2172da88df069b246152a7bb2b2b0cbb7a""",startup-observation.json.gz
+input,linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,startup-observation.json.gz
+input,vmlinux.btf,e1b7de3c60a2647e43b84078cb6a4a8e21890117be3ac49aa64ce550e6a08b76,startup-observation.json.gz
+input,image.bzImage,29ff660fa443c51d2c73e0d179cf8f0db222638828465e696e76088703d7be58,startup-observation.json.gz
+input,p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f,startup-observation.json.gz
+input,linker.map,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7,startup-observation.json.gz
+input,source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,startup-observation.json.gz
+compiler,clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49,startup-observation.json.gz
+compiler,roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c,startup-observation.json.gz
+compiler,tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e,startup-observation.json.gz
+compiler,types.so,3ae8bc24803a8872cd7fd722d76b56b24a7d03a52e75a6a9be19b5412e5d4e0b,startup-observation.json.gz
+compiler,memory.so,46d19bb752d3a951b7ffad5e0e8b3c65715aedc7c580809f1b06ad9516a6b206,startup-observation.json.gz
+compiler,returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c,startup-observation.json.gz
+compiler,scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a,startup-observation.json.gz
+compiler,fences.so,b97e8f36e7e295de1fbac8809c424ff81b1f8a9e11d1413e85e7fa5cc1ae6a23,startup-observation.json.gz
+compiler,kop-bindings.so,b1e98c984316186dd313baec9b884ba5dbdd24777f888b5309ed97f3563c41ef,startup-observation.json.gz
+compiler,loader,a0c3a1241da90f396f2a8dcc2fe281286b0823d511422cc6d6a29d46aa191680,startup-observation.json.gz
+compiler,linker,35e8539bc005a836dab681b985dccd125737abc75c4dda9782f8981f0dc9b970,startup-observation.json.gz
+compiler,asm-files.so,acf3c090b03d701242efc93c7a100321e6bbeec10bd0d603321c3ac292cb8f69,startup-observation.json.gz
+compiler,field_authority_load.o,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30,startup-observation.json.gz
+compiler,wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784,startup-observation.json.gz
+compiler,loop-counts.so,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a,startup-observation.json.gz
+compiler,cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650,startup-observation.json.gz
+compiler,bindings.so,8abf446b543c590e3f3fc7e8786903b81af2f6c832ab840d627805d047768ab2,startup-observation.json.gz
+compiler,arg-packets.so,050ba67b6d4ecd8cc0ec1580584027904fa488e2aeda29475037a9a5806e593e,startup-observation.json.gz
+compiler,subprograms.so,a6e7ad877b0a6ed5c5d3c648bd93e1ebc006ad64b5ca7c03ee7f3fef5ec6527a,startup-observation.json.gz
+compiler,offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c,startup-observation.json.gz
+compiler,abi.so,ef68b99dc052a90dbbb3c1976e3b7b10153d896426e992d591ebe97fd3ffe1ca,startup-observation.json.gz
+compiler,induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f,startup-observation.json.gz
+compiler,field_authority.o,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff,startup-observation.json.gz
+compiler,result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55,startup-observation.json.gz
+compiler,units,a4dcc3cdb725a342e25880cd8939ad525c46a39b4460794e5e402c2f66ebf744,startup-observation.json.gz
+compiler,driver,7817f5682f85f2b46486fde0ab804126aecfa9c28eded6136fef1702d91ac153,startup-observation.json.gz
+compiler,rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47,startup-observation.json.gz
+compiler,bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6,startup-observation.json.gz
+compiler,assembly.so,37c679471a342de74f5e2b2a7caca32a8dad063a3519ddf9826fa5866710eb7f,startup-observation.json.gz
+compiler,identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3,startup-observation.json.gz
+compiler,field-tool,cb8700b08d5e7ec6462fe3313fe6b8b66a03e572e4334d5a1b83fb80f7a7e4a4,startup-observation.json.gz
+compiler,sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f,startup-observation.json.gz
+compiler,scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39,startup-observation.json.gz
+startup,kernel_build,"""/workspaces/repository/.build/wk-typed-store-a79e8e343/image""",startup-observation.json.gz
+startup,kernel_configuration_delta,{},startup-observation.json.gz
+startup,original_denominator,20965,startup-observation.json.gz
+startup,completed_audited_raw_roots,"[""wk-20261011T045218Z"", ""wk-20261011T052645Z""]",startup-observation.json.gz
+startup,prior_load_objects_and_units_retired,true,startup-observation.json.gz
+startup,benchmark_request,"{""plugin"": ""loop-counts.so"", ""purpose"": ""repeat the saved single-plugin artifact control after successful-prefix cache population in the next descriptor-image baseline; not a typical-rule distribution or isolated heuristic"", ""replacement"": ""/workspaces/repository/.build/wk-whole-kernel/prefix-timing/loop-counts.so""}",startup-observation.json.gz
+startup,baseline_plugin,"""fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a""",startup-observation.json.gz
+startup,replacement_plugin,"""87d2925b66827b7f2bae5f3d089c838d95b340268aa3b6ecad0076d60f54c0cb""",startup-observation.json.gz
+startup,full_admission_complete,false,startup-observation.json.gz
+startup,full_closure_complete,false,startup-observation.json.gz
