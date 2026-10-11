@@ -19,3 +19,5 @@ Host checks: **168 tests pass in 3.131s**, including a regression proving mounte
 | dependency not compiled | 0 | callees |
 
 No remaining selected failure appears; mandatory zero rows are presentation, not extra failed functions. Only derived selected-load symlinks and private loader/codec scratch are retired after analysis and CSV are pushed. Parent objects, shared receipts and compressed evidence remain; canonical IR/BTF/images are never copied.
+
+After analysis and CSV publication `800479482` reached `origin/main`, retirement removed two derived load-object symlinks and two private loader/codec files (5650696 bytes). Both parent objects, exact verdict cache receipts, compressed per-function/named tables and raw KVM records remain. `retirement.json.gz` and its recipe retain the readback. No parent unit/object, canonical input or other lane’s output was removed.
