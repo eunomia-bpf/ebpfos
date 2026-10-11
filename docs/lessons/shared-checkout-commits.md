@@ -189,3 +189,12 @@ without rewriting the mixed commit or claiming validation of U's fixture.
 The CSV had also retained Python's default CRLF endings: an earlier check
 omitted the then-untracked CSV. The forward fix preserves every parsed
 measurement row and checks the selected CSV explicitly before publication.
+
+### A whitespace refusal must stop publication
+
+The [SC pointer-freeze repair/CSV](../../experiments/sc-static-calls/POINTER-FREEZES-20261011.md)
+repeats the CSV boundary: default Python CSV output used CRLF and the staged
+whitespace check refused it. The checked Python sequence stopped before
+commit/push; LF extraction then passed. Foreign staged paths were preserved,
+and the commit selected only SC’s explicit paths. Raw
+`results/sc-pointer-freeze-20261011.tar.gz` retains the first CSV and refusal.

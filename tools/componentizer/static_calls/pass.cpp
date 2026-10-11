@@ -731,8 +731,10 @@ struct Analysis {
           for(auto &value:phi->incoming_values())pending.insert(value);
         } else if(auto *select=dyn_cast<SelectInst>(input)) {
           pending.insert(select->getTrueValue());pending.insert(select->getFalseValue());
-        } else if(auto *freeze=dyn_cast<FreezeInst>(input))pending.insert(freeze->getOperand(0));
-        else leaves.insert(input);
+        } else if(auto *freeze=dyn_cast<FreezeInst>(input)) {
+          if(!freezePreservesInputs(freeze,nullptr))return 0;
+          pending.insert(freeze->getOperand(0));
+        } else leaves.insert(input);
       }
       // A pointer load along a backedge is not a new arbitrary object. Find
       // an independent nominal seed, then check every leaf under that seed.
@@ -1483,7 +1485,9 @@ struct Analysis {
       objectAddresses(next,out,active,visits,frame,depth+1);
     };
     if(auto exact=constantAddress(bare,context);exact.first)out.objects.insert(exact);
-    else if(mergeValue(bare)) {
+    else if(auto *freeze=dyn_cast<FreezeInst>(bare);freeze && !freezePreservesInputs(freeze,context)) {
+      out.unknown.insert("unbounded_frozen_object");follow(freeze->getOperand(0),context);
+    } else if(mergeValue(bare)) {
       SmallVector<Value *,16> leaves;
       if(!mergeInputs(bare,context,leaves))out.unknown.insert("cyclic_or_deep_object_flow");
       for(auto *input:leaves)follow(input,context);
@@ -1557,10 +1561,9 @@ struct Analysis {
     return isa<PHINode>(value) || isa<SelectInst>(value) || isa<FreezeInst>(value);
   }
   bool freezePreservesInputs(FreezeInst *freeze,const CallContext *context) {
-    if(!freeze->getType()->isIntegerTy())return true;
     auto *input=freeze->getOperand(0);
-    // Defined address bits keep their value. Poison/undef bits can freeze
-    // to any integer, including an address absent from the known producers.
+    // Defined operands keep their value. Poison/undef operands can freeze
+    // to any value of their type, including an unrecorded function or key.
     if(isGuaranteedNotToBeUndefOrPoison(input))return true;
     auto *constant=context ? literal(input,context) : nullptr;
     return constant && isGuaranteedNotToBeUndefOrPoison(constant);
@@ -1582,7 +1585,7 @@ struct Analysis {
         if(condition)pending.push_back(condition->isZero() ? select->getFalseValue() : select->getTrueValue());
         else {pending.push_back(select->getFalseValue());pending.push_back(select->getTrueValue());}
       } else if(auto *freeze=dyn_cast<FreezeInst>(input)) {
-        // Keep an unbounded integer freeze visible to the value walker,
+        // Keep an unbounded address freeze visible to the value walker,
         // even when it is nested inside another PHI or select.
         if(freezePreservesInputs(freeze,context))pending.push_back(freeze->getOperand(0));
         else leaves.push_back(freeze);
@@ -1600,7 +1603,8 @@ struct Analysis {
     else if(auto *zero=dyn_cast<ConstantInt>(bare);zero && zero->isZero() &&
             zero->getBitWidth()==m.getDataLayout().getPointerSizeInBits())r.null=true;
     else if(auto *freeze=dyn_cast<FreezeInst>(bare);freeze && !freezePreservesInputs(freeze,context)) {
-      r.unknown.insert("unbounded_frozen_integer");
+      r.unknown.insert(freeze->getType()->isIntegerTy() ?
+        "unbounded_frozen_integer" : "unbounded_frozen_pointer");
       // The literal arms remain possible source producers, but cannot
       // close a callable set after this representation change.
       flow(freeze->getOperand(0),r,active,depth+1,context,loads);
@@ -1786,6 +1790,8 @@ struct Analysis {
     else if(auto *global=dyn_cast<GlobalVariable>(bare)) {
       if(bindings.count(global))out.keys.insert(global);
       else out.unknown.insert("unresolved_key_global");
+    } else if(auto *freeze=dyn_cast<FreezeInst>(bare);freeze && !freezePreservesInputs(freeze,context)) {
+      out.unknown.insert("unbounded_frozen_key");follow(freeze->getOperand(0),context);
     } else if(mergeValue(bare)) {
       SmallVector<Value *,16> leaves;
       if(!mergeInputs(bare,context,leaves))out.unknown.insert("cyclic_or_deep_key_flow");

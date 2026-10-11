@@ -356,6 +356,7 @@ int main(int argc,char **argv) {
   auto *loop=BasicBlock::Create(context,"loop",function);
   auto *exit=BasicBlock::Create(context,"exit",function);
   IRBuilder<> builder(entry);auto *condition=function->getArg(0);
+  function->getArg(0)->addAttr(Attribute::NoUndef);
   auto *same=builder.CreateSelect(condition,add,other);
   auto *different=builder.CreateSelect(condition,add,unrelated);
   auto *erased=builder.CreateSelect(condition,add,UndefValue::get(add->getType()));
@@ -400,7 +401,53 @@ int main(int argc,char **argv) {
     auto *nested=build.CreateSelect(test->getArg(1),unsafe,left);
     auto *safe=build.CreateFreeze(build.CreateSelect(build.CreateFreeze(test->getArg(0)),left,right));
     auto *defined=build.CreateFreeze(build.CreateSelect(test->getArg(1),left,right));
+    auto *unsafePointer=build.CreateFreeze(build.CreateSelect(test->getArg(0),firstCallback,secondCallback));
+    auto *nestedPointer=build.CreateSelect(test->getArg(1),unsafePointer,firstCallback);
+    auto *safePointer=build.CreateFreeze(build.CreateSelect(build.CreateFreeze(test->getArg(0)),firstCallback,secondCallback));
+    auto *definedPointer=build.CreateFreeze(build.CreateSelect(test->getArg(1),firstCallback,secondCallback));
+    auto *unsafeObject=build.CreateFreeze(build.CreateSelect(test->getArg(0),unrelated,add));
+    auto *safeObject=build.CreateFreeze(build.CreateSelect(test->getArg(1),unrelated,add));
+    auto *unsafeRecord=build.CreateFreeze(build.CreateSelect(test->getArg(0),add,other));
+    auto *safeRecord=build.CreateFreeze(build.CreateSelect(test->getArg(1),add,other));
+    auto *unknownLoad=build.CreateLoad(build.getPtrTy(),unsafeRecord);
+    auto *knownLoad=build.CreateLoad(build.getPtrTy(),safeRecord);
+    auto *counter=module->getNamedGlobal("private_counter");if(!counter)return 2;
+    auto *frozenData=build.CreateFreeze(build.CreateSelect(test->getArg(0),counter,counter));
+    // Keep the select in IR: IRBuilder folds identical arms before freeze.
+    auto *dataSelect=SelectInst::Create(test->getArg(0),counter,counter,"",cast<Instruction>(frozenData));
+    cast<FreezeInst>(frozenData)->setOperand(0,dataSelect);
     build.CreateRetVoid();
+    for(auto *value:{unsafePointer,nestedPointer}) {
+      auto flow=source.effectFlow(value,nullptr);
+      if(!flow.unknown.count("unbounded_frozen_pointer") ||
+         flow.targets!=std::set<Function *>{firstCallback,secondCallback}) {
+        errs()<<"frozen poison pointer supplied a closed callable value set\n";return 1;
+      }
+    }
+    for(auto *value:{safePointer,definedPointer}) {
+      auto flow=source.effectFlow(value,nullptr);
+      if(!flow.unknown.empty() || flow.targets!=std::set<Function *>{firstCallback,secondCallback})return 1;
+    }
+    auto objects=source.objectAddresses(unsafeObject);
+    if(!objects.unknown.count("unbounded_frozen_object") || objects.objects.size()!=2 ||
+       !source.objectAddresses(safeObject).unknown.empty())return 1;
+    // Key producers stay visible even while the frozen destination is open.
+    source.bindings[unrelated].key=unrelated;source.bindings[add].key=add;
+    Analysis::KeySet keys;std::set<Value *> keyPath;
+    source.keyFlow(unsafeObject,keys,keyPath);
+    if(!keys.unknown.count("unbounded_frozen_key") || keys.keys!=std::set<GlobalVariable *>{unrelated,add})return 1;
+    source.bindings.erase(unrelated);source.bindings.erase(add);
+    IndirectAnalysis frozenEffects(source);
+    if(source.objectType(unsafeRecord) || source.objectType(safeRecord)!=expected ||
+       !frozenEffects.readResidences(unsafeRecord,unknownLoad).empty() ||
+       frozenEffects.readResidences(safeRecord,knownLoad).empty()) {
+      errs()<<"frozen arbitrary pointer inherited a native field identity\n";return 1;
+    }
+    if(source.objectType(frozenData) || !frozenEffects.nonCodeSpan(counter,4,0,cast<Instruction>(frozenData)) ||
+       frozenEffects.nonCodeSpan(frozenData,4,0,cast<Instruction>(frozenData)) ||
+       !frozenEffects.sourceCodeValue(frozenData)) {
+      errs()<<"frozen arbitrary pointer inherited a data storage proof\n";return 1;
+    }
     for(auto *value:{unsafe,nested}) {
       auto flow=source.effectFlow(value,nullptr);
       if(!flow.unknown.count("unbounded_frozen_integer") ||
@@ -425,7 +472,9 @@ int main(int argc,char **argv) {
     if(!contextual.unknown.empty() || contextual.targets!=std::set<Function *>{secondCallback}) {
       errs()<<"defined source actual lost its frozen callable value\n";return 1;
     }
-    outs()<<"Frozen poison address bits retain known producers and an open set; defined selectors retain finite targets: pass\n";
+    auto pointerContext=source.effectFlow(unsafePointer,&frame);
+    if(!pointerContext.unknown.empty() || pointerContext.targets!=std::set<Function *>{secondCallback})return 1;
+    outs()<<"Frozen poison pointers and address bits retain open callable/key/object sets and storage obligations; defined selectors and actuals retain finite targets: pass\n";
   }
 
   // A variable record stride must not hide whole-object code transport.
@@ -453,6 +502,7 @@ int main(int argc,char **argv) {
     auto *marked=storage("erased_storage"),*clean=storage("data_storage");
     auto *test=Function::Create(FunctionType::get(builder.getVoidTy(),
       {builder.getInt64Ty(),builder.getInt1Ty()},false),GlobalValue::ExternalLinkage,"erasure_effects",erasedModule);
+    test->getArg(1)->addAttr(Attribute::NoUndef);
     auto *target=Function::Create(FunctionType::get(builder.getVoidTy(),false),
       GlobalValue::ExternalLinkage,"transported_code",erasedModule);
     auto *start=BasicBlock::Create(context,"entry",test),*body=BasicBlock::Create(context,"loop",test);
@@ -1890,8 +1940,10 @@ int main(int argc,char **argv) {
   auto cpuCallbackEffect=cpuWrite(builder.CreateGEP(builder.getInt8Ty(),cpuCallbacks,builder.getInt64(40)));
   auto cpuCrossingEffect=cpuWrite(builder.CreateGEP(builder.getInt8Ty(),cpuCallbacks,builder.getInt64(36)));
   auto cpuOverrunEffect=cpuWrite(builder.CreateGEP(builder.getInt8Ty(),cpuData,builder.getInt64(40)));
+  // Native pointee identity does not make a loaded pointer defined.
+  // Its freeze retains an unknown writer without a noundef source contract.
   if(cpuDataEffect.reads || cpuDataEffect.writes || cpuInteriorEffect.reads || cpuInteriorEffect.writes ||
-     cpuWrite(cpuSame).writes || cpuWrite(builder.CreateFreeze(cpuSame)).writes ||
+     cpuWrite(cpuSame).writes || !cpuWrite(builder.CreateFreeze(cpuSame)).writes ||
      !cpuCallbackEffect.writes || !cpuCrossingEffect.writes || !cpuOverrunEffect.writes ||
      !cpuWrite(plainData).writes || !cpuWrite(rcuData).writes || !cpuWrite(cpuMixed).writes ||
      !cpuWrite(cpuMissing).writes || !cpuWrite(cpuNullable).writes || !cpuWrite(cpuChanged).writes ||
@@ -3223,6 +3275,9 @@ int main(int argc,char **argv) {
   auto *edgeFunction=Function::Create(FunctionType::get(builder.getVoidTy(),
     {add->getType(),add->getType(),builder.getInt1Ty()},false),
     GlobalValue::InternalLinkage,"native_phi_edge_span_controls",*module);
+  edgeFunction->getArg(0)->addAttr(Attribute::NoUndef);
+  edgeFunction->getArg(1)->addAttr(Attribute::NoUndef);
+  edgeFunction->getArg(2)->addAttr(Attribute::NoUndef);
   auto *edgeEntry=BasicBlock::Create(context,"entry",edgeFunction);
   auto *edgeLeft=BasicBlock::Create(context,"left",edgeFunction);
   auto *edgeRight=BasicBlock::Create(context,"right",edgeFunction);

@@ -1,0 +1,54 @@
+group,function,metric,value,evidence
+scoped canonical,ktime_get_with_offset,pointer_freezes,0,final/actual-bodies.json
+scoped canonical,ktime_get_with_offset,integer_freezes,0,final/actual-bodies.json
+scoped canonical,ktime_get_with_offset,indirect_calls,1,final/actual-bodies.json
+scoped canonical,ktime_get_with_offset,llvm_verified,True,final/actual-bodies.json
+scoped canonical,ktime_get_with_offset,unchanged_body,True,final/actual-bodies.json
+scoped canonical,vpanic,pointer_freezes,0,final/actual-bodies.json
+scoped canonical,vpanic,integer_freezes,0,final/actual-bodies.json
+scoped canonical,vpanic,indirect_calls,4,final/actual-bodies.json
+scoped canonical,vpanic,llvm_verified,True,final/actual-bodies.json
+scoped canonical,vpanic,unchanged_body,True,final/actual-bodies.json
+scoped canonical,tracepoint_update_call,pointer_freezes,0,final/actual-bodies.json
+scoped canonical,tracepoint_update_call,integer_freezes,0,final/actual-bodies.json
+scoped canonical,tracepoint_update_call,indirect_calls,0,final/actual-bodies.json
+scoped canonical,tracepoint_update_call,llvm_verified,True,final/actual-bodies.json
+scoped canonical,tracepoint_update_call,unchanged_body,True,final/actual-bodies.json
+scoped canonical,tracepoint_probe_unregister,pointer_freezes,0,final/actual-bodies.json
+scoped canonical,tracepoint_probe_unregister,integer_freezes,0,final/actual-bodies.json
+scoped canonical,tracepoint_probe_unregister,indirect_calls,1,final/actual-bodies.json
+scoped canonical,tracepoint_probe_unregister,llvm_verified,True,final/actual-bodies.json
+scoped canonical,tracepoint_probe_unregister,unchanged_body,True,final/actual-bodies.json
+scoped canonical,bpf_dispatcher_change_prog,pointer_freezes,0,final/actual-bodies.json
+scoped canonical,bpf_dispatcher_change_prog,integer_freezes,0,final/actual-bodies.json
+scoped canonical,bpf_dispatcher_change_prog,indirect_calls,0,final/actual-bodies.json
+scoped canonical,bpf_dispatcher_change_prog,llvm_verified,True,final/actual-bodies.json
+scoped canonical,bpf_dispatcher_change_prog,unchanged_body,True,final/actual-bodies.json
+scoped canonical,__traceiter_sched_switch,pointer_freezes,0,final/actual-bodies.json
+scoped canonical,__traceiter_sched_switch,integer_freezes,0,final/actual-bodies.json
+scoped canonical,__traceiter_sched_switch,indirect_calls,1,final/actual-bodies.json
+scoped canonical,__traceiter_sched_switch,llvm_verified,True,final/actual-bodies.json
+scoped canonical,__traceiter_sched_switch,unchanged_body,True,final/actual-bodies.json
+compiler control,previous compiler,new pointer boundary,fails,control-baseline.log
+compiler boundary,unbounded callable pointer,verdict,pass,final/controls-defined.log
+compiler boundary,nested callable pointer,verdict,pass,final/controls-defined.log
+compiler boundary,defined pointer selector,verdict,pass,final/controls-defined.log
+compiler boundary,frozen condition,verdict,pass,final/controls-defined.log
+compiler boundary,constant actual pointer,verdict,pass,final/controls-defined.log
+compiler boundary,object destinations,verdict,pass,final/controls-defined.log
+compiler boundary,static-call keys,verdict,pass,final/controls-defined.log
+compiler boundary,native record identity,verdict,pass,final/controls-defined.log
+compiler boundary,callback read residence,verdict,pass,final/controls-defined.log
+compiler boundary,data-span refusal,verdict,pass,final/controls-defined.log
+compiler boundary,stored code protection,verdict,pass,final/controls-defined.log
+compiler boundary,unqualified loaded CPU pointer,verdict,pass,final/controls-defined.log
+compiler suite,static calls,exit_status,0,final/static-controls.log
+priority,clocksource.read,CORE_roots,1491,experiments/sc-static-calls/priority-132432.csv
+priority,clocksource.read,image_roots,14389,experiments/sc-static-calls/priority-132432.csv
+priority,__SCK__apic_call_read,CORE_roots,1485,experiments/sc-static-calls/priority-132432.csv
+priority,__SCK__apic_call_read,image_roots,14368,experiments/sc-static-calls/priority-132432.csv
+measurement,this repair,new admissions claimed,0,POINTER-FREEZES-20261011.md
+execution,this repair,KVM runs,0,POINTER-FREEZES-20261011.md
+compiler suite,indirect calls,exit_status,0,final/indirect-controls.log
+publication,key CSV,line_endings,LF,publication-whitespace-failure.txt
+retention,archive,verification,streaming member hashes,verify_archive.py

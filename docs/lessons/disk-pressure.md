@@ -86,3 +86,14 @@ canonical source objects remained. The corrected housekeeping preserves all
 published extracts and the three remaining raw archives; the recorded false
 `raw_present` value identifies the unavailable old archive honestly. No active
 WK input, authored source, compiler run or verifier verdict changes.
+
+### Finish compression before checking or replacing an archive
+
+The [SC pointer-freeze repair/CSV](../../experiments/sc-static-calls/POINTER-FREEZES-20261011.md)
+retains an archive-check recurrence: its first gzip reader overlapped a rewrite
+and reported EOF. Expanded evidence remained intact. Final compression and
+streaming member-hash verification run sequentially; the raw directory is
+removed only after the analysis and extract are pushed. Random member seeks
+also repeatedly decompress a gzip stream; a single streaming pass checks the
+same hashes. Raw `results/sc-pointer-freeze-20261011.tar.gz` retains the
+failure account and `verify_archive.py`.

@@ -209,3 +209,19 @@ escapes. Keep that global's known typed producers and atomic writer functions,
 but retain its unresolved writers; positive targets alone cannot close it.
 Partial writes and overruns remain wider effects. Paired JSON and publication
 controls are in `results/sc-scalar-callbacks-20261011.tar.gz`; no KVM gain.
+
+### Pointer freezes retain the same source obligations as address bits
+
+The [pointer-freeze repair and CSV](../../experiments/sc-static-calls/POINTER-FREEZES-20261011.md)
+reproduce a false closed set in the previous compiler: its integer-freeze
+check unconditionally followed pointer operands. LLVM permits an undefined
+or poison pointer to freeze to a value outside those recorded producers.
+The generic C++ repair retains uncertainty in callable, key and object flows,
+native field identity and data-span effects. Defined operands and constant
+actuals still retain finite alternatives. Older positive controls needed an
+explicit defined-input contract; a loaded CPU pointer without one remains
+open. The first data control accidentally selected callback storage and was
+corrected before acceptance. Six scoped leading Linux bodies have no freezes,
+so this safety repair predicts no gain there and supplies no KVM result.
+Raw `results/sc-pointer-freeze-20261011.tar.gz` retains failures, frozen sources
+and corrected compiler checks; WK alone owns full-run acceptance.

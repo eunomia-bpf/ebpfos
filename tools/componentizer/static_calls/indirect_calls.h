@@ -261,8 +261,11 @@ struct IndirectAnalysis {
         for(auto &incoming:phi->incoming_values())pending.push_back(incoming);
       } else if(auto *select=dyn_cast<SelectInst>(input)) {
         pending.push_back(select->getTrueValue());pending.push_back(select->getFalseValue());
-      } else if(auto *freeze=dyn_cast<FreezeInst>(input))pending.push_back(freeze->getOperand(0));
-      else if(auto *op=dyn_cast<Operator>(input)) {
+      } else if(auto *freeze=dyn_cast<FreezeInst>(input)) {
+        if(freeze->getType()->isPointerTy() &&
+           !isGuaranteedNotToBeUndefOrPoison(freeze->getOperand(0)))return true;
+        pending.push_back(freeze->getOperand(0));
+      } else if(auto *op=dyn_cast<Operator>(input)) {
         if(Instruction::isCast(op->getOpcode()))pending.push_back(op->getOperand(0));
         else if(Instruction::isBinaryOp(op->getOpcode()))
           for(auto &operand:op->operands())pending.push_back(operand);
@@ -1104,6 +1107,9 @@ struct IndirectAnalysis {
       } else if(auto *select=dyn_cast<SelectInst>(input)) {
         merges.insert(input);pending.insert(select->getTrueValue());pending.insert(select->getFalseValue());
       } else if(auto *freeze=dyn_cast<FreezeInst>(input)) {
+        // An arbitrary frozen pointer cannot inherit its operand's storage
+        // domain, even when that operand names only data objects.
+        if(!a.freezePreservesInputs(freeze,nullptr))return false;
         merges.insert(input);pending.insert(freeze->getOperand(0));
       } else leaves.insert(input);
     }
@@ -2214,7 +2220,8 @@ struct IndirectAnalysis {
       return readObjectTypes(select->getTrueValue(),out,active,depth+1) &&
         readObjectTypes(select->getFalseValue(),out,active,depth+1);
     if(auto *freeze=dyn_cast<FreezeInst>(value))
-      return readObjectTypes(freeze->getOperand(0),out,active,depth+1);
+      return a.freezePreservesInputs(freeze,nullptr) &&
+        readObjectTypes(freeze->getOperand(0),out,active,depth+1);
     if(auto *load=dyn_cast<LoadInst>(value)) {
       if(!load->getType()->isPointerTy() || load->getType()->getPointerAddressSpace() ||
          a.m.getDataLayout().getTypeStoreSize(load->getType())!=8)return false;
