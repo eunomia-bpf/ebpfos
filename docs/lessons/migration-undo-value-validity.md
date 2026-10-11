@@ -89,3 +89,34 @@ it is a measured detection boundary, not a general cancellation repair.
 Coupling the remaining field mutation to exclusive ownership, generation
 reuse/wrap and owner-death recovery remain open. The extra generation costs
 eight bytes and source atomic operations/branch; no performance was measured.
+
+## Object stores ended before invocation return
+
+[Migration store ownership](../../experiments/proto/migration-store-ownership/README.md)
+reserves writing=4 before the pending field store and permits abort only from
+stores-done=6. All 32 aborts at the owned-store hold per separate native/stock-JIT
+KVM guest return EBUSY=16 without undo or reopening access. The associated
+normal reads and writes also defer. After the store, the same invocation
+publishes stores-done and holds again; it has no further state or journal
+writes on that return path.
+
+All 16 undos during this second hold restore the valid old counter, reopen
+normal access and complete the following read/write before invocation return.
+Releasing the held return path preserves that completed update. All 16
+return-first controls also match the actual original-access history. Native
+and JIT match 96 trials, 1,152 shared snapshots and 192 actor reports; all 48
+stock loads admit. Each guest completes 448 entries and 64 hold stages with
+zero diagnostic timeouts, unexpected execution errors or recursion misses.
+One host extraction count error was corrected without changing either guest;
+its failed source and log remain with the compressed evidence.
+
+This measures a usable recovery boundary before whole-call return: exclusive
+ownership covers the object store, and undo retains exclusion until it has
+restored the original layout. The source promise of no remaining object
+writes is stronger than a passing cancellation comparison. It permits object
+recovery here but does not retire code still executing in the held invocation.
+The journal needs no generation word in this fixture; phase transitions add
+ownership states and abort can wait indefinitely for a stuck owner. No
+performance, owner-death recovery, phase reuse or simultaneous normal-access
+protocol is established. This extends the existing recovery lesson; design
+replacement safety and AGENTS.md retain the rules.

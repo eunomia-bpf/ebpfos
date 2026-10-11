@@ -1,0 +1,7 @@
+run,mode,policy,trials,source_entries,write_attempts,applied_writes,reads,deferred_reads,deferred_writes,claims,prefixes,prefix_failures,abort_calls,aborts_deferred_while_store_owned,valid_undos,undos_before_invocation_return,following_writes_before_invocation_return,release_calls,held_prefixes,hold_stages,final_states_matching_baseline,wrong_final_reads,timeouts,errors
+proto-migration-store-ownership-20261011-01,native,no_migration,16,64,32,32,32,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0
+proto-migration-store-ownership-20261011-01,native,abort_after_stores,16,192,48,32,48,16,16,16,16,16,32,16,16,16,16,32,16,32,16,0,0,0
+proto-migration-store-ownership-20261011-01,native,abort_after_return,16,192,48,32,48,16,16,16,16,16,32,16,16,0,0,32,16,32,16,0,0,0
+proto-migration-store-ownership-20261011-01,compiled,no_migration,16,64,32,32,32,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0
+proto-migration-store-ownership-20261011-01,compiled,abort_after_stores,16,192,48,32,48,16,16,16,16,16,32,16,16,16,16,32,16,32,16,0,0,0
+proto-migration-store-ownership-20261011-01,compiled,abort_after_return,16,192,48,32,48,16,16,16,16,16,32,16,16,0,0,32,16,32,16,0,0,0

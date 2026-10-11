@@ -1,0 +1,4 @@
+run,mode,status,trials,shared_snapshots,actor_reports,source_entries,write_attempts,applied_writes,reads,claims,prefix_failures,abort_calls,aborts_deferred,valid_undos,undos_before_invocation_return,release_calls,held_prefixes,hold_stages,wrong_final_reads,timeouts,controller_rc,errors
+proto-migration-store-ownership-20261011-01,native,completed_and_extracted,48,576,96,448,128,96,128,32,32,64,32,32,16,64,32,64,0,0,0,0
+proto-migration-store-ownership-20261011-01,compiled,completed_and_extracted,48,576,96,448,128,96,128,32,32,64,32,32,16,64,32,64,0,0,0,0
+proto-migration-store-ownership-20261011-01,host_extract_first,failed_stale_map_layout_counts_then_corrected,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
