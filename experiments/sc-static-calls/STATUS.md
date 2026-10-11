@@ -10,6 +10,7 @@ Rule ledger (rule → functions newly admitted → differential test):
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Repeat validated source-view discovery after the initial type walk | 0; [candidate withheld](SCHEDULER-SPANS-20261011.md): all 116 prepared store rows unchanged; enclosing tree and CPU-selection spans remain unknown | Eight actual bodies queried in place and LLVM-verified; no KVM |
 | Partially evaluate literal callbacks with constant source bodies and dominating NULL guards | 0; [candidate withheld](CONSTANT-CALLBACK-SCREEN-20261011.md): one scheduler edge removed, both arms retain GS INC/DEC failures | Eighteen compiler controls and callback replay pass; no KVM |
 | Retain indirect callback return identities from native signatures | 0; [candidate withheld](CORE-RETURN-SCREEN-20261011.md): two identities recover, no store or target-set change | Paired C++ checks on four CORE bodies; no KVM |
 | Partially evaluate literal absent callbacks before ordinary helper inlining | Pending WK; [scheduler caller loses one unresolved helper edge](ABSENT-CALLBACKS-20261011.md); public helper stays open | Twelve compiler controls and both suites pass; 118 BPF instructions, no CALLX; KVM differential pending |

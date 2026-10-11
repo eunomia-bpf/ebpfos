@@ -22,6 +22,17 @@ Thirty queried writes per input are a diagnostic scope, not thirty resolved
 permissions or a new whole-image census. Raw:
 `results/sc-core-registration-spans-20261010a.tar.gz`.
 
+The [scheduler span diagnosis and key CSV](../../experiments/sc-static-calls/SCHEDULER-SPANS-20261011.md)
+on 2026-10-11 materializes two CORE writers and their six other direct callers
+from the saved WK graph. Repeating source-view discovery leaves all 116
+prepared store rows and printed IR identical. Twenty-eight stores still
+reach outside a 24-byte tree-node subobject through enclosing/decoded parent
+flows; two depend on CPU offset-table identities. A known child type cannot
+replace the full incoming storage proof. The canonical/prepared difference
+is not candidate credit, and this scoped query does not close whole-image
+private inputs, binding updates or the write ledger. No product rule or KVM
+result follows. Raw: `results/sc-scheduler-spans-20261011.tar.gz`.
+
 ## Root cause
 
 Inference: source-byte availability was conflated with target-set closure. A trampoline’s initial jump cannot encode future registered callbacks.
