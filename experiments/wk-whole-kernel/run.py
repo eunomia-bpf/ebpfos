@@ -464,13 +464,15 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
         if missing or externals or indirect:
             row['closure_blocker'] = 'uncompiled_callee' if missing else 'unavailable_body' if externals else 'unresolved_indirect_call'
         if row['verification'] != 'pending': return
-        folder = out/str(index); folder.mkdir(exist_ok=True)
+        folder = out/str(index)
+        created_folder = False
         logs = run/'link'/str(index)
         standalone = bool(row.get('closure_blocker'))
         if not standalone and len(members) == 1:
             # A closed leaf with no undefined ELF symbols already contains
             # every source dependency. Reuse this run's independently compiled
             # unit; no whole-image parse or repeat lowering is necessary.
+            folder.mkdir(exist_ok=True); created_folder = True
             unit_object = folder/'unit.o'
             unit_object.write_bytes(gzip.decompress((run/'objects'/f'{index}.o.gz').read_bytes()))
             standalone = not subprocess.check_output(['llvm-nm-18', '--undefined-only', unit_object], text=True).strip()
@@ -487,8 +489,9 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
             if outcomes.restore(preparation_key, index, run):
                 row.update(verification='ready', preparation_cached=True,
                            preparation_cache_key=preparation_key)
-                shutil.rmtree(folder)
+                if created_folder: shutil.rmtree(folder)
                 return
+        if not created_folder: folder.mkdir(exist_ok=True)
         if standalone:
             # Use the real compiled leaf, or retain ordinary unresolved symbols
             # for open graphs. Libbpf's actual link rejection is measured in

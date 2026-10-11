@@ -92,6 +92,48 @@ class TerminalPreparation(unittest.TestCase):
         blob.unlink()
         self.assertFalse(plan.restore(identity, 0, self.root/'restored'))
 
+    def test_warm_open_graph_skips_working_directory_but_miss_uses_real_body(self):
+        inventory = [dict(id='0', function='root', callees='callee', indirect='0'),
+                     dict(id='1', function='callee', callees='', indirect='0')]
+        rows = {0: dict(function='root', compiled=True, verification='pending'),
+                1: dict(function='callee', compiled=False, verification='pending')}
+        result = self.root/'prepared'
+        body = b'actual typed root with unresolved callee'
+        run.packed(result/'units/0.bc.gz', body)
+        stages = [('types', ['pass'], 'lower,verify')]
+        with patch.object(run, 'CACHE', self.cache), patch.object(run, 'CANONICAL', self.root), \
+             patch.object(run, 'FROZEN_STAGES', stages), \
+             patch.object(run, 'environment', return_value={}), \
+             patch('compile_results.shutil.which', side_effect=lambda name: str(self.root/name)):
+            plan = PreparationResults(run, self.root)
+            identity = plan.identity(content(body), 'root', ['root', 'callee'], True)
+            self.assertTrue(plan.save(identity, b'actual load object', self.logs()))
+            mkdir = Path.mkdir
+            def forbid_work(path, *args, **kwargs):
+                self.assertNotEqual(path, self.root/'loads/0')
+                return mkdir(path, *args, **kwargs)
+            with patch.object(Path, 'mkdir', forbid_work), \
+                 patch.object(run, 'cached_command', side_effect=AssertionError('warm preparation ran compiler')):
+                self.assertEqual(run.assemble_all(self.root, result, None, inventory, rows, 1), [0])
+            self.assertEqual(rows[0]['blocking_callees'], ['callee'])
+            self.assertEqual(rows[0]['closure_blocker'], 'uncompiled_callee')
+            self.assertEqual(gzip.decompress((result/'load-objects/0.o.gz').read_bytes()), b'actual load object')
+            self.assertFalse((self.root/'loads/0').exists())
+
+            self.cache.path('blobs', content(b'actual load object'), '.gz').write_bytes(b'')
+            rows[0]['verification'] = 'pending'
+            observed = []
+            def compile_real(_, argv, log, inputs, outputs):
+                observed.append(next(iter(inputs.values())).read_bytes())
+                for output in outputs.values(): output.write_bytes(body if 'driver' in str(output) else b'actual load object')
+                log.parent.mkdir(parents=True, exist_ok=True)
+                log.write_bytes(self.logs()['codegen.gz'])
+                return 0, ''
+            with patch.object(run, 'cached_command', compile_real):
+                self.assertEqual(run.assemble_all(self.root, result, None, inventory, rows, 1), [0])
+            self.assertEqual(observed, [body, body])
+            self.assertFalse((self.root/'loads/0').exists())
+
 
 if __name__ == '__main__':
     unittest.main()
