@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-11T02:08:31.679711+00:00. 3193 entries.
+Inventory updated 2026-10-11T02:09:27.635099+00:00. 3193 entries.
 
 Recorded retained storage: 19,077,017,600 allocated bytes (17.767 GiB). Raw storage freed and recorded in this inventory: 65,444,425,728 allocated bytes (60.950 GiB).
 
@@ -3146,7 +3146,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | wk-typed-store-image-094d11884 | 5,742,592 | 2026-10-10T19:20:51.610519+00:00 | WK: wk-typed-store-image-094d11884 | [wk-typed-store-image-094d11884.md](../../../docs/history/data/wk-typed-store-image-094d11884.md) | [wk-typed-store-image-094d11884.001.csv](../../../docs/history/data/wk-typed-store-image-094d11884.001.csv), [wk-typed-store-image-094d11884.published-host-preparation.csv](../../../docs/history/data/wk-typed-store-image-094d11884.published-host-preparation.csv) | retained WK (excluded from cleanup); committed image preparation is host-only; use WK producer report |
 | wk-20261010T201109Z | 561,291,264 | 2026-10-10T20:11:09Z | WK: wk-20261010T201109Z | [wk-20261010T201109Z.md](../../../docs/history/data/wk-20261010T201109Z.md) | [wk-20261010T201109Z.001.csv](../../../docs/history/data/wk-20261010T201109Z.001.csv) | missing since prior inventory (removed outside DA) |
 | wk-20261010T222602Z | 514,658,304 | 2026-10-10T22:26:02Z | WK: wk-20261010T222602Z | [wk-20261010T222602Z.md](../../../docs/history/data/wk-20261010T222602Z.md) | [wk-20261010T222602Z.001.csv](../../../docs/history/data/wk-20261010T222602Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
-| p-cache-control-20261011 | 12,288 | 2026-10-11 | P: p-cache-control-20261011 |  |  | retained directory |
+| p-cache-control-20261011 | 12,288 | 2026-10-11 | P: p-cache-control-20261011 | [p-cache-control-20261011.md](../../../docs/history/data/p-cache-control-20261011.md) | [p-cache-control-20261011.001.csv](../../../docs/history/data/p-cache-control-20261011.001.csv) | retained directory |
 | p-cmov-access-20261011 | 5,079,040 | 2026-10-11 | P: p-cmov-access-20261011 | [p-cmov-access-20261011.md](../../../docs/history/data/p-cmov-access-20261011.md) | [p-cmov-access-20261011.001.csv](../../../docs/history/data/p-cmov-access-20261011.001.csv) | missing since prior inventory (removed outside DA) |
 | p-cmov-access-20261011.tar.gz | 1,712,128 | 2026-10-11 | P: p-cmov-access-20261011 | [p-cmov-access-20261011.tar.gz.md](../../../docs/history/data/p-cmov-access-20261011.tar.gz.md) | [p-cmov-access-20261011.tar.gz.001.csv](../../../docs/history/data/p-cmov-access-20261011.tar.gz.001.csv) | retained archive |
 | p-configured-refusal-20261011 | 4,669,440 | 2026-10-11 | P: p-configured-refusal-20261011 | [p-configured-refusal-20261011.md](../../../docs/history/data/p-configured-refusal-20261011.md) | [p-configured-refusal-20261011.001.csv](../../../docs/history/data/p-configured-refusal-20261011.001.csv) | missing since prior inventory (removed outside DA) |
