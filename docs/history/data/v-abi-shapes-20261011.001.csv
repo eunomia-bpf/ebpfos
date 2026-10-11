@@ -1,0 +1,704 @@
+member,line_in_preview,record,key,value
+v-abi-shapes-20261011/host/units.tsv,0,json,rows,2
+v-abi-shapes-20261011/host/units.tsv,0,json,columns.length,2
+v-abi-shapes-20261011/host/units.tsv,0,json,columns[0],function
+v-abi-shapes-20261011/host/units.tsv,0,json,columns[1],unit
+v-abi-shapes-20261011/host/units.tsv,0,json,malformed_rows,0
+v-abi-shapes-20261011/host/units.tsv,0,json,header_recognized,true
+v-abi-shapes-20261011/host/units.tsv,0,json,preface.length,0
+v-abi-shapes-20261011/host/units.tsv,0,json,schema_known,true
+v-abi-shapes-20261011/host/units.tsv,0,json,schema_source,named header
+v-abi-shapes-20261011/host/units.tsv,0,json,outcomes.length,0
+v-abi-shapes-20261011/host/units.tsv,0,json,small_rows.length,2
+v-abi-shapes-20261011/host/units.tsv,0,json,small_rows[0].length,2
+v-abi-shapes-20261011/host/units.tsv,0,json,small_rows[0][0],root
+v-abi-shapes-20261011/host/units.tsv,0,json,small_rows[0][1],caller.bc
+v-abi-shapes-20261011/host/units.tsv,0,json,small_rows[1].length,2
+v-abi-shapes-20261011/host/units.tsv,0,json,small_rows[1][0],shared
+v-abi-shapes-20261011/host/units.tsv,0,json,small_rows[1][1],extension.bc
+v-abi-shapes-20261011/host/commands.json,0,json,.length,29
+v-abi-shapes-20261011/host/commands.json,0,json,[0].label,source
+v-abi-shapes-20261011/host/commands.json,0,json,[0].argv.length,10
+v-abi-shapes-20261011/host/commands.json,0,json,[0].argv[0],clang-18
+v-abi-shapes-20261011/host/commands.json,0,json,[0].argv[1],-target
+v-abi-shapes-20261011/host/commands.json,0,json,[0].argv[2],bpf
+v-abi-shapes-20261011/host/commands.json,0,json,[0].argv[3],-O2
+v-abi-shapes-20261011/host/commands.json,0,json,[0].argv[4],-g
+v-abi-shapes-20261011/host/commands.json,0,json,[0].argv[5],-emit-llvm
+v-abi-shapes-20261011/host/commands.json,0,json,[0].argv[6],-c
+v-abi-shapes-20261011/host/commands.json,0,json,[0].argv[7],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_arg_packets.c
+v-abi-shapes-20261011/host/commands.json,0,json,[0].argv[8],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[0].argv[9],results/v-abi-shapes-20261011/host/source.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[0].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[1].label,baseline
+v-abi-shapes-20261011/host/commands.json,0,json,[1].argv.length,7
+v-abi-shapes-20261011/host/commands.json,0,json,[1].argv[0],llc-18
+v-abi-shapes-20261011/host/commands.json,0,json,[1].argv[1],-mtriple=bpf
+v-abi-shapes-20261011/host/commands.json,0,json,[1].argv[2],-mcpu=v3
+v-abi-shapes-20261011/host/commands.json,0,json,[1].argv[3],-filetype=obj
+v-abi-shapes-20261011/host/commands.json,0,json,[1].argv[4],results/v-abi-shapes-20261011/host/source.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[1].argv[5],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[1].argv[6],results/v-abi-shapes-20261011/host/baseline.o
+v-abi-shapes-20261011/host/commands.json,0,json,[1].rc,1
+v-abi-shapes-20261011/host/commands.json,0,json,[2].label,lower
+v-abi-shapes-20261011/host/commands.json,0,json,[2].argv.length,6
+v-abi-shapes-20261011/host/commands.json,0,json,[2].argv[0],opt-18
+v-abi-shapes-20261011/host/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/results/v-abi-shapes-20261011/candidate/arg-packets.so
+v-abi-shapes-20261011/host/commands.json,0,json,[2].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-abi-shapes-20261011/host/commands.json,0,json,[2].argv[3],results/v-abi-shapes-20261011/host/source.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[2].argv[4],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[2].argv[5],results/v-abi-shapes-20261011/host/fixed.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[2].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[3].label,repeat
+v-abi-shapes-20261011/host/commands.json,0,json,[3].argv.length,6
+v-abi-shapes-20261011/host/commands.json,0,json,[3].argv[0],opt-18
+v-abi-shapes-20261011/host/commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/results/v-abi-shapes-20261011/candidate/arg-packets.so
+v-abi-shapes-20261011/host/commands.json,0,json,[3].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-abi-shapes-20261011/host/commands.json,0,json,[3].argv[3],results/v-abi-shapes-20261011/host/fixed.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[3].argv[4],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[3].argv[5],results/v-abi-shapes-20261011/host/twice.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[3].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[4].label,ir
+v-abi-shapes-20261011/host/commands.json,0,json,[4].argv.length,4
+v-abi-shapes-20261011/host/commands.json,0,json,[4].argv[0],llvm-dis-18
+v-abi-shapes-20261011/host/commands.json,0,json,[4].argv[1],results/v-abi-shapes-20261011/host/fixed.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[4].argv[2],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[4].argv[3],-
+v-abi-shapes-20261011/host/commands.json,0,json,[4].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[5].label,bpf-codegen
+v-abi-shapes-20261011/host/commands.json,0,json,[5].argv.length,7
+v-abi-shapes-20261011/host/commands.json,0,json,[5].argv[0],llc-18
+v-abi-shapes-20261011/host/commands.json,0,json,[5].argv[1],-mtriple=bpf
+v-abi-shapes-20261011/host/commands.json,0,json,[5].argv[2],-mcpu=v3
+v-abi-shapes-20261011/host/commands.json,0,json,[5].argv[3],-filetype=obj
+v-abi-shapes-20261011/host/commands.json,0,json,[5].argv[4],results/v-abi-shapes-20261011/host/fixed.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[5].argv[5],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[5].argv[6],results/v-abi-shapes-20261011/host/fixed.o
+v-abi-shapes-20261011/host/commands.json,0,json,[5].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[6].label,lifetimes-source
+v-abi-shapes-20261011/host/commands.json,0,json,[6].argv.length,10
+v-abi-shapes-20261011/host/commands.json,0,json,[6].argv[0],clang-18
+v-abi-shapes-20261011/host/commands.json,0,json,[6].argv[1],-target
+v-abi-shapes-20261011/host/commands.json,0,json,[6].argv[2],bpf
+v-abi-shapes-20261011/host/commands.json,0,json,[6].argv[3],-O2
+v-abi-shapes-20261011/host/commands.json,0,json,[6].argv[4],-g
+v-abi-shapes-20261011/host/commands.json,0,json,[6].argv[5],-emit-llvm
+v-abi-shapes-20261011/host/commands.json,0,json,[6].argv[6],-c
+v-abi-shapes-20261011/host/commands.json,0,json,[6].argv[7],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_packet_lifetimes.c
+v-abi-shapes-20261011/host/commands.json,0,json,[6].argv[8],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[6].argv[9],results/v-abi-shapes-20261011/host/lifetimes.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[6].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[7].label,lifetimes-lower
+v-abi-shapes-20261011/host/commands.json,0,json,[7].argv.length,6
+v-abi-shapes-20261011/host/commands.json,0,json,[7].argv[0],opt-18
+v-abi-shapes-20261011/host/commands.json,0,json,[7].argv[1],-load-pass-plugin=/workspaces/repository/results/v-abi-shapes-20261011/candidate/arg-packets.so
+v-abi-shapes-20261011/host/commands.json,0,json,[7].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-abi-shapes-20261011/host/commands.json,0,json,[7].argv[3],results/v-abi-shapes-20261011/host/lifetimes.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[7].argv[4],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[7].argv[5],results/v-abi-shapes-20261011/host/lifetimes-fixed.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[7].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[8].label,lifetimes-codegen
+v-abi-shapes-20261011/host/commands.json,0,json,[8].argv.length,7
+v-abi-shapes-20261011/host/commands.json,0,json,[8].argv[0],llc-18
+v-abi-shapes-20261011/host/commands.json,0,json,[8].argv[1],-mtriple=bpf
+v-abi-shapes-20261011/host/commands.json,0,json,[8].argv[2],-mcpu=v3
+v-abi-shapes-20261011/host/commands.json,0,json,[8].argv[3],-filetype=obj
+v-abi-shapes-20261011/host/commands.json,0,json,[8].argv[4],results/v-abi-shapes-20261011/host/lifetimes-fixed.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[8].argv[5],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[8].argv[6],results/v-abi-shapes-20261011/host/lifetimes.o
+v-abi-shapes-20261011/host/commands.json,0,json,[8].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[9].label,unsupported-before
+v-abi-shapes-20261011/host/commands.json,0,json,[9].argv.length,5
+v-abi-shapes-20261011/host/commands.json,0,json,[9].argv[0],opt-18
+v-abi-shapes-20261011/host/commands.json,0,json,[9].argv[1],-passes=verify
+v-abi-shapes-20261011/host/commands.json,0,json,[9].argv[2],results/v-abi-shapes-20261011/host/unsupported.ll
+v-abi-shapes-20261011/host/commands.json,0,json,[9].argv[3],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[9].argv[4],results/v-abi-shapes-20261011/host/unsupported-before.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[9].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[10].label,unsupported-after
+v-abi-shapes-20261011/host/commands.json,0,json,[10].argv.length,6
+v-abi-shapes-20261011/host/commands.json,0,json,[10].argv[0],opt-18
+v-abi-shapes-20261011/host/commands.json,0,json,[10].argv[1],-load-pass-plugin=/workspaces/repository/results/v-abi-shapes-20261011/candidate/arg-packets.so
+v-abi-shapes-20261011/host/commands.json,0,json,[10].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-abi-shapes-20261011/host/commands.json,0,json,[10].argv[3],results/v-abi-shapes-20261011/host/unsupported.ll
+v-abi-shapes-20261011/host/commands.json,0,json,[10].argv[4],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[10].argv[5],results/v-abi-shapes-20261011/host/unsupported-after.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[10].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[11].label,pointer-source
+v-abi-shapes-20261011/host/commands.json,0,json,[11].argv.length,10
+v-abi-shapes-20261011/host/commands.json,0,json,[11].argv[0],clang-18
+v-abi-shapes-20261011/host/commands.json,0,json,[11].argv[1],-target
+v-abi-shapes-20261011/host/commands.json,0,json,[11].argv[2],bpf
+v-abi-shapes-20261011/host/commands.json,0,json,[11].argv[3],-O2
+v-abi-shapes-20261011/host/commands.json,0,json,[11].argv[4],-g
+v-abi-shapes-20261011/host/commands.json,0,json,[11].argv[5],-emit-llvm
+v-abi-shapes-20261011/host/commands.json,0,json,[11].argv[6],-c
+v-abi-shapes-20261011/host/commands.json,0,json,[11].argv[7],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c
+v-abi-shapes-20261011/host/commands.json,0,json,[11].argv[8],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[11].argv[9],results/v-abi-shapes-20261011/host/pointers.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[11].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[12].label,pointer-baseline
+v-abi-shapes-20261011/host/commands.json,0,json,[12].argv.length,7
+v-abi-shapes-20261011/host/commands.json,0,json,[12].argv[0],llc-18
+v-abi-shapes-20261011/host/commands.json,0,json,[12].argv[1],-mtriple=bpf
+v-abi-shapes-20261011/host/commands.json,0,json,[12].argv[2],-mcpu=v3
+v-abi-shapes-20261011/host/commands.json,0,json,[12].argv[3],-filetype=obj
+v-abi-shapes-20261011/host/commands.json,0,json,[12].argv[4],results/v-abi-shapes-20261011/host/pointers.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[12].argv[5],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[12].argv[6],results/v-abi-shapes-20261011/host/pointers-baseline.o
+v-abi-shapes-20261011/host/commands.json,0,json,[12].rc,1
+v-abi-shapes-20261011/host/commands.json,0,json,[13].label,pointer-lower
+v-abi-shapes-20261011/host/commands.json,0,json,[13].argv.length,6
+v-abi-shapes-20261011/host/commands.json,0,json,[13].argv[0],opt-18
+v-abi-shapes-20261011/host/commands.json,0,json,[13].argv[1],-load-pass-plugin=/workspaces/repository/results/v-abi-shapes-20261011/candidate/arg-packets.so
+v-abi-shapes-20261011/host/commands.json,0,json,[13].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-abi-shapes-20261011/host/commands.json,0,json,[13].argv[3],results/v-abi-shapes-20261011/host/pointers.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[13].argv[4],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[13].argv[5],results/v-abi-shapes-20261011/host/pointers-fixed.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[13].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[14].label,pointer-ir
+v-abi-shapes-20261011/host/commands.json,0,json,[14].argv.length,4
+v-abi-shapes-20261011/host/commands.json,0,json,[14].argv[0],llvm-dis-18
+v-abi-shapes-20261011/host/commands.json,0,json,[14].argv[1],results/v-abi-shapes-20261011/host/pointers-fixed.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[14].argv[2],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[14].argv[3],-
+v-abi-shapes-20261011/host/commands.json,0,json,[14].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[15].label,pointer-repeat
+v-abi-shapes-20261011/host/commands.json,0,json,[15].argv.length,6
+v-abi-shapes-20261011/host/commands.json,0,json,[15].argv[0],opt-18
+v-abi-shapes-20261011/host/commands.json,0,json,[15].argv[1],-load-pass-plugin=/workspaces/repository/results/v-abi-shapes-20261011/candidate/arg-packets.so
+v-abi-shapes-20261011/host/commands.json,0,json,[15].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-abi-shapes-20261011/host/commands.json,0,json,[15].argv[3],results/v-abi-shapes-20261011/host/pointers-fixed.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[15].argv[4],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[15].argv[5],results/v-abi-shapes-20261011/host/pointers-twice.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[15].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[16].label,pointer-twice-ir
+v-abi-shapes-20261011/host/commands.json,0,json,[16].argv.length,4
+v-abi-shapes-20261011/host/commands.json,0,json,[16].argv[0],llvm-dis-18
+v-abi-shapes-20261011/host/commands.json,0,json,[16].argv[1],results/v-abi-shapes-20261011/host/pointers-twice.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[16].argv[2],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[16].argv[3],-
+v-abi-shapes-20261011/host/commands.json,0,json,[16].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[17].label,pointer-codegen
+v-abi-shapes-20261011/host/commands.json,0,json,[17].argv.length,7
+v-abi-shapes-20261011/host/commands.json,0,json,[17].argv[0],llc-18
+v-abi-shapes-20261011/host/commands.json,0,json,[17].argv[1],-mtriple=bpf
+v-abi-shapes-20261011/host/commands.json,0,json,[17].argv[2],-mcpu=v3
+v-abi-shapes-20261011/host/commands.json,0,json,[17].argv[3],-filetype=obj
+v-abi-shapes-20261011/host/commands.json,0,json,[17].argv[4],results/v-abi-shapes-20261011/host/pointers-fixed.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[17].argv[5],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[17].argv[6],results/v-abi-shapes-20261011/host/pointers.o
+v-abi-shapes-20261011/host/commands.json,0,json,[17].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[18].label,native
+v-abi-shapes-20261011/host/commands.json,0,json,[18].argv.length,8
+v-abi-shapes-20261011/host/commands.json,0,json,[18].argv[0],clang-18
+v-abi-shapes-20261011/host/commands.json,0,json,[18].argv[1],-O2
+v-abi-shapes-20261011/host/commands.json,0,json,[18].argv[2],-g
+v-abi-shapes-20261011/host/commands.json,0,json,[18].argv[3],-emit-llvm
+v-abi-shapes-20261011/host/commands.json,0,json,[18].argv[4],-c
+v-abi-shapes-20261011/host/commands.json,0,json,[18].argv[5],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_arg_packets.c
+v-abi-shapes-20261011/host/commands.json,0,json,[18].argv[6],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[18].argv[7],results/v-abi-shapes-20261011/host/native.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[18].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[19].label,native-before
+v-abi-shapes-20261011/host/commands.json,0,json,[19].argv.length,5
+v-abi-shapes-20261011/host/commands.json,0,json,[19].argv[0],opt-18
+v-abi-shapes-20261011/host/commands.json,0,json,[19].argv[1],-passes=verify
+v-abi-shapes-20261011/host/commands.json,0,json,[19].argv[2],results/v-abi-shapes-20261011/host/native.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[19].argv[3],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[19].argv[4],results/v-abi-shapes-20261011/host/native-before.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[19].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[20].label,native-after
+v-abi-shapes-20261011/host/commands.json,0,json,[20].argv.length,6
+v-abi-shapes-20261011/host/commands.json,0,json,[20].argv[0],opt-18
+v-abi-shapes-20261011/host/commands.json,0,json,[20].argv[1],-load-pass-plugin=/workspaces/repository/results/v-abi-shapes-20261011/candidate/arg-packets.so
+v-abi-shapes-20261011/host/commands.json,0,json,[20].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-abi-shapes-20261011/host/commands.json,0,json,[20].argv[3],results/v-abi-shapes-20261011/host/native.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[20].argv[4],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[20].argv[5],results/v-abi-shapes-20261011/host/native-after.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[20].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[21].label,declaration
+v-abi-shapes-20261011/host/commands.json,0,json,[21].argv.length,6
+v-abi-shapes-20261011/host/commands.json,0,json,[21].argv[0],opt-18
+v-abi-shapes-20261011/host/commands.json,0,json,[21].argv[1],-load-pass-plugin=/workspaces/repository/results/v-abi-shapes-20261011/candidate/arg-packets.so
+v-abi-shapes-20261011/host/commands.json,0,json,[21].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-abi-shapes-20261011/host/commands.json,0,json,[21].argv[3],results/v-abi-shapes-20261011/host/declaration.ll
+v-abi-shapes-20261011/host/commands.json,0,json,[21].argv[4],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[21].argv[5],results/v-abi-shapes-20261011/host/declaration.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[21].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[22].label,caller-packet
+v-abi-shapes-20261011/host/commands.json,0,json,[22].argv.length,6
+v-abi-shapes-20261011/host/commands.json,0,json,[22].argv[0],opt-18
+v-abi-shapes-20261011/host/commands.json,0,json,[22].argv[1],-load-pass-plugin=/workspaces/repository/results/v-abi-shapes-20261011/candidate/arg-packets.so
+v-abi-shapes-20261011/host/commands.json,0,json,[22].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-abi-shapes-20261011/host/commands.json,0,json,[22].argv[3],results/v-abi-shapes-20261011/host/caller.ll
+v-abi-shapes-20261011/host/commands.json,0,json,[22].argv[4],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[22].argv[5],results/v-abi-shapes-20261011/host/caller.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[22].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[23].label,good-packet
+v-abi-shapes-20261011/host/commands.json,0,json,[23].argv.length,6
+v-abi-shapes-20261011/host/commands.json,0,json,[23].argv[0],opt-18
+v-abi-shapes-20261011/host/commands.json,0,json,[23].argv[1],-load-pass-plugin=/workspaces/repository/results/v-abi-shapes-20261011/candidate/arg-packets.so
+v-abi-shapes-20261011/host/commands.json,0,json,[23].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-abi-shapes-20261011/host/commands.json,0,json,[23].argv[3],results/v-abi-shapes-20261011/host/good.ll
+v-abi-shapes-20261011/host/commands.json,0,json,[23].argv[4],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[23].argv[5],results/v-abi-shapes-20261011/host/good.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[23].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[24].label,good-link
+v-abi-shapes-20261011/host/commands.json,0,json,[24].argv.length,9
+v-abi-shapes-20261011/host/commands.json,0,json,[24].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261011T002309Z/linker
+v-abi-shapes-20261011/host/commands.json,0,json,[24].argv[1],--members
+v-abi-shapes-20261011/host/commands.json,0,json,[24].argv[2],/workspaces/repository/results/v-abi-shapes-20261011/host/members
+v-abi-shapes-20261011/host/commands.json,0,json,[24].argv[3],--units
+v-abi-shapes-20261011/host/commands.json,0,json,[24].argv[4],/workspaces/repository/results/v-abi-shapes-20261011/host/units.tsv
+v-abi-shapes-20261011/host/commands.json,0,json,[24].argv[5],--out
+v-abi-shapes-20261011/host/commands.json,0,json,[24].argv[6],/workspaces/repository/results/v-abi-shapes-20261011/host/linked-good.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[24].argv[7],--graph
+v-abi-shapes-20261011/host/commands.json,0,json,[24].argv[8],/workspaces/repository/results/v-abi-shapes-20261011/host/linked-good.tsv
+v-abi-shapes-20261011/host/commands.json,0,json,[24].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[25].label,width-packet
+v-abi-shapes-20261011/host/commands.json,0,json,[25].argv.length,6
+v-abi-shapes-20261011/host/commands.json,0,json,[25].argv[0],opt-18
+v-abi-shapes-20261011/host/commands.json,0,json,[25].argv[1],-load-pass-plugin=/workspaces/repository/results/v-abi-shapes-20261011/candidate/arg-packets.so
+v-abi-shapes-20261011/host/commands.json,0,json,[25].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-abi-shapes-20261011/host/commands.json,0,json,[25].argv[3],results/v-abi-shapes-20261011/host/width.ll
+v-abi-shapes-20261011/host/commands.json,0,json,[25].argv[4],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[25].argv[5],results/v-abi-shapes-20261011/host/width.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[25].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[26].label,width-link
+v-abi-shapes-20261011/host/commands.json,0,json,[26].argv.length,9
+v-abi-shapes-20261011/host/commands.json,0,json,[26].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261011T002309Z/linker
+v-abi-shapes-20261011/host/commands.json,0,json,[26].argv[1],--members
+v-abi-shapes-20261011/host/commands.json,0,json,[26].argv[2],/workspaces/repository/results/v-abi-shapes-20261011/host/members
+v-abi-shapes-20261011/host/commands.json,0,json,[26].argv[3],--units
+v-abi-shapes-20261011/host/commands.json,0,json,[26].argv[4],/workspaces/repository/results/v-abi-shapes-20261011/host/units.tsv
+v-abi-shapes-20261011/host/commands.json,0,json,[26].argv[5],--out
+v-abi-shapes-20261011/host/commands.json,0,json,[26].argv[6],/workspaces/repository/results/v-abi-shapes-20261011/host/linked-width.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[26].argv[7],--graph
+v-abi-shapes-20261011/host/commands.json,0,json,[26].argv[8],/workspaces/repository/results/v-abi-shapes-20261011/host/linked-width.tsv
+v-abi-shapes-20261011/host/commands.json,0,json,[26].rc,1
+v-abi-shapes-20261011/host/commands.json,0,json,[27].label,extension-packet
+v-abi-shapes-20261011/host/commands.json,0,json,[27].argv.length,6
+v-abi-shapes-20261011/host/commands.json,0,json,[27].argv[0],opt-18
+v-abi-shapes-20261011/host/commands.json,0,json,[27].argv[1],-load-pass-plugin=/workspaces/repository/results/v-abi-shapes-20261011/candidate/arg-packets.so
+v-abi-shapes-20261011/host/commands.json,0,json,[27].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-abi-shapes-20261011/host/commands.json,0,json,[27].argv[3],results/v-abi-shapes-20261011/host/extension.ll
+v-abi-shapes-20261011/host/commands.json,0,json,[27].argv[4],-o
+v-abi-shapes-20261011/host/commands.json,0,json,[27].argv[5],results/v-abi-shapes-20261011/host/extension.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[27].rc,0
+v-abi-shapes-20261011/host/commands.json,0,json,[28].label,extension-link
+v-abi-shapes-20261011/host/commands.json,0,json,[28].argv.length,9
+v-abi-shapes-20261011/host/commands.json,0,json,[28].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261011T002309Z/linker
+v-abi-shapes-20261011/host/commands.json,0,json,[28].argv[1],--members
+v-abi-shapes-20261011/host/commands.json,0,json,[28].argv[2],/workspaces/repository/results/v-abi-shapes-20261011/host/members
+v-abi-shapes-20261011/host/commands.json,0,json,[28].argv[3],--units
+v-abi-shapes-20261011/host/commands.json,0,json,[28].argv[4],/workspaces/repository/results/v-abi-shapes-20261011/host/units.tsv
+v-abi-shapes-20261011/host/commands.json,0,json,[28].argv[5],--out
+v-abi-shapes-20261011/host/commands.json,0,json,[28].argv[6],/workspaces/repository/results/v-abi-shapes-20261011/host/linked-extension.bc
+v-abi-shapes-20261011/host/commands.json,0,json,[28].argv[7],--graph
+v-abi-shapes-20261011/host/commands.json,0,json,[28].argv[8],/workspaces/repository/results/v-abi-shapes-20261011/host/linked-extension.tsv
+v-abi-shapes-20261011/host/commands.json,0,json,[28].rc,1
+v-abi-shapes-20261011/host/ir.log,202,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !13, splitDebugInlining: false, nameTableKind: None)"
+v-abi-shapes-20261011/host/ir.log,223,observation,text,"!23 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-abi-shapes-20261011/host/ir.log,234,observation,text,"!34 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !28, file: !6, line: 4, baseType: !5, size: 64, offset: 320)"
+v-abi-shapes-20261011/host/ir.log,293,observation,text,"!93 = distinct !DISubprogram(name: ""seven_pointer_result"", scope: !6, file: !6, line: 607, type: !94, scopeLine: 608, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !96)"
+v-abi-shapes-20261011/host/width-link.log,1,observation,text,component unit ABI mismatch: shared
+v-abi-shapes-20261011/host/pointer-ir.log,739,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !25, splitDebugInlining: false, nameTableKind: None)"
+v-abi-shapes-20261011/host/pointer-ir.log,775,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-abi-shapes-20261011/host/pointer-ir.log,803,observation,text,"!66 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !60, file: !6, line: 142, baseType: !5, size: 64, offset: 320)"
+v-abi-shapes-20261011/host/baseline.log,1,observation,text,"error: <unknown>:0:0: in function seven i64 (i64, i32, i64, i32, i8, i16, i64): stack arguments are not supported"
+v-abi-shapes-20261011/host/baseline.log,3,observation,text,"error: <unknown>:0:0: in function seven_pointer_result ptr (i64, i32, i64, i32, i8, i16, i64): stack arguments are not supported"
+v-abi-shapes-20261011/host/baseline.log,5,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:616:22: in function __v_scalar_driver i32 (ptr): 0x55f4b3023940: i64 = GlobalAddress<ptr @seven_pointer_result> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:616:22 too many arguments"
+v-abi-shapes-20261011/host/baseline.log,7,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:621:15: in function __v_scalar_driver i32 (ptr): 0x55f4b3024350: i64 = GlobalAddress<ptr @seven> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:621:15 too many arguments"
+v-abi-shapes-20261011/host/linked-good.tsv,0,json,rows,1
+v-abi-shapes-20261011/host/linked-good.tsv,0,json,columns.length,3
+v-abi-shapes-20261011/host/linked-good.tsv,0,json,columns[0],caller
+v-abi-shapes-20261011/host/linked-good.tsv,0,json,columns[1],callee
+v-abi-shapes-20261011/host/linked-good.tsv,0,json,columns[2],kind
+v-abi-shapes-20261011/host/linked-good.tsv,0,json,malformed_rows,0
+v-abi-shapes-20261011/host/linked-good.tsv,0,json,header_recognized,true
+v-abi-shapes-20261011/host/linked-good.tsv,0,json,preface.length,0
+v-abi-shapes-20261011/host/linked-good.tsv,0,json,schema_known,true
+v-abi-shapes-20261011/host/linked-good.tsv,0,json,schema_source,named header
+v-abi-shapes-20261011/host/linked-good.tsv,0,json,counts.kind.compiled_direct,1
+v-abi-shapes-20261011/host/linked-good.tsv,0,json,outcomes.length,0
+v-abi-shapes-20261011/host/linked-good.tsv,0,json,small_rows.length,1
+v-abi-shapes-20261011/host/linked-good.tsv,0,json,small_rows[0].length,3
+v-abi-shapes-20261011/host/linked-good.tsv,0,json,small_rows[0][0],root
+v-abi-shapes-20261011/host/linked-good.tsv,0,json,small_rows[0][1],shared
+v-abi-shapes-20261011/host/linked-good.tsv,0,json,small_rows[0][2],compiled_direct
+v-abi-shapes-20261011/host/extension-link.log,1,observation,text,component unit ABI mismatch: shared
+v-abi-shapes-20261011/host/pointer-baseline.log,1,observation,text,"error: <unknown>:0:0: in function six_forwarded_unused i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+v-abi-shapes-20261011/host/pointer-baseline.log,3,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:9:10: in function six_forwarded_unused i64 (ptr, ptr, ptr, ptr, ptr, i64): 0x5ac21e96cb80: i64 = GlobalAddress<ptr @six_with_unused> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:9:10 too many arguments"
+v-abi-shapes-20261011/host/pointer-baseline.log,5,observation,text,"error: <unknown>:0:0: in function six_with_unused i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+v-abi-shapes-20261011/host/pointer-baseline.log,7,observation,text,"error: <unknown>:0:0: in function six_with_reads i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+v-abi-shapes-20261011/host/pointer-baseline.log,9,observation,text,"error: <unknown>:0:0: in function six_with_chain i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+v-abi-shapes-20261011/host/pointer-baseline.log,11,observation,text,"error: <unknown>:0:0: in function five_addresses i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+v-abi-shapes-20261011/host/pointer-baseline.log,13,observation,text,"error: <unknown>:0:0: in function six_pointer_offsets i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+v-abi-shapes-20261011/host/pointer-baseline.log,15,observation,text,"error: <unknown>:0:0: in function nine i64 (i64, i32, i64, i32, ptr, i8, i16, ptr, i64): stack arguments are not supported"
+v-abi-shapes-20261011/host/pointer-baseline.log,17,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:211:21: in function __v_scalar_driver i32 (ptr): 0x5ac21e99e8c0: i64 = GlobalAddress<ptr @six_pointer_offsets> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:211:21 too many arguments"
+v-abi-shapes-20261011/host/pointer-baseline.log,19,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:214:21: in function __v_scalar_driver i32 (ptr): 0x5ac21e99ea80: i64 = GlobalAddress<ptr @six_pointer_offsets> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:214:21 too many arguments"
+v-abi-shapes-20261011/host/pointer-baseline.log,21,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:224:21: in function __v_scalar_driver i32 (ptr): 0x5ac21e96c800: i64 = GlobalAddress<ptr @six_with_chain> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:224:21 too many arguments"
+v-abi-shapes-20261011/host/pointer-baseline.log,23,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:227:21: in function __v_scalar_driver i32 (ptr): 0x5ac21e96d520: i64 = GlobalAddress<ptr @six_with_chain> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:227:21 too many arguments"
+v-abi-shapes-20261011/host/pointer-baseline.log,25,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:229:20: in function __v_scalar_driver i32 (ptr): 0x5ac21e99e3f0: i64 = GlobalAddress<ptr @six_forwarded_unused> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:229:20 too many arguments"
+v-abi-shapes-20261011/host/pointer-baseline.log,27,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:235:21: in function __v_scalar_driver i32 (ptr): 0x5ac21e99ea80: i64 = GlobalAddress<ptr @six_with_reads> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:235:21 too many arguments"
+v-abi-shapes-20261011/host/pointer-baseline.log,29,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:238:21: in function __v_scalar_driver i32 (ptr): 0x5ac21e96c6b0: i64 = GlobalAddress<ptr @six_with_reads> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:238:21 too many arguments"
+v-abi-shapes-20261011/host/pointer-baseline.log,31,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:243:19: in function __v_scalar_driver i32 (ptr): 0x5ac21e99eb60: i64 = GlobalAddress<ptr @six_with_unused> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:243:19 too many arguments"
+v-abi-shapes-20261011/host/pointer-baseline.log,33,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:249:19: in function __v_scalar_driver i32 (ptr): 0x5ac21e96d1a0: i64 = GlobalAddress<ptr @five_addresses> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:249:19 too many arguments"
+v-abi-shapes-20261011/host/pointer-baseline.log,35,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:254:17: in function __v_scalar_driver i32 (ptr): 0x5ac21e99e5b0: i64 = GlobalAddress<ptr @nine> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:254:17 too many arguments"
+v-abi-shapes-20261011/host/pointer-twice-ir.log,739,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !25, splitDebugInlining: false, nameTableKind: None)"
+v-abi-shapes-20261011/host/pointer-twice-ir.log,775,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-abi-shapes-20261011/host/pointer-twice-ir.log,803,observation,text,"!66 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !60, file: !6, line: 142, baseType: !5, size: 64, offset: 320)"
+v-abi-shapes-20261011/host/summary.json,0,json,mixed_width_tail,true
+v-abi-shapes-20261011/host/summary.json,0,json,nullable_packet_guard,true
+v-abi-shapes-20261011/host/summary.json,0,json,late_pointers_retained_in_registers,true
+v-abi-shapes-20261011/host/summary.json,0,json,idempotent,true
+v-abi-shapes-20261011/host/summary.json,0,json,unsupported_shapes_unchanged,true
+v-abi-shapes-20261011/host/summary.json,0,json,native_unchanged,true
+v-abi-shapes-20261011/host/summary.json,0,json,declaration_debug_scope,true
+v-abi-shapes-20261011/host/summary.json,0,json,typed_linker_refuses_tail_width_and_extension_mismatches,true
+v-abi-shapes-20261011/host/summary.json,0,json,sequential_and_nested_packets_fit_stock_stack,true
+v-abi-shapes-20261011/host/summary.json,0,json,stock_admission_claim,false
+v-abi-shapes-20261011/host-public/commands.json,0,json,.length,28
+v-abi-shapes-20261011/host-public/commands.json,0,json,[0].label,source
+v-abi-shapes-20261011/host-public/commands.json,0,json,[0].argv.length,10
+v-abi-shapes-20261011/host-public/commands.json,0,json,[0].argv[0],clang-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[0].argv[1],-target
+v-abi-shapes-20261011/host-public/commands.json,0,json,[0].argv[2],bpf
+v-abi-shapes-20261011/host-public/commands.json,0,json,[0].argv[3],-O2
+v-abi-shapes-20261011/host-public/commands.json,0,json,[0].argv[4],-g
+v-abi-shapes-20261011/host-public/commands.json,0,json,[0].argv[5],-emit-llvm
+v-abi-shapes-20261011/host-public/commands.json,0,json,[0].argv[6],-c
+v-abi-shapes-20261011/host-public/commands.json,0,json,[0].argv[7],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_arg_packets.c
+v-abi-shapes-20261011/host-public/commands.json,0,json,[0].argv[8],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[0].argv[9],results/v-abi-shapes-20261011/host-public/source.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[0].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[1].label,baseline
+v-abi-shapes-20261011/host-public/commands.json,0,json,[1].argv.length,7
+v-abi-shapes-20261011/host-public/commands.json,0,json,[1].argv[0],llc-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[1].argv[1],-mtriple=bpf
+v-abi-shapes-20261011/host-public/commands.json,0,json,[1].argv[2],-mcpu=v3
+v-abi-shapes-20261011/host-public/commands.json,0,json,[1].argv[3],-filetype=obj
+v-abi-shapes-20261011/host-public/commands.json,0,json,[1].argv[4],results/v-abi-shapes-20261011/host-public/source.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[1].argv[5],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[1].argv[6],results/v-abi-shapes-20261011/host-public/baseline.o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[1].rc,1
+v-abi-shapes-20261011/host-public/commands.json,0,json,[2].label,lower
+v-abi-shapes-20261011/host-public/commands.json,0,json,[2].argv.length,6
+v-abi-shapes-20261011/host-public/commands.json,0,json,[2].argv[0],opt-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/results/v-abi-shapes-20261011/candidate/arg-packets.so
+v-abi-shapes-20261011/host-public/commands.json,0,json,[2].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-abi-shapes-20261011/host-public/commands.json,0,json,[2].argv[3],results/v-abi-shapes-20261011/host-public/source.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[2].argv[4],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[2].argv[5],results/v-abi-shapes-20261011/host-public/fixed.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[2].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[3].label,repeat
+v-abi-shapes-20261011/host-public/commands.json,0,json,[3].argv.length,6
+v-abi-shapes-20261011/host-public/commands.json,0,json,[3].argv[0],opt-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/results/v-abi-shapes-20261011/candidate/arg-packets.so
+v-abi-shapes-20261011/host-public/commands.json,0,json,[3].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-abi-shapes-20261011/host-public/commands.json,0,json,[3].argv[3],results/v-abi-shapes-20261011/host-public/fixed.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[3].argv[4],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[3].argv[5],results/v-abi-shapes-20261011/host-public/twice.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[3].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[4].label,ir
+v-abi-shapes-20261011/host-public/commands.json,0,json,[4].argv.length,4
+v-abi-shapes-20261011/host-public/commands.json,0,json,[4].argv[0],llvm-dis-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[4].argv[1],results/v-abi-shapes-20261011/host-public/fixed.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[4].argv[2],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[4].argv[3],-
+v-abi-shapes-20261011/host-public/commands.json,0,json,[4].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[5].label,bpf-codegen
+v-abi-shapes-20261011/host-public/commands.json,0,json,[5].argv.length,7
+v-abi-shapes-20261011/host-public/commands.json,0,json,[5].argv[0],llc-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[5].argv[1],-mtriple=bpf
+v-abi-shapes-20261011/host-public/commands.json,0,json,[5].argv[2],-mcpu=v3
+v-abi-shapes-20261011/host-public/commands.json,0,json,[5].argv[3],-filetype=obj
+v-abi-shapes-20261011/host-public/commands.json,0,json,[5].argv[4],results/v-abi-shapes-20261011/host-public/fixed.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[5].argv[5],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[5].argv[6],results/v-abi-shapes-20261011/host-public/fixed.o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[5].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[6].label,lifetimes-source
+v-abi-shapes-20261011/host-public/commands.json,0,json,[6].argv.length,10
+v-abi-shapes-20261011/host-public/commands.json,0,json,[6].argv[0],clang-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[6].argv[1],-target
+v-abi-shapes-20261011/host-public/commands.json,0,json,[6].argv[2],bpf
+v-abi-shapes-20261011/host-public/commands.json,0,json,[6].argv[3],-O2
+v-abi-shapes-20261011/host-public/commands.json,0,json,[6].argv[4],-g
+v-abi-shapes-20261011/host-public/commands.json,0,json,[6].argv[5],-emit-llvm
+v-abi-shapes-20261011/host-public/commands.json,0,json,[6].argv[6],-c
+v-abi-shapes-20261011/host-public/commands.json,0,json,[6].argv[7],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_packet_lifetimes.c
+v-abi-shapes-20261011/host-public/commands.json,0,json,[6].argv[8],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[6].argv[9],results/v-abi-shapes-20261011/host-public/lifetimes.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[6].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[7].label,lifetimes-lower
+v-abi-shapes-20261011/host-public/commands.json,0,json,[7].argv.length,6
+v-abi-shapes-20261011/host-public/commands.json,0,json,[7].argv[0],opt-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[7].argv[1],-load-pass-plugin=/workspaces/repository/results/v-abi-shapes-20261011/candidate/arg-packets.so
+v-abi-shapes-20261011/host-public/commands.json,0,json,[7].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-abi-shapes-20261011/host-public/commands.json,0,json,[7].argv[3],results/v-abi-shapes-20261011/host-public/lifetimes.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[7].argv[4],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[7].argv[5],results/v-abi-shapes-20261011/host-public/lifetimes-fixed.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[7].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[8].label,lifetimes-codegen
+v-abi-shapes-20261011/host-public/commands.json,0,json,[8].argv.length,7
+v-abi-shapes-20261011/host-public/commands.json,0,json,[8].argv[0],llc-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[8].argv[1],-mtriple=bpf
+v-abi-shapes-20261011/host-public/commands.json,0,json,[8].argv[2],-mcpu=v3
+v-abi-shapes-20261011/host-public/commands.json,0,json,[8].argv[3],-filetype=obj
+v-abi-shapes-20261011/host-public/commands.json,0,json,[8].argv[4],results/v-abi-shapes-20261011/host-public/lifetimes-fixed.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[8].argv[5],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[8].argv[6],results/v-abi-shapes-20261011/host-public/lifetimes.o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[8].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[9].label,unsupported-before
+v-abi-shapes-20261011/host-public/commands.json,0,json,[9].argv.length,5
+v-abi-shapes-20261011/host-public/commands.json,0,json,[9].argv[0],opt-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[9].argv[1],-passes=verify
+v-abi-shapes-20261011/host-public/commands.json,0,json,[9].argv[2],results/v-abi-shapes-20261011/host-public/unsupported.ll
+v-abi-shapes-20261011/host-public/commands.json,0,json,[9].argv[3],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[9].argv[4],results/v-abi-shapes-20261011/host-public/unsupported-before.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[9].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[10].label,unsupported-after
+v-abi-shapes-20261011/host-public/commands.json,0,json,[10].argv.length,6
+v-abi-shapes-20261011/host-public/commands.json,0,json,[10].argv[0],opt-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[10].argv[1],-load-pass-plugin=/workspaces/repository/results/v-abi-shapes-20261011/candidate/arg-packets.so
+v-abi-shapes-20261011/host-public/commands.json,0,json,[10].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-abi-shapes-20261011/host-public/commands.json,0,json,[10].argv[3],results/v-abi-shapes-20261011/host-public/unsupported.ll
+v-abi-shapes-20261011/host-public/commands.json,0,json,[10].argv[4],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[10].argv[5],results/v-abi-shapes-20261011/host-public/unsupported-after.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[10].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[11].label,pointer-source
+v-abi-shapes-20261011/host-public/commands.json,0,json,[11].argv.length,10
+v-abi-shapes-20261011/host-public/commands.json,0,json,[11].argv[0],clang-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[11].argv[1],-target
+v-abi-shapes-20261011/host-public/commands.json,0,json,[11].argv[2],bpf
+v-abi-shapes-20261011/host-public/commands.json,0,json,[11].argv[3],-O2
+v-abi-shapes-20261011/host-public/commands.json,0,json,[11].argv[4],-g
+v-abi-shapes-20261011/host-public/commands.json,0,json,[11].argv[5],-emit-llvm
+v-abi-shapes-20261011/host-public/commands.json,0,json,[11].argv[6],-c
+v-abi-shapes-20261011/host-public/commands.json,0,json,[11].argv[7],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c
+v-abi-shapes-20261011/host-public/commands.json,0,json,[11].argv[8],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[11].argv[9],results/v-abi-shapes-20261011/host-public/pointers.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[11].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[12].label,pointer-baseline
+v-abi-shapes-20261011/host-public/commands.json,0,json,[12].argv.length,7
+v-abi-shapes-20261011/host-public/commands.json,0,json,[12].argv[0],llc-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[12].argv[1],-mtriple=bpf
+v-abi-shapes-20261011/host-public/commands.json,0,json,[12].argv[2],-mcpu=v3
+v-abi-shapes-20261011/host-public/commands.json,0,json,[12].argv[3],-filetype=obj
+v-abi-shapes-20261011/host-public/commands.json,0,json,[12].argv[4],results/v-abi-shapes-20261011/host-public/pointers.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[12].argv[5],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[12].argv[6],results/v-abi-shapes-20261011/host-public/pointers-baseline.o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[12].rc,1
+v-abi-shapes-20261011/host-public/commands.json,0,json,[13].label,pointer-lower
+v-abi-shapes-20261011/host-public/commands.json,0,json,[13].argv.length,6
+v-abi-shapes-20261011/host-public/commands.json,0,json,[13].argv[0],opt-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[13].argv[1],-load-pass-plugin=/workspaces/repository/results/v-abi-shapes-20261011/candidate/arg-packets.so
+v-abi-shapes-20261011/host-public/commands.json,0,json,[13].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-abi-shapes-20261011/host-public/commands.json,0,json,[13].argv[3],results/v-abi-shapes-20261011/host-public/pointers.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[13].argv[4],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[13].argv[5],results/v-abi-shapes-20261011/host-public/pointers-fixed.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[13].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[14].label,pointer-ir
+v-abi-shapes-20261011/host-public/commands.json,0,json,[14].argv.length,4
+v-abi-shapes-20261011/host-public/commands.json,0,json,[14].argv[0],llvm-dis-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[14].argv[1],results/v-abi-shapes-20261011/host-public/pointers-fixed.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[14].argv[2],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[14].argv[3],-
+v-abi-shapes-20261011/host-public/commands.json,0,json,[14].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[15].label,pointer-repeat
+v-abi-shapes-20261011/host-public/commands.json,0,json,[15].argv.length,6
+v-abi-shapes-20261011/host-public/commands.json,0,json,[15].argv[0],opt-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[15].argv[1],-load-pass-plugin=/workspaces/repository/results/v-abi-shapes-20261011/candidate/arg-packets.so
+v-abi-shapes-20261011/host-public/commands.json,0,json,[15].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-abi-shapes-20261011/host-public/commands.json,0,json,[15].argv[3],results/v-abi-shapes-20261011/host-public/pointers-fixed.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[15].argv[4],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[15].argv[5],results/v-abi-shapes-20261011/host-public/pointers-twice.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[15].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[16].label,pointer-twice-ir
+v-abi-shapes-20261011/host-public/commands.json,0,json,[16].argv.length,4
+v-abi-shapes-20261011/host-public/commands.json,0,json,[16].argv[0],llvm-dis-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[16].argv[1],results/v-abi-shapes-20261011/host-public/pointers-twice.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[16].argv[2],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[16].argv[3],-
+v-abi-shapes-20261011/host-public/commands.json,0,json,[16].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[17].label,pointer-codegen
+v-abi-shapes-20261011/host-public/commands.json,0,json,[17].argv.length,7
+v-abi-shapes-20261011/host-public/commands.json,0,json,[17].argv[0],llc-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[17].argv[1],-mtriple=bpf
+v-abi-shapes-20261011/host-public/commands.json,0,json,[17].argv[2],-mcpu=v3
+v-abi-shapes-20261011/host-public/commands.json,0,json,[17].argv[3],-filetype=obj
+v-abi-shapes-20261011/host-public/commands.json,0,json,[17].argv[4],results/v-abi-shapes-20261011/host-public/pointers-fixed.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[17].argv[5],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[17].argv[6],results/v-abi-shapes-20261011/host-public/pointers.o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[17].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[18].label,native
+v-abi-shapes-20261011/host-public/commands.json,0,json,[18].argv.length,8
+v-abi-shapes-20261011/host-public/commands.json,0,json,[18].argv[0],clang-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[18].argv[1],-O2
+v-abi-shapes-20261011/host-public/commands.json,0,json,[18].argv[2],-g
+v-abi-shapes-20261011/host-public/commands.json,0,json,[18].argv[3],-emit-llvm
+v-abi-shapes-20261011/host-public/commands.json,0,json,[18].argv[4],-c
+v-abi-shapes-20261011/host-public/commands.json,0,json,[18].argv[5],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_arg_packets.c
+v-abi-shapes-20261011/host-public/commands.json,0,json,[18].argv[6],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[18].argv[7],results/v-abi-shapes-20261011/host-public/native.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[18].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[19].label,native-before
+v-abi-shapes-20261011/host-public/commands.json,0,json,[19].argv.length,5
+v-abi-shapes-20261011/host-public/commands.json,0,json,[19].argv[0],opt-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[19].argv[1],-passes=verify
+v-abi-shapes-20261011/host-public/commands.json,0,json,[19].argv[2],results/v-abi-shapes-20261011/host-public/native.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[19].argv[3],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[19].argv[4],results/v-abi-shapes-20261011/host-public/native-before.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[19].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[20].label,native-after
+v-abi-shapes-20261011/host-public/commands.json,0,json,[20].argv.length,6
+v-abi-shapes-20261011/host-public/commands.json,0,json,[20].argv[0],opt-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[20].argv[1],-load-pass-plugin=/workspaces/repository/results/v-abi-shapes-20261011/candidate/arg-packets.so
+v-abi-shapes-20261011/host-public/commands.json,0,json,[20].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-abi-shapes-20261011/host-public/commands.json,0,json,[20].argv[3],results/v-abi-shapes-20261011/host-public/native.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[20].argv[4],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[20].argv[5],results/v-abi-shapes-20261011/host-public/native-after.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[20].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[21].label,empty-source
+v-abi-shapes-20261011/host-public/commands.json,0,json,[21].argv.length,11
+v-abi-shapes-20261011/host-public/commands.json,0,json,[21].argv[0],clang-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[21].argv[1],-target
+v-abi-shapes-20261011/host-public/commands.json,0,json,[21].argv[2],bpf
+v-abi-shapes-20261011/host-public/commands.json,0,json,[21].argv[3],-DEMPTY_RECORD_CONTROL
+v-abi-shapes-20261011/host-public/commands.json,0,json,[21].argv[4],-O2
+v-abi-shapes-20261011/host-public/commands.json,0,json,[21].argv[5],-g
+v-abi-shapes-20261011/host-public/commands.json,0,json,[21].argv[6],-emit-llvm
+v-abi-shapes-20261011/host-public/commands.json,0,json,[21].argv[7],-c
+v-abi-shapes-20261011/host-public/commands.json,0,json,[21].argv[8],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_arg_packets.c
+v-abi-shapes-20261011/host-public/commands.json,0,json,[21].argv[9],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[21].argv[10],results/v-abi-shapes-20261011/host-public/empty.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[21].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[22].label,empty-baseline
+v-abi-shapes-20261011/host-public/commands.json,0,json,[22].argv.length,7
+v-abi-shapes-20261011/host-public/commands.json,0,json,[22].argv[0],llc-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[22].argv[1],-mtriple=bpf
+v-abi-shapes-20261011/host-public/commands.json,0,json,[22].argv[2],-mcpu=v3
+v-abi-shapes-20261011/host-public/commands.json,0,json,[22].argv[3],-filetype=obj
+v-abi-shapes-20261011/host-public/commands.json,0,json,[22].argv[4],results/v-abi-shapes-20261011/host-public/empty.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[22].argv[5],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[22].argv[6],results/v-abi-shapes-20261011/host-public/empty-before.o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[22].rc,1
+v-abi-shapes-20261011/host-public/commands.json,0,json,[23].label,empty-lower
+v-abi-shapes-20261011/host-public/commands.json,0,json,[23].argv.length,6
+v-abi-shapes-20261011/host-public/commands.json,0,json,[23].argv[0],opt-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[23].argv[1],-load-pass-plugin=/workspaces/repository/results/v-abi-shapes-20261011/candidate/arg-packets.so
+v-abi-shapes-20261011/host-public/commands.json,0,json,[23].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-abi-shapes-20261011/host-public/commands.json,0,json,[23].argv[3],results/v-abi-shapes-20261011/host-public/empty.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[23].argv[4],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[23].argv[5],results/v-abi-shapes-20261011/host-public/empty-fixed.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[23].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[24].label,empty-ir
+v-abi-shapes-20261011/host-public/commands.json,0,json,[24].argv.length,4
+v-abi-shapes-20261011/host-public/commands.json,0,json,[24].argv[0],llvm-dis-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[24].argv[1],results/v-abi-shapes-20261011/host-public/empty-fixed.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[24].argv[2],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[24].argv[3],-
+v-abi-shapes-20261011/host-public/commands.json,0,json,[24].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[25].label,empty-codegen
+v-abi-shapes-20261011/host-public/commands.json,0,json,[25].argv.length,7
+v-abi-shapes-20261011/host-public/commands.json,0,json,[25].argv[0],llc-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[25].argv[1],-mtriple=bpf
+v-abi-shapes-20261011/host-public/commands.json,0,json,[25].argv[2],-mcpu=v3
+v-abi-shapes-20261011/host-public/commands.json,0,json,[25].argv[3],-filetype=obj
+v-abi-shapes-20261011/host-public/commands.json,0,json,[25].argv[4],results/v-abi-shapes-20261011/host-public/empty-fixed.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[25].argv[5],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[25].argv[6],results/v-abi-shapes-20261011/host-public/empty.o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[25].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[26].label,empty-repeat
+v-abi-shapes-20261011/host-public/commands.json,0,json,[26].argv.length,6
+v-abi-shapes-20261011/host-public/commands.json,0,json,[26].argv[0],opt-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[26].argv[1],-load-pass-plugin=/workspaces/repository/results/v-abi-shapes-20261011/candidate/arg-packets.so
+v-abi-shapes-20261011/host-public/commands.json,0,json,[26].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-abi-shapes-20261011/host-public/commands.json,0,json,[26].argv[3],results/v-abi-shapes-20261011/host-public/empty-fixed.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[26].argv[4],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[26].argv[5],results/v-abi-shapes-20261011/host-public/empty-twice.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[26].rc,0
+v-abi-shapes-20261011/host-public/commands.json,0,json,[27].label,empty-twice-ir
+v-abi-shapes-20261011/host-public/commands.json,0,json,[27].argv.length,4
+v-abi-shapes-20261011/host-public/commands.json,0,json,[27].argv[0],llvm-dis-18
+v-abi-shapes-20261011/host-public/commands.json,0,json,[27].argv[1],results/v-abi-shapes-20261011/host-public/empty-twice.bc
+v-abi-shapes-20261011/host-public/commands.json,0,json,[27].argv[2],-o
+v-abi-shapes-20261011/host-public/commands.json,0,json,[27].argv[3],-
+v-abi-shapes-20261011/host-public/commands.json,0,json,[27].rc,0
+v-abi-shapes-20261011/host-public/ir.log,202,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !13, splitDebugInlining: false, nameTableKind: None)"
+v-abi-shapes-20261011/host-public/ir.log,223,observation,text,"!23 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-abi-shapes-20261011/host-public/ir.log,234,observation,text,"!34 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !28, file: !6, line: 4, baseType: !5, size: 64, offset: 320)"
+v-abi-shapes-20261011/host-public/ir.log,293,observation,text,"!93 = distinct !DISubprogram(name: ""seven_pointer_result"", scope: !6, file: !6, line: 636, type: !94, scopeLine: 637, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !96)"
+v-abi-shapes-20261011/host-public/empty-baseline.log,1,observation,text,"error: <unknown>:0:0: in function v_empty_arguments i64 (ptr, ptr, ptr, ptr, i64, i64, i1): stack arguments are not supported"
+v-abi-shapes-20261011/host-public/empty-baseline.log,3,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:54:15: in function __v_scalar_driver i32 (ptr): 0x5bbd3b12a9f0: i64 = GlobalAddress<ptr @v_empty_arguments> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:54:15 too many arguments"
+v-abi-shapes-20261011/host-public/empty-baseline.log,5,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:57:20: in function __v_scalar_driver i32 (ptr): 0x5bbd3b12a9f0: i64 = GlobalAddress<ptr @v_empty_arguments> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:54:15 too many arguments"
+v-abi-shapes-20261011/host-public/empty-baseline.log,7,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:60:20: in function __v_scalar_driver i32 (ptr): 0x5bbd3b12a9f0: i64 = GlobalAddress<ptr @v_empty_arguments> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:54:15 too many arguments"
+v-abi-shapes-20261011/host-public/empty-ir.log,175,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+v-abi-shapes-20261011/host-public/empty-ir.log,194,observation,text,"!21 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-abi-shapes-20261011/host-public/empty-ir.log,224,observation,text,"!51 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !45, file: !7, line: 4, baseType: !14, size: 64, offset: 320)"
+v-abi-shapes-20261011/host-public/pointer-ir.log,739,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !25, splitDebugInlining: false, nameTableKind: None)"
+v-abi-shapes-20261011/host-public/pointer-ir.log,775,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-abi-shapes-20261011/host-public/pointer-ir.log,803,observation,text,"!66 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !60, file: !6, line: 142, baseType: !5, size: 64, offset: 320)"
+v-abi-shapes-20261011/host-public/baseline.log,1,observation,text,"error: <unknown>:0:0: in function seven i64 (i64, i32, i64, i32, i8, i16, i64): stack arguments are not supported"
+v-abi-shapes-20261011/host-public/baseline.log,3,observation,text,"error: <unknown>:0:0: in function seven_pointer_result ptr (i64, i32, i64, i32, i8, i16, i64): stack arguments are not supported"
+v-abi-shapes-20261011/host-public/baseline.log,5,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:645:22: in function __v_scalar_driver i32 (ptr): 0x5bcd987b64b0: i64 = GlobalAddress<ptr @seven_pointer_result> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:645:22 too many arguments"
+v-abi-shapes-20261011/host-public/baseline.log,7,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:650:15: in function __v_scalar_driver i32 (ptr): 0x5bcd987b6ec0: i64 = GlobalAddress<ptr @seven> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:650:15 too many arguments"
+v-abi-shapes-20261011/host-public/pointer-baseline.log,1,observation,text,"error: <unknown>:0:0: in function six_forwarded_unused i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+v-abi-shapes-20261011/host-public/pointer-baseline.log,3,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:9:10: in function six_forwarded_unused i64 (ptr, ptr, ptr, ptr, ptr, i64): 0x60493ac06e40: i64 = GlobalAddress<ptr @six_with_unused> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:9:10 too many arguments"
+v-abi-shapes-20261011/host-public/pointer-baseline.log,5,observation,text,"error: <unknown>:0:0: in function six_with_unused i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+v-abi-shapes-20261011/host-public/pointer-baseline.log,7,observation,text,"error: <unknown>:0:0: in function six_with_reads i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+v-abi-shapes-20261011/host-public/pointer-baseline.log,9,observation,text,"error: <unknown>:0:0: in function six_with_chain i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+v-abi-shapes-20261011/host-public/pointer-baseline.log,11,observation,text,"error: <unknown>:0:0: in function five_addresses i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+v-abi-shapes-20261011/host-public/pointer-baseline.log,13,observation,text,"error: <unknown>:0:0: in function six_pointer_offsets i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+v-abi-shapes-20261011/host-public/pointer-baseline.log,15,observation,text,"error: <unknown>:0:0: in function nine i64 (i64, i32, i64, i32, ptr, i8, i16, ptr, i64): stack arguments are not supported"
+v-abi-shapes-20261011/host-public/pointer-baseline.log,17,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:211:21: in function __v_scalar_driver i32 (ptr): 0x60493ac39960: i64 = GlobalAddress<ptr @six_pointer_offsets> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:211:21 too many arguments"
+v-abi-shapes-20261011/host-public/pointer-baseline.log,19,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:214:21: in function __v_scalar_driver i32 (ptr): 0x60493ac39b20: i64 = GlobalAddress<ptr @six_pointer_offsets> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:214:21 too many arguments"
+v-abi-shapes-20261011/host-public/pointer-baseline.log,21,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:224:21: in function __v_scalar_driver i32 (ptr): 0x60493ac06ac0: i64 = GlobalAddress<ptr @six_with_chain> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:224:21 too many arguments"
+v-abi-shapes-20261011/host-public/pointer-baseline.log,23,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:227:21: in function __v_scalar_driver i32 (ptr): 0x60493ac077e0: i64 = GlobalAddress<ptr @six_with_chain> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:227:21 too many arguments"
+v-abi-shapes-20261011/host-public/pointer-baseline.log,25,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:229:20: in function __v_scalar_driver i32 (ptr): 0x60493ac39490: i64 = GlobalAddress<ptr @six_forwarded_unused> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:229:20 too many arguments"
+v-abi-shapes-20261011/host-public/pointer-baseline.log,27,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:235:21: in function __v_scalar_driver i32 (ptr): 0x60493ac39b20: i64 = GlobalAddress<ptr @six_with_reads> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:235:21 too many arguments"
+v-abi-shapes-20261011/host-public/pointer-baseline.log,29,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:238:21: in function __v_scalar_driver i32 (ptr): 0x60493ac06970: i64 = GlobalAddress<ptr @six_with_reads> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:238:21 too many arguments"
+v-abi-shapes-20261011/host-public/pointer-baseline.log,31,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:243:19: in function __v_scalar_driver i32 (ptr): 0x60493ac39c00: i64 = GlobalAddress<ptr @six_with_unused> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:243:19 too many arguments"
+v-abi-shapes-20261011/host-public/pointer-baseline.log,33,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:249:19: in function __v_scalar_driver i32 (ptr): 0x60493ac07460: i64 = GlobalAddress<ptr @five_addresses> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:249:19 too many arguments"
+v-abi-shapes-20261011/host-public/pointer-baseline.log,35,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:254:17: in function __v_scalar_driver i32 (ptr): 0x60493ac39650: i64 = GlobalAddress<ptr @nine> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:254:17 too many arguments"
+v-abi-shapes-20261011/host-public/pointer-twice-ir.log,739,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !25, splitDebugInlining: false, nameTableKind: None)"
+v-abi-shapes-20261011/host-public/pointer-twice-ir.log,775,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-abi-shapes-20261011/host-public/pointer-twice-ir.log,803,observation,text,"!66 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !60, file: !6, line: 142, baseType: !5, size: 64, offset: 320)"
+v-abi-shapes-20261011/host-public/empty-twice-ir.log,175,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+v-abi-shapes-20261011/host-public/empty-twice-ir.log,194,observation,text,"!21 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-abi-shapes-20261011/host-public/empty-twice-ir.log,224,observation,text,"!51 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !45, file: !7, line: 4, baseType: !14, size: 64, offset: 320)"
+v-abi-shapes-20261011/candidate/build-command.txt,1,observation,text,clang++-18
+v-abi-shapes-20261011/candidate/build-command.txt,2,observation,text,-I/usr/lib/llvm-18/include
+v-abi-shapes-20261011/candidate/build-command.txt,3,observation,text,-std=c++17
+v-abi-shapes-20261011/candidate/build-command.txt,3,field,std,c++17
+v-abi-shapes-20261011/candidate/build-command.txt,4,observation,text,-fno-exceptions
+v-abi-shapes-20261011/candidate/build-command.txt,5,observation,text,-funwind-tables
+v-abi-shapes-20261011/candidate/build-command.txt,6,observation,text,-D_GNU_SOURCE
+v-abi-shapes-20261011/candidate/build-command.txt,7,observation,text,-D__STDC_CONSTANT_MACROS
+v-abi-shapes-20261011/candidate/build-command.txt,8,observation,text,-D__STDC_FORMAT_MACROS
+v-abi-shapes-20261011/candidate/build-command.txt,9,observation,text,-D__STDC_LIMIT_MACROS
+v-abi-shapes-20261011/candidate/build-command.txt,10,observation,text,-O2
+v-abi-shapes-20261011/candidate/build-command.txt,11,observation,text,-fPIC
+v-abi-shapes-20261011/candidate/build-command.txt,12,observation,text,-shared
+v-abi-shapes-20261011/candidate/build-command.txt,13,observation,text,/workspaces/repository/results/v-abi-shapes-20261011/candidate/source/componentizer/idioms/scalar_arg_packets.cpp
+v-abi-shapes-20261011/candidate/build-command.txt,14,observation,text,-L/usr/lib/llvm-18/lib
+v-abi-shapes-20261011/candidate/build-command.txt,15,observation,text,-lLLVM-18
+v-abi-shapes-20261011/candidate/build-command.txt,16,observation,text,-o
+v-abi-shapes-20261011/candidate/build-command.txt,17,observation,text,/workspaces/repository/results/v-abi-shapes-20261011/candidate/arg-packets.so
+v-abi-shapes-20261011:artifact-counts,0,json,regular_files,282
+v-abi-shapes-20261011:artifact-counts,0,json,member_bytes,9103631
+v-abi-shapes-20261011:artifact-counts,0,json,extensions..log,61
+v-abi-shapes-20261011:artifact-counts,0,json,extensions..ll,10
+v-abi-shapes-20261011:artifact-counts,0,json,extensions..bc,38
+v-abi-shapes-20261011:artifact-counts,0,json,extensions..tsv,2
+v-abi-shapes-20261011:artifact-counts,0,json,extensions..json,3
+v-abi-shapes-20261011:artifact-counts,0,json,extensions..o,7
+v-abi-shapes-20261011:artifact-counts,0,json,extensions.[no suffix],1
+v-abi-shapes-20261011:artifact-counts,0,json,extensions..h,152
+v-abi-shapes-20261011:artifact-counts,0,json,extensions..cpp,4
+v-abi-shapes-20261011:artifact-counts,0,json,extensions..so,2
+v-abi-shapes-20261011:artifact-counts,0,json,extensions..txt,1
+v-abi-shapes-20261011:artifact-counts,0,json,extensions..c,1
+v-abi-shapes-20261011:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,7
+v-abi-shapes-20261011:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,2

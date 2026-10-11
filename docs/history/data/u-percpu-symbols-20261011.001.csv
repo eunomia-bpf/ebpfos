@@ -1,0 +1,61 @@
+member,line_in_preview,record,key,value
+u-percpu-symbols-20261011/kernel-build.log,201989,repeated_observation,occurrences,4
+u-percpu-symbols-20261011/kernel-build.log,201989,repeated_observation,last_source_line,1349504
+u-percpu-symbols-20261011/kernel-build.log,546846,repeated_observation,occurrences,2
+u-percpu-symbols-20261011/kernel-build.log,546846,repeated_observation,last_source_line,1050301
+u-percpu-symbols-20261011/kernel-build.log,772111,repeated_observation,occurrences,31
+u-percpu-symbols-20261011/kernel-build.log,772111,repeated_observation,last_source_line,774026
+u-percpu-symbols-20261011/kernel-build.log,774055,repeated_observation,occurrences,5
+u-percpu-symbols-20261011/kernel-build.log,774055,repeated_observation,last_source_line,776923
+u-percpu-symbols-20261011/kernel-build.log,1254918,repeated_observation,occurrences,2
+u-percpu-symbols-20261011/kernel-build.log,1254918,repeated_observation,last_source_line,1318236
+u-percpu-symbols-20261011/kernel-build.log,1398648,repeated_observation,occurrences,26
+u-percpu-symbols-20261011/kernel-build.log,1398648,repeated_observation,last_source_line,1401639
+u-percpu-symbols-20261011/kernel-build.log,5105,observation,text,"294 | st   a14t | i#c  d_e_failnwea y_s__citnxl_ibntef _calcaqsusi_r#e#s_(n.a.m.e)# #___ta tctlraisbsu_t#e#___n(a(mbet#f#_edxetc#l#__tcaogn(s""tcrounctteoxrt(__aicnqiuti_raer:g""s )# _\_"
+u-percpu-symbols-20261011/kernel-build.log,58769,observation,text,"stat   i89c |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a(slso_c#a#l__nlaomcek#_#i_rtq ,c llaoscsa_l#_#l_oncakm_et# #___cpoenrsctpruu,c"
+u-percpu-symbols-20261011/kernel-build.log,132368,observation,text,"sta   t26i | c# d_e_failnwea yCsO_NiCnAlTiEnNeA TcEl(aas,s _b#)# __n_aCmOeN#C#A_Tt( ac,l abs)s"
+u-percpu-symbols-20261011/kernel-build.log,149293,observation,text,"k_ir  571 | q        sEaXTvEeN,D _sCLpASS_CiOnNlD(o_ncame, k_ext, __t_,G"
+u-percpu-symbols-20261011/kernel-build.log,201989,observation,text,500 | sta  t301i | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_ #        #___naacmqeu#i#r_ets _ccltaxs_sl_o#c#k_(n_a_mVeA#_#A_RcGoSn_s_t)r
+u-percpu-symbols-20261011/kernel-build.log,384405,observation,text,"t   102 | _c_lpass_rwsem_write_trye_cornstcrpuuc,In file included from to"
+u-percpu-symbols-20261011/kernel-build.log,430278,observation,text,| sta  t301i | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_ #        #___naamce#q#u_itr ecsl_acstsx__#l#o_cnka(m_e_#V#A__cAoRnGsSt_r_u)c
+u-percpu-symbols-20261011/kernel-build.log,546846,observation,text,"500 | st  a561t | i_c_ D_E_FaIlNwEa_yUsN_LiOnClKi_nGeU AcRlDa(s_sn_a#m#e_,n a_mtey#p#e_,t  _culnalsosc_k#,# __n_aVmAe_#A#R_GcSo_n_s)t       r        u\c"
+u-percpu-symbols-20261011/kernel-build.log,731962,observation,text,"c   25 | # d_e_failnwea y_s__CiOnNlCiAnTe( ac,l abs)s _a# ##_#n abm"
+u-percpu-symbols-20261011/kernel-build.log,753329,observation,text,"294 | st  a561t | i_c_ D_E_FaIlNwEa_yUsN_LiOnClKi_nGeU AcRlDa(s_s_n#a#m_en,a m_et#y#p_et,  c_luanslso_c#k#,_ n_a_mVeA#_#AeRxGtS#_#__c)o       n        s\t"
+u-percpu-symbols-20261011/kernel-build.log,771248,observation,text,CC      kernel/panic.o
+u-percpu-symbols-20261011/kernel-build.log,772111,observation,text,In file included from /workspaces/repository/kernel/kernel/panic.c:14:
+u-percpu-symbols-20261011/kernel-build.log,772738,observation,text,644 | DECLARIn file included from E/workspaces/repository/kernel/kernel/panic.c_:L14O:
+u-percpu-symbols-20261011/kernel-build.log,774055,observation,text,In file included from /workspaces/repository/kernel/kernel/panic.c:15:
+u-percpu-symbols-20261011/kernel-build.log,774974,observation,text,557 | DEFINE_LOCK_GUAIn file included from R/workspaces/repository/kernel/kernel/panic.cD:_15:
+u-percpu-symbols-20261011/kernel-build.log,775036,observation,text,In file included from .   18 | /workspaces/repository/kernel/kernel/panic.c:.cla15)ss_spinlock_bh_co:
+u-percpu-symbols-20261011/kernel-build.log,775078,observation,text,"LaARE_LOCK_GUARD_1_ATTRS(spinlock_bh_try, __acquires(_T), __releases(*(spinlock_,In file included from t /workspaces/repository/kernel/kernel/panic.c: b15:"
+u-percpu-symbols-20261011/kernel-build.log,775145,observation,text,s/workspaces/repository/kernel/kernel/panic.c:/workspaces/repository/kernel/include/linux/cleanup.ht15:
+u-percpu-symbols-20261011/kernel-build.log,775193,observation,text,a/workspaces/repository/kernel/kernel/panic.c:y/workspaces/repository/kernel/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+u-percpu-symbols-20261011/kernel-build.log,775256,observation,text,/workspaces/repository/kernel/include/linux/spinlock.h:628:50In file included from :/workspaces/repository/kernel/kernel/panic.c: 15:
+u-percpu-symbols-20261011/kernel-build.log,1049894,observation,text,294 | sta  t301i | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_ #        #___naacmqeu#i#r_ets _ccltaxs_sl_o#c#k_(n_a_mVeA#_#AeRxGtS#_#__)c
+u-percpu-symbols-20261011/kernel-build.log,1166130,observation,text,"tat  i647c |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a(ssr_e#a#d__nlaomcek#_#i_rtq scalvaes,s _r#w#l_oncakme_#t#_,c"
+u-percpu-symbols-20261011/kernel-build.log,1189824,observation,text,"585   | 500# | dsetfaitniec  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a_sCsO_N#D#(_Xn.a.m.e)# #C_OtN CcAlTaEsNsA_T#E#(_DnEaFmIeN#E#__LcOoCnKs_tGrUuAcRtDo_r1(__CtOyNpDe_ ,* lC)O U\N"
+u-percpu-symbols-20261011/kernel-build.log,1254918,observation,text,"500 | st   a14t | i#c  d_e_failnwea y_s__citnxl_ibntef _calcaqsusi_r#e#s_(n.a.m.e)# #___ta tctlraisbsu_t#e#___n(a(mbet#f#__dceocnls_ttraugc(t""ocro(n_tteyxpte_ a*clq)u i\r"
+u-percpu-symbols-20261011/kernel-build.log,1398642,observation,text,CC      arch/x86/boot/compressed/error.o
+u-percpu-symbols-20261011/kernel-build.log,1398648,observation,text,In file included from /workspaces/repository/kernel/arch/x86/boot/compressed/error.c:7:
+u-percpu-symbols-20261011/kernel-build.log,1399420,observation,text,70 | class_raw_spinlock_irqsave_tryIn file included from _/workspaces/repository/kernel/arch/x86/boot/compressed/error.cc:o7n:
+u-percpu-symbols-20261011/kernel-build.log,1399467,observation,text,301 | #define __acquires(...)         __acquires_ctx_lock(__VAIn file included from _/workspaces/repository/kernel/arch/x86/boot/compressed/error.cA:R7G:
+u-percpu-symbols-20261011/kernel-build.log,1399605,observation,text,594 | DECLARE_LOCK_GUARD_In file included from 1/workspaces/repository/kernel/arch/x86/boot/compressed/error.c_:A7T:
+u-percpu-symbols-20261011/kernel-build.log,1399695,observation,text,In file included from   /workspaces/repository/kernel/arch/x86/boot/compressed/error.c168: | 7#:
+u-percpu-symbols-20261011/kernel-build.log,1399755,observation,text,605 | DECLARE_LOCK_GUARD_1_ATTRSIn file included from (/workspaces/repository/kernel/arch/x86/boot/compressed/error.cs:p7i:
+u-percpu-symbols-20261011/kernel-build.log,1399839,observation,text,In file included from   /workspaces/repository/kernel/arch/x86/boot/compressed/error.c611: | 7D:
+u-percpu-symbols-20261011/kernel-build.log,1399905,observation,text,616 | DECLARE_LOCK_GUARD_1_ATTRS(spinlock_bIn file included from h/workspaces/repository/kernel/arch/x86/boot/compressed/error.c_:t7r:
+u-percpu-symbols-20261011/kernel-build.log,1400110,observation,text,In file included from   /workspaces/repository/kernel/arch/x86/boot/compressed/error.c157: | 7c:
+u-percpu-symbols-20261011/kernel-build.log,1400166,observation,text,"631 | DEFINE_LOCK_GUARD_1(spinlock_init, spinlock_t, spin_lock_inIn file included from i/workspaces/repository/kernel/arch/x86/boot/compressed/error.ct:(7_:"
+u-percpu-symbols-20261011/kernel-build.log,1400237,observation,text,/workspaces/repository/kernel/include/linux/cleanup.h:500:42:In file included from  /workspaces/repository/kernel/arch/x86/boot/compressed/error.cnote: :expanded from macro '\
+u-percpu-symbols-20261011/kernel-build.log,1400305,observation,text,500 | static __always_inline class_##_name##_t class_##_name##_constructor(_tIn file included from y/workspaces/repository/kernel/arch/x86/boot/compressed/error.cp:e7 :
+u-percpu-symbols-20261011/kernel-build.log,1401602,observation,text,500 | static __always_inline class_##_name##_t class_##_name##_constructor(_tIn file included from y/workspaces/repository/kernel/arch/x86/boot/compressed/error.cp:e *l) \
+u-percpu-symbols-20261011/kernel-build.log,1401806,observation,text,500 | static __always_inline class_##_name##_t class_##_name##_constrIn file included from u/workspaces/repository/kernel/arch/x86/boot/compressed/error.cc:t7o:
+u-percpu-symbols-20261011/kernel-build.log,1401945,observation,text,500 | static __always_inline classIn file included from _/workspaces/repository/kernel/arch/x86/boot/compressed/error.c#:#7_:
+u-percpu-symbols-20261011/kernel-build.log,1402084,observation,text,500 | stIn file included from a/workspaces/repository/kernel/arch/x86/boot/compressed/error.ct:i7c:
+u-percpu-symbols-20261011/kernel-build.log,1402254,observation,text,"DECLAR   14 | E# define __ctx_btf_acquires_In file included from (L/workspaces/repository/kernel/arch/x86/boot/compressed/error.c...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))"
+u-percpu-symbols-20261011/kernel-build.log,1409094,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#1)
+u-percpu-symbols-20261011/build-bindings.log,2,observation,text,tools/componentizer/idioms/percpu_symbol_types.h:23:26: error: cannot initialize a parameter of type 'unsigned int' with an lvalue of type 'const char[21]'
+u-percpu-symbols-20261011/build-bindings.log,9,observation,text,tools/componentizer/idioms/percpu_symbol_types.h:40:26: error: cannot initialize a parameter of type 'unsigned int' with an lvalue of type 'const char[31]'
+u-percpu-symbols-20261011:artifact-counts,0,json,regular_files,13
+u-percpu-symbols-20261011:artifact-counts,0,json,member_bytes,105528233
+u-percpu-symbols-20261011:artifact-counts,0,json,extensions..log,13
