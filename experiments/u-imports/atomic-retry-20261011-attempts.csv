@@ -1,0 +1,5 @@
+attempt,result,admitted,rejected,comparisons,raw
+stock-load,init failure -13; no loads,0,0,0,results/u-atomic-retry-20261011/stock-load-serial.log.gz
+stock-load-fixed,canonical stock verifier,2,2,0,results/u-atomic-retry-20261011/stock-load-fixed-outputs.tar.gz
+native,original Linux; source-CAS objects,0,0,8256,results/u-atomic-retry-20261011/native-outputs.tar.gz
+bpf,L1 test-run; same stock-admitted bytes,2,0,8256,results/u-atomic-retry-20261011/bpf-outputs.tar.gz

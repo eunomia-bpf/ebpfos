@@ -6,6 +6,7 @@
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Transforms/Utils/LowerMemIntrinsics.h"
+#include "atomic_retry_updates.h"
 using namespace llvm;
 struct MemoryLoops : PassInfoMixin<MemoryLoops> {
   static bool needsLoop(Value *length) {
@@ -16,6 +17,13 @@ struct MemoryLoops : PassInfoMixin<MemoryLoops> {
     return !constant || constant->getValue().ugt(128 * 8);
   }
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    unsigned atomicUpdates = 0;
+    for (Function &function : module) {
+      unsigned count = ebpfos::recoverAtomicRetryUpdates(function);
+      if (count) errs() << "ATOMIC_RETRY_UPDATES " << function.getName()
+                        << " atomic_or=" << count << '\n';
+      atomicUpdates += count;
+    }
     SmallVector<MemCpyInst *, 8> copies;
     SmallVector<MemMoveInst *, 8> moves;
     SmallVector<MemSetInst *, 8> sets;
@@ -60,7 +68,7 @@ struct MemoryLoops : PassInfoMixin<MemoryLoops> {
            << " dynamic_memmove=" << expandedMoves
            << " constant_memcpy=" << constantCopies
            << " constant_memset=" << constantSets << '\n';
-    return copies.empty() && sets.empty() && !expandedMoves
+    return copies.empty() && sets.empty() && !expandedMoves && !atomicUpdates
         ? PreservedAnalyses::all() : PreservedAnalyses::none();
   }
 };

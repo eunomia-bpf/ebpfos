@@ -139,3 +139,19 @@ barrier; the native test executes that barrier. Raw:
 CSV extracts. There is no concurrent writer, ordering or general continuation
 proof. Preserving expected value, phase, original arguments, legal context
 and full ordering remains the compiler/runtime obligation under Design P4/P7.
+
+## Product retry effects, 2026-10-11
+
+[U's product rule and CSVs](../../experiments/u-imports/atomic-retry-20261011.md)
+retain two independent global reject→admit controls and separate original-Linux
+versus L1 execution: 8,192 sequential pairs and 64 four-CPU rounds match.
+The prototype whitelist would accept and discard an additional volatile load
+in its retry block. The product's 25 host controls instead refuse extra loads,
+stores, calls, fences, nonempty assembly and escaping success values. It also
+requires the actual source `atomic_t` debug object and matching physical word:
+volatile LLVM memory alone does not distinguish ordinary atomic memory from
+MMIO (Linux `Documentation/atomic_t.txt` explicitly excludes MMIO). This source
+domain fact grants no pointer origin, bounds or permission. The initial read,
+entry barriers and winning old word remain; failed retry-only compiler barriers
+vanish with the recovered operation. Raw: `results/u-atomic-retry-20261011/`.
+Finite comparisons do not establish general ordering or whole-image gain.

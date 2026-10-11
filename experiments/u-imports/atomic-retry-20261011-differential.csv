@@ -1,0 +1,3 @@
+function,sequential_cases,concurrent_rounds,concurrent_calls_per_arm,differences,native_raw,bpf_raw
+irq_work_claim,4096,32,8192,0,results/u-atomic-retry-20261011/native-outputs.tar.gz,results/u-atomic-retry-20261011/bpf-outputs.tar.gz
+ring_buffer_record_off,4096,32,8192,0,results/u-atomic-retry-20261011/native-outputs.tar.gz,results/u-atomic-retry-20261011/bpf-outputs.tar.gz

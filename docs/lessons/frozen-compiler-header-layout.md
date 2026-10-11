@@ -195,3 +195,15 @@ tools from the new frozen build, recording every replacement hash in
 `focused-dependency-recovery.json`. [Analysis](../../experiments/u-imports/percpu-symbols-20261011.md).
 Canonical inputs stayed in place; this mixed tool cohort supports focused
 control outcomes, not an unchanged-cohort causal admission delta.
+
+## Failed build left an old plugin, 2026-10-11
+
+[U's atomic rule control](../../experiments/u-imports/atomic-retry-20261011.md)
+initially placed its explicit DWARF include after the definitions using it.
+Five declaration errors prevented compilation; the older plugin remained and
+the later scalar-domain refusal failed on that stale binary. These host attempts
+ran no guest. Corrected includes and checked builds into the new replay directory
+precede all 25 recorded passing controls and KVM loads. Commands, plugin hashes
+and `attempt-notes.json.gz` remain in `results/u-atomic-retry-20261011/`.
+A failed build must prevent dependent execution; an existing output file is
+not evidence that the intended source compiled.

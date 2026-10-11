@@ -1,0 +1,3 @@
+function,old_fields,new_fields,same_fields,unresolved_field_set,raw
+irq_work_claim,0,0,True,True,results/u-atomic-retry-20261011/
+ring_buffer_record_off,1,1,True,False,results/u-atomic-retry-20261011/

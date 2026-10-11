@@ -1,5 +1,15 @@
 # Kernel idiom and closure census
 
+## Source atomic retries
+
+`memory_loops.cpp` runs `atomic_retry_updates.h` over every function before
+O2. A source `atomic_t` object with matching one-word layout may recover its
+32-bit SC strong-CAS OR retry as ordinary volatile `atomicrmw or`. The initial
+read and entry compiler barriers remain; the returned value is the winning
+old word. Retry effects, unrelated aggregate uses, incompatible ordering and
+unknown memory domains refuse. Permissions and bounds still belong to the
+verifier. [Product controls and CSVs](../../../experiments/u-imports/atomic-retry-20261011.md).
+
 ## Typed field authority
 
 `field_write_table.cpp` emits named source write sets and conservative
