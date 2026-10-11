@@ -44,3 +44,30 @@ made before abort. [Live-object enumeration](px1-btf-migration-quiescence.md)
 and [offline per-CPU slots](percpu-layout-population.md) cover population
 coverage. This control covers the identity of an inverse operation's target
 after that population changes.
+
+## A successful comparison saved across re-entry, 2026-10-11
+
+The [undo-check re-entry prototype](../../experiments/proto/undo-check-reentry/README.md)
+separates comparison and application into two invocations of an admitted
+program. All 16 saved-comparison trials per separate native/stock-JIT KVM
+guest first match original identity A, then apply the inverse to new object
+B at the same key. The scalar permit remains true while its target changes.
+All 16 controls re-checking in the applying invocation skip B; all 16
+delayed-reuse controls restore A before creating B. Both preserve the actual
+no-migration history of the fresh record. Native/JIT match 128 combined
+trials and 1,280 phase rows; each guest executes 624 source entries, 128
+counter calls and 48 successful comparisons. All 64 loads admit and the 64
+expected insertion failures per guest remain in the extract; unexpected
+errors are zero. [Analysis and raw path](../../experiments/proto/undo-check-reentry/analysis.md)
+and [summary](../../experiments/proto/undo-check-reentry/summary.csv) retain
+the check identity, applying identity, permit and bounded native allocation model.
+
+An earlier comparison supplies no continuing object ownership. A scalar
+continuation must not turn a successful match into authority over whichever
+object a later lookup selects. This recurrence narrows the original identity
+control's scope: it compared and wrote in one invocation; splitting those
+operations creates a new interval for key reuse. The checked control here
+allows mutation only between invocations and proves no exclusion during the
+applying invocation. No pointer crosses re-entry, physical address reuse is
+unmeasured, and IDs are distinct fixture values. Design Safety remains the
+rule location; no product or verifier check is added.

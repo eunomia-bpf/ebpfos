@@ -1,0 +1,9 @@
+run,mode,policy,trials,source_entries,counter_calls,migrations,failed_insertions,checks,successful_checks,undo_applied,undo_skipped,migrated_object_retired_before_apply,changed_apply_target,incorrect_new_records,matches_new_record_history,errors
+proto-undo-check-reentry-20261011-01,native,no_migration,16,144,32,0,16,0,0,0,0,0,0,0,16,0
+proto-undo-check-reentry-20261011-01,native,saved_check,16,160,32,16,16,16,16,16,0,16,16,16,0,0
+proto-undo-check-reentry-20261011-01,native,recheck_on_apply,16,160,32,16,16,16,16,0,16,16,16,0,16,0
+proto-undo-check-reentry-20261011-01,native,reuse_after_apply,16,160,32,16,16,16,16,16,0,0,0,0,16,0
+proto-undo-check-reentry-20261011-01,compiled,no_migration,16,144,32,0,16,0,0,0,0,0,0,0,16,0
+proto-undo-check-reentry-20261011-01,compiled,saved_check,16,160,32,16,16,16,16,16,0,16,16,16,0,0
+proto-undo-check-reentry-20261011-01,compiled,recheck_on_apply,16,160,32,16,16,16,16,0,16,16,16,0,16,0
+proto-undo-check-reentry-20261011-01,compiled,reuse_after_apply,16,160,32,16,16,16,16,16,0,0,0,0,16,0
