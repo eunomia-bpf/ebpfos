@@ -1,0 +1,3 @@
+run,mode,status,trials,completed_entries,counter_writes,helper_calls,exports,consumes,omitted_deferred_writes,controller_rc,errors
+proto-exported-object-write-20261011-01,native,completed_and_extracted,48,144,96,192,48,48,16,0,0
+proto-exported-object-write-20261011-01,compiled,completed_and_extracted,48,144,96,192,48,48,16,0,0

@@ -68,3 +68,28 @@ The imposed sleep in this control establishes retention, not general latency.
 [relocated aliases](px1-migration-interior-pointers.md) and
 [dependent inverses](px1-notifier-dependent-inverses.md) cover separate
 restoration obligations.
+
+## Completed compiled exports across successful publication, 2026-10-11
+
+The [exported-object write control](../../experiments/proto/exported-object-write/README.md)
+transfers an owning reference into a second typed owning slot and fully joins
+the exporting entry before publication. After the current slot is replaced
+and its old owner dropped, a later entry consumes the export and writes the
+retained old counter with new/new helpers. All 16 join-only publications per
+separate native/stock-JIT guest omit that write from the copied counter; all
+16 consume-before-copy controls preserve both updates and fetch/add results.
+Native and JIT match 144 completed source entries, 96 counter writes and 192
+helper calls each, and all 672 stage rows across two boots. All 65 stock loads
+admit; final errors are zero. The compiled guest loads no native test module.
+
+This extends the existing escaped-reference trap to successful publication
+and stock compiled ownership transfer across completed invocations. Finishing
+a producer does not consume or revoke references it exported. The consume-first
+control pays for completion of a known later user before copying; it supplies
+no general alias enumeration or quiescence protocol. Native and stock TC RCU
+scopes end between invocations; reference ownership retains the object. No
+physical destruction/reuse or arbitrary concurrent migration claim follows.
+[Analysis and raw path](../../experiments/proto/exported-object-write/analysis.md)
+and its [summary](../../experiments/proto/exported-object-write/summary.csv)
+retain the measured scope. The design switching contract remains the rule
+location; no product check or verifier change is added.

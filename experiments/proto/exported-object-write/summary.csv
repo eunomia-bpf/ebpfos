@@ -1,0 +1,7 @@
+run,mode,policy,trials,fully_joined_exports,deferred_old_object_writes,deferred_new_helpers,deferred_original_helpers,published_omits_deferred_write,matches_unchanged_final,completed_entries,counter_writes,helper_calls,exports,consumes,errors
+proto-exported-object-write-20261011-01,native,no_publication,16,16,16,0,16,0,16,48,32,64,16,16,0
+proto-exported-object-write-20261011-01,native,join_exporter_only,16,16,16,16,0,16,0,48,32,64,16,16,0
+proto-exported-object-write-20261011-01,native,consume_before_copy,16,16,16,0,16,0,16,48,32,64,16,16,0
+proto-exported-object-write-20261011-01,compiled,no_publication,16,16,16,0,16,0,16,48,32,64,16,16,0
+proto-exported-object-write-20261011-01,compiled,join_exporter_only,16,16,16,16,0,16,0,48,32,64,16,16,0
+proto-exported-object-write-20261011-01,compiled,consume_before_copy,16,16,16,0,16,0,16,48,32,64,16,16,0
