@@ -185,3 +185,13 @@ Restoring the latter admitted both selected original global functions.
 ended before source lowering; neither is a compiler or verifier rejection.
 The unit-reader build also needed the libbpf include paths already used by WK;
 the omitted-header failure and corrected command remain in the same archive.
+
+## Deleted run-tool links, 2026-10-11
+
+U's focused CPU check linked tools from WK's completed `002309Z` build; WK
+retention then removed that directory. `focused-final.log` records the dangling
+link failure in `results/u-percpu-symbols-20261011/`. U retained small derived
+tools from the new frozen build, recording every replacement hash in
+`focused-dependency-recovery.json`. [Analysis](../../experiments/u-imports/percpu-symbols-20261011.md).
+Canonical inputs stayed in place; this mixed tool cohort supports focused
+control outcomes, not an unchanged-cohort causal admission delta.

@@ -1,0 +1,29 @@
+group,case,passed,raw
+cpu-symbols,read8,1,host-symbols-checked-storage/checks.json
+cpu-symbols,read16,1,host-symbols-checked-storage/checks.json
+cpu-symbols,read32,1,host-symbols-checked-storage/checks.json
+cpu-symbols,read64,1,host-symbols-checked-storage/checks.json
+cpu-symbols,task_read,1,host-symbols-checked-storage/checks.json
+cpu-symbols,source_offset,1,host-symbols-checked-storage/checks.json
+cpu-symbols,out_of_bounds,1,host-symbols-checked-storage/checks.json
+cpu-symbols,store,1,host-symbols-checked-storage/checks.json
+cpu-symbols,selection-at-source-read,1,host-symbols-checked-storage/checks.json
+cpu-symbols,shared-delta-not-reselected,1,host-symbols-checked-storage/checks.json
+cpu-symbols,repeat-identical,1,host-symbols-checked-storage/checks.json
+cpu-symbols,native-layout-mismatch-refused,1,host-symbols-checked-storage/checks.json
+cpu-symbols,source-percpu-field-authority,1,host-symbols-checked-storage/checks.json
+cpu-symbols,field-authority-layout-mismatch-refused,1,host-symbols-checked-storage/checks.json
+authority-owner,final_function_order,1,host-field-authority.csv
+authority-owner,exact_field_span,1,host-field-authority.csv
+authority-owner,ambiguous_writer_rejects,1,host-field-authority.csv
+authority-owner,capacity_rejects,1,host-field-authority.csv
+authority-owner,nonfunction_btf_rejects,1,host-field-authority.csv
+authority-owner,invalid_span_rejects,1,host-field-authority.csv
+authority-owner,absent_function_grants_nothing,1,host-field-authority.csv
+authority-owner,extended_func_info_stride,1,host-field-authority.csv
+authority-owner,encoded_final_writer,1,host-field-authority.csv
+authority-owner,encoded_and_literal_ambiguity_rejects,1,host-field-authority.csv
+authority-owner,encoded_writer_gets_no_other_authority,1,host-field-authority.csv
+authority-owner,partial_encoding_grants_nothing,1,host-field-authority.csv
+existing-write-table,25 controls; source unchanged; deterministic,1,host-write-table-checked-storage.log
+object-arguments,15 controls; 5 typed parameters; 7 unchanged source bodies,1,host-object-layout-final.log

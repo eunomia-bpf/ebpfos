@@ -1,0 +1,23 @@
+kind,path,sha256,note
+file,/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage,35d3310ab73f59c37cc829cfe9608238ff10422582934d7cc9fe1b537b0ea74a,measured derived artifact
+file,/workspaces/repository/.build/u-percpu-symbols/kernel/vmlinux,5834026e8f36c4451b3707c2398d8822af2b3fba8a1b2e3972c64734dc49281a,measured derived artifact
+file,/workspaces/repository/.build/u-percpu-symbols/kernel/.config,b4443ef57542ef491f73e8f4f262887388f24f180977e8b07990074f6fb8c485,measured derived artifact
+file,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,original canonical input referenced in place
+file,/workspaces/repository/.build/u-percpu-symbols/current-final/program.o,f08984df2b02a92a75cee45947ca74441fc076eb55f8cddf01ecb9f1f5a17f8b,measured derived artifact
+file,/workspaces/repository/.build/u-percpu-symbols/native-task,9061aa097c890c144109b6aeffe3e6d46addeadd42dfd384f4ac78388c713827,measured derived artifact
+file,/workspaces/repository/.build/u-percpu-symbols/percpu-control,45ad096e491427e64e42d2b4667d06d186ffcc83095613146a43a1892b07dadd,measured derived artifact
+file,/workspaces/repository/.build/u-percpu-symbols/current-control,28c671f443cfa8f44ae18f00ebf8ab5b4f0a1b0398399755aef93251505ae718,measured derived artifact
+file,/workspaces/repository/.build/u-percpu-symbols/4576-final2.fields,6f33d344442ac459ed6faa54883c8aadc2907345376c201fcc04991b2b8e8ab2,measured derived artifact
+file,/workspaces/repository/.build/u-percpu-symbols/loader,bb4a7ee0a333840b7df91434456bd014358a834dee4c1080ea9d494015e9bb08,measured derived artifact
+file,/workspaces/repository/.build/u-percpu-symbols/kop-bindings.so,747e861a9145c540e0f3d6d41168f58970690a5eb61690bf9a3074438e68e8d8,measured derived artifact
+file,/workspaces/repository/.build/u-percpu-symbols/assembly.so,18b8ca44f210310105724ba66287c33bd2244e32d2207a2502e0ce3418d9ec8f,measured derived artifact
+file,/workspaces/repository/.build/u-percpu-symbols/types.so,fadd644ea12b46c77e4e67be637a057db8267bb857286123d04bde51013a5cc9,measured derived artifact
+file,/workspaces/repository/.build/u-percpu-symbols/field-tool,7bc09baaebfb035e856a82d624a484c8d1a3766ea74051bbfb4b26aa62ec5722,measured derived artifact
+file,/workspaces/repository/.build/u-percpu-symbols/units/2543.bc,2c22355a757296573fa0983cbea16492b723fb57e702f0313b8908a0585665c2,measured derived artifact
+file,/workspaces/repository/.build/u-percpu-symbols/units/2727.bc,305646c762204b1b9d1a23ac3cbdb465b036cd803980bfea1a40cc0b7757fc9d,measured derived artifact
+file,/workspaces/repository/.build/u-percpu-symbols/units/4576.bc,439736dcdc9f40cadb50a8d1a53d64588bec83237c778b7a4da147734d22362f,measured derived artifact
+file,/workspaces/repository/.build/u-percpu-symbols/units/11062.bc,78ca96efcc503d31617a6f18fae9086520f0cecc31f999bd1130f40732b2da94,measured derived artifact
+file,/workspaces/repository/.build/u-percpu-symbols/units/5308.bc,16e039eef400550c12b55a34380a1da73e0ae06813ffd84c04d660e5688802b6,measured derived artifact
+file,/workspaces/repository/.build/u-percpu-symbols/units/5820.bc,d91eea6f61953cf53eb4532b19d545d46c40f25c701731def7c5628e68288374,measured derived artifact
+kernel_commit,kernel,675d31bd142f281315f74a6dde133548b4b98e2c,executed build base 094d11884 + U changes + concurrent cache-control edits; image SHA is execution identity
+annotations,,0,no safety-proof annotations; no non-null promotion; unchanged verifier limits

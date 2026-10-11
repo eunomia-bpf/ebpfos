@@ -102,7 +102,7 @@ inline bool lowerGsLocalArithmetic(CallBase &call) {
   }
   if (getKnownAlignment(memory,call.getModule()->getDataLayout(),&call).value() < bits/8) return false;
   IRBuilder<> builder(&call); builder.SetCurrentDebugLocation(call.getDebugLoc());
-  auto *selected = cpuStorageAddress(builder,memory,bits,CpuAccess::Read);
+  auto *selected = cpuStorageAddress(builder,memory,bits,CpuAccess::LocalRmw);
   if (!selected) return false;
   Value *delta = amount ? amount : builder.getIntN(bits,1);
   if (dec || sub) delta = builder.CreateNeg(delta);

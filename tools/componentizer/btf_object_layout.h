@@ -1,0 +1,89 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "btf_image_types.h"
+namespace ebpfos {
+// Embedded objects carry layout; pointer members carry nominal target types.
+// The use walk below checks each loaded object's layout before it is accessed.
+// Unused pointer targets and callback parameter objects embed no offsets here.
+inline bool objectParameterLayout(ImageTypes &types,unsigned id,DIType *source,
+    bool pointerTarget=false,bool outer=true,
+    std::set<std::tuple<unsigned,DIType *,bool>> *visited=nullptr) {
+  std::set<std::tuple<unsigned,DIType *,bool>> local;
+  if (!visited)visited=&local;
+  if (!id)return !source;
+  if (!source)return false;
+  if (!visited->insert({id,source,pointerTarget}).second)return true;
+  auto *native=types.image.type(id);
+  auto *derived=dyn_cast<DIDerivedType>(source);
+  unsigned tag=source->getTag();
+  if (btf_is_ptr(native)) {
+    if (!derived || tag!=dwarf::DW_TAG_pointer_type ||
+        source->getSizeInBits()!=types.layout.getPointerSizeInBits(0))return false;
+    unsigned next=native->type;
+    std::vector<std::string> tags;
+    while (next && btf_is_type_tag(types.image.type(next))) {
+      tags.push_back(types.image.name(next));next=types.image.type(next)->type;
+    }
+    auto original=ImageTypes::pointerTags(derived);
+    return (original.empty() || original==tags) &&
+        objectParameterLayout(types,next,derived->getBaseType(),pointerTarget,outer,visited);
+  }
+  if (btf_is_typedef(native) || btf_is_const(native) || btf_is_volatile(native) || btf_is_restrict(native)) {
+    unsigned expected=btf_is_typedef(native) ? dwarf::DW_TAG_typedef :
+        btf_is_const(native) ? dwarf::DW_TAG_const_type :
+        btf_is_volatile(native) ? dwarf::DW_TAG_volatile_type : dwarf::DW_TAG_restrict_type;
+    return derived && tag==expected && (!btf_is_typedef(native) || source->getName()==types.image.name(id)) &&
+        objectParameterLayout(types,native->type,derived->getBaseType(),pointerTarget,outer,visited);
+  }
+  if (btf_is_struct(native) || btf_is_union(native) || btf_is_fwd(native)) {
+    auto *record=dyn_cast<DICompositeType>(source);
+    bool isUnion=btf_is_union(native) || (btf_is_fwd(native) && btf_kflag(native));
+    if (!record || tag!=(isUnion ? dwarf::DW_TAG_union_type : dwarf::DW_TAG_structure_type) ||
+        source->getName()!=types.image.name(id) || !record->getAnnotations().empty())return false;
+    if (pointerTarget)return true;
+    // A source forward declaration embeds no offsets or member layout.
+    // Only pointees may be incomplete; the incoming object itself is complete.
+    if (!outer && record->isForwardDecl())
+      return !source->getSizeInBits() && record->getElements().empty();
+    if (btf_is_fwd(native) || record->isForwardDecl() || source->getSizeInBits()!=native->size*8)return false;
+    SmallVector<DIDerivedType *,16> members;
+    for (auto *element:record->getElements())
+      if (auto *member=dyn_cast<DIDerivedType>(element);member &&
+          member->getTag()==dwarf::DW_TAG_member && !member->isStaticMember())members.push_back(member);
+    if (members.size()!=btf_vlen(native))return false;
+    for (unsigned i=0;i<members.size();++i) {
+      auto *member=members[i];auto field=btf_members(native)[i];
+      unsigned bits=btf_member_bitfield_size(native,i);
+      int64_t size=btf__resolve_size(types.image.data,field.type);
+      if (member->getName()!=btf__name_by_offset(types.image.data,field.name_off) ||
+          member->getOffsetInBits()!=btf_member_bit_offset(native,i) || size<0 ||
+          member->getSizeInBits()!=(bits ? bits : uint64_t(size)*8) ||
+          !objectParameterLayout(types,field.type,member->getBaseType(),
+              btf_is_ptr(types.image.type(types.image.strip(field.type,false))),false,visited))return false;
+    }
+    return true;
+  }
+  if (btf_is_array(native)) {
+    auto *array=dyn_cast<DICompositeType>(source);
+    if (!array || tag!=dwarf::DW_TAG_array_type || array->getElements().size()!=1)return false;
+    auto *range=dyn_cast_or_null<DISubrange>(array->getElements()[0]);
+    auto *count=range ? range->getCount().dyn_cast<ConstantInt *>() : nullptr;
+    bool flexible=count && count->getValue().isAllOnes() && !source->getSizeInBits() && !btf_array(native)->nelems;
+    return count && (flexible || (count->getValue().isIntN(32) &&
+        count->getZExtValue()==btf_array(native)->nelems)) &&
+        objectParameterLayout(types,btf_array(native)->type,array->getBaseType(),pointerTarget,false,visited);
+  }
+  if (btf_is_func_proto(native)) {
+    auto *signature=dyn_cast<DISubroutineType>(source);
+    if (!signature)return false;
+    auto params=signature->getTypeArray();
+    if (params.size()!=btf_vlen(native)+1)return false;
+    for (unsigned i=0;i<params.size();++i)
+      if (!objectParameterLayout(types,i ? btf_params(native)[i-1].type : native->type,
+          dyn_cast_or_null<DIType>(params[i]),true,false,visited))return false;
+    return true;
+  }
+  return types.describesParameter(id,source);
+}
+
+} // namespace ebpfos

@@ -47,6 +47,21 @@ int main(void)
 	assert(!ebpfos_bind_field_authority(types, extended, 3, sizeof(extended[0]),
 		rows, 1, bound, 2, &count) && count == 1 && bound[0].func_info_idx == 2);
 	puts("extended_func_info_stride,1");
+	int encoded = btf__add_func(types, "__wk_btf_777269746572", BTF_FUNC_GLOBAL, proto);
+	info[2].type_id = encoded;
+	assert(!BIND(rows, 1, 2) && count == 1 && bound[0].func_info_idx == 2);
+	puts("encoded_final_writer,1");
+	info[1].type_id = writer;
+	assert(BIND(rows, 1, 2) == -EINVAL && count == 0);
+	puts("encoded_and_literal_ambiguity_rejects,1");
+	info[1].type_id = other;
+	rows[0].function = "other";
+	assert(!BIND(rows, 1, 2) && count == 1 && bound[0].func_info_idx == 1);
+	puts("encoded_writer_gets_no_other_authority,1");
+	rows[0].function = "writer";
+	info[2].type_id = btf__add_func(types, "__wk_btf_7772697465720", BTF_FUNC_GLOBAL, proto);
+	assert(!BIND(rows, 1, 2) && count == 0);
+	puts("partial_encoding_grants_nothing,1");
 	btf__free(types);
 	return 0;
 }

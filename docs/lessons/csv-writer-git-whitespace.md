@@ -109,3 +109,12 @@ extractor and reproduced diagnostic remain compressed under
 repairs publication representation without another KVM run or a new gate;
 changing the record terminator alone cannot remove embedded source CRLF
 without also changing a log field's value.
+
+## CPU evidence recurrence, 2026-10-11
+
+The CPU step again emitted default CRLF. Its pre-commit whitespace guard
+stopped the dependent commit; no new parent commit was pushed by that failed
+attempt. `results/u-percpu-symbols-20261011/csv-whitespace-before.log.gz`
+retains the diagnostics. Explicit LF records pass the final guard without
+changing parsed verdicts or execution. [Analysis/CSVs](../../experiments/u-imports/percpu-symbols-20261011.md).
+The retained report writer now sets its record terminator explicitly.

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "percpu_address.h"
+#include "../plan/koperation_emitter.h"
+#include "../plan/koperation_binding.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/ADT/STLExtras.h"
@@ -14,6 +16,53 @@
 namespace x86_effects {
 using namespace llvm;
 enum class CpuAccess { Read, Write, LockedRmw, LocalRmw };
+
+inline void exposeCpuSymbol(GlobalVariable &global) {
+  if (global.getSection()==".ksyms")return;
+  global.setInitializer(nullptr);
+  global.setLinkage(GlobalValue::ExternalLinkage);
+  global.setVisibility(GlobalValue::DefaultVisibility);
+  global.setSection(".ksyms");
+  SmallVector<DIGlobalVariableExpression *,2> descriptions;global.getDebugInfo(descriptions);
+  global.eraseMetadata(LLVMContext::MD_dbg);
+  DIBuilder debug(*global.getParent(),true);
+  for (auto *description:descriptions) {
+    auto *v=description->getVariable();
+    global.addDebugInfo(debug.createGlobalVariableExpression(v->getScope(),v->getName(),
+        v->getLinkageName(),v->getFile(),v->getLine(),v->getType(),false,false,
+        description->getExpression(),nullptr,nullptr,v->getAlignInBits()));
+  }
+  debug.finalize();
+}
+
+inline Value *cpuPointerRead(IRBuilder<> &builder, Value *address, unsigned bits) {
+  if (bits!=64)return nullptr;
+  auto field=cpuFieldAddress(address,8,builder.GetInsertBlock()->getModule()->getDataLayout());
+  if (!field || !field->indices.empty() || !field->constant.isZero())return nullptr;
+  auto *metadata=field->global->getMetadata("ebpfos.percpu.pointer-producer");
+  auto *id=metadata && metadata->getNumOperands()==1 ?
+      mdconst::dyn_extract<ConstantInt>(metadata->getOperand(0)) : nullptr;
+  if (!id || !id->getType()->isIntegerTy(32) || !id->getZExtValue())return nullptr;
+  exposeCpuSymbol(*field->global);
+  return koperation_data::emitKoperation(builder,id->getZExtValue(),id->getZExtValue(),{},64,true);
+}
+
+// The original GS access is indivisible with respect to migration. Never
+// replace it with selection followed by a second machine memory instruction.
+inline Value *cpuNativeRead(IRBuilder<> &builder, Value *address, unsigned bits) {
+  if (auto *pointer=cpuPointerRead(builder,address,bits))return pointer;
+  if (bits!=8 && bits!=16 && bits!=32 && bits!=64)return nullptr;
+  auto *module=builder.GetInsertBlock()->getModule();
+  auto field=cpuFieldAddress(address,bits/8,module->getDataLayout());
+  if (!field || !field->indices.empty() || field->first>32767 ||
+      !field->global->getMetadata("ebpfos.percpu.symbol"))return nullptr;
+  unsigned descriptor=koperation_data::descriptorId(*module,"percpu_read"+std::to_string(bits));
+  if (!descriptor)return nullptr;
+  exposeCpuSymbol(*field->global);
+  auto *read=koperation_data::emitKoperation(builder,descriptor,
+      (uint64_t(descriptor)<<16)|field->first,{field->global},64,true);
+  return builder.CreateTruncOrBitCast(read,builder.getIntNTy(bits));
+}
 
 inline unsigned cpuInstances(const Module &module) {
   if (auto *table = module.getNamedMetadata("ebpfos.cpu.instances")) {
@@ -58,12 +107,31 @@ inline bool pointerBytes(Type *type, uint64_t offset, uint64_t bytes,
   return false;
 }
 
-// The end-state producer must name the original Linux per-CPU section with
-// stock pointer provenance. PTR-to-DATASEC is rejected by the pinned stock
-// BTF loader (tests/percpu-section-base); no instance-array substitute exists.
-// A null C++ result leaves the original GS instruction unresolved, rather
-// than inserting a runtime NULL or fabricating a memory capability.
-inline Value *cpuStorageAddress(IRBuilder<> &, Value *, unsigned, CpuAccess) {
-  return nullptr;
+// A BTF VAR names the original template. Stock this_cpu_ptr selects its
+// current instance; L1's ordinary BTF field checks govern the resulting object.
+// Selection is repeated at each source instruction, never cached across calls.
+inline Value *cpuStorageAddress(IRBuilder<> &builder, Value *address,
+                               unsigned bits, CpuAccess access) {
+  if (bits!=8 && bits!=16 && bits!=32 && bits!=64)return nullptr;
+  auto field=cpuFieldAddress(address,bits/8,builder.GetInsertBlock()->getModule()->getDataLayout());
+  if (!field || !field->global->getMetadata("ebpfos.percpu.symbol") ||
+      (field->global->getSection()!=".ksyms" &&
+       !field->global->getSection().starts_with(".data..percpu")) ||
+      field->global->isConstant() || field->global->isThreadLocal())return nullptr;
+  // Direct GS stores/RMW need indivisible machine effects. Scalar/array
+  // symbol views are also stock read-only memory. Leave these accesses
+  // unresolved; selection alone grants neither atomicity nor field authority.
+  if (access!=CpuAccess::Read)return nullptr;
+  auto *global=field->global;
+  exposeCpuSymbol(*global);
+  auto *helper=ConstantExpr::getIntToPtr(builder.getInt64(154),builder.getPtrTy());
+  auto *selected=builder.CreateCall(FunctionType::get(builder.getPtrTy(),{builder.getPtrTy()},false),
+      helper,{global},"cpu.object");
+  // Keep native source offset arithmetic, including its signed indices.
+  Value *offset=builder.getInt64(field->constant.getZExtValue());
+  for (auto &[index,scale]:field->indices)
+    offset=builder.CreateAdd(offset,builder.CreateMul(builder.CreateSExtOrTrunc(index,builder.getInt64Ty()),
+        ConstantInt::get(builder.getInt64Ty(),scale)));
+  return builder.CreateGEP(builder.getInt8Ty(),selected,offset,"cpu.field");
 }
 } // namespace x86_effects

@@ -5,6 +5,30 @@
 #include <stdint.h>
 #include <string.h>
 
+/* The load-test linker encodes the complete LLVM function name to avoid
+ * source-debug-name collisions. Recover only its exact, injective encoding;
+ * never match a source basename, prefix, component or another function.
+ */
+static int source_function_matches(const char *source, const char *loaded)
+{
+	static const char prefix[] = "__wk_btf_";
+	static const char hex[] = "0123456789abcdef";
+
+	if (!strcmp(source, loaded))
+		return 1;
+	if (strncmp(loaded, prefix, sizeof(prefix) - 1))
+		return 0;
+	loaded += sizeof(prefix) - 1;
+	for (; *source; source++, loaded += 2) {
+		unsigned char byte = (unsigned char)*source;
+
+		if (!loaded[0] || !loaded[1] ||
+		    loaded[0] != hex[byte >> 4] || loaded[1] != hex[byte & 15])
+			return 0;
+	}
+	return !*loaded;
+}
+
 int ebpfos_bind_field_authority(const struct btf *types,
 	const void *func_info, __u32 func_info_cnt, __u32 func_info_rec_size,
 	const struct ebpfos_named_field_access *writes, size_t write_count,
@@ -39,7 +63,7 @@ int ebpfos_bind_field_authority(const struct btf *types,
 			if (!t || !btf_is_func(t))
 				return -EINVAL;
 			name = btf__name_by_offset(types, t->name_off);
-			if (name && !strcmp(w->function, name)) {
+			if (name && source_function_matches(w->function, name)) {
 				owner = i;
 				matches++;
 			}

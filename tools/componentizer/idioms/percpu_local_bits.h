@@ -101,7 +101,7 @@ inline bool lowerLocalBits(llvm::CallBase &call) {
   unsigned id = koperation_data::descriptorId(*call.getModule(), "local_" + operation.str() + std::to_string(bits));
   if (!id) return false;
   IRBuilder<> builder(&call); builder.SetCurrentDebugLocation(call.getDebugLoc());
-  auto *selected = gs ? cpuStorageAddress(builder, memory, bits, CpuAccess::Read) : memory;
+  auto *selected = gs ? cpuStorageAddress(builder, memory, bits, CpuAccess::LocalRmw) : memory;
   if (!selected) return false;
   // Narrow masks use the scalar u32 ABI; the checked store span retains the
   // original byte/halfword width, including neighboring fields.

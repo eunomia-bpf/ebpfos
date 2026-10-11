@@ -48,3 +48,12 @@ static archive. Linking the host's shared `libbpf.so.1` repaired the plugin;
 standalone controls retained their static library. Raw `initial-build.log` and
 `build-final-rule.log` remain under `results/u-typed-object-arguments-20261011/`.
 This was a host prerequisite, not a verifier rejection.
+
+## Shared SONAME recurrence, 2026-10-11
+
+[The CPU step](../../experiments/u-imports/percpu-symbols-20261011.md) retains
+`build-*-final.log` (missing `-lbpf`), `build-*-final-static.log`
+(`R_X86_64_TPOFF32`) and successful `build-*-final-soname.log` under
+`results/u-percpu-symbols-20261011/`. WK's `-l:libbpf.so.1` recipe repairs
+plugin linkage without rebuilding the canonical archive. These failures
+precede all final host controls and establish no verifier outcome.

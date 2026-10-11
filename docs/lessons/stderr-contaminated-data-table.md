@@ -45,3 +45,12 @@ observed intact fragments rather than a rule for repairing missing data.
 ## Related lessons
 
 [Guest output attribution](interleaved-serial-records.md), [interleaved serial records](interleaved-serial-records.md), [typed-store read facts](typed-store-read-facts.md), [headerless result tables](headerless-result-tables.md).
+
+## Empty JIT glob recurrence, 2026-10-11
+
+Both CPU writer loads reject, so `*.jit` is absent. Tar stderr again entered
+the base64 stream in `results/u-percpu-symbols-20261011/authority-fix.serial.log`.
+Complete encoded lines recover both verifier members in
+`authority-fix-verifier-jit-clean.tar.gz`; original serial/corrupt decoding
+remain. [Analysis and verdict CSV](../../experiments/u-imports/percpu-symbols-20261011.md).
+No store or extra guest is executed to repair transport.

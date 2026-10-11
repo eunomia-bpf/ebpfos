@@ -4,8 +4,8 @@
 
 namespace x86_effects {
 inline void analyzeCpuStorage(llvm::Module &) {
-  // Retain source areas, template addresses, CPU arguments and offset reads.
-  // Selection cannot be replaced until the stock typed-section producer is
-  // admitted. In particular, do not rewrite CPU indices into array pointers.
+  // Per-unit matching-image bindings select original BTF symbols. Remote
+  // indices/dynamic allocations retain their original expressions until their
+  // source bounds and lifetimes can be carried by a typed producer.
 }
 }

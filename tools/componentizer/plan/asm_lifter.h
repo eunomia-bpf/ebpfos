@@ -436,7 +436,7 @@ static Value *leadingCount(IRBuilder<> &builder, Value *input) {
                            populationCount(builder, filled));
 }
 
-// Resolve only compiler-owned CPU instances. An unlocked memory RMW needs
+// Resolve the selected original Linux CPU object. An unlocked memory RMW needs
 // its single-instruction KOperation; neither a split load/store nor a LOCK
 // operation has the original local-interruption/remote-CPU semantics.
 static Value *gsCurrentCpuPointer(IRBuilder<> &builder, Value *address,
@@ -1060,8 +1060,8 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
   IRBuilder<> builder(call);
   builder.SetCurrentDebugLocation(call->getDebugLoc());
   if (gs) {
-    memory = gsCurrentCpuPointer(builder, memory, bits, local || nativeLocked ?
-        x86_effects::CpuAccess::Read : x86_effects::CpuAccess::LockedRmw);
+    memory = gsCurrentCpuPointer(builder, memory, bits, local ?
+        x86_effects::CpuAccess::LocalRmw : x86_effects::CpuAccess::LockedRmw);
     if (!memory) return false;
   }
   auto barrier = [&] {
@@ -1231,7 +1231,7 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
   IRBuilder<> builder(call);
   if (gs) {
     memory = gsCurrentCpuPointer(builder, memory, bits,
-        local || nativeLocked ? x86_effects::CpuAccess::Read :
+        local ? x86_effects::CpuAccess::LocalRmw :
                                 x86_effects::CpuAccess::LockedRmw);
     if (!memory) return false;
   }
@@ -1612,8 +1612,8 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   if (liftedOpcode) *liftedOpcode = opcode.str();
   IRBuilder<> builder(call);
   if (gs) {
-    memory = gsCurrentCpuPointer(builder, memory, bits, locked && !nativeArithmetic ?
-        x86_effects::CpuAccess::LockedRmw : x86_effects::CpuAccess::Read);
+    memory = gsCurrentCpuPointer(builder, memory, bits, locked ?
+        x86_effects::CpuAccess::LockedRmw : x86_effects::CpuAccess::LocalRmw);
     if (!memory) return false;
   }
   if (memoryClobber) {
@@ -1935,21 +1935,17 @@ static bool liftMemoryLoad(CallBase *call, InlineAsm *assembly,
     return false;
   IRBuilder<> builder(call);
   builder.SetCurrentDebugLocation(call->getDebugLoc());
-  memory = gsCurrentCpuPointer(builder, memory, bits, x86_effects::CpuAccess::Read);
-  if (!memory) return false;
-  if (liftedOpcode)
-    *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
-  // GS selection binds storage identity. It does not consume the source's
-  // compiler memory clobber, which orders accesses outside this operand too.
-  auto *barrier = InlineAsm::get(FunctionType::get(builder.getVoidTy(), false),
-                                "", "~{memory}", true);
-  if (memoryClobber) builder.CreateCall(barrier);
-  auto *value = builder.CreateLoad(call->getType(), memory, true);
-  value->setAlignment(Align(1));
-  if (memoryClobber) builder.CreateCall(barrier);
-  call->replaceAllUsesWith(value);
-  call->eraseFromParent();
-  return true;
+  if (auto *pointer=x86_effects::cpuNativeRead(builder,memory,bits)) {
+    if (memoryClobber) {
+      // The producer has a memory clobber itself; preserve the source's
+      // broader ordering on its outgoing edge as well.
+      auto *barrier=InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),"","~{memory}",true);
+      builder.CreateCall(barrier);
+    }
+    if (liftedOpcode)*liftedOpcode=instructionInfo->getName(instruction.getOpcode()).str();
+    call->replaceAllUsesWith(pointer);call->eraseFromParent();return true;
+  }
+  return false;
 }
 
 static bool liftMemoryBitTest(CallBase *call, InlineAsm *assembly,

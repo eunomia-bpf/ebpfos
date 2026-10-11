@@ -1,0 +1,18 @@
+case,function,verdict,processed_instructions,message,executed,scope,raw
+read8,,admit,5,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,0,generic original-storage control,matrix-final-verifier-jit.tar.gz:read8.verifier
+read16,,admit,5,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,0,generic original-storage control,matrix-final-verifier-jit.tar.gz:read16.verifier
+read32,,admit,5,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,0,generic original-storage control,matrix-final-verifier-jit.tar.gz:read32.verifier
+outside_scalar,,reject,3,R0 min value is outside of the allowed memory range,0,generic original-storage control,matrix-final-verifier-jit.tar.gz:outside_scalar.verifier
+scalar_template,,reject,2,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",0,generic original-storage control,matrix-final-verifier-jit.tar.gz:scalar_template.verifier
+modified_template,,reject,3,dereference of modified percpu_ptr_ ptr R1 off=4 disallowed,0,generic original-storage control,matrix-final-verifier-jit.tar.gz:modified_template.verifier
+read64,,admit,5,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,0,generic original-storage control,matrix-final-verifier-jit.tar.gz:read64.verifier
+nullable_reload_write,,reject,4,R0 invalid mem access 'ptr_or_null_',0,generic original-storage control,matrix-final-verifier-jit.tar.gz:nullable_reload_write.verifier
+selected_struct_write,,admit,5,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,0,generic original-storage control,matrix-final-verifier-jit.tar.gz:selected_struct_write.verifier
+missing_write_authority,,reject,3,pointer store: field authority missing for func#0 type=41513 off=520 size=4,0,generic original-storage control,matrix-final-verifier-jit.tar.gz:missing_write_authority.verifier
+scalar_pointer_store,,reject,3,pointer store: immediate is not a nullable null pointer,0,generic original-storage control,matrix-final-verifier-jit.tar.gz:scalar_pointer_store.verifier
+source_5820,rcu_is_cpu_rrupt_from_idle,admit,23,Func#1 ('__wk_btf_7263755f69735f6370755f72727570745f66726f6d5f69646c65') is safe for any args that match its prototype,0,unchanged canonical global plus load-only entry,source-verifier-jit.tar.gz:5820.verifier
+source_5308,_prb_read_valid,unmeasured,,libbpf open -ENOENT; real callees unresolved; no verifier verdict,0,unchanged canonical global plus load-only entry,source-verifier-jit.tar.gz:5308.verifier
+source_4576,sched_idle_set_state,reject,8,pointer store: field authority missing for func#1 type=42208 off=2864 size=8,0,unchanged canonical global plus load-only entry,source-verifier-jit.tar.gz:4576.verifier
+source_current_task,copy_from_kernel_nofault GS read + task_prio,admit,4,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,5,actual GS source instruction and inlined canonical task_prio,source-verifier-jit.tar.gz:current-task.verifier
+authority_allowed,sched_idle_set_state,reject,8,pointer store: stored value is not a BTF pointer,0,canonical source writer; exact or other-function source table,authority-fix-verifier-jit-clean.tar.gz:allowed.verifier
+authority_wrong-owner,sched_idle_set_state,reject,8,pointer store: field authority missing for func#1 type=42208 off=2864 size=8,0,canonical source writer; exact or other-function source table,authority-fix-verifier-jit-clean.tar.gz:wrong-owner.verifier

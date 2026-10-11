@@ -28,30 +28,20 @@ a write through it requires the **source's** NULL check. The compiler inserts
 no check, mask or substitute representation. Exact type/field authority alone
 never establishes a valid destination.
 
-Fresh, exclusively owned and unpublished objects may contain NULL during
-construction. Reads cannot use published non-null facts during that phase;
-publication requires all non-null fields initialized. Construction waives no
-reference/RCU/ownership check. Any exclusive mutation phase also needs a checked
-obligation before stronger facts apply: canonical `list_sort` stores NULL into
-`list_head.next`, so blanket non-null list annotations are unsound. Switches
-retain compatible shared facts or quiesce, migrate and reverify all affected
-readers/writers before publication.
+Fresh, exclusively owned, unpublished objects may contain NULL during
+construction; publication requires every non-null field initialized and
+modeled lifetime intact. Source nonzero/poison addresses are never pointee
+proofs. PX2's [phase control](../../experiments/proto/list-tree-writer-phases/README.md)
+observes NULL sort links/hlist terminators/tree children and poisoned deleted
+links. Stronger linked/mutation-phase facts require checked obligations, not
+blanket list annotations. Switches preserve those facts or quiesce, migrate
+and reverify all affected users.
 
-Where inference is incomplete, one separate file may hold justified **type- or
-field-level** safety-proof annotations, never per-function exceptions. Every
-store must satisfy them; they add obligations, never unchecked assumptions.
-Source nonzero integer addresses, including Linux list poison, are no pointee
-proof. **Safety-proof annotations added: 0.** No annotation enables a read promotion.
-
-Linked, exclusively mutating and inactive/poisoned objects are distinct states:
-PX2's [native phase control](../../experiments/proto/list-tree-writer-phases/README.md)
-observes NULL sort links, hlist terminators/tree children and nonzero deleted
-links. A source NULL test cannot establish validity of a nonzero poison value.
-No blanket field annotation can erase those states. The compiler's
-[SSA-origin correction](../../experiments/u-imports/pointer-origins-20261010.md)
-excludes integer addresses through selects, PHIs, GEPs and freezes, and unproved
-loads/calls, from non-null candidates. Effective facts remain nullable; this
-accounting establishes neither a live phase nor permission to store poison.
+Last-resort annotations live in one separate file, with a justification each,
+at type/field level only. They add obligations checked at every store, never
+unchecked assumptions or per-function exceptions. [SSA origin accounting](../../experiments/u-imports/pointer-origins-20261010.md)
+excludes integer addresses and unproved loads/calls. Effective facts stay
+nullable. **Annotations added: 0; no read promotion or general phase proof.**
 
 ## Current decisive control
 
@@ -108,8 +98,22 @@ scalar-returning globals with matching accessed layouts. Canonical read:
 17 instructions, 64/64 separate native matches; loaded task pointer into global
 `task_prio`: admit, 8, load only. Writer emission is withheld after the LRU
 candidate rejects at its caller. Typed writer producers, pointer exports and
-CPU storage remain open. No non-null/ownership facts or safety annotations
-were added; both sampled readers already admitted in WK, so gain is pending.
+CPU storage now follows the original-symbol rule below. Writer producers and
+pointer exports remain open; no non-null/ownership fact or annotation is added.
+
+[Original-symbol CPU lowering](../../experiments/u-imports/percpu-symbols-20261011.md),
+kernel **`0a490e24d`**: KVM admits five valid producer/read/write cases and
+rejects six malformed-origin, bounds, nullable-destination or wrong-value
+cases ([each verifier message](../../experiments/u-imports/percpu-symbols-20261011-verdicts.csv)).
+Direct reads remain single GS instructions; explicit selection preserves its
+source point. Canonical RCU global admits (23 processed instructions);
+compiler-emitted current-task/source `task_prio` matches 5/5 separate native
+priority cases. Original scalar slots remain read-only. The final-name binder
+now recognizes WK's exact reversible function encoding and rejects ambiguous
+owners: canonical `rq.idle_state` write reaches `stored value is not a BTF
+pointer`; authority assigned only to the caller still rejects `field authority
+missing for func#1`. Neither write executes. Shared deltas, remote/allocation
+producers and indivisible GS stores/RMW remain open; no WK gain claimed.
 
 Typed JIT reads can yield zero where native Linux faults or exception recovery
 retains a sentinel. Valid-object differentials do not resolve that semantic

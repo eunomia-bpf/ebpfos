@@ -10,6 +10,7 @@
 #include "llvm/IR/Verifier.h"
 #include "llvm/IR/ValueHandle.h"
 #include "llvm/IRReader/IRReader.h"
+#include "llvm/Linker/Linker.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Transforms/Utils/Cloning.h"
@@ -42,11 +43,29 @@ static void tag(Function &f, StringRef contract) {
     if(auto *v=replacements.lookup(d->getVariable()))d->setVariable(v);
 }
 int main(int argc,char **argv) {
-  if(argc!=5)return 2;
+  if(argc!=5 && argc!=6)return 2;
   LLVMContext c; SMDiagnostic e;auto m=parseIRFile(argv[1],e,c);
   if(!m){e.print(argv[0],errs());return 2;}
   StringRef name=argv[2],mode=argv[3];auto *f=m->getFunction(name);
   if(!f || f->isDeclaration())return 2;
+  CallInst *sourceGs=nullptr;
+  if(mode=="current-source-inline") {
+    if(argc!=6)return 2;
+    auto producer=parseIRFile(argv[5],e,c);
+    if(!producer || Linker::linkModules(*m,std::move(producer)))return 2;
+    auto *slot=m->getGlobalVariable("current_task",true);
+    if(!slot)return 2;
+    for(auto &function:*m)for(auto &instruction:instructions(function))
+      if(auto *call=dyn_cast<CallInst>(&instruction);call && call->isInlineAsm() &&
+          call->arg_size()==1 && call->getType()->isIntegerTy(64) &&
+          call->getArgOperand(0)==slot) {
+        if(sourceGs)return 2;sourceGs=call;
+      }
+    if(!sourceGs)return 2;
+    // Only a read instruction is copied into the existing diagnostic entry;
+    // the actual product MC decoder and matching-image binder decide its form.
+    for(auto &global:m->globals())if(!global.isDeclaration())global.setLinkage(GlobalValue::InternalLinkage);
+  }
   if(mode=="array-fields") {
     unsigned lowered=constantFieldIndices(*f);outs()<<"CONSTANT_FIELD_BLOCKS "<<lowered<<'\n';
     if(verifyModule(*m,&errs()))return 2;
@@ -250,6 +269,11 @@ int main(int argc,char **argv) {
         args[0]=b.CreateIntToPtr(bits,ptr);
       }
     }
+    if(mode=="current-source-inline") {
+      auto *read=cast<CallInst>(sourceGs->clone());
+      b.Insert(read);read->setDebugLoc(b.getCurrentDebugLocation());
+      args[0]=b.CreateIntToPtr(read,ptr);
+    }
     if(mode=="walk-global" || mode=="walk-untrusted" || mode=="object-walk") {
       auto *task=StructType::getTypeByName(c,"struct.task_struct");
       // Retain the actual source offset for group_leader from DWARF.
@@ -271,7 +295,7 @@ int main(int argc,char **argv) {
     else if(!mode.starts_with("object-"))tag(*f,"arg:untrusted");
     f->setLinkage(GlobalValue::ExternalLinkage);f->addFnAttr(Attribute::NoInline);
     ebpfos::normalizeDebugLinkage(*f);
-    if(mode=="inline" || mode=="percpu" || mode=="current-kop-inline") {
+    if(mode=="inline" || mode=="percpu" || mode=="current-kop-inline" || mode=="current-source-inline") {
       if(mode=="percpu") {
         DenseSet<GlobalVariable *> symbols;
         auto expose=[&](GlobalVariable *symbol) {

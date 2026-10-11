@@ -1,0 +1,7 @@
+run,id,function,compiled,admitted,message,latest_full_run_gain
+wk-20261011T002309Z,2543,init_cea_offsets,1,0,math between map_value pointer and register with unbounded min value is not allowed,pending
+wk-20261011T002309Z,2727,nr_processes,1,0,math between map_value pointer and register with unbounded min value is not allowed,pending
+wk-20261011T002309Z,4576,sched_idle_set_state,0,0,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in sched_idle_set_state at line 2160908934,pending
+wk-20261011T002309Z,5308,_prb_read_valid,0,0,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681,pending
+wk-20261011T002309Z,5820,rcu_is_cpu_rrupt_from_idle,0,0,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in rcu_is_cpu_rrupt_from_idle,pending
+wk-20261011T002309Z,11062,copy_from_kernel_nofault,0,0,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault,pending

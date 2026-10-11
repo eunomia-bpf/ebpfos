@@ -1,0 +1,5 @@
+id,function,compiled,stage,message,driver_rc,driver_codegen_rc
+5308,_prb_read_valid,1,compiled,,0,0
+11062,copy_from_kernel_nofault,0,assembly-requirements,error: unlowered x86 assembly: function reads incoming state not bound by its caller ABI: unbound.register.8 in copy_from_kernel_nofault,,
+5820,rcu_is_cpu_rrupt_from_idle,1,compiled,,0,0
+4576,sched_idle_set_state,1,compiled,,0,0

@@ -3,6 +3,8 @@
 #include "../btf_image.h"
 #include "../plan/koperation_data.h"
 #include "percpu_sources.h"
+#include "percpu_symbol_types.h"
+#include "percpu_current_offset.h"
 #include "percpu_local_effects.h"
 #include "percpu_local_bits.h"
 #include "percpu_local_bits_data.h"
@@ -44,6 +46,42 @@ bool matchesAbi(const ebpfos::BTF &image, unsigned id, StringRef abi) {
   for (unsigned i = 0; i < arguments.size(); ++i)
     if (!matchesType(image, btf_params(proto)[i].type, arguments[i])) return false;
   return true;
+}
+
+// arch_raw_cpu_ptr: select the actual template object instead of converting
+// its numeric address plus a scalar delta into fabricated pointer provenance.
+unsigned selectCpuObjects(Module &module) {
+  SmallVector<IntToPtrInst *,16> addresses;
+  for (auto &function:module)for (auto &instruction:instructions(function))
+    if (auto *address=dyn_cast<IntToPtrInst>(&instruction))addresses.push_back(address);
+  StringMap<bool> decoded;
+  unsigned count=0;
+  for (auto *address:addresses) {
+    auto *sum=dyn_cast<BinaryOperator>(address->getOperand(0));
+    if (!sum || sum->getOpcode()!=Instruction::Add)continue;
+    Value *source=nullptr;CallInst *offset=nullptr;
+    for (auto &operand:sum->operands()) {
+      if (auto *cast=dyn_cast<Operator>(operand);cast && cast->getOpcode()==Instruction::PtrToInt)
+        source=cast->getOperand(0);
+      if (auto *selected=x86_effects::currentCpuOffset(operand,module,decoded))offset=selected;
+    }
+    // The source captures one CPU at the GS read, including when the
+    // calculated address is used after migration. A later helper call would
+    // silently reselect another CPU. Fuse only a single template calculation
+    // at that original selection point; shared deltas stay unresolved.
+    if (!source || !offset || !isa<Constant>(source) ||
+        !offset->hasOneUse() || !sum->hasOneUse())continue;
+    IRBuilder<> builder(offset);builder.SetCurrentDebugLocation(offset->getDebugLoc());
+    auto *selected=x86_effects::cpuStorageAddress(builder,source,8,x86_effects::CpuAccess::Read);
+    if (!selected)continue;
+    address->replaceAllUsesWith(selected);address->eraseFromParent();
+    // The checked helper replaces this exact GS read, including its source
+    // volatility. Erasing it here prevents a second CPU selection/read.
+    sum->eraseFromParent();
+    offset->eraseFromParent();
+    ++count;
+  }
+  errs()<<"Per-CPU typed selections: "<<count<<'\n';return count;
 }
 
 struct Bind : PassInfoMixin<Bind> {
@@ -108,6 +146,8 @@ struct Bind : PassInfoMixin<Bind> {
     abis.emplace("rdmsr","u64(u32,u32*)");
     abis.emplace("wrmsr","u32(u32,u64)");
     abis.emplace("sfence","u64()");
+    for (unsigned width:{8U,16U,32U,64U})
+      abis.emplace("percpu_read"+std::to_string(width),"u64(void*)");
     for (StringRef operation : {"return_address0", "frame_address0"})
       abis.emplace(operation.str(), "u64()");
     unsigned bound = 0;
@@ -127,6 +167,8 @@ struct Bind : PassInfoMixin<Bind> {
       ++bound;
     }
     errs() << "KOperation bindings: " << bound << " matching image descriptors\n";
+    x86_effects::bindCpuSymbols(module,path);
+    selectCpuObjects(module);
     x86_effects::lowerGsLocalArithmetic(module);
     x86_effects::lowerLocalBits(module);
     x86_effects::lowerFrameAddresses(module);

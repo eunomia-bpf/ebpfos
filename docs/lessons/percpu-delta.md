@@ -52,3 +52,14 @@ producer contract must describe the actual selected address, source CPU and
 preserved lifetime conditions. Check the result against the original
 Linux template/delta relation before attaching a pointer type; an address
 prefix or a field grant cannot replace that relation. U owns the contract.
+
+## Original-symbol recurrence, 2026-10-11
+
+[The GS step](../../experiments/u-imports/percpu-symbols-20261011.md), raw
+`results/u-percpu-symbols-20261011/`, admits five valid producer cases and
+rejects six invalid origins/bounds/stores in KVM. JIT bytes retain one GS
+MOV per direct read. Review caught a later re-selection before execution:
+explicit source offsets must select at their original read, while shared
+deltas stay unresolved. Fourteen host controls cover that refusal. The real
+RCU global admits; current-task/source task_prio matches five separate native
+priority cases. Remote scalar-delta regressions remain open, not promoted.

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Whole-image source write declarations. No instruction or BTF is rewritten.
 #include "../btf_image.h"
+#include "percpu_symbol_types.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -112,6 +113,9 @@ struct Binding {
   int64_t offset=0;
   std::string origin="unknown",reason="unknown_pointer";
 };
+// One matching-image view for this analysis invocation, sharing the native
+// BTF and the compiler's physical storage matcher (including real padding).
+static ebpfos::ImageTypes *StorageTypes;
 // Follow source pointer cells, not erased integer addresses or an assumed
 // allocation. This selects only a layout; it adds no pointer trust/lifetime.
 static Binding pointerBinding(Value *pointer,Function &function,const btf_type *signature,
@@ -137,6 +141,31 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
         storageLayout(global->getValueType(),image.type(ids.front())->type,image,layout))
       result.root=image.strip(image.type(ids.front())->type);
     result.reason=result.root?"":"missing_or_external_global";
+  } else if (auto *call=dyn_cast<CallBase>(base)) {
+    // this_cpu_ptr selects an original BTF per-CPU symbol. Its fields use
+    // the same source write-set declarations as other typed objects. This
+    // supplies destination identity only; L1 checks the actual pointer,
+    // stored value, bounds, lifetime and current-function authority.
+    auto *callee=dyn_cast<ConstantExpr>(call->getCalledOperand());
+    auto *number=callee && callee->getOpcode()==Instruction::IntToPtr ?
+        dyn_cast<ConstantInt>(callee->getOperand(0)):nullptr;
+    auto *global=call->arg_size()==1 ? dyn_cast<GlobalVariable>(call->getArgOperand(0)):nullptr;
+    if (number && number->getZExtValue()==154 && global &&
+        !global->isConstant() && !global->isThreadLocal() &&
+        !global->getAddressSpace()) {
+      auto ids=image.find(BTF_KIND_VAR,global->getName());
+      bool perCpu=false;
+      if (ids.size()==1)for (auto id:image.find(BTF_KIND_DATASEC,".data..percpu")) {
+        auto *section=image.type(id);
+        for (unsigned n=0;n<btf_vlen(section);++n)
+          perCpu |= btf_var_secinfos(section)[n].type==ids[0];
+      }
+      if (perCpu && StorageTypes && !StorageTypes->declarationTags.count(ids[0]) &&
+          x86_effects::matchesStorage(*StorageTypes,global->getValueType(),image.type(ids[0])->type)) {
+        result.root=image.strip(image.type(ids[0])->type);
+        result.origin="percpu_object";result.reason="";
+      }
+    }
   } else if (auto *load=dyn_cast<LoadInst>(base)) {
     if (!load->getType()->isPointerTy()) result.reason="erased_pointer";
     else {
@@ -406,7 +435,9 @@ int main(int argc,char **argv) {
   LLVMContext context; SMDiagnostic error;
   auto module=parseIRFile(Input,error,context);
   if (!module) { error.print(argv[0],errs()); return 1; }
-  ebpfos::BTF image(Image.c_str());
+  ebpfos::ImageTypes storage(Image.c_str(),module->getDataLayout());
+  StorageTypes=&storage;
+  const auto &image=storage.image;
   if (!image.data) { errs()<<image.error<<'\n'; return 1; }
   // Keep original IDs: deduplication would renumber the kernel's types.
   if (btf__pointer_size(image.data)!=module->getDataLayout().getPointerSize(0)) {

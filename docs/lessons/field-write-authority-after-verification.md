@@ -69,3 +69,14 @@ Trace when each authority input becomes available: source analysis, object gener
 [typed-memory obligations](typed-memory-model.md),
 [source census and authority](source-census-authority.md),
 [union and RCU lifetime](union-pointers-and-expired-rcu-share-trust.md).
+
+## Encoded final names, 2026-10-11
+
+[The CPU writer control](../../experiments/u-imports/percpu-symbols-20261011.md),
+raw `results/u-percpu-symbols-20261011/authority-fix.serial.log`, exposed
+source table names missing WK's final encoded BTF function names. The exact
+reversible-name binder now installs only the matching final owner's fields;
+twelve host cases reject ambiguity and partial encodings. Canonical
+rq.idle_state reaches the independent stored-value rejection; authority
+assigned only to its caller still rejects as missing. Neither write runs.
+Physical-layout matching also must account for genuine compiler padding.
