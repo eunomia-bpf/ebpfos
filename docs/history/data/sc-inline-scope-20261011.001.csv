@@ -1,0 +1,186 @@
+member,line_in_preview,record,key,value
+sc-inline-scope-20261011/indirect-controls.log,1,observation,text,"MC callback memory effects: scalar and bit-string footprints, per-CPU operands, changed/indexed refusals and existing controls pass"
+sc-inline-scope-20261011/indirect-controls.log,41,observation,text,Native fixed-array elements and first flexible-tail element identify containers; bounds and nominal identity remain separate: pass
+sc-inline-scope-20261011/indirect-controls.log,42,observation,text,object_types expected=16 same=16 frozen=16 seeded=16 seedless=0 different=0 erased=0 nullable=0 links=88 loaded=88 mismatched=0
+sc-inline-scope-20261011/indirect-controls.log,42,field,expected,16
+sc-inline-scope-20261011/indirect-controls.log,42,field,same,16
+sc-inline-scope-20261011/indirect-controls.log,42,field,frozen,16
+sc-inline-scope-20261011/indirect-controls.log,42,field,seeded,16
+sc-inline-scope-20261011/indirect-controls.log,42,field,seedless,0
+sc-inline-scope-20261011/indirect-controls.log,42,field,different,0
+sc-inline-scope-20261011/indirect-controls.log,42,field,erased,0
+sc-inline-scope-20261011/indirect-controls.log,42,field,nullable,0
+sc-inline-scope-20261011/indirect-controls.log,42,field,links,88
+sc-inline-scope-20261011/indirect-controls.log,42,field,loaded,88
+sc-inline-scope-20261011/indirect-controls.log,42,field,mismatched,0
+sc-inline-scope-20261011/indirect-controls.log,55,observation,text,record_instance_wrap_controls unbounded=0 unbounded_scope=0 inbounds_unbounded=0 narrow_data=1 power_data=1 power_callback_data=0 power_callback_scope=1 wrapped_callback_data=0 wrapped_callback_scope=1
+sc-inline-scope-20261011/indirect-controls.log,55,field,unbounded,0
+sc-inline-scope-20261011/indirect-controls.log,55,field,unbounded_scope,0
+sc-inline-scope-20261011/indirect-controls.log,55,field,inbounds_unbounded,0
+sc-inline-scope-20261011/indirect-controls.log,55,field,narrow_data,1
+sc-inline-scope-20261011/indirect-controls.log,55,field,power_data,1
+sc-inline-scope-20261011/indirect-controls.log,55,field,power_callback_data,0
+sc-inline-scope-20261011/indirect-controls.log,55,field,power_callback_scope,1
+sc-inline-scope-20261011/indirect-controls.log,55,field,wrapped_callback_data,0
+sc-inline-scope-20261011/indirect-controls.log,55,field,wrapped_callback_scope,1
+sc-inline-scope-20261011/indirect-controls.log,56,observation,text,identity_phi_container_effects_and_refusals=pass
+sc-inline-scope-20261011/indirect-controls.log,56,field,identity_phi_container_effects_and_refusals,pass
+sc-inline-scope-20261011/indirect-controls.log,57,observation,text,indexed_record_field_effects_code_transport_and_refusals=pass
+sc-inline-scope-20261011/indirect-controls.log,57,field,indexed_record_field_effects_code_transport_and_refusals,pass
+sc-inline-scope-20261011/indirect-controls.log,58,observation,text,native_array_member_fields_code_transport_and_refusals=pass
+sc-inline-scope-20261011/indirect-controls.log,58,field,native_array_member_fields_code_transport_and_refusals,pass
+sc-inline-scope-20261011/indirect-controls.log,60,observation,text,phi_edge_span_refusals_and_write_overlays=pass
+sc-inline-scope-20261011/indirect-controls.log,60,field,phi_edge_span_refusals_and_write_overlays,pass
+sc-inline-scope-20261011/indirect-controls.log,62,observation,text,nested_phi_intermediate_overlays_refusals=pass
+sc-inline-scope-20261011/indirect-controls.log,62,field,nested_phi_intermediate_overlays_refusals,pass
+sc-inline-scope-20261011/indirect-controls.log,68,observation,text,"Descriptor stores retain all 10 bytes: data span excludes callback effects; short, crossing and callback-overlay spans keep writes; source attributes retained: pass"
+sc-inline-scope-20261011/indirect-controls.log,69,observation,text,"Acyclic PHI path facts and checked allocation sizes bound native flexible tails; callback/erased overlays, overruns, missing contracts, malformed tails and cyclic predicates stay protected: pass"
+sc-inline-scope-20261011/indirect-controls.log,70,observation,text,"Anonymous zero-offset records retain actual native fields; shifted, ambiguous and changed-stride projections remain unresolved: pass"
+sc-inline-scope-20261011/indirect-controls.log,71,observation,text,Indexed addresses retain code transport through GEP/select/freeze/PHI; unmarked native storage stays data; pointer types unchanged: pass
+sc-inline-scope-20261011/indirect-controls.log,72,observation,text,"Integer-derived addresses retain code transport through arithmetic, merges and width changes; clean spans stay data without pointer recovery: pass"
+sc-inline-scope-20261011/indirect-controls.log,73,observation,text,"Mixed inaccessible writes retain source reads; both prefetch intents are non-writers; ordinary, argument, global and bundled writes remain: pass"
+sc-inline-scope-20261011/indirect-controls.log,74,observation,text,"Native SysV varargs descriptor extents retain callback overlays, reads and overruns; unsupported source ABIs remain open; intrinsics/attributes preserved: pass"
+sc-inline-scope-20261011/indirect-controls.log,75,observation,text,"Complete duplicate native records retain all initializer/store/partial-write producers; prototype, qualifier, offset and name differences stay separate: pass"
+sc-inline-scope-20261011/indirect-controls.log,76,observation,text,"Private addresses selected by bounded load/readonly observers stay confined; foreign storage, writes, capture, overruns, code views and advancing cycles stay unresolved: pass"
+sc-inline-scope-20261011/indirect-controls.log,77,observation,text,"Native stack storage effects stop at pointer members; full call identities, code/data distinctions, partial callback writes and allocation bounds retained: pass"
+sc-inline-scope-20261011/indirect-controls.log,78,observation,text,"Ambiguous native SSA declarations constrain all memory views without selecting callees; code uses, overlays, overruns and dominance retained: pass"
+sc-inline-scope-20261011/indirect-controls.log,79,observation,text,Ambiguous native SSA writes retain unknown values on every callback field without selecting callees: pass
+sc-inline-scope-20261011/indirect-controls.log,80,observation,text,"Exact code transport retains all native field alternatives; crossing, undominated and incomplete views keep whole storage open: pass"
+sc-inline-scope-20261011/indirect-controls.log,81,observation,text,"Native containing records retain unknown callback writes before/after a child; ambiguous, smaller, non-dominating parents and overruns refused without partial effects: pass"
+sc-inline-scope-20261011/indirect-controls.log,82,observation,text,"Aggregate callback copies preserve both containing domains; full zero clears publish NULL for every prototype overlay, partial/nonzero/overrunning clears publish nothing: pass"
+sc-inline-scope-20261011/indirect-controls.log,83,observation,text,"Erased addresses retain unknown effects on complete dominating native views; containing callback overlays preserved, conflicting/missing/non-dominating views and overruns refused: pass"
+sc-inline-scope-20261011/indirect-controls.log,84,observation,text,"Unknown code bits retain their bounded native storage field without a guessed prototype or binding; callback overlays preserved, overruns and unknown addresses refused: pass"
+sc-inline-scope-20261011/indirect-controls.log,85,observation,text,"Single MC/ELF direct CALL delegates to a complete zero-argument BTF body; stores and opaque effects retained; frame, stack-input, mixed/literal/offset, bundle, argument, missing-body and missing-prototype refusals: pass"
+sc-inline-scope-20261011/indirect-controls.log,86,observation,text,Closed private pointer inputs preserve every actual native parent's callback overlays and formal declarations; unknown/cyclic/external inputs remain open: pass
+sc-inline-scope-20261011/indirect-controls.log,87,observation,text,"Common native child merges preserve every incoming parent's constant/bounded data spans and callback overlays; merged declarations, overruns and partial code writes remain protected: pass"
+sc-inline-scope-20261011/indirect-controls.log,88,observation,text,"Decoded MC writes retain unknown values on every native callback span; multiple operands, union overlays and read effects preserved, mixed overruns/changed addresses remain global: pass"
+sc-inline-scope-20261011/indirect-controls.log,89,observation,text,"Bounded partial stores retain unknown producers on every native callback overlay; unrelated ops remain independent, overruns and erased inputs remain global: pass"
+sc-inline-scope-20261011/indirect-controls.log,90,observation,text,"Ambiguous native record allocations exclude effects only across every matching source view; callback/erased slots, fragments, physical drift, multiple objects and overruns remain unknown: pass"
+sc-inline-scope-20261011/indirect-controls.log,91,observation,text,Native first-member container declarations retain enclosing data spans and callback overlays; unrelated records and overruns refused: pass
+sc-inline-scope-20261011/indirect-controls.log,93,observation,text,native_array_member_source_index_bounds_and_adjacent_callbacks=pass
+sc-inline-scope-20261011/indirect-controls.log,93,field,native_array_member_source_index_bounds_and_adjacent_callbacks,pass
+sc-inline-scope-20261011/indirect-controls.log,94,observation,text,native_array_member_signed_index_extension_and_source_guards=pass
+sc-inline-scope-20261011/indirect-controls.log,94,field,native_array_member_signed_index_extension_and_source_guards,pass
+sc-inline-scope-20261011/indirect-controls.log,96,observation,text,Containing native source views combine only at exact embedded offsets; constant/bounded spans preserve callbacks and refuse unrelated views/overruns: pass
+sc-inline-scope-20261011/indirect-controls.log,97,observation,text,"Complete native bitfield storage retains per-CPU data/callback spans; overlapping bits/code, narrow integers and pointer/byte-array replacements refused: pass"
+sc-inline-scope-20261011/indirect-controls.log,98,observation,text,"Nominal pointer merges, seeded pointer-load loops, unknown/NULL, changed-record and conflicting-view refusals: pass"
+sc-inline-scope-20261011/indirect-controls.log,99,observation,text,Erased-pointer source cast recovers its field without object authority; conflicting views and unanchored duplicate nominal records refused: pass
+sc-inline-scope-20261011/indirect-controls.log,100,observation,text,Definition source contract without native FUNC recovered; reduced specialization retains source contract; changed IR ABI refused: pass
+sc-inline-scope-20261011/indirect-controls.log,101,observation,text,"Array/nested data spans and memory intrinsics distinguished; crossing, union callback and unknown-source effects retained: pass"
+sc-inline-scope-20261011/indirect-controls.log,102,observation,text,"Bounded variable GEP spans avoid callback slots; crossing, partial code, negative, overrun, unbounded and erased-root accesses refused: pass"
+sc-inline-scope-20261011/indirect-controls.log,103,observation,text,"Complete callback slots copied through nested records and arrays; partial slots, union views, incompatible prototypes and erased sources refused: pass"
+sc-inline-scope-20261011/indirect-controls.log,104,observation,text,"MC memory operands retain callback reads/writes, actual widths and source identities; native data/per-CPU spans excluded without changing assembly: pass"
+sc-inline-scope-20261011/indirect-controls.log,105,observation,text,"Complete zeroed callback slots produce NULL; arrays/nested records resolved, partial/nonzero/unknown/erased/overrun clears leave no partial producer: pass"
+sc-inline-scope-20261011/indirect-controls.log,106,observation,text,Named register reads/writes have no addressable callback effect; instructions and conservative LLVM attributes retained: pass
+sc-inline-scope-20261011/indirect-controls.log,107,observation,text,"Complete native stack declarations recover scalar and unnamed record storage; callbacks retained, fragments/size drift/multiple/dynamic/conflicting/erased objects refused: pass"
+sc-inline-scope-20261011/indirect-controls.log,108,observation,text,"Private address parameters retain every actual object/span; mixed, unknown, public, address-taken, recursive and crossing flows stay unresolved; callback fields retained: pass"
+sc-inline-scope-20261011/indirect-controls.log,109,observation,text,Seeded native record strides preserve nominal types; changed and byte strides refused; erased callee/store slots retain code effects without guessed prototypes: pass
+sc-inline-scope-20261011/indirect-controls.log,110,observation,text,Local callback/key merge backedges retain all finite inputs; undefined seeds and mutable memory remain unresolved: pass
+sc-inline-scope-20261011/indirect-controls.log,111,observation,text,Indexed aggregate fields retain native BTF identity; layout-only producer guesses and changed physical storage refused: pass
+sc-inline-scope-20261011/indirect-controls.log,112,observation,text,"Exact current CPU rebasing retains native fields and spans; unknown selectors, changed GS loads, non-CPU templates and code/crossing spans refused: pass"
+sc-inline-scope-20261011/indirect-controls.log,113,observation,text,"Closed private scalar inputs and guarded unit induction retain bounded native effects; public, address-taken, unknown inputs, endpoint seeds, skipped endpoints and callback crossings refused: pass"
+sc-inline-scope-20261011/indirect-controls.log,151,observation,text,"{""bounded_private_writer_variants"":15,""dispatch_lowered"":false,""fields"":2,""indexed_private_storage_variants"":13,""mode"":""mismatch"",""nominal_authority_unchanged"":true,""overrun_refused"":true,""prototype_refused"":true,""raw_observer_refused"":false,""targets"":1,""unknown_input_refused"":true}"
+sc-inline-scope-20261011/indirect-controls.log,151,json_log_field,bounded_private_writer_variants,15
+sc-inline-scope-20261011/indirect-controls.log,151,json_log_field,dispatch_lowered,false
+sc-inline-scope-20261011/indirect-controls.log,151,json_log_field,fields,2
+sc-inline-scope-20261011/indirect-controls.log,151,json_log_field,indexed_private_storage_variants,13
+sc-inline-scope-20261011/indirect-controls.log,151,json_log_field,mode,mismatch
+sc-inline-scope-20261011/indirect-controls.log,151,json_log_field,nominal_authority_unchanged,true
+sc-inline-scope-20261011/indirect-controls.log,151,json_log_field,overrun_refused,true
+sc-inline-scope-20261011/indirect-controls.log,151,json_log_field,prototype_refused,true
+sc-inline-scope-20261011/indirect-controls.log,151,json_log_field,raw_observer_refused,false
+sc-inline-scope-20261011/indirect-controls.log,151,json_log_field,targets,1
+sc-inline-scope-20261011/indirect-controls.log,151,json_log_field,unknown_input_refused,true
+sc-inline-scope-20261011/indirect-controls.log,206,observation,text,Redirected private registration inputs retained; public inputs stay open; reduced actual positions preserved: pass
+sc-inline-scope-20261011/indirect-controls.log,207,observation,text,"Immutable array without BTF VAR: native element contract, both dispatch targets, source loads/comparisons and owners retained; mutable/erased inputs refused: pass"
+sc-inline-scope-20261011/indirect-controls.log,209,observation,text,Read-only discovery; nominal fields; two/single target sets; null; open parameter and erased-store refusals: pass
+sc-inline-scope-20261011/indirect-controls.log,210,observation,text,Direct dispatch/singleton; both target closures; singleton preserves address observation; open writes refused: pass
+sc-inline-scope-20261011/static-controls.log,23,observation,text,"Typed lowering, permitted target selection, unpermitted/open refusals: pass"
+sc-inline-scope-20261011/static-controls.log,24,observation,text,"Read-only discovery, both select targets, prototype, callers, updates, open parameter: pass"
+sc-inline-scope-20261011/static-controls.log,25,observation,text,Field initializers/stores/arguments retained; distinct fields/objects separated; mutable selection refused: pass
+sc-inline-scope-20261011/static-controls.log,26,observation,text,"Actual argument/return effects preserve paired keys, probes and targets through private wrappers: pass"
+sc-inline-scope-20261011/static-controls.log,27,observation,text,Mixed/externally writable key destinations stay open; private nonescaping key slots include every stored key: pass
+sc-inline-scope-20261011/static-controls.log,28,observation,text,Constant descriptor projections preserve paired tracepoints/probes; mutable descriptors stay open: pass
+sc-inline-scope-20261011/static-controls.log,29,observation,text,Mutable callback initializers/stores remain paired to actual objects; binding stays open: pass
+sc-inline-scope-20261011/static-controls.log,30,observation,text,Initialized key/value reads stay paired; key stores and unknown public inputs remain open: pass
+sc-inline-scope-20261011/static-controls.log,31,observation,text,Registration descriptor/object reads retain paired probes and residual writes; all mutable sets stay open: pass
+sc-inline-scope-20261011/static-controls.log,32,observation,text,Static update uses copied source field effects; unknown writers remain open: pass
+sc-inline-scope-20261011/static-controls.log,33,observation,text,Nested record/union initializer leaves and nested source stores retained: pass
+sc-inline-scope-20261011/build.log,1,observation,text,In file included from /workspaces/repository/tools/componentizer/static_calls/pass.cpp:6:
+sc-inline-scope-20261011/affected.json,0,json,losses.length,29
+sc-inline-scope-20261011/affected.json,0,json,losses[0],__synchronize_srcu
+sc-inline-scope-20261011/affected.json,0,json,losses[1],bpf_seq_printf_btf
+sc-inline-scope-20261011/affected.json,0,json,losses[2],bpf_snprintf_btf
+sc-inline-scope-20261011/affected.json,0,json,losses[3],bpf_struct_ops_map_seq_show_elem
+sc-inline-scope-20261011/affected.json,0,json,losses[4],btf_struct_show
+sc-inline-scope-20261011/affected.json,0,json,losses[5],btf_type_seq_show
+sc-inline-scope-20261011/affected.json,0,json,losses[6],btf_type_seq_show_flags
+sc-inline-scope-20261011/affected.json,0,json,losses[7],btf_type_snprintf_show
+sc-inline-scope-20261011/affected.json,0,json,losses[8],ftrace_run_stop_machine
+sc-inline-scope-20261011/affected.json,0,json,losses[9],kthread_flush_work
+sc-inline-scope-20261011/affected.json,0,json,losses[10],kthread_flush_worker
+sc-inline-scope-20261011/affected.json,0,json,losses[11],list_lru_walk_node
+sc-inline-scope-20261011/affected.json,0,json,losses[12],list_lru_walk_one
+sc-inline-scope-20261011/affected.json,0,json,losses[13],list_lru_walk_one_irq
+sc-inline-scope-20261011/affected.json,0,json,losses[14],prune_dcache_sb
+sc-inline-scope-20261011/affected.json,0,json,losses[15],prune_icache_sb
+sc-inline-scope-20261011/affected.json,0,json,losses[16],redirected_tty_write
+sc-inline-scope-20261011/affected.json,0,json,losses[17],scan_shadow_nodes
+sc-inline-scope-20261011/affected.json,0,json,losses[18],shrink_dcache_sb
+sc-inline-scope-20261011/affected.json,0,json,losses[19],smp_call_on_cpu
+sc-inline-scope-20261011/affected.json,0,json,losses[20],sort
+sc-inline-scope-20261011/affected.json,0,json,losses[21],sort_nonatomic
+sc-inline-scope-20261011/affected.json,0,json,losses[22],stop_core_cpuslocked
+sc-inline-scope-20261011/affected.json,0,json,losses[23],stop_one_cpu
+sc-inline-scope-20261011/affected.json,0,json,losses[24],tty_write
+sc-inline-scope-20261011/affected.json,0,json,losses[25],update_wall_time
+sc-inline-scope-20261011/affected.json,0,json,losses[26],walk_zones_in_node
+sc-inline-scope-20261011/affected.json,0,json,losses[27],work_on_cpu_key
+sc-inline-scope-20261011/affected.json,0,json,losses[28],workqueue_softirq_dead
+sc-inline-scope-20261011/affected.json,0,json,former_callees.length,17
+sc-inline-scope-20261011/affected.json,0,json,former_callees[0],__btf_struct_show
+sc-inline-scope-20261011/affected.json,0,json,former_callees[1],__ebpfos_dispatch_18
+sc-inline-scope-20261011/affected.json,0,json,former_callees[2],__flush_work
+sc-inline-scope-20261011/affected.json,0,json,former_callees[3],__list_lru_walk_one
+sc-inline-scope-20261011/affected.json,0,json,former_callees[4],__sort_r
+sc-inline-scope-20261011/affected.json,0,json,former_callees[5],__timekeeping_advance
+sc-inline-scope-20261011/affected.json,0,json,former_callees[6],btf_type_show
+sc-inline-scope-20261011/affected.json,0,json,former_callees[7],cpu_stop_queue_work
+sc-inline-scope-20261011/affected.json,0,json,former_callees[8],file_tty_write
+sc-inline-scope-20261011/affected.json,0,json,former_callees[9],frag_show_print
+sc-inline-scope-20261011/affected.json,0,json,former_callees[10],kthread_insert_work
+sc-inline-scope-20261011/affected.json,0,json,former_callees[11],pagetypeinfo_showblockcount_print
+sc-inline-scope-20261011/affected.json,0,json,former_callees[12],pagetypeinfo_showfree_print
+sc-inline-scope-20261011/affected.json,0,json,former_callees[13],srcu_gp_start_if_needed
+sc-inline-scope-20261011/affected.json,0,json,former_callees[14],stop_cpus
+sc-inline-scope-20261011/affected.json,0,json,former_callees[15],wait_for_common
+sc-inline-scope-20261011/affected.json,0,json,former_callees[16],zoneinfo_show_print
+sc-inline-scope-20261011/commands.md,1,observation,text,"Regression check against completed WK 222602 and 201109, canonical IR/BTF read in place. No whole-image round or batch. Source snapshots preserve compiler-relative includes."
+sc-inline-scope-20261011/delivery-before/tools/componentizer/indirect_calls/README.md,31,observation,text,A fixed local data object can be passed to a private writing helper when its
+sc-inline-scope-20261011/delivery-before/tools/componentizer/indirect_calls/README.md,36,observation,text,argument copies remain unsupported. This classifies source effects; it adds
+sc-inline-scope-20261011/delivery-before/tools/componentizer/indirect_calls/README.md,47,observation,text,this summary does not lower an instruction or grant pointer authority.
+sc-inline-scope-20261011/delivery-before/tools/componentizer/indirect_calls/README.md,92,observation,text,"For a copy from a known global object, the source summary includes only that"
+sc-inline-scope-20261011/delivery-before/tools/componentizer/indirect_calls/README.md,99,observation,text,unsupported.
+sc-inline-scope-20261011/delivery-before/tools/componentizer/indirect_calls/README.md,102,observation,text,identities; a collision is a compiler error. The source's function equality
+sc-inline-scope-20261011/delivery-before/tools/componentizer/indirect_calls/README.md,107,observation,text,Unknown writes/values are rejected by completeness analysis before this
+sc-inline-scope-20261011/delivery-before/tools/componentizer/indirect_calls/README.md,122,observation,text,versions and serialize publication at the design's drained epoch; this pass
+sc-inline-scope-20261011/delivery-before/experiments/sc-static-calls/PRIORITY.md,71,observation,text,"APIC open despite two admitted targets, while clock closure retained four"
+sc-inline-scope-20261011/delivery-before/experiments/sc-static-calls/PRIORITY.md,88,observation,text,"Earlier WK comparisons: [073245](wk-073245-summary.csv),"
+sc-inline-scope-20261011/delivery-before/experiments/sc-static-calls/PRIORITY.md,96,observation,text,"(`delta.json`, `summary.json`, controls). Both leading bindings remain open;"
+sc-inline-scope-20261011/delivery-before/experiments/sc-static-calls/PRIORITY.md,110,observation,text,through an unbounded eight-entry array index. A non-NULL-select candidate
+sc-inline-scope-20261011/delivery-before/docs/lessons/indirect-callx.md,9,observation,text,"The [2026-10-03 I dispatch record](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md), Steps 1–3, predates the later SC diagnosis: twelve canonical first failures were already `callx`. Dispatch removed them, but Step 1 admitted none of those twelve; later target ABI packing exposed another ordering defect, repaired by dispatching before packing. The 999-root sets included 60,770 candidate edges and a maximum 1,368-member open signature. These were static candidates, not executed or proven reachable targets. Raw: `results/i-indirect-20261003/step{1,2,3}/`; native candidate routes were subsequently retired. This preserves the early verifier fact without treating broad prototype matching as today's field-target closure."
+sc-inline-scope-20261011/delivery-before/docs/lessons/indirect-callx.md,11,observation,text,"On October 4, [complete Step 16](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md#step-16-dispatch-under-the-cut-with-a-frozen-integrated-loader) retried seventy roots and emitted 64 after symbol-inventory repair. Every emitted retry had zero `callx` and undefined static-call trampoline imports, but only `special_mapping_close` admitted. Its `struct.vm_special_mapping:4` slot had zero candidates, and optimization removed its source indirect call. The 101-site inventory spans 67 owners and 27,219 candidate edges, including failed compilations; it does not count executed targets. The frozen 867-object comparison admits 186 then 187, with that one gain and no losses. Earlier arena changes account for twelve other admissions and are separate. Raw: `results/i-loader-20261004/dispatch-retry/`, `integrated-{control,dispatch}-guest/`; [recovered loader analysis](https://github.com/eunomia-bpf/ebpfos/blob/fe6cc1d5a9aa1dbb7bb0db82513355e269b6034f/docs/history/data/i-loader-20261004.tar.gz.md), [all site counts](../history/data/i-loader-20261004.tar.gz.candidates-001.csv) and [saved outcomes](../history/data/i-loader-20261004.tar.gz.outcomes-001.csv)."
+sc-inline-scope-20261011/delivery-before/docs/lessons/indirect-callx.md,27,observation,text,"also retains the failed counter-scope control, harness compile failures and"
+sc-inline-scope-20261011/delivery-before/docs/lessons/indirect-callx.md,48,observation,text,"Keeping callx is low effort but cannot be admitted on this stock target. A blanket type-based dispatch preserves possible targets conservatively but increases code size and dependencies. Field/value-flow analysis plus direct-call dispatch costs analysis effort and fits P3/P5; one-member sets are cheap, larger sets need measured dispatch cost. Unknown flows remain unadmitted rather than acquiring trusted native targets."
+sc-inline-scope-20261011/delivery-before/docs/lessons/indirect-callx.md,50,observation,text,"Removing the unsupported opcode establishes an instruction-set repair; counting possible targets or loading an empty-slot entry would cheaply overstate closure and source execution. Preserving actual pointer values, updates and closed field-target bodies costs compiler analysis and potentially more verified code. That is today's [function-pointer compilation obligation](../design.md). The separate six-case fixture measures bounded compiled callbacks and a counted native call on its own image, with no dispatch-performance measurement or composed BusyBox execution; it cannot supply the source call removed from the admitted retry. [complete Step 16](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md#step-16-dispatch-under-the-cut-with-a-frozen-integrated-loader), [recovered loader analysis](https://github.com/eunomia-bpf/ebpfos/blob/fe6cc1d5a9aa1dbb7bb0db82513355e269b6034f/docs/history/data/i-loader-20261004.tar.gz.md)."
+sc-inline-scope-20261011/delivery-before/docs/lessons/indirect-callx.md,67,observation,text,[Design Calls through function pointers](../design.md) requires closed sets and verified BTF-compatible targets; the stock verifier is unchanged.
+sc-inline-scope-20261011/delivery-before/docs/lessons/indirect-callx.md,79,observation,text,preserve the failed control and successful host checks; KVM/WK remain pending.
+sc-inline-scope-20261011:artifact-counts,0,json,regular_files,582
+sc-inline-scope-20261011:artifact-counts,0,json,member_bytes,6686571
+sc-inline-scope-20261011:artifact-counts,0,json,extensions..log,10
+sc-inline-scope-20261011:artifact-counts,0,json,extensions..jsonl,3
+sc-inline-scope-20261011:artifact-counts,0,json,extensions..cpp,264
+sc-inline-scope-20261011:artifact-counts,0,json,extensions..c,1
+sc-inline-scope-20261011:artifact-counts,0,json,extensions..json,1
+sc-inline-scope-20261011:artifact-counts,0,json,extensions..md,4
+sc-inline-scope-20261011:artifact-counts,0,json,extensions..h,299
