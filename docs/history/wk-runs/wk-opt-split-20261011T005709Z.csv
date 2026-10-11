@@ -1116,3 +1116,12 @@ generated IR readback,mac_address_string,discarded_value_names_identical,True
 generated IR readback,put_dec,named_disassembly_identical,True
 generated IR readback,put_dec,discarded_value_names_identical,True
 generated IR readback,,elapsed_seconds,7.210469412617385
+live integration,,state,stage builder verified; hook pending concurrent run.py recipe commit
+published generated-input retirement,,analysis_commit,c0d6af239
+published generated-input retirement,,published_before_delete,True
+published generated-input retirement,,files,637
+published generated-input retirement,,bytes,118743728
+published generated-input retirement,,generated_directory,.build/wk-whole-kernel/opt-split-0057
+published generated-input retirement,,generated_directory_exists_after,False
+published stage builder host suite,,tests_passed,132
+published stage builder host suite,,seconds,0.644

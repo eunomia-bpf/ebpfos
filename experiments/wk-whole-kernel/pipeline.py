@@ -6,6 +6,19 @@ import shutil
 from datetime import datetime, timezone
 
 
+def optimizer_stages():
+    # These are the existing transformations, in order. Keep the actual O2
+    # extension-point plugins: returns at pipeline start; memory and cttz at
+    # optimizer-last. Later refinements have no O2 callbacks.
+    return [
+        ('optimize', ['memory', 'bounds', 'cttz', 'returns', 'offsets'],
+         'ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>'),
+        ('memory-lowering', ['assembly'], 'p-x86-memory-lower'),
+        ('refine', ['induction', 'loop-counts', 'scaled', 'rounded', 'identities', 'roundtrips', 'tables', 'scalar-switches'],
+         'function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify'),
+    ]
+
+
 def command_recipe(argv):
     plugins = [Path(arg.split('=',1)[1]).stem for arg in argv
                if arg.startswith('-load-pass-plugin=')]
