@@ -1,0 +1,539 @@
+scope,metric,value,raw_source
+summary,decision,withheld,summary.json
+summary,product_changed,False,summary.json
+summary,new_fixture,False,summary.json
+summary,KVM_loads,0,summary.json
+summary,admissions_claimed,0,summary.json
+summary,prior_ABI_error_rows,59,summary.json
+summary,prior_pointer_formals,267,summary.json
+summary,current_original_ABI_error_rows,40,summary.json
+summary,current_auxiliary_ABI_error_rows,1,summary.json
+summary,current_pointer_formals,211,summary.json
+summary,current_existing_numeric_matches,7,summary.json
+summary,current_new_numeric_matches,0,summary.json
+summary,prepared_init_header_numeric_matches,0,summary.json
+summary,original_init_header_numeric_matches,3,summary.json
+summary,init_header_codegen_rc,1,summary.json
+summary,typed_memory_pointer_contracts_changed,False,summary.json
+completed 111520 source,alternatives_smp_module_add:arg0,0->0,joined-address-matches.csv
+completed 111520 source,alternatives_smp_module_add:arg1,0->0,joined-address-matches.csv
+completed 111520 source,alternatives_smp_module_add:arg2,0->0,joined-address-matches.csv
+completed 111520 source,alternatives_smp_module_add:arg3,0->0,joined-address-matches.csv
+completed 111520 source,alternatives_smp_module_add:arg4,0->0,joined-address-matches.csv
+completed 111520 source,alternatives_smp_module_add:arg5,0->0,joined-address-matches.csv
+completed 111520 source,arch_prepare_bpf_trampoline:arg0,0->0,joined-address-matches.csv
+completed 111520 source,arch_prepare_bpf_trampoline:arg1,0->0,joined-address-matches.csv
+completed 111520 source,arch_prepare_bpf_trampoline:arg2,0->0,joined-address-matches.csv
+completed 111520 source,arch_prepare_bpf_trampoline:arg3,0->0,joined-address-matches.csv
+completed 111520 source,arch_prepare_bpf_trampoline:arg5,0->0,joined-address-matches.csv
+completed 111520 source,arch_prepare_bpf_trampoline:arg6,0->0,joined-address-matches.csv
+completed 111520 source,__arch_prepare_bpf_trampoline:arg0,0->0,joined-address-matches.csv
+completed 111520 source,__arch_prepare_bpf_trampoline:arg1,0->0,joined-address-matches.csv
+completed 111520 source,__arch_prepare_bpf_trampoline:arg2,1->1,joined-address-matches.csv
+completed 111520 source,__arch_prepare_bpf_trampoline:arg3,0->0,joined-address-matches.csv
+completed 111520 source,__arch_prepare_bpf_trampoline:arg4,0->0,joined-address-matches.csv
+completed 111520 source,__arch_prepare_bpf_trampoline:arg6,0->0,joined-address-matches.csv
+completed 111520 source,__arch_prepare_bpf_trampoline:arg7,0->0,joined-address-matches.csv
+completed 111520 source,arch_bpf_trampoline_size:arg0,0->0,joined-address-matches.csv
+completed 111520 source,arch_bpf_trampoline_size:arg2,0->0,joined-address-matches.csv
+completed 111520 source,arch_bpf_trampoline_size:arg3,0->0,joined-address-matches.csv
+completed 111520 source,proc_get_long:arg0,0->0,joined-address-matches.csv
+completed 111520 source,proc_get_long:arg1,0->0,joined-address-matches.csv
+completed 111520 source,proc_get_long:arg2,0->0,joined-address-matches.csv
+completed 111520 source,proc_get_long:arg3,0->0,joined-address-matches.csv
+completed 111520 source,proc_get_long:arg4,0->0,joined-address-matches.csv
+completed 111520 source,proc_get_long:arg5,0->0,joined-address-matches.csv
+completed 111520 source,perf_trace_sched_wakeup_template:arg0,0->0,joined-address-matches.csv
+completed 111520 source,perf_trace_sched_wakeup_template:arg1,0->0,joined-address-matches.csv
+completed 111520 source,futex_lock_pi:arg0,0->0,joined-address-matches.csv
+completed 111520 source,futex_lock_pi:arg2,0->0,joined-address-matches.csv
+completed 111520 source,kallsyms_lookup_buildid:arg1,0->0,joined-address-matches.csv
+completed 111520 source,kallsyms_lookup_buildid:arg2,0->0,joined-address-matches.csv
+completed 111520 source,kallsyms_lookup_buildid:arg3,0->0,joined-address-matches.csv
+completed 111520 source,kallsyms_lookup_buildid:arg4,0->0,joined-address-matches.csv
+completed 111520 source,kallsyms_lookup_buildid:arg5,0->0,joined-address-matches.csv
+completed 111520 source,update_iter:arg0,0->0,joined-address-matches.csv
+completed 111520 source,ftrace_mod_get_kallsym:arg1,0->0,joined-address-matches.csv
+completed 111520 source,ftrace_mod_get_kallsym:arg2,0->0,joined-address-matches.csv
+completed 111520 source,ftrace_mod_get_kallsym:arg3,0->0,joined-address-matches.csv
+completed 111520 source,ftrace_mod_get_kallsym:arg4,0->0,joined-address-matches.csv
+completed 111520 source,ftrace_mod_get_kallsym:arg5,0->0,joined-address-matches.csv
+completed 111520 source,bpf_get_perf_event_info:arg0,0->0,joined-address-matches.csv
+completed 111520 source,bpf_get_perf_event_info:arg1,0->0,joined-address-matches.csv
+completed 111520 source,bpf_get_perf_event_info:arg2,0->0,joined-address-matches.csv
+completed 111520 source,bpf_get_perf_event_info:arg3,0->0,joined-address-matches.csv
+completed 111520 source,bpf_get_perf_event_info:arg4,0->0,joined-address-matches.csv
+completed 111520 source,bpf_get_perf_event_info:arg5,0->0,joined-address-matches.csv
+completed 111520 source,bpf_get_perf_event_info:arg6,0->0,joined-address-matches.csv
+completed 111520 source,bpf_perf_link_fill_link_info:arg0,0->0,joined-address-matches.csv
+completed 111520 source,bpf_perf_link_fill_link_info:arg1,0->0,joined-address-matches.csv
+completed 111520 source,ebpfos_btf_struct_access:arg0,0->0,joined-address-matches.csv
+completed 111520 source,ebpfos_btf_struct_access:arg1,0->0,joined-address-matches.csv
+completed 111520 source,ebpfos_btf_struct_access:arg2,0->0,joined-address-matches.csv
+completed 111520 source,do_check:arg0,0->0,joined-address-matches.csv
+completed 111520 source,check_special_kfunc:arg0,0->0,joined-address-matches.csv
+completed 111520 source,check_special_kfunc:arg1,0->0,joined-address-matches.csv
+completed 111520 source,check_special_kfunc:arg2,0->0,joined-address-matches.csv
+completed 111520 source,check_special_kfunc:arg3,0->0,joined-address-matches.csv
+completed 111520 source,check_special_kfunc:arg4,1->1,joined-address-matches.csv
+completed 111520 source,check_special_kfunc:arg5,0->0,joined-address-matches.csv
+completed 111520 source,__btf_resolve_size:arg0,0->0,joined-address-matches.csv
+completed 111520 source,__btf_resolve_size:arg1,0->0,joined-address-matches.csv
+completed 111520 source,__btf_resolve_size:arg2,0->0,joined-address-matches.csv
+completed 111520 source,__btf_resolve_size:arg3,0->0,joined-address-matches.csv
+completed 111520 source,__btf_resolve_size:arg4,0->0,joined-address-matches.csv
+completed 111520 source,__btf_resolve_size:arg5,0->0,joined-address-matches.csv
+completed 111520 source,__btf_resolve_size:arg6,0->0,joined-address-matches.csv
+completed 111520 source,btf_struct_access:arg0,0->0,joined-address-matches.csv
+completed 111520 source,btf_struct_access:arg1,0->0,joined-address-matches.csv
+completed 111520 source,btf_struct_access:arg5,0->0,joined-address-matches.csv
+completed 111520 source,btf_struct_access:arg6,0->0,joined-address-matches.csv
+completed 111520 source,btf_struct_access:arg7,0->0,joined-address-matches.csv
+completed 111520 source,btf_struct_walk:arg0,0->0,joined-address-matches.csv
+completed 111520 source,btf_struct_walk:arg1,0->0,joined-address-matches.csv
+completed 111520 source,btf_struct_walk:arg2,0->0,joined-address-matches.csv
+completed 111520 source,btf_struct_walk:arg5,0->0,joined-address-matches.csv
+completed 111520 source,btf_struct_walk:arg6,0->0,joined-address-matches.csv
+completed 111520 source,btf_struct_walk:arg7,0->0,joined-address-matches.csv
+completed 111520 source,btf_struct_ids_match:arg0,0->0,joined-address-matches.csv
+completed 111520 source,btf_struct_ids_match:arg1,0->0,joined-address-matches.csv
+completed 111520 source,btf_struct_ids_match:arg4,0->0,joined-address-matches.csv
+completed 111520 source,bpf_struct_ops_prepare_trampoline:arg0,0->0,joined-address-matches.csv
+completed 111520 source,bpf_struct_ops_prepare_trampoline:arg1,1->1,joined-address-matches.csv
+completed 111520 source,bpf_struct_ops_prepare_trampoline:arg2,0->0,joined-address-matches.csv
+completed 111520 source,bpf_struct_ops_prepare_trampoline:arg3,0->0,joined-address-matches.csv
+completed 111520 source,bpf_struct_ops_prepare_trampoline:arg4,0->0,joined-address-matches.csv
+completed 111520 source,bpf_struct_ops_prepare_trampoline:arg5,0->0,joined-address-matches.csv
+completed 111520 source,bpf_core_calc_relo_insn:arg0,0->0,joined-address-matches.csv
+completed 111520 source,bpf_core_calc_relo_insn:arg1,0->0,joined-address-matches.csv
+completed 111520 source,bpf_core_calc_relo_insn:arg3,0->0,joined-address-matches.csv
+completed 111520 source,bpf_core_calc_relo_insn:arg4,0->0,joined-address-matches.csv
+completed 111520 source,bpf_core_calc_relo_insn:arg5,0->0,joined-address-matches.csv
+completed 111520 source,bpf_core_calc_relo_insn:arg6,0->0,joined-address-matches.csv
+completed 111520 source,bpf_core_calc_relo:arg0,0->0,joined-address-matches.csv
+completed 111520 source,bpf_core_calc_relo:arg1,0->0,joined-address-matches.csv
+completed 111520 source,bpf_core_calc_relo:arg3,0->0,joined-address-matches.csv
+completed 111520 source,bpf_core_calc_relo:arg4,0->0,joined-address-matches.csv
+completed 111520 source,bpf_core_calc_relo:arg5,0->0,joined-address-matches.csv
+completed 111520 source,bpf_core_calc_field_relo:arg0,0->0,joined-address-matches.csv
+completed 111520 source,bpf_core_calc_field_relo:arg1,0->0,joined-address-matches.csv
+completed 111520 source,bpf_core_calc_field_relo:arg2,0->0,joined-address-matches.csv
+completed 111520 source,bpf_core_calc_field_relo:arg3,0->0,joined-address-matches.csv
+completed 111520 source,bpf_core_calc_field_relo:arg4,0->0,joined-address-matches.csv
+completed 111520 source,bpf_core_calc_field_relo:arg5,0->0,joined-address-matches.csv
+completed 111520 source,bpf_core_calc_field_relo:arg6,0->0,joined-address-matches.csv
+completed 111520 source,ebpfos_irq_route_call:arg2,0->0,joined-address-matches.csv
+completed 111520 source,ebpfos_irq_route_call:arg3,0->0,joined-address-matches.csv
+completed 111520 source,ebpfos_irq_route_call:arg4,0->0,joined-address-matches.csv
+completed 111520 source,ebpfos_irq_route_call:arg5,0->0,joined-address-matches.csv
+completed 111520 source,ebpfos_function_route_register_direct:arg0,0->0,joined-address-matches.csv
+completed 111520 source,ebpfos_function_route_register_direct:arg1,0->0,joined-address-matches.csv
+completed 111520 source,ebpfos_function_route_register_direct:arg2,0->0,joined-address-matches.csv
+completed 111520 source,ebpfos_function_route_register_direct:arg3,0->0,joined-address-matches.csv
+completed 111520 source,ebpfos_function_route_register_direct:arg4,0->0,joined-address-matches.csv
+completed 111520 source,ebpfos_function_route_register_direct:arg5,0->0,joined-address-matches.csv
+completed 111520 source,perf_trace_run_bpf_submit:arg0,0->0,joined-address-matches.csv
+completed 111520 source,perf_trace_run_bpf_submit:arg3,0->0,joined-address-matches.csv
+completed 111520 source,perf_trace_run_bpf_submit:arg5,0->0,joined-address-matches.csv
+completed 111520 source,perf_trace_run_bpf_submit:arg6,0->0,joined-address-matches.csv
+completed 111520 source,perf_trace_run_bpf_submit:arg7,0->0,joined-address-matches.csv
+completed 111520 source,shmem_rename2:arg0,0->0,joined-address-matches.csv
+completed 111520 source,shmem_rename2:arg1,0->0,joined-address-matches.csv
+completed 111520 source,shmem_rename2:arg2,0->0,joined-address-matches.csv
+completed 111520 source,shmem_rename2:arg3,0->0,joined-address-matches.csv
+completed 111520 source,shmem_rename2:arg4,0->0,joined-address-matches.csv
+completed 111520 source,__next_mem_range_rev:arg0,0->0,joined-address-matches.csv
+completed 111520 source,__next_mem_range_rev:arg3,0->0,joined-address-matches.csv
+completed 111520 source,__next_mem_range_rev:arg4,0->0,joined-address-matches.csv
+completed 111520 source,__next_mem_range_rev:arg5,0->0,joined-address-matches.csv
+completed 111520 source,__next_mem_range_rev:arg6,0->0,joined-address-matches.csv
+completed 111520 source,__next_mem_range_rev:arg7,0->0,joined-address-matches.csv
+completed 111520 source,__next_mem_range:arg0,0->0,joined-address-matches.csv
+completed 111520 source,__next_mem_range:arg3,0->0,joined-address-matches.csv
+completed 111520 source,__next_mem_range:arg4,0->0,joined-address-matches.csv
+completed 111520 source,__next_mem_range:arg5,0->0,joined-address-matches.csv
+completed 111520 source,__next_mem_range:arg6,0->0,joined-address-matches.csv
+completed 111520 source,__next_mem_range:arg7,0->0,joined-address-matches.csv
+completed 111520 source,do_splice_direct_actor:arg0,0->0,joined-address-matches.csv
+completed 111520 source,do_splice_direct_actor:arg1,0->0,joined-address-matches.csv
+completed 111520 source,do_splice_direct_actor:arg2,0->0,joined-address-matches.csv
+completed 111520 source,do_splice_direct_actor:arg3,1->1,joined-address-matches.csv
+completed 111520 source,do_splice_direct_actor:arg6,0->0,joined-address-matches.csv
+completed 111520 source,init_header:arg0,0->0,joined-address-matches.csv
+completed 111520 source,init_header:arg1,1->1,joined-address-matches.csv
+completed 111520 source,init_header:arg2,1->1,joined-address-matches.csv
+completed 111520 source,init_header:arg3,0->0,joined-address-matches.csv
+completed 111520 source,init_header:arg4,1->1,joined-address-matches.csv
+completed 111520 source,__kernfs_create_file:arg0,0->0,joined-address-matches.csv
+completed 111520 source,__kernfs_create_file:arg1,0->0,joined-address-matches.csv
+completed 111520 source,__kernfs_create_file:arg6,0->0,joined-address-matches.csv
+completed 111520 source,__kernfs_create_file:arg7,0->0,joined-address-matches.csv
+completed 111520 source,__kernfs_create_file:arg8,0->0,joined-address-matches.csv
+completed 111520 source,__kernfs_create_file:arg9,0->0,joined-address-matches.csv
+completed 111520 source,sha256_finup_2x:arg0,0->0,joined-address-matches.csv
+completed 111520 source,sha256_finup_2x:arg1,0->0,joined-address-matches.csv
+completed 111520 source,sha256_finup_2x:arg2,0->0,joined-address-matches.csv
+completed 111520 source,sha256_finup_2x:arg4,0->0,joined-address-matches.csv
+completed 111520 source,sha256_finup_2x:arg5,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressMultiFrame:arg0,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressMultiFrame:arg1,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressMultiFrame:arg3,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressMultiFrame:arg5,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressMultiFrame:arg7,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressStream_simpleArgs:arg0,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressStream_simpleArgs:arg1,1->1,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressStream_simpleArgs:arg3,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressStream_simpleArgs:arg4,1->1,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressStream_simpleArgs:arg6,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_buildSeqTable:arg0,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_buildSeqTable:arg1,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_buildSeqTable:arg5,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_buildSeqTable:arg7,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_buildSeqTable:arg8,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_buildSeqTable:arg9,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_buildSeqTable:arg13,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressBlock_internal:arg0,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressBlock_internal:arg1,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressBlock_internal:arg3,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressSequencesSplitLitBuffer:arg0,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressSequencesSplitLitBuffer:arg1,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressSequencesSplitLitBuffer:arg3,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressSequences:arg0,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressSequences:arg1,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressSequences:arg3,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressSequences_bmi2:arg0,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressSequences_bmi2:arg1,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressSequences_bmi2:arg3,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressSequencesSplitLitBuffer_bmi2:arg0,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressSequencesSplitLitBuffer_bmi2:arg1,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressSequencesSplitLitBuffer_bmi2:arg3,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressSequencesLong_bmi2:arg0,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressSequencesLong_bmi2:arg1,0->0,joined-address-matches.csv
+completed 111520 source,ZSTD_decompressSequencesLong_bmi2:arg3,0->0,joined-address-matches.csv
+completed 111520 source,HUF_readStats:arg0,0->0,joined-address-matches.csv
+completed 111520 source,HUF_readStats:arg2,0->0,joined-address-matches.csv
+completed 111520 source,HUF_readStats:arg3,0->0,joined-address-matches.csv
+completed 111520 source,HUF_readStats:arg4,0->0,joined-address-matches.csv
+completed 111520 source,HUF_readStats:arg5,0->0,joined-address-matches.csv
+completed 111520 source,HUF_readStats_wksp:arg0,0->0,joined-address-matches.csv
+completed 111520 source,HUF_readStats_wksp:arg2,0->0,joined-address-matches.csv
+completed 111520 source,HUF_readStats_wksp:arg3,0->0,joined-address-matches.csv
+completed 111520 source,HUF_readStats_wksp:arg4,0->0,joined-address-matches.csv
+completed 111520 source,HUF_readStats_wksp:arg5,0->0,joined-address-matches.csv
+completed 111520 source,HUF_readStats_wksp:arg7,0->0,joined-address-matches.csv
+completed 111520 source,HUF_readStats_body_bmi2:arg0,0->0,joined-address-matches.csv
+completed 111520 source,HUF_readStats_body_bmi2:arg2,0->0,joined-address-matches.csv
+completed 111520 source,HUF_readStats_body_bmi2:arg3,0->0,joined-address-matches.csv
+completed 111520 source,HUF_readStats_body_bmi2:arg4,0->0,joined-address-matches.csv
+completed 111520 source,HUF_readStats_body_bmi2:arg5,0->0,joined-address-matches.csv
+completed 111520 source,HUF_readStats_body_bmi2:arg7,0->0,joined-address-matches.csv
+completed 111520 source,acpi_eval_osc:arg0,0->0,joined-address-matches.csv
+completed 111520 source,acpi_eval_osc:arg1,1->1,joined-address-matches.csv
+completed 111520 source,acpi_eval_osc:arg3,0->0,joined-address-matches.csv
+completed 111520 source,acpi_eval_osc:arg4,0->0,joined-address-matches.csv
+completed 111520 source,acpi_eval_osc:arg5,0->0,joined-address-matches.csv
+completed 111520 source,acpi_ds_init_buffer_field:arg1,0->0,joined-address-matches.csv
+completed 111520 source,acpi_ds_init_buffer_field:arg2,0->0,joined-address-matches.csv
+completed 111520 source,acpi_ds_init_buffer_field:arg3,0->0,joined-address-matches.csv
+completed 111520 source,acpi_ds_init_buffer_field:arg4,0->0,joined-address-matches.csv
+completed 111520 source,acpi_ds_init_buffer_field:arg5,0->0,joined-address-matches.csv
+completed 111520 source,acpi_ds_init_aml_walk:arg0,0->0,joined-address-matches.csv
+completed 111520 source,acpi_ds_init_aml_walk:arg1,0->0,joined-address-matches.csv
+completed 111520 source,acpi_ds_init_aml_walk:arg2,0->0,joined-address-matches.csv
+completed 111520 source,acpi_ds_init_aml_walk:arg3,1->1,joined-address-matches.csv
+completed 111520 source,acpi_ds_init_aml_walk:arg5,0->0,joined-address-matches.csv
+completed 111520 source,tty_port_register_device_attr_serdev:arg0,0->0,joined-address-matches.csv
+completed 111520 source,tty_port_register_device_attr_serdev:arg1,0->0,joined-address-matches.csv
+completed 111520 source,tty_port_register_device_attr_serdev:arg3,0->0,joined-address-matches.csv
+completed 111520 source,tty_port_register_device_attr_serdev:arg4,0->0,joined-address-matches.csv
+completed 111520 source,tty_port_register_device_attr_serdev:arg5,0->0,joined-address-matches.csv
+completed 111520 source,tty_port_register_device_attr_serdev:arg6,0->0,joined-address-matches.csv
+completed 111520 source,tty_port_register_device_attr:arg0,0->0,joined-address-matches.csv
+completed 111520 source,tty_port_register_device_attr:arg1,0->0,joined-address-matches.csv
+completed 111520 source,tty_port_register_device_attr:arg3,0->0,joined-address-matches.csv
+completed 111520 source,tty_port_register_device_attr:arg4,0->0,joined-address-matches.csv
+completed 111520 source,tty_port_register_device_attr:arg5,0->0,joined-address-matches.csv
+completed 111520 source,vty_init:arg0,0->0,joined-address-matches.csv
+completed 111520 source,misc_register:arg0,0->0,joined-address-matches.csv
+completed 111520 source,device_create_with_groups:arg0,0->0,joined-address-matches.csv
+completed 111520 source,device_create_with_groups:arg1,0->0,joined-address-matches.csv
+completed 111520 source,device_create_with_groups:arg3,0->0,joined-address-matches.csv
+completed 111520 source,device_create_with_groups:arg4,0->0,joined-address-matches.csv
+completed 111520 source,device_create_with_groups:arg5,0->0,joined-address-matches.csv
+completed 111520 source,device_create_groups_vargs:arg0,0->0,joined-address-matches.csv
+completed 111520 source,device_create_groups_vargs:arg1,0->0,joined-address-matches.csv
+completed 111520 source,device_create_groups_vargs:arg3,0->0,joined-address-matches.csv
+completed 111520 source,device_create_groups_vargs:arg4,0->0,joined-address-matches.csv
+completed 111520 source,device_create_groups_vargs:arg5,0->0,joined-address-matches.csv
+completed 111520 source,device_create_groups_vargs:arg6,0->0,joined-address-matches.csv
+completed 111520 source,process_bit0:arg0,0->0,joined-address-matches.csv
+completed 111520 source,process_bit0:arg1,0->0,joined-address-matches.csv
+completed 111520 source,process_bit0:arg2,0->0,joined-address-matches.csv
+completed 111520 source,process_bit0:arg3,0->0,joined-address-matches.csv
+completed 111520 source,process_bit0:arg4,0->0,joined-address-matches.csv
+completed 111520 source,process_bit1:arg0,0->0,joined-address-matches.csv
+completed 111520 source,process_bit1:arg1,0->0,joined-address-matches.csv
+completed 111520 source,process_bit1:arg2,0->0,joined-address-matches.csv
+completed 111520 source,process_bit1:arg3,0->0,joined-address-matches.csv
+completed 111520 source,process_bit1:arg5,0->0,joined-address-matches.csv
+completed 111520 source,unzstd:arg0,0->0,joined-address-matches.csv
+completed 111520 source,unzstd:arg2,0->0,joined-address-matches.csv
+completed 111520 source,unzstd:arg3,0->0,joined-address-matches.csv
+completed 111520 source,unzstd:arg4,0->0,joined-address-matches.csv
+completed 111520 source,unzstd:arg5,0->0,joined-address-matches.csv
+completed 111520 source,unzstd:arg6,0->0,joined-address-matches.csv
+current compiler 115921 source,alternatives_smp_module_add:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,alternatives_smp_module_add:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,alternatives_smp_module_add:arg2,0->0,current-address-matches.csv
+current compiler 115921 source,alternatives_smp_module_add:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,alternatives_smp_module_add:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,alternatives_smp_module_add:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,__arch_prepare_bpf_trampoline:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,__arch_prepare_bpf_trampoline:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,__arch_prepare_bpf_trampoline:arg2,1->1,current-address-matches.csv
+current compiler 115921 source,__arch_prepare_bpf_trampoline:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,__arch_prepare_bpf_trampoline:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,__arch_prepare_bpf_trampoline:arg6,0->0,current-address-matches.csv
+current compiler 115921 source,__arch_prepare_bpf_trampoline:arg7,0->0,current-address-matches.csv
+current compiler 115921 source,proc_get_long:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,proc_get_long:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,proc_get_long:arg2,0->0,current-address-matches.csv
+current compiler 115921 source,proc_get_long:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,proc_get_long:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,proc_get_long:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,kallsyms_lookup_buildid:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,kallsyms_lookup_buildid:arg2,0->0,current-address-matches.csv
+current compiler 115921 source,kallsyms_lookup_buildid:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,kallsyms_lookup_buildid:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,kallsyms_lookup_buildid:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,ftrace_mod_get_kallsym:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,ftrace_mod_get_kallsym:arg2,0->0,current-address-matches.csv
+current compiler 115921 source,ftrace_mod_get_kallsym:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,ftrace_mod_get_kallsym:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,ftrace_mod_get_kallsym:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,bpf_get_perf_event_info:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,bpf_get_perf_event_info:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,bpf_get_perf_event_info:arg2,0->0,current-address-matches.csv
+current compiler 115921 source,bpf_get_perf_event_info:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,bpf_get_perf_event_info:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,bpf_get_perf_event_info:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,bpf_get_perf_event_info:arg6,0->0,current-address-matches.csv
+current compiler 115921 source,check_special_kfunc:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,check_special_kfunc:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,check_special_kfunc:arg2,0->0,current-address-matches.csv
+current compiler 115921 source,check_special_kfunc:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,check_special_kfunc:arg4,1->1,current-address-matches.csv
+current compiler 115921 source,check_special_kfunc:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,__btf_resolve_size:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,__btf_resolve_size:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,__btf_resolve_size:arg2,0->0,current-address-matches.csv
+current compiler 115921 source,__btf_resolve_size:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,__btf_resolve_size:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,__btf_resolve_size:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,__btf_resolve_size:arg6,0->0,current-address-matches.csv
+current compiler 115921 source,btf_struct_access:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,btf_struct_access:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,btf_struct_access:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,btf_struct_access:arg6,0->0,current-address-matches.csv
+current compiler 115921 source,btf_struct_access:arg7,0->0,current-address-matches.csv
+current compiler 115921 source,btf_struct_walk:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,btf_struct_walk:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,btf_struct_walk:arg2,0->0,current-address-matches.csv
+current compiler 115921 source,btf_struct_walk:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,btf_struct_walk:arg6,0->0,current-address-matches.csv
+current compiler 115921 source,btf_struct_walk:arg7,0->0,current-address-matches.csv
+current compiler 115921 source,bpf_core_calc_relo_insn:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,bpf_core_calc_relo_insn:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,bpf_core_calc_relo_insn:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,bpf_core_calc_relo_insn:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,bpf_core_calc_relo_insn:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,bpf_core_calc_relo_insn:arg6,0->0,current-address-matches.csv
+current compiler 115921 source,bpf_core_calc_field_relo:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,bpf_core_calc_field_relo:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,bpf_core_calc_field_relo:arg2,0->0,current-address-matches.csv
+current compiler 115921 source,bpf_core_calc_field_relo:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,bpf_core_calc_field_relo:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,bpf_core_calc_field_relo:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,bpf_core_calc_field_relo:arg6,0->0,current-address-matches.csv
+current compiler 115921 source,ebpfos_function_route_register_direct:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,ebpfos_function_route_register_direct:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,ebpfos_function_route_register_direct:arg2,0->0,current-address-matches.csv
+current compiler 115921 source,ebpfos_function_route_register_direct:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,ebpfos_function_route_register_direct:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,ebpfos_function_route_register_direct:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,perf_trace_run_bpf_submit:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,perf_trace_run_bpf_submit:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,perf_trace_run_bpf_submit:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,perf_trace_run_bpf_submit:arg6,0->0,current-address-matches.csv
+current compiler 115921 source,perf_trace_run_bpf_submit:arg7,0->0,current-address-matches.csv
+current compiler 115921 source,shmem_rename2:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,shmem_rename2:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,shmem_rename2:arg2,0->0,current-address-matches.csv
+current compiler 115921 source,shmem_rename2:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,shmem_rename2:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,__next_mem_range_rev:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,__next_mem_range_rev:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,__next_mem_range_rev:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,__next_mem_range_rev:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,__next_mem_range_rev:arg6,0->0,current-address-matches.csv
+current compiler 115921 source,__next_mem_range_rev:arg7,0->0,current-address-matches.csv
+current compiler 115921 source,__next_mem_range:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,__next_mem_range:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,__next_mem_range:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,__next_mem_range:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,__next_mem_range:arg6,0->0,current-address-matches.csv
+current compiler 115921 source,__next_mem_range:arg7,0->0,current-address-matches.csv
+current compiler 115921 source,init_header:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,init_header:arg1,1->1,current-address-matches.csv
+current compiler 115921 source,init_header:arg2,1->1,current-address-matches.csv
+current compiler 115921 source,init_header:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,init_header:arg4,1->1,current-address-matches.csv
+current compiler 115921 source,__kernfs_create_file:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,__kernfs_create_file:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,__kernfs_create_file:arg6,0->0,current-address-matches.csv
+current compiler 115921 source,__kernfs_create_file:arg7,0->0,current-address-matches.csv
+current compiler 115921 source,__kernfs_create_file:arg8,0->0,current-address-matches.csv
+current compiler 115921 source,__kernfs_create_file:arg9,0->0,current-address-matches.csv
+current compiler 115921 source,sha256_finup_2x:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,sha256_finup_2x:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,sha256_finup_2x:arg2,0->0,current-address-matches.csv
+current compiler 115921 source,sha256_finup_2x:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,sha256_finup_2x:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_decompressMultiFrame:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_decompressMultiFrame:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_decompressMultiFrame:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_decompressMultiFrame:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_decompressMultiFrame:arg7,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_buildSeqTable:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_buildSeqTable:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_buildSeqTable:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_buildSeqTable:arg7,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_buildSeqTable:arg8,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_buildSeqTable:arg9,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_buildSeqTable:arg13,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_decompressBlock_internal:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_decompressBlock_internal:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_decompressBlock_internal:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_decompressSequencesSplitLitBuffer:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_decompressSequencesSplitLitBuffer:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_decompressSequencesSplitLitBuffer:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_decompressSequences:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_decompressSequences:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_decompressSequences:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_decompressSequences_bmi2:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_decompressSequences_bmi2:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_decompressSequences_bmi2:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_decompressSequencesSplitLitBuffer_bmi2:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_decompressSequencesSplitLitBuffer_bmi2:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_decompressSequencesSplitLitBuffer_bmi2:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_decompressSequencesLong_bmi2:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_decompressSequencesLong_bmi2:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,ZSTD_decompressSequencesLong_bmi2:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,HUF_readStats:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,HUF_readStats:arg2,0->0,current-address-matches.csv
+current compiler 115921 source,HUF_readStats:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,HUF_readStats:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,HUF_readStats:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,HUF_readStats_wksp:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,HUF_readStats_wksp:arg2,0->0,current-address-matches.csv
+current compiler 115921 source,HUF_readStats_wksp:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,HUF_readStats_wksp:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,HUF_readStats_wksp:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,HUF_readStats_wksp:arg7,0->0,current-address-matches.csv
+current compiler 115921 source,HUF_readStats_body_bmi2:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,HUF_readStats_body_bmi2:arg2,0->0,current-address-matches.csv
+current compiler 115921 source,HUF_readStats_body_bmi2:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,HUF_readStats_body_bmi2:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,HUF_readStats_body_bmi2:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,HUF_readStats_body_bmi2:arg7,0->0,current-address-matches.csv
+current compiler 115921 source,acpi_eval_osc:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,acpi_eval_osc:arg1,1->1,current-address-matches.csv
+current compiler 115921 source,acpi_eval_osc:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,acpi_eval_osc:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,acpi_eval_osc:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,acpi_ds_init_buffer_field:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,acpi_ds_init_buffer_field:arg2,0->0,current-address-matches.csv
+current compiler 115921 source,acpi_ds_init_buffer_field:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,acpi_ds_init_buffer_field:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,acpi_ds_init_buffer_field:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,acpi_ds_init_aml_walk:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,acpi_ds_init_aml_walk:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,acpi_ds_init_aml_walk:arg2,0->0,current-address-matches.csv
+current compiler 115921 source,acpi_ds_init_aml_walk:arg3,1->1,current-address-matches.csv
+current compiler 115921 source,acpi_ds_init_aml_walk:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,tty_port_register_device_attr_serdev:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,tty_port_register_device_attr_serdev:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,tty_port_register_device_attr_serdev:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,tty_port_register_device_attr_serdev:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,tty_port_register_device_attr_serdev:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,tty_port_register_device_attr_serdev:arg6,0->0,current-address-matches.csv
+current compiler 115921 source,tty_port_register_device_attr:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,tty_port_register_device_attr:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,tty_port_register_device_attr:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,tty_port_register_device_attr:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,tty_port_register_device_attr:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,device_create_with_groups:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,device_create_with_groups:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,device_create_with_groups:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,device_create_with_groups:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,device_create_with_groups:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,device_create_groups_vargs:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,device_create_groups_vargs:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,device_create_groups_vargs:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,device_create_groups_vargs:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,device_create_groups_vargs:arg5,0->0,current-address-matches.csv
+current compiler 115921 source,device_create_groups_vargs:arg6,0->0,current-address-matches.csv
+current compiler 115921 source,process_bit0:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,process_bit0:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,process_bit0:arg2,0->0,current-address-matches.csv
+current compiler 115921 source,process_bit0:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,process_bit0:arg4,0->0,current-address-matches.csv
+current compiler 115921 source,process_bit1:arg0,0->0,current-address-matches.csv
+current compiler 115921 source,process_bit1:arg1,0->0,current-address-matches.csv
+current compiler 115921 source,process_bit1:arg2,0->0,current-address-matches.csv
+current compiler 115921 source,process_bit1:arg3,0->0,current-address-matches.csv
+current compiler 115921 source,process_bit1:arg5,0->0,current-address-matches.csv
+prepared init_header,init_header:arg0,0->0,prepared-address-matches.csv
+prepared init_header,init_header:arg1,0->0,prepared-address-matches.csv
+prepared init_header,init_header:arg2,0->0,prepared-address-matches.csv
+prepared init_header,init_header:arg3,0->0,prepared-address-matches.csv
+prepared init_header,init_header:arg4,0->0,prepared-address-matches.csv
+identity,query binary,93f2d1e3feecb5cb720052b4b0822561c0e2a38962bcbc7c169d7189d736fbc4,census
+identity,query source,559581cfdc03b96fd18173eccb0ef0589015ff3b384c3e07df69ae5abcadbefe,census.cpp
+identity,query headers,eb505f2584a5530ba2f2a8fbc3544926466d0b4ae87f5a351076bf98f3bb8525,compiler-headers.tar.gz
+identity,abi.so,ef68b99dc052a90dbbb3c1976e3b7b10153d896426e992d591ebe97fd3ffe1ca,tested-plugins/abi.so
+identity,arg-packets.so,9c58a2a4f8f3eda01e95c2f535e2e429bff733f9bb9042ebed2f2e87cc485dff,tested-plugins/arg-packets.so
+identity,assembly.so,14f7544b626ac456402916b1b6c523d80c65722d60abf2d17541e651dbac9b1d,tested-plugins/assembly.so
+identity,bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6,tested-plugins/bounds.so
+identity,clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49,tested-plugins/clamp.so
+identity,cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650,tested-plugins/cttz.so
+identity,fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e,tested-plugins/fences.so
+identity,identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3,tested-plugins/identities.so
+identity,induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f,tested-plugins/induction.so
+identity,kop-bindings.so,50d54d693b389fffb5ed37ab4b33902c250c9b1ad7cfddd6907adf6ef4771614,tested-plugins/kop-bindings.so
+identity,loop-counts.so,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a,tested-plugins/loop-counts.so
+identity,memory.so,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78,tested-plugins/memory.so
+identity,offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c,tested-plugins/offsets.so
+identity,returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c,tested-plugins/returns.so
+identity,rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47,tested-plugins/rounded.so
+identity,roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c,tested-plugins/roundtrips.so
+identity,scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a,tested-plugins/scalar-switches.so
+identity,scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39,tested-plugins/scaled.so
+identity,sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f,tested-plugins/sections.so
+identity,subprograms.so,f195ad2f8485f5fe08e168386cbbdd82094d496311e96f997cffe8e2db4e33df,tested-plugins/subprograms.so
+identity,tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e,tested-plugins/tables.so
+identity,types.so,2195fb320ba820c84936abe17cd341d13e66b2024d08731047bfb7e8520954ec,tested-plugins/types.so
+identity,wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784,tested-plugins/wide-integers.so
+scoped compiler stage,idioms,0,scoped/baseline/idioms.log
+scoped compiler stage,assembly,0,scoped/baseline/assembly.log
+scoped compiler stage,optimize,0,scoped/baseline/optimize.log
+scoped compiler stage,memory-lowering,0,scoped/baseline/memory-lowering.log
+scoped compiler stage,refine,0,scoped/baseline/refine.log
+scoped compiler stage,types,0,scoped/baseline/types.log
+scoped compiler stage,packets,0,scoped/baseline/packets.log
+scoped compiler stage,requirements,0,scoped/baseline/requirements.log
+scoped compiler stage,codegen,1,scoped/baseline/codegen.log
+retention,archive_sha256,94ab2b64fd850aab5c581fa817e5b2bedeaa61dd3df527b6d8c641235c9fba0d,results/v-address-join-abi-20261011.tar.gz
+retention,archive_bytes,1959915,results/v-address-join-abi-20261011.tar.gz
+retention,payload_files,63,retention-manifest.json
+initial query,missing input rc,2,query-commands.json

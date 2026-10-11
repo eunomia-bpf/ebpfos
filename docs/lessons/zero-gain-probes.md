@@ -4,6 +4,14 @@ A probe may be semantically useful yet have no chance of increasing admission in
 
 ## What happened
 
+V's [address-value ABI screen/CSV](../../experiments/v-verifier/ADDRESS-JOIN-ABI-20261011.md)
+finds no added PHI/select matches in 211 pointer formals from the 40 current
+original ABI failures. `init_header` retains three prepared numeric descriptors,
+but all three profiles fail after BTF recovery tags the destination untrusted.
+Its scoped codegen still rejects stack arguments. A source match or retained
+descriptor does not justify bypassing the current writable-slot proof; no
+compiler rule or differential fixture follows.
+
 V's [bounded-memory BTF candidate/CSV](../../experiments/v-verifier/BOUNDED-BTF-MEMORY-20261011.md)
 matches 8,192 representative KVM pairs but leaves both original failing first
 arguments unchanged: they carry `arg:untrusted`, while the candidate handles
