@@ -4,6 +4,13 @@ An unmodified Linux source prototype need not fit the BPF backend’s callable A
 
 ## What happened
 
+The [October 11 bounded-memory candidate/CSV](../../experiments/v-verifier/BOUNDED-BTF-MEMORY-20261011.md)
+records a BTF argument-kind trap: `btf.c` recognizes a dynptr pointee before
+the ordinary trusted/untrusted memory branches and refuses any argument tag.
+Changing nonnull byte-contract emission does not repair the originals'
+untrusted first argument. The matching mutable control is a different ABI;
+managed dynptr lifetime and the const opaque interface remain unresolved.
+
 Earlier on September 1 [e8cbdcc5](https://github.com/eunomia-bpf/ebpfos/commit/e8cbdcc5747223a6e4586b5d5398a26a000072c2) replaced the retired terminal-operation projection's bare `BPF_EXIT` with a jump to a local `R0 = 0; EXIT` body. The host fixtures preserve the other instructions and check component extent, canonical call encoding and signed jump range; this patch reports no named KVM result or observed R0 rejection. It establishes the source representation repair only. Unlike the later ordinary void-return normalization, this terminal path still declared native restoration: defining a physical exit result did not make an exit equivalent to the source trap or wait. [Complete repair and controls](https://github.com/eunomia-bpf/ebpfos/commit/e8cbdcc5747223a6e4586b5d5398a26a000072c2), [actual control-flow distinction](verified-executed-program-divergence.md).
 
 On 2026-09-01 [a38e3591](https://github.com/eunomia-bpf/ebpfos/commit/a38e3591cc9282877487cf93c597814adbf2ae76) added a separate historical void-result normalization. The Python request packer described LLVM definitions and resolved alias chains, excluding declarations and refusing cycles, duplicate definitions and mixed/missing aliases when a void definition was selected. For each selected void component with an exit, it appended one local two-instruction `R0 = 0; EXIT` body and redirected the original exits there. The retained fixtures cover aliases, multiple exits, a two-slot immediate, a no-exit loop, malformed instructions and out-of-range jumps. The patch has no raw guest witness or measured admission gain; these are inspected host assertions, not newly executed tests. [Whole patch and fixtures](https://github.com/eunomia-bpf/ebpfos/commit/a38e3591cc9282877487cf93c597814adbf2ae76).

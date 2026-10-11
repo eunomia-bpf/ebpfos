@@ -1,0 +1,48 @@
+group,name,value,detail,evidence
+decision,candidate,withheld,no product/fixture edits remain; zero original first-argument repairs,withheld.patch
+original,bpf_dynptr_adjust,0,first argument remains bpf_dynptr + arg:untrusted; compiled only; no new load,scoped-summary.json
+original text equality,bpf_dynptr_adjust,True,baseline/candidate executable bytes equal,scoped-summary.json
+original BTF equality,bpf_dynptr_adjust,True,clone changes another argument; first failing argument unchanged,scoped-summary.json
+object SHA256,bpf_dynptr_adjust:baseline,ad73947be1d13e4dff0d957a7cb87e4f7ec921c1096af6cb9a5432463a1780d9,all final stages/codegen executed,bpf_dynptr_adjust/baseline-corrected/program.o
+object SHA256,bpf_dynptr_adjust:candidate,ad73947be1d13e4dff0d957a7cb87e4f7ec921c1096af6cb9a5432463a1780d9,all final stages/codegen executed,bpf_dynptr_adjust/candidate-corrected/program.o
+original,bpf_dynptr_clone,0,first argument remains bpf_dynptr + arg:untrusted; compiled only; no new load,scoped-summary.json
+original text equality,bpf_dynptr_clone,True,baseline/candidate executable bytes equal,scoped-summary.json
+original BTF equality,bpf_dynptr_clone,False,clone changes another argument; first failing argument unchanged,scoped-summary.json
+object SHA256,bpf_dynptr_clone:baseline,1cb6dcca15360c451fb3ac285af1f1355d0ddb7deaad260bfc769414c251bdf6,all final stages/codegen executed,bpf_dynptr_clone/baseline-corrected/program.o
+object SHA256,bpf_dynptr_clone:candidate,dabcd27956d8c097a22ba1f7b491e99051532af39cd9caba7ee06ec90dbc6d14,all final stages/codegen executed,bpf_dynptr_clone/candidate-corrected/program.o
+differential,pairs,8192,six observation words; separate native/eBPF four-CPU KVM,differential-corrected/comparison.json
+differential,differences,0,all CASE lines compared,differential-corrected/comparison.json
+verifier,processed instructions,34,named bounded_memory_update global verified; representative only,differential-corrected/stock-verifier.log
+identity,image_sha256,771929831cd8cc1fc56c16ba05817365b7571be914a2a869861559c1087a458c,,differential-corrected/comparison.json
+identity,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,,differential-corrected/comparison.json
+identity,plugin_sha256,f195ad2f8485f5fe08e168386cbbdd82094d496311e96f997cffe8e2db4e33df,,differential-corrected/comparison.json
+identity,verifier_entry,__wk_btf_626f756e6465645f6d656d6f72795f757064617465,,differential-corrected/comparison.json
+identity,candidate-types.so,3ab844214dd4393db8525e3f22a24bb262d1be769744f5fdcf5c0c8c1a3304b9,,candidate-types.so
+initial attempt,stale scoped plugin path,4,four types invocations refuse missing archived subprogram plugin; preserved,scoped-commands.json
+initial attempt,premature scoped label,corrected,first script labeled types completion as codegen; final script runs requirements + llc explicitly,scoped-final-commands.json
+initial attempt,native pairs,8192,initial separate-native guest completed,differential/native-kvm.log
+initial attempt,eBPF cases,0,load admits; plain name misses encoded global; corrected separately,differential/bpf-kvm.log
+host host-records/summary.json,writer_contracts,26,,host-records/summary.json
+host host-records/summary.json,source_layout_contracts,27,,host-records/summary.json
+host host-records/summary.json,exclusions,21,,host-records/summary.json
+host host-records/summary.json,writer_instructions_unchanged,True,,host-records/summary.json
+host host-records/summary.json,read_only_retained_reader_uses_supported_outlining,True,,host-records/summary.json
+host host-records/summary.json,source_null_pointer_semantics_unchanged,True,,host-records/summary.json
+host host-records/summary.json,idempotent,True,,host-records/summary.json
+host host-records/summary.json,definition_order_independent,True,,host-records/summary.json
+host host-records/summary.json,one_body_extraction_tested,False,,host-records/summary.json
+host host-records/summary.json,stock_admission_claim,False,,host-records/summary.json
+host host-records-final/summary.json,writer_contracts,26,,host-records-final/summary.json
+host host-records-final/summary.json,source_layout_contracts,27,,host-records-final/summary.json
+host host-records-final/summary.json,exclusions,21,,host-records-final/summary.json
+host host-records-final/summary.json,writer_instructions_unchanged,True,,host-records-final/summary.json
+host host-records-final/summary.json,read_only_retained_reader_uses_supported_outlining,True,,host-records-final/summary.json
+host host-records-final/summary.json,source_null_pointer_semantics_unchanged,True,,host-records-final/summary.json
+host host-records-final/summary.json,idempotent,True,,host-records-final/summary.json
+host host-records-final/summary.json,definition_order_independent,True,,host-records-final/summary.json
+host host-records-final/summary.json,one_body_extraction_tested,False,,host-records-final/summary.json
+host host-records-final/summary.json,stock_admission_claim,False,,host-records-final/summary.json
+retention,archive_sha256,10fe63a5df59eb8840f56bcddca8209dc57dc1f5cfd4ee3a5126b7f96702b06c,payload hashes verified; expanded retained until push,results/v-bounded-btf-memory-20261011.tar.gz
+retention,archive_bytes,27534806,,results/v-bounded-btf-memory-20261011.tar.gz
+retention,payload_files,301,,retention-manifest.json
+differential,native CASE stream SHA256,e6d8e882a46efcf413accf2cca6978d49a885a9ee490e484eb71410632ef6672,equal to eBPF CASE stream; 8192 complete six-word rows retained compressed,"differential-corrected/{native,bpf}-kvm.log"

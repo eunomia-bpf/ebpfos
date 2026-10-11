@@ -4,6 +4,13 @@ A probe may be semantically useful yet have no chance of increasing admission in
 
 ## What happened
 
+V's [bounded-memory BTF candidate/CSV](../../experiments/v-verifier/BOUNDED-BTF-MEMORY-20261011.md)
+matches 8,192 representative KVM pairs but leaves both original failing first
+arguments unchanged: they carry `arg:untrusted`, while the candidate handles
+`arg:nonnull`. The compiler/control edits were withdrawn. Clone's other BTF
+argument changes; neither original was loaded. Check the actual failing
+argument's tag and pointee before treating a control's success as recovery.
+
 V's [October 11 unsized-prototype diagnostic/CSV](../../experiments/v-verifier/PROTOTYPE-JOINS-20261011.md)
 checks only WK's 121 unsized failures: 227 source pointer formals, ten
 numeric-address matches before and after adding PHI/select traversal, zero

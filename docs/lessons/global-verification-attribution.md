@@ -4,6 +4,12 @@ A BPF load may contain many global functions, check some successfully and then r
 
 ## What happened
 
+The [bounded-memory candidate/CSV](../../experiments/v-verifier/BOUNDED-BTF-MEMORY-20261011.md)
+repeats the inverse lookup failure: the frozen compiler emits an encoded
+`bounded_memory_update` name. The plain-name attempt admits but executes zero
+eBPF cases; the corrected lookup matches 8,192 separate-native pairs. The
+candidate is still withheld because it does not repair the original failures.
+
 The [October 11 nonnull-call control/CSV](../../experiments/v-verifier/NONNULL-CALL-PROOF-20261011.md)
 shows the converse name mismatch: this compiler emits plain `memory_call_update`,
 so a guessed encoded name finds no root after a successful load. The initial
