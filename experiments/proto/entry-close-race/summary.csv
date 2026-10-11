@@ -1,0 +1,7 @@
+run,mode,policy,trials,waiting_permits_acquired,waiting_cas_rejected,waiting_original_calls,waiting_new_calls,active_before_release,entry_attempts,completed_calls,helper_calls,fresh_entry_calls,successful_candidate_links,local_errors,timeouts,errors
+proto-entry-close-race-20261011-01,native,unchanged_open,16,16,0,16,0,0,32,32,64,16,,0,0,0
+proto-entry-close-race-20261011-01,native,kept_closed,16,0,16,0,0,0,32,16,32,16,,0,0,0
+proto-entry-close-race-20261011-01,native,closed_then_reopened,16,16,0,0,16,0,32,32,64,16,,0,0,0
+proto-entry-close-race-20261011-01,compiled,unchanged_open,16,16,0,16,0,0,32,32,64,16,,0,0,0
+proto-entry-close-race-20261011-01,compiled,kept_closed,16,0,16,0,0,0,32,16,32,16,32,0,0,0
+proto-entry-close-race-20261011-01,compiled,closed_then_reopened,16,16,0,0,16,0,32,32,64,16,32,0,0,0

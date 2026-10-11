@@ -1,0 +1,3 @@
+run,mode,insmod_rc,controller_rc,trials,entry_attempts,completed_calls,helper_calls,cas_rejections,base_recursion_misses,execution_errors
+proto-entry-close-race-20261011-01,native,0,0,48,96,80,160,16,,0
+proto-entry-close-race-20261011-01,compiled,0,0,48,96,80,160,16,0,0
