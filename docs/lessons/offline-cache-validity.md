@@ -239,6 +239,8 @@ new code sooner but would change the in-flight recipe; importing finished
 outputs under their actual old keys preserves that baseline at extra host
 work. Neither option establishes a new stock verdict or a changed-rule clock.
 
+The [October 11 completed preparation checkpoint/CSV](../history/wk-runs/wk-20261011T145603Z-preparation-checkpoint.md) measures a full-run recurrence of the context distinction: 16,826 complete ELF hashes match across shared ready names and the loader hash is unchanged, but image/full BTF/field-authority protocol change, so all 17,817 verdict lookups miss. Original readiness gains 446 names (377 new emissions plus 69 already compiled bodies), while 248 compiled originals still stop in preparation; none of these counts is an admission. The 144.47-minute frozen clock stops before KVM and includes authority/preparation/lookups after the separate 36.48-minute compiler snapshot. Reading flat cache-operation counters as a nested map initially returned no stock-load counts; retained initial/final observer records expose the mistake and the corrected 17,817-executed/zero-reused lookup result. No compiler or guest call runs in the observer; actual production KVM commands and logs remain under `results/wk-20261011T145603Z/`. Full latency and closure await the complete named-body audit, and unchanged objects still require fresh verdicts when their consumed verifier context changes.
+
 ## Related lessons
 
 [Terminal restores recompressing unchanged outputs](cached-log-recompression.md#terminal-cache-recompressed-unchanged-outputs) owns the 2026-10-10 packed-reuse cost/storage trade-off. Its selected host clocks and exact payload readback establish neither a new stock verdict nor a full changed-plugin latency.
