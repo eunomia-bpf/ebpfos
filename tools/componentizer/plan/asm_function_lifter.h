@@ -1354,6 +1354,22 @@ public:
           for (unsigned n:{1U,2U,3U,4U}) flag(n,builder.getFalse());
           continue;
         }
+        if (opcode=="RDFSBASE" || opcode=="RDFSBASE64") {
+          unsigned bits=opcode=="RDFSBASE"?32:64;
+          if (inst.getFlags() || inst.getNumOperands()!=1 || !inst.getOperand(0).isReg())
+            return fail("invalid FS-base read operands");
+          auto destination=machineRegister(decoder.registers->getName(inst.getOperand(0).getReg()));
+          if (!destination || destination->bits!=bits) return fail("invalid FS-base destination width");
+          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
+              bits==32?"rdfsbase32":"rdfsbase64");
+          if (!descriptor) return fail(Twine("missing KOperation descriptor: ")+opcode);
+          Value *value=koperation_data::emitKoperation(builder,descriptor,descriptor,{},64);
+          if (bits==32) value=builder.CreateTrunc(value,builder.getInt32Ty());
+          if (!write(inst.getOperand(0).getReg(),value)) return fail(error);
+          // RDFSBASE reads machine state without changing arithmetic flags.
+          // A 32-bit destination clears its register's upper half.
+          continue;
+        }
         if (opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="CPUID") {
           if (inst.getNumOperands() || inst.getFlags()) return fail("invalid implicit-register instruction");
           StringRef operation=opcode=="RDTSC"?"rdtsc":opcode=="RDTSCP"?"rdtscp":"cpuid";

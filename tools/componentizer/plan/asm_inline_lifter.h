@@ -149,7 +149,7 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
       if (!assembly->hasSideEffects()) return refuseInstruction("port instruction requires a side-effecting source");
       continue;
     }
-    if (opcode=="RDMSR" || opcode=="WRMSR" || opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="CPUID" || opcode=="RDSEED64r" || opcode=="RDRAND64r" || opcode=="LFENCE" || opcode=="SFENCE" ||
+    if (opcode=="RDMSR" || opcode=="WRMSR" || opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="CPUID" || opcode=="RDFSBASE" || opcode=="RDFSBASE64" || opcode=="RDSEED64r" || opcode=="RDRAND64r" || opcode=="LFENCE" || opcode=="SFENCE" ||
         opcode=="CLFLUSH" || opcode=="CLFLUSHOPT" || opcode=="CLWB" ||
         opcode=="PREFETCHT0" || opcode=="PREFETCHW" || opcode=="WBINVD" || opcode=="WBNOINVD") {
       if (opcode!="CPUID" && opcode!="RDSEED64r" && opcode!="RDRAND64r" && !assembly->hasSideEffects())

@@ -16,6 +16,8 @@ not a verifier rejection or a change to the source function.
 
 The assembler saw the section and global variable under the same symbol name.
 
+On 2026-10-11 a native oracle retained BPF's `syscall` section attribute. Its call to libc `syscall(ARCH_GET_FS,...)` resolved to that section's first instruction instead: the driver treated syscall number 158 as a request pointer and faulted before changing FS. A reconstruction returns SIGSEGV and its disassembly retains the misbound call. Omitting BPF section attributes only in the native fixture restores the libc reference; 1,024 host cases then pass. Raw `results/p-fsbase-20261011.tar.gz` retains the initial attempt, reconstruction, symbols and corrected output; [analysis/CSV](../../experiments/p-asm-files/BATCH.md).
+
 ## Options and trade-offs
 
 Renaming the fixture symbol preserves the license section and semantics with negligible effort. Renaming or removing the section could change loader policy. No source-function, verifier rule or performance change is needed; this is a prototype namespace defect.

@@ -30,6 +30,8 @@ instruction semantics or admission gain follows. Diagnose the selected
 instruction before assigning a family repair; original section bytes are
 not necessarily the code Linux executes.
 
+On 2026-10-11 LLVM 18 named the 32-bit FS-base read `RDFSBASE`, while its 64-bit form was `RDFSBASE64`; `RDFSBASE32` was only the recipe identifier. The first width control therefore left the 32-bit source unlowered. The corrected MC dispatch passes both width controls and retains missing-binding/nonvolatile/prefix refusals. Evidence: `results/p-fsbase-20261011.tar.gz`, `host-controls.log`, `host-controls-final.log`, and the generated opcode manifest; [short analysis/CSV](../../experiments/p-asm-files/BATCH.md).
+
 ## Options and trade-offs
 
 Exact rules are cheap for one fixture but expensive across Linux and brittle under compiler or source changes. Passing x86 assembly unchanged to LLVM BPF fails at register constraints and instruction selection. MC decoding and generic IR lowering require register/flag modeling and section interpretation; they preserve native semantics and feed ordinary BPF forms or single-instruction KOperations. Admission and speed still need measurement by family and full-image impact.

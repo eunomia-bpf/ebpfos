@@ -39,6 +39,8 @@ The whole [September 29 runner](https://github.com/eunomia-bpf/ebpfos/blob/51338
 
 The configured test-run facility differed from the admission path. Inference: one success flag could conceal that the body never ran.
 
+The 2026-10-11 FS-base fixture admitted 294 verifier instructions, then returned `-EINVAL` before execution because its raw syscall wrapper set `test.repeat=1`. The syscall-program test-run implementation explicitly rejects nonzero repeat; ordinary libbpf supplied zero. Preserving the caller's zero repeat admits and executes all 1,024 cases. This was a fixture syscall-argument error, not an instruction rejection. Evidence: `results/p-fsbase-20261011.tar.gz`, `family-repeat-rejected/bpf-execution.log`, and the later family outputs; [analysis/CSV](../../experiments/p-asm-files/BATCH.md).
+
 ## Options and trade-offs
 
 Counting load as execution is easy but false. Enabling a different guest configuration provides a useful execution diagnostic, with build effort and an explicitly different comparison baseline. A supported driver on the intended image best preserves context and fidelity. Stock limits stay unchanged; no performance can be measured from a failed execution request.

@@ -67,6 +67,8 @@ The October 4 symbol-capture failure affected compiler input before a verdict ex
 
 The transport lost or interleaved evidence after or during a real load. Inference: failure to observe a complete record was confused with a semantic verdict.
 
+On 2026-10-11 a verbose FS-base boot diagnostic completed its native cases but asynchronous console messages interrupted the base64 execution envelope, so decoding failed. The original serial output remains in `results/p-fsbase-20261011.tar.gz` under `family-debug-transport-attempt/`; it receives no decoded-case credit. The corrected quiet guest retains complete native and BPF case records. [Analysis/CSV](../../experiments/p-asm-files/BATCH.md) separates this transport attempt from admission and execution.
+
 ## Options and trade-offs
 
 Discarding damaged rows is easy but changes the experiment's scope. Silencing or broadly filtering kernel output can hide failures and clock warnings. Exact recorded reconstruction costs small analysis work and preserves auditable raw evidence; an ambiguous reconstruction should remain unresolved. Separating machine-readable output from the console could reduce future ambiguity at additional harness effort. These options change neither Linux behavior nor stock semantics nor measured kernel runtime; they protect the interpretation required by [Design Measurement](../design.md).

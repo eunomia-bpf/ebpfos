@@ -6,6 +6,31 @@ IR-body denominator; full-run changes have no per-rule attribution.
 Execution rows compare native/BPF separately in KVM. Retired CPU arrays violate design;
 U owns routing.
 
+[FS-base CSV](fsbase-read-20261011.csv) cites
+[`results/p-fsbase-20261011.tar.gz`](../../results/p-fsbase-20261011.tar.gz)
+(expanded `results/p-fsbase-20261011/`). LLVM 18.1.3; matching canonical
+configuration, kernel `600dcfda3`, stock verifier limits unchanged.
+
+| Rule | Functions newly admitted | Differential test |
+|---|---:|---|
+| MC RDFSBASE/RDFSBASE64 → separate read-only instruction operations; preserve flags and 32-bit zero-extension | 0 originals; `x86_fsbase_read_task` advances to RDMSR exception type 9 | Separate native/BPF KVM: 512 inputs per width, 1,024 matches; preserved CF/ZF/SF/OF/PF and RDX. Fixture admits at 294 verifier instructions / 447 JIT bytes. |
+
+The paired check uses only that original source unit through WK `020934`'s
+frozen stages. Neither arm emits an object: type 9 needs Linux's warning and
+stack-trace path and its exception context. No original load, closure gain or
+whole-image acceptance follows. The all-120 MC run retains the same **35
+lifted / 47 aliases / 38 unavailable**, plus five caller variants, with zero
+changed named outcomes. WK can consume the archive's `assembly.bc` overlay;
+`.build/p-fsbase-20261011/{assembly.so,kop-bindings.so,image/}` retains the
+matching plugins and image/BTF. WK owns the next full run.
+
+The archive also retains failed preparation attempts (native `syscall`
+section collision, nonzero test-run repeat, interrupted serial encoding,
+missing snapshot patch, libbpf linking, and a foreign unfinished kernel
+file), the successful GCC diagnostic, and the final LLVM-image logs.
+The adjacent CSV separates those attempts from the published differential.
+Existing lessons record each recurrence; two final host methods pass.
+
 [Goto-output CSV](goto-output-20261011.csv) cites
 [`results/p-goto-output-20261011.tar.gz`](../../results/p-goto-output-20261011.tar.gz)
 (expanded `results/p-goto-output-20261011/`). The candidate is **withdrawn**:
