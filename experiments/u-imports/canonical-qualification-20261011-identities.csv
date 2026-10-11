@@ -1,0 +1,15 @@
+arm,path,sha256
+before,/workspaces/repository/.build/wk-typed-store-ef7172974/image/arch/x86/boot/bzImage,25bdda0d5955e67dae4159e0c75267857a4171f764514529fbcb37f6144decf5
+before,/workspaces/repository/.build/wk-typed-store-ef7172974/image/vmlinux,dc948cae3a083ad2e254898d6bbb489d8d30d7a6abfe729777dd8acd8680af88
+before,/workspaces/repository/.build/u-qualified-primitives/control,6572c2c39c9a5b67fb42f888c1345d2e9d92033532718f508b7dea2e1ed92e59
+before,/workspaces/repository/.build/wk-typed-store-ef7172974/image/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+fixed,/workspaces/repository/.build/wk-typed-store-c6e040983/image/arch/x86/boot/bzImage,5249affa16bb2b5be23864d6b51ab0e0a46ea502af1b1058550bf12f4bc42570
+fixed,/workspaces/repository/.build/wk-typed-store-c6e040983/image/vmlinux,d1d15503aa4ee98300389b80f28fc823a24c50298fcf5208516e4b3ba198f77e
+fixed,/workspaces/repository/.build/u-qualified-primitives/control,6572c2c39c9a5b67fb42f888c1345d2e9d92033532718f508b7dea2e1ed92e59
+fixed,/workspaces/repository/.build/wk-typed-store-c6e040983/image/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+differential,/workspaces/repository/.build/wk-typed-store-c6e040983/image/arch/x86/boot/bzImage,5249affa16bb2b5be23864d6b51ab0e0a46ea502af1b1058550bf12f4bc42570
+differential,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+differential,/workspaces/repository/.build/u-percpu-core-next/native,4a66189fb97c9a5790bf6a91b23358bf344fc4b1cbec79ab048ace46ad14bc76
+differential,/workspaces/repository/.build/u-percpu-core-next/bpf,d94a5d0fd906fa0d77bc883fec91b3fac081423f45b391a2d0ec8459f34a9960
+differential,/workspaces/repository/.build/u-percpu-core-next/new.o,235a1e8882bb25fbc0117398a36ff1835a0b35ce7d0846d1638280fd869c3563
+differential,/workspaces/repository/.build/u-percpu-core-next/retries/1841.bc,db7fb5e6ff06fdc72ea7c3fcaacea7d45d40bf1ef7854f8838aaadc553293135

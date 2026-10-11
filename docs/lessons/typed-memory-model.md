@@ -268,3 +268,14 @@ that incomplete output remains evidence, not a verifier rejection.
 [Analysis and every message/identity](../../experiments/u-imports/qualified-primitives-20261011.md),
 raw `results/u-qualified-primitives-20261011/`. No new field annotation or read
 promotion. The generic check lives in [the memory rule](../idioms/memory-model.md).
+
+The [canonical-configuration follow-up and CSVs](../../experiments/u-imports/canonical-qualification-20261011.md)
+reproduces all six primitive qualifier counterexamples without a metadata
+fixture on the existing Clang/full-LTO L1 image. The repaired committed image
+passes the same 15 cases; the ordinary valid-memory native differential still
+matches 4,096 pairs and 32 four-CPU rounds. Kernel Kconfig makes
+`PAHOLE_HAS_BTF_TAG` depend on `CC_IS_CLANG`, and `compiler_types.h` additionally
+requires that config and the compiler's `btf_type_tag` support. Thus the earlier
+GCC image's missing source tags cannot establish canonical tag availability.
+This follow-up does establish those native tags, without proving compiler
+qualified-global emission or general destination phases. Annotation delta 0.
