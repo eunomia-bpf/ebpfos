@@ -30,6 +30,7 @@ KERNEL_BUILD = None
 FROZEN_STAGES = None
 CACHE = None
 TOTAL = 20965
+GUEST_MEMORY_MB = 4096
 
 
 class GuestIncomplete(RuntimeError):
@@ -748,7 +749,7 @@ while :; do /bin/busybox sleep 1; done
     cpio = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'], cwd=fs,
         input=listing, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True).stdout
     with (folder/'initramfs.gz').open('wb') as stream: stream.write(gzip.compress(cpio, compresslevel=1))
-    argv = ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', str(cpus), '-m', '4096',
+    argv = ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', str(cpus), '-m', str(GUEST_MEMORY_MB),
         '-kernel', image_binary(), '-initrd', folder/'initramfs.gz', '-append',
         'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init', '-nographic', '-no-reboot']
     serial = folder/'serial.log'
@@ -785,7 +786,7 @@ while :; do /bin/busybox sleep 1; done
         if CACHE is not None:
             from cache import verdict_key
             context = (CACHE.context['image'], CACHE.context['btf'], CACHE.file(build/'loader'),
-                       load_protocol(run))
+                       load_protocol(run, cpus=cpus, memory_mb=GUEST_MEMORY_MB))
             for index in results:
                 obj = gzip.decompress((run/'load-objects'/f'{index}.o.gz').read_bytes())
                 identity = verdict_key(obj,*context)
@@ -834,11 +835,12 @@ def decode_results(text, codec=None):
     return data
 
 
-def load_protocol(run):
+def load_protocol(run, cpus=4, memory_mb=GUEST_MEMORY_MB):
     # Sysfs exposes kernel BTF to libbpf. Old unmounted-guest metadata stops
     # must not be reused after that prerequisite is repaired.
     protocol = dict(verifier_log_level=2,section_layout='ordinary BPF sections',
-                    guest_sysfs='mounted before loading')
+                    guest_sysfs='mounted before loading',guest_cpus=cpus,
+                    guest_memory_mb=memory_mb)
     fields = run/'field-authority.tsv.gz'
     if fields.is_file():
         protocol['field_authority_sha256'] = hashlib.sha256(gzip.decompress(fields.read_bytes())).hexdigest()
@@ -849,15 +851,14 @@ def verify_all(build, run, indices, rows, jobs, batch_size):
     pending = list(indices)
     keys = {}; reused = {}; objects = {}
     if CACHE is not None:
-        from cache import verdict_key, write_packed_records
+        from cache import read_verdict, write_packed_records
         context = (CACHE.context['image'], CACHE.context['btf'], CACHE.file(build/'loader'),
-                   load_protocol(run))
+                   load_protocol(run, memory_mb=GUEST_MEMORY_MB))
         for index in pending:
             obj = gzip.decompress((run/'load-objects'/f'{index}.o.gz').read_bytes())
-            identity = verdict_key(obj,*context); keys[index] = identity
+            identity, saved = read_verdict(CACHE,obj,*context); keys[index] = identity
             from cache import content
             objects[str(index)] = content(obj)
-            saved = CACHE.read_packed_record(identity)
             if saved:
                 record, payload, packed_record = saved
                 reused[index] = packed_record

@@ -30,6 +30,38 @@ def verdict_key(obj, image, btf, loader, protocol):
                     protocol=protocol))
 
 
+def read_verdict(cache, obj, image, btf, loader, protocol):
+    """Migrate an old receipt only after reading its actual guest settings."""
+    identity = verdict_key(obj, image, btf, loader, protocol)
+    saved = cache.read_packed_record(identity)
+    if saved is not None:
+        return identity, saved
+    if not {'guest_cpus', 'guest_memory_mb'} <= protocol.keys():
+        return identity, None
+    legacy = {name:value for name, value in protocol.items()
+              if name not in {'guest_cpus', 'guest_memory_mb'}}
+    old = cache.read_packed_record(verdict_key(obj, image, btf, loader, legacy))
+    if old is None:
+        return identity, None
+    record, payload, _ = old
+    try:
+        origin = record['origin']
+        serial = Path(origin['run'])/'kvm'/(origin['archive'].removesuffix('.tar.gz')+'.serial.gz')
+        # The first compressed line is the real QEMU command; do not decode
+        # the potentially large archive stream merely to inspect two options.
+        with gzip.open(serial, 'rt') as stream:
+            argv = json.loads(stream.readline())['argv']
+        actual = {name:int(argv[argv.index(option)+1]) for name, option in
+                  [('guest_cpus','-smp'), ('guest_memory_mb','-m')]}
+        if any(actual[name] != protocol[name] for name in actual):
+            return identity, None
+    except (OSError, EOFError, ValueError, KeyError, IndexError, TypeError, AttributeError):
+        return identity, None
+    cache.put(identity, record, payload)
+    cache.count('verdict_guest_protocol_migration', True)
+    return identity, cache.read_packed_record(identity)
+
+
 class InvalidBlob(ValueError):
     pass
 

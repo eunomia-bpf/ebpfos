@@ -1,0 +1,38 @@
+scope,metric,value,raw_source
+actual saved-output control,migrated_actual_receipts,1,guest-cache-context/readback.json.gz
+actual saved-output control,repeat_restore_payload_equal,True,guest-cache-context/readback.json.gz
+actual saved-output control,all_three_raw_members_identical,True,guest-cache-context/readback.json.gz
+actual saved-output control,external_original_keys_equal,True,guest-cache-context/readback.json.gz
+actual saved-output control,external_new_keys_different,True,guest-cache-context/readback.json.gz
+actual saved-output control,external_memory_mb,1024,guest-cache-context/readback.json.gz
+actual saved-output control,wk_memory_mb,4096,guest-cache-context/readback.json.gz
+actual saved-output control,external_cpus,4,guest-cache-context/readback.json.gz
+actual saved-output control,wk_cpus,4,guest-cache-context/readback.json.gz
+actual saved-output control,actual_legacy_receipt,44bda3ae632ffac05bd6fe896532db8e1aad54eda74135814027e08ea0409df3,guest-cache-context/readback.json.gz
+actual saved-output control,current_receipt,6b8773875f7748f6d0204760bd9550abdcc08ce0e21c98a34dccb9e71fa4cfef,guest-cache-context/readback.json.gz
+actual saved-output control,host_control_seconds,0.06110152695327997,guest-cache-context/readback.json.gz
+actual saved-output control,new_compiler_calls,0,guest-cache-context/readback.json.gz
+actual saved-output control,new_kvm_calls,0,guest-cache-context/readback.json.gz
+actual saved-output control,imported_external_verdicts,0,guest-cache-context/readback.json.gz
+current full protocol,verifier_log_level,2,guest-cache-context/readback.json.gz
+current full protocol,section_layout,ordinary BPF sections,guest-cache-context/readback.json.gz
+current full protocol,guest_sysfs,mounted before loading,guest-cache-context/readback.json.gz
+current full protocol,guest_cpus,4,guest-cache-context/readback.json.gz
+current full protocol,guest_memory_mb,4096,guest-cache-context/readback.json.gz
+current full protocol,field_authority_sha256,62687c96e5262fd187c901ed0ef41bd755445d08bd37d47622625bfd6baff63b,guest-cache-context/readback.json.gz
+refused guest,4 CPUs 1024 MiB,False,guest-cache-context/readback.json.gz
+refused guest,2 CPUs 4096 MiB,False,guest-cache-context/readback.json.gz
+external init_cea_offsets,whole_elf_identical,True,guest-cache-context/external-readback.json.gz
+external init_cea_offsets,u_object,2d671df9ca18c6343818ad89898575ff2d5d388f5db9e9006d1c64e4f66d0779,guest-cache-context/external-readback.json.gz
+external init_cea_offsets,wk_object,2d671df9ca18c6343818ad89898575ff2d5d388f5db9e9006d1c64e4f66d0779,guest-cache-context/external-readback.json.gz
+external nr_processes,whole_elf_identical,False,guest-cache-context/external-readback.json.gz
+external nr_processes,u_object,655c43a6b8caec08b7c940c942fed64df1ee43c2d73b2e5202d6fea836cb7729,guest-cache-context/external-readback.json.gz
+external nr_processes,wk_object,bff19deb8ea9dee3a05f7c68737b90fd1dda6cd77e0f24aff369c8ccb4d81e10,guest-cache-context/external-readback.json.gz
+external,verdicts imported,0,guest-cache-context/readback.json.gz
+actual cache operation,verdict_guest_protocol_migration_reused,1,guest-cache-context/readback.json.gz
+host controls only,before_tests_run,9,guest-cache-context/before-tests.log.gz
+host controls only,before_failures,1,guest-cache-context/before-tests.log.gz
+host controls only,before_errors,7,guest-cache-context/before-tests.log.gz
+host controls only,host_tests_run,232,guest-cache-context/host-tests.log.gz
+host controls only,host_tests_rc,0,guest-cache-context/host-tests.log.gz
+host controls only,host_tests_seconds,3.320183042436838,guest-cache-context/host-tests.log.gz
