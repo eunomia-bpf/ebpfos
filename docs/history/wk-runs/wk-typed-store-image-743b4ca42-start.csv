@@ -1,0 +1,21 @@
+scope,key,value,raw_evidence
+host preparation startup,active_whole_image,"""results/wk-20261011T081925Z""",startup-observation.json.gz
+host preparation startup,argv,"[""/usr/bin/python3"", ""/workspaces/repository/experiments/wk-whole-kernel/prepare_l1_image.py"", ""--pin"", ""743b4ca42b0f9837d43208c71addebdede999e47"", ""--jobs"", ""4"", ""--refresh""]",startup-observation.json.gz
+host preparation startup,console,""".build/wk-whole-kernel/image-743b4ca42-controller.log""",startup-observation.json.gz
+host preparation startup,pid,3819452,startup-observation.json.gz
+host preparation startup,scope,"""host image preparation launch; no new KVM or full-run result""",startup-observation.json.gz
+host preparation startup,upstream_ancestor,true,startup-observation.json.gz
+host preparation startup,upstream_pin,"""743b4ca42b0f9837d43208c71addebdede999e47""",startup-observation.json.gz
+host preparation startup,canonical_assets_copied,false,startup-state.json.gz
+host preparation startup,canonical_configuration,"""/workspaces/canonical/20261006-2d3e88d9f/kernel.config""",startup-state.json.gz
+host preparation startup,configuration_delta,{},startup-state.json.gz
+host preparation startup,controller_pid,3819452,startup-state.json.gz
+host preparation startup,jobs,4,startup-state.json.gz
+host preparation startup,kernel_build,"""/workspaces/repository/.build/wk-typed-store-743b4ca42/image""",startup-state.json.gz
+host preparation startup,pin,"""743b4ca42b0f9837d43208c71addebdede999e47""",startup-state.json.gz
+host preparation startup,private_fixture_source,false,startup-state.json.gz
+host preparation startup,queued,false,startup-state.json.gz
+host preparation startup,refresh,true,startup-state.json.gz
+host preparation startup,scope,"""host-only committed-kernel image preparation; no KVM or whole-image verdict""",startup-state.json.gz
+host preparation startup,source,"""/workspaces/repository/.build/wk-typed-store-743b4ca42/source""",startup-state.json.gz
+host preparation startup,state,"""building""",startup-state.json.gz
