@@ -6,19 +6,15 @@ kernel_build,"""/workspaces/repository/.build/wk-typed-store-600dcfda3/image""",
 jobs,4,state.json.gz
 canonical_configuration,"""/workspaces/canonical/20261006-2d3e88d9f/kernel.config""",state.json.gz
 configuration_delta,{},state.json.gz
-state,"""building""",state.json.gz
-queued,false,state.json.gz
+state,"""built""",state.json.gz
+queued,true,state.json.gz
 canonical_assets_copied,false,state.json.gz
 private_fixture_source,false,state.json.gz
 refresh,true,state.json.gz
 controller_pid,2890316,state.json.gz
+image_sha256,"""3e7106b87a0341e82b5eaf130da02289e6e0d8d5d90fd382bc49da72617881b9""",state.json.gz
+btf_sha256,"""4b11499dd8bc49aa095f942f3b05398016a89a26cdd09c4981c1e2b32425b64e""",state.json.gz
+elapsed_seconds,389.8718747124076,state.json.gz
 command_0,"[""git"", ""-C"", ""/workspaces/repository/kernel"", ""archive"", ""600dcfda3920f15e21c054bc16efd3250a697cef""]",commands.json.gz
 command_1,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-600dcfda3/source"", ""O=/workspaces/repository/.build/wk-typed-store-600dcfda3/image"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-j4"", ""olddefconfig""]",commands.json.gz
 command_2,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-600dcfda3/source"", ""O=/workspaces/repository/.build/wk-typed-store-600dcfda3/image"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-j4"", ""bzImage""]",commands.json.gz
-startup/scope,"""detached host-build startup readback only, no completion or KVM claim""",startup-observation.json.gz
-startup/controller_pid,2890316,startup-observation.json.gz
-startup/main_watcher_pid,2549854,startup-observation.json.gz
-startup/elapsed_since_launch_seconds,43.48055672645569,startup-observation.json.gz
-startup/configuration_delta,{},startup-observation.json.gz
-startup/state,"""building""",startup-observation.json.gz
-startup/unchanged_current_guest_refresh,"{""kernel_build"": ""/workspaces/repository/.build/wk-typed-store-675d31bd1/image"", ""pin"": ""675d31bd142f281315f74a6dde133548b4b98e2c""}",startup-observation.json.gz
