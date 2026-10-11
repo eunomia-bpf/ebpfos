@@ -113,7 +113,7 @@ now recognizes WK's exact reversible function encoding and rejects ambiguous
 owners: canonical `rq.idle_state` write reaches `stored value is not a BTF
 pointer`; authority assigned only to the caller still rejects `field authority
 missing for func#1`. Neither write executes. Shared deltas, remote/allocation
-producers and GS RMW remain open; no WK gain claimed.
+producers and remaining GS RMW/cmpxchg remain open; no WK gain claimed.
 
 [Immediate GS stores](../../experiments/u-imports/percpu-stores-20261011.md)
 reuse that same field table and generic stored-value check: four widths and
@@ -139,6 +139,12 @@ different verified value; both initialized-stack counterexamples returned
 777 before repair and zero afterward. All 20 final controls pass, with eight
 required refusals; 1,024 separate-native source effects match. No pointer fact,
 lifetime promotion or annotation is added.
+
+[GS arithmetic and write footprints](../../experiments/u-imports/percpu-arithmetic-20261011.md),
+kernel **e87ba7d05**: 24 valid forms / 10 refusals, two canonical accounting
+globals admitted, 1,024 separate-native records. Vector u64 lanes and source
+constant joins retain destination authority; no stored-value, lifetime or
+non-null fact is inferred. Annotations **0**; WK gain pending.
 
 Typed JIT reads can yield zero where native Linux faults or exception recovery
 retains a sentinel. Valid-object differentials do not resolve that semantic

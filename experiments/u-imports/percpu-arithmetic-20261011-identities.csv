@@ -1,0 +1,15 @@
+name,path,sha256
+candidate_image,/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage,145e25bced0ae055ea8e7ec18b3dcc1aed7ef739bbdeecbc72eb4eb7d233b2e4
+candidate_btf,/workspaces/repository/.build/u-percpu-symbols/kernel/vmlinux,1624faa6a37cb571428d747ed4652f93674cfb5e429468b82d482a604687d866
+config,/workspaces/repository/.build/u-percpu-symbols/kernel/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+canonical_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+canonical_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+libbpf,/workspaces/repository/.build/u-gs-field-updates/libbpf/libbpf.a,c2084c568bad95429db07ee15747ba2f1b7086208137b293eefb5662ea5fb9db
+pahole,/workspaces/repository/.build/pahole-globals/build/pahole,fd3e5d6cc48cd5fc998cf4a24964731a2be0f3c99876a044be7518b34c513d15
+bindings,/workspaces/repository/.build/u-gs-arithmetic/tools/kop-bindings.so,2a04414da8f0f3aa4ffd8a225413c3663a1a6baf400e03b6d0996e0a905fc209
+assembly,/workspaces/repository/.build/u-gs-arithmetic/tools/assembly.so,8dd9a543152864a283b6128a5ebe48cef8d8c045d16144eea81e4c3ce83919fc
+field-tool,/workspaces/repository/.build/u-gs-arithmetic/tools/field-tool,d26636436e6519e4bd368eb17743bf3c4d0ff93d3f4846360be0171ff565dfa3
+loader,/workspaces/repository/.build/u-gs-arithmetic/loader,0e0197eeb2ab2213a42eab1168bce539368dcc726573da079f768cf64928085a
+stale_field_authority,/workspaces/repository/.build/u-map-ownership/field_authority.o,4f437d25ef7f6b5d91687850bcf8a77cb5ebb266d8f747dc4114fb8a4494af70
+current_field_authority,/workspaces/repository/.build/u-gs-field-updates/field_authority.o,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+source_object,/workspaces/repository/.build/u-gs-arithmetic/source.o,8cbc58e3162cd9056c4e347884431ca33d49dca6f4321c8b239bf11ced8c07cd

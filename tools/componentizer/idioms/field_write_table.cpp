@@ -204,7 +204,8 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
 // A source index into a fixed array may write any of that array's fields.
 // Enumerate destinations only; keep the original index and instructions.
 // L1 still proves the runtime bounds and checks each actual store. Unknown
-// extents, pointer stepping and non-array variable indices grant nothing.
+// extents and unknown scalar stepping grant nothing. Optimized scalar GEPs
+// may also join explicit source constants in a PHI/select; retain that set.
 static std::vector<Binding> loadingBindings(Value *destination, Function &function,
     const btf_type *signature, const ebpfos::BTF &image) {
   SmallPtrSet<Value *,32> active;
@@ -223,7 +224,26 @@ static std::vector<Binding> loadingBindings(Value *destination, Function &functi
     auto *constant=dyn_cast<ConstantInt>(index);
     if (first) {
       first=false;
-      if (!constant || !constant->isZero())return {};
+      if (constant && constant->isZero())continue;
+      SmallVector<Value *,4> choices;
+      if (constant)choices.push_back(constant);
+      else if (auto *phi=dyn_cast<PHINode>(index))
+        for (Value *incoming:phi->incoming_values())choices.push_back(incoming);
+      else if (auto *select=dyn_cast<SelectInst>(index)) {
+        choices.push_back(select->getTrueValue());choices.push_back(select->getFalseValue());
+      }
+      if (choices.empty() || !type->isSized() || layout.getTypeAllocSize(type).isScalable())return {};
+      uint64_t stride=layout.getTypeAllocSize(type);
+      if (stride>INT64_MAX)return {};
+      std::set<uint64_t> joined;
+      for (auto start:offsets)for (Value *choice:choices) {
+        auto *number=dyn_cast<ConstantInt>(choice);int64_t step,offset;
+        if (!number || number->getBitWidth()>64 || start>INT64_MAX ||
+            __builtin_mul_overflow(number->getSExtValue(),int64_t(stride),&step) ||
+            __builtin_add_overflow(int64_t(start),step,&offset) || offset<0)return {};
+        joined.insert(uint64_t(offset));
+      }
+      offsets.assign(joined.begin(),joined.end());
       continue;
     }
     if (auto *record=dyn_cast<StructType>(type)) {
@@ -495,6 +515,19 @@ int main(int argc,char **argv) {
         atomic=true;isVolatile=true;
       }
       if (!destination) continue;
+      // LLVM can combine adjacent source u64 stores into one fixed vector.
+      // BPF emits its lanes as ordinary 64-bit stores. Preserve every lane's
+      // destination authority without inventing stored-value facts.
+      auto *vector=value ? dyn_cast<FixedVectorType>(value->getType()):nullptr;
+      if (!vector || !vector->getElementType()->isIntegerTy(64) || atomic)vector=nullptr;
+      Value *originalDestination=destination;
+      for (unsigned lane=0,lanes=vector?vector->getNumElements():1;lane<lanes;++lane) {
+      std::unique_ptr<GetElementPtrInst> laneAddress;
+      if (vector) {
+        laneAddress.reset(GetElementPtrInst::Create(Type::getInt8Ty(module->getContext()),
+            originalDestination,ConstantInt::get(Type::getInt64Ty(module->getContext()),uint64_t(lane)*8)));
+        destination=laneAddress.get();value=nullptr;sourceBytes=8;
+      }
       unsigned bytes=0,root=0;int argument=-1;int64_t offset=0;
       std::string origin="unknown",status="unresolved",detail="unknown_pointer",typeName;
       TypeSize width=value?module->getDataLayout().getTypeStoreSize(value->getType()):TypeSize::getFixed(0);
@@ -505,8 +538,8 @@ int main(int argc,char **argv) {
       // field, but L1 still checks its actual value, lifetime and nullability.
       // No partial pointer, union, unknown/erased destination or bulk write
       // obtains authority from this path.
-      if (loadTable && bytes && value &&
-          (value->getType()->isIntegerTy() || value->getType()->isPointerTy()) &&
+      if (loadTable && bytes && (sourceBytes || (value &&
+          (value->getType()->isIntegerTy() || value->getType()->isPointerTy()))) &&
           !isa<AllocaInst>(getUnderlyingObject(destination))) {
         for (auto binding:loadingBindings(destination,function,signature,image)) {
           if (binding.root && binding.offset>=0 && btf_is_struct(image.type(binding.root))) {
@@ -522,7 +555,8 @@ int main(int argc,char **argv) {
       if (isa<AllocaInst>(getUnderlyingObject(destination))) {
         origin="stack";status="stack";detail="upstream_allocation_checks";++stack;
       } else if (destination->getType()->getPointerAddressSpace()!=0) detail="address_space";
-      else if (!value || !value->getType()->isIntegerTy() || !bytes) detail="non_scalar_or_intrinsic";
+      else if ((!sourceBytes && (!value || !value->getType()->isIntegerTy())) || !bytes)
+        detail="non_scalar_or_intrinsic";
       else {
         SmallPtrSet<Value *,32> path;
         auto binding=pointerBinding(destination,function,signature,image,path);
@@ -547,6 +581,7 @@ int main(int argc,char **argv) {
             <<'\t'<<root<<'\t'<<typeName<<'\t'<<offset<<'\t'<<bytes<<'\t'
             <<isVolatile<<'\t'<<atomic<<'\t'<<status<<'\t'<<detail<<'\n';
       ++sites;
+      }
     }
     if (!declarations.empty()) fieldFunctions.insert(function.getName().str());
     for (auto [root,offset,bytes]:declarations)

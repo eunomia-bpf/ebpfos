@@ -153,6 +153,8 @@ struct Bind : PassInfoMixin<Bind> {
       abis.emplace("percpu_read"+std::to_string(width),"u64(void*)");
     for (unsigned width:{8U,16U,32U,64U})
       abis.emplace("percpu_store"+std::to_string(width),"u64(void*)");
+    for (unsigned width:{32U,64U}) for (StringRef operation:{"add","sub","inc","dec"})
+      abis.emplace("percpu_"+operation.str()+std::to_string(width),"u64(void*,u64)");
     for (unsigned width:{8U,16U,32U,64U})
       abis.emplace("percpu_regstore"+std::to_string(width),"u64(void*,u64)");
     for (StringRef operation : {"return_address0", "frame_address0"})

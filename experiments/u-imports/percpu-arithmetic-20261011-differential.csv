@@ -1,0 +1,5 @@
+cpu,paired_records,differences,native_errors,bpf_errors,zero_flag_set,sign_flag_set,native_raw,bpf_raw
+0,256,0,0,0,32,119,results/u-percpu-arithmetic-20261011/vector-footprint-fixed/native/execution.csv.gz,results/u-percpu-arithmetic-20261011/vector-footprint-fixed/candidate/execution.csv.gz
+1,256,0,0,0,32,119,results/u-percpu-arithmetic-20261011/vector-footprint-fixed/native/execution.csv.gz,results/u-percpu-arithmetic-20261011/vector-footprint-fixed/candidate/execution.csv.gz
+2,256,0,0,0,32,119,results/u-percpu-arithmetic-20261011/vector-footprint-fixed/native/execution.csv.gz,results/u-percpu-arithmetic-20261011/vector-footprint-fixed/candidate/execution.csv.gz
+3,256,0,0,0,32,119,results/u-percpu-arithmetic-20261011/vector-footprint-fixed/native/execution.csv.gz,results/u-percpu-arithmetic-20261011/vector-footprint-fixed/candidate/execution.csv.gz

@@ -172,3 +172,22 @@ that rejection. Neither a callee's field authority nor a caller's valid test
 input grants the independently checked global a non-null argument. No compiler
 check, lifetime promotion or annotation was introduced. Raw:
 `results/u-percpu-register-stores-20261011/`. WK credit remains pending.
+
+## One-instruction GS arithmetic, 2026-10-11
+
+The [GS arithmetic control/CSVs](../../experiments/u-imports/percpu-arithmetic-20261011.md)
+keep INC/DEC/ADD/SUB as their original 32/64-bit GS opcode. Rewriting INC/DEC
+as ADD/SUB changes carry; selecting a CPU and then doing a separate memory
+update adds a migration window. MOV bookkeeping preserves flags, the proof
+and native code both clear r3, and r6 holds the actual source input. ZF/SF
+come from the new value at the source width. Literal MC immediates and `re`
+constraints must both be decoded; a 64-bit value outside signed imm32 uses
+the permitted register alternative. The first compiler attempt left literal
+SUB unresolved; that diagnostic remains in the compressed raw.
+
+All 34 unique KVM controls pass (24 forms/flags, ten required refusals).
+The representative source's 1,024 records include 128 set ZF results and
+476 set SF results, matching a separate native Linux guest and all neighbor
+bytes. Two canonical accounting globals admit without execution. This finite,
+CPU-pinned instruction-family comparison is not concurrent-writer evidence
+or a proof of whole-image admission, migration exclusions or runtime speed.

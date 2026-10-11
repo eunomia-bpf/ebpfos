@@ -92,3 +92,23 @@ twelve host cases reject ambiguity and partial encodings. Canonical
 rq.idle_state reaches the independent stored-value rejection; authority
 assigned only to its caller still rejects as missing. Neither write runs.
 Physical-layout matching also must account for genuine compiler padding.
+
+## Exact GS/vector/joined destinations, 2026-10-11
+
+The [GS arithmetic KVM control/CSVs](../../experiments/u-imports/percpu-arithmetic-20261011.md)
+exposed three destination-extraction omissions. The RMW record has no known
+new stored value, so requiring a value skipped its exact field footprint.
+LLVM also combined private source `full`/`after` initialization into a fixed
+u64 vector; the emitted `after` store rejected for missing authority. Finally,
+canonical `account_guest_time` selected cpustat[8]/[9] through a constant PHI
+and an optimized scalar GEP; its first store rejected at offset 72.
+
+The write-table pass now retains those exact source destinations: RMW width,
+fixed u64 lanes and explicit constant PHI/select alternatives. It creates no
+stored-value or non-null fact, changes no executable index and grants nothing
+for unknown scalar stepping. L1 still checks actual bounds, owner and value.
+The source global independently admits with 1,024 separate-native matches;
+both canonical accounting globals independently admit. Raw failed source
+load and all six canonical load attempts remain in
+`results/u-percpu-arithmetic-20261011/`; WK gain remains pending. This is
+pre-load write-set extraction, not a new write or provenance contract.

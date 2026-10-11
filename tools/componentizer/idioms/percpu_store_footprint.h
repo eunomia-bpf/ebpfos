@@ -14,10 +14,14 @@ percpuStoreFootprint(llvm::Instruction &instruction,const BTF &image) {
   auto *call=dyn_cast<CallInst>(&instruction);
   unsigned function=koperationFunction(instruction);
   auto *record=call ? existingKoperationMetadata(*call,"ebpfos.koperation.percpu-store"):nullptr;
-  bool reg=false;
+  bool reg=false,rmw=false;
   if (!record && call) {
     record=existingKoperationMetadata(*call,"ebpfos.koperation.percpu-regstore");reg=true;
   }
+  if (!record && call) {
+    record=existingKoperationMetadata(*call,"ebpfos.koperation.percpu-rmw");rmw=true;
+  }
+  reg |= rmw;
   if (!function || !record || record->getNumOperands()!=(reg?2u:3u) ||
       call->arg_size()!=(reg?2u:1u))return {};
   ConstantInt *numbers[3];
@@ -29,8 +33,14 @@ percpuStoreFootprint(llvm::Instruction &instruction,const BTF &image) {
   if ((bits!=8 && bits!=16 && bits!=32 && bits!=64) || offset>32767 ||
       (!reg && bits<32 && numbers[2]->getValue().getActiveBits()>bits))return {};
   auto *native=image.type(function);
-  if (!native || !btf_is_func(native) ||
-      image.name(function)!=(reg?"bpf_ebpfos_kop_percpu_regstore":"bpf_ebpfos_kop_percpu_store")+std::to_string(bits))return {};
+  if (!native || !btf_is_func(native))return {};
+  if (rmw) {
+    if (bits!=32 && bits!=64)return {};
+    bool matched=false;
+    for (StringRef operation:{"add","sub","inc","dec"})
+      matched |= image.name(function)=="bpf_ebpfos_kop_percpu_"+operation.str()+std::to_string(bits);
+    if (!matched)return {};
+  } else if (image.name(function)!=(reg?"bpf_ebpfos_kop_percpu_regstore":"bpf_ebpfos_kop_percpu_store")+std::to_string(bits))return {};
   auto *root=dyn_cast<GlobalVariable>(call->getArgOperand(0));
   if (!root || !root->getMetadata("ebpfos.percpu.symbol") ||
       root->getAddressSpace() || root->isConstant() || root->isThreadLocal())return {};
@@ -41,6 +51,9 @@ percpuStoreFootprint(llvm::Instruction &instruction,const BTF &image) {
       bits/8>layout.getTypeAllocSize(root->getValueType())-offset)return {};
   auto *address=ConstantExpr::getGetElementPtr(Type::getInt8Ty(call->getContext()),root,
       ConstantInt::get(Type::getInt64Ty(call->getContext()),offset));
+  // The source amount is not the new stored value. Keep value/provenance facts
+  // unknown; this record supplies destination authority only.
+  if (rmw)return PerCpuStoreFootprint{address,nullptr,bits/8};
   if (reg) {
     if (!call->getArgOperand(1)->getType()->isIntegerTy(64) &&
         !(bits==64 && call->getArgOperand(1)->getType()->isPointerTy()))return {};

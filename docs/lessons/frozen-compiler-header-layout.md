@@ -209,3 +209,23 @@ precede all 25 recorded passing controls and KVM loads. Commands, plugin hashes
 and `attempt-notes.json.gz` remain in `results/u-atomic-retry-20261011/`.
 A failed build must prevent dependent execution; an existing output file is
 not evidence that the intended source compiled.
+
+## GS arithmetic build/helper recurrence, 2026-10-11
+
+The [GS arithmetic control/CSVs](../../experiments/u-imports/percpu-arithmetic-20261011.md)
+first used default GCC/pahole 1.25 in an LLVM build directory. Its image lost
+per-CPU VAR bindings; the compiler reported zero matching source layouts.
+Restoring the recorded config (`758a32380d2a`) and LLVM 18/pahole 1.31 recipe
+restored bindings before KVM. Raw failed recipe/config and compiler logs are
+in `results/u-percpu-arithmetic-20261011/`; none of those host refusals is a
+verifier result. The successful candidate identity is separately extracted.
+
+A reused map-loader binary also carried a C authority helper built before
+the existing final-name decoder: its object lacks `__wk_btf_`, whereas the
+source and current helper contain it. It dropped both accounting globals'
+authority rows, and the verifier correctly rejected their first CPU stores.
+Rebuilding the loader with the current helper restores the user-accounting
+admission; guest accounting still rejects until its distinct joined-source
+write destinations are retained. All six loads and helper identities are in
+the adjacent CSVs. Reusing a directory or a recent source file does not
+identify the compiled helper actually linked into a measurement binary.

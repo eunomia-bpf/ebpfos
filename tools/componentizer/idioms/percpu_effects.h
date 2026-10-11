@@ -13,6 +13,7 @@
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/Operator.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
+#include "llvm/Transforms/Utils/BasicBlockUtils.h"
 
 namespace x86_effects {
 using namespace llvm;
@@ -118,6 +119,62 @@ inline bool cpuNativeRegisterStore(IRBuilder<> &builder, Value *address,
       ConstantAsMetadata::get(builder.getInt32(bits)),
       ConstantAsMetadata::get(builder.getInt32(field->first))}));
   return true;
+}
+
+// Keep GS selection and arithmetic at the source instruction. A source
+// boolean/select index has two exact addresses: branch on that existing
+// value here, not on a synthesized bounds/NULL condition or an earlier CPU
+// selection. Each path still executes one native GS memory instruction.
+inline Value *cpuNativeArithmetic(CallInst &source,Value *address,unsigned bits,
+                                  Value *amount,StringRef operation,unsigned flag) {
+  auto *module=source.getModule();
+  auto field=cpuFieldAddress(address,bits/8,module->getDataLayout());
+  unsigned id=koperation_data::descriptorId(*module,"percpu_"+operation.str()+std::to_string(bits));
+  if (!id || !field || field->last>32767 || flag>2 ||
+      !field->global->getMetadata("ebpfos.percpu.symbol"))return nullptr;
+  Value *condition=nullptr;
+  uint64_t offsets[2]={field->first,field->first};
+  if (!field->indices.empty()) {
+    if (field->indices.size()!=1)return nullptr;
+    auto [index,scale]=*field->indices.begin();
+    APInt values[2]={APInt(64,0),APInt(64,1)};
+    if (auto *extension=dyn_cast<ZExtInst>(index);
+        extension && extension->getOperand(0)->getType()->isIntegerTy(1))
+      condition=extension->getOperand(0);
+    else if (index->getType()->isIntegerTy(1)) {
+      condition=index;values[1]=APInt(64,-1,true); // GEP sign-extends an i1 index.
+    }
+    else if (auto *select=dyn_cast<SelectInst>(index)) {
+      auto *left=dyn_cast<ConstantInt>(select->getFalseValue());
+      auto *right=dyn_cast<ConstantInt>(select->getTrueValue());
+      if (!left || !right)return nullptr;
+      values[0]=left->getValue().sextOrTrunc(64);values[1]=right->getValue().sextOrTrunc(64);
+      condition=select->getCondition();
+    } else return nullptr;
+    for (unsigned n=0;n<2;++n) {
+      APInt offset=field->constant+scale*values[n];
+      if (offset.isNegative() || offset.getZExtValue()<field->first ||
+          offset.getZExtValue()>field->last)return nullptr;
+      offsets[n]=offset.getZExtValue();
+    }
+  }
+  exposeCpuSymbol(*field->global);
+  auto emit=[&](Instruction *point,uint64_t offset)->Value * {
+    IRBuilder<> builder(point);builder.SetCurrentDebugLocation(source.getDebugLoc());
+    auto *result=koperation_data::emitKoperation(builder,id,(uint64_t(flag)<<16)|offset,
+        {field->global,builder.CreateZExtOrBitCast(amount,builder.getInt64Ty())},64,true,0,false,true);
+    auto *call=cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
+    call->setMetadata("ebpfos.koperation.percpu-rmw",MDNode::get(module->getContext(),{
+        ConstantAsMetadata::get(builder.getInt32(bits)),ConstantAsMetadata::get(builder.getInt32(offset))}));
+    return result;
+  };
+  if (!condition || offsets[0]==offsets[1])return emit(&source,offsets[0]);
+  Instruction *yes,*no;
+  SplitBlockAndInsertIfThenElse(condition,&source,&yes,&no);
+  auto *left=emit(no,offsets[0]),*right=emit(yes,offsets[1]);
+  auto *result=PHINode::Create(Type::getInt64Ty(module->getContext()),2,"cpu.arithmetic.flag",&source);
+  result->addIncoming(left,no->getParent());result->addIncoming(right,yes->getParent());
+  return result;
 }
 
 inline unsigned cpuInstances(const Module &module) {

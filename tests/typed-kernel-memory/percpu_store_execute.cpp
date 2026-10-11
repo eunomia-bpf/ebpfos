@@ -80,6 +80,14 @@ int main(int argc,char **argv) {
     for(unsigned n=0;n<256;++n) {
       alignas(8) unsigned char io[64];
       for(unsigned j=0;j<64;++j)io[j]=static_cast<unsigned char>(j*17+n*13+cpu*19);
+#ifdef ARITHMETIC_CONTROL
+      if((n&15)<3) {
+        uint64_t full=(n&15)==0 ? 0 : (n&15)==1 ? 0x7fffffffffffffffULL : ~0ULL;
+        uint64_t before=(n&15)==0 ? 1 : full;
+        uint32_t word=(n&15)==0 ? 0xfffffffeU : (n&15)==1 ? 0x80000000U : ~0U;
+        memcpy(io,&before,8);memcpy(io+12,&word,4);memcpy(io+16,&full,8);
+      }
+#endif
       unsigned answer=0;
 #ifdef NATIVE_ORACLE
       answer=store_test(io);
@@ -98,6 +106,13 @@ int main(int argc,char **argv) {
       memcpy(expected+10,&half,2);
       uint32_t word;memcpy(&word,io+12,4);
       unsigned expectedAnswer=expected[8]+half+word;
+#elif defined(ARITHMETIC_CONTROL)
+      uint64_t before,full;uint32_t word;
+      memcpy(&before,io,8);memcpy(&full,io+16,8);memcpy(&word,io+12,4);
+      uint64_t amount=before^full;
+      word+=static_cast<uint32_t>(amount)+1;full+=amount+1;
+      memcpy(expected+12,&word,4);memcpy(expected+16,&full,8);
+      unsigned expectedAnswer=word^((word==0)|(unsigned(int64_t(full)<0)<<1));
 #elif defined(REGISTER_STORE_CONTROL)
       uint64_t full;memcpy(&full,io,8);full^=0x55;
       expected[8]=static_cast<unsigned char>(full);

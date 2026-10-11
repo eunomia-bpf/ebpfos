@@ -15,7 +15,7 @@ unsigned long this_cpu_off __attribute__((section(".data..percpu")));
 #endif
 
 __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
-#if defined(REGISTER_STORE_CONTROL) || defined(LOCKED_BITS_CONTROL)
+#if defined(REGISTER_STORE_CONTROL) || defined(LOCKED_BITS_CONTROL) || defined(ARITHMETIC_CONTROL)
   // The diagnostic interface accepts NULL; the source performs its check.
   if (!io) return 0;
 #endif
@@ -42,7 +42,18 @@ __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
   selected->word=io->input.word;
   selected->full=io->input.full;
   selected->after=io->input.after;
-#ifdef REGISTER_STORE_CONTROL
+#ifdef ARITHMETIC_CONTROL
+  unsigned char zero,sign;
+  unsigned long amount=io->input.before ^ io->input.full;
+  asm volatile("addl %1,%%gs:%0":"=m"(ebpfos_percpu_store_sample.word):"re"((unsigned)amount),"m"(ebpfos_percpu_store_sample.word));
+  asm volatile("subl $-1,%%gs:%0":"=m"(ebpfos_percpu_store_sample.word):"m"(ebpfos_percpu_store_sample.word));
+  asm volatile("incl %%gs:%0":"=m"(ebpfos_percpu_store_sample.word):"m"(ebpfos_percpu_store_sample.word));
+  asm volatile("decl %%gs:%0":"=m"(ebpfos_percpu_store_sample.word),"=@ccz"(zero):"m"(ebpfos_percpu_store_sample.word));
+  asm volatile("addq %1,%%gs:%0":"=m"(ebpfos_percpu_store_sample.full):"re"(amount),"m"(ebpfos_percpu_store_sample.full));
+  asm volatile("subq $-1,%%gs:%0":"=m"(ebpfos_percpu_store_sample.full):"m"(ebpfos_percpu_store_sample.full));
+  asm volatile("incq %%gs:%0":"=m"(ebpfos_percpu_store_sample.full):"m"(ebpfos_percpu_store_sample.full));
+  asm volatile("decq %%gs:%0":"=m"(ebpfos_percpu_store_sample.full),"=@ccs"(sign):"m"(ebpfos_percpu_store_sample.full));
+#elif defined(REGISTER_STORE_CONTROL)
   unsigned long value=io->input.before ^ 0x55;
   asm volatile("movb %1,%%gs:%0":"=m"(ebpfos_percpu_store_sample.byte):"q"((unsigned char)value));
   asm volatile("movw %1,%%gs:%0":"=m"(ebpfos_percpu_store_sample.half):"r"((unsigned short)value));
@@ -62,6 +73,10 @@ __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
   io->output.word=observe->word;
   io->output.full=observe->full;
   io->output.after=observe->after;
+#ifdef ARITHMETIC_CONTROL
+  return io->output.word ^ (zero | (unsigned)sign<<1);
+#else
   return io->output.byte + io->output.half + io->output.word;
+#endif
 #endif
 }

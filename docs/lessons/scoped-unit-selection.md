@@ -38,3 +38,17 @@ correctly cannot repair extraction at the wrong prototype stage.
 ## Related lessons
 
 [Per-function units](per-function-compilation.md), [prepared inventory identity](px2-prepared-inventory.md), [duplicate image batches](duplicate-image-batches.md), [shared disk pressure](disk-pressure.md).
+
+## Original/prepared inventory recurrence, 2026-10-11
+
+The [GS arithmetic control/CSVs](../../experiments/u-imports/percpu-arithmetic-20261011.md)
+used WK prepared IDs 4686/4687 against the original canonical module. They
+selected `account_process_tick`/`account_idle_ticks`, not the requested
+accounting globals. Selection remained scoped to two bodies; it did not
+start a full batch. Corrected `--select-function` extraction finds original
+IDs 4679/4680 for `account_user_time`/`account_guest_time`; both then compile
+and independently admit in KVM. The mistaken and corrected manifests/logs
+remain in `results/u-percpu-arithmetic-20261011/`. Inventory IDs identify a
+particular prepared module, while names permit the intended cross-stage
+join. Selected preparation is diagnostic; WK still owns containing-image
+facts and its all-writer analysis.

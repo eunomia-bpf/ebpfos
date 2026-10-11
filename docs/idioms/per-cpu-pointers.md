@@ -22,8 +22,11 @@ identical field store prove one native GS write. Register-store proofs retain
 the actual input type in r6 across selection; the compiler declares this
 scratch register clobbered. Register MOVs provide scratch/return bookkeeping.
 Exact field footprints feed the ordinary write table.
-RMW/cmpxchg, scalar writes, remote and allocated-object typing still need
-sound producers preserving the original operation. No split GS store/RMW,
+GS INC/DEC/ADD/SUB use 32/64-bit single-instruction KOperations with ZF/SF
+results and the same field checks. Source boolean/select indices keep their
+exact alternatives at the effect point. RMW write footprints carry no
+stored-value or non-null fact. Other RMW/cmpxchg, scalar writes, remote and
+allocated-object typing still need sound producers. No split GS store/RMW,
 inserted NULL check, instance array or read-side promotion is adopted.
 Selection is never cached across a source re-selection: retained pointers
 keep their original CPU identity after migration. Switching preserves the
@@ -42,3 +45,7 @@ untouched canonical `rcu_momentary_eqs` emits, WK credit pending.
 [Register-store KVM/CSVs](../../experiments/u-imports/percpu-register-stores-20261011.md):
 6 admits / 12 refusals; 1,024 native record matches; untouched `cr4_init` emits,
 WK credit pending. Annotation count remains **0**.
+
+[Arithmetic KVM/CSVs](../../experiments/u-imports/percpu-arithmetic-20261011.md):
+24 valid forms / 10 refusals; 1,024 separate-native records; two canonical
+accounting globals admit. Annotation count **0**; WK gain pending.
