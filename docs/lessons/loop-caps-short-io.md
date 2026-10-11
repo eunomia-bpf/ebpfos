@@ -189,3 +189,19 @@ paths repairs the rule. The remaining latch-select shape stays unsupported.
 Paired loads recover the original and both real helpers; 2,048 separate-native
 records retain ordered bit contributions and source exits. WK acceptance is
 pending; the original core-count body is load-only.
+
+## A hash count did not bound its bucket walk, 2026-10-11
+
+The [ftrace lookup cut](../../experiments/proto/ftrace-lookup-verified-steps/analysis.md)
+retains the actual `ftrace_lookup_ip` body: `count` and the modified flag
+decide emptiness, then traversal follows volatile next pointers until a match
+or NULL. Four private count-one cases still need 17-/2,048-entry miss/tail
+walks. Both returning forms preserve their complete source answers and read
+traces; all 736 separate-native/JIT comparisons match with a 96-byte record.
+Primitive/group verify independently under unchanged stock limits. A
+count-sized cap would miss the tail matches and truncate read traces; no capped
+variant is executed and these inconsistent private counts prove no live Linux producer
+protocol. Raw `results/proto-ftrace-lookup-verified-steps-20261011-01/` and
+adjacent CSVs retain that scope. A summary count cannot supply a loop bound
+without its actual source invariant; typed RCU lifetime and legal compiled
+re-entry remain open.

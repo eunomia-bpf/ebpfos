@@ -239,8 +239,18 @@ record. Native original execution covers 100 stable cases; 60 retry histories
 stage writes at actual source reads. Earlier record-load instrumentation and
 hidden-visibility checks remain recorded. Primitive and sixteen-call group
 verify independently at 693/756 processed instructions. Typed source memory,
-SMP publication and compiled re-entry remain open. Next unmeasured ranked blocker:
-`ftrace_lookup_ip` (12,272 overlapping compiled callers in the priority table).
+SMP publication and compiled re-entry remain open.
+The [ftrace hash lookup steps](../experiments/proto/ftrace-lookup-verified-steps/README.md)
+cut the real linked-bucket walk: 736 separate-native/JIT comparisons retain
+returned entry identity and all 66,018 source reads, with unchanged inputs
+and a 96-byte record. Primitive and sixteen-call group verify independently
+at 235/304 processed instructions. The count field controls emptiness and
+does not cap traversal; four private low-count cases complete full walks.
+Typed source pointers, RCU lifetime and compiled re-entry remain open.
+Next ranked compiler question: returning steps for `__radix_tree_lookup`
+(12,269 overlapping compiled callers); its prior
+[height/retry study](../experiments/proto/radix-retry-ranking/README.md)
+has no generic continuation or BPF execution, so that question is still open.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed
