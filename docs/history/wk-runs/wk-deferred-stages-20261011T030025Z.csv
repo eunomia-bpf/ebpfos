@@ -251,3 +251,10 @@ control,new_compiler_calls,0,calls,result.json.gz
 control,new_KVM_calls,0,calls,result.json.gz
 control,host_tests_passed,145,tests,host-tests.log.gz
 control,all_original_objects_units_and_logs_identical,True,boolean,result.json.gz
+retirement,scope,published diagnostic scratch and duplicate generated objects/units only; active batch and canonical assets untouched,value,retirement.json.gz
+retirement,publication_commit,4624d21ba,value,retirement.json.gz
+retirement,observed_unix,1791687837.7471108,value,retirement.json.gz
+retirement,scratch_files,4314,files,retirement.json.gz
+retirement,scratch_bytes,1580414352,bytes,retirement.json.gz
+retirement,duplicate_raw_files,1280,files,retirement.json.gz
+retirement,duplicate_raw_bytes,209403544,bytes,retirement.json.gz
