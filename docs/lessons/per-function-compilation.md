@@ -63,6 +63,19 @@ Inference: duplicated closure extraction coupled local failure diagnosis to shar
 
 The [early paired report](https://github.com/eunomia-bpf/ebpfos/blob/7e13a4cc/experiments/f-per-function/README.md) identifies unresolved imports as the main pre-verifier stops. Inference: an earlier pipeline failure censored the objects needed to test the proposed size explanation. Comparing emitted lengths without reached verifier outcomes could assign a cause the experiment never exercised.
 
+The [matching-L1 callee regression tail/CSV](../history/wk-runs/wk-20261011T175901Z-regression-callee-tail.md)
+first assumes every linked global's instructions equal its standalone emission.
+Its retained host assertion stops before KVM: linked `regsafe` is 5,840 bytes
+versus 5,968 standalone, and `range_within` is 1,080 versus 232. Nine other
+source-body appearances match exactly. The corrected observer preserves both
+actual variants and the real lowering logs, then attributes two caller
+admissions and the later `check_ids` rejection to the loaded globals. Both
+loads fail and neither selected closure completes. Raw
+`results/wk-20261011T175901Z/regression-callee-tail/` keeps the failure
+reproducer and four complete old/new receipts; a loaded-variant success does
+not supply admission for another ELF, and the full-ELF cache key retains
+every real callee and generated helper.
+
 ## Options and trade-offs
 
 Whole-closure compilation naturally includes real callees and enables inlining, but repeats shared work and masks local gradients. Per-function units support caching and generic cluster repair, at the cost of prototype/linking work and explicit closure accounting. BTF globals can verify independently; static helpers still depend on caller context. Grouping and later inlining preserve hot-call performance without asserting that every standalone admission is complete.

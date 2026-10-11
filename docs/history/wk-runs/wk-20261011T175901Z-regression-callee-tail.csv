@@ -1,0 +1,150 @@
+scope,metric,value,raw_source
+selected callee regression tail,pending_population,3,regression-callee-tail/result.json.gz
+selected callee regression tail,selected_compiled,2,regression-callee-tail/result.json.gz
+selected callee regression tail,selected_own_body_admitted,2,regression-callee-tail/result.json.gz
+selected callee regression tail,selected_closure_complete,0,regression-callee-tail/result.json.gz
+selected callee regression tail,gained,[],regression-callee-tail/result.json.gz
+selected callee regression tail,lost,[],regression-callee-tail/result.json.gz
+selected callee regression tail,all_source_bodies_compiled,7,regression-callee-tail/result.json.gz
+selected callee regression tail,all_named_source_bodies_admitted,2,regression-callee-tail/result.json.gz
+selected callee regression tail,selected_closed_names,[],regression-callee-tail/result.json.gz
+selected callee regression tail,all_source_closed_names,[],regression-callee-tail/result.json.gz
+selected callee regression tail,compiler_calls,0,regression-callee-tail/result.json.gz
+selected callee regression tail,preparation_calls,0,regression-callee-tail/result.json.gz
+selected callee regression tail,fresh_kvm_loads,2,regression-callee-tail/result.json.gz
+selected callee regression tail,reused_verdicts,0,regression-callee-tail/result.json.gz
+selected callee regression tail,machine_receipts_migrated,2,regression-callee-tail/result.json.gz
+selected callee regression tail,load_phase_seconds,8.914521743543446,regression-callee-tail/result.json.gz
+selected callee regression tail,control_seconds,17.97356200311333,regression-callee-tail/result.json.gz
+selected callee regression tail,image,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1,regression-callee-tail/result.json.gz
+selected callee regression tail,btf,f1a04c50800327f51d1561e35b6e0b0c2bf3bda99b15324f5c9020d8d17e3491,regression-callee-tail/result.json.gz
+selected callee regression tail,loader,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea,regression-callee-tail/result.json.gz
+selected callee regression tail,entries_executed,False,regression-callee-tail/result.json.gz
+selected callee regression tail,whole_parent_rows_changed,False,regression-callee-tail/result.json.gz
+pre-verdict selection,regsafe,ready complete source graph,regression-callee-tail/selection.json.gz
+pre-verdict selection,regs_exact,ready complete source graph,regression-callee-tail/selection.json.gz
+pre-verdict selection,inat_get_avx_attribute,not prepared,regression-callee-tail/selection.json.gz
+normalized cause only,codegen: unimplemented opcode,0,regression-callee-tail/result.json.gz
+normalized cause only,dependency not compiled,0,regression-callee-tail/result.json.gz
+normalized cause only,inline assembly,0,regression-callee-tail/result.json.gz
+named source check_ids,compiled,True,regression-callee-tail/per-function.jsonl.gz
+named source check_ids,admitted,False,regression-callee-tail/per-function.jsonl.gz
+named source check_ids,own_body_verdict,rejected,regression-callee-tail/per-function.jsonl.gz
+named source check_ids,verification,verifier_failure,regression-callee-tail/per-function.jsonl.gz
+named source closure,check_ids,False,regression-callee-tail/result.json.gz
+named source regsafe,compiled,True,regression-callee-tail/per-function.jsonl.gz
+named source regsafe,admitted,True,regression-callee-tail/per-function.jsonl.gz
+named source regsafe,own_body_verdict,admitted,regression-callee-tail/per-function.jsonl.gz
+named source regsafe,verification,admitted,regression-callee-tail/per-function.jsonl.gz
+named source closure,regsafe,False,regression-callee-tail/result.json.gz
+named source regs_exact,compiled,True,regression-callee-tail/per-function.jsonl.gz
+named source regs_exact,admitted,True,regression-callee-tail/per-function.jsonl.gz
+named source regs_exact,own_body_verdict,admitted,regression-callee-tail/per-function.jsonl.gz
+named source regs_exact,verification,admitted,regression-callee-tail/per-function.jsonl.gz
+named source closure,regs_exact,False,regression-callee-tail/result.json.gz
+named source check_scalar_ids,compiled,True,regression-callee-tail/per-function.jsonl.gz
+named source check_scalar_ids,admitted,False,regression-callee-tail/per-function.jsonl.gz
+named source check_scalar_ids,own_body_verdict,not_checked,regression-callee-tail/per-function.jsonl.gz
+named source check_scalar_ids,verification,,regression-callee-tail/per-function.jsonl.gz
+named source closure,check_scalar_ids,False,regression-callee-tail/result.json.gz
+named source range_within,compiled,True,regression-callee-tail/per-function.jsonl.gz
+named source range_within,admitted,False,regression-callee-tail/per-function.jsonl.gz
+named source range_within,own_body_verdict,not_checked,regression-callee-tail/per-function.jsonl.gz
+named source range_within,verification,,regression-callee-tail/per-function.jsonl.gz
+named source closure,range_within,False,regression-callee-tail/result.json.gz
+named source memcmp,compiled,True,regression-callee-tail/per-function.jsonl.gz
+named source memcmp,admitted,False,regression-callee-tail/per-function.jsonl.gz
+named source memcmp,own_body_verdict,not_checked,regression-callee-tail/per-function.jsonl.gz
+named source memcmp,verification,,regression-callee-tail/per-function.jsonl.gz
+named source closure,memcmp,False,regression-callee-tail/result.json.gz
+named source bcmp,compiled,True,regression-callee-tail/per-function.jsonl.gz
+named source bcmp,admitted,False,regression-callee-tail/per-function.jsonl.gz
+named source bcmp,own_body_verdict,not_checked,regression-callee-tail/per-function.jsonl.gz
+named source bcmp,verification,,regression-callee-tail/per-function.jsonl.gz
+named source closure,bcmp,False,regression-callee-tail/result.json.gz
+load 9514 named func#1,regsafe,admitted,regression-callee-tail/per-function.jsonl.gz
+load 9514 named func#2,regs_exact,admitted,regression-callee-tail/per-function.jsonl.gz
+load 9514 named func#3,__ebpfos_read_64_a1,admitted,regression-callee-tail/per-function.jsonl.gz
+load 9514 named func#4,__ebpfos_read_32_a8,admitted,regression-callee-tail/per-function.jsonl.gz
+load 9514 named func#5,check_ids,rejected,regression-callee-tail/per-function.jsonl.gz
+load 9515 named func#1,regs_exact,admitted,regression-callee-tail/per-function.jsonl.gz
+load 9515 named func#2,__ebpfos_read_64_a1,admitted,regression-callee-tail/per-function.jsonl.gz
+load 9515 named func#3,__ebpfos_read_32_a8,admitted,regression-callee-tail/per-function.jsonl.gz
+load 9515 named func#4,check_ids,rejected,regression-callee-tail/per-function.jsonl.gz
+real body bcmp in regsafe,instruction_bytes,56,regression-callee-tail/body-inputs.json.gz
+real body bcmp in regsafe,independently_compiled_instruction_bytes,56,regression-callee-tail/body-inputs.json.gz
+real body bcmp in regsafe,independent_body_bytes_identical,True,regression-callee-tail/body-inputs.json.gz
+real body bcmp in regsafe,ELF_global_binding,1,regression-callee-tail/body-inputs.json.gz
+real body check_ids in regsafe,instruction_bytes,368,regression-callee-tail/body-inputs.json.gz
+real body check_ids in regsafe,independently_compiled_instruction_bytes,368,regression-callee-tail/body-inputs.json.gz
+real body check_ids in regsafe,independent_body_bytes_identical,True,regression-callee-tail/body-inputs.json.gz
+real body check_ids in regsafe,ELF_global_binding,1,regression-callee-tail/body-inputs.json.gz
+real body check_scalar_ids in regsafe,instruction_bytes,208,regression-callee-tail/body-inputs.json.gz
+real body check_scalar_ids in regsafe,independently_compiled_instruction_bytes,208,regression-callee-tail/body-inputs.json.gz
+real body check_scalar_ids in regsafe,independent_body_bytes_identical,True,regression-callee-tail/body-inputs.json.gz
+real body check_scalar_ids in regsafe,ELF_global_binding,1,regression-callee-tail/body-inputs.json.gz
+real body memcmp in regsafe,instruction_bytes,408,regression-callee-tail/body-inputs.json.gz
+real body memcmp in regsafe,independently_compiled_instruction_bytes,408,regression-callee-tail/body-inputs.json.gz
+real body memcmp in regsafe,independent_body_bytes_identical,True,regression-callee-tail/body-inputs.json.gz
+real body memcmp in regsafe,ELF_global_binding,1,regression-callee-tail/body-inputs.json.gz
+real body range_within in regsafe,instruction_bytes,1080,regression-callee-tail/body-inputs.json.gz
+real body range_within in regsafe,independently_compiled_instruction_bytes,232,regression-callee-tail/body-inputs.json.gz
+real body range_within in regsafe,independent_body_bytes_identical,False,regression-callee-tail/body-inputs.json.gz
+real body range_within in regsafe,ELF_global_binding,1,regression-callee-tail/body-inputs.json.gz
+real body regs_exact in regsafe,instruction_bytes,1872,regression-callee-tail/body-inputs.json.gz
+real body regs_exact in regsafe,independently_compiled_instruction_bytes,1872,regression-callee-tail/body-inputs.json.gz
+real body regs_exact in regsafe,independent_body_bytes_identical,True,regression-callee-tail/body-inputs.json.gz
+real body regs_exact in regsafe,ELF_global_binding,1,regression-callee-tail/body-inputs.json.gz
+real body regsafe in regsafe,instruction_bytes,5840,regression-callee-tail/body-inputs.json.gz
+real body regsafe in regsafe,independently_compiled_instruction_bytes,5968,regression-callee-tail/body-inputs.json.gz
+real body regsafe in regsafe,independent_body_bytes_identical,False,regression-callee-tail/body-inputs.json.gz
+real body regsafe in regsafe,ELF_global_binding,1,regression-callee-tail/body-inputs.json.gz
+real body bcmp in regs_exact,instruction_bytes,56,regression-callee-tail/body-inputs.json.gz
+real body bcmp in regs_exact,independently_compiled_instruction_bytes,56,regression-callee-tail/body-inputs.json.gz
+real body bcmp in regs_exact,independent_body_bytes_identical,True,regression-callee-tail/body-inputs.json.gz
+real body bcmp in regs_exact,ELF_global_binding,1,regression-callee-tail/body-inputs.json.gz
+real body check_ids in regs_exact,instruction_bytes,368,regression-callee-tail/body-inputs.json.gz
+real body check_ids in regs_exact,independently_compiled_instruction_bytes,368,regression-callee-tail/body-inputs.json.gz
+real body check_ids in regs_exact,independent_body_bytes_identical,True,regression-callee-tail/body-inputs.json.gz
+real body check_ids in regs_exact,ELF_global_binding,1,regression-callee-tail/body-inputs.json.gz
+real body memcmp in regs_exact,instruction_bytes,408,regression-callee-tail/body-inputs.json.gz
+real body memcmp in regs_exact,independently_compiled_instruction_bytes,408,regression-callee-tail/body-inputs.json.gz
+real body memcmp in regs_exact,independent_body_bytes_identical,True,regression-callee-tail/body-inputs.json.gz
+real body memcmp in regs_exact,ELF_global_binding,1,regression-callee-tail/body-inputs.json.gz
+real body regs_exact in regs_exact,instruction_bytes,1872,regression-callee-tail/body-inputs.json.gz
+real body regs_exact in regs_exact,independently_compiled_instruction_bytes,1872,regression-callee-tail/body-inputs.json.gz
+real body regs_exact in regs_exact,independent_body_bytes_identical,True,regression-callee-tail/body-inputs.json.gz
+real body regs_exact in regs_exact,ELF_global_binding,1,regression-callee-tail/body-inputs.json.gz
+actual receipt regsafe,object_sha256,6625ec8c337dab3135a9560f92e16d0072e559533cbc7339bbd827b01baca14d,regression-callee-tail/result.json.gz
+actual receipt regsafe,active_batch_key,ee458eed4f3d65cc72a7e69e4429a0cbfda95409bdba628f9db3d82d5c7ddff4,regression-callee-tail/result.json.gz
+actual receipt regsafe,machine_key,99d9c2d84ed71522cb6f7af8f262e8ff7d1ecf2ffbf3fb2c5a2195913d2d67b6,regression-callee-tail/result.json.gz
+actual receipt regs_exact,object_sha256,1d1473f0cedc330aab44ae6c2fb39372e4d0227a64b58f334b6e40389410861b,regression-callee-tail/result.json.gz
+actual receipt regs_exact,active_batch_key,9df1af4ccd089c64a1a7fd3732e2cce53f27860ba99c1b508a7dc8e7ccde8f5d,regression-callee-tail/result.json.gz
+actual receipt regs_exact,machine_key,1e0dfca34b3401966e75f7c75bcf43da47541d26bacdb0b4811946972e74f387,regression-callee-tail/result.json.gz
+actual guest protocol,verifier_log_level,2,regression-callee-tail/result.json.gz
+actual guest protocol,section_layout,ordinary BPF sections,regression-callee-tail/result.json.gz
+actual guest protocol,guest_sysfs,mounted before loading,regression-callee-tail/result.json.gz
+actual guest protocol,field_authority_sha256,62687c96e5262fd187c901ed0ef41bd755445d08bd37d47622625bfd6baff63b,regression-callee-tail/result.json.gz
+actual guest protocol,guest_cpus,4,regression-callee-tail/result.json.gz
+actual guest protocol,guest_memory_mb,4096,regression-callee-tail/result.json.gz
+independent readback,seconds,1.8553690612316132,regression-callee-tail/audit.json.gz
+independent readback,complete_triplets,2,regression-callee-tail/audit.json.gz
+independent readback,named_checks,9,regression-callee-tail/audit.json.gz
+independent readback,named_admission_records,7,regression-callee-tail/audit.json.gz
+independent readback,named_rejection_records,2,regression-callee-tail/audit.json.gz
+independent readback,source_body_appearances,11,regression-callee-tail/audit.json.gz
+independent readback,source_body_bytes_matching,9,regression-callee-tail/audit.json.gz
+independent readback,matching_cache_receipts,4,regression-callee-tail/audit.json.gz
+source graph verdict partition,admitted,2,regression-callee-tail/audit.json.gz
+source graph verdict partition,not_checked,4,regression-callee-tail/audit.json.gz
+source graph verdict partition,rejected,1,regression-callee-tail/audit.json.gz
+named source rejection cause,memory_bounds: access beyond BTF type bounds,1,regression-callee-tail/audit.json.gz
+rejected compiled callee blocking selected roots,check_ids,2,regression-callee-tail/audit.json.gz
+actual whole load regsafe,rc,-13,regression-callee-tail/audit.json.gz
+actual whole load regsafe,errno,13,regression-callee-tail/audit.json.gz
+actual whole load regsafe,named_checks,5,regression-callee-tail/audit.json.gz
+actual whole load regsafe,load_instructions,1249,regression-callee-tail/audit.json.gz
+actual whole load regs_exact,rc,-13,regression-callee-tail/audit.json.gz
+actual whole load regs_exact,errno,13,regression-callee-tail/audit.json.gz
+actual whole load regs_exact,named_checks,4,regression-callee-tail/audit.json.gz
+actual whole load regs_exact,load_instructions,319,regression-callee-tail/audit.json.gz
