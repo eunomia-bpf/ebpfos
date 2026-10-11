@@ -44,3 +44,41 @@ post-publication control cleanup,original_compressed_table_retained,True,observa
 post-publication control cleanup,original_logs_retained,True,observation,retirement.json.gz
 post-publication control cleanup,parent_build_untouched,True,observation,retirement.json.gz
 post-publication control cleanup,canonical_assets_copied,0,observation,retirement.json.gz
+prepared inventory host restore,inventory_rows,21360,observations,control-result-prepared.json.gz
+prepared inventory host restore,original_denominator,20965,observations,control-result-prepared.json.gz
+prepared inventory host restore,auxiliary_inventory,395,observations,control-result-prepared.json.gz
+prepared inventory host restore,import_seconds,0.3909199805930257,seconds,control-result-prepared.json.gz
+prepared inventory host restore,new_source_reader_calls,0,observations,control-result-prepared.json.gz
+prepared inventory host restore,new_compiler_calls,0,observations,control-result-prepared.json.gz
+prepared inventory host restore,new_KVM_calls,0,observations,control-result-prepared.json.gz
+prepared warm arm 0,alternate_reader_path,False,observation,control-result-prepared.json.gz
+prepared warm arm 0,arm,0,observation,control-result-prepared.json.gz
+prepared warm arm 0,elapsed_seconds,0.1371688572689891,seconds,control-result-prepared.json.gz
+prepared warm arm 0,original_gzip_log_exact,True,observation,control-result-prepared.json.gz
+prepared warm arm 0,rows,21360,observation,control-result-prepared.json.gz
+prepared warm arm 0,table_bytes,31848928,observation,control-result-prepared.json.gz
+prepared warm arm 0,table_sha256,34cc222b0a573c8066ffd3facbac4d0d6c7a8d5ee6be853452783d64b47fb1de,observation,control-result-prepared.json.gz
+prepared warm arm 1,alternate_reader_path,True,observation,control-result-prepared.json.gz
+prepared warm arm 1,arm,1,observation,control-result-prepared.json.gz
+prepared warm arm 1,elapsed_seconds,0.1406850479543209,seconds,control-result-prepared.json.gz
+prepared warm arm 1,original_gzip_log_exact,True,observation,control-result-prepared.json.gz
+prepared warm arm 1,rows,21360,observation,control-result-prepared.json.gz
+prepared warm arm 1,table_bytes,31848928,observation,control-result-prepared.json.gz
+prepared warm arm 1,table_sha256,34cc222b0a573c8066ffd3facbac4d0d6c7a8d5ee6be853452783d64b47fb1de,observation,control-result-prepared.json.gz
+prepared warm arm 2,alternate_reader_path,False,observation,control-result-prepared.json.gz
+prepared warm arm 2,arm,2,observation,control-result-prepared.json.gz
+prepared warm arm 2,elapsed_seconds,0.1159177664667368,seconds,control-result-prepared.json.gz
+prepared warm arm 2,original_gzip_log_exact,True,observation,control-result-prepared.json.gz
+prepared warm arm 2,rows,21360,observation,control-result-prepared.json.gz
+prepared warm arm 2,table_bytes,31848928,observation,control-result-prepared.json.gz
+prepared warm arm 2,table_sha256,34cc222b0a573c8066ffd3facbac4d0d6c7a8d5ee6be853452783d64b47fb1de,observation,control-result-prepared.json.gz
+prepared warm arm 3,alternate_reader_path,True,observation,control-result-prepared.json.gz
+prepared warm arm 3,arm,3,observation,control-result-prepared.json.gz
+prepared warm arm 3,elapsed_seconds,0.13168134447187185,seconds,control-result-prepared.json.gz
+prepared warm arm 3,original_gzip_log_exact,True,observation,control-result-prepared.json.gz
+prepared warm arm 3,rows,21360,observation,control-result-prepared.json.gz
+prepared warm arm 3,table_bytes,31848928,observation,control-result-prepared.json.gz
+prepared warm arm 3,table_sha256,34cc222b0a573c8066ffd3facbac4d0d6c7a8d5ee6be853452783d64b47fb1de,observation,control-result-prepared.json.gz
+prepared actual cache operations,image/prepared-inventory_reused,4,operations,control-result-prepared.json.gz
+prepared actual recipe,input,7847e33a4af4f136cadcdd044b706de1dde69a8288bcd3d066d0ba5d870da13c,sha256,control-result-prepared.json.gz
+prepared actual recipe,reader,884e5a75856985ead9403933531f440fb0cbb0037fb166811a10f3005e6fd7cd,sha256,control-result-prepared.json.gz
