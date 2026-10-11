@@ -211,7 +211,57 @@ define i64 @tail_caller(ptr %a, ptr %b, ptr %c, ptr %d, ptr %e, i64 %seed, i1 %a
             assert len(re.findall(r'^define[^\n]*@__ebpfos_constant_args_constant_step',
                                   lowered, re.MULTILINE)) == 3
             constant_cases[label] = dict(bound_bodies=3, invalid_address_not_bound=True)
+    # Five pointer registers need no scalar packet when every scalar input
+    # is fixed at the call. Keep two distinct values, narrow extension attrs,
+    # a NULL-only six-pointer case, and an unfixed scalar tail separate.
+    memory_fixture = fixture.with_name('memory_call_arguments.c')
+    memory_source = memory_fixture.read_text()
+    five_register_cases = {}
+    for variant in ('fixed', 'narrow', 'scalar-remains', 'missing-debug', 'null-six'):
+        source = args.out / ('five-register-' + variant + '.c')
+        text = memory_source
+        if variant == 'narrow':
+            text = text.replace('word seed,word flags) {',
+                                'short seed,unsigned char flags) {', 1)
+            text = text.replace('last,257,7);', 'last,-257,7);')
+        if variant == 'scalar-remains':
+            text = text.replace('last,seed,flags);', 'last,seed,7);')
+        if variant == 'null-six':
+            text = text.replace('word seed,word flags) {',
+                'volatile word *optional) {\n  word seed=*a,flags=7;\n'
+                '  if(optional)*optional ^= *b;', 1)
+            text = text.replace('last,seed,flags);', 'last,0);')
+        source.write_text(text)
+        bitcode = source.with_suffix('.bc')
+        macro = [] if variant in ('scalar-remains', 'null-six') else ['-DCONSTANT_FIVE_REGISTER_CONTROL']
+        run('five-register-' + variant + '-source', ['clang-18', '-O2',
+            '-g0' if variant == 'missing-debug' else '-g', *macro,
+            '-emit-llvm', '-c', source, '-o', bitcode])
+        prepared = args.out / ('five-register-' + variant + '-prepared')
+        run('five-register-' + variant + '-prepare', [args.units.resolve(),
+            '--prepare', '--input', bitcode, '--out', prepared])
+        run('five-register-' + variant + '-verify', ['opt-18', '-passes=verify',
+            prepared / 'linked.bc', '-disable-output'])
+        text = run('five-register-' + variant + '-ir', ['llvm-dis-18',
+            prepared / 'linked.bc', '-o', '-'])
+        bodies = re.findall(r'(?ms)^define[^\n]*@(__ebpfos_(?:constant|null)_args_memory_apply[^ (]*)[^\n]*\n(.*?)^}', text)
+        expected = 2 if variant in ('fixed', 'narrow') else 1 if variant == 'null-six' else 0
+        assert len(bodies) == expected, (variant, bodies)
+        for name, body in bodies:
+            prototype = next(line for line in text.splitlines()
+                if line.startswith('define') and '@' + name + '(' in line)
+            assert prototype.count('ptr ') == 5 and prototype.count(',') == 4, prototype
+            assert 'store volatile i64' in body and 'load volatile i64' in body
+        assert re.search(r'^define[^\n]*@memory_apply\(', text, re.MULTILINE)
+        if variant == 'fixed':
+            again = args.out / 'five-register-repeat-prepared'
+            run('five-register-repeat', [args.units.resolve(), '--prepare',
+                '--input', prepared / 'linked.bc', '--out', again])
+            repeated = run('five-register-repeat-ir', ['llvm-dis-18', again / 'linked.bc', '-o', '-'])
+            assert text.splitlines()[1:] == repeated.splitlines()[1:]
+        five_register_cases[variant] = dict(bound_bodies=expected)
     summary = dict(cases=summaries, constant_cases=constant_cases,
+                   five_register_cases=five_register_cases,
                    distinct_global_and_interior_addresses_preserved=True,
                    idempotent=True, original_interface_preserved=True,
                    source_parameter_indices_and_types_preserved=True, extracted_contract_retained=True,

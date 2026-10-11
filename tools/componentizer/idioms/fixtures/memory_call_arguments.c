@@ -19,7 +19,13 @@ __attribute__((noinline)) word memory_apply(volatile word *a,volatile word *b,
 }
 __attribute__((noinline)) word memory_step(word seed,word flags) {
   volatile word *last=&cells[flags&2 ? 2 : 4];
+#ifdef CONSTANT_FIVE_REGISTER_CONTROL
+  if ((seed^flags)&1)
+    return memory_apply(&cells[0],&cells[1],&cells[2],&cells[3],last,257,7);
+  return memory_apply(&cells[0],&cells[1],&cells[2],&cells[3],last,513,3);
+#else
   return memory_apply(&cells[0],&cells[1],&cells[2],&cells[3],last,seed,flags);
+#endif
 }
 __attribute__((noinline)) void memory_observe(struct input *input) {
   for(unsigned i=0;i<5;++i)input->argument[i]=cells[i];

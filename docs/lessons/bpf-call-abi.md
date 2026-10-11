@@ -37,6 +37,16 @@ The [October 5 C++ import-ABI controls](../history/data/lk-cpp-import-abi-202610
 
 The same run's [failed attempts](../history/data/lk-cpp-import-abi-20261005.tar.gz.attempts.csv) preserve a hand-edited declaration with signext in an invalid position before declaration metadata. LLVM reports `expected type` before the intended ABI comparison, so that attempt cannot count as a correct contract rejection. A later actual-Clang fixture also failed for missing native-binding inputs before reaching its intended check. Completed corrected controls remain separate from both preparation failures.
 
+The 2026-10-11 [five-register constant rule](../../experiments/v-verifier/FIVE-REGISTER-CONSTANTS-20261011.md) distinguishes a
+five-input body from four inputs plus a scalar packet. Binding literal
+integer inputs, or a sixth constant pointer, can leave exactly five ordinary
+pointer inputs and no packet. The original source body and interface remain;
+only calls with those actual constants use the partially bound body. In the
+WK frozen recipe, `acpi_ds_eval_buffer_field_operands` stops failing at its
+six-argument call after binding its original `i16` opcode. Linux admission
+credit remains pending WK; this is scoped compilation, not a whole-image
+verdict. Existing dynamic, binding, musttail and source-type exclusions remain.
+
 ## Root cause
 
 The October 10 [assembly checks/CSV](../../experiments/p-asm-files/BATCH.md)

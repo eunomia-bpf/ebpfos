@@ -10,6 +10,15 @@ The 2026-10-10 [a028b3bf varargs control](https://github.com/eunomia-bpf/ebpfos/
 
 The [saved-read call control](../history/data/v-saved-read-calls-20261009.tar.gz.md) is another recurrence: its initial stock load admits the representative globals, but a plain-name query finds no encoded BTF root and completes no comparison. Correcting the query produces the saved final 4,096 matching native/eBPF pairs; the old-type-pass nullable-memory refusal is a separate control. The adjacent source and case extracts preserve those attempts without treating a harness-name failure as a verifier rejection or crediting the whole-image writer comparison with an admission.
 
+The 2026-10-11 [five-register constant control](../../experiments/v-verifier/FIVE-REGISTER-CONSTANTS-20261011.md) again loads with
+independent named global successes but executes zero eBPF cases when the
+runner queries `memory_step` instead of its emitted BTF name. The retained
+`loaded-only-differential/` attempt is a successful load, not a rejection or
+completed comparison. Correcting the query leaves the object and verifier
+rules unchanged. Its earlier nullable-pointer refusal also retained an
+incomplete type/argument pipeline; the successful load uses the existing
+passes, without a new pointer contract.
+
 ## Root cause
 
 The [core integer-return execution and CSV](../../experiments/v-verifier/CORE-TIME-RESULT-20261010.md)

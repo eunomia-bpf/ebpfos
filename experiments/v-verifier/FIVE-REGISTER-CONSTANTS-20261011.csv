@@ -1,0 +1,79 @@
+scope,metric,value,raw_source
+scoped Linux baseline,stage,codegen,compile-comparison.json
+scoped Linux baseline,object_bytes,0,compile-comparison.json
+scoped Linux baseline,diagnostic,"error: kernel-src/drivers/acpi/acpica/dsopcode.c:320:7: in function acpi_ds_eval_buffer_field_operands i32 (ptr, ptr): 0x5edc7e4a51b0: i64 = GlobalAddress<ptr @acpi_ds_init_buffer_field> 0, kernel-src/drivers/acpi/acpica/dsopcode.c:320:7 too many arguments
+
+",compile-comparison.json
+scoped Linux baseline,source unit sha256,fb1f069f95faefdd3e8de9d7ada559a51be52357e01676d33fcc94d66dee6da0,baseline-units/0.bc
+scoped Linux candidate,stage,compiled,compile-comparison.json
+scoped Linux candidate,object_bytes,97832,compile-comparison.json
+scoped Linux candidate,diagnostic,,compile-comparison.json
+scoped Linux candidate,source unit sha256,46c3f1d92367f86b029fc7f650cdb48f7b3c5bef171456db13b126ba75714010,candidate-units/0.bc
+scoped Linux,source root,acpi_ds_eval_buffer_field_operands,members
+scoped Linux,fixed source opcode,i16 zeroext 23315,candidate-prepare.log
+scoped Linux,source definitions extracted,2,members
+WK admission,whole-image delta,pending; no owner batch/load loop,WK next full per-function table
+host-complete,commands,79,host-complete/commands.json
+host-complete,nonzero commands,"[[""wrong-link"", 1]]",host-complete/commands.json
+host-complete,cases,"{""dynamic"": {""specialized"": false}, ""missing-debug"": {""specialized"": false}, ""null"": {""specialized"": true}}",host-complete/summary.json
+host-complete,five register cases,"{""fixed"": {""bound_bodies"": 2}, ""missing-debug"": {""bound_bodies"": 0}, ""narrow"": {""bound_bodies"": 2}, ""null-six"": {""bound_bodies"": 1}, ""scalar-remains"": {""bound_bodies"": 0}}",host-complete/summary.json
+memory-host,commands,48,memory-host/commands.json
+memory-host,nonzero commands,[],memory-host/commands.json
+memory-host,cases,"{""assembly"": {""inlined"": false, ""original_interface_retained"": true}, ""binding"": {""inlined"": false, ""original_interface_retained"": true}, ""escaped"": {""inlined"": false, ""original_interface_retained"": true}, ""four-capabilities"": {""inlined"": false, ""original_interface_retained"": true}, ""large"": {""inlined"": false, ""original_interface_retained"": true}, ""musttail"": {""inlined"": false, ""original_interface_retained"": true}, ""mutual-recursive"": {""inlined"": false, ""original_interface_retained"": true}, ""no-norecurse"": {""inlined"": true, ""original_interface_retained"": true}, ""normal"": {""inlined"": true, ""original_interface_retained"": true}, ""open-leaf"": {""inlined"": true, ""original_interface_retained"": true}, ""optnone"": {""inlined"": false, ""original_interface_retained"": true}, ""preemptable"": {""inlined"": false, ""original_interface_retained"": true}, ""self-recursive"": {""inlined"": false, ""original_interface_retained"": true}, ""weak"": {""inlined"": false, ""original_interface_retained"": true}}",memory-host/summary.json
+final differential,paired_cases,8192,differential/comparison.json
+final differential,differences,0,differential/comparison.json
+final differential,vcpus,4,differential/comparison.json
+final differential,first_argument_range,"[1, 64]",differential/comparison.json
+final differential,input_seed_stride,1,differential/comparison.json
+final differential,verifier_entry,__wk_btf_6d656d6f72795f73746570,differential/comparison.json
+final differential,observed words per case,6,differential/native-kvm.log and differential/bpf-kvm.log
+final differential,distinct returned results,7938,differential/comparison.json
+final differential,independent ordinary exports,3,differential/stock-verifier.log
+final differential,processed instructions,286,differential/stock-verifier.log
+final differential,LLVM,18.1.3 BPF v3,differential/comparison.json and commands.json
+referenced input,linux_scoped_source path,.build/wk-whole-kernel/20261011T052645Z/prepared/linked.bc,input-references.json
+referenced input,linux_type_btf path,/workspaces/repository/.build/wk-typed-store-9aa2fda47/image/vmlinux,input-references.json
+referenced input,linux_type_btf sha256,e2bce75af19bc3c3f5614db6e28880e7da0c72183748aef5f455a2a3537abea3,input-references.json
+referenced input,canonical_type_btf path,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,input-references.json
+referenced input,canonical_type_btf sha256,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,input-references.json
+referenced input,image path,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage,input-references.json
+referenced input,image sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,input-references.json
+referenced input,native_image path,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,input-references.json
+referenced input,native_image sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,input-references.json
+frozen tool,abi.so sha256,ef68b99dc052a90dbbb3c1976e3b7b10153d896426e992d591ebe97fd3ffe1ca,plugins/abi.so
+frozen tool,arg-packets.so sha256,050ba67b6d4ecd8cc0ec1580584027904fa488e2aeda29475037a9a5806e593e,plugins/arg-packets.so
+frozen tool,assembly.so sha256,a80df94b2e6319df704d7582b7cba5bbcca4a42f03b96d49267c959af957c009,plugins/assembly.so
+frozen tool,bounds.so sha256,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6,plugins/bounds.so
+frozen tool,clamp.so sha256,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49,plugins/clamp.so
+frozen tool,cttz.so sha256,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650,plugins/cttz.so
+frozen tool,fences.so sha256,b97e8f36e7e295de1fbac8809c424ff81b1f8a9e11d1413e85e7fa5cc1ae6a23,plugins/fences.so
+frozen tool,identities.so sha256,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3,plugins/identities.so
+frozen tool,induction.so sha256,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f,plugins/induction.so
+frozen tool,kop-bindings.so sha256,d78f03ee5f78d20b46161fe636721551746b9dc28c0593704b9d12d8b5918467,plugins/kop-bindings.so
+frozen tool,linker sha256,35e8539bc005a836dab681b985dccd125737abc75c4dda9782f8981f0dc9b970,plugins/linker
+frozen tool,loop-counts.so sha256,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a,plugins/loop-counts.so
+frozen tool,memory.so sha256,46d19bb752d3a951b7ffad5e0e8b3c65715aedc7c580809f1b06ad9516a6b206,plugins/memory.so
+frozen tool,offsets.so sha256,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c,plugins/offsets.so
+frozen tool,returns.so sha256,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c,plugins/returns.so
+frozen tool,rounded.so sha256,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47,plugins/rounded.so
+frozen tool,roundtrips.so sha256,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c,plugins/roundtrips.so
+frozen tool,scalar-switches.so sha256,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a,plugins/scalar-switches.so
+frozen tool,scaled.so sha256,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39,plugins/scaled.so
+frozen tool,sections.so sha256,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f,plugins/sections.so
+frozen tool,subprograms.so sha256,1b754bab9902749ca1feba7a7ac7ff3ef303e3cf3cda3c5a81fa6190d26195c1,plugins/subprograms.so
+frozen tool,tables.so sha256,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e,plugins/tables.so
+frozen tool,types.so sha256,3ae8bc24803a8872cd7fd722d76b56b24a7d03a52e75a6a9be19b5412e5d4e0b,plugins/types.so
+frozen tool,wide-integers.so sha256,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784,plugins/wide-integers.so
+failed-differential,native CASE records,8192,failed-differential/native-kvm.log
+failed-differential,bpf CASE records,0,failed-differential/bpf-kvm.log
+failed-differential,verdict,rejected R1 is not a scalar; unused exported input,failed-differential/stock-verifier.log and bpf-runner.log
+failed-nullable-differential,native CASE records,8192,failed-nullable-differential/native-kvm.log
+failed-nullable-differential,bpf CASE records,0,failed-nullable-differential/bpf-kvm.log
+failed-nullable-differential,verdict,rejected R1 invalid mem access mem_or_null; incomplete existing type pipeline,failed-nullable-differential/stock-verifier.log and bpf-runner.log
+loaded-only-differential,native CASE records,8192,loaded-only-differential/native-kvm.log
+loaded-only-differential,bpf CASE records,0,loaded-only-differential/bpf-kvm.log
+loaded-only-differential,verdict,load succeeded; plain-name query misses emitted BTF root,loaded-only-differential/stock-verifier.log and bpf-runner.log
+WK supplied feedback,WK selected regression recovery,207,docs/history/wk-runs/wk-early-losses-20261011T0630.md and wk-early-losses-20261011T0634.md
+WK supplied feedback,WK selected regression denominator,214,docs/history/wk-runs/wk-early-losses-20261011T0630.md and wk-early-losses-20261011T0634.md
+WK supplied feedback,WK selected pointer rejections held,6,docs/history/wk-runs/wk-early-losses-20261011T0630.md and wk-early-losses-20261011T0634.md
+WK supplied feedback,WK selected missing-BTF unchecked,1,docs/history/wk-runs/wk-early-losses-20261011T0630.md and wk-early-losses-20261011T0634.md

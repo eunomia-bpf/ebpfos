@@ -23,7 +23,7 @@ inline bool immutableArgumentAddress(llvm::Constant *value) {
   auto *global = dyn_cast_or_null<GlobalVariable>(value);
   return global && global->isConstant() && global->hasInitializer();
 }
-// Bind NULL and immutable global inputs at ordinary direct calls whose pointer registers
+// Bind literal scalar, NULL and immutable global inputs at ordinary direct calls whose registers
 // would otherwise exceed BPF's ABI. Each specialized body is the real source
 // body with those inputs substituted; other calls and the original interface
 // remain. No pointer is converted to bits or recovered from an argument slot.
@@ -46,8 +46,14 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module) {
     std::vector<unsigned> bound;
     std::vector<std::pair<unsigned, Constant *>> constants;
     for (Argument &argument : original->args()) {
-      if (!argument.getType()->isPointerTy()) continue;
       unsigned index = argument.getArgNo();
+      if (argument.getType()->isIntegerTy() &&
+          isa<ConstantInt>(call->getArgOperand(index))) {
+        bound.push_back(index);
+        constants.emplace_back(index, cast<Constant>(call->getArgOperand(index)));
+        continue;
+      }
+      if (!argument.getType()->isPointerTy()) continue;
       auto descriptor = original->getAttributes().getParamAttr(index, "ebpfos.address.value");
       // Existing numeric/ignored/read address slots already fit the ordinary
       // argument record. Specialize only the remaining memory capabilities.
@@ -64,7 +70,13 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module) {
         constants.emplace_back(index, value);
       }
     }
-    if (pointers <= 4 || bound.empty() || pointers - bound.size() > 4) continue;
+    unsigned boundPointers = llvm::count_if(bound, [&](unsigned index) {
+      return original->getArg(index)->getType()->isPointerTy();
+    });
+    // A five-register body needs no scalar packet. Reserve its register only
+    // when remaining inputs still require the existing packet ABI.
+    if (pointers <= 4 || bound.empty() ||
+        (original->arg_size() - bound.size() > 5 && pointers - boundPointers > 4)) continue;
     if (llvm::any_of(instructions(*original), [](Instruction &instruction) {
           auto *site = dyn_cast<CallBase>(&instruction);
           return site && site->isMustTailCall();

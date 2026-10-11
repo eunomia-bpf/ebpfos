@@ -8,6 +8,17 @@ On 2026-10-09 [a03e02b1](https://github.com/eunomia-bpf/ebpfos/commit/a03e02b1) 
 
 The mixed full-run +75 is not this rule’s isolated gain. This lane inspected the records and ran no compiler or KVM experiment.
 
+On 2026-10-11 the [five-register constant control](../../experiments/v-verifier/FIVE-REGISTER-CONSTANTS-20261011.md) repeats the
+physical-slot trap: its first stock KVM load rejects `R1 is not a scalar`
+after `memory_configure`, because LLVM omits the unused `memory_step` input
+move while BTF retains that scalar argument. No BPF case executes. Making
+both exported inputs observable in this generic control preserves the
+required moves; this is a control correction, not a new unused-scalar rule.
+The failed object, source and log remain in
+`results/v-five-register-constants-20261011/failed-differential/` and its
+adjacent artifact directory. The earlier literal-undef repair alone does not
+establish that every optimized unused formal receives a physical argument.
+
 ## Root cause
 
 A literal undefined integer operand survived to a call boundary where stock verification required scalar argument state. Its lack of a source-defined value did not remove the ABI slot.
