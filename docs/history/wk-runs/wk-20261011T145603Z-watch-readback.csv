@@ -1,0 +1,26 @@
+scope,metric,value,raw_source
+live readback,active_pid,4042110,readback.json.gz
+live readback,current_image,750abad6919b553f298197f0fa4ce35362e7ad268b8957472342c1198fd3e89c,readback.json.gz
+live readback,frozen_source_key,38795c7250b9c88f02bac4c50c66b4bad7e8261c52c82ebe5655a2fb0830f832,readback.json.gz
+live readback,live_source_key,c7346b43c07f36ab23ce0746b703701bb358f198cd2f59678cc85babfcd38c37,readback.json.gz
+live readback,source_key_changed,True,readback.json.gz
+live readback,head_before,b5c014905368e68f17a6eaea60bd87e47a963664,readback.json.gz
+live readback,head_after,b5c014905368e68f17a6eaea60bd87e47a963664,readback.json.gz
+live readback,head_unchanged,True,readback.json.gz
+live readback,current_phase,load preparation; whole KVM admission/closure pending,readback.json.gz
+live readback,atomic_worktree_snapshot,False,readback.json.gz
+live readback,live_source_key_scope,current worktree recipes with explicitly selected recorded frozen archive; not active process state,readback.json.gz
+live readback,frozen_library,/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a,readback.json.gz
+live readback,frozen_library_sha256,cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b,readback.json.gz
+live readback,queued_library,/workspaces/repository/.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a,readback.json.gz
+live readback,queued_library_sha256,c7da3eac53bd43ecb1e453c5225dafca958e198b37189ad95c77b58bb6296669,readback.json.gz
+live readback,queued_library_selection,current default matching L1 archive; no override,readback.json.gz
+live readback,queued_live_source_key,13b38e2abe623333de6bf7a14b8214071b616d407fca2d8730c1c65faa89c998,readback.json.gz
+live readback,initial_diagnostic_failure,new default library selector on old active image: FileNotFoundError before compilation/KVM,readback.json.gz
+committed compiler change,U padded scalar union storage,70b12e61db793c98015565ca5016463f3799d466,readback.json.gz
+watcher includes compiler source,tools/componentizer/btf_storage_types.h,True,readback.json.gz
+committed compiler change,SC erased pointer merge source containers,6bfd13725b7d65832bbbea3424db67be43cc0251,readback.json.gz
+watcher includes compiler source,tools/componentizer/static_calls/indirect_calls.h,True,readback.json.gz
+committed compiler change,V finite immutable symbol results,c497a58cfb933e74df88bbf17c5fe4bde226727d,readback.json.gz
+watcher includes compiler source,tools/componentizer/idioms/finite_symbol_results.h,True,readback.json.gz
+queued next image,pin,3fde97bea1f6caa057d169fe10f92594981e3775,readback.json.gz

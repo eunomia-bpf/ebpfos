@@ -17,6 +17,8 @@ records the later control where correct state transfer still retained an old
 imported class. Its synthetic log and 27 host tests supply no active-replay
 policy adoption or completed timing claim.
 
+The 2026-10-11 [WK source/library readback](../history/wk-runs/wk-20261011T145603Z-watch-readback.md) repeats the live-versus-imported-state distinction with a changed recipe. A fresh diagnostic import selected the newly landed matching-L1 libbpf default for the old active image and failed with `FileNotFoundError` before compilation/KVM. The active frozen driver's successful command instead linked the canonical archive; its hash matched the saved prepared context. The corrected diagnostic explicitly selected that recorded archive locally, then removed the override to check the queued image's existing matching archive. Raw original/reproducer sources, failure and corrected readback remain under `results/wk-20261011T145603Z/watch-readback/`, with an adjacent committed CSV. Fresh recipe state is not evidence of the active process's selected library. This repair neither hot-reloads the watcher nor adds a production fallback, and library presence supplies no transport/admission claim.
+
 ## Root cause
 
 The running CLI and imported file had different module identities and therefore different global cache state.
