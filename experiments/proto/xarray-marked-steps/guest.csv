@@ -1,0 +1,2 @@
+image,image_sha256,vcpus,version,raw
+/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39,4,"Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026",results/proto-xarray-marked-steps-20261011/native-serial.log.gz
