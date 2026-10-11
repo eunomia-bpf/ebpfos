@@ -22,4 +22,14 @@ The review narrowed the acceptable proposal to a source-proven, verifier-visible
 
 ## Notice it early
 
+The [SC returned-buffer comparison/CSV](../../experiments/sc-static-calls/RETURNED-BUFFER-SPANS-20261011.md)
+finds the pointer form of this boundary: one private decimal formatter returns
+its actual buffer advanced by eight bytes, which is passed to another formatter.
+Following that exact return through every exit recovers six scoped source store
+classifications while checking both callers' actual local arrays, callee/caller
+native overlays, erased-code markers and bounds. Nominal return pointees alone
+do not supply that proof. Other callee writes and two conditional stores remain;
+there is no masking, instruction change, whole-image admission or guest result.
+Raw: `results/sc-printk-source-20261011.tar.gz`.
+
 Trace the actual pointer base, scalar return, signed extension and controlling branch to the access. Include zero, negative and maximum returns and all callee exits. Prove a proposed mask changes no reachable value before treating its new verifier bound as source semantics; count matching patterns separately from observed rejections. [Whole September 6 semantic review, preserved before October 1 deletion](https://github.com/eunomia-bpf/ebpfos/blob/2c22453f63897fbbb1d607c30f1ec3fa21e32bfe/docs/tmp/20260906-verifier-semantics-review.md).

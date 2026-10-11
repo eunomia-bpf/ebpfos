@@ -1,0 +1,89 @@
+category,function,kind,instruction,offset,bytes,before,after,verdict,detail
+source_span,put_dec_trunc8,store,15,0,2,0,1,recovered,six-body canonical IR query; no complete writer-ledger claim
+source_span,put_dec_trunc8,store,29,0,2,0,1,recovered,six-body canonical IR query; no complete writer-ledger claim
+source_span,put_dec_trunc8,store,42,0,2,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,put_dec_trunc8,store,54,0,2,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,put_dec_full8,store,13,0,2,0,1,recovered,six-body canonical IR query; no complete writer-ledger claim
+source_span,put_dec_full8,store,25,0,2,0,1,recovered,six-body canonical IR query; no complete writer-ledger claim
+source_span,put_dec_full8,store,36,0,2,0,1,recovered,six-body canonical IR query; no complete writer-ledger claim
+source_span,put_dec_full8,store,42,0,2,0,1,recovered,six-body canonical IR query; no complete writer-ledger claim
+source_span,put_dec,incoming_buffer,11,0,2,1,1,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,put_dec,incoming_buffer,11,2,2,1,1,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,put_dec,incoming_buffer,11,4,2,1,1,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,put_dec,incoming_buffer,11,6,2,1,1,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,put_dec,incoming_buffer,11,8,2,1,1,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,put_dec,incoming_buffer,11,10,2,1,1,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,put_dec,incoming_buffer,11,12,2,1,1,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,put_dec,incoming_buffer,11,14,2,1,1,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,put_dec,incoming_buffer,22,0,2,0,1,recovered,six-body canonical IR query; no complete writer-ledger claim
+source_span,put_dec,incoming_buffer,22,2,2,0,1,recovered,six-body canonical IR query; no complete writer-ledger claim
+source_span,put_dec,incoming_buffer,22,4,2,0,1,recovered,six-body canonical IR query; no complete writer-ledger claim
+source_span,put_dec,incoming_buffer,22,6,2,0,1,recovered,six-body canonical IR query; no complete writer-ledger claim
+source_span,put_dec,incoming_buffer,22,8,2,0,1,recovered,six-body canonical IR query; no complete writer-ledger claim
+source_span,put_dec,incoming_buffer,22,10,2,0,1,recovered,six-body canonical IR query; no complete writer-ledger claim
+source_span,put_dec,incoming_buffer,22,12,2,0,1,recovered,six-body canonical IR query; no complete writer-ledger claim
+source_span,put_dec,incoming_buffer,22,14,2,0,1,recovered,six-body canonical IR query; no complete writer-ledger claim
+source_span,ip4_string,local_array,0,0,2,1,1,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,ip4_string,local_array,0,8,2,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,ip4_string,local_array,0,16,2,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,ip4_string,local_array,0,22,2,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,ip4_string,local_array,0,24,2,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,ip4_string,store,35,0,4,1,1,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,ip4_string,store,50,0,1,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,ip4_string,store,55,0,1,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,ip4_string,store,75,0,1,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,ip4_string,store,84,0,1,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,ip4_string,store,96,0,1,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,number,local_array,0,0,2,1,1,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,number,local_array,0,8,2,1,1,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,number,local_array,0,16,2,1,1,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,number,local_array,0,22,2,1,1,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,number,local_array,0,24,2,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,number,store,94,0,1,1,1,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,number,store,119,0,1,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,number,store,151,0,1,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,number,store,167,0,1,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,number,store,180,0,1,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,number,store,191,0,1,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,number,store,217,0,1,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,number,store,250,0,1,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,number,store,273,0,1,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,number,store,287,0,1,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,num_to_str,local_array,0,0,2,1,1,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,num_to_str,local_array,0,8,2,1,1,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,num_to_str,local_array,0,16,2,1,1,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,num_to_str,local_array,0,22,2,1,1,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,num_to_str,local_array,0,24,2,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,num_to_str,store,14,0,1,1,1,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,num_to_str,store,41,0,1,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+source_span,num_to_str,store,63,0,1,0,0,unchanged,six-body canonical IR query; no complete writer-ledger claim
+compiler_boundary,,data,,,,,pass,pass,all new checks reached; indirect_calls/test.py exit 0
+compiler_boundary,,backward,,,,,pass,pass,all new checks reached; indirect_calls/test.py exit 0
+compiler_boundary,,other writes,,,,,pass,pass,all new checks reached; indirect_calls/test.py exit 0
+compiler_boundary,,callback,,,,,pass,pass,all new checks reached; indirect_calls/test.py exit 0
+compiler_boundary,,overrun,,,,,pass,pass,all new checks reached; indirect_calls/test.py exit 0
+compiler_boundary,,before object,,,,,pass,pass,all new checks reached; indirect_calls/test.py exit 0
+compiler_boundary,,ambiguous,,,,,pass,pass,all new checks reached; indirect_calls/test.py exit 0
+compiler_boundary,,frozen,,,,,pass,pass,all new checks reached; indirect_calls/test.py exit 0
+compiler_boundary,,public callee,,,,,pass,pass,all new checks reached; indirect_calls/test.py exit 0
+compiler_boundary,,open input,,,,,pass,pass,all new checks reached; indirect_calls/test.py exit 0
+compiler_boundary,,all exits,,,,,pass,pass,all new checks reached; indirect_calls/test.py exit 0
+compiler_boundary,,different exits,,,,,pass,pass,all new checks reached; indirect_calls/test.py exit 0
+compiler_boundary,,callback field,,,,,pass,pass,all new checks reached; indirect_calls/test.py exit 0
+compiler_boundary,,copied input,,,,,pass,pass,all new checks reached; indirect_calls/test.py exit 0
+compiler_boundary,,short view,,,,,pass,pass,all new checks reached; indirect_calls/test.py exit 0
+compiler_boundary,,result overlay,,,,,pass,pass,all new checks reached; indirect_calls/test.py exit 0
+compiler_boundary,,callee overlay,,,,,pass,pass,all new checks reached; indirect_calls/test.py exit 0
+compiler_boundary,,overflow,,,,,pass,pass,all new checks reached; indirect_calls/test.py exit 0
+compiler_boundary,,erased callee storage,,,,,pass,pass,all new checks reached; indirect_calls/test.py exit 0
+compiler_boundary,,retained writer,,,,,pass,pass,all new checks reached; indirect_calls/test.py exit 0
+compiler_boundary,,LLVM module,,,,,pass,pass,all new checks reached; indirect_calls/test.py exit 0
+summary,,static_call_suite,,,,,0,,static_calls/test.py
+summary,,indirect_call_suite,,,,,0,,indirect_calls/test.py
+summary,,required_return_projection,,,,1,0,,old header fails positive data control; candidate passes
+summary,,recovered_stores,,,,0,6,,4 full8; 2 trunc8
+summary,,lost_data_proofs,,,,,0,,all 58 paired rows
+summary,,remaining_truncation_stores,,,,,2,,unproved conditional spans retained
+summary,,WK_closure_complete,,,,,2784,,175901; predates candidate; no isolated SC gain
+summary,,new_admissions,,,,,pending,,WK next containing full run only
+summary,,KVM_differential,,,,,pending,,no guest launched

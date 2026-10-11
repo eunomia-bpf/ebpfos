@@ -61,6 +61,7 @@ struct IndirectAnalysis {
   std::map<Function *,std::array<unsigned,3>> registerEffectOwners;
   std::set<Argument *> spanArguments;
   std::set<Value *> spanMerges;
+  std::set<CallBase *> spanReturns;
   std::set<Value *> spanInstances;
   std::set<Value *> wrappedDataAddresses;
   std::vector<Instruction *> spanSourceUses;
@@ -1353,6 +1354,33 @@ struct IndirectAnalysis {
     }
     return visit(native,local,bytes);
   }
+  std::optional<std::pair<Value *,int64_t>> returnedArgument(CallBase *call) {
+    // Project an actual returned address, not the callee's nominal pointee.
+    // Every return must be the same formal argument plus the same constant
+    // byte offset. Other effects of the callee remain in the source ledger.
+    auto *callee=function(call->getCalledOperand());
+    if(!callee || callee->isDeclaration() || !callee->hasLocalLinkage() ||
+       callee->isVarArg() || call->hasOperandBundles() ||
+       call->getFunctionType()!=callee->getFunctionType() ||
+       call->getCallingConv()!=callee->getCallingConv() ||
+       !call->getType()->isPointerTy() || call->getType()->getPointerAddressSpace())return {};
+    Argument *argument=nullptr;int64_t delta=0;bool returned=false;
+    for(auto &block:*callee)if(auto *ret=dyn_cast<ReturnInst>(block.getTerminator())) {
+      auto *value=ret->getReturnValue();if(!value)return {};
+      int64_t offset=0;
+      auto *base=GetPointerBaseWithConstantOffset(value,offset,a.m.getDataLayout());
+      auto *formal=dyn_cast<Argument>(base);
+      if(!formal || formal->getParent()!=callee || !formal->getType()->isPointerTy() ||
+         formal->getType()->getPointerAddressSpace() ||
+         (returned && (argument!=formal || delta!=offset)))return {};
+      argument=formal;delta=offset;returned=true;
+    }
+    if(!returned)return {};
+    unsigned index=argument->getArgNo();
+    for(auto kind:{Attribute::ByVal,Attribute::ByRef,Attribute::InAlloca,Attribute::Preallocated})
+      if(call->paramHasAttr(index,kind) || callee->hasParamAttribute(index,kind))return {};
+    return std::pair<Value *,int64_t>{call->getArgOperand(index),delta};
+  }
   bool visitSpanDomains(Value *address,uint64_t bytes,int64_t displacement,Instruction *use,const SpanVisitor &visit) {
     if(!address->getType()->isPointerTy() || address->getType()->getPointerAddressSpace() ||
        a.conflictingLocal(address) || mayHaveErasedStorageOrigin(address))return false;
@@ -1381,6 +1409,54 @@ struct IndirectAnalysis {
     }
     bool effectPresent;
     if(!effectSpanDomains(base,bytes,offset,use,visit,effectPresent))return false;
+    if(auto *call=dyn_cast<CallBase>(base))if(auto projected=returnedArgument(call)) {
+      if(spanReturns.size()>=24 || !spanReturns.insert(call).second)return false;
+      auto leave=make_scope_exit([&]{spanReturns.erase(call);});
+      // Retain the return's native views as well as the actual allocation's
+      // complete parents, code overlays and bounds. No pointer permission or
+      // closure of a public input follows from this projection.
+      unsigned root=a.objectType(base);auto *native=a.btf.type(a.btf.strip(root));
+      if(native && (btf_is_struct(native) || btf_is_union(native) || btf_is_array(native)))
+        if(offset<0 || !visit(root,offset,bytes))return false;
+      for(auto &view:a.sourceViews[base])if(spanViewApplies(view,use)) {
+        if(effectPresent && effectContainsRecord(base,view.record,view.offset,use))continue;
+        int64_t delta;
+        if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
+           !visit(view.record,delta,bytes))return false;
+      }
+      for(auto &block:*function(call->getCalledOperand()))
+        if(auto *ret=dyn_cast<ReturnInst>(block.getTerminator())) {
+          Value *value=ret->getReturnValue();int64_t at=offset;
+          for(unsigned depth=0;;++depth) {
+            if(depth>=24 || !value->getType()->isPointerTy() ||
+               value->getType()->getPointerAddressSpace() || a.conflictingLocal(value) ||
+               mayHaveErasedStorageOrigin(value))return false;
+            bool present;
+            if(!effectSpanDomains(value,bytes,at,ret,visit,present))return false;
+            unsigned type=a.objectType(value);auto *native=a.btf.type(a.btf.strip(type));
+            if(native && (btf_is_struct(native) || btf_is_union(native) || btf_is_array(native)))
+              if(at<0 || !visit(type,at,bytes))return false;
+            for(auto &view:a.sourceViews[value])if(spanViewApplies(view,ret)) {
+              if(present && effectContainsRecord(value,view.record,view.offset,ret))continue;
+              int64_t delta;
+              if(__builtin_sub_overflow(at,view.offset,&delta) || delta<0 ||
+                 !visit(view.record,delta,bytes))return false;
+            }
+            if(isa<Argument>(value))break;
+            if(auto *gep=dyn_cast<GEPOperator>(value)) {
+              APInt delta(a.m.getDataLayout().getIndexTypeSizeInBits(gep->getType()),0);
+              if(delta.getBitWidth()!=64 || !gep->accumulateConstantOffset(a.m.getDataLayout(),delta) ||
+                 __builtin_add_overflow(at,delta.getSExtValue(),&at))return false;
+              value=gep->getPointerOperand();
+            } else if(auto *cast=dyn_cast<Operator>(value);cast && cast->getOpcode()==Instruction::BitCast)
+              value=cast->getOperand(0);
+            else return false;
+          }
+        }
+      int64_t shifted;
+      return !__builtin_add_overflow(offset,projected->second,&shifted) &&
+        visitSpanDomains(projected->first,bytes,shifted,use,visit);
+    }
     if(auto cpu=a.currentCpuSource(base)) {
       if(__builtin_add_overflow(offset,cpu->offset,&offset))return false;
       base=cpu->object;
@@ -1828,6 +1904,12 @@ struct IndirectAnalysis {
       });
       if(seeded)a.objectAssumptions.erase(base);
       spanMerges.erase(base);return data;
+    }
+    if(auto *call=dyn_cast<CallBase>(base);call && returnedArgument(call)) {
+      std::set<Field> affected;
+      return visitSpanDomains(address,bytes,displacement,use,[&](unsigned type,int64_t at,uint64_t width) {
+        return at>=0 && codeSpanFields(type,at,width,affected);
+      }) && affected.empty();
     }
     if(auto *argument=dyn_cast<Argument>(base);argument && !a.effectCallers[argument->getParent()].empty()) {
       // Follow all retained source inputs before the nominal parameter type:

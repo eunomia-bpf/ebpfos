@@ -4135,4 +4135,103 @@ int main(int argc,char **argv) {
     outs()<<"Finite native pointer fields retain only common pointees; possibly poison frozen selectors, mixed/unaligned/scalar/unknown/overrun fields and seedless cycles refuse: pass\n";
   }
 
+  // An available private helper can return an exact projection of a passed
+  // object. The projection retains the actual object's full storage domain.
+  {
+    Module returns("returned_argument_spans",context);returns.setDataLayout(module->getDataLayout());
+    IRBuilder<> build(context);
+    auto *physical=StructType::get(context,{build.getInt64Ty(),build.getInt64Ty(),
+                                          build.getInt64Ty(),build.getPtrTy()});
+    auto *object=new GlobalVariable(returns,physical,false,GlobalValue::InternalLinkage,
+      ConstantAggregateZero::get(physical),"returned_storage");
+    auto helper=[&](StringRef name,int64_t offset,bool mixed=false,bool frozen=false) {
+      auto *f=Function::Create(FunctionType::get(build.getPtrTy(),{build.getPtrTy(),build.getInt1Ty()},false),
+        GlobalValue::InternalLinkage,name,returns);
+      build.SetInsertPoint(BasicBlock::Create(context,"entry",f));
+      Value *value=build.CreateGEP(build.getInt8Ty(),f->getArg(0),build.getInt64(offset));
+      if(mixed)value=build.CreateSelect(f->getArg(1),value,
+        build.CreateGEP(build.getInt8Ty(),f->getArg(0),build.getInt64(offset+8)));
+      if(frozen)value=build.CreateFreeze(value);
+      if(name=="writing_return")build.CreateStore(ConstantPointerNull::get(build.getPtrTy()),
+        build.CreateGEP(build.getInt8Ty(),object,build.getInt64(24)));
+      build.CreateRet(value);return f;
+    };
+    auto *data=helper("data_return",8),*code=helper("code_return",24);
+    auto *past=helper("past_return",32),*negative=helper("negative_return",-8);
+    auto *mixed=helper("mixed_return",8,true),*frozen=helper("frozen_return",8,false,true);
+    auto *writing=helper("writing_return",8),*viewed=helper("viewed_return",8),*publicHelper=helper("public_return",8);
+    publicHelper->setLinkage(GlobalValue::ExternalLinkage);
+    auto exits=[&](StringRef name,int64_t secondOffset) {
+      auto *f=Function::Create(data->getFunctionType(),GlobalValue::InternalLinkage,name,returns);
+      auto *entry=BasicBlock::Create(context,"entry",f),*left=BasicBlock::Create(context,"left",f),
+           *right=BasicBlock::Create(context,"right",f);
+      build.SetInsertPoint(entry);build.CreateCondBr(f->getArg(1),left,right);
+      build.SetInsertPoint(left);build.CreateRet(build.CreateGEP(build.getInt8Ty(),f->getArg(0),build.getInt64(8)));
+      build.SetInsertPoint(right);build.CreateRet(build.CreateGEP(build.getInt8Ty(),f->getArg(0),build.getInt64(secondOffset)));
+      return f;
+    };
+    auto *sameExits=exits("same_exits",8),*differentExits=exits("different_exits",16);
+    auto *caller=Function::Create(FunctionType::get(build.getVoidTy(),{build.getPtrTy()},false),
+      GlobalValue::ExternalLinkage,"returned_span_caller",returns);
+    build.SetInsertPoint(BasicBlock::Create(context,"entry",caller));
+    auto call=[&](Function *f,Value *actual=nullptr) {
+      return build.CreateCall(f,{actual ? actual : object,build.getFalse()});
+    };
+    auto *positive=call(data),*callback=call(code),*overrun=call(past);
+    auto *before=call(negative),*back=call(negative,
+      build.CreateGEP(build.getInt8Ty(),object,build.getInt64(8)));
+    auto *ambiguous=call(mixed),*poison=call(frozen),*publicCall=call(publicHelper);
+    auto *open=call(data,caller->getArg(0)),*writer=call(writing),*returnView=call(viewed);
+    auto *copied=call(data),*small=call(data),*overlay=call(data);
+    auto *allExits=call(sameExits),*changedExit=call(differentExits);
+    auto *use=build.CreateStore(build.getInt64(0),positive);build.CreateRetVoid();
+    Analysis native(returns,argv[2],false);
+    int word=btf__add_int(native.btf.data,"returned_word",8,0);
+    int functionPointer=btf__add_ptr(native.btf.data,source.prototype(module->getFunction("target_add")));
+    int record=btf__add_struct(native.btf.data,"returned_record",32);
+    if(word<0 || functionPointer<0 || record<0 ||
+       btf__add_field(native.btf.data,"a",word,0,0)<0 ||
+       btf__add_field(native.btf.data,"b",word,64,0)<0 ||
+       btf__add_field(native.btf.data,"c",word,128,0)<0 ||
+       btf__add_field(native.btf.data,"run",functionPointer,192,0)<0)return 2;
+    int shortRecord=btf__add_struct(native.btf.data,"returned_short",8);
+    if(shortRecord<0 || btf__add_field(native.btf.data,"word",word,0,0)<0)return 2;
+    int callbackRecord=btf__add_struct(native.btf.data,"returned_overlay",8);
+    if(callbackRecord<0 || btf__add_field(native.btf.data,"run",functionPointer,0,0)<0)return 2;
+    native.sourceStorage[object]={unsigned(record),0};
+    IndirectAnalysis effects(native);
+    auto accepted=[&](CallBase *c,int64_t offset=0) {return effects.nonCodeSpan(c,8,offset,use);};
+    auto check=[&](StringRef label,bool condition) {
+      if(!condition)errs()<<"Returned argument span control failed: "<<label<<"\n";
+      return condition;
+    };
+    if(!check("data",accepted(positive)) || !check("backward",accepted(back)) ||
+       !check("other writes",accepted(writer)) || !check("callback",!accepted(callback)) ||
+       !check("overrun",!accepted(overrun)) || !check("before object",!accepted(before)) ||
+       !check("ambiguous",!accepted(ambiguous)) || !check("frozen",!accepted(poison)) ||
+       !check("public callee",!accepted(publicCall)) || !check("open input",!accepted(open)) ||
+       !check("all exits",accepted(allExits)) || !check("different exits",!accepted(changedExit)))return 1;
+    std::set<IndirectAnalysis::Field> affected;
+    if(!check("callback field",effects.writeSpanFields(callback,8,0,use,affected) &&
+       affected==std::set<IndirectAnalysis::Field>{{unsigned(record),3}}))return 1;
+    copied->addParamAttr(0,Attribute::getWithByValType(context,physical));
+    if(!check("copied input",!accepted(copied)))return 1;
+    copied->removeParamAttr(0,Attribute::ByVal);
+    native.sourceViews[small].push_back({small,0,unsigned(shortRecord),{small}});
+    native.sourceViews[overlay].push_back({overlay,0,unsigned(callbackRecord),{overlay}});
+    auto *ret=cast<ReturnInst>(viewed->getEntryBlock().getTerminator());
+    auto *returned=ret->getReturnValue();
+    native.sourceViews[returned].push_back({returned,0,unsigned(callbackRecord),{cast<Instruction>(returned)}});
+    if(!check("short view",!accepted(small,8)) || !check("result overlay",!accepted(overlay)) ||
+       !check("callee overlay",!accepted(returnView)) || !check("overflow",!accepted(positive,INT64_MAX)))return 1;
+    effects.erasedCodeObjects.insert(data->getArg(0));
+    if(!check("erased callee storage",!accepted(positive)))return 1;
+    effects.erasedCodeObjects.erase(data->getArg(0));
+    effects.discover();
+    auto field=effects.fields.find({unsigned(record),3});
+    if(!check("retained writer",field!=effects.fields.end() && field->second.writers.count(writing)) ||
+       !check("LLVM module",!verifyModule(returns,&errs())))return 1;
+    outs()<<"Returned argument spans retain exact offsets and actual parent storage; callback/overrun/ambiguous/frozen/public/copied inputs refuse and other callee writes remain: pass\n";
+  }
+
 }

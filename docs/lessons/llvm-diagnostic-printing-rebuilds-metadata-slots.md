@@ -42,6 +42,14 @@ owns the independent restriction on turning record layouts into permissions.
 
 ## Notice it early
 
+The [SC returned-buffer source query/CSV](../../experiments/sc-static-calls/RETURNED-BUFFER-SPANS-20261011.md)
+initially tries `Function::print` with a shared tracker; LLVM 18.1.3 has no such
+overload. Incorporating each current function and printing its instructions
+with the shared `ModuleSlotTracker` corrects the query. Failed source/build
+diagnostics and the completed unchanged-IR query remain in
+`results/sc-printk-source-20261011.tar.gz`. This is a diagnostic API correction,
+not a kernel timing or compiler admission result.
+
 The [SC atomic-result diagnostic](../../experiments/sc-static-calls/CORE-ATOMIC-SOURCES-20261011.md)
 initially failed to build because `Value.h` only forward-declares
 `ModuleSlotTracker`. Including `llvm/IR/ModuleSlotTracker.h` explicitly and

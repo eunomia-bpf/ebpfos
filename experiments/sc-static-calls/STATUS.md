@@ -1,5 +1,11 @@
 # SC: whole-image call target sets
 
+[Exact returned-buffer spans and CSV](RETURNED-BUFFER-SPANS-20261011.md)
+recover six scoped store classifications in the leading printk writers by
+following private argument-plus-constant returns. All actual storage views,
+code markers and other callee writes remain; two conditional stores stay
+unresolved. WK admission/closure delta and KVM differential remain pending.
+
 Latest completed WK `175901`: **17,638 compiled / 3,012 own-body / 2,784
 closure-complete** out of 20,965. Its mixed compiler/image-context delta is
 +13 / +34 / +31 with zero losses; no isolated SC credit. APIC read/write
