@@ -376,7 +376,14 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
     std::set<std::tuple<unsigned,uint64_t,unsigned,std::string>> authority;
     for (Instruction &instruction:instructions(function)) {
       Value *destination=nullptr,*value=nullptr;
-      if (auto *store=dyn_cast<StoreInst>(&instruction)) {
+      unsigned bytes=0;
+      // A lowered GS store still writes its original field. Its scalar
+      // call result says nothing about the stored value; use the exact
+      // footprint and preserved operand, including literal NULL.
+      auto cpuWrite=ebpfos::percpuStoreFootprint(instruction,image);
+      if (cpuWrite) {
+        destination=cpuWrite->first;value=cpuWrite->second;bytes=cpuWrite->bytes;
+      } else if (auto *store=dyn_cast<StoreInst>(&instruction)) {
         destination=store->getPointerOperand();value=store->getValueOperand();
       } else if (auto *exchange=dyn_cast<AtomicCmpXchgInst>(&instruction)) {
         destination=exchange->getPointerOperand();value=exchange->getNewValOperand();
@@ -393,9 +400,12 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
       if (!destination || isa<AllocaInst>(getUnderlyingObject(destination))) continue;
       SmallPtrSet<Value *,32> path;
       auto binding=pointerBinding(destination,function,signature,image,path);
-      auto width=layout.getTypeStoreSize(value->getType());
-      if (!binding.root || binding.offset<0 || width.isScalable()) { ++unknown;continue; }
-      unsigned bytes=width.getFixedValue();
+      if (!bytes && value) {
+        auto width=layout.getTypeStoreSize(value->getType());
+        if (width.isScalable()) { ++unknown;continue; }
+        bytes=width.getFixedValue();
+      }
+      if (!binding.root || binding.offset<0 || !bytes) { ++unknown;continue; }
       auto *fact=registerSlot(binding.root,binding.offset,bytes);
       if (!fact) {
         // A scalar member cannot hold a pointer. Other regions, including
@@ -404,6 +414,9 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
         if (!scalarLeaf(image,binding.root,binding.offset,bytes,active).reason.empty()) ++unknown;
         continue;
       }
+      // Arithmetic supplies an amount, not a typed new pointer value.
+      // Retain that unresolved writer rather than inferring a pointee fact.
+      if (!value) { ++unknown;continue; }
       ++fact->writes;
       std::string obligation="maybe_null";
       if (isa<ConstantPointerNull>(value) ||

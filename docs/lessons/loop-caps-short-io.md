@@ -179,3 +179,13 @@ pairs retain both mutable source branches and all input words. The final
 rebuilt source and execution objects match their measured bytes. One
 incorrect authority-table path refuses before verification and is corrected;
 that failure is retained. Full-image WK acceptance remains pending.
+
+The [sparse bitmap regression repair](../../experiments/u-imports/bitmap-scan-regression-20261011.md)
+recovers `llc_count_cores` after a shorter least-set-bit expansion loses the
+verifier's cursor relation. Its bound follows from the source's filtered
+nonzero word and strictly advancing cursor, rather than an imposed work cap.
+A merged zero-exit cursor initially defeats that proof; checking its source
+paths repairs the rule. The remaining latch-select shape stays unsupported.
+Paired loads recover the original and both real helpers; 2,048 separate-native
+records retain ordered bit contributions and source exits. WK acceptance is
+pending; the original core-count body is load-only.

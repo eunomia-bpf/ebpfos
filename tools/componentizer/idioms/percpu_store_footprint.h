@@ -51,12 +51,22 @@ percpuStoreFootprint(llvm::Instruction &instruction,const BTF &image) {
   auto *root=dyn_cast<GlobalVariable>(call->getArgOperand(0));
   if (!root) {
     auto *base=call->getArgOperand(0);
-    if (!area || !rmw || !base->getType()->isPointerTy() ||
+    if (!area || !base->getType()->isPointerTy() ||
         base->getType()->getPointerAddressSpace())return {};
+    Value *value=nullptr;
+    if (reg && !rmw) {
+      value=call->getArgOperand(1);
+      if (!value->getType()->isIntegerTy(64) &&
+          !(bits==64 && value->getType()->isPointerTy()))return {};
+    } else if (!reg) {
+      auto word=numbers[2]->getValue();
+      word=bits==64 ? word.sext(64):word.trunc(bits);
+      value=ConstantInt::get(call->getContext(),word);
+    }
     auto address=std::shared_ptr<GetElementPtrInst>(GetElementPtrInst::Create(
         Type::getInt8Ty(call->getContext()),base,
         ConstantInt::get(Type::getInt64Ty(call->getContext()),offset)));
-    return PerCpuStoreFootprint{address.get(),nullptr,bits/8,std::move(address)};
+    return PerCpuStoreFootprint{address.get(),value,bits/8,std::move(address)};
   }
   if (!root || !root->getMetadata("ebpfos.percpu.symbol") ||
       root->getAddressSpace() || root->isConstant() || root->isThreadLocal())return {};

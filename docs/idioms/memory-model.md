@@ -222,3 +222,11 @@ this host query proves neither all its writers nor allocation lifetime.
 Choice: retain scalar deltas and nullable remote results until construction,
 CPU validity and lifetime are checked. No annotation, promotion or guard added;
 both regressions remain open, no new KVM or admission claim.
+
+[Typed template stores and compiler facts](../../experiments/u-imports/cpu-pointer-stores-20261011.md)
+now preserve constant-field GS writes through loaded/formal pointers using the
+existing single-instruction store descriptors. The exact footprint carries
+both destination identity and the actual stored value into pointer-writer
+accounting, including literal NULL; a widened scalar operand does not widen
+the write. Dynamic offsets and numeric producers remain unresolved, and all
+inferred effective nullability stays conservative. No annotation was added.

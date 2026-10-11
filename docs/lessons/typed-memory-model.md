@@ -357,3 +357,12 @@ value typing, not the non-null annotation. The revised body rejects with
 `NULL violates read-side nonnull field`; the adjacent CSV distinguishes
 the initial and literal-body six-case controls. Both are load-only. This
 repeats the independent-entry fact-erasure trap; no rule change was needed.
+
+[Typed operand-store writer accounting](../../experiments/u-imports/cpu-pointer-stores-20261011.md)
+finds that an opaque scalar-returning GS call can still write a pointer field.
+The compiler now consumes its exact source footprint and preserved stored
+operand, including literal NULL, in the pointer/nullability table. Its widened
+scalar ABI is not the write width; an arithmetic amount is not a new pointer
+value. Both pointer writers remain effectively nullable. The first execution
+harness's wide observation read also crosses BTF member bounds and correctly
+rejects; exact-width observations repair the diagnostic, not the verifier.

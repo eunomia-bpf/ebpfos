@@ -1,0 +1,112 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// A sparse bitmap cursor advances past the least remaining set bit.
+#pragma once
+#include "llvm/ADT/SmallPtrSet.h"
+#include "llvm/ADT/SmallVector.h"
+#include "llvm/Analysis/LoopInfo.h"
+#include "llvm/IR/Dominators.h"
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/IntrinsicInst.h"
+
+namespace ebpfos {
+inline unsigned boundBitmapScans(llvm::Function &function) {
+  using namespace llvm;
+  DominatorTree dominance(function);LoopInfo loops(dominance);
+  unsigned changed=0;
+  for (auto *loop:loops.getLoopsInPreorder()) {
+    auto *outside=loop->getLoopPredecessor(),*latch=loop->getLoopLatch();
+    if (!outside || !latch || !loop->getSubLoops().empty())continue;
+    auto *branch=dyn_cast<BranchInst>(latch->getTerminator());
+    if (!branch || !branch->isConditional())continue;
+    unsigned continuation=branch->getSuccessor(0)==loop->getHeader()?0:1;
+    if (branch->getSuccessor(continuation)!=loop->getHeader() ||
+        loop->contains(branch->getSuccessor(1-continuation)))continue;
+    auto *comparison=dyn_cast<ICmpInst>(branch->getCondition());
+    auto *limit=comparison?dyn_cast<ConstantInt>(comparison->getOperand(1)):nullptr;
+    if (!limit || limit->getValue().getActiveBits()>7)continue;
+    uint64_t bound=limit->getZExtValue();
+    if (comparison->getPredicate()==ICmpInst::ICMP_UGT && continuation==1)++bound;
+    else if (comparison->getPredicate()!=ICmpInst::ICMP_ULT || continuation!=0)continue;
+    for (auto &cursor:loop->getHeader()->phis()) {
+      if (!cursor.getType()->isIntegerTy() || cursor.getNumIncomingValues()!=2)continue;
+      auto *initial=dyn_cast<ConstantInt>(cursor.getIncomingValueForBlock(outside));
+      Value *next=cursor.getIncomingValueForBlock(latch);
+      if (!initial || !initial->isZero() || next!=comparison->getOperand(0))continue;
+      // Clang can merge a zero-word exit before the latch, carrying the old
+      // cursor on that path. A later source zero check excludes that value
+      // from the backedge; prove both choices below before adding a bound.
+      auto *join=dyn_cast<PHINode>(next);
+      unsigned progressing=0;
+      if (join) {
+        if (join->getNumIncomingValues()!=2)continue;
+        if (join->getIncomingValue(0)==&cursor)progressing=1;
+        else if (join->getIncomingValue(1)!=&cursor)continue;
+        next=join->getIncomingValue(progressing);
+      }
+      // A source truncation mask may retain the cursor's original C width.
+      if (auto *mask=dyn_cast<BinaryOperator>(next);mask && mask->getOpcode()==Instruction::And) {
+        auto *constant=dyn_cast<ConstantInt>(mask->getOperand(1));
+        if (!constant || !constant->getValue().isMask() || constant->getValue().countTrailingOnes()<7)continue;
+        next=mask->getOperand(0);
+      }
+      auto *add=dyn_cast<BinaryOperator>(next);
+      auto *one=add?dyn_cast<ConstantInt>(add->getOperand(1)):nullptr;
+      auto *scan=add?dyn_cast<IntrinsicInst>(add->getOperand(0)):nullptr;
+      if (!one || !one->isOne() || !scan || scan->getIntrinsicID()!=Intrinsic::cttz ||
+          scan->getType()!=cursor.getType())continue;
+      unsigned bits=cursor.getType()->getIntegerBitWidth();
+      if (bits>64 || !bound || bound>bits)continue;
+      auto *filtered=dyn_cast<BinaryOperator>(scan->getArgOperand(0));
+      if (!filtered || filtered->getOpcode()!=Instruction::And)continue;
+      BinaryOperator *shift=nullptr;
+      SmallVector<Value *,16> operands{filtered};
+      SmallPtrSet<Value *,16> seen;
+      while (!operands.empty()) {
+        Value *operand=operands.pop_back_val();
+        if (!seen.insert(operand).second)continue;
+        if (auto *candidate=dyn_cast<BinaryOperator>(operand);
+            candidate && candidate->getOpcode()==Instruction::Shl && candidate->getOperand(1)==&cursor) {
+          auto *all=dyn_cast<ConstantInt>(candidate->getOperand(0));
+          if (all && all->isMinusOne())shift=candidate;
+        }
+        if (auto *mask=dyn_cast<BinaryOperator>(operand);mask && mask->getOpcode()==Instruction::And)
+          for (Value *term:mask->operands())operands.push_back(term);
+      }
+      if (!shift)continue;
+      // The source must leave this iteration when the filtered word is zero.
+      // Only a dominating source check grants the nonzero scan precondition.
+      bool scanNonzero=false,latchNonzero=false,joined=!join;
+      for (auto *block:loop->blocks()) {
+        auto *test=dyn_cast<BranchInst>(block->getTerminator());
+        auto *condition=test && test->isConditional()?dyn_cast<ICmpInst>(test->getCondition()):nullptr;
+        auto *zero=condition?dyn_cast<ConstantInt>(condition->getOperand(1)):nullptr;
+        if (!zero || !zero->isZero() || condition->getOperand(0)!=filtered)continue;
+        unsigned path=condition->getPredicate()==ICmpInst::ICMP_NE?0:1;
+        if (condition->getPredicate()!=ICmpInst::ICMP_NE && condition->getPredicate()!=ICmpInst::ICMP_EQ)continue;
+        scanNonzero|=dominance.dominates(test->getSuccessor(path),scan->getParent());
+        latchNonzero|=dominance.dominates(test->getSuccessor(path),latch) &&
+                      !loop->contains(test->getSuccessor(1-path));
+        if (join)
+          joined|=dominance.dominates(test->getSuccessor(path),join->getIncomingBlock(progressing)) &&
+                  dominance.dominates(test->getSuccessor(1-path),join->getIncomingBlock(1-progressing));
+      }
+      if (!scanNonzero || !latchNonzero || !joined)continue;
+      // Filtering clears every bit below cursor. A nonzero word's first bit
+      // is therefore >= cursor and < bits; adding one strictly advances it.
+      // The source backedge requires next < bound, so at most bound visits
+      // can reach this latch. The counter test is redundant, including when
+      // the bitmap changes between visits. No memory fact follows from it.
+      IRBuilder<> ir(branch);ir.SetCurrentDebugLocation(branch->getDebugLoc());
+      auto *iteration=PHINode::Create(ir.getInt64Ty(),2,"bitmap.iteration",&*loop->getHeader()->begin());
+      iteration->addIncoming(ir.getInt64(0),outside);
+      auto *advanced=ir.CreateAdd(iteration,ir.getInt64(1));iteration->addIncoming(advanced,latch);
+      Value *source=branch->getCondition();if (continuation==1)source=ir.CreateNot(source);
+      Value *again=ir.CreateAnd(source,ir.CreateICmpULT(advanced,ir.getInt64(bound)));
+      if (continuation==1)again=ir.CreateNot(again);
+      branch->setCondition(again);++changed;
+      errs()<<"bitmap_scan_bound "<<function.getName()<<" iterations<="<<bound<<'\n';break;
+    }
+  }
+  return changed;
+}
+} // namespace ebpfos

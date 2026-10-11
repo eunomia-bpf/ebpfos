@@ -74,3 +74,10 @@ When a full load loses an individually admitted object, compare the unchanged pa
 ## Related lessons
 
 [Arena confinement](arena-confinement.md), [function and type safety units](function-type-safety-units.md), [RCU publication and retirement](px1-rcu-publication-retirement.md).
+
+The [typed operand-store control](../../experiments/u-imports/cpu-pointer-stores-20261011.md)
+repeats both sides of the exclusive map contract: its second load rejects a
+shared writable map, then userspace updating a successfully owned map refuses.
+The diagnostic now gives each loaded program its own map and generates its
+inputs inside that owner. No kernel ownership rule changes. Both failures
+and the final 2,048 separate-native store comparisons remain compressed.

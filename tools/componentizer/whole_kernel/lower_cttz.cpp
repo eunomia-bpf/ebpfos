@@ -6,12 +6,16 @@
 #include "llvm/IR/Module.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
+#include "../idioms/bitmap_scan_bounds.h"
 
 using namespace llvm;
 
 namespace {
 struct LowerCttz : PassInfoMixin<LowerCttz> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    unsigned bounded=0;
+    for (Function &function:module)
+      if (!function.isDeclaration())bounded+=ebpfos::boundBitmapScans(function);
     SmallVector<IntrinsicInst *, 16> calls;
     for (Function &function : module)
       for (BasicBlock &block : function)
@@ -54,7 +58,7 @@ struct LowerCttz : PassInfoMixin<LowerCttz> {
     }
     errs() << "CTTZ_LOWERING lowered=" << calls.size() - leading
            << " ctlz=" << leading << '\n';
-    return calls.empty() ? PreservedAnalyses::all() : PreservedAnalyses::none();
+    return calls.empty() && !bounded ? PreservedAnalyses::all() : PreservedAnalyses::none();
   }
 };
 } // namespace

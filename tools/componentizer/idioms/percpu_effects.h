@@ -221,6 +221,20 @@ inline bool cpuNativeImmediateStore(IRBuilder<> &builder, Value *address,
   if (bits==64 && !immediate.isSignedIntN(32))return false;
   auto *module=builder.GetInsertBlock()->getModule();
   auto field=cpuFieldAddress(address,bits/8,module->getDataLayout());
+  if (!field) {
+    auto operand=cpuPointerOperand(address,module->getDataLayout());
+    unsigned id=koperation_data::descriptorId(*module,"percpu_area_store"+std::to_string(bits));
+    if (!operand || !id || operand->offset>0xfffff)return false;
+    uint64_t word=immediate.zextOrTrunc(32).getZExtValue();
+    auto *result=koperation_data::emitKoperation(builder,id,(word<<20)|operand->offset,
+        {operand->root},64,true);
+    auto *call=cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
+    call->setMetadata("ebpfos.koperation.percpu-store",MDNode::get(module->getContext(),{
+        ConstantAsMetadata::get(builder.getInt32(bits)),
+        ConstantAsMetadata::get(builder.getInt32(operand->offset)),
+        ConstantAsMetadata::get(builder.getInt32(word))}));
+    return true;
+  }
   if (!field || !field->indices.empty() ||
       field->first+cpuAreaNumber(*field->global,2)>(cpuAreaBound(*field->global)?0xfffff:32767) ||
       !field->global->getMetadata("ebpfos.percpu.symbol"))return false;
@@ -254,6 +268,20 @@ inline bool cpuNativeRegisterStore(IRBuilder<> &builder, Value *address,
       (bits!=8 && bits!=16 && bits!=32 && bits!=64))return false;
   auto *module=builder.GetInsertBlock()->getModule();
   auto field=cpuFieldAddress(address,bits/8,module->getDataLayout());
+  if (!field) {
+    auto operand=cpuPointerOperand(address,module->getDataLayout());
+    unsigned id=koperation_data::descriptorId(*module,"percpu_area_regstore"+std::to_string(bits));
+    if (!operand || !id)return false;
+    auto *result=koperation_data::emitKoperation(builder,id,operand->offset,
+        {operand->root,value->getType()->isPointerTy() ? value :
+                       builder.CreateZExtOrBitCast(value,builder.getInt64Ty())},
+        64,true,0,false,true);
+    auto *call=cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
+    call->setMetadata("ebpfos.koperation.percpu-regstore",MDNode::get(module->getContext(),{
+        ConstantAsMetadata::get(builder.getInt32(bits)),
+        ConstantAsMetadata::get(builder.getInt32(operand->offset))}));
+    return true;
+  }
   if (!field || !field->indices.empty() ||
       field->first+cpuAreaNumber(*field->global,2)>(cpuAreaBound(*field->global)?0xffffff:32767) ||
       !field->global->getMetadata("ebpfos.percpu.symbol"))return false;

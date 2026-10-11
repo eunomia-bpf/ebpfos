@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Every selected source index contributes, in order, to the returned trace.
+__attribute__((noinline)) unsigned long bitmap_scan(unsigned long word) {
+  unsigned long cursor=0,trace=0;
+  do {
+    unsigned long remaining=(word&255)&(~0UL<<cursor);
+    // Retain the source's early exit as an observable result as well as
+    // every selected bit. Reaching the last bit uses the ordinary exit.
+    if (!remaining)return trace | (1UL<<63);
+    unsigned long bit=__builtin_ctzl(remaining);
+    trace=trace*9+bit+1;
+    cursor=bit+1;
+  } while(cursor<8);
+  return trace;
+}

@@ -51,3 +51,12 @@ historical offset regression is credited as recovered.
 [Whole-image verdicts](../wk-whole-kernel/STATUS.md),
 [strict memory matrix](typed-store-landing-20261010.md),
 [earlier lane history](../../docs/history/2026-10-11-u-imports-status-detail.md).
+
+Coordinator priority: `__mod_zone_page_state` and `_prb_read_valid`, then the
+remaining CPU-storage cluster. [Bitmap regression repair/CSV](bitmap-scan-regression-20261011.md)
+recovers `llc_count_cores` in paired focused KVM loads; 2,048 separate-native
+results match, next containing WK run pending. [Typed template stores/CSV](cpu-pointer-stores-20261011.md)
+make four tracing originals emit, with zero canonical admission credit;
+2,048 separate-native effects match, seven negative controls reject, and
+lowered pointer/NULL writers now enter conservative nullability tables.
+Annotations +0, total 1. The zone's dynamic byte index remains the next proof.
