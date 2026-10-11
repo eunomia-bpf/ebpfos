@@ -1,0 +1,9 @@
+run,mode,policy,trials,source_entries,outer_calls,nested_calls,target_reservations,outer_reservations,fresh_target_writes,late_write_attempts,late_write_rejections,reads,closures,copy_attempts,copies_rejected_while_target_active,migrations,migrations_while_other_object_reserved,held_outer_calls,access_reservations,access_releases,wrong_outer_returns,wrong_target_reads,wrong_final_target_counters,wrong_final_target_markers,wrong_target_sums,wrong_outer_states,target_states_matching_baseline,timeouts,errors
+proto-migration-access-object-20261011-01,native,no_migration,16,80,16,16,16,16,16,0,0,32,0,0,0,0,0,16,48,48,0,0,0,0,0,0,16,0,0
+proto-migration-access-object-20261011-01,native,borrow_other_object,16,128,16,16,0,16,16,16,16,32,16,16,0,16,16,16,32,32,16,16,16,16,16,0,0,0,0
+proto-migration-access-object-20261011-01,native,reserve_target_object,16,144,16,16,16,16,16,16,16,32,16,32,16,16,0,16,48,48,0,0,0,0,0,0,16,0,0
+proto-migration-access-object-20261011-01,native,return_before_target_close,16,128,16,16,0,16,16,16,16,32,16,16,0,16,0,16,32,32,0,0,0,0,0,0,16,0,0
+proto-migration-access-object-20261011-01,compiled,no_migration,16,80,16,16,16,16,16,0,0,32,0,0,0,0,0,16,48,48,0,0,0,0,0,0,16,0,0
+proto-migration-access-object-20261011-01,compiled,borrow_other_object,16,128,16,16,0,16,16,16,16,32,16,16,0,16,16,16,32,32,16,16,16,16,16,0,0,0,0
+proto-migration-access-object-20261011-01,compiled,reserve_target_object,16,144,16,16,16,16,16,16,16,32,16,32,16,16,0,16,48,48,0,0,0,0,0,0,16,0,0
+proto-migration-access-object-20261011-01,compiled,return_before_target_close,16,128,16,16,0,16,16,16,16,32,16,16,0,16,0,16,32,32,0,0,0,0,0,0,16,0,0

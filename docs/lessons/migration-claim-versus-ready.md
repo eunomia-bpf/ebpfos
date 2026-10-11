@@ -184,3 +184,34 @@ call, object and closure are measured. Recursion, exported references, source
 locks/RCU, automatic lowering, relative performance, general quiescence and
 retirement remain open. Design replacement safety and AGENTS.md retain the
 requirements; no product or verifier rule is added.
+
+## A reservation on one object did not protect its helper's other object
+
+[Migration access object](../../experiments/proto/migration-access-object/README.md)
+separates the object reserved by the outer call, A, from the object updated by
+its direct helper, B. Both have the same type and remain allocated. The outer
+call holds A's reservation after updating A and selecting B's counter address.
+All 16 policies without a separate B reservation per native/stock-JIT KVM
+guest allow B to migrate while A's access remains active. The helper later
+updates B's marker through its original counter address. Helper return, later
+reads and B's final counter, marker and sum are wrong; A's state remains correct.
+
+All 16 controls reserve B before selecting its address. Closure retains B's
+count, and an actual early copy attempt rejects with 16 while B is active.
+After the helper updates B and releases its reservation, copying succeeds and
+every original observation is preserved. All 16 return-before-target-close
+controls preserve the history too. All 48 independent late writers to B reject.
+Native and JIT match 128 trials, 3,072 object snapshots and 256 actor reports;
+all 64 loads admit. Each guest completes 480 entries, 160 reservations/releases
+and 64 held outer calls, with zero diagnostic timeouts, recursion misses or
+unexpected errors. First builds, guests and independent extraction succeed;
+compressed primary evidence remains.
+
+The earlier nested-access control used a field address in the same object
+covered by the outer call. Here owning A does not keep B's field meanings
+stable. Separately reserving B adds one reserve/release pair while retaining
+both record layouts; no relative performance is measured. Only two live
+objects, one helper and one migration are measured. Arbitrary object graphs,
+source locks/RCU, owner death, count overflow, automatic lowering, general
+quiescence and retirement remain open. Design replacement safety and AGENTS.md
+retain the requirements; no product or verifier rule is added.
