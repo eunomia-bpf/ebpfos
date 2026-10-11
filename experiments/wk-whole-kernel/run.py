@@ -113,7 +113,7 @@ def source_key():
     # extents; changed preparation must reach the next image snapshot.
     for p in [ROOT/'experiments/p-asm-files'/name for name in ('prepare-batch.py','rebind-objects.cpp')]:
         h.update(p.read_bytes())
-    assembly_objects=ROOT/'results/p-string-ports-20261010.tar.gz'
+    assembly_objects=CANONICAL/'assembly-source-objects.tar.gz'
     if assembly_objects.exists():h.update(digest(assembly_objects).encode())
     for p in [image_btf(), image_binary(), libbpf_archive(), *[CANONICAL/name for name in
             ['linked-ir.bc','vmlinux.btf','linker.map','p-source-table.tsv','feature-bits.tsv']]]:
@@ -1366,6 +1366,9 @@ def main():
         args.compare_stock = args.compare_stock.resolve()
         args.compiler_snapshot = args.compare_stock
     os.chdir(ROOT)
+    # A failed alternate-image attempt must wait on that image's source key,
+    # rather than treating configure_image inside run_once as a new change.
+    configure_image(args)
     while True:
         # A whole-image preparation crash must not kill the compiler-change
         # watcher. Keep its diagnostics and retry when the owner changes code.

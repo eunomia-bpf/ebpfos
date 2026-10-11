@@ -331,6 +331,24 @@ class Results(unittest.TestCase):
         self.assertIn('whole-image assembly crash',output.getvalue())
         self.assertIn('--watch',reload.call_args.args[1])
 
+    def test_failed_alternate_image_waits_for_a_real_input_change(self):
+        class Waiting(Exception): pass
+        image = Path('/tmp/wk-unchanged-alternate-image')
+        def failed_attempt(args):
+            run.configure_image(args)
+            raise RuntimeError('required source objects absent')
+        with patch('sys.argv', ['run.py', '--watch', '--jobs', '1', '--kernel-build', str(image)]), \
+             patch.object(run, 'KERNEL_BUILD', None), patch.object(run, 'CACHE', None), \
+             patch.object(run.os, 'chdir'), \
+             patch.object(run, 'source_key', side_effect=lambda: str(run.KERNEL_BUILD)), \
+             patch.object(run, 'run_once', side_effect=failed_attempt) as attempt, \
+             patch.object(run.time, 'sleep', side_effect=Waiting) as sleep, \
+             patch.object(run.os, 'execv', side_effect=AssertionError('unchanged image retried')), \
+             redirect_stdout(io.StringIO()):
+            with self.assertRaises(Waiting): run.main()
+        self.assertEqual(attempt.call_count, 1)
+        sleep.assert_called_once_with(30)
+
     def test_default_measurement_uses_canonical_guest(self):
         selected = run.KERNEL_BUILD
         try:

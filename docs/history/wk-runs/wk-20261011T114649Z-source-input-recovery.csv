@@ -1,0 +1,69 @@
+scope,key,value,raw_evidence
+recovery,setup_attempts,17,source-input-recovery/recovery.json.gz
+recovery,missing_archive_failures,16,source-input-recovery/recovery.json.gz
+recovery,interrupted_attempts,1,source-input-recovery/recovery.json.gz
+recovery,objects,29,source-input-recovery/recovery.json.gz
+recovery,object_bytes,496016,source-input-recovery/recovery.json.gz
+recovery,content_identity,"""8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb""",source-input-recovery/recovery.json.gz
+recovery,archive,"""/workspaces/canonical/20261006-2d3e88d9f/assembly-source-objects.tar.gz""",source-input-recovery/recovery.json.gz
+recovery,archive_bytes,41290,source-input-recovery/recovery.json.gz
+recovery,archive_sha256,"""cf86faac7a54663bb768dd45595e042b6729bb008f92352409b824801130752e""",source-input-recovery/recovery.json.gz
+recovery,catalog_sha256,"""8ffad261e26048c9d2848ec08d4cd22938c25ef84f0870814152a6c8800b87da""",source-input-recovery/recovery.json.gz
+recovery,catalog_matches_baseline,true,source-input-recovery/recovery.json.gz
+recovery,catalog_functions,497,source-input-recovery/recovery.json.gz
+recovery,matched_source_functions,66,source-input-recovery/recovery.json.gz
+recovery,WK_host_tests,196,source-input-recovery/recovery.json.gz
+recovery,WK_host_test_seconds,3.194,source-input-recovery/recovery.json.gz
+recovery,prepare_host_tests,3,source-input-recovery/recovery.json.gz
+recovery,prepare_host_test_seconds,16.993,source-input-recovery/recovery.json.gz
+recovery,before_prepare_failures,1,source-input-recovery/recovery.json.gz
+recovery,old_watcher_regression_failures,1,source-input-recovery/recovery.json.gz
+recovery,fixed_watcher_regression_passes,1,source-input-recovery/recovery.json.gz
+recovery,new_KVM_loads,0,source-input-recovery/recovery.json.gz
+recovery,restart_state,"""stopped; restart follows verified publication""",source-input-recovery/recovery.json.gz
+assembled object,arch/x86/boot/compressed/head_64.o,"{""relative"": ""arch/x86/boot/compressed/head_64.o"", ""bytes"": 6304, ""sha256"": ""0fd39b63f980662a2ca7e1566620a107307f2fa62c9ac56fdb243a7a2d14796f""}",source-input-recovery/objects.json.gz
+assembled object,arch/x86/entry/entry.o,"{""relative"": ""arch/x86/entry/entry.o"", ""bytes"": 4792, ""sha256"": ""29e25a0c5e893f4444c49121906b586ba8d46c1bbcceabb6e55d6da861fdf1e4""}",source-input-recovery/objects.json.gz
+assembled object,arch/x86/entry/entry_64.o,"{""relative"": ""arch/x86/entry/entry_64.o"", ""bytes"": 59368, ""sha256"": ""81469900a6b1ea6c9f3457f8fc90cb33c233be02da352acc0652c848d582319a""}",source-input-recovery/objects.json.gz
+assembled object,arch/x86/entry/thunk.o,"{""relative"": ""arch/x86/entry/thunk.o"", ""bytes"": 2864, ""sha256"": ""03a205ff04f44917bbedb4f976fafdc72bfdfa65a580fcdebcbd479d8f60f887""}",source-input-recovery/objects.json.gz
+assembled object,arch/x86/kernel/acpi/madt_playdead.o,"{""relative"": ""arch/x86/kernel/acpi/madt_playdead.o"", ""bytes"": 6168, ""sha256"": ""ad512b3e84cf13167e8ee6db66a4108f6d2c03593cef1a718410cdfc47bcd24e""}",source-input-recovery/objects.json.gz
+assembled object,arch/x86/kernel/ftrace_64.o,"{""relative"": ""arch/x86/kernel/ftrace_64.o"", ""bytes"": 6640, ""sha256"": ""fd4e3ab4f7b0a54403a356d80695c52c99a0e9650855d3202d86ec369dd6af55""}",source-input-recovery/objects.json.gz
+assembled object,arch/x86/kernel/head_64.o,"{""relative"": ""arch/x86/kernel/head_64.o"", ""bytes"": 314024, ""sha256"": ""cdab2f3b3d73ed79d3bf9fdb5ff19f786d0aaa4ac4eef586a7134a17bb95ec1f""}",source-input-recovery/objects.json.gz
+assembled object,arch/x86/kernel/ibt_selftest.o,"{""relative"": ""arch/x86/kernel/ibt_selftest.o"", ""bytes"": 2720, ""sha256"": ""a745ec602ecb4c9b021f59a5ed18d30baaa668d1b85e8a370f20c258f56217c4""}",source-input-recovery/objects.json.gz
+assembled object,arch/x86/kernel/irqflags.o,"{""relative"": ""arch/x86/kernel/irqflags.o"", ""bytes"": 2168, ""sha256"": ""37e96ce588775191f77fe153843c4367cff4530799cb04f844a14125f4396b6a""}",source-input-recovery/objects.json.gz
+assembled object,arch/x86/lib/clear_page_64.o,"{""relative"": ""arch/x86/lib/clear_page_64.o"", ""bytes"": 3440, ""sha256"": ""6b1757364471c4e825d481857227a139d46a5f67f5486dee4539480b6c5a1e02""}",source-input-recovery/objects.json.gz
+assembled object,arch/x86/lib/cmpxchg16b_emu.o,"{""relative"": ""arch/x86/lib/cmpxchg16b_emu.o"", ""bytes"": 1944, ""sha256"": ""95c6128d978d6001ae04f377064abdf5b529dd46ee36af24a44b411b24375841""}",source-input-recovery/objects.json.gz
+assembled object,arch/x86/lib/copy_mc_64.o,"{""relative"": ""arch/x86/lib/copy_mc_64.o"", ""bytes"": 2192, ""sha256"": ""24a6284b83e96236145ddacf18d555364770ff6036513519b74f9fe4e3158744""}",source-input-recovery/objects.json.gz
+assembled object,arch/x86/lib/copy_page_64.o,"{""relative"": ""arch/x86/lib/copy_page_64.o"", ""bytes"": 2968, ""sha256"": ""f03ee280697e0b6e4e94c2f687dda645bac15ec5c610b0f0c87de38f1c89af58""}",source-input-recovery/objects.json.gz
+assembled object,arch/x86/lib/copy_user_64.o,"{""relative"": ""arch/x86/lib/copy_user_64.o"", ""bytes"": 3888, ""sha256"": ""f55f6b45d4474505ce2519fa089621603a5f1593a40f4861fd78541d310f13a5""}",source-input-recovery/objects.json.gz
+assembled object,arch/x86/lib/copy_user_uncached_64.o,"{""relative"": ""arch/x86/lib/copy_user_uncached_64.o"", ""bytes"": 4808, ""sha256"": ""442ec9a0b85642aa22939c9cf048c60e414535cde7a19e0d2d5818f3a7d16047""}",source-input-recovery/objects.json.gz
+assembled object,arch/x86/lib/csum-copy_64.o,"{""relative"": ""arch/x86/lib/csum-copy_64.o"", ""bytes"": 4368, ""sha256"": ""785cda15a7445274d295295afe1537cf339b6976861904d5d2b2092036b6c2be""}",source-input-recovery/objects.json.gz
+assembled object,arch/x86/lib/getuser.o,"{""relative"": ""arch/x86/lib/getuser.o"", ""bytes"": 7792, ""sha256"": ""e7f7feef322f7ca329f96bb633a8a5c86c03863df8d3b6cc199ea6086d2ade1e""}",source-input-recovery/objects.json.gz
+assembled object,arch/x86/lib/hweight.o,"{""relative"": ""arch/x86/lib/hweight.o"", ""bytes"": 2680, ""sha256"": ""de461b376fea048636212963ac37fd8a4264bc013e16f18d5a246975e0409e8a""}",source-input-recovery/objects.json.gz
+assembled object,arch/x86/lib/memcpy_64.o,"{""relative"": ""arch/x86/lib/memcpy_64.o"", ""bytes"": 3256, ""sha256"": ""fd5d65fab47c00def30ae2915b6959c53d842aad13f628d39a1a9dbbce33fd03""}",source-input-recovery/objects.json.gz
+assembled object,arch/x86/lib/memmove_64.o,"{""relative"": ""arch/x86/lib/memmove_64.o"", ""bytes"": 3832, ""sha256"": ""2b492f817c616e670520bcda5119af59d06a12a415d1eb6f96aa9008496b9919""}",source-input-recovery/objects.json.gz
+assembled object,arch/x86/lib/memset_64.o,"{""relative"": ""arch/x86/lib/memset_64.o"", ""bytes"": 3152, ""sha256"": ""f7d6929377342a21e4160d57f6e752143fd9b7270813b9749976921d26543678""}",source-input-recovery/objects.json.gz
+assembled object,arch/x86/lib/msr-reg.o,"{""relative"": ""arch/x86/lib/msr-reg.o"", ""bytes"": 2432, ""sha256"": ""38dc975bfd842e602d9a8220558bcdd7c7cf78185ce6448fd43a1c2580eb7998""}",source-input-recovery/objects.json.gz
+assembled object,arch/x86/lib/putuser.o,"{""relative"": ""arch/x86/lib/putuser.o"", ""bytes"": 7112, ""sha256"": ""e7439effe257b3a6bea13a7b1450c7a884563be3033f7f5e3d3e1993f460aa9d""}",source-input-recovery/objects.json.gz
+assembled object,arch/x86/net/bpf_timed_may_goto.o,"{""relative"": ""arch/x86/net/bpf_timed_may_goto.o"", ""bytes"": 2280, ""sha256"": ""6048e4d0155cb5986b03ed119922f5c446612426afd4dbcfe1e9aae3b4d43d14""}",source-input-recovery/objects.json.gz
+assembled object,lib/crypto/x86/blake2s-core.o,"{""relative"": ""lib/crypto/x86/blake2s-core.o"", ""bytes"": 4424, ""sha256"": ""5c287fcaa79fac604d07e75969c326ac679b6ac07e9684ac8ff154876585f50f""}",source-input-recovery/objects.json.gz
+assembled object,lib/crypto/x86/sha256-avx-asm.o,"{""relative"": ""lib/crypto/x86/sha256-avx-asm.o"", ""bytes"": 7288, ""sha256"": ""3b1e7c82c8b23681b53f1270093fc1c8f90b003a1db65598003d267d4f69a2f4""}",source-input-recovery/objects.json.gz
+assembled object,lib/crypto/x86/sha256-avx2-asm.o,"{""relative"": ""lib/crypto/x86/sha256-avx2-asm.o"", ""bytes"": 9192, ""sha256"": ""9ec206d4ff2e5cfa37ede97895658a67ec72b134cd0e28d286982969a99daef1""}",source-input-recovery/objects.json.gz
+assembled object,lib/crypto/x86/sha256-ni-asm.o,"{""relative"": ""lib/crypto/x86/sha256-ni-asm.o"", ""bytes"": 6520, ""sha256"": ""396dae2f0f0ed7eff50302edcf23d5d9cb7a176d0ea566fb300d573d5ffd97e1""}",source-input-recovery/objects.json.gz
+assembled object,lib/crypto/x86/sha256-ssse3-asm.o,"{""relative"": ""lib/crypto/x86/sha256-ssse3-asm.o"", ""bytes"": 7400, ""sha256"": ""78f8fec1efd59c7e6f659cae6c080d7da18bc12b333aa3f0422e059d8ab61b8f""}",source-input-recovery/objects.json.gz
+incomplete setup attempt,results/wk-20261011T114649Z,RuntimeError,source-input-recovery/attempts.json.gz
+incomplete setup attempt,results/wk-20261011T114833Z,RuntimeError,source-input-recovery/attempts.json.gz
+incomplete setup attempt,results/wk-20261011T114839Z,RuntimeError,source-input-recovery/attempts.json.gz
+incomplete setup attempt,results/wk-20261011T114845Z,RuntimeError,source-input-recovery/attempts.json.gz
+incomplete setup attempt,results/wk-20261011T114851Z,RuntimeError,source-input-recovery/attempts.json.gz
+incomplete setup attempt,results/wk-20261011T114858Z,RuntimeError,source-input-recovery/attempts.json.gz
+incomplete setup attempt,results/wk-20261011T114904Z,RuntimeError,source-input-recovery/attempts.json.gz
+incomplete setup attempt,results/wk-20261011T114910Z,RuntimeError,source-input-recovery/attempts.json.gz
+incomplete setup attempt,results/wk-20261011T114916Z,RuntimeError,source-input-recovery/attempts.json.gz
+incomplete setup attempt,results/wk-20261011T114922Z,RuntimeError,source-input-recovery/attempts.json.gz
+incomplete setup attempt,results/wk-20261011T114928Z,RuntimeError,source-input-recovery/attempts.json.gz
+incomplete setup attempt,results/wk-20261011T114934Z,RuntimeError,source-input-recovery/attempts.json.gz
+incomplete setup attempt,results/wk-20261011T114941Z,RuntimeError,source-input-recovery/attempts.json.gz
+incomplete setup attempt,results/wk-20261011T114947Z,RuntimeError,source-input-recovery/attempts.json.gz
+incomplete setup attempt,results/wk-20261011T114953Z,RuntimeError,source-input-recovery/attempts.json.gz
+incomplete setup attempt,results/wk-20261011T114959Z,RuntimeError,source-input-recovery/attempts.json.gz
+incomplete setup attempt,results/wk-20261011T115005Z,ControllerRestart,source-input-recovery/attempts.json.gz

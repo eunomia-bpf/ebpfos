@@ -26,6 +26,20 @@ or speed measurement follows. [Producer report](../../experiments/p-asm-files/BA
 
 ## Root cause
 
+The [October 11 input recovery/CSV](../history/wk-runs/wk-20261011T114649Z-source-input-recovery.md)
+records a later missing archive at the first fresh L1 preparation. All 29
+assembled objects survived in their content-addressed store. Recovering that
+exact 496,016-byte set into a 41,290-byte durable canonical archive, outside
+historical `results/`, restores all 66 source matches and a byte-identical
+catalog. No IR, BTF or image was copied and no linked-only fallback used.
+The preparer's empty-archive control also exposed an uncaught ValueError
+returning 1 instead of the expected argument error 2; reporting that error
+through argparse retains the prior catalog. Three host controls and the
+196-test WK suite pass. Raw
+`results/wk-20261011T114649Z/source-input-recovery/` retains the initial failed
+control, final logs, object hashes and catalog comparison. New-image admission
+remains unmeasured; the separate watcher-key trap explains the repeated attempts.
+
 An archive-existence condition controlled whether to restore source objects;
 absence skipped restoration without failing or declaring a mode change.
 Preparation wrote its catalog before discovering an empty object archive.

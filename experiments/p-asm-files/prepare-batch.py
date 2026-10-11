@@ -54,7 +54,7 @@ def main():
     parser.add_argument('--object-build', type=Path, help='recheck assembly candidates in this rebuilt kernel output')
     parser.add_argument('--rebind-tool', type=Path, help='reuse this C++ rebind-objects executable; required with --object-build')
     parser.add_argument('--previous-object-build', type=Path, default=Path('.build/u-endstate-kernel'))
-    parser.add_argument('--source-object-archive', type=Path, default=ROOT/'results/p-string-ports-20261010.tar.gz',
+    parser.add_argument('--source-object-archive', type=Path, default=Path('/workspaces/canonical/20261006-2d3e88d9f/assembly-source-objects.tar.gz'),
                         help='retained assembled inputs; only source-objects/*.o are restored')
     parser.add_argument('--image-archive', type=Path, default=ROOT/'results/p-asm-files-20261007.tar.gz')
     parser.add_argument('--image-member', default='p-asm-files-20261007/image.elf')
@@ -74,7 +74,10 @@ def main():
     rows = [{key: row[key] for key in fields if key in row} for row in census['functions']]
     args.out.parent.mkdir(parents=True, exist_ok=True)
     if not args.object_build and not args.linked_only:
-        args.object_build,restored=restore_source_objects(args.source_object_archive,ROOT/'.build/asm-source-inputs')
+        try:
+            args.object_build,restored=restore_source_objects(args.source_object_archive,ROOT/'.build/asm-source-inputs')
+        except ValueError as error:
+            parser.error(str(error))
         print('restore source objects:',args.source_object_archive,'objects='+str(restored),flush=True)
         if args.rebind_tool is None:
             args.rebind_tool=args.out.parent/'assembly-input-tools/rebind-objects'
