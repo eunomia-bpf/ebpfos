@@ -1,0 +1,13 @@
+# Preserve global source contracts during extraction
+
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| Copy and remap actual global attachments on definitions **and declarations**, after dead-global cleanup; retain referenced source initializers | Pending WK next full run | Not run; no execution claim |
+
+Focused LLVM 18.1.3 checks extract only `__schedule`, `hrtimer_start_range_ns` and `ktime_get_with_offset` from WK's prepared image, referenced in place. The first two regain their existing per-CPU symbol contracts (`__perf_regs`, `hrtimer_bases`): the source analysis recognizes two CPU-selection calls again. The clock's ordinary indirect call stays unresolved. All three retain identical non-debug instruction structure, instruction/block counts and call operands, and pass LLVM verification. Stale unresolved-call markers remain; this is contract transport, not a closed dispatch or stock admission.
+
+The existing extraction control reproduces absent declaration metadata on the baseline. An intermediate candidate copied the aggregate initializer correctly, then `GlobalDCE` turned it into `null` despite its callee surviving. Attaching metadata after cleanup fixes that loss. Controls retain metadata-only function/global references and their real initializers, reproduce the unrelated-context-kind cache miss, preserve changed contracts, and compare complete IR/BPF ELF outputs. All eight existing lazy/eager extraction controls pass. These are host diagnostics, not KVM tests.
+
+Latest completed WK `20261011T020934Z` predates the change: **15,578 compiled / 2,545 own-body admitted / 2,398 closure-complete**. Its leading SC hubs remain APIC read **10,601**, APIC write **10,600**, clock **10,597** overlapping compiled closures blocked. Unknown key updates and unattributed writes still keep those target sets open; this check does not narrow them by prototype or discard possible targets. The published admission-loss partition names no SC-owned regression.
+
+[Key data](global-contracts-20261011.csv). Raw `results/sc-global-contracts-20261011/` (compressed after publication as `results/sc-global-contracts-20261011.tar.gz`) retains paired sources, failed/final controls, source/input hashes, selected units and readbacks. The initial WK prepared path disappeared during normal cleanup; failed opens are retained and both arms were rerun on `20261011T045218Z/prepared/linked.bc`. No canonical inputs were copied, no whole-image batch was launched. [Metadata liveness lesson](../../docs/lessons/license-load-metadata.md), [extractor versus serializer scope](../../docs/lessons/unit-context-control-expected-uncopied-metadata.md).

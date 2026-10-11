@@ -35,3 +35,9 @@ The linker retained compiler-emitted license data while coalescing constants, an
 ## Notice it early
 
 Run actual unit merging, internalization and GlobalDCE, then inspect the resulting license section and submit that object. Pair object opening with kernel BTF acceptance and actual stock loading; a successful host link cannot establish the metadata survived. [LK report](../history/toolchain-before-end-state/lk-native-routes/STATUS.md)
+
+## Recurrence: aggregate initializer metadata during extraction
+
+On 2026-10-11, the [SC global-contract comparison](../../experiments/sc-static-calls/GLOBAL-CONTRACTS-20261011.md) found a distinct layer of the same liveness problem: after remapping `{ ptr @callee, i64 42 }`, `GlobalDCE` deletes that aggregate constant's metadata-only use and leaves `!{null}`, even though the referenced callee remains in the unit. Retaining a target symbol alone therefore does not retain its enclosing initializer constant. A pre-cleanup module print and post-cleanup bitcode readback isolate this step in raw `results/sc-global-contracts-20261011/` (compressed archive cited by the report); the CSV separates the intermediate failure from final controls.
+
+The extractor now attaches remapped global source metadata after dead-global cleanup, including declarations and newly referenced objects' real initializers. Weak value handles avoid dereferencing globals removed by cleanup. The existing control covers metadata-only function/global references, source contract changes, full IR/BPF ELF equality, and eight lazy/eager cases. Three actual CORE bodies regain two CPU-selection source identities without changing instruction structure; stock admission and separate KVM execution remain pending. This extends compiler metadata retention, not runtime permissions or the allowed callback targets.

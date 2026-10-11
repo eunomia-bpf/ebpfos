@@ -87,7 +87,7 @@ static void materializeBody(Function &function) {
 class References : public ValueMaterializer {
   Module &unit;
 public:
-  SmallVector<std::pair<GlobalVariable *, GlobalVariable *>, 16> globals;
+  SmallVector<std::pair<GlobalVariable *, WeakTrackingVH>, 16> globals;
   explicit References(Module &m) : unit(m) {}
   Value *materialize(Value *value) override {
     if (auto *f = dyn_cast<Function>(value)) {
@@ -156,7 +156,10 @@ public:
       // it makes O2 fold reads to initial values and remove writes entirely.
       // This is an isolated measurement unit, not the whole kernel's users.
       copy->setLinkage(GlobalValue::ExternalLinkage);
-      if (g->hasInitializer()) globals.emplace_back(g, copy);
+      // Declarations also carry source storage contracts (for example an
+      // exposed per-CPU template). Keep them for the same remapping as data
+      // initializers; copyAttributesFrom does not copy global metadata.
+      globals.emplace_back(g, copy);
       return copy;
     }
     if (auto *a = dyn_cast<GlobalAlias>(value)) {
@@ -308,21 +311,34 @@ int main(int argc, char **argv) {
     CloneFunctionInto(copy, &root, mapping, CloneFunctionChangeType::DifferentModule,
         returns, "", nullptr, nullptr, &references);
     for (size_t n = 0; n < references.globals.size(); ++n) {
-      auto [original, global] = references.globals[n];
-      global->setInitializer(cast<Constant>(MapValue(original->getInitializer(), mapping, RF_None, nullptr, &references)));
-      SmallVector<MDNode *, 2> debug; original->getMetadata(LLVMContext::MD_dbg, debug);
-      for (MDNode *node : debug) global->addMetadata(LLVMContext::MD_dbg,
-          *MapMetadata(node, mapping, RF_None, nullptr, &references));
-      if (auto *origin = original->getMetadata("ebpfos.percpu.source"))
-        global->setMetadata("ebpfos.percpu.source", origin);
-      if (auto *storage = original->getMetadata("ebpfos.percpu.gs-only"))
-        global->setMetadata("ebpfos.percpu.gs-only", storage);
+      auto *original = references.globals[n].first;
+      auto *global = cast<GlobalVariable>(references.globals[n].second);
+      if (original->hasInitializer())
+        global->setInitializer(cast<Constant>(MapValue(original->getInitializer(), mapping, RF_None, nullptr, &references)));
     }
     copy->removeFnAttr(Attribute::AlwaysInline); copy->addFnAttr(Attribute::NoInline);
     ebpfos::normalizeDebugLinkage(*copy);
     ModuleAnalysisManager analyses;
     // GlobalDCE itself needs no registered analyses.
     GlobalDCEPass().run(*unit, analyses);
+    // GlobalDCE drops constants used only by metadata, even when their
+    // referenced functions survive. Attach source contracts after its cleanup
+    // so an aggregate initializer cannot silently become null.
+    for (auto &[original, global] : references.globals)
+      if (!global) mapping.erase(original);
+    for (size_t n = 0; n < references.globals.size(); ++n) {
+      auto *original = references.globals[n].first;
+      auto *global = dyn_cast_or_null<GlobalVariable>(references.globals[n].second);
+      if (!global) continue;
+      // An attachment can introduce another source object. Materialize its
+      // real initializer too; metadata references remain source effects.
+      if (original->hasInitializer() && !global->hasInitializer())
+        global->setInitializer(cast<Constant>(MapValue(original->getInitializer(), mapping, RF_None, nullptr, &references)));
+      SmallVector<std::pair<unsigned, MDNode *>, 4> metadata;
+      original->getAllMetadata(metadata);
+      for (auto [kind, node] : metadata)
+        global->addMetadata(kind, *MapMetadata(node, mapping, RF_None, nullptr, &references));
+    }
     StripDeadDebugInfoPass().run(*unit, analyses);
     if (verifyModule(*unit, &errs())) return 1;
     raw_fd_ostream stream(Out + "/" + std::to_string(index) + ".bc", ec);

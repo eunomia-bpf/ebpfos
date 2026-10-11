@@ -11,12 +11,19 @@ source_filename = "unit-context-control"
 target triple = "x86_64-unknown-linux-gnu"
 @storage = global [2 x i64] [i64 7, i64 11], align 8, !ebpfos.percpu.source !0
 @callback = global ptr @callee
+@metadata_payload = global i64 711, !source.storage !0
+@cpu_context = external global { ptr, i64 }, section ".ksyms", !ebpfos.percpu.symbol !3, !ebpfos.percpu.initializer !4, !source.storage !0, !source.related !5
 declare i64 @callee(i64) #0
+declare i64 @metadata_only(i64) #0
 define i64 @root(i64 %n) #0 !source.contract !0 {
   %old = load volatile i64, ptr @storage, align 8, !source.read !0
   %value = call i64 @callee(i64 %n)
+  %cpu = call ptr inttoptr (i64 154 to ptr)(ptr @cpu_context)
+  %slot = getelementptr { ptr, i64 }, ptr %cpu, i64 0, i32 1
+  %cpu_value = load volatile i64, ptr %slot
   %sum = add i64 %value, %old
-  ret i64 %sum, !source.return !0
+  %result = add i64 %sum, %cpu_value
+  ret i64 %result, !source.return !0
 }
 define i64 @unrelated(i64 %n) {
   ret i64 %n UNRELATED_METADATA
@@ -26,6 +33,9 @@ attributes #0 = { nounwind "source.attribute"="retained" }
 !0 = !{i64 42, !"retained contract"}
 !1 = !{i32 1, !"source.flag", i32 7}
 !2 = !{i32 2, !"Debug Info Version", i32 3}
+!3 = !{i32 17, i32 19}
+!4 = !{{ ptr, i64 } { ptr @metadata_only, i64 42 }}
+!5 = !{ptr @metadata_payload}
 '''
 
 
@@ -58,7 +68,10 @@ def main():
         assert printed('unrelated', False) == printed('unrelated', True)
         text = printed('before', False)
         for retained in (b'!ebpfos.percpu.source', b'!source.contract', b'!source.read',
-                         b'!source.return', b'!llvm.module.flags', b'"source.attribute"'):
+                         b'!source.return', b'!llvm.module.flags', b'"source.attribute"',
+                         b'!ebpfos.percpu.symbol', b'!ebpfos.percpu.initializer',
+                         b'!source.storage', b'{ ptr @metadata_only, i64 42 }', b'declare i64 @metadata_only',
+                         b'@metadata_payload = global i64 711', b'!source.related'):
             assert retained in text, retained
         # The same real BPF code/data/prototypes must reach LLVM's backend.
         for shared in (False, True):

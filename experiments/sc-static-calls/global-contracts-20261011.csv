@@ -1,0 +1,38 @@
+kind,function,metric,before,after,verdict,scope
+body,__schedule,instructions,683,683,equal,host LLVM IR
+body,__schedule,blocks,74,74,equal,host LLVM IR
+body,__schedule,nondebug_instruction_operands,all,all,equal,host LLVM IR
+calls,__schedule,CPU_selection_source,0,1,restored,host source classification
+calls,__schedule,calls_without_CPU_selection_source_identity,8,7,classified; target sets still open,host source classification
+body,__schedule,LLVM_verify,1,1,pass,host LLVM verifier
+body,hrtimer_start_range_ns,instructions,328,328,equal,host LLVM IR
+body,hrtimer_start_range_ns,blocks,35,35,equal,host LLVM IR
+body,hrtimer_start_range_ns,nondebug_instruction_operands,all,all,equal,host LLVM IR
+calls,hrtimer_start_range_ns,CPU_selection_source,0,1,restored,host source classification
+calls,hrtimer_start_range_ns,calls_without_CPU_selection_source_identity,1,0,classified; target sets still open,host source classification
+body,hrtimer_start_range_ns,LLVM_verify,1,1,pass,host LLVM verifier
+body,ktime_get_with_offset,instructions,120,120,equal,host LLVM IR
+body,ktime_get_with_offset,blocks,13,13,equal,host LLVM IR
+body,ktime_get_with_offset,nondebug_instruction_operands,all,all,equal,host LLVM IR
+calls,ktime_get_with_offset,CPU_selection_source,0,0,unchanged,host source classification
+calls,ktime_get_with_offset,calls_without_CPU_selection_source_identity,1,1,classified; target sets still open,host source classification
+body,ktime_get_with_offset,LLVM_verify,1,1,pass,host LLVM verifier
+control,final_context,"PASS: observed unused-kind miss, stable unit bytes, retained changed metadata, identical full IR and BPF ELF",,1,pass,host extraction and BPF backend; no KVM
+control,final_lazy,selected PASS,,1,pass,host LLVM extraction; no KVM
+control,final_lazy,shard PASS,,1,pass,host LLVM extraction; no KVM
+control,final_lazy,inventory PASS,,1,pass,host LLVM extraction; no KVM
+control,final_lazy,prepare PASS,,1,pass,host LLVM extraction; no KVM
+control,final_lazy,aliases PASS,,1,pass,host LLVM extraction; no KVM
+control,final_lazy,data aliases PASS,,1,pass,host LLVM extraction; no KVM
+control,final_lazy,text PASS,,1,pass,host LLVM extraction; no KVM
+control,final_lazy,prepared contracts PASS,,1,pass,host LLVM extraction; no KVM
+control,before_cleanup_candidate,aggregate initializer,present before GlobalDCE,null after GlobalDCE,observed failure; fixed,host diagnostic
+control,baseline,declaration symbol metadata,absent,absent,expected failing control,host diagnostic
+WK_priority,__ebpfos_bound_apic_call_read,overlapping compiled closures blocked,10601,pending,unchanged acceptance status,completed WK 20261011T020934Z; predates fix
+WK_priority,__ebpfos_bound_apic_call_write,overlapping compiled closures blocked,10600,pending,unchanged acceptance status,completed WK 20261011T020934Z; predates fix
+WK_priority,ktime_get_with_offset,overlapping compiled closures blocked,10597,pending,unchanged acceptance status,completed WK 20261011T020934Z; predates fix
+WK_headline,whole image,compiled,15578,pending,no rule attribution,completed WK 20261011T020934Z; predates fix
+WK_headline,whole image,own_body_admitted,2545,pending,no rule attribution,completed WK 20261011T020934Z; predates fix
+WK_headline,whole image,closure_complete,2398,pending,no rule attribution,completed WK 20261011T020934Z; predates fix
+acceptance,metadata transport,newly admitted,,pending,WK next full run required,no own whole-image run
+execution,metadata transport,differential,,not run,no execution claim,KVM native/eBPF separate test pending

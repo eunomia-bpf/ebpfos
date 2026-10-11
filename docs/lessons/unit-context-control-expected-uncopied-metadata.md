@@ -27,3 +27,7 @@ Run the proposed oracle through the unchanged upstream extractor first. Check su
 ## Related lessons
 
 [Context-kind cache misses](context-metadata-kind-cache-invalidation.md), [native instrumentation](native-instrumentation-on-bpf-target.md), [prepared baseline scope](candidate-preparation-changed-baseline.md), [debug attachment cloning](cloned-retained-debug-scopes.md).
+
+## Recurrence: an actual upstream declaration contract was missing
+
+The [2026-10-11 selected CORE readback](../../experiments/sc-static-calls/GLOBAL-CONTRACTS-20261011.md) establishes an upstream extraction bug separately from the historical serializer fixture: WK's prepared `hrtimer_bases` and `__perf_regs` declarations carry their per-CPU symbol contracts, but unchanged extraction drops them. The existing control was extended only after this real source loss was observed. Baseline and candidate use the same frozen inputs; both serializers preserve the candidate's retained contracts. Aggregate metadata deletion by dead-global cleanup is recorded in the existing [liveness lesson](license-load-metadata.md). No verifier gain or runtime behavior is inferred from this host control.
