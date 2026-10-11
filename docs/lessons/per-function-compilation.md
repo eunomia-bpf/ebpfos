@@ -39,6 +39,15 @@ Its `account_system_time` value 3→5 cannot be reported as an instruction delta
 Compressed original membership and selected rows retain this toolchain fact;
 neither a specialization edge nor an inventory count supplies admission.
 
+P's [68-body compiler readback/CSV](../../experiments/p-asm-files/BATCH.md)
+repeats the original/auxiliary population distinction: reading only completed
+`175901/per-function.jsonl.gz` found 27 selected names and failed the cohort
+join; its `auxiliary-functions.jsonl.gz` supplies the other 41 MC definitions.
+The extract cites each actual baseline table and current compressed row;
+reading both recovers all 68, with 59→61 emissions and no compilation losses.
+These auxiliary names do not enlarge the 20,965-original denominator, and
+host emissions do not establish named KVM admission or closure.
+
 The [completed October 11 `145603Z` named delta/CSV](../history/wk-runs/wk-20261011T145603Z-completed-name-delta.md)
 records 377 new original emissions, none admitted, while three already compiled
 bodies recover named own-body admission after prior nonnull-ABI preparation

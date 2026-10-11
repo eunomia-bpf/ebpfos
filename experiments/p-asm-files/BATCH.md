@@ -2,20 +2,23 @@
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
-| [P: MC unsigned MUL8/16/32/64, register and memory](unsigned-multiply-20261011.md) | 0 original admissions; `__const_udelay` newly compiles to 20 instructions. Focused load stops at missing dispatcher BTF; containing WK run pending | 1,024/1,024 separate-native/eBPF KVM pairs; five host flag controls pass |
+| [P: MC unsigned MUL8/16/32/64, register and memory](unsigned-multiply-20261011.md) | Admission pending; containing WK `210138` now emits `__const_udelay` at 20 instructions. The earlier focused load stopped at missing dispatcher BTF | 1,024/1,024 separate-native/eBPF KVM pairs; five host flag controls pass |
 | [V: share late register outputs with memory-input addresses](../v-verifier/LATE-OUTPUT-ABI-20261011.md) | Admission pending; containing WK `210138` newly emits `copy_from_kernel_nofault` at 91 instructions (paired focused check: 89 slots) | 8,192/8,192 separate-native/eBPF KVM pairs across four bounded load widths; arbitrary-address faults untested |
 
-[Two-core compiler CSV](wk-core-210138-compiler-20261011.csv) reads
-`results/wk-20261011T210138Z/rows/{11038,5300}.json.gz` against completed
-`results/wk-20261011T175901Z/per-function.jsonl.gz`: the nofault hub loses its
-incoming-R8 compilation failure; `_prb_read_valid` retains 205 instructions.
-Both prepared input hashes match the preceding run. Seven compiler artifacts
-changed; the 91-instruction result has no isolated attribution. This is host
-compiler feedback only: no new KVM execution or admission, and the other three
-selected core/MUL rows were pending at this readback.
+[68-body compiler CSV](wk-core-210138-compiler-20261011.csv) joins WK `210138`
+compressed rows to both completed `175901` original and auxiliary tables;
+each row cites its actual raw paths. Compilation rises **59 to 61**, with
+two gains and zero losses. The existing 41 MC definitions retain 39 emissions.
+Core results: nofault 91 instructions, `_prb_read_valid` 205,
+`sized_strscpy` 132 (previously 99), and `_copy_from_user` still fails at STAC.
+Prepared inputs change for `_copy_from_user` and `shmem_get_folio_gfp`;
+seven compiler artifacts changed, so there is no isolated total attribution.
+Host compiler feedback only; admission/closure and current P admission
+regressions remain pending WK. No new compiler or guest ran in this readback.
 
 Matching all-120 coverage remains **35 lifted / 47 aliases / 38 unavailable**.
-`sized_strscpy` compiles to 99 slots; completed WK rejects nullable-pointer arithmetic.
+Completed WK `175901` emitted `sized_strscpy` at 99 slots and rejected
+nullable-pointer arithmetic; the active 132-instruction body is not yet checked.
 `_prb_read_valid` compiles to 205 slots, but linked preparation stops at a
 GS-relative `MOV32rm` (U owns per-CPU semantics). `_copy_from_user` still needs
 the STAC/user-fault execution context. Frozen WK `175901` predates both table
