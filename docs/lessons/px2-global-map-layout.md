@@ -25,3 +25,25 @@ Inspect symbol offsets as well as map size; test one known value in each field b
 ## Related lessons
 
 [btf storage extent](btf-storage-extent.md), [workload oracle boundaries](workload-oracle-boundaries.md), [configured btf layout cohort](configured-btf-layout-cohort.md).
+
+
+## A WK fixture allocation had no BTF DATASEC, 2026-10-11
+
+The [atomic-OR prototype](../../experiments/proto/atomic-or-retry-collapse/analysis.md)
+reencounters the distinction between the emitted allocation and assumed
+metadata. The saved WK driver emits one internal `__wk_arg_0` byte array,
+with no global debug metadata; libbpf creates its .bss map, while lookup of
+a .bss BTF DATASEC fails. Both first helpers exit 6 after load and before
+invocation. This is a fixture discovery failure, not absent function BTF
+or a verifier rejection.
+
+For this sole-allocation diagnostic, its actual map size supplies the full
+32/256-byte buffer and its atomic field is at offset eight, as the source
+GEP and emitted accesses establish. Subsequent L1 comparisons verify every
+updated word and unchanged neighboring byte. This choice is confined to
+the known single allocation; it does not justify guessing offsets for
+multiple independent globals or arbitrary kernel objects. Source/ELF/BTF
+layout and actual map allocation are distinct pieces of evidence. Raw
+`results/proto-atomic-or-retry-collapse-20261011/` and the adjacent
+[attempt extract](../../experiments/proto/atomic-or-retry-collapse/attempts.csv)
+retain the initial failure and later configured-API failures separately.

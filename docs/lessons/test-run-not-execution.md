@@ -76,3 +76,25 @@ keep stock admission, unsupported canonical invocation and separate L1 execution
 distinct. Raw `results/proto-core-mask-unfold-20261011/` retains every attempt.
 This is another recurrence of the configured test-run limitation, with no new
 kernel change or claim that the canonical body executed.
+
+
+## Atomic-OR comparison attempts, 2026-10-11
+
+The [core atomic-OR prototype](../../experiments/proto/atomic-or-retry-collapse/analysis.md)
+repeats the configured-API boundary. Stock admits both collapsed globals,
+but its first comparison helper exits on absent fixture DATASEC metadata.
+After fixing that lookup, helpers fail test-run with `repeat=1` and no
+recorded API errno. Removing the option then captures `errno=524` for both
+entries. The first attribution to the option alone is withdrawn: checking
+the newer checkout's option rules did not establish the canonical image's
+configured facility. None of those canonical attempts executes a BPF entry.
+
+The identical BPF objects execute on the existing L1 image, matching 8,192
+sequential inputs and 64 concurrent-round outcomes against separately built
+native original bodies. Stock admission and that different-image execution
+remain separate in the [attempts](../../experiments/proto/atomic-or-retry-collapse/attempts.csv)
+and [guests](../../experiments/proto/atomic-or-retry-collapse/guests.csv).
+The initial transport's completion text did not check the helper rc;
+publication now requires the actual helper success. A guest's final marker
+proves transport completion, not source entry execution. Raw
+`results/proto-atomic-or-retry-collapse-20261011/` retains every attempt.

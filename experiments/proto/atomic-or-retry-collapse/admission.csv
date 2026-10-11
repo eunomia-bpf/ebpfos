@@ -1,0 +1,9 @@
+object,function,shape,linkage,body_slots,stack_bytes,rc,errno,stage,load_instructions,global_functions,processed,max_states_per_insn,total_states,peak_states,mark_read,verdict,root_independent_check,root_safe_for_prototype,raw
+0,irq_work_claim,original,global,26,0,-7,7,load,30,0,81930,4,823,823,0,jump_complexity,1,0,results/proto-atomic-or-retry-collapse-20261011/loads/0.verifier.gz
+1,irq_work_claim,original,static,26,0,-22,22,load,30,0,61,1,5,5,0,infinite_loop,0,0,results/proto-atomic-or-retry-collapse-20261011/loads/1.verifier.gz
+2,irq_work_claim,collapse,global,8,0,0,22,load,12,2,12,0,1,1,0,admitted,1,1,results/proto-atomic-or-retry-collapse-20261011/loads/2.verifier.gz
+3,irq_work_claim,collapse,static,8,0,0,22,load,12,1,12,0,1,1,0,admitted,0,0,results/proto-atomic-or-retry-collapse-20261011/loads/3.verifier.gz
+4,ring_buffer_record_off,original,global,21,0,-22,22,load,26,0,41,1,3,3,0,infinite_loop,1,0,results/proto-atomic-or-retry-collapse-20261011/loads/4.verifier.gz
+5,ring_buffer_record_off,original,static,21,0,-22,22,load,26,0,30,0,2,2,0,infinite_loop,0,0,results/proto-atomic-or-retry-collapse-20261011/loads/5.verifier.gz
+6,ring_buffer_record_off,collapse,global,4,0,0,22,load,9,2,8,0,0,0,0,admitted,1,1,results/proto-atomic-or-retry-collapse-20261011/loads/6.verifier.gz
+7,ring_buffer_record_off,collapse,static,4,0,0,22,load,9,1,8,0,0,0,0,admitted,0,0,results/proto-atomic-or-retry-collapse-20261011/loads/7.verifier.gz

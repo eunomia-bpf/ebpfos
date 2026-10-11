@@ -1,0 +1,6 @@
+attempt,image,version,vcpus,kvm,raw
+stock-admission,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,True,results/proto-atomic-or-retry-collapse-20261011/load--serial.log.gz
+initial-btf-lookup,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,True,results/proto-atomic-or-retry-collapse-20261011/exec--serial.log.gz
+canonical-repeat-option,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,True,results/proto-atomic-or-retry-collapse-20261011/corrected-exec/exec--serial.log.gz
+canonical-zero-options,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,True,results/proto-atomic-or-retry-collapse-20261011/final-exec/exec--serial.log.gz
+L1-execution,/workspaces/repository/.build/wk-typed-store-094d11884/image/arch/x86/boot/bzImage,Linux (none) 7.1.8 #1 SMP PREEMPT Sat Oct 10 19:09:32 UTC 2026 x86_64 GNU/Linux,4,True,results/proto-atomic-or-retry-collapse-20261011/l1-exec/exec--serial.log.gz

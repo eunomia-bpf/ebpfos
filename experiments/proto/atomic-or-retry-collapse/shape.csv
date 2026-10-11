@@ -1,0 +1,5 @@
+function,change,blocks,cmpxchg,atomicrmw,loads
+irq_work_claim,original,3,2,0,1
+irq_work_claim,atomic_or,2,0,1,1
+ring_buffer_record_off,original,3,2,0,1
+ring_buffer_record_off,atomic_or,2,0,1,1

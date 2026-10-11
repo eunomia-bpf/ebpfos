@@ -75,3 +75,38 @@ List all read/written registers, flags and bytes, plus atomic/context requiremen
 ## Related lessons
 
 [llvm fence](llvm-fence.md), [execution context](execution-context.md), [assembly stack and vectors](assembly-stack-and-vectors.md).
+
+
+## Core atomic-OR retries, 2026-10-11
+
+The [atomic-OR retry prototype](../../experiments/proto/atomic-or-retry-collapse/analysis.md)
+recurs on preserving the atomic operation's returned observation.
+Two saved WK bodies implement an OR through a volatile read and a
+compare-exchange retry. A C++ diagnostic recognizes their identical
+three-block shape and emits one volatile system-scope seq_cst atomic OR,
+retaining the initial volatile read, entry compiler barriers and winning
+old-word result. Canonical stock KVM admits both independent globals:
+`irq_work_claim` falls 26 to 8 BPF slots and `ring_buffer_record_off` 21 to 4.
+The originals reject for 8,193 pending jumps and an infinite loop respectively.
+Raw: `results/proto-atomic-or-retry-collapse-20261011/`.
+
+Only the existing test-run-enabled L1 image executes the comparison: 8,192
+sequential native/JIT inputs and 64 shared-word concurrent rounds match,
+including source return values and all neighboring bytes. Each IRQ round
+has one successful claimant among four pinned CPUs. This is aggregate finite
+concurrency evidence, not a publication-ordering proof or paired per-call
+linearization trace. Native uses the unchanged saved source CAS loop.
+Checking the newly stored pending bit instead of the atomic operation's old
+word would change 2,048 recorded sequential answers, even with correct final
+memory. Record-off does not use the old word; its emitted BPF OR is
+non-fetching, while IRQ uses fetching OR. The stock verifier decodes both
+although LLVM 18 objdump spells some of those encodings `<unknown>`.
+
+The useful compiler choice is to recover a supported ordinary-memory atomic
+operation when the source shape and complete effects justify it. Not every
+CAS loop is such an operation: conditional exits, retry work, widths,
+ordering and returned observations remain obligations. This prototype does
+not prove a general recognizer or authorize MMIO substitution, a loop cap,
+new verifier semantics or product adoption. Its global checks use WK's fixed
+writable memory-extent ABI; typed kernel-object lifetime and whole-image gain
+are separate. The compiler and U own integration under Design P1/P3/P4.

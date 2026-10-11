@@ -1,0 +1,10 @@
+attempt,object,helper_rc,completed_cases,test_run_errno,recorded_program_loads,bpf_invocations,raw
+stock-admission,0..7,0,0,,8,0,results/proto-atomic-or-retry-collapse-20261011/load--serial.log.gz
+initial-btf-lookup,3,6,0,,1,0,results/proto-atomic-or-retry-collapse-20261011/executions/3.rc.gz
+initial-btf-lookup,7,6,0,,1,0,results/proto-atomic-or-retry-collapse-20261011/executions/7.rc.gz
+canonical-repeat-option,3,10,0,,1,0,results/proto-atomic-or-retry-collapse-20261011/corrected-exec/executions/3.rc.gz
+canonical-repeat-option,7,10,0,,1,0,results/proto-atomic-or-retry-collapse-20261011/corrected-exec/executions/7.rc.gz
+canonical-zero-options,3,10,0,524,1,0,results/proto-atomic-or-retry-collapse-20261011/final-exec/executions/3.rc.gz
+canonical-zero-options,7,10,0,524,1,0,results/proto-atomic-or-retry-collapse-20261011/final-exec/executions/7.rc.gz
+L1-execution,3,0,4096,,1,12288,results/proto-atomic-or-retry-collapse-20261011/l1-exec/executions/3.rc.gz
+L1-execution,7,0,4096,,1,12288,results/proto-atomic-or-retry-collapse-20261011/l1-exec/executions/7.rc.gz
