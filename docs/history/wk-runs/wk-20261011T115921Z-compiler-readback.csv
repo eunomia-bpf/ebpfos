@@ -1,0 +1,182 @@
+scope,metric,value,raw_source
+completed compilation only,original_denominator,20965,compiler-readback/readback.json.gz
+completed compilation only,compiled_before,17217,compiler-readback/readback.json.gz
+completed compilation only,compiled_current,17248,compiler-readback/readback.json.gz
+completed compilation only,compiled_net,31,compiler-readback/readback.json.gz
+completed compilation only,auxiliary_total,474,compiler-readback/readback.json.gz
+completed compilation only,auxiliary_compiled,399,compiler-readback/readback.json.gz
+completed compilation only,compiler_failures,3717,compiler-readback/readback.json.gz
+completed compilation only,source_roots_with_uncompiled_callees,12143,compiler-readback/readback.json.gz
+completed compilation only,independent_reverse_rank_checks,25,compiler-readback/readback.json.gz
+completed compilation only,unimplemented_opcode,0,compiler-readback/readback.json.gz
+completed compilation only,compile_checkpoint_seconds,2108.899374165572,compiler-readback/readback.json.gz
+completed compilation only,previous_image,29ff660fa443c51d2c73e0d179cf8f0db222638828465e696e76088703d7be58,compiler-readback/readback.json.gz
+completed compilation only,current_image,5249affa16bb2b5be23864d6b51ab0e0a46ea502af1b1058550bf12f4bc42570,compiler-readback/readback.json.gz
+completed compilation only,same_canonical_IR_and_source_BTF,True,compiler-readback/readback.json.gz
+compiled original gained,ZSTD_decompressStream_simpleArgs,1,compiler-readback/readback.json.gz
+compiled original gained,__filemap_get_folio_mpol,1,compiler-readback/readback.json.gz
+compiled original gained,bpf_core_calc_relo,1,compiler-readback/readback.json.gz
+compiled original gained,bpf_struct_ops_prepare_trampoline,1,compiler-readback/readback.json.gz
+compiled original gained,btf_struct_ids_match,1,compiler-readback/readback.json.gz
+compiled original gained,do_check,1,compiler-readback/readback.json.gz
+compiled original gained,do_splice_direct_actor,1,compiler-readback/readback.json.gz
+compiled original gained,ebpfos_btf_struct_access,1,compiler-readback/readback.json.gz
+compiled original gained,fault_dirty_shared_page,1,compiler-readback/readback.json.gz
+compiled original gained,filemap_fault,1,compiler-readback/readback.json.gz
+compiled original gained,folio_end_read,1,compiler-readback/readback.json.gz
+compiled original gained,folio_mark_dirty_lock,1,compiler-readback/readback.json.gz
+compiled original gained,folio_unlock,1,compiler-readback/readback.json.gz
+compiled original gained,misc_register,1,compiler-readback/readback.json.gz
+compiled original gained,page_cache_pipe_buf_try_steal,1,compiler-readback/readback.json.gz
+compiled original gained,perf_trace_sched_wakeup_template,1,compiler-readback/readback.json.gz
+compiled original gained,queued_spin_lock_slowpath,1,compiler-readback/readback.json.gz
+compiled original gained,resilient_queued_spin_lock_slowpath,1,compiler-readback/readback.json.gz
+compiled original gained,shmem_file_read_iter,1,compiler-readback/readback.json.gz
+compiled original gained,shmem_file_splice_read,1,compiler-readback/readback.json.gz
+compiled original gained,shmem_get_folio_gfp,1,compiler-readback/readback.json.gz
+compiled original gained,shmem_get_link,1,compiler-readback/readback.json.gz
+compiled original gained,shmem_get_partial_folio,1,compiler-readback/readback.json.gz
+compiled original gained,shmem_read_folio_gfp,1,compiler-readback/readback.json.gz
+compiled original gained,shmem_symlink,1,compiler-readback/readback.json.gz
+compiled original gained,tty_init,1,compiler-readback/readback.json.gz
+compiled original gained,unlock_page,1,compiler-readback/readback.json.gz
+compiled original gained,update_iter,1,compiler-readback/readback.json.gz
+compiled original gained,vfs_dedupe_file_range_compare,1,compiler-readback/readback.json.gz
+compiled original gained,vtconsole_class_init,1,compiler-readback/readback.json.gz
+compiled original gained,vty_init,1,compiler-readback/readback.json.gz
+normalized direct compiler cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2189,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: typed CPU/context storage binding required,497,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,305,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=STAC; effect instruction requires its lowering: STAC,150,compiler-readback/readback.json.gz
+normalized direct compiler cause,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",97,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=CLI; effect instruction requires its lowering: CLI,86,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,70,compiler-readback/readback.json.gz
+normalized direct compiler cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",61,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=STI; effect instruction requires its lowering: STI,43,compiler-readback/readback.json.gz
+normalized direct compiler cause,codegen: unsupported argument ABI,40,compiler-readback/readback.json.gz
+normalized direct compiler cause,codegen: BPF stack limit exceeded,34,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,22,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,17,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,13,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,12,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,9,compiler-readback/readback.json.gz
+normalized direct compiler cause,codegen: unsupported LLVM opcode,7,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,6,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,6,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=LIDT64m; effect instruction requires its lowering: LIDT64m,5,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,4,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,4,compiler-readback/readback.json.gz
+normalized direct compiler cause,codegen: aggregate returns are not supported,4,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=LGDT64m; effect instruction requires its lowering: LGDT64m,3,compiler-readback/readback.json.gz
+normalized direct compiler cause,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",3,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=SGDT64m; effect instruction requires its lowering: SGDT64m,2,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,compiler-readback/readback.json.gz
+normalized direct compiler cause,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",2,compiler-readback/readback.json.gz
+normalized direct compiler cause,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",2,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,2,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: function reads incoming state not bound by its caller ABI: unbound.register.8,1,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,1,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=HLT; effect instruction requires its lowering: HLT,1,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,1,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,1,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,compiler-readback/readback.json.gz
+normalized direct compiler cause,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,1,compiler-readback/readback.json.gz
+normalized direct compiler cause,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",1,compiler-readback/readback.json.gz
+normalized direct compiler cause,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,compiler-readback/readback.json.gz
+normalized direct compiler cause,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,compiler-readback/readback.json.gz
+normalized direct compiler cause,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,compiler-readback/readback.json.gz
+source blocker (overlapping; not compiled),_copy_from_user,11917,compiler-readback/readback.json.gz
+source blocker (overlapping; not compiled),copy_from_kernel_nofault,11892,compiler-readback/readback.json.gz
+source blocker (overlapping; unavailable body or binding),__ebpfos_bound_apic_call_read,11890,compiler-readback/readback.json.gz
+source blocker (overlapping; unavailable body or binding),__ebpfos_bound_apic_call_write,11889,compiler-readback/readback.json.gz
+source blocker (overlapping; not compiled),__mod_zone_page_state,11886,compiler-readback/readback.json.gz
+source blocker (overlapping; not compiled),fwnode_property_read_int_array,11885,compiler-readback/readback.json.gz
+source blocker (overlapping; not compiled),ktime_get_with_offset,11885,compiler-readback/readback.json.gz
+source blocker (overlapping; not compiled),mod_node_page_state,11883,compiler-readback/readback.json.gz
+source blocker (overlapping; not compiled),native_write_cr4,11883,compiler-readback/readback.json.gz
+source blocker (overlapping; not compiled),strncpy_from_user,11883,compiler-readback/readback.json.gz
+source blocker (overlapping; not compiled),ktime_get_real_ts64,11881,compiler-readback/readback.json.gz
+source blocker (overlapping; not compiled),simple_read_from_buffer,11881,compiler-readback/readback.json.gz
+source blocker (overlapping; not compiled),emulate_push_stack,11880,compiler-readback/readback.json.gz
+source blocker (overlapping; not compiled),fwnode_get_next_child_node,11880,compiler-readback/readback.json.gz
+source blocker (overlapping; not compiled),ktime_get,11880,compiler-readback/readback.json.gz
+source blocker (overlapping; not compiled),strnlen_user,11880,compiler-readback/readback.json.gz
+source blocker (overlapping; not compiled),__next_mem_range,11879,compiler-readback/readback.json.gz
+source blocker (overlapping; not compiled),__ns_ref_active_get,11879,compiler-readback/readback.json.gz
+source blocker (overlapping; not compiled),__ns_ref_active_put,11879,compiler-readback/readback.json.gz
+source blocker (overlapping; not compiled),__wake_up_common,11879,compiler-readback/readback.json.gz
+source blocker (overlapping; not compiled),check_zeroed_user,11879,compiler-readback/readback.json.gz
+source blocker (overlapping; unavailable body or binding),return_to_handler,11879,compiler-readback/readback.json.gz
+source blocker (overlapping; not compiled),__apply_microcode,11878,compiler-readback/readback.json.gz
+source blocker (overlapping; not compiled),__irq_disable,11878,compiler-readback/readback.json.gz
+source blocker (overlapping; not compiled),__irq_domain_activate_irq,11878,compiler-readback/readback.json.gz
+compile checkpoint cache operation,blob_decode_executed,35327,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/abi.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/arg-packets.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/asm-files.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/assembly.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/bindings.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/bounds.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/clamp.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/cttz.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/driver_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/fences.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/field-tool_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/field_authority_load_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/field_authority_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/identities.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/induction.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/kop-bindings.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/linker_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/loader_executed,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/loop-counts.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/memory.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/offsets.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/result-codec_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/returns.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/rounded.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/roundtrips.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/scalar-switches.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/scaled.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/sections.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/subprograms.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/tables.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/types.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/units_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,build/wide-integers.so_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,extraction_executed,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,function_prefix_executed,21439,compiler-checkpoint.json.gz
+compile checkpoint cache operation,function_prefix_saved_executed,21439,compiler-checkpoint.json.gz
+compile checkpoint cache operation,function_result_executed,21439,compiler-checkpoint.json.gz
+compile checkpoint cache operation,image/assembly_executed,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,image/bindings_executed,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,image/original-inventory_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,image/prepare_executed,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,image/prepared-inventory_executed,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,image/source-names_reused,1,compiler-checkpoint.json.gz
+compile checkpoint cache operation,lower/assembly-requirements_executed,19197,compiler-checkpoint.json.gz
+compile checkpoint cache operation,lower/assembly_executed,21439,compiler-checkpoint.json.gz
+compile checkpoint cache operation,lower/codegen_executed,17736,compiler-checkpoint.json.gz
+compile checkpoint cache operation,lower/idioms_executed,21439,compiler-checkpoint.json.gz
+compile checkpoint cache operation,lower/memory-lowering_executed,21439,compiler-checkpoint.json.gz
+compile checkpoint cache operation,lower/optimize_executed,21439,compiler-checkpoint.json.gz
+compile checkpoint cache operation,lower/refine_executed,21439,compiler-checkpoint.json.gz
+compile checkpoint cache operation,lower/types_executed,21439,compiler-checkpoint.json.gz
+changed compiler artifact,arg-packets.so,1,identity.json.gz versus ../wk-20261011T081925Z/identity.json.gz
+changed compiler artifact,asm-files.so,1,identity.json.gz versus ../wk-20261011T081925Z/identity.json.gz
+changed compiler artifact,assembly.so,1,identity.json.gz versus ../wk-20261011T081925Z/identity.json.gz
+changed compiler artifact,bindings.so,1,identity.json.gz versus ../wk-20261011T081925Z/identity.json.gz
+changed compiler artifact,driver,1,identity.json.gz versus ../wk-20261011T081925Z/identity.json.gz
+changed compiler artifact,fences.so,1,identity.json.gz versus ../wk-20261011T081925Z/identity.json.gz
+changed compiler artifact,field-tool,1,identity.json.gz versus ../wk-20261011T081925Z/identity.json.gz
+changed compiler artifact,kop-bindings.so,1,identity.json.gz versus ../wk-20261011T081925Z/identity.json.gz
+changed compiler artifact,memory.so,1,identity.json.gz versus ../wk-20261011T081925Z/identity.json.gz
+changed compiler artifact,subprograms.so,1,identity.json.gz versus ../wk-20261011T081925Z/identity.json.gz
+changed compiler artifact,types.so,1,identity.json.gz versus ../wk-20261011T081925Z/identity.json.gz
+changed compiler artifact,units,1,identity.json.gz versus ../wk-20261011T081925Z/identity.json.gz
