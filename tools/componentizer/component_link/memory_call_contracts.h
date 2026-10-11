@@ -1,9 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "llvm/ADT/SmallPtrSet.h"
-#include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/DebugInfoMetadata.h"
-#include "llvm/IR/Dominators.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
@@ -67,18 +65,16 @@ inline bool nonnullMemoryMember(llvm::Value *value,const llvm::Function &caller)
   };
   return known(known,value,APInt(layout.getIndexSizeInBits(0),0));
 }
-// The pinned upstream check_mem_reg accepts literal NULL before checking a
-// nonnull global-memory argument. Do not rely on that hole. Enforce the emitted
-// ABI's null exclusion statically in LLVM, with no new runtime instructions or
-// optimizer attributes. The stock verifier still checks memory bounds, writable
-// storage and initialization. A caller's identical ABI is an entry precondition;
-// every compiled incoming call must establish it in turn.
+// Reject an explicitly invalid NULL call early. Other source values retain
+// their existing BTF argument contract and original instructions: L1 checks
+// both literal NULL and nullable pointer states at the actual global call,
+// together with bounds, writable storage and initialization. Failure of the
+// LLVM nonzero analysis is not evidence that this verifier obligation fails.
 inline unsigned checkMemoryCallContracts(llvm::Module &module) {
   using namespace llvm;
   unsigned checked=0;
   for(Function &caller:module) {
     if(caller.isDeclaration())continue;
-    DominatorTree dominators(caller);
     for(Instruction &instruction:instructions(caller)) {
       auto *call=dyn_cast<CallBase>(&instruction);
       if(!call || call->isInlineAsm())continue;
@@ -89,9 +85,7 @@ inline unsigned checkMemoryCallContracts(llvm::Module &module) {
         unsigned index=formal.getArgNo();
         if(index>=call->arg_size())report_fatal_error("nonnull memory ABI: missing call argument");
         Value *value=call->getArgOperand(index);
-        bool known=isKnownNonZero(value,module.getDataLayout(),0,nullptr,call,&dominators);
-        if(!known)known=nonnullMemoryMember(value,caller);
-        if(!known) {
+        if(isa<ConstantPointerNull>(value->stripPointerCasts())) {
           errs()<<"NONNULL_MEMORY_CALL caller="<<caller.getName()<<" callee="<<callee->getName()
                 <<" argument="<<index<<" value="<<*value<<'\n';
           report_fatal_error("nonnull memory ABI: caller must statically prove a non-null object");

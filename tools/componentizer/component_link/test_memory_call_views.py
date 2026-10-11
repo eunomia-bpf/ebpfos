@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Required memory retains null exclusion through source constant views."""
+"""Memory views retain instructions and BTF obligations for L1 call checking."""
 import argparse,json,os,subprocess
 from pathlib import Path
 
@@ -54,10 +54,10 @@ def main():
  assert 'phi ptr' in ordinary or 'select i1' in ordinary
  (a.out/'ordinary.ll').write_text(ordinary)
  run('ordinary-ir',['opt-18','-passes=verify',a.out/'ordinary.ll','-o',a.out/'ordinary.bc'])
- for label,plugin,ok in [('baseline',a.baseline_plugin,False),('repaired',a.plugin,True)]:
+ for label,plugin,ok in [('baseline',a.baseline_plugin,True),('repaired',a.plugin,True)]:
   run(label,['opt-18','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',a.out/'ordinary.bc','-o',a.out/(label+'.bc')],ok=ok)
  run('instructions',['llvm-diff-18',a.out/'ordinary.bc',a.out/'repaired.bc'])
- # These would exploit upstream's literal-NULL shortcut if emitted unchecked.
+ # Only an explicit NULL is rejected early; L1 decides the other obligations.
  invalid={
   'null':'word invalid(void){return write_bytes(0,0);}',
   'nullable_join':'word invalid(struct block*p __attribute__((btf_decl_tag("arg:nonnull"))),word n){return write_bytes(n ? p->bytes+8:0,n);}',
@@ -73,8 +73,11 @@ def main():
   run(label+'-types',['opt-18','-load-pass-plugin='+str(a.type_plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/(label+'.bc'),'-o',a.out/(label+'-typed.bc')],env)
   ir=run(label+'-ir',['llvm-dis-18',a.out/(label+'-typed.bc'),'-o','-'])
   (a.out/(label+'-ordinary.ll')).write_text(ir.replace('getelementptr inbounds ','getelementptr '))
-  run(label+'-check',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',a.out/(label+'-ordinary.ll'),'-disable-output'],ok=False)
- summary=dict(constant_and_joined_memory_views=True,minimum_extent_is_not_allocation_size=True,ordinary_geps=True,exclusions=list(invalid),instructions_unchanged=True,stock_bounds_unchanged=True,admission_claim=False,execution_claim=False)
+  result=a.out/(label+'-checked.bc')
+  run(label+'-baseline',['opt-18','-load-pass-plugin='+str(a.baseline_plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',a.out/(label+'-ordinary.ll'),'-disable-output'],ok=False)
+  run(label+'-check',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',a.out/(label+'-ordinary.ll'),'-o',result],ok=label!='null')
+  if label!='null':run(label+'-instructions',['llvm-diff-18',a.out/(label+'-ordinary.ll'),result])
+ summary=dict(constant_and_joined_memory_views=True,minimum_extent_is_not_allocation_size=True,ordinary_geps=True,exclusions=['null'],deferred_to_verifier=[n for n in invalid if n!='null'],instructions_unchanged=True,stock_bounds_unchanged=True,admission_claim=False,execution_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
 
 if __name__=='__main__':main()

@@ -45,3 +45,13 @@ not authorize a pointer mask. The successful arithmetic representative supplies
 the buffer's byte offset as a scalar and leaves the original pointer-mask
 refusal explicit. Raw `results/p-register-alignment-20261011.tar.gz` retains
 both controls; no pointer-kind conversion or bytecode repair was introduced.
+
+## Nullable select recurrence, 2026-10-11
+
+In the [nonnull-call control/CSV](../../experiments/v-verifier/NONNULL-CALL-PROOF-20261011.md),
+LLVM 18 lowers a pointer/NULL choice to pointer AND. Real KVM rejects
+`NULLABLE_SLOT` at that mask before reaching the call; this cannot establish
+nullable-call checking. Volatile branch-specific reloads and a genuinely
+nullable global prototype instead reach the call and reject at its nonnull
+argument check. Raw `results/v-nonnull-call-proof-20261011/` retains all three
+controls. No pointer-mask repair or changed verifier policy is introduced.

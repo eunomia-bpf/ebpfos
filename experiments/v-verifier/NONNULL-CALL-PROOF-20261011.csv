@@ -1,0 +1,208 @@
+group,name,value,detail,evidence
+source,tools/componentizer/component_link/memory_call_contracts.h,6756d4c3aebf36ccfecd0d32ee9c3cd2955fe22421079a5e6094b1e183eee2b4,final working source,source-candidate/tools/componentizer/component_link/memory_call_contracts.h
+source,tools/componentizer/component_link/test_memory_call_contracts.py,f20dffbe4747011cc0c1177ef6807b1fcabbd1e8ac5ae079d39d726df2162b77,final working source,source-candidate/tools/componentizer/component_link/test_memory_call_contracts.py
+source,tools/componentizer/component_link/test_memory_call_views.py,59e6c14fa6e127bed2064ba4b278bd2d586ef4ea29aa277254202bcc845eb399,final working source,source-candidate/tools/componentizer/component_link/test_memory_call_views.py
+source,tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c,f0154fc59070f6f5f03fc9fd293919674d1f0570bf8a9ddc12931313efc6b82d,final working source,source-candidate/tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c
+artifact,baseline-subprograms.so,1ef40bbe02fad623948c8ae21a709bb9b373acb72b2bfc79fb7c02035779ce4a,,baseline-subprograms.so
+artifact,candidate-subprograms.so,3818ce5852beb9afe759574e9fefec0e8c9a4d7931cda0e90239813c4b279e2c,,candidate-subprograms.so
+artifact,final-subprograms.so,cc8db05b7c521f0bbceca275f99e70f6e14f713067e8f3c5ab9940da3a34d3c6,,final-subprograms.so
+artifact,selected-source.bc,5ef06d70ac29c6a985a69111c9dfba58b6c2a77d54b157a4e2e05df7ec3cf0a3,,selected-source.bc
+scope,WK snapshot,111520Z,17217 compiled;2962 own-body;2734 closure; frozen predecessor plugins,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK_candidate,intel_pmu_pebs_add,542,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,intel_pmu_pebs_del,545,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,get_stack_info_noinstr,943,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,get_cpu_cap,1510,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,recalc_sigpending,3170,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,param_set_ushort,3602,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,param_set_ulong,3603,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,param_set_ullong,3604,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,param_set_uint,3606,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,param_set_short,3607,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,param_set_long,3608,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,param_set_int,3610,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,param_set_hexint,3611,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,param_set_byte,3615,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,param_set_bool_enable_only,3616,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,param_set_bool,3617,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,__dequeue_entity,4494,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,get_next_freq,4858,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,irq_affinity_setup,5322,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,rcu_watching_snap_save,5895,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,__remove_hrtimer,6351,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,remove_hrtimer,6360,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,__ftrace_hash_rec_update,6845,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,ftrace_hash_rec_update_modify,6886,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,rb_flush_buffer_cb,7109,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,filter_build_regex,7840,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,bpf_adj_branches,8333,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,bpf_remove_insns,8348,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,widen_imprecise_scalars,8689,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,collect_linked_regs,8692,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,sync_linked_regs,8695,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,mark_ptr_or_null_regs,8697,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,release_reference,8728,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,clear_all_pkt_pointers,8747,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,invalidate_non_owning_refs,8762,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,range_it_remove,9886,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,range_it_insert,9890,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,perf_event_set_state,10482,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,add_event_to_ctx,10525,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,snapshot_page,11524,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,pcpu_alloc_area,11698,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,pcpu_free_area,11703,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,pcpu_block_update_hint_alloc,11720,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,pcpu_block_refresh_hint,11721,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,vma_interval_tree_insert,11848,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,vma_interval_tree_remove,11850,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,vma_interval_tree_insert_after,11854,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,anon_vma_interval_tree_insert,11855,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,anon_vma_interval_tree_remove,11857,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,tlb_gather_mmu_vma,12149,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,vrm_stat_account,12177,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,__remove_shared_vm_struct,12398,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,__vma_link_file,12399,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,proc_dir_llseek,14613,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,stable_page_flags,14798,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,uuid_parse,15201,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,guid_parse,15205,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,bitmap_parselist,15391,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,zlib_inflate,15565,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,ZSTD_initStaticDCtx,15638,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,ZSTD_initStaticDStream,15677,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,xz_dec_lzma2_run,15758,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,lzma_main,15759,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,xz_dec_bcj_run,15765,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,__wrmsr_safe_regs_on_cpu,15802,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,__rdmsr_safe_regs_on_cpu,15813,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,acpi_get_resource_memory,16171,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,acpi_gpe_set_masked_gpes,16371,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,vc_t416_color,18097,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,uart_get_baud_rate,18207,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,device_store_bool,18534,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,atkbd_set_force_release,19455,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,radix_tree_tag_clear,20690,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,ip_addr_string,20813,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_candidate,ip6_addr_string_sa,20842,old types gate failed;candidate admission not measured,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+WK_regression,is_x86_event,False,R1 invalid mem access 'untrusted_ptr_or_null_',results/wk-20261011T111520Z/per-function.jsonl.gz
+WK_regression,init_scattered_cpuid_features,True,,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK_regression,regsafe,True,,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK_regression,regs_exact,True,,results/wk-20261011T111520Z/per-function.jsonl.gz
+WK_regression,inat_get_avx_attribute,True,,results/wk-20261011T111520Z/per-function.jsonl.gz
+scoped_codegen,get_cpu_cap:baseline,-6,init_scattered_cpuid_features;types,scoped-summary.json
+scoped_codegen,get_cpu_cap:candidate,0,init_scattered_cpuid_features;codegen,scoped-summary.json
+scoped_codegen,ZSTD_initStaticDCtx:baseline,-6,ZSTD_initDCtx_internal;types,scoped-summary.json
+scoped_codegen,ZSTD_initStaticDCtx:candidate,0,ZSTD_initDCtx_internal;codegen,scoped-summary.json
+differential,paired_cases,8192,six observation words per pair,differential/comparison.json
+differential,differences,0,six observation words per pair,differential/comparison.json
+differential,entry,__v_scalar_driver,six observation words per pair,differential/comparison.json
+differential,verifier_entry,memory_call_update,six observation words per pair,differential/comparison.json
+differential,vcpus,4,six observation words per pair,differential/comparison.json
+differential,image,/workspaces/repository/.build/wk-typed-store-c6e040983/image/arch/x86/boot/bzImage,six observation words per pair,differential/comparison.json
+differential,image_sha256,5249affa16bb2b5be23864d6b51ab0e0a46ea502af1b1058550bf12f4bc42570,six observation words per pair,differential/comparison.json
+differential,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,six observation words per pair,differential/comparison.json
+differential,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,six observation words per pair,differential/comparison.json
+differential,plugin_sha256,3818ce5852beb9afe759574e9fefec0e8c9a4d7931cda0e90239813c4b279e2c,six observation words per pair,differential/comparison.json
+differential,processed_instructions,57,memory_call_update independently safe,differential/stock-verifier.log
+KVM_load_only,VALID,0,"14: (7b) *(u64 *)(r1 +0) = r3         ; R1=mem(sz=8) R3=scalar()
+15: (79) r0 = *(u64 *)(r1 +0)         ; R0=scalar() R1=mem(sz=8)
+16: (95) exit
+Func#1 ('need') is safe for any args that match its prototype
+processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",negative-summary.json
+KVM_load_only,NULL_SLOT,-22,"4: (79) r2 = *(u64 *)(r6 +8)          ; R2=scalar() R6=ctx()
+5: (85) call pc+3
+arg#0 is expected to be non-NULL
+Caller passes invalid args into func#1 ('need')
+processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",negative-summary.json
+KVM_load_only,NULLABLE_SLOT,-13,"mark_precise: frame0: regs=r1 stack= before 3: (57) r1 &= 1
+mark_precise: frame0: regs=r1 stack= before 2: (7b) *(u64 *)(r10 -8) = r1
+mark_precise: frame0: regs=r1 stack= before 1: (79) r1 = *(u64 *)(r6 +0)
+R1 bitwise operator &= on pointer prohibited
+processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0;before call;not nullable-call evidence",negative-summary.json
+KVM_load_only,UNKNOWN,-22,"2: (79) r1 = *(u64 *)(r6 +0)          ; R1=scalar() R6=ctx()
+3: (85) call pc+3
+R1 type=scalar expected=fp
+Caller passes invalid args into func#1 ('need')
+processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",negative-summary.json
+KVM_load_only,ONEPAST,-22,"6: (07) r1 += 0                       ; R1=fp0
+7: (85) call pc+3
+invalid read from stack R1 off=0 size=8
+Caller passes invalid args into func#1 ('need')
+processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",negative-summary.json
+KVM_load_only,UNINITIALIZED,0,"10: (7b) *(u64 *)(r1 +0) = r3         ; R1=mem(sz=8) R3=scalar()
+11: (79) r0 = *(u64 *)(r1 +0)         ; R0=scalar() R1=mem(sz=8)
+12: (95) exit
+Func#1 ('need') is safe for any args that match its prototype
+processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0;privileged stock policy;not executed;baseline object identical",negative-summary.json
+KVM_load_only,READONLY,-13,"8: (79) r3 = *(u64 *)(r2 +0)          ; frame1: R2=map_value(ks=4,vs=8) R3=19
+9: (0f) r3 += r1                      ; frame1: R1=scalar() R3=scalar()
+10: (7b) *(u64 *)(r2 +0) = r3
+write into map forbidden, value_size=8 off=0 size=8
+processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",negative-summary.json
+KVM_load_only,LITERAL_NULL,-22,"2: (b7) r1 = 0                        ; R1=0
+3: (85) call pc+3
+arg#0 is expected to be non-NULL
+Caller passes invalid args into func#1 ('need')
+processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0;compiler refuses;raw llc object tests L1 only;not executed",negative-summary.json
+KVM_load_only,NULLABLE_GLOBAL,-22,"10: R1=mem_or_null(id=2,sz=8) R2=scalar() R10=fp0
+; __attribute__((noinline)) word optional(word *p,word v){return need(p,v);} @ source.c:7
+10: (85) call pc+1
+arg#0 is expected to be non-NULL
+Caller passes invalid args into func#2 ('need')
+processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",nullable-summary.json
+KVM_load_only,NULLABLE_RELOAD,-22,"16: (79) r1 = *(u64 *)(r2 +0)         ; R1=0 R2=fp-24 fp-24=0
+17: (79) r2 = *(u64 *)(r6 +8)         ; R2=scalar() R6=ctx()
+18: (85) call pc+3
+arg#0 is expected to be non-NULL
+Caller passes invalid args into func#1 ('need')
+processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",nullable-summary.json
+host_contract,O1-VALID_CALL,0,expected accept=True,host-contracts-final-plugin/summary.json
+host_contract,O1-NULL_CALL,-6,expected accept=False,host-contracts-final-plugin/summary.json
+host_contract,O1-UNKNOWN_CALL,0,expected accept=True,host-contracts-final-plugin/summary.json
+host_contract,O1-GUARDED_CALL,0,expected accept=True,host-contracts-final-plugin/summary.json
+host_contract,O1-FORWARDED_CALL,0,expected accept=True,host-contracts-final-plugin/summary.json
+host_contract,O0-VALID_CALL,0,expected accept=True,host-contracts-final-plugin/summary.json
+host_contract,O0-NULL_CALL,-6,expected accept=False,host-contracts-final-plugin/summary.json
+host,constant_and_joined_memory_views,true,,host-views-final-plugin/summary.json
+host,minimum_extent_is_not_allocation_size,true,,host-views-final-plugin/summary.json
+host,ordinary_geps,true,,host-views-final-plugin/summary.json
+host,exclusions,"[""null""]",,host-views-final-plugin/summary.json
+host,deferred_to_verifier,"[""nullable_join"", ""nullable_phi"", ""unknown"", ""negative"", ""dynamic""]",,host-views-final-plugin/summary.json
+host,instructions_unchanged,true,,host-views-final-plugin/summary.json
+host,stock_bounds_unchanged,true,,host-views-final-plugin/summary.json
+host,admission_claim,false,,host-views-final-plugin/summary.json
+host,execution_claim,false,,host-views-final-plugin/summary.json
+host,fixed_byte_extents,"[20, 16, 7, 40, 40, 96, 43, 16, 43, 12, 16, 17, 17, 3, 8]",,host-byte-compatibility-final/summary.json
+host,exclusions,29,,host-byte-compatibility-final/summary.json
+host,bounded_pointer_recurrences,true,,host-byte-compatibility-final/summary.json
+host,numeric_address_difference_extents,"[8, 8]",,host-byte-compatibility-final/summary.json
+host,pointer_reconstruction_and_qualified_outputs_excluded,true,,host-byte-compatibility-final/summary.json
+host,bounded_returned_views_keep_existing_result_abi,true,,host-byte-compatibility-final/summary.json
+host,unknown_negative_foreign_and_escaping_loops_excluded,true,,host-byte-compatibility-final/summary.json
+host,source_types_and_instructions_retained,true,,host-byte-compatibility-final/summary.json
+host,executable_bytes_unchanged,true,,host-byte-compatibility-final/summary.json
+host,incompatible_source_type_rejected,true,,host-byte-compatibility-final/summary.json
+host,literal_null_rejected,true,,host-byte-compatibility-final/summary.json
+host,idempotent,true,,host-byte-compatibility-final/summary.json
+host,llvm_nonnull_added,false,,host-byte-compatibility-final/summary.json
+host,stock_admission_claim,false,,host-byte-compatibility-final/summary.json
+host,identical_objects,true,,uninitialized-baseline.json
+host,sha256,"""0d819b8a7f4906242a38c3c0136994540b4518078d6fa66dcfae6fc50d14802f""",,uninitialized-baseline.json
+host,executed,false,,uninitialized-baseline.json
+host,interpretation,"""privileged stock stack-read policy; compiler rule does not change this object""",,uninitialized-baseline.json
+final_object_reuse,get_cpu_cap,True,,final-scoped-reuse.json
+final_object_reuse,ZSTD_initStaticDCtx,True,,final-scoped-reuse.json
+final_object_reuse,representative,True,33969272a8e0cb46801995e7f14cc292b67c69653c2540eeed8d377856a363ee,final-object-reuse.json
+final_object_reuse,VALID,True,07b5727f8432220618b29c053ac85d695ea9fc54ab0e170c07ae1a8c91a1a012,final-object-reuse.json
+final_object_reuse,NULL_SLOT,True,19526fa2ac645e8946d7c24022899baba392f960634c04df6b0a28e5d5b63a69,final-object-reuse.json
+final_object_reuse,NULLABLE_SLOT,True,03d2fab074ea547e83ffdd9a6d2e2f8359422e6240aef71a74360d46555ed6f1,final-object-reuse.json
+final_object_reuse,UNKNOWN,True,b09ab2d9395bb757b75b41f2f7ebc1c85bcf4e294c7399a1f21323222f6491ea,final-object-reuse.json
+final_object_reuse,ONEPAST,True,9d4ead2dcfc292a374db8e73c1bb4161eb803a6d483260b57cc2fb65772b4779,final-object-reuse.json
+final_object_reuse,UNINITIALIZED,True,0d819b8a7f4906242a38c3c0136994540b4518078d6fa66dcfae6fc50d14802f,final-object-reuse.json
+final_object_reuse,READONLY,True,1d87a510287616ad7da99942cfc364f3f347093547670b8bb7ad0899adb4a540,final-object-reuse.json
+attempt,guessed encoded function name,0,native8192;BPF0;successful load but root lookup failed,differential-name-attempt/
+attempt,initial negative controller,1,guest completed8;wrong expected uninitialized reject;outputs recovered without rerun,negative-run.log
+attempt,initial types setup,failed,missing EBPFOS_TYPE_BTF;setup failure only,representative-old-types.log
+attempt,byte compatibility frozen type plugin,failed,old type plugin predates byte rule;rechecked with measured byte-rule plugin,host-byte-compatibility/
+retention,archive_sha256,834c5a9aec76584cc853114b6a075b1a239f83bafb391659324478b15a30c867,expanded raw preserved until publication,results/v-nonnull-call-proof-20261011.tar.gz
+retention,archive_bytes,35293403,expanded raw preserved until publication,results/v-nonnull-call-proof-20261011.tar.gz
+retention,verified_files,2068,expanded raw preserved until publication,results/v-nonnull-call-proof-20261011.tar.gz

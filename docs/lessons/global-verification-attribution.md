@@ -4,6 +4,13 @@ A BPF load may contain many global functions, check some successfully and then r
 
 ## What happened
 
+The [October 11 nonnull-call control/CSV](../../experiments/v-verifier/NONNULL-CALL-PROOF-20261011.md)
+shows the converse name mismatch: this compiler emits plain `memory_call_update`,
+so a guessed encoded name finds no root after a successful load. The initial
+attempt executes zero eBPF cases. Using the actual emitted name matches 8,192
+separate native/eBPF pairs. Read the emitted BTF/verifier name for each compiler;
+neither the source spelling nor an older compiler's encoding is universal.
+
 The [2026-10-11 byte-address ABI control](../../experiments/v-verifier/BYTE-ADDRESS-ARITHMETIC-20261011.md)
 repeats the emitted-name lookup trap: `differential-name-attempt/` retains a
 successful load and independently safe encoded `adjust_address_pair` body,

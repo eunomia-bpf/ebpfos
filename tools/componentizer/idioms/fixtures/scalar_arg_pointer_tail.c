@@ -149,6 +149,13 @@ __attribute__((noinline)) void store_address_value(struct address_slot *out,
 }
 #endif
 struct context { word args[5]; word result; };
+#ifdef MEMORY_CALL_VIEW_CONTROL
+__attribute__((noinline)) word memory_call_update(volatile word *p,word seed) {
+  word old=*p;
+  *p=old*13+seed;
+  return *p^(seed<<17);
+}
+#endif
 #ifdef ADDRESS_DIFFERENCE_CONTROL
 // Numeric address differences adjust fixed byte areas; no address is rebuilt.
 // The shared backing array gives both oracle guests the same relative offsets.
@@ -165,7 +172,18 @@ __attribute__((optnone))
 #endif
 __attribute__((section("syscall"))) int __v_scalar_driver(struct context *ctx) {
   word p = ctx->args[2] ^ ctx->args[4], q = ctx->args[3] + ctx->args[1];
-#ifdef ADDRESS_DIFFERENCE_CONTROL
+#ifdef MEMORY_CALL_VIEW_CONTROL
+  word cells[5];
+  for(unsigned i=0;i<5;++i)cells[i]=ctx->args[i];
+  volatile word *volatile slots[2]={cells+1,cells+3};
+  volatile word *chosen;
+  if(ctx->args[0]&1)chosen=slots[0];
+  else chosen=slots[1];
+  word value=memory_call_update(chosen,ctx->args[2]^ctx->args[4]);
+  for(unsigned i=0;i<5;++i)ctx->args[i]=cells[i];
+  ctx->result=value;
+  return 0;
+#elif defined(ADDRESS_DIFFERENCE_CONTROL)
   volatile word *words=ctx->args;
   word seed=words[0];
   unsigned slots[6]={(unsigned)words[0],(unsigned)(words[1]>>32),

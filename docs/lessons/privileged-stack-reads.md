@@ -4,6 +4,13 @@ Passing stock admission under privilege can permit behaviors that another load c
 
 ## What happened
 
+V's [October 11 nonnull-call control/CSV](../../experiments/v-verifier/NONNULL-CALL-PROOF-20261011.md)
+expected an uninitialized argument to reject, but the privileged c6e040983
+guest admits it. The original and candidate compilers emit identical complete
+objects; this is no new admission from deferring nonzero proofs. The control
+never executes. Saved outputs correct the expectation without another load;
+the separate invalid address/null/bounds/read-only cases still reject.
+
 The October 11 [locked-bit control and attempts CSV](../../experiments/u-imports/locked-bits-20261011.md)
 repeats this trap: the first matrix expected an in-frame uninitialized byte
 read to reject, but both the KOperation proof and ordinary BPF read admit
