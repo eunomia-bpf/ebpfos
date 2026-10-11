@@ -1,0 +1,11 @@
+path,sha256
+.build/u-cpu-idioms-next/products/units,8c56a968d214d377a9eb6cf4d9e8bde0544b0941d03fa6447ff9ecd2de368afc
+.build/u-cpu-idioms-next/products/kop-bindings.so,48e335c98078c0e67afd253b68d0a3b764a2e13a0ac4542b8770ac6ac8b735fd
+.build/u-cpu-idioms-next/products/assembly.so,b7672b29632df87f6ebd16cd75c49c1819788deb75a8f53d85d29e8acce74909
+.build/u-cpu-idioms-next/products/types.so,1ded718ccb7631ac8b6e17fead8abba4109eb8096790377e4fe0138c0b0b998b
+.build/u-cpu-idioms-next/products/field-tool,b2c64f115eba9270a7c2aa5336e8dfba69729cb9bc93da8ec773f2709528a91e
+.build/u-cpu-idioms-next/products/driver,86614b5b57c77396749ddfb734a1c4f75fd7761ae82980bc81930eca1e71ff3a
+.build/u-cpu-idioms-next/products/loader,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea
+.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+.build/wk-typed-store-3fde97bea/image/vmlinux,f1a04c50800327f51d1561e35b6e0b0c2bf3bda99b15324f5c9020d8d17e3491
+.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a,c7da3eac53bd43ecb1e453c5225dafca958e198b37189ad95c77b58bb6296669

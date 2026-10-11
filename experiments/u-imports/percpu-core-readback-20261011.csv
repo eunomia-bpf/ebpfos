@@ -1,0 +1,6 @@
+function,compiled,load_stage,named_admitted,errno,executed,instructions,message,raw
+__do_trace_irq_work_entry,1,open,0,2,0,0,libbpf: failed to find BTF for extern '__SCT__tp_func_irq_work_entry': -2,results/u-percpu-core-readback-20261011
+init_cea_offsets,1,load,0,22,0,146,math between map_value pointer and register with unbounded min value is not allowed; processed 98 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0,results/u-percpu-core-readback-20261011
+nr_processes,1,load,0,22,0,155,math between map_value pointer and register with unbounded min value is not allowed; processed 99 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0,results/u-percpu-core-readback-20261011
+console_srcu_read_lock,1,open,0,2,0,0,libbpf: failed to find BTF for extern 'delayed_work_timer_fn': -2,results/u-percpu-core-readback-20261011
+__irq_work_queue_local,1,open,0,2,0,0,libbpf: failed to find BTF for extern '__SCT__tp_func_ipi_send_cpu': -2,results/u-percpu-core-readback-20261011

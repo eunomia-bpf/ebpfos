@@ -1,0 +1,4 @@
+check,verdict,evidence
+retired private units symlink,missing target; shell exit 127,retired-tool.json.gz
+new snapshot linker first build,missing ../../ownership/btf_model.h; no guest ran,linker-first.log.gz
+new snapshot linker repaired build,exit 0 after retaining sibling source/header paths,linker-fixed.log.gz

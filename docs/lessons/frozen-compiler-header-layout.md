@@ -314,3 +314,7 @@ compiler controls pass. The initial standalone graph build also needed
 imports. Failed preparation records remain under
 `results/sc-native-call-contracts-20261011.tar.gz`; no canonical input was
 copied and no KVM claim is made.
+
+## Retired target and sibling ownership headers, 2026-10-11
+
+The [U core readback/CSV](../../experiments/u-imports/percpu-core-readback-20261011.md) first encountered a dangling old private `units` symlink (exit 127). Rebuilding a consistent `tools/componentizer` snapshot then failed the linker on `../../ownership/btf_model.h`. Capturing the existing sibling ownership directory, and compiling its implementation from that snapshot, repairs the one failed tool without rerunning successful builds. The five selected originals compile and reach actual KVM open/load verdicts, with zero admissions. Compressed failed build, symlink record, fixed recipe and snapshot are retained in `results/u-percpu-core-readback-20261011/`. Preserve sibling include layout and durable tool binaries; retained source alone does not keep a symlink target alive.
