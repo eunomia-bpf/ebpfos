@@ -37,6 +37,25 @@ A later [validated packed-output restore control and CSV](../history/wk-runs/wk-
 
 ## Root cause
 
+The October 11 [optimizer-boundary control and CSV](../history/wk-runs/wk-opt-split-20261011T005709Z.md)
+separate the existing pre-O2/O2, assembly memory lowering and later refinement
+commands while retaining all three actual O2 callback plugins. All 49 selected
+Linux functions produce identical complete BPF objects across recipes and
+match the frozen active parent. Callback counts also match. Three opt startups
+increase cold aggregate worker time from 2.330s to 5.961s; this is no completed
+changed-rule speedup. Intermediate bitcode differs for 48 functions: four
+literal LLVM disassembly comparisons expose local SSA suffix changes after
+serialization, including `tk_xtime_add`'s `subtraction.stable23` versus
+`subtraction.stable1`. The first literal-equality assertion stops there; the
+corrected LLVM comparison discarding only local value names matches all 49.
+Original bytes and named diffs remain in compressed raw evidence. Exact input
+hashes are retained for production keys; a diagnostic name-normalized comparison
+cannot alias those outputs or establish general equivalence. No KVM call or
+admission follows from this bounded compiler control. The candidate boundary
+preserves snapshot recipes and invalidates O2 when any actual callback plugin
+changes, while late refinements can retain earlier outputs. Design P9 remains
+the rule location; full-rerun timing stays pending.
+
 The October 11 [optimizer callback trace and CSV](../history/wk-runs/wk-clock-retention-20261011T003940Z.md)
 also constrain a proposed narrower optimize cache. Actual LLVM 18
 `default<O2>` traces with the active frozen `returns.so`, `memory.so` and
