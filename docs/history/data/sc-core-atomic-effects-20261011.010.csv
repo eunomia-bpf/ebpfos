@@ -1,0 +1,100 @@
+member,line_in_preview,record,key,value
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[6].expanded,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock cmpxchgq %r9, (%r8)"
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[6].file,kernel-src/arch/x86/include/asm/atomic64_64.h
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[6].function,data_push_tail
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[6].instruction,162
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[6].line,101
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[6].reads,false
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[6].spans.length,1
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[6].spans[0].address,data_push_tail:instruction:13
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[6].spans[0].bytes,8
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[6].spans[0].data,true
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[6].spans[0].object_type,0
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[6].spans[0].offset,0
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[6].spans[0].resolved,true
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[6].spans[0].writes,true
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[6].unknown_reads,false
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[6].unknown_writes,false
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[6].writes,false
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[7].accesses,1
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[7].decoded,true
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[7].directory,/workspaces/repository/.build/m2-canonical-de109
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[7].expanded,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock cmpxchgq %r9, (%r8)"
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[7].file,kernel-src/arch/x86/include/asm/atomic64_64.h
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[7].function,desc_make_final
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[7].instruction,40
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[7].line,101
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[7].reads,false
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[7].spans.length,1
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[7].spans[0].address,desc_make_final:instruction:16
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[7].spans[0].bytes,8
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[7].spans[0].data,true
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[7].spans[0].object_type,49291
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[7].spans[0].offset,0
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[7].spans[0].resolved,true
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[7].spans[0].writes,true
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[7].unknown_reads,false
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[7].unknown_writes,false
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[7].writes,false
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[8].accesses,1
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[8].decoded,true
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[8].directory,/workspaces/repository/.build/m2-canonical-de109
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[8].expanded,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock cmpxchgq %r9, (%r8)"
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[8].file,kernel-src/kernel/sched/clock.c
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[8].function,local_clock_noinstr
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[8].instruction,92
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[8].line,296
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[8].reads,false
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[8].spans.length,1
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[8].spans[0].address,local_clock_noinstr:instruction:35
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[8].spans[0].bytes,8
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[8].spans[0].data,true
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[8].spans[0].object_type,0
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[8].spans[0].offset,0
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[8].spans[0].resolved,true
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[8].spans[0].writes,true
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[8].unknown_reads,false
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[8].unknown_writes,false
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,calls[8].writes,false
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,clock_fields.length,1
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,clock_fields[0].name,struct clocksource.read
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,clock_fields[0].unknown.length,1
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,clock_fields[0].unknown[0],unmaterialized_source_effects
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,source_bodies_unmaterialized,21433
+sc-core-atomic-effects-20261011/intermediate/intermediate-candidate.json,0,json,unattributed_writes,0
+sc-core-atomic-effects-20261011:artifact-counts,0,json,regular_files,1766
+sc-core-atomic-effects-20261011:artifact-counts,0,json,member_bytes,24313150
+sc-core-atomic-effects-20261011:artifact-counts,0,json,extensions..log,32
+sc-core-atomic-effects-20261011:artifact-counts,0,json,extensions..json,84
+sc-core-atomic-effects-20261011:artifact-counts,0,json,extensions..ll,78
+sc-core-atomic-effects-20261011:artifact-counts,0,json,extensions..so,1
+sc-core-atomic-effects-20261011:artifact-counts,0,json,extensions..txt,2
+sc-core-atomic-effects-20261011:artifact-counts,0,json,extensions..cpp,262
+sc-core-atomic-effects-20261011:artifact-counts,0,json,extensions.[no suffix],5
+sc-core-atomic-effects-20261011:artifact-counts,0,json,extensions..bc,76
+sc-core-atomic-effects-20261011:artifact-counts,0,json,extensions..o,29
+sc-core-atomic-effects-20261011:artifact-counts,0,json,extensions..py,546
+sc-core-atomic-effects-20261011:artifact-counts,0,json,extensions..h,359
+sc-core-atomic-effects-20261011:artifact-counts,0,json,extensions..sh,34
+sc-core-atomic-effects-20261011:artifact-counts,0,json,extensions..md,24
+sc-core-atomic-effects-20261011:artifact-counts,0,json,extensions..c,180
+sc-core-atomic-effects-20261011:artifact-counts,0,json,extensions..tsv,10
+sc-core-atomic-effects-20261011:artifact-counts,0,json,extensions..lds,2
+sc-core-atomic-effects-20261011:artifact-counts,0,json,extensions..S,42
+sc-core-atomic-effects-20261011:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,1
+sc-core-atomic-effects-20261011:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,29
