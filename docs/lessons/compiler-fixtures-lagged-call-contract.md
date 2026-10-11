@@ -25,3 +25,10 @@ The historical fixtures gained the missing argument and typed keys; their report
 Run the affected test entrypoint against the committed interface and locate whether the exception occurs before the intended transformation. Review every caller of a changed signature and required metadata fields together. Retain the first host failure rather than rerunning KVM to diagnose a `TypeError` or `KeyError`. [September fixture record](https://github.com/eunomia-bpf/ebpfos/commit/38c55d97232d5557b4591cc72dd9d487679264f4).
 
 The October 9 [union-alias/fill archive](../history/data/v-const-union-alias-20261009.tar.gz.md) retains stale exclusion assertions for `outside` and `incoming_followed`. They fail identically on baseline and candidate, and corrected expectations pass on both. The saved `run-record.json` explains that distinction; the recovered command logs preserve the original failures. An exclusion assertion against the live interface does not by itself identify a new rule regression. Keep this host repair separate from early BPF rejections and the later bounded native/BPF controls; no Linux body admission was established here.
+
+The October 11 [finite-symbol result control/CSV](../../experiments/v-verifier/FINITE-SYMBOL-RESULTS-20261011.md)
+first supplied a two-pointer wrapper to a runner that calls `int(void *request)`
+with five argument words and one result word. Its native guest exited 139 and
+produced no differential evidence. The corrected single-request wrapper
+compares all six observed words in 8,192 separate native/BPF KVM pairs.
+Both attempts remain in `results/v-finite-symbol-results-20261011.tar.gz`.

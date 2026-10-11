@@ -1,0 +1,70 @@
+scope,metric,value,unit,raw_source
+WK 115921,map_value_return_rejections,60,functions,wk-readback.json
+finite-symbol result ABI,containing_WK_admission_delta,pending,functions,WK next containing full run
+is_x86_event,WK_115921_id,210,function id,wk-readback.json
+is_x86_event,WK_115921_own_admitted,0,boolean,wk-readback.json
+is_x86_event,WK_115921_rejection,R1 invalid mem access 'untrusted_ptr_or_null_',message,wk-readback.json
+e820_type_to_string,WK_115921_id,1123,function id,wk-readback.json
+e820_type_to_string,WK_115921_own_admitted,0,boolean,wk-readback.json
+e820_type_to_string,WK_115921_rejection,At subprogram exit the register R0 is not a scalar value (map_value),message,wk-readback.json
+init_scattered_cpuid_features,WK_115921_id,1474,function id,wk-readback.json
+init_scattered_cpuid_features,WK_115921_own_admitted,1,boolean,wk-readback.json
+cattr_name,WK_115921_id,2633,function id,wk-readback.json
+cattr_name,WK_115921_own_admitted,0,boolean,wk-readback.json
+cattr_name,WK_115921_rejection,At subprogram exit the register R0 is not a scalar value (map_value),message,wk-readback.json
+btf_field_type_name,WK_115921_id,8751,function id,wk-readback.json
+btf_field_type_name,WK_115921_own_admitted,0,boolean,wk-readback.json
+btf_field_type_name,WK_115921_rejection,At subprogram exit the register R0 is not a scalar value (map_value),message,wk-readback.json
+regsafe,WK_115921_id,9523,function id,wk-readback.json
+regsafe,WK_115921_own_admitted,1,boolean,wk-readback.json
+regs_exact,WK_115921_id,9525,function id,wk-readback.json
+regs_exact,WK_115921_own_admitted,1,boolean,wk-readback.json
+inat_get_avx_attribute,WK_115921_id,20919,function id,wk-readback.json
+inat_get_avx_attribute,WK_115921_own_admitted,1,boolean,wk-readback.json
+e820_type_to_string,canonical_source_unit_id,1122,function id,snapshot/scoped-source/functions-0.tsv
+e820_type_to_string,finite_symbol_choices,9,choices,e820_type_to_string-lower.log
+e820_type_to_string,baseline_object_emitted,1,boolean,scoped-final.json
+e820_type_to_string,candidate_object_emitted,1,boolean,scoped-final.json
+cattr_name,canonical_source_unit_id,2626,function id,snapshot/scoped-source/functions-0.tsv
+cattr_name,finite_symbol_choices,7,choices,cattr_name-lower.log
+cattr_name,baseline_object_emitted,1,boolean,scoped-final.json
+cattr_name,candidate_object_emitted,1,boolean,scoped-final.json
+btf_field_type_name,canonical_source_unit_id,8747,function id,snapshot/scoped-source/functions-0.tsv
+btf_field_type_name,finite_symbol_choices,14,choices,btf_field_type_name-lower.log
+btf_field_type_name,baseline_object_emitted,1,boolean,scoped-final.json
+btf_field_type_name,candidate_object_emitted,1,boolean,scoped-final.json
+final separate-native KVM,paired_cases,8192,cases,differential-fast-final/comparison.json
+final separate-native KVM,differences,0,cases,differential-fast-final/comparison.json
+final separate-native KVM,distinct_six_word_tuples,6001,tuples,differential-fast-final/six-word-coverage.json
+final separate-native KVM,distinct_word_0,2,values,differential-fast-final/six-word-coverage.json
+final separate-native KVM,distinct_word_1,4,values,differential-fast-final/six-word-coverage.json
+final separate-native KVM,distinct_word_2,4,values,differential-fast-final/six-word-coverage.json
+final separate-native KVM,distinct_word_3,2132,values,differential-fast-final/six-word-coverage.json
+final separate-native KVM,distinct_word_4,2,values,differential-fast-final/six-word-coverage.json
+final separate-native KVM,distinct_word_5,1,values,differential-fast-final/six-word-coverage.json
+final helper,independent_verdict,admitted,verdict,differential-fast-final/stock-verifier.log
+final helper,verifier_processed_instructions,359,instructions,differential-fast-final/stock-verifier.log
+host control,matching_pairs,8192,cases,host-final-verified/summary.json
+host control,graph_exclusions_after_fastcc,5,functions,host-final-verified/eligibility-ir.log
+host control,decoder_ABI_mismatches_rejected,2,cases,host-final-verified/commands.json
+final differential,image_sha256,771929831cd8cc1fc56c16ba05817365b7571be914a2a869861559c1087a458c,sha256,differential-fast-final/comparison.json
+final differential,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,sha256,differential-fast-final/comparison.json
+final differential,plugin_sha256,f195ad2f8485f5fe08e168386cbbdd82094d496311e96f997cffe8e2db4e33df,sha256,differential-fast-final/comparison.json
+consumed tool/source,.build/v-finite-results/finite-final,863b1b1a115920cf32bfd05e66ab53b456089a694e0e4e2e25fd6447334db6f1,sha256,identity.json
+consumed tool/source,.build/v-finite-results/units,c3a8b36dfa2feab1e8b39f0d073cb8e53fe249dcfc1b95e19a4f1160b7a69dbe,sha256,identity.json
+consumed tool/source,.build/v-finite-results/linker-current,94bf87777447932aff37da8abe075cc89a3052def99ffec7aa435ece04fb5f39,sha256,identity.json
+consumed tool/source,.build/v-finite-results/assembly.so,14f924ec257f3b06a1314f3b10847204ba937a5f814cb7a8167debad44018a51,sha256,identity.json
+consumed tool/source,.build/v-finite-results/arg-packets.so,9c58a2a4f8f3eda01e95c2f535e2e429bff733f9bb9042ebed2f2e87cc485dff,sha256,identity.json
+consumed tool/source,.build/v-finite-results/tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e,sha256,identity.json
+consumed tool/source,.build/v-finite-results/kop-bindings.so,48e335c98078c0e67afd253b68d0a3b764a2e13a0ac4542b8770ac6ac8b735fd,sha256,identity.json
+consumed tool/source,.build/v-hidden-result/types-candidate.so,3ff5ae5cacad3620fe8a7ce9e8dfca4d4880c302961d35ece3c716587bacd846,sha256,identity.json
+consumed tool/source,.build/v-hidden-result/abi.so,1e4a93010d0ea762b29a51d2c8ce8da64b61542595e695ad632369147c849f58,sha256,identity.json
+consumed tool/source,.build/v-hidden-result/subprograms.so,f195ad2f8485f5fe08e168386cbbdd82094d496311e96f997cffe8e2db4e33df,sha256,identity.json
+consumed tool/source,experiments/v-verifier/run-scalar-differential.py,32ff9c9bced1927ee189b2306bc1d2861bd61852d54475d442c3297420bfda35,sha256,identity.json
+consumed tool/source,tools/componentizer/idioms/finite_symbol_results.h,275eec0d6a291faf25b9870e00c27f54a9fa6e5aa4be0410a7062dc18254896c,sha256,identity.json
+consumed tool/source,tools/componentizer/component_link/unit_types.h,e1146d4a2765a02617545bcffcd7014b1b592edc05a43c0bb6ae2b96200f97f1,sha256,identity.json
+consumed tool/source,tools/componentizer/whole_kernel/batch_units.cpp,2570feb7708fb758e3bcbed270915f5ca277dc797cb622cc0e4b6cb1d87f7ca1,sha256,identity.json
+consumed tool/source,tools/componentizer/idioms/test_finite_symbol_results.cpp,58360844f6ca57e0efa7246921b89dee3e7012a5baebae002c7ee1627491c95d,sha256,identity.json
+consumed tool/source,tools/componentizer/idioms/test_finite_symbol_results.py,97baad443e815d3ed4dd695e5db6612aa3781e906559f1065111f2bd67227878,sha256,identity.json
+consumed tool/source,experiments/v-verifier/scalar_differential_runner.c,b2b7f8f30c5bc7dc75e7bbff0e4ef45aa59d067e6ebbe7e5375bf5de5294cf7e,sha256,identity.json
+consumed tool/source,tools/componentizer/whole_kernel/scalar_test_driver.cpp,a0ce1fa69435c65feaaa7578f5d6da3d499dc9052857708d22c917c8e2948140,sha256,identity.json

@@ -33,3 +33,10 @@ kept `target-cpu=v3` from BPF input and failed x86 code generation. Removing
 backend CPU/features/tuning attributes in that diagnostic allowed 480 paired
 field/effect observations. The failed host build remains compressed and
 supplies no KVM evidence or product change.
+
+The October 11 [finite-symbol result control/CSV](../../experiments/v-verifier/FINITE-SYMBOL-RESULTS-20261011.md)
+initially omitted `p-x86-lower` from its scoped diagnostic and hit `MCInst 26`
+on five bodies. The normal retargeting recipe emitted both arms of all seven
+initial controls; the final rule's three eligible core pairs also emitted.
+Those objects establish compilation only. The failed abbreviated recipe is
+retained in `results/v-finite-symbol-results-20261011.tar.gz`.

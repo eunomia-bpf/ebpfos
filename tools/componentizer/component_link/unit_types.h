@@ -96,6 +96,8 @@ inline bool sameUnitSourceTypes(const llvm::Function &left, const llvm::Function
     return false;
   if (left.getFnAttribute("ebpfos.integer.result") != right.getFnAttribute("ebpfos.integer.result"))
     return false;
+  if (left.getFnAttribute("ebpfos.symbol.results") != right.getFnAttribute("ebpfos.symbol.results"))
+    return false;
   auto *a = left.getSubprogram(), *b = right.getSubprogram();
   auto sourcePrototype = [](const llvm::Function &function) {
     auto *original = function.getMetadata("ebpfos.source.value-abi");

@@ -153,3 +153,13 @@ pending at that snapshot. Neither fixture execution nor a successful leaf
 load establishes an all-eBPF kernel boot.
 
 [pointer return globals](pointer-return-globals.md), [native caller bridges](native-caller-bridges.md), [debug type recovery](debug-type-recovery.md).
+
+The October 11 [finite-symbol result control/CSV](../../experiments/v-verifier/FINITE-SYMBOL-RESULTS-20261011.md)
+restricts result-ABI rewriting to LLVM `fastcc` interfaces. An empty LLVM use
+list does not establish that assembly never calls a C symbol. The host control
+keeps the public C result unchanged and tests graph exclusions with `fastcc`
+separately. Changing the physical result also requires an exact decoder-order
+attribute at the existing separate-unit ABI comparison: missing or different
+orders reject, while matching units link. The rule lives in
+`tools/componentizer/idioms/finite_symbol_results.h`; it grants no pointer
+authority and inserts no integer-to-address conversion.

@@ -19,6 +19,7 @@
 #include "../idioms/writable_scalar_arguments.h"
 #include "../idioms/writable_source_record_arguments.h"
 #include "../idioms/cursor_result_offsets.h"
+#include "../idioms/finite_symbol_results.h"
 #include "../plan/asm_direction_abi.h"
 #include "llvm/AsmParser/Parser.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
@@ -225,6 +226,7 @@ int main(int argc, char **argv) {
     errs() << "PRIVATE_PARAMETER_PROJECTIONS functions=" << projections << '\n';
     errs() << "BYVAL_SOURCE_PROTOTYPES arguments=" << ebpfos::explicitByvalArguments(*source, true) << '\n';
     errs() << "CURSOR_RESULT_CONTRACTS functions=" << ebpfos::lowerCursorResultOffsets(*source) << '\n';
+    errs() << "FINITE_SYMBOL_RESULT_CONTRACTS functions=" << ebpfos::lowerFiniteSymbolResults(*source) << '\n';
     errs() << "NUMERIC_GRAPH_CONTRACTS arguments="
            << ebpfos::markNumericGraphContracts(*source) << '\n';
     errs() << "SCALAR_INDEX_ARGUMENTS arguments=" << ebpfos::markScalarIndexArguments(*source) << '\n';

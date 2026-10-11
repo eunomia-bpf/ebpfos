@@ -61,3 +61,10 @@ The separate 8,192-pair KVM control preserves volatile choice effects and
 reads mutable payload initialized through its own compiled export. The
 additional result-maximum invariant is needed for the focused admission;
 PHI folding alone supplies no gain. Whole-image measurement remains WK's.
+
+The October 11 [finite-symbol result control/CSV](../../experiments/v-verifier/FINITE-SYMBOL-RESULTS-20261011.md)
+found that default Clang 18 optimization changes a constant-pointer switch
+into `llvm.load.relative`; a finite return-graph rule leaves that load alone.
+The canonical `-fno-jump-tables` option exposes the constant branches used by
+the positive control. Keep those recipes separate rather than interpreting
+the unchanged relative-table form as a failure of branch decoding.
