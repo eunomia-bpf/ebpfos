@@ -82,6 +82,8 @@ authority pointer too. Their raw attempts remain distinct from the corrected
 six-case control. Source field qualifiers and a real verifier log must determine
 what a verdict establishes; load failure alone cannot establish the rule.
 
+WK's [saved-control readback/CSV](../history/wk-runs/wk-20261011T115921Z-contract-boundary-readback.md) confirms the 24 corrected argument cases used the exact C6 image of the active full batch; eight original argument admissions remain. The two lifetime-publication corrections use the intermediate 9613 image as their before arm. The three queued-image arms total 55 cases (15 admit/40 reject), with no case entry execution. Their raw case records match U's extracted verdicts. These focused counts disclose the active image's known contract limitation without claiming an original-function or closure delta; the full frozen run and repaired-image handoff remain pending.
+
 The [October 11 `is_x86_event` regression diagnosis/CSV](../../experiments/v-verifier/X86-EVENT-REGRESSION-20261011.md)
 reads WK's saved `0326` KVM checkpoint. An unchanged source unit moves from
 scalar-address reader calls to an untrusted typed argument and `pmu` reload;
