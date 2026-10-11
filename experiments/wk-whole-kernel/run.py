@@ -341,17 +341,23 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
             reader=CACHE.file(build/'units'), inventory=inventory, limit=limit, context=CACHE.context))
         prior = CACHE.read(extraction_key)
         if prior: source_units = prior[0]['units']
-    def compile_one(index):
-        folder = work/str(index); folder.mkdir(exist_ok=True)
+    def compile_one(index, extracted_bytes=None):
+        folder = work/str(index)
+        source = work/f'{index}.bc'
+        created_folder = False
+        created_source = extracted_bytes is None
         logdir = run/'compile'/str(index)
         try:
             input_hash = None
             if CACHE is not None:
-                input_hash = CACHE.blob((work/f'{index}.bc').read_bytes())
+                input_hash = CACHE.blob(source.read_bytes() if extracted_bytes is None else extracted_bytes)
                 with lock: source_units[str(index)] = input_hash
             row = outcomes.restore(input_hash,index,names[index],run) if outcomes is not None else None
             if row is None:
-                stage, text, obj = lower(build, work/f'{index}.bc', folder, logdir)
+                folder.mkdir(exist_ok=True); created_folder = True
+                if extracted_bytes is not None:
+                    source.write_bytes(extracted_bytes); created_source = True
+                stage, text, obj = lower(build, source, folder, logdir)
                 row = dict(id=index, function=names[index], compiled=bool(obj), compiler_stage=stage,
                            compiler_message=message(text), instructions=None, admitted=False, verification='pending',
                            shared_state_external=True)
@@ -370,7 +376,8 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
                 if len(rows) % 100 == 0: print(f'compiled attempts {len(rows)}/{len(inventory)}; emitted {sum(r["compiled"] for r in rows.values())}', flush=True)
             packed(run/'rows'/f'{index}.json.gz', json.dumps(row).encode())
         finally:
-            (work/f'{index}.bc').unlink(missing_ok=True); shutil.rmtree(folder)
+            if created_source: source.unlink(missing_ok=True)
+            if created_folder: shutil.rmtree(folder)
     # Readers write disjoint unit IDs. The pipe provides extraction back
     # pressure; no shared output requires serialization between readers.
     shards = jobs
@@ -386,8 +393,10 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
             for index in names:
                 if index in cached: continue
                 semaphore.acquire()
-                (work/f'{index}.bc').write_bytes(CACHE.read_blob(source_units[str(index)]))
-                f = compilers.submit(compile_one,index)
+                # Validate the saved extracted input in memory. A terminal
+                # hit needs neither an IR file nor a working directory; only
+                # a miss materializes the actual input for compiler tools.
+                f = compilers.submit(compile_one,index,CACHE.read_blob(source_units[str(index)]))
                 f.add_done_callback(lambda _:semaphore.release()); futures.append(f)
             for f in as_completed(futures): f.result()
             CACHE.snapshot()

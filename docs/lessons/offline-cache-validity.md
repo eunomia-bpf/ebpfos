@@ -37,6 +37,22 @@ A later [validated packed-output restore control and CSV](../history/wk-runs/wk-
 
 ## Root cause
 
+The October 11 [terminal-input materialization control and CSV](../history/wk-runs/wk-terminal-inputs-20261011T011400Z.md)
+recover 320 real terminals in four alternating six-worker host arms. Validated
+extracted bytes now stay in memory until a terminal miss: exact hits avoid 320
+IR writes/unlinks and 320 working-directory creates/removes per arm. Rows,
+original gzip diagnostics, BPF bodies and typed units match in all arms and
+against the active parent. Clocks are 2.503/2.455s before versus 2.202/2.370s
+after, with no compiler/extractor/KVM launch in the corrected controls; this
+is no full incremental-time claim. The initial control passes `limit=None`
+instead of the saved producer's `0`, misses the actual extraction recipe and
+starts redundant readers through direct `Popen`, outside its invoke guard.
+WK stops its diagnostic tree, preserves six observed live reader commands
+and 23 partial rows, then checks the exact key and prohibits process launch
+for the corrected measured phase. Defaults are part of a recipe, even where
+both values appear to mean unlimited. Production limits/keys stay unchanged;
+the rule location remains design P9 and AGENTS.md's one-batch/evidence workflow.
+
 The October 11 [optimizer-boundary control and CSV](../history/wk-runs/wk-opt-split-20261011T005709Z.md)
 separate the existing pre-O2/O2, assembly memory lowering and later refinement
 commands while retaining all three actual O2 callback plugins. All 49 selected
