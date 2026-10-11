@@ -70,3 +70,8 @@ in one pass. The old attempt and streaming observation are retained in
 `results/sc-cpu-read-effects-20261011.tar.gz`. Compressed evidence can be
 checked sequentially against the same hashes without repeated decompression;
 raw retirement still waits for pushed analysis/CSV and complete verification.
+
+
+## Expanded failed-build retirement, 2026-10-11
+
+The [WK setup recovery analysis/CSV](../history/wk-runs/wk-20261011T114649Z-source-input-recovery.md) verifies expanded artifacts from 17 abandoned attempts against compressed raw before retirement. Its first assertion mistakenly treated `build/abi.so.gz` as an executable; that member is the build command log. `compiler/abi.so.gz` holds the actual executable, and matches the expanded file. The failed assertion stopped before publication or deletion; a retained minimal host control reproduces both outcomes. Preserve unfinished tools and generated listings separately when the normal snapshot was not reached. All failed-attempt analyses and the inventory are pushed before removal; active run inputs remain. This concerns host artifact retention, with no compiler or verifier verdict change.

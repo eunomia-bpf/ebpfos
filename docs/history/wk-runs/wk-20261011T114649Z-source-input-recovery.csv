@@ -71,3 +71,21 @@ recovery,restarted_pid,4042110,source-input-recovery/recovery.json.gz
 recovery,restarted_run,"""results/wk-20261011T115921Z""",source-input-recovery/recovery.json.gz
 recovery,restart_after_pushed_fix,"""b465817a4""",source-input-recovery/recovery.json.gz
 recovery,restored_preparation_rc,0,source-input-recovery/recovery.json.gz
+verified abandoned setup build,.build/wk-whole-kernel/20261011T114649Z,"{""bytes"": 22791919, ""files"": 34, ""state"": ""verified-before-retirement""}",source-input-recovery/abandoned-build-retirement-before.json.gz
+verified abandoned setup build,.build/wk-whole-kernel/20261011T114833Z,"{""bytes"": 22791919, ""files"": 34, ""state"": ""verified-before-retirement""}",source-input-recovery/abandoned-build-retirement-before.json.gz
+verified abandoned setup build,.build/wk-whole-kernel/20261011T114839Z,"{""bytes"": 22791919, ""files"": 34, ""state"": ""verified-before-retirement""}",source-input-recovery/abandoned-build-retirement-before.json.gz
+verified abandoned setup build,.build/wk-whole-kernel/20261011T114845Z,"{""bytes"": 22791919, ""files"": 34, ""state"": ""verified-before-retirement""}",source-input-recovery/abandoned-build-retirement-before.json.gz
+verified abandoned setup build,.build/wk-whole-kernel/20261011T114851Z,"{""bytes"": 22791919, ""files"": 34, ""state"": ""verified-before-retirement""}",source-input-recovery/abandoned-build-retirement-before.json.gz
+verified abandoned setup build,.build/wk-whole-kernel/20261011T114858Z,"{""bytes"": 22791919, ""files"": 34, ""state"": ""verified-before-retirement""}",source-input-recovery/abandoned-build-retirement-before.json.gz
+verified abandoned setup build,.build/wk-whole-kernel/20261011T114904Z,"{""bytes"": 22791919, ""files"": 34, ""state"": ""verified-before-retirement""}",source-input-recovery/abandoned-build-retirement-before.json.gz
+verified abandoned setup build,.build/wk-whole-kernel/20261011T114910Z,"{""bytes"": 22791919, ""files"": 34, ""state"": ""verified-before-retirement""}",source-input-recovery/abandoned-build-retirement-before.json.gz
+verified abandoned setup build,.build/wk-whole-kernel/20261011T114916Z,"{""bytes"": 22791919, ""files"": 34, ""state"": ""verified-before-retirement""}",source-input-recovery/abandoned-build-retirement-before.json.gz
+verified abandoned setup build,.build/wk-whole-kernel/20261011T114922Z,"{""bytes"": 22791919, ""files"": 34, ""state"": ""verified-before-retirement""}",source-input-recovery/abandoned-build-retirement-before.json.gz
+verified abandoned setup build,.build/wk-whole-kernel/20261011T114928Z,"{""bytes"": 22791919, ""files"": 34, ""state"": ""verified-before-retirement""}",source-input-recovery/abandoned-build-retirement-before.json.gz
+verified abandoned setup build,.build/wk-whole-kernel/20261011T114934Z,"{""bytes"": 22791919, ""files"": 34, ""state"": ""verified-before-retirement""}",source-input-recovery/abandoned-build-retirement-before.json.gz
+verified abandoned setup build,.build/wk-whole-kernel/20261011T114941Z,"{""bytes"": 22791919, ""files"": 34, ""state"": ""verified-before-retirement""}",source-input-recovery/abandoned-build-retirement-before.json.gz
+verified abandoned setup build,.build/wk-whole-kernel/20261011T114947Z,"{""bytes"": 22791919, ""files"": 34, ""state"": ""verified-before-retirement""}",source-input-recovery/abandoned-build-retirement-before.json.gz
+verified abandoned setup build,.build/wk-whole-kernel/20261011T114953Z,"{""bytes"": 22791919, ""files"": 34, ""state"": ""verified-before-retirement""}",source-input-recovery/abandoned-build-retirement-before.json.gz
+verified abandoned setup build,.build/wk-whole-kernel/20261011T114959Z,"{""bytes"": 22791919, ""files"": 34, ""state"": ""verified-before-retirement""}",source-input-recovery/abandoned-build-retirement-before.json.gz
+verified abandoned setup build,.build/wk-whole-kernel/20261011T115005Z,"{""bytes"": 1038336, ""files"": 8, ""state"": ""verified-before-retirement""}",source-input-recovery/abandoned-build-retirement-before.json.gz
+host archive-path correction,build/abi.so.gz is command log; compiler/abi.so.gz is binary,reproduced initial mismatch; byte equality verified,source-input-recovery/abandoned-build-control.log.gz
