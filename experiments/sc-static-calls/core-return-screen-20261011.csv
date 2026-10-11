@@ -1,0 +1,37 @@
+scope,function_or_binding,metric,baseline,candidate,verdict
+canonical,__schedule,stores_checked,35,35,unchanged
+canonical,__schedule,unproved_non_code_stores,7,7,unchanged
+canonical,dequeue_entities,stores_checked,35,35,unchanged
+canonical,dequeue_entities,unproved_non_code_stores,11,11,unchanged
+canonical,__dequeue_entity,stores_checked,35,35,unchanged
+canonical,__dequeue_entity,unproved_non_code_stores,19,19,unchanged
+canonical,ktime_get_with_offset,stores_checked,0,0,unchanged
+canonical,ktime_get_with_offset,unproved_non_code_stores,0,0,unchanged
+canonical,all four selected functions,changed_store_rows,0,0,candidate withheld
+canonical,all four selected functions,selected_IR_byte_identical,1,1,LLVM verification passed
+canonical,__schedule:435,returned_object_type,0,54422,type only; no source-effect change
+canonical,__schedule:441,returned_object_type,0,54422,type only; no source-effect change
+WK-052645,__schedule,stores_checked,35,35,unchanged
+WK-052645,__schedule,unproved_non_code_stores,7,7,unchanged
+WK-052645,dequeue_entities,stores_checked,35,35,unchanged
+WK-052645,dequeue_entities,unproved_non_code_stores,11,11,unchanged
+WK-052645,__dequeue_entity,stores_checked,35,35,unchanged
+WK-052645,__dequeue_entity,unproved_non_code_stores,19,19,unchanged
+WK-052645,ktime_get_with_offset,stores_checked,0,0,unchanged
+WK-052645,ktime_get_with_offset,unproved_non_code_stores,0,0,unchanged
+WK-052645,all four selected functions,changed_store_rows,0,0,candidate withheld
+WK-052645,all four selected functions,selected_IR_byte_identical,1,1,LLVM verification passed
+WK-052645,__schedule:435,returned_object_type,0,54422,type only; no source-effect change
+WK-052645,__schedule:441,returned_object_type,0,54422,type only; no source-effect change
+WK-020934,whole image,compiled,15578,15578,no new full run
+WK-020934,whole image,own_body_admitted,2545,2545,no new full run
+WK-020934,whole image,closure_complete,2398,2398,no new full run
+WK-020934,APIC read,overlapping_compiled_closures_blocked,10601,10601,saved ranking
+WK-020934,APIC write,overlapping_compiled_closures_blocked,10600,10600,saved ranking
+WK-020934,clock read,overlapping_compiled_closures_blocked,10597,10597,saved ranking
+WK-132432,clocksource.read,CORE_roots_reached,1491,1491,saved CORE/image graph; 1928 CORE members
+WK-132432,clocksource.read,image_roots_reached,14389,14389,saved CORE/image graph; 21462 roots
+WK-132432,apic_call_read,CORE_roots_reached,1485,1485,saved CORE/image graph; 1928 CORE members
+WK-132432,apic_call_read,image_roots_reached,14368,14368,saved CORE/image graph; 21462 roots
+host diagnostic,candidate,product_change_shipped,0,0,withheld
+host diagnostic,candidate,KVM_or_differential_runs,0,0,not run

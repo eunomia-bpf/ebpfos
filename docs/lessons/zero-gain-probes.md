@@ -48,6 +48,15 @@ The subsequent [non-overlapping native bitfield trial](../history/data/sc-bitfie
 
 ## Root cause
 
+The [October 11 callback-return screen and CSV](../../experiments/sc-static-calls/CORE-RETURN-SCREEN-20261011.md)
+recovers two scheduler return identities from native callback signatures,
+but changes none of 105 checked stores in either canonical or WK-prepared
+IR. Thirty-seven stores retain unproved destinations; previous-task per-CPU
+selection and enclosing tree-node views remain missing. A callable's return
+type does not supply those storage domains or close unknown write effects.
+SC withholds the product candidate before adding a fixture or KVM run; raw
+`results/sc-core-return-screen-20261011.tar.gz` retains the paired diagnostics.
+
 On October 11, the [P vector-access screen and CSV](../../experiments/p-asm-files/BATCH.md)
 tested propagating volatile accesses into SIMD emission. All nine baseline
 and candidate cases instead refuse `~{xmm0}` before emitting any instruction;
