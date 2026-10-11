@@ -95,3 +95,5 @@ cache operation,stock_load_reused,214,operations,summary.json.gz
 cache operation,stock_load_executed,14456,operations,summary.json.gz
 cache operation,stock_load_limited_reused,4,operations,summary.json.gz
 before report/audit,elapsed,9850.467812375166,seconds,summary.json.gz
+completed batch cache clock,elapsed,10323.733562126756,seconds,completed-clock.json.gz
+completed batch cache clock,scope,through first report/audit/publication and payload retention; before cache pruning,scope,completed-clock.json.gz

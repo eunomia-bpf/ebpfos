@@ -6,6 +6,15 @@ A readback audit must inspect the actual named-body verdict fields. An invented 
 
 On 2026-10-10 [152548ca](https://github.com/eunomia-bpf/ebpfos/commit/152548ca8d054900d17334d55275917d8c0e8692) published WK's completed-record compression control. The first independent readback stopped with `KeyError: 'own_body_evidence'` after reconstructing the saved `to_ratio` result. The retained `audit-first-attempt.log.gz` identifies the failing assertion. The corrected audit compares actual `global_root_verified` and `subprogram_verdicts`, recovers all six identical tars/members and confirms the separate ordinary-harness named-body admission. [Complete analysis and CSV](../history/wk-runs/wk-20261010T110731Z-result-compression.md), raw `results/wk-20261010T110731Z/result-compression/`. The corrected audit makes zero new compiler/KVM calls; the load result belongs to the earlier real guest, whose entry was never executed.
 
+The October 11 [cross-descriptor delta/CSV](../history/wk-runs/wk-20261011T052645Z-descriptor-delta.md)
+repeats the schema trap with `source-vmlinux.btf`; retained identity metadata
+actually names the canonical BTF field `source_btf`. The first host observer
+raises KeyError before writing a delta or changing parent rows. The corrected
+streamed comparison matches all three complete audited counts, preserving
+both the failure and recipe. Raw:
+`results/wk-20261011T052645Z/descriptor-delta/`. No new compiler/KVM call or
+body verdict follows from correcting that metadata lookup.
+
 ## Root cause
 
 The audit assumed a schema field absent from both produced and saved rows. A load return alone is also a different fact from the actual source subprogram's verdict; correcting the key had to preserve that distinction rather than compare only process status. The original traceback establishes a host audit error, not a compiler or stock-verifier rejection.

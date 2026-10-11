@@ -2,11 +2,11 @@
 
 Last completed run: compiled **16029/20,965**; own-body admitted **2948/20,965**; closure-complete **2729/20,965**. All-eBPF boot/BusyBox untested.
 
-First full run on this IR/BTF/guest image; no comparable prior delta.
+[Complete cross-image delta/CSV](../../docs/history/wk-runs/wk-20261011T052645Z-descriptor-delta.md) versus production `020934Z`: compiled **+451**, own-body admitted **+403**, closure-complete **+331**; zero losses in all three. Canonical IR/source BTF unchanged; compiler, loader and descriptor guest changed. No isolated rule credit. First full baseline on this descriptor image.
 
 Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `02f034439126` KVM, limits unchanged. Own-body admission is this verifier’s named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
-Initial compile-cache population: 9850.5s before reporting/audit; 214 reused stock loads, 14456 new KVM loads. Cached raw logs undergo the same named-body/closure audit.
+Cold descriptor population: **172.06min** through report/audit/publication and payload retention, before cache pruning; 214 reused stock loads, 14456 new KVM loads. Cached raw logs undergo the same named-body/closure audit. Latest complete frozen single-plugin replay remains **34.37min, minutes target unmet** ([analysis/CSV](../../docs/history/wk-runs/wk-20261011T045218Z.md)); next replay follows the descriptor baseline. [UART baud control/CSV](../../docs/history/wk-runs/wk-20261011T052645Z-uart-baud.md): no improvement; transport retained.
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|
@@ -35,4 +35,4 @@ Blocking callees and extern bindings ranked by compiled functions blocked (overl
 
 U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261011T052645Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained.
 
-Rerun: `python3 experiments/wk-whole-kernel/run.py --watch --kernel-build /workspaces/repository/.build/wk-typed-store-9aa2fda47/image` (all cores).
+Running: `python3 experiments/wk-whole-kernel/run.py --watch --kernel-build /workspaces/repository/.build/wk-typed-store-a79e8e343/image` (all cores). Sole controller `081925Z` adopted the verified [a79e8e343 image](../../docs/history/wk-runs/wk-typed-store-image-a79e8e343.md): 46 operations, unchanged configuration/limits; fresh descriptor compilation. This snapshot mounts guest sysfs. The [initial paired stock/L1 result](../../docs/history/wk-runs/wk-l1-delta-20261011T003008Z.md) remains separate.
