@@ -1,0 +1,7 @@
+run,mode,policy,trials,source_entries,parent_returns,continuations_completed,reservations,releases,migrations,copies_rejected,early_copies_with_pending_sibling,changed_markers,missing_second_updates,unexpected_errors
+proto-migration-access-siblings-20261011-01,native,first_completion_release,16,144,16,32,32,32,16,16,16,16,16,0
+proto-migration-access-siblings-20261011-01,native,last_completion_release,16,144,16,32,32,32,16,16,0,0,0,0
+proto-migration-access-siblings-20261011-01,native,finish_before_close,16,144,16,32,32,32,16,16,0,0,0,0
+proto-migration-access-siblings-20261011-01,compiled,first_completion_release,16,144,16,32,32,32,16,16,16,16,16,0
+proto-migration-access-siblings-20261011-01,compiled,last_completion_release,16,144,16,32,32,32,16,16,0,0,0,0
+proto-migration-access-siblings-20261011-01,compiled,finish_before_close,16,144,16,32,32,32,16,16,0,0,0,0

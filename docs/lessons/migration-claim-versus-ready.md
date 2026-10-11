@@ -413,3 +413,35 @@ owner-death recovery, source lock/RCU discipline, whole-call quiescence and code
 retirement remain open. This is another early-release case of the existing
 access/readiness trap, not a new product per-call charge or compiler/verifier
 rule; replacement safety remains in design.md.
+
+## First completion released a pending sibling's access
+
+[Migration access siblings](../../experiments/proto/migration-access-siblings/README.md)
+measures one parent returning with two continuation records protected by one
+transferred reservation. All 16 first-completion releases per separate native
+and stock-JIT KVM guest allow copying while the second record remains pending.
+That sibling's saved counter address then selects the marker: its increment
+is missing from the counter, and its return is wrong. All 16 last-completion
+releases reject early copying with 16, retain protection for the sibling and
+copy correctly after both updates. All 16 finish-before-close controls preserve
+results. The parent has actually returned before either continuation begins;
+this differs from the preceding publication-before-parent-access window.
+
+Native/JIT match 96 trials and 864 actual entries. Each guest completes 96
+continuations, takes/releases 96 reservations and performs 48 migrations.
+All 48 stock loads admit with unchanged budgets; first builds, guests and
+independent extraction succeed, with zero unexpected errors or recursion misses.
+The native boot reports TSC instability, so no timing conclusion is made.
+Compressed raw evidence remains retained.
+
+A shared reservation protects a group only while it covers every remaining
+protected access. Completing the first sibling does not finish the group.
+Every policy ends with remaining work zero, both records inactive, balanced
+counts and ready=2; these final values do not establish that the earlier copy
+was safe. Releasing on the last completion preserves this controlled pair.
+The test serializes entries and uses explicit records, not Linux workqueues or
+generated continuations. Concurrent siblings, new work added during completion,
+partial submission, cancellation, owner death, source lock/RCU discipline,
+whole-call quiescence and code retirement remain open. This extends the existing
+early-release trap without adding a product per-call charge or changing a
+compiler/verifier rule; replacement safety remains in design.md.
