@@ -1,0 +1,7 @@
+scope,metric,value
+host validation,rc,0
+host validation,elapsed_seconds,8.388826219365
+scope,requested_hubs,6
+source graph baseline,required_real_units,12
+execution,compiler_calls,0
+execution,KVM_calls,0
