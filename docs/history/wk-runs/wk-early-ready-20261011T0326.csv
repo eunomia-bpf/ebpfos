@@ -1,0 +1,672 @@
+scope,metric,value,unit_or_owner,raw_source
+checkpoint,selected,32,,results/wk-early-ready-20261011T0326/audited-result.json.gz
+checkpoint,compiled,32,,results/wk-early-ready-20261011T0326/audited-result.json.gz
+checkpoint,own_body_admitted,10,,results/wk-early-ready-20261011T0326/audited-result.json.gz
+checkpoint,all_named_subprogram_records,12,,results/wk-early-ready-20261011T0326/audited-result.json.gz
+checkpoint,stock_phase_seconds,8.940431233495474,,results/wk-early-ready-20261011T0326/audited-result.json.gz
+checkpoint,control_seconds,14.792232983745635,,results/wk-early-ready-20261011T0326/audited-result.json.gz
+checkpoint,completed_new_KVM_loads,34,,results/wk-early-ready-20261011T0326/audited-result.json.gz
+checkpoint,isolated_map_ownership_stops,2,,results/wk-early-ready-20261011T0326/audited-result.json.gz
+checkpoint,independent_compile_calls,0,,results/wk-early-ready-20261011T0326/audited-result.json.gz
+checkpoint,preparation_calls,0,,results/wk-early-ready-20261011T0326/audited-result.json.gz
+checkpoint,parent_rows_modified,False,,results/wk-early-ready-20261011T0326/audited-result.json.gz
+checkpoint,entries_executed,False,,results/wk-early-ready-20261011T0326/audited-result.json.gz
+checkpoint,host_tests,152,,results/wk-early-ready-20261011T0326/audited-result.json.gz
+checkpoint,raw_attribution_audit_seconds,3.5826648958027363,,results/wk-early-ready-20261011T0326/audited-result.json.gz
+own body statuses,not_checked,20,functions,kvm/0.tar.gz
+own body statuses,rejected,2,functions,kvm/0.tar.gz
+own body statuses,admitted,10,functions,kvm/0.tar.gz
+irq_work_claim,current_object_sha256,99ce69d554e193d6704d36ea27d75bf8470fa70886c79c774a6c58de6cb0c0e7,,per-function.jsonl.gz
+irq_work_claim,function,irq_work_claim,,per-function.jsonl.gz
+irq_work_claim,id,8262,,per-function.jsonl.gz
+irq_work_claim,input_ir_hash,32f6e1495b62dc35ef8b93faf8f6dc7b0850c020ab87b7872bfd601eba05a6e8,,per-function.jsonl.gz
+irq_work_claim,prior_admitted,False,,per-function.jsonl.gz
+irq_work_claim,prior_compiled,True,,per-function.jsonl.gz
+irq_work_claim,prior_input_ir_hash,32f6e1495b62dc35ef8b93faf8f6dc7b0850c020ab87b7872bfd601eba05a6e8,,per-function.jsonl.gz
+irq_work_claim,prior_object_sha256,99ce69d554e193d6704d36ea27d75bf8470fa70886c79c774a6c58de6cb0c0e7,,per-function.jsonl.gz
+irq_work_claim,prior_own_body_verdict,not_checked,,per-function.jsonl.gz
+irq_work_claim,prior_verdict_key,56ad0c1a310785a38514418d0c97e46d7d21d144a1ca1e61b497a47870dc46c9,,per-function.jsonl.gz
+irq_work_claim,prior_verification,not_checked,,per-function.jsonl.gz
+irq_work_claim,selection,critical,,per-function.jsonl.gz
+irq_work_claim,own_body_verdict,not_checked,,per-function.jsonl.gz
+irq_work_claim,admitted,False,,per-function.jsonl.gz
+irq_work_claim,verification,not_checked,,per-function.jsonl.gz
+irq_work_claim,cause,verifier_limit: The sequence of # jumps is too complex.,,per-function.jsonl.gz
+irq_work_claim,verifier_message,The sequence of 8193 jumps is too complex.,,per-function.jsonl.gz
+irq_work_claim,verdict_cache_key,687974da4e88ef66d2819a506a8a0572240b58ce8bf55b3fbb35d689261926bd,,per-function.jsonl.gz
+irq_work_claim,closure_complete_lower_bound,False,,per-function.jsonl.gz
+ring_buffer_record_off,current_object_sha256,5c0d93b0a0f1dc30127fd823040296f7c3a7d08300ecc5d172d3a219ef16f45f,,per-function.jsonl.gz
+ring_buffer_record_off,function,ring_buffer_record_off,,per-function.jsonl.gz
+ring_buffer_record_off,id,7059,,per-function.jsonl.gz
+ring_buffer_record_off,input_ir_hash,4fff08a096e0b6f6fa900246f3ead3e5ea7d77a61f0511f2fde5611e08f3a217,,per-function.jsonl.gz
+ring_buffer_record_off,prior_admitted,False,,per-function.jsonl.gz
+ring_buffer_record_off,prior_compiled,True,,per-function.jsonl.gz
+ring_buffer_record_off,prior_input_ir_hash,4fff08a096e0b6f6fa900246f3ead3e5ea7d77a61f0511f2fde5611e08f3a217,,per-function.jsonl.gz
+ring_buffer_record_off,prior_object_sha256,5c0d93b0a0f1dc30127fd823040296f7c3a7d08300ecc5d172d3a219ef16f45f,,per-function.jsonl.gz
+ring_buffer_record_off,prior_own_body_verdict,rejected,,per-function.jsonl.gz
+ring_buffer_record_off,prior_verdict_key,7a98ca820d52b4f85d2d29b2031152d16eaee11decdb87de5e43361eb7aeb05d,,per-function.jsonl.gz
+ring_buffer_record_off,prior_verification,verifier_failure,,per-function.jsonl.gz
+ring_buffer_record_off,selection,critical,,per-function.jsonl.gz
+ring_buffer_record_off,own_body_verdict,rejected,,per-function.jsonl.gz
+ring_buffer_record_off,admitted,False,,per-function.jsonl.gz
+ring_buffer_record_off,verification,verifier_failure,,per-function.jsonl.gz
+ring_buffer_record_off,cause,loop_bound: infinite loop detected at insn #,,per-function.jsonl.gz
+ring_buffer_record_off,verifier_message,infinite loop detected at insn 23,,per-function.jsonl.gz
+ring_buffer_record_off,verdict_cache_key,f80c754543415fc34cbbb38e021b5fbf29fb726393ba77f1622bda867c20f7bb,,per-function.jsonl.gz
+ring_buffer_record_off,closure_complete_lower_bound,False,,per-function.jsonl.gz
+topology_get_logical_id,current_object_sha256,a168f190ce00f7907d45a0252e834a0d6b2f0e07d62066dce13ef4952b5d89b5,,per-function.jsonl.gz
+topology_get_logical_id,function,topology_get_logical_id,,per-function.jsonl.gz
+topology_get_logical_id,id,1677,,per-function.jsonl.gz
+topology_get_logical_id,input_ir_hash,0c9deb757c3cce6a6b63514e1985b4a3125d984b6e6be8a8273d6aa5efac334c,,per-function.jsonl.gz
+topology_get_logical_id,prior_admitted,False,,per-function.jsonl.gz
+topology_get_logical_id,prior_compiled,True,,per-function.jsonl.gz
+topology_get_logical_id,prior_input_ir_hash,0c9deb757c3cce6a6b63514e1985b4a3125d984b6e6be8a8273d6aa5efac334c,,per-function.jsonl.gz
+topology_get_logical_id,prior_object_sha256,a168f190ce00f7907d45a0252e834a0d6b2f0e07d62066dce13ef4952b5d89b5,,per-function.jsonl.gz
+topology_get_logical_id,prior_own_body_verdict,rejected,,per-function.jsonl.gz
+topology_get_logical_id,prior_verdict_key,963d474afe37b42d155fc4508c8a56f82f41114a28b8fdf144864ed2392317c9,,per-function.jsonl.gz
+topology_get_logical_id,prior_verification,verifier_failure,,per-function.jsonl.gz
+topology_get_logical_id,selection,critical,,per-function.jsonl.gz
+topology_get_logical_id,own_body_verdict,not_checked,,per-function.jsonl.gz
+topology_get_logical_id,admitted,False,,per-function.jsonl.gz
+topology_get_logical_id,verification,not_checked,,per-function.jsonl.gz
+topology_get_logical_id,cause,map_ownership: map is exclusively owned by another BPF program,,per-function.jsonl.gz
+topology_get_logical_id,verifier_message,map is exclusively owned by another BPF program,,per-function.jsonl.gz
+topology_get_logical_id,verdict_cache_key,4bd4ad2286e3eb0fd0d98792a881d90df43fec303841f92d4c6f71075b55b132,,per-function.jsonl.gz
+topology_get_logical_id,closure_complete_lower_bound,False,,per-function.jsonl.gz
+vvar_vclock_fault,current_object_sha256,3f7b7b19edabe6ca78b9bfae14b35bf82f61c0f9c3ab7916c4281751755c2415,,per-function.jsonl.gz
+vvar_vclock_fault,function,vvar_vclock_fault,,per-function.jsonl.gz
+vvar_vclock_fault,id,128,,per-function.jsonl.gz
+vvar_vclock_fault,input_ir_hash,8f71ea9229b0302c7d62c640b079cf1d0f843d136d30485a50dae4368f323bdd,,per-function.jsonl.gz
+vvar_vclock_fault,prior_admitted,True,,per-function.jsonl.gz
+vvar_vclock_fault,prior_compiled,True,,per-function.jsonl.gz
+vvar_vclock_fault,prior_input_ir_hash,8f71ea9229b0302c7d62c640b079cf1d0f843d136d30485a50dae4368f323bdd,,per-function.jsonl.gz
+vvar_vclock_fault,prior_object_sha256,fab4528802bb17e1bf25209eae8afe42061d6dd8d811104be756183f417bd89e,,per-function.jsonl.gz
+vvar_vclock_fault,prior_own_body_verdict,admitted,,per-function.jsonl.gz
+vvar_vclock_fault,prior_verdict_key,4f7a0e476045e5c8e71fc2058b43eadba132fc3062dfbd6c31cd91adb2f7da55,,per-function.jsonl.gz
+vvar_vclock_fault,prior_verification,admitted,,per-function.jsonl.gz
+vvar_vclock_fault,selection,changed prior admission,,per-function.jsonl.gz
+vvar_vclock_fault,own_body_verdict,admitted,,per-function.jsonl.gz
+vvar_vclock_fault,admitted,True,,per-function.jsonl.gz
+vvar_vclock_fault,verification,admitted,,per-function.jsonl.gz
+vvar_vclock_fault,cause,,,per-function.jsonl.gz
+vvar_vclock_fault,verifier_message,,,per-function.jsonl.gz
+vvar_vclock_fault,verdict_cache_key,21dd4f05cba2b61bc1461f62819f0d3ccfa6ad9ce57393ed90f4aad880feac42,,per-function.jsonl.gz
+vvar_vclock_fault,closure_complete_lower_bound,True,,per-function.jsonl.gz
+emulate_vsyscall_gp,current_object_sha256,3522bce75659e71c6d4acfe0f76a1c4da969ccf10042497ed215f2816461cd31,,per-function.jsonl.gz
+emulate_vsyscall_gp,function,emulate_vsyscall_gp,,per-function.jsonl.gz
+emulate_vsyscall_gp,id,147,,per-function.jsonl.gz
+emulate_vsyscall_gp,input_ir_hash,1d909e900f0e1ac8e211cbcc3b725f4fc4e259c9712598286f372c953ccd659a,,per-function.jsonl.gz
+emulate_vsyscall_gp,prior_admitted,True,,per-function.jsonl.gz
+emulate_vsyscall_gp,prior_compiled,True,,per-function.jsonl.gz
+emulate_vsyscall_gp,prior_input_ir_hash,1d909e900f0e1ac8e211cbcc3b725f4fc4e259c9712598286f372c953ccd659a,,per-function.jsonl.gz
+emulate_vsyscall_gp,prior_object_sha256,a8df9c09e8dc910f9ea637e80098a22cc9d8af94ddcb7352764f29207a64cad1,,per-function.jsonl.gz
+emulate_vsyscall_gp,prior_own_body_verdict,admitted,,per-function.jsonl.gz
+emulate_vsyscall_gp,prior_verdict_key,2578daf63f5cdf5b95377250090f3431cda64383639fb05d418ea4bc927527bc,,per-function.jsonl.gz
+emulate_vsyscall_gp,prior_verification,admitted,,per-function.jsonl.gz
+emulate_vsyscall_gp,selection,changed prior admission,,per-function.jsonl.gz
+emulate_vsyscall_gp,own_body_verdict,admitted,,per-function.jsonl.gz
+emulate_vsyscall_gp,admitted,True,,per-function.jsonl.gz
+emulate_vsyscall_gp,verification,admitted,,per-function.jsonl.gz
+emulate_vsyscall_gp,cause,,,per-function.jsonl.gz
+emulate_vsyscall_gp,verifier_message,,,per-function.jsonl.gz
+emulate_vsyscall_gp,verdict_cache_key,13a19a767a7df6a877330dd0ce4ef99ae6c23de28f30734a0adee7fb7c2d7e6e,,per-function.jsonl.gz
+emulate_vsyscall_gp,closure_complete_lower_bound,False,,per-function.jsonl.gz
+in_gate_area,current_object_sha256,f05c4120c15e2ffab14af85042e62977710aef2cbce7ee59d8476309c02b872b,,per-function.jsonl.gz
+in_gate_area,function,in_gate_area,,per-function.jsonl.gz
+in_gate_area,id,150,,per-function.jsonl.gz
+in_gate_area,input_ir_hash,559dea570295fbacb7e7e12cf1e4067fcaac1705fd142955767b96a4d6efca72,,per-function.jsonl.gz
+in_gate_area,prior_admitted,True,,per-function.jsonl.gz
+in_gate_area,prior_compiled,True,,per-function.jsonl.gz
+in_gate_area,prior_input_ir_hash,559dea570295fbacb7e7e12cf1e4067fcaac1705fd142955767b96a4d6efca72,,per-function.jsonl.gz
+in_gate_area,prior_object_sha256,5de0e119b0f213f224e9b04fa6376618378ac962353b46b9c5bbea6495bec7e1,,per-function.jsonl.gz
+in_gate_area,prior_own_body_verdict,admitted,,per-function.jsonl.gz
+in_gate_area,prior_verdict_key,afe23eab459503a93ce413ecd4882ada585a0a7cc19878ae998e7dab45c4297d,,per-function.jsonl.gz
+in_gate_area,prior_verification,admitted,,per-function.jsonl.gz
+in_gate_area,selection,changed prior admission,,per-function.jsonl.gz
+in_gate_area,own_body_verdict,not_checked,,per-function.jsonl.gz
+in_gate_area,admitted,False,,per-function.jsonl.gz
+in_gate_area,verification,not_checked,,per-function.jsonl.gz
+in_gate_area,cause,map_ownership: map is exclusively owned by another BPF program,,per-function.jsonl.gz
+in_gate_area,verifier_message,map is exclusively owned by another BPF program,,per-function.jsonl.gz
+in_gate_area,verdict_cache_key,fc4678e2b4a1192dd2878d6577a2b84a091435fd0cbb01b215247eed63ef53d6,,per-function.jsonl.gz
+in_gate_area,closure_complete_lower_bound,False,,per-function.jsonl.gz
+x86_pmu_event_idx,current_object_sha256,a61d9e3f5027a2b7811c07fe2875f8436b598ad95d02690f3060399dab3487ce,,per-function.jsonl.gz
+x86_pmu_event_idx,function,x86_pmu_event_idx,,per-function.jsonl.gz
+x86_pmu_event_idx,id,185,,per-function.jsonl.gz
+x86_pmu_event_idx,input_ir_hash,cf46c8e54e55ebd03068e4decce6663e0ecff47b64848a1e88d90b0492d87284,,per-function.jsonl.gz
+x86_pmu_event_idx,prior_admitted,True,,per-function.jsonl.gz
+x86_pmu_event_idx,prior_compiled,True,,per-function.jsonl.gz
+x86_pmu_event_idx,prior_input_ir_hash,cf46c8e54e55ebd03068e4decce6663e0ecff47b64848a1e88d90b0492d87284,,per-function.jsonl.gz
+x86_pmu_event_idx,prior_object_sha256,4d731392ee5281a139e928fd8911a22aaae6a495de416f139454ae9a5d3a025c,,per-function.jsonl.gz
+x86_pmu_event_idx,prior_own_body_verdict,admitted,,per-function.jsonl.gz
+x86_pmu_event_idx,prior_verdict_key,9f1ced90fc300a5fe621577cade215a32a7665e75f9a74fcbd91729a9b89da53,,per-function.jsonl.gz
+x86_pmu_event_idx,prior_verification,admitted,,per-function.jsonl.gz
+x86_pmu_event_idx,selection,changed prior admission,,per-function.jsonl.gz
+x86_pmu_event_idx,own_body_verdict,admitted,,per-function.jsonl.gz
+x86_pmu_event_idx,admitted,True,,per-function.jsonl.gz
+x86_pmu_event_idx,verification,admitted,,per-function.jsonl.gz
+x86_pmu_event_idx,cause,,,per-function.jsonl.gz
+x86_pmu_event_idx,verifier_message,,,per-function.jsonl.gz
+x86_pmu_event_idx,verdict_cache_key,2c03a4527b8867709f0e1535bf890a2d00046fb8ee43e59a31bb360bb91eb8a3,,per-function.jsonl.gz
+x86_pmu_event_idx,closure_complete_lower_bound,True,,per-function.jsonl.gz
+is_x86_event,current_object_sha256,6b829b58e1ab93eaab46e1c2c4fd511840766e901b50a43160249aa11c4a5c6f,,per-function.jsonl.gz
+is_x86_event,function,is_x86_event,,per-function.jsonl.gz
+is_x86_event,id,210,,per-function.jsonl.gz
+is_x86_event,input_ir_hash,cf914aee530e71abe9b84d835b4b316f005f1cce09264afbedaffd4f7c493f10,,per-function.jsonl.gz
+is_x86_event,prior_admitted,True,,per-function.jsonl.gz
+is_x86_event,prior_compiled,True,,per-function.jsonl.gz
+is_x86_event,prior_input_ir_hash,cf914aee530e71abe9b84d835b4b316f005f1cce09264afbedaffd4f7c493f10,,per-function.jsonl.gz
+is_x86_event,prior_object_sha256,6145057e32a1aa77b9b149298b84df09a0c076f533efae08875119b255426bae,,per-function.jsonl.gz
+is_x86_event,prior_own_body_verdict,admitted,,per-function.jsonl.gz
+is_x86_event,prior_verdict_key,63db09b8dfaa7008c3099b430ba4f4ab37829aa4c16d237ea29a94a5e9b579d3,,per-function.jsonl.gz
+is_x86_event,prior_verification,admitted,,per-function.jsonl.gz
+is_x86_event,selection,changed prior admission,,per-function.jsonl.gz
+is_x86_event,own_body_verdict,rejected,,per-function.jsonl.gz
+is_x86_event,admitted,False,,per-function.jsonl.gz
+is_x86_event,verification,verifier_failure,,per-function.jsonl.gz
+is_x86_event,cause,pointer_provenance: # invalid mem access '<symbol>',,per-function.jsonl.gz
+is_x86_event,verifier_message,R1 invalid mem access 'untrusted_ptr_or_null_',,per-function.jsonl.gz
+is_x86_event,verdict_cache_key,5267d0d571b064ed04bd5d2dbf2bb8134b3adecbcb5cdaf66a2462af48ca4027,,per-function.jsonl.gz
+is_x86_event,closure_complete_lower_bound,False,,per-function.jsonl.gz
+x86_perf_rdpmc_index,current_object_sha256,84b42f9ff4c0f45f79ab7f98ff744374a3ebc02b9fc1a6e671fc86ffd5456084,,per-function.jsonl.gz
+x86_perf_rdpmc_index,function,x86_perf_rdpmc_index,,per-function.jsonl.gz
+x86_perf_rdpmc_index,id,213,,per-function.jsonl.gz
+x86_perf_rdpmc_index,input_ir_hash,b238a4f0806c684a03e95c6490d27e2ecbd0d80d2a6fccb6fae5a46147ede97a,,per-function.jsonl.gz
+x86_perf_rdpmc_index,prior_admitted,True,,per-function.jsonl.gz
+x86_perf_rdpmc_index,prior_compiled,True,,per-function.jsonl.gz
+x86_perf_rdpmc_index,prior_input_ir_hash,b238a4f0806c684a03e95c6490d27e2ecbd0d80d2a6fccb6fae5a46147ede97a,,per-function.jsonl.gz
+x86_perf_rdpmc_index,prior_object_sha256,7d36f25b3c70a5744639ef62cca58caedc9115408760c5d0226e018a91064758,,per-function.jsonl.gz
+x86_perf_rdpmc_index,prior_own_body_verdict,admitted,,per-function.jsonl.gz
+x86_perf_rdpmc_index,prior_verdict_key,cec9b9e746811967d90a13eb9f08b65bde32c6775a830f1b5d0713fbc8db38a6,,per-function.jsonl.gz
+x86_perf_rdpmc_index,prior_verification,admitted,,per-function.jsonl.gz
+x86_perf_rdpmc_index,selection,changed prior admission,,per-function.jsonl.gz
+x86_perf_rdpmc_index,own_body_verdict,admitted,,per-function.jsonl.gz
+x86_perf_rdpmc_index,admitted,True,,per-function.jsonl.gz
+x86_perf_rdpmc_index,verification,admitted,,per-function.jsonl.gz
+x86_perf_rdpmc_index,cause,,,per-function.jsonl.gz
+x86_perf_rdpmc_index,verifier_message,,,per-function.jsonl.gz
+x86_perf_rdpmc_index,verdict_cache_key,8bfc29799dbdc6e1227ba1383404087a792181aeda025c20e10d3e0bacced78e,,per-function.jsonl.gz
+x86_perf_rdpmc_index,closure_complete_lower_bound,True,,per-function.jsonl.gz
+perf_arch_guest_misc_flags,current_object_sha256,1361791e3a0446cdd1d97b072a2338988c6779501667fec8273f68fdfe430553,,per-function.jsonl.gz
+perf_arch_guest_misc_flags,function,perf_arch_guest_misc_flags,,per-function.jsonl.gz
+perf_arch_guest_misc_flags,id,227,,per-function.jsonl.gz
+perf_arch_guest_misc_flags,input_ir_hash,cc4e7fa2a7bceb22a8aa64add63cb30aa9b6bf3009553003684dcd9188c2e83e,,per-function.jsonl.gz
+perf_arch_guest_misc_flags,prior_admitted,True,,per-function.jsonl.gz
+perf_arch_guest_misc_flags,prior_compiled,True,,per-function.jsonl.gz
+perf_arch_guest_misc_flags,prior_input_ir_hash,cc4e7fa2a7bceb22a8aa64add63cb30aa9b6bf3009553003684dcd9188c2e83e,,per-function.jsonl.gz
+perf_arch_guest_misc_flags,prior_object_sha256,545fcb5b075d123116fad412135be578cc23a092f50eb67e4c9725252cd9f157,,per-function.jsonl.gz
+perf_arch_guest_misc_flags,prior_own_body_verdict,admitted,,per-function.jsonl.gz
+perf_arch_guest_misc_flags,prior_verdict_key,03de7b59e013f329e953d43a4c1d0d61c642f0c659acb592ed22a7791efaa468,,per-function.jsonl.gz
+perf_arch_guest_misc_flags,prior_verification,admitted,,per-function.jsonl.gz
+perf_arch_guest_misc_flags,selection,changed prior admission,,per-function.jsonl.gz
+perf_arch_guest_misc_flags,own_body_verdict,admitted,,per-function.jsonl.gz
+perf_arch_guest_misc_flags,admitted,True,,per-function.jsonl.gz
+perf_arch_guest_misc_flags,verification,admitted,,per-function.jsonl.gz
+perf_arch_guest_misc_flags,cause,,,per-function.jsonl.gz
+perf_arch_guest_misc_flags,verifier_message,,,per-function.jsonl.gz
+perf_arch_guest_misc_flags,verdict_cache_key,ede4197a587af4482f6907df327500fe77264c7ec6644e48c2745027f450ebfa,,per-function.jsonl.gz
+perf_arch_guest_misc_flags,closure_complete_lower_bound,True,,per-function.jsonl.gz
+perf_arch_misc_flags,current_object_sha256,6878963d4cd9cc557d3d74d38923096d47cbdf3d98a65e163a8ab5c522c83486,,per-function.jsonl.gz
+perf_arch_misc_flags,function,perf_arch_misc_flags,,per-function.jsonl.gz
+perf_arch_misc_flags,id,228,,per-function.jsonl.gz
+perf_arch_misc_flags,input_ir_hash,0b2140719d30c20ddb17aee1c9b05ca14849a2a0b5716ca90f38b65fb2eb8868,,per-function.jsonl.gz
+perf_arch_misc_flags,prior_admitted,True,,per-function.jsonl.gz
+perf_arch_misc_flags,prior_compiled,True,,per-function.jsonl.gz
+perf_arch_misc_flags,prior_input_ir_hash,0b2140719d30c20ddb17aee1c9b05ca14849a2a0b5716ca90f38b65fb2eb8868,,per-function.jsonl.gz
+perf_arch_misc_flags,prior_object_sha256,b9a6d074a664f1c960fc2b07819981e064358d94b4f7815b785b70a0b45c07fe,,per-function.jsonl.gz
+perf_arch_misc_flags,prior_own_body_verdict,admitted,,per-function.jsonl.gz
+perf_arch_misc_flags,prior_verdict_key,25413404c32c63c118247fca35180db8e785b8d87d1607b31cab07c4ec09efb5,,per-function.jsonl.gz
+perf_arch_misc_flags,prior_verification,admitted,,per-function.jsonl.gz
+perf_arch_misc_flags,selection,changed prior admission,,per-function.jsonl.gz
+perf_arch_misc_flags,own_body_verdict,admitted,,per-function.jsonl.gz
+perf_arch_misc_flags,admitted,True,,per-function.jsonl.gz
+perf_arch_misc_flags,verification,admitted,,per-function.jsonl.gz
+perf_arch_misc_flags,cause,,,per-function.jsonl.gz
+perf_arch_misc_flags,verifier_message,,,per-function.jsonl.gz
+perf_arch_misc_flags,verdict_cache_key,5dd8ea3c01da51e35a513ee517f433d930c803e4e73cc6a041926336a9ef0679,,per-function.jsonl.gz
+perf_arch_misc_flags,closure_complete_lower_bound,True,,per-function.jsonl.gz
+not_visible,current_object_sha256,9282b978c823fdcf92444f2d798518b7ea0aeaf8394cd6d65638d102471858b1,,per-function.jsonl.gz
+not_visible,function,not_visible,,per-function.jsonl.gz
+not_visible,id,232,,per-function.jsonl.gz
+not_visible,input_ir_hash,bb0f460d0c05b2e7d0fe0bd3f2327c1cfd4eb946c512ad52240f8fbd4e4b1304,,per-function.jsonl.gz
+not_visible,prior_admitted,True,,per-function.jsonl.gz
+not_visible,prior_compiled,True,,per-function.jsonl.gz
+not_visible,prior_input_ir_hash,bb0f460d0c05b2e7d0fe0bd3f2327c1cfd4eb946c512ad52240f8fbd4e4b1304,,per-function.jsonl.gz
+not_visible,prior_object_sha256,65d1577575651f9847a02ef54eda4f35e1563ea3aafc7a9da9f80efe72b491de,,per-function.jsonl.gz
+not_visible,prior_own_body_verdict,admitted,,per-function.jsonl.gz
+not_visible,prior_verdict_key,048bb5183fff5aa644296c41499d0b42269efdcfa2a38b634f9958a8ff2f6dac,,per-function.jsonl.gz
+not_visible,prior_verification,admitted,,per-function.jsonl.gz
+not_visible,selection,changed prior admission,,per-function.jsonl.gz
+not_visible,own_body_verdict,admitted,,per-function.jsonl.gz
+not_visible,admitted,True,,per-function.jsonl.gz
+not_visible,verification,admitted,,per-function.jsonl.gz
+not_visible,cause,,,per-function.jsonl.gz
+not_visible,verifier_message,,,per-function.jsonl.gz
+not_visible,verdict_cache_key,6b21523db1da75c9cf5e363967051ad78a5acd9974b2863452781af6bb74b2f8,,per-function.jsonl.gz
+not_visible,closure_complete_lower_bound,True,,per-function.jsonl.gz
+amd_pmu_brs_sched_task,current_object_sha256,a57a08d32c517061a197cceec36464113f1c39c9863a34a0903f10b87b03e4ab,,per-function.jsonl.gz
+amd_pmu_brs_sched_task,function,amd_pmu_brs_sched_task,,per-function.jsonl.gz
+amd_pmu_brs_sched_task,id,251,,per-function.jsonl.gz
+amd_pmu_brs_sched_task,input_ir_hash,c16dd26bfdb3cd6cf4e0cd7cc25f5894cadff8efcfc4e43839d7478353230b7d,,per-function.jsonl.gz
+amd_pmu_brs_sched_task,prior_admitted,True,,per-function.jsonl.gz
+amd_pmu_brs_sched_task,prior_compiled,True,,per-function.jsonl.gz
+amd_pmu_brs_sched_task,prior_input_ir_hash,c16dd26bfdb3cd6cf4e0cd7cc25f5894cadff8efcfc4e43839d7478353230b7d,,per-function.jsonl.gz
+amd_pmu_brs_sched_task,prior_object_sha256,0cf810704f4fbb444453efb8050941996d32e9d77cb034948042705f60c1778f,,per-function.jsonl.gz
+amd_pmu_brs_sched_task,prior_own_body_verdict,admitted,,per-function.jsonl.gz
+amd_pmu_brs_sched_task,prior_verdict_key,ff00456af1f72ecee26d4f782faa486788fedc9ecdc7eb7a4a2c8ca78844cc45,,per-function.jsonl.gz
+amd_pmu_brs_sched_task,prior_verification,admitted,,per-function.jsonl.gz
+amd_pmu_brs_sched_task,selection,changed prior admission,,per-function.jsonl.gz
+amd_pmu_brs_sched_task,own_body_verdict,admitted,,per-function.jsonl.gz
+amd_pmu_brs_sched_task,admitted,True,,per-function.jsonl.gz
+amd_pmu_brs_sched_task,verification,admitted,,per-function.jsonl.gz
+amd_pmu_brs_sched_task,cause,,,per-function.jsonl.gz
+amd_pmu_brs_sched_task,verifier_message,,,per-function.jsonl.gz
+amd_pmu_brs_sched_task,verdict_cache_key,e48dab333888e940e1b15ef72934d8c265f002a06b687e0afb82c78444fe1d88,,per-function.jsonl.gz
+amd_pmu_brs_sched_task,closure_complete_lower_bound,True,,per-function.jsonl.gz
+amd_brs_hw_config,current_object_sha256,6babb83c8167689f3cfc998ce1600a535f2b91fbf533ba7158c5ca79d960d93c,,per-function.jsonl.gz
+amd_brs_hw_config,function,amd_brs_hw_config,,per-function.jsonl.gz
+amd_brs_hw_config,id,253,,per-function.jsonl.gz
+amd_brs_hw_config,input_ir_hash,2c353d6bc21ad177d5dfc169008d3f68a5bd91e749cf5be321db3e30f8d354ee,,per-function.jsonl.gz
+amd_brs_hw_config,prior_admitted,True,,per-function.jsonl.gz
+amd_brs_hw_config,prior_compiled,True,,per-function.jsonl.gz
+amd_brs_hw_config,prior_input_ir_hash,2c353d6bc21ad177d5dfc169008d3f68a5bd91e749cf5be321db3e30f8d354ee,,per-function.jsonl.gz
+amd_brs_hw_config,prior_object_sha256,72fa87bac8ea22df7c01ea37b1e1d5120e74d79ad6dac24f60a5b362f8933876,,per-function.jsonl.gz
+amd_brs_hw_config,prior_own_body_verdict,admitted,,per-function.jsonl.gz
+amd_brs_hw_config,prior_verdict_key,993cc7bde7c5e01d11f14d352a4793f3a8b0f5a6d35fb5ee32e200eca90506ca,,per-function.jsonl.gz
+amd_brs_hw_config,prior_verification,admitted,,per-function.jsonl.gz
+amd_brs_hw_config,selection,changed prior admission,,per-function.jsonl.gz
+amd_brs_hw_config,own_body_verdict,admitted,,per-function.jsonl.gz
+amd_brs_hw_config,admitted,True,,per-function.jsonl.gz
+amd_brs_hw_config,verification,admitted,,per-function.jsonl.gz
+amd_brs_hw_config,cause,,,per-function.jsonl.gz
+amd_brs_hw_config,verifier_message,,,per-function.jsonl.gz
+amd_brs_hw_config,verdict_cache_key,5fa4fb8580285fd4e4c8e6cb7423aefe73bfb86499b7f6cf6792f5de9cd1c947,,per-function.jsonl.gz
+amd_brs_hw_config,closure_complete_lower_bound,True,,per-function.jsonl.gz
+amd_pmu_brs_add,current_object_sha256,d6facaf2e2da31f78802979be7c03afab212a570306172883cda4c6e86b7ddd5,,per-function.jsonl.gz
+amd_pmu_brs_add,function,amd_pmu_brs_add,,per-function.jsonl.gz
+amd_pmu_brs_add,id,255,,per-function.jsonl.gz
+amd_pmu_brs_add,input_ir_hash,e8467e68742ad6af46490f681a84ed44a110eaaa5e026ceb7c1c2c1d5d841afd,,per-function.jsonl.gz
+amd_pmu_brs_add,prior_admitted,True,,per-function.jsonl.gz
+amd_pmu_brs_add,prior_compiled,True,,per-function.jsonl.gz
+amd_pmu_brs_add,prior_input_ir_hash,e8467e68742ad6af46490f681a84ed44a110eaaa5e026ceb7c1c2c1d5d841afd,,per-function.jsonl.gz
+amd_pmu_brs_add,prior_object_sha256,c8cf017d8b96b3454b62d25a9d39c2e48b950ef044f6c868caa77045dc01aa2e,,per-function.jsonl.gz
+amd_pmu_brs_add,prior_own_body_verdict,admitted,,per-function.jsonl.gz
+amd_pmu_brs_add,prior_verdict_key,4a8e62944dacba60148f94fdfd66270eb47f0ef34cdec0c32a1e9f1afbcec350,,per-function.jsonl.gz
+amd_pmu_brs_add,prior_verification,admitted,,per-function.jsonl.gz
+amd_pmu_brs_add,selection,changed prior admission,,per-function.jsonl.gz
+amd_pmu_brs_add,own_body_verdict,admitted,,per-function.jsonl.gz
+amd_pmu_brs_add,admitted,True,,per-function.jsonl.gz
+amd_pmu_brs_add,verification,admitted,,per-function.jsonl.gz
+amd_pmu_brs_add,cause,,,per-function.jsonl.gz
+amd_pmu_brs_add,verifier_message,,,per-function.jsonl.gz
+amd_pmu_brs_add,verdict_cache_key,88be568f9d3d8b41c9d55e65009c3be96f5b570acf4f8393e94c6f7c5ecfeb73,,per-function.jsonl.gz
+amd_pmu_brs_add,closure_complete_lower_bound,True,,per-function.jsonl.gz
+trace_initcall_start_cb,current_object_sha256,3e50ac565bfd54988448ce359211b2998904ddb181c5dfef005e4e4d0a3c196b,,per-function.jsonl.gz
+trace_initcall_start_cb,function,trace_initcall_start_cb,,per-function.jsonl.gz
+trace_initcall_start_cb,id,59,,per-function.jsonl.gz
+trace_initcall_start_cb,input_ir_hash,cf5d59f080a4090480fe3f0feb7b5cbfaca248882f2331093f2819c849782ee1,,per-function.jsonl.gz
+trace_initcall_start_cb,prior_admitted,False,,per-function.jsonl.gz
+trace_initcall_start_cb,prior_compiled,False,,per-function.jsonl.gz
+trace_initcall_start_cb,prior_input_ir_hash,cf5d59f080a4090480fe3f0feb7b5cbfaca248882f2331093f2819c849782ee1,,per-function.jsonl.gz
+trace_initcall_start_cb,prior_object_sha256,None,,per-function.jsonl.gz
+trace_initcall_start_cb,prior_own_body_verdict,not_compiled,,per-function.jsonl.gz
+trace_initcall_start_cb,prior_verdict_key,None,,per-function.jsonl.gz
+trace_initcall_start_cb,prior_verification,not_compiled,,per-function.jsonl.gz
+trace_initcall_start_cb,selection,compilation gain,,per-function.jsonl.gz
+trace_initcall_start_cb,own_body_verdict,not_checked,,per-function.jsonl.gz
+trace_initcall_start_cb,admitted,False,,per-function.jsonl.gz
+trace_initcall_start_cb,verification,libbpf_failure,,per-function.jsonl.gz
+trace_initcall_start_cb,cause,dependency not compiled,,per-function.jsonl.gz
+trace_initcall_start_cb,verifier_message,libbpf: failed to find BTF for extern '_printk': -2,,per-function.jsonl.gz
+trace_initcall_start_cb,verdict_cache_key,0999a2b58329694e0f4de83a05052390767fa163889fdc4b3fdbc56aa64f40e6,,per-function.jsonl.gz
+trace_initcall_start_cb,closure_complete_lower_bound,False,,per-function.jsonl.gz
+do_mount_root,current_object_sha256,9c99d90a26eed6f0b2eeed425b98a4e64fe3997fb12a766fcac3866241a4c0c6,,per-function.jsonl.gz
+do_mount_root,function,do_mount_root,,per-function.jsonl.gz
+do_mount_root,id,75,,per-function.jsonl.gz
+do_mount_root,input_ir_hash,399bfab9ff96110224b1e5b4d6ca74ec9d8e9efd4950b8a8412926a6f162dcfc,,per-function.jsonl.gz
+do_mount_root,prior_admitted,False,,per-function.jsonl.gz
+do_mount_root,prior_compiled,False,,per-function.jsonl.gz
+do_mount_root,prior_input_ir_hash,399bfab9ff96110224b1e5b4d6ca74ec9d8e9efd4950b8a8412926a6f162dcfc,,per-function.jsonl.gz
+do_mount_root,prior_object_sha256,None,,per-function.jsonl.gz
+do_mount_root,prior_own_body_verdict,not_compiled,,per-function.jsonl.gz
+do_mount_root,prior_verdict_key,None,,per-function.jsonl.gz
+do_mount_root,prior_verification,not_compiled,,per-function.jsonl.gz
+do_mount_root,selection,compilation gain,,per-function.jsonl.gz
+do_mount_root,own_body_verdict,not_checked,,per-function.jsonl.gz
+do_mount_root,admitted,False,,per-function.jsonl.gz
+do_mount_root,verification,libbpf_failure,,per-function.jsonl.gz
+do_mount_root,cause,dependency not compiled,,per-function.jsonl.gz
+do_mount_root,verifier_message,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [20] section: -2,,per-function.jsonl.gz
+do_mount_root,verdict_cache_key,df2a83ac04fd21d3f4f19581fcb77f37879698609728507efc0600f2508837a1,,per-function.jsonl.gz
+do_mount_root,closure_complete_lower_bound,False,,per-function.jsonl.gz
+ptrace_report_syscall_entry,current_object_sha256,3b37843f7b46b7dd13f13c9f317a8ada9a6b122c72266bfad2c6fc719dad0712,,per-function.jsonl.gz
+ptrace_report_syscall_entry,function,ptrace_report_syscall_entry,,per-function.jsonl.gz
+ptrace_report_syscall_entry,id,119,,per-function.jsonl.gz
+ptrace_report_syscall_entry,input_ir_hash,1941aab38058d2131bfb493ecfd9278b8992e5c145aee747a27e0afda6f7d324,,per-function.jsonl.gz
+ptrace_report_syscall_entry,prior_admitted,False,,per-function.jsonl.gz
+ptrace_report_syscall_entry,prior_compiled,False,,per-function.jsonl.gz
+ptrace_report_syscall_entry,prior_input_ir_hash,1941aab38058d2131bfb493ecfd9278b8992e5c145aee747a27e0afda6f7d324,,per-function.jsonl.gz
+ptrace_report_syscall_entry,prior_object_sha256,None,,per-function.jsonl.gz
+ptrace_report_syscall_entry,prior_own_body_verdict,not_compiled,,per-function.jsonl.gz
+ptrace_report_syscall_entry,prior_verdict_key,None,,per-function.jsonl.gz
+ptrace_report_syscall_entry,prior_verification,not_compiled,,per-function.jsonl.gz
+ptrace_report_syscall_entry,selection,compilation gain,,per-function.jsonl.gz
+ptrace_report_syscall_entry,own_body_verdict,not_checked,,per-function.jsonl.gz
+ptrace_report_syscall_entry,admitted,False,,per-function.jsonl.gz
+ptrace_report_syscall_entry,verification,libbpf_failure,,per-function.jsonl.gz
+ptrace_report_syscall_entry,cause,dependency not compiled,,per-function.jsonl.gz
+ptrace_report_syscall_entry,verifier_message,libbpf: failed to find BTF for extern 'ptrace_notify' [6] section: -2,,per-function.jsonl.gz
+ptrace_report_syscall_entry,verdict_cache_key,e4841bc840bffcbbdaeb15adbeda57878a2a42e3c575e3011aa8bb251e0385d6,,per-function.jsonl.gz
+ptrace_report_syscall_entry,closure_complete_lower_bound,False,,per-function.jsonl.gz
+ptrace_report_syscall_exit,current_object_sha256,05deb18061ea76e995dda71a4d263bf4e6e1988c745913b2c75f60629d8f5d22,,per-function.jsonl.gz
+ptrace_report_syscall_exit,function,ptrace_report_syscall_exit,,per-function.jsonl.gz
+ptrace_report_syscall_exit,id,121,,per-function.jsonl.gz
+ptrace_report_syscall_exit,input_ir_hash,73782baed6ccd24a0e1f4b42373f64b45a756e1ffa254ae23af5db7c65dd4daa,,per-function.jsonl.gz
+ptrace_report_syscall_exit,prior_admitted,False,,per-function.jsonl.gz
+ptrace_report_syscall_exit,prior_compiled,False,,per-function.jsonl.gz
+ptrace_report_syscall_exit,prior_input_ir_hash,73782baed6ccd24a0e1f4b42373f64b45a756e1ffa254ae23af5db7c65dd4daa,,per-function.jsonl.gz
+ptrace_report_syscall_exit,prior_object_sha256,None,,per-function.jsonl.gz
+ptrace_report_syscall_exit,prior_own_body_verdict,not_compiled,,per-function.jsonl.gz
+ptrace_report_syscall_exit,prior_verdict_key,None,,per-function.jsonl.gz
+ptrace_report_syscall_exit,prior_verification,not_compiled,,per-function.jsonl.gz
+ptrace_report_syscall_exit,selection,compilation gain,,per-function.jsonl.gz
+ptrace_report_syscall_exit,own_body_verdict,not_checked,,per-function.jsonl.gz
+ptrace_report_syscall_exit,admitted,False,,per-function.jsonl.gz
+ptrace_report_syscall_exit,verification,libbpf_failure,,per-function.jsonl.gz
+ptrace_report_syscall_exit,cause,dependency not compiled,,per-function.jsonl.gz
+ptrace_report_syscall_exit,verifier_message,libbpf: failed to find BTF for extern 'user_single_step_report' [20] section: -2,,per-function.jsonl.gz
+ptrace_report_syscall_exit,verdict_cache_key,eaf2b66cdf6f12f3aba32cb269be788e1791f8efe0cafa040394da47c714559b,,per-function.jsonl.gz
+ptrace_report_syscall_exit,closure_complete_lower_bound,False,,per-function.jsonl.gz
+map_vdso_once,current_object_sha256,f54b3a6484fe624907ec2287e7f7367e461dd4e697756932c7bf9062fe8a98c0,,per-function.jsonl.gz
+map_vdso_once,function,map_vdso_once,,per-function.jsonl.gz
+map_vdso_once,id,126,,per-function.jsonl.gz
+map_vdso_once,input_ir_hash,292a2693c3504e8028c1ef08cf9cfd9a5c5b7dedbdafe2ccdd715b67732984ae,,per-function.jsonl.gz
+map_vdso_once,prior_admitted,False,,per-function.jsonl.gz
+map_vdso_once,prior_compiled,False,,per-function.jsonl.gz
+map_vdso_once,prior_input_ir_hash,292a2693c3504e8028c1ef08cf9cfd9a5c5b7dedbdafe2ccdd715b67732984ae,,per-function.jsonl.gz
+map_vdso_once,prior_object_sha256,None,,per-function.jsonl.gz
+map_vdso_once,prior_own_body_verdict,not_compiled,,per-function.jsonl.gz
+map_vdso_once,prior_verdict_key,None,,per-function.jsonl.gz
+map_vdso_once,prior_verification,not_compiled,,per-function.jsonl.gz
+map_vdso_once,selection,compilation gain,,per-function.jsonl.gz
+map_vdso_once,own_body_verdict,not_checked,,per-function.jsonl.gz
+map_vdso_once,admitted,False,,per-function.jsonl.gz
+map_vdso_once,verification,libbpf_failure,,per-function.jsonl.gz
+map_vdso_once,cause,dependency not compiled,,per-function.jsonl.gz
+map_vdso_once,verifier_message,libbpf: failed to find BTF for extern '__do_trace_mmap_lock_start_locking' [114] section: -2,,per-function.jsonl.gz
+map_vdso_once,verdict_cache_key,0f779807a931eea0e3f302508d9d36d966d548c517e799f0fa283dc2ebbac68a,,per-function.jsonl.gz
+map_vdso_once,closure_complete_lower_bound,False,,per-function.jsonl.gz
+map_vdso,current_object_sha256,1456114c03f439b380ea490acd4d3c76ab16140a49be78dcc48cdd3de23c0c75,,per-function.jsonl.gz
+map_vdso,function,map_vdso,,per-function.jsonl.gz
+map_vdso,id,127,,per-function.jsonl.gz
+map_vdso,input_ir_hash,714bbafe45b29525e7a4be1cca70be0ee938caa17476ea1582f2949d1a51b4c5,,per-function.jsonl.gz
+map_vdso,prior_admitted,False,,per-function.jsonl.gz
+map_vdso,prior_compiled,False,,per-function.jsonl.gz
+map_vdso,prior_input_ir_hash,714bbafe45b29525e7a4be1cca70be0ee938caa17476ea1582f2949d1a51b4c5,,per-function.jsonl.gz
+map_vdso,prior_object_sha256,None,,per-function.jsonl.gz
+map_vdso,prior_own_body_verdict,not_compiled,,per-function.jsonl.gz
+map_vdso,prior_verdict_key,None,,per-function.jsonl.gz
+map_vdso,prior_verification,not_compiled,,per-function.jsonl.gz
+map_vdso,selection,compilation gain,,per-function.jsonl.gz
+map_vdso,own_body_verdict,not_checked,,per-function.jsonl.gz
+map_vdso,admitted,False,,per-function.jsonl.gz
+map_vdso,verification,libbpf_failure,,per-function.jsonl.gz
+map_vdso,cause,dependency not compiled,,per-function.jsonl.gz
+map_vdso,verifier_message,libbpf: failed to find BTF for extern '__do_trace_mmap_lock_start_locking' [114] section: -2,,per-function.jsonl.gz
+map_vdso,verdict_cache_key,d365547f1b3297bc8812d109ad20752b637436802336828d74080cc3632fbec5,,per-function.jsonl.gz
+map_vdso,closure_complete_lower_bound,False,,per-function.jsonl.gz
+warn_bad_vsyscall,current_object_sha256,74638a084709538e05347bc10b2895cdebb5ba5e1026bce891df7916947ac0d7,,per-function.jsonl.gz
+warn_bad_vsyscall,function,warn_bad_vsyscall,,per-function.jsonl.gz
+warn_bad_vsyscall,id,143,,per-function.jsonl.gz
+warn_bad_vsyscall,input_ir_hash,c8ae784b824218e015da393723ac07d31da10ba69876691f75da407d69c12d1b,,per-function.jsonl.gz
+warn_bad_vsyscall,prior_admitted,False,,per-function.jsonl.gz
+warn_bad_vsyscall,prior_compiled,False,,per-function.jsonl.gz
+warn_bad_vsyscall,prior_input_ir_hash,c8ae784b824218e015da393723ac07d31da10ba69876691f75da407d69c12d1b,,per-function.jsonl.gz
+warn_bad_vsyscall,prior_object_sha256,None,,per-function.jsonl.gz
+warn_bad_vsyscall,prior_own_body_verdict,not_compiled,,per-function.jsonl.gz
+warn_bad_vsyscall,prior_verdict_key,None,,per-function.jsonl.gz
+warn_bad_vsyscall,prior_verification,not_compiled,,per-function.jsonl.gz
+warn_bad_vsyscall,selection,compilation gain,,per-function.jsonl.gz
+warn_bad_vsyscall,own_body_verdict,not_checked,,per-function.jsonl.gz
+warn_bad_vsyscall,admitted,False,,per-function.jsonl.gz
+warn_bad_vsyscall,verification,libbpf_failure,,per-function.jsonl.gz
+warn_bad_vsyscall,cause,dependency not compiled,,per-function.jsonl.gz
+warn_bad_vsyscall,verifier_message,libbpf: failed to find BTF for extern '___ratelimit' [35] section: -2,,per-function.jsonl.gz
+warn_bad_vsyscall,verdict_cache_key,eb719c182fcf64d7364cca32706f283cef3a1cbc6b5f6657fc3700b7cbf990d0,,per-function.jsonl.gz
+warn_bad_vsyscall,closure_complete_lower_bound,False,,per-function.jsonl.gz
+write_ok_or_segv,current_object_sha256,3acec6bf89ad9c9c6ee0bc166437fc4e44a71e47226230f5b367a7922f3a66b1,,per-function.jsonl.gz
+write_ok_or_segv,function,write_ok_or_segv,,per-function.jsonl.gz
+write_ok_or_segv,id,146,,per-function.jsonl.gz
+write_ok_or_segv,input_ir_hash,7b2ce8228ca2eec11abc16906c9d59683ce5e4ac6d714f30665976167a540ea9,,per-function.jsonl.gz
+write_ok_or_segv,prior_admitted,False,,per-function.jsonl.gz
+write_ok_or_segv,prior_compiled,False,,per-function.jsonl.gz
+write_ok_or_segv,prior_input_ir_hash,7b2ce8228ca2eec11abc16906c9d59683ce5e4ac6d714f30665976167a540ea9,,per-function.jsonl.gz
+write_ok_or_segv,prior_object_sha256,None,,per-function.jsonl.gz
+write_ok_or_segv,prior_own_body_verdict,not_compiled,,per-function.jsonl.gz
+write_ok_or_segv,prior_verdict_key,None,,per-function.jsonl.gz
+write_ok_or_segv,prior_verification,not_compiled,,per-function.jsonl.gz
+write_ok_or_segv,selection,compilation gain,,per-function.jsonl.gz
+write_ok_or_segv,own_body_verdict,not_checked,,per-function.jsonl.gz
+write_ok_or_segv,admitted,False,,per-function.jsonl.gz
+write_ok_or_segv,verification,libbpf_failure,,per-function.jsonl.gz
+write_ok_or_segv,cause,dependency not compiled,,per-function.jsonl.gz
+write_ok_or_segv,verifier_message,libbpf: failed to find BTF for extern 'force_sig_info_to_task' [329] section: -2,,per-function.jsonl.gz
+write_ok_or_segv,verdict_cache_key,22313e2c5e6c12856868def4cce2e7d94071a2286b961c47a68966d04632a95c,,per-function.jsonl.gz
+write_ok_or_segv,closure_complete_lower_bound,False,,per-function.jsonl.gz
+set_attr_rdpmc,current_object_sha256,e3de1bb79245bfdd366384d989c517da91f15b9cece383573bad15a8eec73263,,per-function.jsonl.gz
+set_attr_rdpmc,function,set_attr_rdpmc,,per-function.jsonl.gz
+set_attr_rdpmc,id,199,,per-function.jsonl.gz
+set_attr_rdpmc,input_ir_hash,5eca4e7dae14900cae7086f6cd5b1e1a901ccfd1317ea21383c26fd732ffc8c4,,per-function.jsonl.gz
+set_attr_rdpmc,prior_admitted,False,,per-function.jsonl.gz
+set_attr_rdpmc,prior_compiled,False,,per-function.jsonl.gz
+set_attr_rdpmc,prior_input_ir_hash,c81191ceba0b4d04e6da4d8cf7e0cc87abc84656e2b1101b6b3e95ae609cbd22,,per-function.jsonl.gz
+set_attr_rdpmc,prior_object_sha256,None,,per-function.jsonl.gz
+set_attr_rdpmc,prior_own_body_verdict,not_compiled,,per-function.jsonl.gz
+set_attr_rdpmc,prior_verdict_key,None,,per-function.jsonl.gz
+set_attr_rdpmc,prior_verification,not_compiled,,per-function.jsonl.gz
+set_attr_rdpmc,selection,compilation gain,,per-function.jsonl.gz
+set_attr_rdpmc,own_body_verdict,not_checked,,per-function.jsonl.gz
+set_attr_rdpmc,admitted,False,,per-function.jsonl.gz
+set_attr_rdpmc,verification,libbpf_failure,,per-function.jsonl.gz
+set_attr_rdpmc,cause,dependency not compiled,,per-function.jsonl.gz
+set_attr_rdpmc,verifier_message,libbpf: failed to find BTF for extern 'kstrtoull' [22] section: -2,,per-function.jsonl.gz
+set_attr_rdpmc,verdict_cache_key,8ee5a7e0656c14a41ae82aa8fef2d7d108b6b40402f8160750c281db2ad980d7,,per-function.jsonl.gz
+set_attr_rdpmc,closure_complete_lower_bound,False,,per-function.jsonl.gz
+perf_callchain_kernel,current_object_sha256,0459cab0f7c8e27bfbb486cbaf1dea89c1cbe2aa83ce6775619efaa6967e4132,,per-function.jsonl.gz
+perf_callchain_kernel,function,perf_callchain_kernel,,per-function.jsonl.gz
+perf_callchain_kernel,id,224,,per-function.jsonl.gz
+perf_callchain_kernel,input_ir_hash,25a0423c58f3e94970964edcf42a813a1e61475118b3722c0fef794f71071e1d,,per-function.jsonl.gz
+perf_callchain_kernel,prior_admitted,False,,per-function.jsonl.gz
+perf_callchain_kernel,prior_compiled,False,,per-function.jsonl.gz
+perf_callchain_kernel,prior_input_ir_hash,4f6667ed7f7f4b0fe308068b5c75a6c823f28a00b96da077e71ea4909e2e29cb,,per-function.jsonl.gz
+perf_callchain_kernel,prior_object_sha256,None,,per-function.jsonl.gz
+perf_callchain_kernel,prior_own_body_verdict,not_compiled,,per-function.jsonl.gz
+perf_callchain_kernel,prior_verdict_key,None,,per-function.jsonl.gz
+perf_callchain_kernel,prior_verification,not_compiled,,per-function.jsonl.gz
+perf_callchain_kernel,selection,compilation gain,,per-function.jsonl.gz
+perf_callchain_kernel,own_body_verdict,not_checked,,per-function.jsonl.gz
+perf_callchain_kernel,admitted,False,,per-function.jsonl.gz
+perf_callchain_kernel,verification,libbpf_failure,,per-function.jsonl.gz
+perf_callchain_kernel,cause,dependency not compiled,,per-function.jsonl.gz
+perf_callchain_kernel,verifier_message,libbpf: failed to find BTF for extern '__unwind_start' [318] section: -2,,per-function.jsonl.gz
+perf_callchain_kernel,verdict_cache_key,7a71d2024ac22784cc3b42438042f3984d22967dc7c344a3542745e6f34b1ba8,,per-function.jsonl.gz
+perf_callchain_kernel,closure_complete_lower_bound,False,,per-function.jsonl.gz
+get_branch_type,current_object_sha256,a357dc212087eb72783bc166e9b7b4f0e780d179e2d5f07c3c814dd8c159e2e8,,per-function.jsonl.gz
+get_branch_type,function,get_branch_type,,per-function.jsonl.gz
+get_branch_type,id,234,,per-function.jsonl.gz
+get_branch_type,input_ir_hash,c5025acd54100951281868d7c0eb9c8b27905db92c70c13cd69dc36d115870e1,,per-function.jsonl.gz
+get_branch_type,prior_admitted,False,,per-function.jsonl.gz
+get_branch_type,prior_compiled,False,,per-function.jsonl.gz
+get_branch_type,prior_input_ir_hash,c5025acd54100951281868d7c0eb9c8b27905db92c70c13cd69dc36d115870e1,,per-function.jsonl.gz
+get_branch_type,prior_object_sha256,None,,per-function.jsonl.gz
+get_branch_type,prior_own_body_verdict,not_compiled,,per-function.jsonl.gz
+get_branch_type,prior_verdict_key,None,,per-function.jsonl.gz
+get_branch_type,prior_verification,not_compiled,,per-function.jsonl.gz
+get_branch_type,selection,compilation gain,,per-function.jsonl.gz
+get_branch_type,own_body_verdict,not_checked,,per-function.jsonl.gz
+get_branch_type,admitted,False,,per-function.jsonl.gz
+get_branch_type,verification,libbpf_failure,,per-function.jsonl.gz
+get_branch_type,cause,dependency not compiled,,per-function.jsonl.gz
+get_branch_type,verifier_message,libbpf: failed to find BTF for extern 'copy_from_user_nmi' [13] section: -2,,per-function.jsonl.gz
+get_branch_type,verdict_cache_key,1b67b7e7a0c05f5206e1b50ba015b24c64c5522e7d2975ef471c03a68c54efa9,,per-function.jsonl.gz
+get_branch_type,closure_complete_lower_bound,False,,per-function.jsonl.gz
+freeze_on_smi_store,current_object_sha256,5e32eae96b454c33b83421385526e4a6efee5312b594bd990174245e8f82051b,,per-function.jsonl.gz
+freeze_on_smi_store,function,freeze_on_smi_store,,per-function.jsonl.gz
+freeze_on_smi_store,id,410,,per-function.jsonl.gz
+freeze_on_smi_store,input_ir_hash,088e45eb2cac4cd2250984f14a1591459e4eb7324bfaa36db62ab865dcacfe3e,,per-function.jsonl.gz
+freeze_on_smi_store,prior_admitted,False,,per-function.jsonl.gz
+freeze_on_smi_store,prior_compiled,False,,per-function.jsonl.gz
+freeze_on_smi_store,prior_input_ir_hash,0b787265db3688c3c031315fa7a3f06ec38ad76bacf98293386f0dfb359a2f11,,per-function.jsonl.gz
+freeze_on_smi_store,prior_object_sha256,None,,per-function.jsonl.gz
+freeze_on_smi_store,prior_own_body_verdict,not_compiled,,per-function.jsonl.gz
+freeze_on_smi_store,prior_verdict_key,None,,per-function.jsonl.gz
+freeze_on_smi_store,prior_verification,not_compiled,,per-function.jsonl.gz
+freeze_on_smi_store,selection,compilation gain,,per-function.jsonl.gz
+freeze_on_smi_store,own_body_verdict,not_checked,,per-function.jsonl.gz
+freeze_on_smi_store,admitted,False,,per-function.jsonl.gz
+freeze_on_smi_store,verification,libbpf_failure,,per-function.jsonl.gz
+freeze_on_smi_store,cause,dependency not compiled,,per-function.jsonl.gz
+freeze_on_smi_store,verifier_message,libbpf: failed to find BTF for extern 'kstrtoull' [22] section: -2,,per-function.jsonl.gz
+freeze_on_smi_store,verdict_cache_key,c41e14f0f19cec8be0c29cbe9e0d4b689bf92f4415a4ff1327a1ec94a4058184,,per-function.jsonl.gz
+freeze_on_smi_store,closure_complete_lower_bound,False,,per-function.jsonl.gz
+do_initcall_level,current_object_sha256,898b250eccfb7979aa528c7ce3eb5b35aee732a787063957b6843c21658135ff,,per-function.jsonl.gz
+do_initcall_level,function,do_initcall_level,,per-function.jsonl.gz
+do_initcall_level,id,52,,per-function.jsonl.gz
+do_initcall_level,input_ir_hash,f13c76476e43796d2f2987d54dfe54a50c4c7fe895adf9de8261d9df80d5c4ce,,per-function.jsonl.gz
+do_initcall_level,prior_admitted,False,,per-function.jsonl.gz
+do_initcall_level,prior_compiled,True,,per-function.jsonl.gz
+do_initcall_level,prior_input_ir_hash,ada626a88290dcd1bb4b56c60d1d6f229dfdc51dc52548749c8100ed65b8b73f,,per-function.jsonl.gz
+do_initcall_level,prior_object_sha256,7f167459a8132f237aa2806daff655099cb44f9cc06103eeef31ddbb4198f34b,,per-function.jsonl.gz
+do_initcall_level,prior_own_body_verdict,not_checked,,per-function.jsonl.gz
+do_initcall_level,prior_verdict_key,d699f0e39aa44b303fcdce81d073a09a032ff392e400f9e576b90cb43e09029c,,per-function.jsonl.gz
+do_initcall_level,prior_verification,libbpf_failure,,per-function.jsonl.gz
+do_initcall_level,selection,changed prior nonadmission,,per-function.jsonl.gz
+do_initcall_level,own_body_verdict,not_checked,,per-function.jsonl.gz
+do_initcall_level,admitted,False,,per-function.jsonl.gz
+do_initcall_level,verification,libbpf_failure,,per-function.jsonl.gz
+do_initcall_level,cause,dependency not compiled,,per-function.jsonl.gz
+do_initcall_level,verifier_message,libbpf: failed to find BTF for extern '__start___param': -2,,per-function.jsonl.gz
+do_initcall_level,verdict_cache_key,b8988b9159dfa63136b6dca3da48182734b3446b3a2ee71c37e1342d5cfcda3b,,per-function.jsonl.gz
+do_initcall_level,closure_complete_lower_bound,False,,per-function.jsonl.gz
+populate_rootfs,current_object_sha256,24a4183db46684287083be8b06c67a18bcec7f69a8a0b3a70d0eaa739d5c4433,,per-function.jsonl.gz
+populate_rootfs,function,populate_rootfs,,per-function.jsonl.gz
+populate_rootfs,id,91,,per-function.jsonl.gz
+populate_rootfs,input_ir_hash,c0d2a05abf9035c31b3077081952f04893394c08efa401e8ed29cd3953caec23,,per-function.jsonl.gz
+populate_rootfs,prior_admitted,False,,per-function.jsonl.gz
+populate_rootfs,prior_compiled,True,,per-function.jsonl.gz
+populate_rootfs,prior_input_ir_hash,bf060e1eefa88397f4ed45b73dd903147b91a8419cb3b48c27c1d580116e60de,,per-function.jsonl.gz
+populate_rootfs,prior_object_sha256,e95187fdd328ad2bf4ab905f636b5b89d8b7397fb6c06f9619810257cc86faa0,,per-function.jsonl.gz
+populate_rootfs,prior_own_body_verdict,not_checked,,per-function.jsonl.gz
+populate_rootfs,prior_verdict_key,41eb5625f38efc394723bf5afb5ca8fe0f3f219240b0205318fef67f3226157d,,per-function.jsonl.gz
+populate_rootfs,prior_verification,libbpf_failure,,per-function.jsonl.gz
+populate_rootfs,selection,changed prior nonadmission,,per-function.jsonl.gz
+populate_rootfs,own_body_verdict,not_checked,,per-function.jsonl.gz
+populate_rootfs,admitted,False,,per-function.jsonl.gz
+populate_rootfs,verification,libbpf_failure,,per-function.jsonl.gz
+populate_rootfs,cause,dependency not compiled,,per-function.jsonl.gz
+populate_rootfs,verifier_message,libbpf: failed to find BTF for extern '__ebpfos_callback_6': -2,,per-function.jsonl.gz
+populate_rootfs,verdict_cache_key,58a5ab0afe6399f62c13c47f0ec020d7f926f8b9742f363f4f607b457eb868b0,,per-function.jsonl.gz
+populate_rootfs,closure_complete_lower_bound,False,,per-function.jsonl.gz
+x86_pmu_online_cpu,current_object_sha256,20a673f2d4f2f541ff5b8c3b7fd855cb4441a6ad246e5a07955deb5ab896bb60,,per-function.jsonl.gz
+x86_pmu_online_cpu,function,x86_pmu_online_cpu,,per-function.jsonl.gz
+x86_pmu_online_cpu,id,169,,per-function.jsonl.gz
+x86_pmu_online_cpu,input_ir_hash,bbd22a55d0983bca55679f69d1b8a2fdb9b1593530b5165c11832e1ca8e28d33,,per-function.jsonl.gz
+x86_pmu_online_cpu,prior_admitted,False,,per-function.jsonl.gz
+x86_pmu_online_cpu,prior_compiled,True,,per-function.jsonl.gz
+x86_pmu_online_cpu,prior_input_ir_hash,adb1386d9426dc748a8f5d881877dfa0e2eeb6664b529c586ce12347b177d7b8,,per-function.jsonl.gz
+x86_pmu_online_cpu,prior_object_sha256,277997897a636dc8155a1c779f5d15271b0aecb3033acc51f60b094e9d82d257,,per-function.jsonl.gz
+x86_pmu_online_cpu,prior_own_body_verdict,not_checked,,per-function.jsonl.gz
+x86_pmu_online_cpu,prior_verdict_key,8305c0873ee092ba1cee287b338520b45b88f96022c9a1dfd8ee4fa42bc011ca,,per-function.jsonl.gz
+x86_pmu_online_cpu,prior_verification,libbpf_failure,,per-function.jsonl.gz
+x86_pmu_online_cpu,selection,changed prior nonadmission,,per-function.jsonl.gz
+x86_pmu_online_cpu,own_body_verdict,not_checked,,per-function.jsonl.gz
+x86_pmu_online_cpu,admitted,False,,per-function.jsonl.gz
+x86_pmu_online_cpu,verification,libbpf_failure,,per-function.jsonl.gz
+x86_pmu_online_cpu,cause,dependency not compiled,,per-function.jsonl.gz
+x86_pmu_online_cpu,verifier_message,libbpf: failed to find BTF for extern 'cpu_hw_events': -2,,per-function.jsonl.gz
+x86_pmu_online_cpu,verdict_cache_key,b5265569ef74caa6aa35c38226f42db589e154a50354908dfb00f009188e65ea,,per-function.jsonl.gz
+x86_pmu_online_cpu,closure_complete_lower_bound,False,,per-function.jsonl.gz
+x86_pmu_event_mapped,current_object_sha256,e16014ab21ad77cba5907065dfe83291a28f62bcd659d4e886d827b797539be8,,per-function.jsonl.gz
+x86_pmu_event_mapped,function,x86_pmu_event_mapped,,per-function.jsonl.gz
+x86_pmu_event_mapped,id,175,,per-function.jsonl.gz
+x86_pmu_event_mapped,input_ir_hash,6d82bfc4c3a8ec16ed6ec2e2667fb77fcc37d7efc4898adc5f421c365070a524,,per-function.jsonl.gz
+x86_pmu_event_mapped,prior_admitted,False,,per-function.jsonl.gz
+x86_pmu_event_mapped,prior_compiled,True,,per-function.jsonl.gz
+x86_pmu_event_mapped,prior_input_ir_hash,39c536b2b1fda629ddf8a70d8f4aa04cae842a89c3ef9b5ddedb94ea4830218f,,per-function.jsonl.gz
+x86_pmu_event_mapped,prior_object_sha256,a02c9f4669d599bdfce524a7003e5aec331bac62d1694db20846272439664e95,,per-function.jsonl.gz
+x86_pmu_event_mapped,prior_own_body_verdict,not_checked,,per-function.jsonl.gz
+x86_pmu_event_mapped,prior_verdict_key,7b2f8c0e51edb4347ca2a1e3dfb1b5eac9e9b1d60a42b02f18ba47e97018148d,,per-function.jsonl.gz
+x86_pmu_event_mapped,prior_verification,libbpf_failure,,per-function.jsonl.gz
+x86_pmu_event_mapped,selection,changed prior nonadmission,,per-function.jsonl.gz
+x86_pmu_event_mapped,own_body_verdict,not_checked,,per-function.jsonl.gz
+x86_pmu_event_mapped,admitted,False,,per-function.jsonl.gz
+x86_pmu_event_mapped,verification,libbpf_failure,,per-function.jsonl.gz
+x86_pmu_event_mapped,cause,dependency not compiled,,per-function.jsonl.gz
+x86_pmu_event_mapped,verifier_message,libbpf: failed to find BTF for extern '__ebpfos_callback_7': -2,,per-function.jsonl.gz
+x86_pmu_event_mapped,verdict_cache_key,fff2c5ef65220656379887ea997d3287b5fadd0c38eb6195c3259cc5555a485b,,per-function.jsonl.gz
+x86_pmu_event_mapped,closure_complete_lower_bound,False,,per-function.jsonl.gz
+x86_pmu_event_unmapped,current_object_sha256,8442c54d32498f45a9ae3b7d3b8ea987bc538be77bbba314bcd3af1c6ab3db7b,,per-function.jsonl.gz
+x86_pmu_event_unmapped,function,x86_pmu_event_unmapped,,per-function.jsonl.gz
+x86_pmu_event_unmapped,id,176,,per-function.jsonl.gz
+x86_pmu_event_unmapped,input_ir_hash,a0c3da938705bc21b04585bc89785c0cc3b695895d739f8be492ec19a4aa802a,,per-function.jsonl.gz
+x86_pmu_event_unmapped,prior_admitted,False,,per-function.jsonl.gz
+x86_pmu_event_unmapped,prior_compiled,True,,per-function.jsonl.gz
+x86_pmu_event_unmapped,prior_input_ir_hash,65e99ac6aff136f27190bfd1676ad1997179ba4d019a3debdf9db0e79ebb1cd7,,per-function.jsonl.gz
+x86_pmu_event_unmapped,prior_object_sha256,041a1ce3511774bacac030100c569e2f029212279c0a556b8e2d59eab9d0f29e,,per-function.jsonl.gz
+x86_pmu_event_unmapped,prior_own_body_verdict,not_checked,,per-function.jsonl.gz
+x86_pmu_event_unmapped,prior_verdict_key,266855097f464a4454da07492e7d63a318ec861ee62397e3e4adc4d7c91881bb,,per-function.jsonl.gz
+x86_pmu_event_unmapped,prior_verification,libbpf_failure,,per-function.jsonl.gz
+x86_pmu_event_unmapped,selection,changed prior nonadmission,,per-function.jsonl.gz
+x86_pmu_event_unmapped,own_body_verdict,not_checked,,per-function.jsonl.gz
+x86_pmu_event_unmapped,admitted,False,,per-function.jsonl.gz
+x86_pmu_event_unmapped,verification,libbpf_failure,,per-function.jsonl.gz
+x86_pmu_event_unmapped,cause,dependency not compiled,,per-function.jsonl.gz
+x86_pmu_event_unmapped,verifier_message,libbpf: failed to find BTF for extern '__ebpfos_callback_7': -2,,per-function.jsonl.gz
+x86_pmu_event_unmapped,verdict_cache_key,00ba48d8f344195e066ed28e07699d47aa9fd043f4231fd2c9c559891d7ef22d,,per-function.jsonl.gz
+x86_pmu_event_unmapped,closure_complete_lower_bound,False,,per-function.jsonl.gz
+normalized cause,dependency not compiled,17,P/U/V/SC (callees),audited-result.json.gz
+normalized cause,map_ownership: map is exclusively owned by another BPF program,2,U,audited-result.json.gz
+normalized cause,loop_bound: infinite loop detected at insn #,1,U,audited-result.json.gz
+normalized cause,pointer_provenance: # invalid mem access '<symbol>',1,V,audited-result.json.gz
+normalized cause,verifier_limit: The sequence of # jumps is too complex.,1,U,audited-result.json.gz
+blocking callee,__WARN_trap,17,SC,audited-result.json.gz
+blocking callee,___d_drop,17,U,audited-result.json.gz
+blocking callee,___perf_sw_event,17,U,audited-result.json.gz
+blocking callee,___ratelimit,17,P,audited-result.json.gz
+blocking callee,___slab_alloc,17,P,audited-result.json.gz
+blocking callee,___task_rq_lock,17,U,audited-result.json.gz
+blocking callee,__access_remote_vm,17,SC,audited-result.json.gz
+blocking callee,__alloc_pages_slowpath,17,U,audited-result.json.gz
+blocking callee,__apply_microcode,17,P,audited-result.json.gz
+blocking callee,__apply_microcode_amd,17,P,audited-result.json.gz
+blocking callee,__apply_relocation,17,P,audited-result.json.gz
+blocking callee,__balance_push_cpu_stop,17,U,audited-result.json.gz
+blocking callee,__bpf_free_used_maps,17,SC,audited-result.json.gz
+blocking callee,__bpf_trace_sys_enter,17,U,audited-result.json.gz
+blocking callee,__bpf_trace_sys_exit,17,U,audited-result.json.gz
+blocking callee,__cancel_work,17,P,audited-result.json.gz
+blocking callee,__cancel_work_sync,17,U,audited-result.json.gz
+blocking callee,__change_page_attr_set_clr,17,P,audited-result.json.gz
+blocking callee,__clocksource_unstable,17,SC,audited-result.json.gz
+blocking callee,__console_rewind_all,17,U,audited-result.json.gz
+blocking callee,__console_unlock,17,U,audited-result.json.gz
+blocking callee,__const_udelay,17,U,audited-result.json.gz
+blocking callee,__cpa_flush_all,17,P,audited-result.json.gz
+blocking callee,__create_xol_area,17,U,audited-result.json.gz
+blocking callee,__d_alloc,17,SC,audited-result.json.gz
+aborted diagnostic,observer_pid,2857558,,aborted-attempt.json.gz
+aborted diagnostic,observed_rss_kib,4507864,,aborted-attempt.json.gz
+aborted diagnostic,observed_elapsed_seconds,21,,aborted-attempt.json.gz
+aborted diagnostic,operator_signal,SIGTERM,,aborted-attempt.json.gz
+aborted diagnostic,process_exit_code,143,,aborted-attempt.json.gz
+aborted diagnostic,whole_image_controller_pid,2549854,,aborted-attempt.json.gz
+aborted diagnostic,parent_rows_untouched,True,,aborted-attempt.json.gz
+aborted diagnostic,observed_selected,32,,aborted-attempt.json.gz
+aborted diagnostic,observed_stock_cache_reused,0,,aborted-attempt.json.gz
+aborted diagnostic,initial_KVM_launch_count,unestablished,,aborted-attempt.json.gz
+aborted diagnostic,initial_complete_guest_verdict_unavailable,True,,aborted-attempt.json.gz
+aborted diagnostic,initial_serial_file_existed_at_failed_preservation_assertion,True,,aborted-attempt.json.gz
+aborted diagnostic,partial_serial_not_preserved_before_corrected_guest_overwrite,True,,aborted-attempt.json.gz
+aborted diagnostic,corrected_recipe_uses_compact_selected_projection,True,,aborted-attempt.json.gz
+aborted diagnostic,oom_not_observed,True,,aborted-attempt.json.gz
+cache reference audit,actual_selected_records_retained,32,records,cache-reference-audit.json.gz

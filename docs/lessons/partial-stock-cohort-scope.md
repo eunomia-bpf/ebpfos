@@ -53,6 +53,8 @@ A further selected checkpoint at `results/wk-gains-20261010T053749Z/` admitted t
 
 The final new-compilation gain, `show_stat`, became prepared and was measured at `results/wk-gains-20261010T054642Z/`: one complete canonical KVM triplet, own body not checked, libbpf unresolved `arch_irq_stat_cpu` despite that extern compiling, and 1,267 missing closure dependencies. The stock phase took 8.301 seconds. The [analysis and CSV](../history/wk-runs/wk-gains-20261010T054642Z.md) bring selected coverage to all 25 gains (four named admissions, twenty-one dependency stops); complete whole-image and changed-rule metrics remain pending.
 
+The October 11 [32-entry early WK checkpoint and CSV](../history/wk-runs/wk-early-ready-20261011T0326.md) retains 10 admissions, two named rejections and 20 unchecked bodies; 17 selected dependency stops remain their own cause. `is_x86_event` has a checked old named success and current named rejection, while the prior-admitted `in_gate_area` is unmeasured at a map-ownership stop. The full snapshot's counts remain pending. Its corrected 8.940431-second load phase is selected feedback, not a whole-image incremental clock. A voluntarily stopped initial reader left a partial guest serial; a preservation assertion failed and the restart nevertheless proceeded, overwriting that unpublished partial. The initial guest count/verdict is therefore unestablished and is not reconstructed. The aborted source and explicit evidence gap remain. A failed preservation operation must stop its dependent restart; a later complete guest supplies its own evidence, not recovery of the lost attempt.
+
 ## Root cause
 
 The active `110731Z` [ready-stock checkpoint and CSV](../history/wk-runs/wk-20261010T110731Z-early-ready-stock.md)
