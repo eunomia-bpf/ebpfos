@@ -344,6 +344,16 @@ its diagnostic primitive loads differ from canonical Clang and cannot establish
 qualified-field safety. The strict assertion failed after both guests completed;
 raw `results/u-percpu-global-contracts-20261011/controller-first.log.gz` and
 `gcc-candidate-outputs.tar.gz` retain every result. GCC's 62 required controls
-are separate from 15 unqualified diagnostics; canonical Clang replay is required.
+are separate from 15 unqualified diagnostics. Final canonical Clang replay
+passes all 77 cases (21 admit / 56 reject), with native field tags and no
+configuration delta; three read paths match 3,072 separate-native records.
 This repeats the existing configuration/layout cohort trap, with no unchecked
 annotation or qualifier promotion.
+
+The additional literal-NULL control keeps the value in the independently
+checked writer body. Passing literal zero only through an `ARG_ANYTHING`
+formal makes the callee see an unknown scalar: its refusal proves stored
+value typing, not the non-null annotation. The revised body rejects with
+`NULL violates read-side nonnull field`; the adjacent CSV distinguishes
+the initial and literal-body six-case controls. Both are load-only. This
+repeats the independent-entry fact-erasure trap; no rule change was needed.

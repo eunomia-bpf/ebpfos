@@ -50,7 +50,10 @@ int main() {
     code.push_back(I(BPF_ALU64|BPF_MOV|BPF_X,2,6));unsigned call=code.size();code.push_back(I(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_CALL));
     unsigned othercall=0;if(other){othercall=code.size();code.push_back(I(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_CALL));}
     code.push_back(I(BPF_JMP|BPF_EXIT));unsigned start=code.size();code[call].imm=start-call-1;
-    code.push_back(I(BPF_ALU64|BPF_MOV|BPF_X,6,2));code.push_back(I(BPF_JMP|BPF_CALL,0,0,0,BPF_FUNC_this_cpu_ptr));
+    // Preserve the literal in the independently verified body: an ANYTHING
+    // formal otherwise becomes an unknown scalar and never tests NULL policy.
+    code.push_back(scalar?I(BPF_ALU64|BPF_MOV|BPF_K,6,0,0,!strcmp(name,"scalar_7")?7:0):I(BPF_ALU64|BPF_MOV|BPF_X,6,2));
+    code.push_back(I(BPF_JMP|BPF_CALL,0,0,0,BPF_FUNC_this_cpu_ptr));
     code.push_back(I(BPF_ALU64|BPF_ADD|BPF_K,0,0,0,offset));code.push_back(I(BPF_STX|BPF_DW|BPF_MEM,0,6));
     code.push_back(I(BPF_ALU64|BPF_MOV|BPF_K,0));code.push_back(I(BPF_JMP|BPF_EXIT));
     unsigned otherstart=code.size();

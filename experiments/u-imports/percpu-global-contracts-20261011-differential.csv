@@ -1,2 +1,3 @@
 arm,scope,records_per_arm,cpus,differences,errors,raw
 gcc-final,"same source GS read; static, global, global-to-global",3072,4,0,0,results/u-percpu-global-contracts-20261011
+production,"same source GS read; static, global, global-to-global",3072,4,0,0,results/u-percpu-global-contracts-20261011
