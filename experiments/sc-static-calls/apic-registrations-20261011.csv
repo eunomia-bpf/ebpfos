@@ -1,0 +1,31 @@
+scope,function,instruction,source_object_before,source_object_after,target,prototype_compatible,status,raw_source
+registration,.x86_cpu_dev.init,,intel_cpu_dev,intel_cpu_dev,,,unchanged,before.csv;after.csv
+registration,.x86_cpu_dev.init,,amd_cpu_dev,amd_cpu_dev,,,unchanged,before.csv;after.csv
+registration,.x86_cpu_dev.init,,hygon_cpu_dev,hygon_cpu_dev,,,unchanged,before.csv;after.csv
+registration,.x86_cpu_dev.init,,centaur_cpu_dev,centaur_cpu_dev,,,unchanged,before.csv;after.csv
+registration,.x86_cpu_dev.init,,zhaoxin_cpu_dev,zhaoxin_cpu_dev,,,unchanged,before.csv;after.csv
+registration,.apicdrivers,,apic_physflat,apic_physflat,,,unchanged,before.csv;after.csv
+registered_load,x86_64_probe_apic,13,,apic_physflat,,,source producer recovered; ledger remains open,before.csv;after.csv
+registered_load,x86_64_probe_apic,22,,apic_physflat,,,source producer recovered; ledger remains open,before.csv;after.csv
+registered_load,default_acpi_madt_oem_check,7,,apic_physflat,,,source producer recovered; ledger remains open,before.csv;after.csv
+registered_load,default_acpi_madt_oem_check,14,,apic_physflat,,,source producer recovered; ledger remains open,before.csv;after.csv
+binding,__SCK__apic_call_read,,,,noop_apic_read,1,unchanged,before.csv;after.csv
+binding,__SCK__apic_call_read,,,,native_apic_mem_read,1,unchanged,before.csv;after.csv
+binding,__SCK__apic_call_write,,,,noop_apic_write,1,unchanged,before.csv;after.csv
+binding,__SCK__apic_call_write,,,,native_apic_mem_write,1,unchanged,before.csv;after.csv
+published WK binding,__SCK__apic_call_read,,,,,,unassociated_update_sites;unattributed_memory_writes; nullable=True,published-apic-bindings.json;results/wk-20261011T175901Z/static-bindings.json.gz
+published WK binding,__SCK__apic_call_write,,,,,,unassociated_update_sites;unattributed_memory_writes; nullable=True,published-apic-bindings.json;results/wk-20261011T175901Z/static-bindings.json.gz
+compiler control,guarded full table,,,,,,pass,registry-final.log;snapshot/tools/componentizer/static_calls/test_registered_objects.cpp
+compiler control,single first entry,,,,,,pass,registry-final.log;snapshot/tools/componentizer/static_calls/test_registered_objects.cpp
+compiler control,unchecked index,,,,,,pass,registry-final.log;snapshot/tools/componentizer/static_calls/test_registered_objects.cpp
+compiler control,volatile load,,,,,,pass,registry-final.log;snapshot/tools/componentizer/static_calls/test_registered_objects.cpp
+compiler control,table store,,,,,,pass,registry-final.log;snapshot/tools/componentizer/static_calls/test_registered_objects.cpp
+compiler control,escaped address,,,,,,pass,registry-final.log;snapshot/tools/componentizer/static_calls/test_registered_objects.cpp
+compiler control,missing entry,,,,,,pass,registry-final.log;snapshot/tools/componentizer/static_calls/test_registered_objects.cpp
+compiler control,changed stride,,,,,,pass,registry-final.log;snapshot/tools/componentizer/static_calls/test_registered_objects.cpp
+compiler control,unread bodies,,,,,,pass,registry-final.log;snapshot/tools/componentizer/static_calls/test_registered_objects.cpp
+summary,missing source routine,,,,,,both queries exit 2; repaired with actual installer caller,before-missing-body.log;after-missing-body.log
+summary,native ELF cache dependency,,,,,,one host control passed; changed input forces preparation,wk-cache-control.log
+summary,new admitted functions,,,,,,pending WK containing full run,no new guest
+summary,closure-complete delta,,,,,,pending WK containing full run,no new guest
+summary,differential,,,,,,pending separate KVM/native runs,no new guest

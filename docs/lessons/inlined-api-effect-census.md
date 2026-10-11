@@ -28,6 +28,14 @@ The intermediate report retained source-scope labels as measurement, and the fin
 
 ## Notice it early
 
+The [APIC registration comparison/CSV](../../experiments/sc-static-calls/APIC-REGISTRATIONS-20261011.md)
+first requests `disable_apic` by its C spelling. Neither frozen query finds
+that inlined routine as an IR body, so both stop before producing results.
+The saved graph identifies its actual installer caller `init_apic_mappings`;
+the corrected eleven-body queries complete. Failed opens and final outputs
+remain in `results/sc-apic-registrations-20261011.tar.gz`. Select actual IR
+definitions before interpreting source-level routine names as compiler units.
+
 Compare named-call and inlined forms of one API. Retain actual instruction/source sites and a negative transitive case; separate source scope presence from a paired region and from complete callee admission. [October 6 round](../history/m2-busybox-unified-rounds.md#2026-10-06-inlined-native-callee-api-effect-census), [commit](https://github.com/eunomia-bpf/ebpfos/commit/18bde08e).
 
 Compare named rows and own-body labels as well as aggregate counts. State whether a change covers all census functions, listed rejected roots, load-only failures or the classified subset before interpreting it as an improvement. [whole reference-family revision at 954a6f43](https://github.com/eunomia-bpf/ebpfos/blob/954a6f43be41bbc8db8a415c47b55fe422fcc514/experiments/m2-busybox-set/IDIOMS.md), [whole inlined-scope revision at 18bde08e](https://github.com/eunomia-bpf/ebpfos/blob/18bde08e0eca649c982b40e8a96a7aaa2601f13b/experiments/m2-busybox-set/IDIOMS.md).

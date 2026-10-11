@@ -3,6 +3,7 @@
 #include "../btf_image.h"
 #include "../btf_image_types.h"
 #include "binding.h"
+#include "registered_objects.h"
 #include "../indirect_calls/asm_memory_effects.h"
 #include "../indirect_calls/asm_body_calls.h"
 #include "../plan/koperation_result.h"
@@ -90,6 +91,7 @@ struct Analysis {
   ebpfos::BTF btf;
   std::string btfPath;
   bool recordFlows;
+  ebpfos::RegisteredObjectTables registeredObjects;
   unsigned sourceParameterKind=~0U;
   unsigned sourceInputsKind=~0U;
   std::map<GlobalVariable *,Binding> bindings;
@@ -144,7 +146,8 @@ struct Analysis {
   };
   std::map<GlobalVariable *,CallbackTable> callbackTables;
   json::Array unassociated,registrationEffects;
-  explicit Analysis(Module &mod,const char *path,bool records=true):m(mod),btf(path),btfPath(path),recordFlows(records) {
+  explicit Analysis(Module &mod,const char *path,bool records=true):m(mod),btf(path),btfPath(path),recordFlows(records),
+    registeredObjects(mod,std::getenv("EBPFOS_SOURCE_ELF")) {
     if(!btf.data)report_fatal_error(Twine(btf.error));
     ImageTypes storage(path,mod.getDataLayout());
     sourceStorageRoots(mod,storage,sourceStorage,true);
@@ -1447,6 +1450,9 @@ struct Analysis {
     if(auto *select=dyn_cast<SelectInst>(v))if(auto *condition=dyn_cast_or_null<ConstantInt>(literal(select->getCondition(),context,depth+1)))
       return literal(condition->isZero() ? select->getFalseValue() : select->getTrueValue(),context,depth+1);
     if(auto *load=dyn_cast<LoadInst>(v)) {
+      if(auto registered=registeredObjects.values(load);registered && registered->complete &&
+         registered->objects.size()==1)
+        return literal(registered->objects.front(),context,depth+1);
       auto address=constantAddress(load->getPointerOperand(),context,depth+1);
       if(address.first && constantStorage(address.first) && !load->isAtomic() && !load->isVolatile())
         if(auto *initial=initialAt(address.first,address.second))
@@ -1517,6 +1523,11 @@ struct Analysis {
       if(!load->getType()->isPointerTy() || load->getType()->getPointerAddressSpace() ||
          m.getDataLayout().getTypeStoreSize(load->getType())!=8) {
         out.unknown.insert("partial_object_load");return;
+      }
+      if(auto registered=registeredObjects.values(load)) {
+        if(!registered->complete)out.unknown.insert("unclosed_registration_storage");
+        for(auto *value:registered->objects)follow(value,context);
+        return;
       }
       ObjectAddresses addresses;objectAddresses(load->getPointerOperand(),addresses,active,visits,context,depth+1);
       out.unknown.insert(addresses.unknown.begin(),addresses.unknown.end());
@@ -2173,7 +2184,14 @@ struct Analysis {
     return json::Object{{"id",id},{"return_type",p ? p->type : 0},{"parameters",std::move(args)}};
   }
   json::Object report() {
-    json::Array records;
+    json::Array records,registered;
+    for(auto &table:registeredObjects.tables) {
+      json::Array slots;
+      for(auto *slot:table.slots)slots.push_back(json::Object{
+        {"source_slot",slot->getName()},{"value",operand(slot->getInitializer())}});
+      registered.push_back(json::Object{{"section",table.section},
+        {"source_storage_closed",table.complete},{"slots",std::move(slots)}});
+    }
     for(auto &[key,b]:bindings) {
       json::Array calls,updates,stores,regs,targets,definitions,effects;
       SmallVector<DIGlobalVariableExpression *> debug;
@@ -2204,6 +2222,7 @@ struct Analysis {
       records.push_back(json::Object{{"key",key->getName()},{"btf_variable",b.var},{"definition",key->hasInitializer()},{"definition_sites",std::move(definitions)},{"btf_storage_type",btf.type(b.var)->type},{"trampoline",b.tramp ? b.tramp->getName() : StringRef()},{"ir_prototype",b.tramp ? spelling(b.tramp->getFunctionType()) : ""},{"btf_prototype",b.proto},{"prototype_source",b.protoSource},{"prototype",protoJSON(b.proto)},{"initial",b.initial ? json::Value(flowJSON(b.initial)) : json::Value(nullptr)},{"known_targets",std::move(targets)},{"allows_null",b.null},{"unknown",strings(b.unknown)},{"call_sites",std::move(calls)},{"update_sites",std::move(updates)},{"update_effects",std::move(effects)},{"direct_stores",std::move(stores)},{"tracepoint",b.tracepoint ? b.tracepoint->getName() : StringRef()},{"iterator",b.iterator ? b.iterator->getName() : StringRef()},{"probe_registration_sites",std::move(regs)}});
     }
     return json::Object{{"schema",1},{"llvm",LLVM_VERSION_STRING},{"bindings",std::move(records)},
+      {"registered_object_tables",std::move(registered)},
       {"registration_effects",std::move(registrationEffects)},
       {"update_site_count",updateSites.size()},{"unassociated_updates",std::move(unassociated)}};
   }

@@ -28,6 +28,16 @@ The historical native binding is retired. Today's [design](../design.md) compile
 
 ## Notice it early
 
+The [APIC registration rule/CSV](../../experiments/sc-static-calls/APIC-REGISTRATIONS-20261011.md)
+recovers source objects from a different boundary form: a linker section
+completely covered by LLVM pointer initializers. Exact ELF symbols locate
+those declarations; native pointer bytes supply neither values nor memory
+authority. Guarded source cursor loads retain the registered objects, while
+writes, escapes, missing slots and unread bodies retain uncertainty. The
+eleven-body canonical comparison recovers four driver producers but does not
+close its partial callback ledger. Raw source/controls:
+`results/sc-apic-registrations-20261011.tar.gz`.
+
 Inspect ELF kind, binding, section and size alongside actual BTF; include zero-sized `STT_OBJECT`, undefined and relocatable-object controls. Pair a successful address-value comparison with a stock-rejected raw load, and retain downstream failures when resolution improves. Those controls are recorded in [15d54c1c](https://github.com/eunomia-bpf/ebpfos/commit/15d54c1c) and [I Steps 43–44](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md).
 
 

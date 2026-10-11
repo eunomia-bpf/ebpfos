@@ -366,13 +366,14 @@ def prepare_call_bindings(build, run):
     prepared = build/'bindings.bc'
     reports = {'static-bindings': build/'static-bindings.json',
                'field-bindings': build/'field-bindings.json'}
-    env = dict(environment(), EBPFOS_STATIC_BINDINGS_OUT=str(reports['static-bindings']),
+    env = dict(environment(), EBPFOS_SOURCE_ELF=str(CANONICAL/'vmlinux'),
+               EBPFOS_STATIC_BINDINGS_OUT=str(reports['static-bindings']),
                EBPFOS_FIELD_BINDINGS_OUT=str(reports['field-bindings']))
     rc, text = cached_command('image/bindings',
         ['opt-18', '-load-pass-plugin='+str(build/'bindings.so'),
          '-passes=ebpfos-static-call-lower,ebpfos-indirect-lower,verify',
          build/'assembly.bc', '-o', prepared],
-        run/'bindings.gz', {'unit': build/'assembly.bc'}, {'unit': prepared, **reports},
+        run/'bindings.gz', {'unit': build/'assembly.bc', 'source_elf': CANONICAL/'vmlinux'}, {'unit': prepared, **reports},
         env, timeout=1800)
     if rc: raise RuntimeError('whole-image bindings: '+text[-2000:])
     # These are compiler outputs of this same preparation, including on cache

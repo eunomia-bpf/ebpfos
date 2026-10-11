@@ -232,6 +232,8 @@ class Caching(unittest.TestCase):
 
     def test_binding_reports_follow_preparation_and_cache_reuse(self):
         calls = []
+        source_elf = self.root/'vmlinux'
+        source_elf.write_bytes(b'source linker registrations')
         reports = {'static-bindings': b'{"bindings":[{"key":"source-key","complete":false}]}',
                    'field-bindings': b'{"unresolved_calls":[{"function":"source-caller"}]}'}
         def invoke(argv, log, env, timeout, input_bytes):
@@ -243,7 +245,7 @@ class Caching(unittest.TestCase):
             run.packed(log, b'{"rc":0}\nsource binding diagnostics')
             return 0, 'source binding diagnostics'
         with patch.object(run, 'CACHE', self.cache), patch.object(run, 'invoke', side_effect=invoke), \
-             patch.object(run, 'environment', return_value={}):
+             patch.object(run, 'environment', return_value={}), patch.object(run, 'CANONICAL', self.root):
             # A pre-change record has only IR. Report-output environment
             # settings must invalidate it rather than reuse absent reports.
             old = self.root/'legacy'; old.mkdir()
@@ -264,8 +266,10 @@ class Caching(unittest.TestCase):
                 for name, expected in reports.items():
                     self.assertEqual(gzip.decompress((result/(name+'.json.gz')).read_bytes()), expected)
                     self.assertFalse((build/(name+'.json')).exists())
-        self.assertEqual(len(calls), 2)
-        self.assertEqual(self.cache.counts['image/bindings_executed'], 2)
+            source_elf.write_bytes(b'changed source linker registrations')
+            run.prepare_call_bindings(build, self.root/'result-changed-registration')
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(self.cache.counts['image/bindings_executed'], 3)
         self.assertEqual(self.cache.counts['image/bindings_reused'], 1)
 
     def test_loaded_callee_body_prototype_storage_and_kernel_invalidate(self):

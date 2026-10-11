@@ -1,5 +1,11 @@
 # SC: whole-image call target sets
 
+[APIC registration effects and CSV](APIC-REGISTRATIONS-20261011.md) recover
+the selected driver at four boot probe/installer loads using exact linker
+sections and source initializers. APIC read/write are the current priority;
+their known two-member sets remain open for writer/key and NULL-phase work.
+WK admission and separate differential remain pending; clock read follows.
+
 [Private caller paths and CSV](CALLER-PATH-SPANS-20261011.md) recover the two
 remaining decimal-formatter stores in the same six-body source query. The
 rule preserves scalar/access-edge correlations and all feasible storage
