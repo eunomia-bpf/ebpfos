@@ -63,3 +63,29 @@ control waits for the actual invocation and retains exclusion until recovery
 finishes. It establishes no cancellation generation protocol, recovery after
 owner death, repeated aborts or general latency bound. Design replacement
 safety and AGENTS.md remain the rule locations; no product rule is added.
+
+## A fresh cancellation check still preceded the store
+
+[Cancellation check window](../../experiments/proto/migration-cancel-check-window/README.md)
+adds a generation comparison inside the original live prefix. All 16 checks
+before the hold per native/stock-JIT KVM guest matched owned generation 1.
+Abort then advanced the generation to 2, restored the counter and reopened
+normal access. A completed write was overwritten when the old prefix resumed
+past its already successful comparison. Final reads were wrong although the
+original tag, cleared phase, new generation, sum and call count looked correct.
+
+All 16 holds before the comparison instead let it observe generation 2 and
+return ECANCELED=125 without the layout store. All 16 return-first controls
+also preserved unchanged history. Native and JIT matched 128 trials, 1,280
+snapshots and 256 actor reports; all 64 stock loads admitted. Both guests
+completed 48 held prefixes with zero timeouts or unexpected execution errors.
+The first builds, guests and extraction succeeded; compressed raw is retained.
+
+The generation detects cancellation that precedes the check, but an atomic
+load does not make its later dependent store atomic with abort. This extends
+the active-owner recovery evidence above rather than adding another rule.
+The after-hold control has no cancellation between its comparison and store;
+it is a measured detection boundary, not a general cancellation repair.
+Coupling the remaining field mutation to exclusive ownership, generation
+reuse/wrap and owner-death recovery remain open. The extra generation costs
+eight bytes and source atomic operations/branch; no performance was measured.

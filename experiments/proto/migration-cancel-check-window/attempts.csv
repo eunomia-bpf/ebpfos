@@ -1,0 +1,3 @@
+run,mode,status,trials,shared_snapshots,actor_reports,source_entries,writes,reads,claims,prefix_failures,prefix_cancelled,aborts,valid_undos,release_calls,held_prefixes,wrong_final_reads,timeouts,controller_rc,errors
+proto-migration-cancel-check-window-20261011-01,native,completed_and_extracted,64,640,128,448,128,128,48,32,16,48,48,48,48,16,0,0,0
+proto-migration-cancel-check-window-20261011-01,compiled,completed_and_extracted,64,640,128,448,128,128,48,32,16,48,48,48,48,16,0,0,0

@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Derive cancellation-check window results and compare separate native/JIT KVM runs."""
+import argparse
+import csv
+import gzip
+import io
+import re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+POLICIES = ('no_migration', 'check_before_hold', 'check_after_hold', 'join_before_abort')
+PHASES = ('initialized', 'original_returned', 'owner_claimed', 'prefix_held', 'abort_window',
+          'write_window', 'owner_returned', 'recovery_finished', 'following_finished', 'final_access')
+REPORT = ('operation','execution_cpu','returned','version_seen','claims','claim_previous','claim_won',
+          'prefix_calls','prefix_stores','prefix_failures','phase_previous','store_tag_seen','store_phase_seen','owned_generation','check_generation','check_match','prefix_cancelled',
+          'abort_calls','undo_valid_seen','undo_value','undo_applied','undo_skipped','release_calls',
+          'reads','deferred','read_value','read_return','writes','write_before','write_return')
+
+def text(path):
+    return gzip.decompress(path.read_bytes()).decode()
+
+def rows(path):
+    return list(csv.DictReader(io.StringIO(text(path))))
+
+def equal(row, expected):
+    assert row == {k:str(v) for k,v in expected.items()}, (row, expected)
+
+def write(path, records):
+    with path.open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(records[0]), lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(records)
+    assert path.stat().st_size <= 1_000_000
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--run', type=Path, required=True)
+    parser.add_argument('--out', type=Path, default=HERE)
+    args = parser.parse_args()
+    output = {k:[] for k in ('cases','stages','reports','summary','attempts','admission','maps','layouts')}
+    compared = {}
+    for mode in ('native','compiled'):
+        raw = args.run / mode
+        assert text(raw / 'control.rc.gz').strip() == '0'
+        assert rows(raw / 'verdict.csv.gz') == [dict(failures='0',recursion_misses='0',source_entries='448')]
+        cases, stages, reports = [rows(raw / (name+'.csv.gz')) for name in ('cases','stages','reports')]
+        assert len(cases) == 64 and len(stages) == 640 and len(reports) == 128
+        for policy,label in enumerate(POLICIES):
+            active,late = policy in (1,2), policy == 3
+            wrong,cancelled = policy == 1, policy == 2
+            stored = int(policy in (1,3))
+            migration = int(bool(policy))
+            cohort = [r for r in cases if r['policy'] == label]
+            assert len(cohort) == 16
+            for trial,row in enumerate(cohort):
+                initial,marker = 100+13*trial,1000+17*trial
+                delta = (1,3,7,19)[trial%4]
+                following,bias = delta+2,delta+13
+                c1,c2 = initial+delta,initial+delta+following
+                final = marker if wrong else c2
+                equal(row, dict(mode=mode,policy=label,trial=trial,initial_counter=initial,initial_marker=marker,
+                    original_delta=delta,following_delta=following,bias=bias,original_return=c1,
+                    claim_previous=0,claim_won=migration,held_word0=c1,held_saved_counter=c1 if policy else 0,
+                    held_saved_valid=migration,held_phase=3 if policy else 0,held_caller_done=int(not policy),
+                    abort_return=migration,abort_caller_done=int(late),after_read_value=c1,after_read_return=c1+bias,
+                    following_write_before=c1,following_write_return=c2,window_word0=c2 if active else c1,
+                    window_tag=int(late),window_phase=3 if late else 0,window_caller_done=int(not policy),
+                    owner_prefix_return=125 if cancelled else 5 if policy else 0,store_tag_seen=int(late),store_phase_seen=3 if late else 0,
+                    returned_word0=c2 if cancelled else marker if policy else c1,returned_tag=int(late),returned_phase=3 if late else 0,
+                    final_read_value=final,final_read_return=final+bias,final_counter=final,final_marker=marker,
+                    final_sum=c1+c2,final_calls=2,final_tag=0,saved_counter=c1 if policy else 0,saved_valid=0,
+                    progress_phase=0,claims=migration,prefix_calls=migration,prefix_stores=stored,
+                    prefix_failures=stored,abort_calls=migration,undo_valid_seen=migration,
+                    undo_value=c1 if policy else 0,undo_applied=migration,undo_skipped=0,release_calls=migration,
+                    reader_calls=2,deferred=0,writer_calls=2,reached=migration,release=migration,done=migration,
+                    timeouts=0,generation=2 if policy else 1,owned_generation=migration,
+                    check_generation=2 if cancelled else migration,check_match=stored,prefix_cancelled=int(cancelled),
+                    source_entries=8 if policy else 4,errors=0))
+                selected = [r for r in stages if (r['policy'],int(r['trial'])) == (label,trial)]
+                assert [r['phase'] for r in selected] == list(PHASES)
+                for phase,name in enumerate(PHASES):
+                    counter = initial if phase == 0 else c1
+                    if active and phase == 5:
+                        counter = c2
+                    if stored and phase >= 6:
+                        counter = marker
+                    if cancelled and phase >= 6:
+                        counter = c2
+                    if late and phase >= 7:
+                        counter = c1
+                    if not active and phase >= 8:
+                        counter = c2
+                    busy = bool(policy and phase >= 2 and phase < (4 if active else 7))
+                    started = bool(policy and phase >= 3)
+                    valid = bool(started and phase < (4 if active else 7))
+                    following_done = phase >= (5 if active else 8)
+                    joined = bool(not policy or phase < 3 or phase >= 6)
+                    equal(selected[phase],dict(mode=mode,policy=label,trial=trial,phase=name,word0=counter,
+                        word1=marker,sum=0 if phase == 0 else c1+c2 if following_done else c1,
+                        calls=0 if phase == 0 else 2 if following_done else 1,version=int(busy),
+                        saved_counter=c1 if started else 0,saved_valid=int(valid),progress_phase=3 if valid else 0,
+                        generation=2 if policy and phase >= (4 if active else 7) else 1,
+                        reached=int(started),release=int(bool(policy and phase >= 6)),
+                        done=int(bool(policy and phase >= 6)),timeouts=0,caller_done=int(joined)))
+                selected_reports = [r for r in reports if (r['policy'],int(r['trial'])) == (label,trial)]
+                assert [r['actor'] for r in selected_reports] == ['0','1']
+                for actor in (0,1):
+                    report = dict.fromkeys(REPORT,0)
+                    if actor == 0:
+                        report.update(operation=4 if policy else 1,execution_cpu=2,returned=125 if cancelled else 5 if policy else c1,
+                            version_seen=migration,claims=migration,claim_won=migration,prefix_calls=migration,
+                            prefix_stores=stored,prefix_failures=stored,store_tag_seen=int(late),
+                            store_phase_seen=3 if late else 0,owned_generation=migration,
+                            check_generation=2 if cancelled else migration,check_match=stored,prefix_cancelled=int(cancelled),
+                            writes=1,write_before=initial,write_return=c1)
+                    else:
+                        report.update(operation=3,execution_cpu=1,returned=final+bias,abort_calls=migration,
+                            undo_valid_seen=migration,undo_value=c1 if policy else 0,undo_applied=migration,
+                            release_calls=migration,reads=2,read_value=final,read_return=final+bias,
+                            writes=1,write_before=c1,write_return=c2)
+                    equal(selected_reports[actor],dict(mode=mode,policy=label,trial=trial,actor=actor,**report))
+            output['summary'].append(dict(run=args.run.name,mode=mode,policy=label,trials=16,
+                source_entries=128 if policy else 64,writes=32,reads=32,claims=16 if policy else 0,
+                prefixes=16 if policy else 0,prefix_failures=16*stored,prefix_cancelled=16 if cancelled else 0,
+                matching_checks=16*stored,aborts=16 if policy else 0,
+                valid_undos=16 if policy else 0,undos_while_owner_active=16 if active else 0,
+                layout_stores_after_abort=16 if wrong else 0,release_calls=16 if policy else 0,
+                correct_following_write_returns=16,wrong_final_reads=16 if wrong else 0,
+                final_states_matching_baseline=0 if wrong else 16,unchanged_sum_and_call_count=16,
+                held_prefixes=16 if policy else 0,timeouts=0,errors=0))
+        baseline = {r['trial']:r for r in cases if r['policy'] == 'no_migration'}
+        for row in cases:
+            ref = baseline[row['trial']]
+            for field in ('original_return','after_read_value','after_read_return','following_write_before',
+                          'following_write_return','final_marker','final_sum','final_calls','final_tag'):
+                assert row[field] == ref[field], (row,field)
+            for field in ('final_read_value','final_read_return','final_counter'):
+                assert (row[field] != ref[field]) == (row['policy'] == 'check_before_hold'), (row,field)
+        compared[mode] = [[{k:v for k,v in r.items() if k != 'mode'} for r in data] for data in (cases,stages,reports)]
+        for name,data in (('cases',cases),('stages',stages),('reports',reports)):
+            output[name].extend(dict(run=args.run.name,**r) for r in data)
+        output['attempts'].append(dict(run=args.run.name,mode=mode,status='completed_and_extracted',trials=64,
+            shared_snapshots=640,actor_reports=128,source_entries=448,writes=128,reads=128,claims=48,
+            prefix_failures=32,prefix_cancelled=16,aborts=48,valid_undos=48,release_calls=48,held_prefixes=48,
+            wrong_final_reads=16,timeouts=0,controller_rc=0,errors=0))
+    assert compared['native'] == compared['compiled']
+    raw = args.run / 'compiled'
+    for path in sorted(raw.glob('*-admission.csv.gz')):
+        program = path.name.removesuffix('-admission.csv.gz')
+        assert rows(path) == [dict(error='0')]
+        match = re.search(r'processed (\d+) insns \(limit (\d+)\).*total_states (\d+) peak_states (\d+)',text(raw / (program+'-verifier.log.gz')))
+        assert match and match[2] == '1000000'
+        sizes = rows(raw / (program+'-program.csv.gz'))
+        assert len(sizes) == 1 and int(sizes[0]['jit_bytes']) > 0
+        assert len(gzip.decompress((raw / (program+'-jit.bin.gz')).read_bytes())) == int(sizes[0]['jit_bytes'])
+        assert len(gzip.decompress((raw / (program+'-translated.bin.gz')).read_bytes())) == 8*int(sizes[0]['instructions'])
+        lengths = rows(raw / (program+'-lengths.csv.gz'))
+        assert sum(int(r['bytes']) for r in lengths) == int(sizes[0]['jit_bytes'])
+        output['admission'].append(dict(run=args.run.name,program=program,error=0,processed=match[1],
+            work_limit=match[2],total_states=match[3],peak_states=match[4],**sizes[0]))
+    assert len(output['admission']) == 64
+    maps,layouts = rows(raw / 'maps.csv.gz'),rows(raw / 'layouts.csv.gz')
+    assert len(maps) == 256 and len(layouts) == 64*43
+    records = dict(shared_state=('word0','word1','sum','calls','version'),
+                   journal_state=('saved_counter','saved_valid','phase','generation'),
+                   hold_control=('reached','release','done','timeouts'),observations=REPORT)
+    for program in {r['program'] for r in maps}:
+        selected = [r for r in maps if r['program'] == program]
+        assert {r['map']:tuple(int(r[k]) for k in ('type','key_bytes','value_bytes','max_entries')) for r in selected} == dict(state=(2,4,40,1),journal=(2,4,32,1),hold=(2,4,32,1),report=(2,4,240,2))
+        assert len(selected) == 4 and len({r['id'] for r in selected}) == 4 and all(int(r['id']) > 0 for r in selected)
+        for record,fields in records.items():
+            members = [r for r in layouts if r['program'] == program and r['record'] == record]
+            assert len(members) == len(fields)
+            assert {r['member']:int(r['offset']) for r in members} == {f:8*i for i,f in enumerate(fields)}
+            assert all(int(r['record_bytes']) == 8*len(fields) and r['member_bytes'] == '8' for r in members)
+    output['maps'] = [dict(run=args.run.name,**r) for r in maps]
+    unique_layouts = {tuple((k,v) for k,v in r.items() if k != 'program') for r in layouts}
+    assert len(unique_layouts) == 43
+    output['layouts'] = [dict(run=args.run.name,programs=64,**dict(r)) for r in sorted(unique_layouts)]
+    for name,records in output.items():
+        write(args.out / (name+'.csv'),records)
+    print('128 trials / 1280 shared states / 256 actor reports match native/JIT; 16 checks before the hold lose a completed update per guest; 16 checks after the hold cancel the store; 16 return-first controls preserve it; 64 stock admissions.')
+
+if __name__ == '__main__':
+    main()
