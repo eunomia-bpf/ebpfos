@@ -47,3 +47,6 @@ saved failed preparation,ptrace_triggered,1,image,assembly-requirements,result.j
 saved failed preparation,cr4_read_shadow,1,image,assembly-requirements,result.json.gz
 saved failed preparation,get_cpu_cap,-6,image,types,result.json.gz
 host fixture diagnostic,initial_fixture_errors,1,,,test-first-failure.log.gz
+host cache reload diagnostic,uncaught_reloaded_blob_exception_before,1,,,compile-boundary-before.log.gz
+host compilation-boundary regression controls,full_tests,187,,,suite-compilation-boundary.log.gz
+host compilation-boundary regression controls,full_test_seconds,3.16,,,suite-compilation-boundary.log.gz

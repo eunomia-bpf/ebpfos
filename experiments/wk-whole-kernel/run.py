@@ -431,8 +431,9 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
     outcomes = None
     if CACHE is not None:
         from cache import key
-        from compile_results import CompileResults
-        outcomes = CompileResults(sys.modules[__name__], build)
+        import importlib
+        import compile_results
+        outcomes = importlib.reload(compile_results).CompileResults(sys.modules[__name__], build)
         extraction_key = key(dict(kind='extraction', input=CACHE.file(prepared),
             reader=CACHE.file(build/'units'), inventory=inventory, limit=limit, context=CACHE.context))
         prior = CACHE.read(extraction_key)

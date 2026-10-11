@@ -64,7 +64,11 @@ keys keep body/prototype/member/context and tool changes meaningful, while
 kills/timeouts remain transient. The running watcher had already imported
 the earlier helper: reloading run alone would retain its old API and cache
 exception class, so preparation refreshes the stateless helpers at its next
-phase boundary. All 187 host tests pass. Raw:
+phase boundaries. A damaged-object fixture with a refreshed InvalidBlob
+class reproduces an uncaught old-helper exception before repair; compilation
+now refreshes its helper before restoration too. The fixture then falls back
+to its real extracted input, with no live-cache change or real compiler/KVM.
+All 187 host tests pass in 3.160s. Raw:
 `results/wk-20261011T081925Z/preparation-failure-control/`; parent rows stay unchanged.
 
 ## Root cause

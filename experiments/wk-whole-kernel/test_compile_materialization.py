@@ -1,9 +1,13 @@
 """Warm terminal hits need no IR files; misses still compile the real unit."""
 import gzip
+import importlib
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+
+import cache as cache_module
+import compile_results
 
 from cache import Cache, content, key
 from compile_results import CompileResults
@@ -61,8 +65,17 @@ class InputMaterialization(unittest.TestCase):
                     logdir.mkdir(parents=True)
                     for name, data in logs.items(): (logdir/name).write_bytes(data)
                     return 'compiled', '', obj
-                with patch.object(run, 'lower', compile_real_input), patch.object(run, 'instruction_count', return_value=4):
-                    rows = run.compile_all(build, root/'fallback', prepared, inventory, 1, None)
+                class RefreshedCacheFault(ValueError):
+                    pass
+                try:
+                    # Replay reloads cache before run; a terminal helper that
+                    # retains the old exception class cannot catch this fault.
+                    with patch.object(cache_module, 'InvalidBlob', RefreshedCacheFault), \
+                         patch.object(run, 'lower', compile_real_input), \
+                         patch.object(run, 'instruction_count', return_value=4):
+                        rows = run.compile_all(build, root/'fallback', prepared, inventory, 1, None)
+                finally:
+                    importlib.reload(compile_results)
                 self.assertEqual(calls, [source_bytes])
                 self.assertTrue(rows[0]['compiled'])
                 self.assertEqual(cache.counts['function_result_invalid_executed'], 1)
