@@ -1,0 +1,18 @@
+scope,metric,value,raw_source
+host queued-image readback,scope,"""host-only queued-image and active-controller readback; no new KVM verdict""",queued-image-readback/readback.json.gz
+host queued-image readback,observed_at,"""2026-10-11T12:46:27Z""",queued-image-readback/readback.json.gz
+host queued-image readback,controller_pid,4042110,queued-image-readback/readback.json.gz
+host queued-image readback,controller_count,1,queued-image-readback/readback.json.gz
+host queued-image readback,current_run,"""wk-20261011T115921Z""",queued-image-readback/readback.json.gz
+host queued-image readback,current_source_key,"""bf792c4e6150553ee4d99e6a09a833f62101b438d052c05fe4ccc541c8d9a5b0""",queued-image-readback/readback.json.gz
+host queued-image readback,current_image,"""5249affa16bb2b5be23864d6b51ab0e0a46ea502af1b1058550bf12f4bc42570""",queued-image-readback/readback.json.gz
+host queued-image readback,progress,"""load preparation 2500/21439""",queued-image-readback/readback.json.gz
+host queued-image readback,queued_pin,"""abcf8e9b6474ac9997fc68ea261256926bba0a27""",queued-image-readback/readback.json.gz
+host queued-image readback,queued_kernel_build,"""/workspaces/repository/.build/wk-typed-store-abcf8e9b6/image""",queued-image-readback/readback.json.gz
+host queued-image readback,queued_image,"""771929831cd8cc1fc56c16ba05817365b7571be914a2a869861559c1087a458c""",queued-image-readback/readback.json.gz
+host queued-image readback,queued_btf_full_elf,"""775414c5d2998d145009f338ff50cc537cfdb87f547ffa861029e6785a99086a""",queued-image-readback/readback.json.gz
+host queued-image readback,configuration_delta,{},queued-image-readback/readback.json.gz
+host queued-image readback,current_whole_image_complete,false,queued-image-readback/readback.json.gz
+host queued-image readback,queued_image_kvm_verdict,false,queued-image-readback/readback.json.gz
+host queued-image readback,supersedes_queued_pin,"""9613b4be09cc6d730cd71eeb2ef4ddad5d09a647""",queued-image-readback/readback.json.gz
+host queued-image readback,initial_wrapper_exit,1,queued-image-readback/readback.json.gz

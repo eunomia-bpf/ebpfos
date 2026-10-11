@@ -6,6 +6,8 @@ A shell command that prints the result of a failed command substitution can itse
 
 The August 2 [Spindle preflight 6](https://github.com/eunomia-bpf/ebpfos/blob/4673c1fa/docs/tmp/2026-08-02-w6-spindle-preflight-attempt-6.md) completed the guest and valid summary.json/summary.csv, but its human report over-escaped two nested jq strings. jq failed, printf printed two empty lines and returned success. The completed root stayed unchanged; the source recipe moved the entire report into one fallible jq command, and the later formal run used a fresh root. Raw: results/experiments/spindle-staging-preflight/20260802T113854Z-spindle06/. This was a derived-report defect, not a failed guest or invalidation of the correctly computed summaries.
 
+The October 11 [WK queued-image readback/CSV](../history/wk-runs/wk-20261011T115921Z-queued-image-readback.md) retains another nested-quoting failure: the host Python wrapper used the same triple-quote delimiter around its recipe and an embedded Markdown string. Parsing stopped with `SyntaxError: invalid decimal literal` before any statement ran. Here the nonzero status propagated, so no publication was attempted. The corrected recipe joins paragraph strings without nested delimiters; its compressed recipe, diagnostic and successful image/configuration readback are under `results/wk-20261011T115921Z/queued-image-readback/`. This changes no compiler or KVM outcome.
+
 ## Root cause
 
 The [132432 WK nonleaf checkpoint and CSV](../history/wk-runs/wk-20261010T132432Z-early-closed-nonleaf.md)
