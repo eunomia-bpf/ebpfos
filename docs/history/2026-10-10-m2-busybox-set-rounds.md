@@ -12618,3 +12618,37 @@ switching/membership stay frozen. No M2 compiler, verifier, KVM, full image
 round, fixture or canonical copy; boot/BusyBox untested. No uncovered aged or
 unrecorded run remains at check. Documented holds and active WK inputs stay
 retained; next cutoff is V constant/union aliases at 19:35:56 UTC.
+
+## LFENCE and union-alias evidence retirement — 2026-10-10 19:40 UTC
+
+| Rule / record | Functions newly admitted | Differential test / evidence |
+| --- | --- | --- |
+| Frozen-source LFENCE binding | None established; changed owners retain native assembly | [Analysis/CSVs](data/p-inline-lfence-20261008.tar.gz.md): matched host comparison and failed plugin/control attempts; separate published KVM record linked. |
+| Numeric union aliases and complete NULL-slot fills | No Linux body admission established in this archive | [Analysis/CSVs](data/v-const-union-alias-20261009.tar.gz.md): independent readback of final/covered native/BPF pairs, zero differences; earlier rejections and stale exclusions preserved. |
+
+LFENCE recovery/index `745ba9d53` / `5036beb0c`, retirement/index
+`65d557505` / `a473b5d05`. Union-alias recovery/index `07461e8dd` /
+`8fdb78185`, retirement/index `379321a77` / `19e81e57e`. Every companion
+was published/indexed before raw deletion; actual age, executable consumers
+and open readers were checked. Historical schemas, saved commands, scoped
+outcomes and prior technical prose remain in CSV. Readback verifies original
+JSON/text and every retained paired CASE value; no new guest execution.
+
+[Generator/plugin role](../lessons/generator-used-as-llvm-pass-plugin.md)
+and the existing PIC recurrence were published together at `40f7df47b`.
+Existing stale-fixture and pass-order lessons gained archived recurrence
+evidence at `91c61a9c1`. Missing plugin registration, non-PIC relocation,
+live timestamp-control failure, initial BPF rejection and final successful
+controls remain distinct.
+
+WK completed `162136` still supplies STATUS/CORE totals; active `181917`
+contains selected feedback, with no new completed full result. Switching and
+CORE membership stay frozen. No M2 compiler, verifier, KVM, whole-image
+round, fixture or canonical copy; boot/BusyBox untested. No uncovered aged
+or unrecorded run remains at 19:39 UTC. Documented consumer/extraction holds
+and active WK inputs remain retained. Next actual cutoff: P stream at
+19:47:12 UTC; newly aged coverage/retirement precedes older held extraction.
+
+### Previous M2 plan row, preserved before replacement
+
+| M2 | assistant (assistant model) | Keep switching frozen and CORE/STATUS joined to completed WK. Oct 7+ data: retire pushed aged raw, then newly aged runs, then extraction holds. | One-page [STATUS/CSVs](../experiments/m2-busybox-set/STATUS.md) and [CORE/CSV](../experiments/m2-busybox-set/CORE.md) retain completed `162136` and frozen membership. Selected active WK stock feedback stays outside completed totals; entries are never executed. [Data handoff](history/2026-10-10-m2-busybox-set-rounds.md#hub-evidence-retirement-and-selected-wk-links--2026-10-10-1916-utc): hub archive/audit/commit raw retired after every companion was pushed/indexed and actual age passed; schemas and skipped discovery hold resolved, failures and prior text preserved. P store retirement by another lane reconciled. Recurring offset/plugin lessons updated. No uncovered aged/unrecorded run; documented holds and active WK inputs retained. Next cutoff P MOV CFG 19:20:08 UTC. No M2 compiler/verifier/KVM/full run or canonical copies; boot/BusyBox untested. |
