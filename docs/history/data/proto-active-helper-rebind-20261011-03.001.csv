@@ -1,0 +1,6 @@
+member,line_in_preview,record,key,value
+proto-active-helper-rebind-20261011-03/preparation-failure.txt.gz,1,observation,text,Recorded from the runner stderr in this session: preparation failed before compilation or KVM.
+proto-active-helper-rebind-20261011-03/preparation-failure.txt.gz,2,observation,text,FileNotFoundError: [Errno 2] No such file or directory: /workspaces/repository/results/px3-percpu-context-exclusion-20261010-01/headers-and-build-source.tar.gz
+proto-active-helper-rebind-20261011-03:artifact-counts,0,json,regular_files,12
+proto-active-helper-rebind-20261011-03:artifact-counts,0,json,member_bytes,15617500
+proto-active-helper-rebind-20261011-03:artifact-counts,0,json,extensions..gz,12
