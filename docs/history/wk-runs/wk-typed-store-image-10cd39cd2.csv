@@ -52,3 +52,14 @@ startup/private_percpu_store_fixture_source_absent,true,startup-observation.json
 startup/scope,"""detached host-build startup readback only, no completion or KVM claim""",startup-observation.json.gz
 startup/state,"""building""",startup-observation.json.gz
 startup/unchanged_current_guest_refresh,"{""kernel_build"": ""/workspaces/repository/.build/wk-typed-store-600dcfda3/image"", ""pin"": ""600dcfda3920f15e21c054bc16efd3250a697cef""}",startup-observation.json.gz
+retirement/scope,"""retired published committed source and Kbuild intermediates only; final queued image/configuration retained""",retirement.json.gz
+retirement/publication_commit,"""ab938586b""",retirement.json.gz
+retirement/source_regular_files,93675,retirement.json.gz
+retirement/source_bytes,1586509241,retirement.json.gz
+retirement/image_intermediate_regular_files,4246,retirement.json.gz
+retirement/image_intermediate_bytes,590265656,retirement.json.gz
+retirement/image_intermediate_symlinks,2,retirement.json.gz
+retirement/retained_hashes,"{""/workspaces/repository/.build/wk-typed-store-10cd39cd2/image/.config"": ""758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906"", ""/workspaces/repository/.build/wk-typed-store-10cd39cd2/image/arch/x86/boot/bzImage"": ""e60a97ff35c01b165bd4b5b2b23b5759286cf25714f3634c662571071c4b10f8"", ""/workspaces/repository/.build/wk-typed-store-10cd39cd2/image/vmlinux"": ""98d83b246f88ed722cc9a41e1438139a78375d2b39b2b677885203a6ab3de5e3""}",retirement.json.gz
+retirement/canonical_assets_copied,false,retirement.json.gz
+retirement/active_baseline_build_untouched,true,retirement.json.gz
+retirement/observed_unix,1791691622.122742,retirement.json.gz
