@@ -40,6 +40,7 @@ class Cache:
         self.root.mkdir(parents=True, exist_ok=True)
         self.lock = threading.RLock()
         self.files = {}
+        self.deferred = {}
         self.used, self.blobs = set(), set()
         self.invalid_blobs = set()
         self.counts = Counter()
@@ -55,6 +56,12 @@ class Cache:
 
     def file(self, path):
         path = Path(path)
+        with self.lock:
+            deferred = self.deferred.get(str(path))
+        if deferred is not None and not path.exists():
+            return deferred[0]
+        if deferred is not None:
+            self.discard_deferred([path])
         stat = path.stat()
         stamp = (str(path), stat.st_mtime_ns, stat.st_size)
         with self.lock:
@@ -67,6 +74,31 @@ class Cache:
             with self.lock:
                 identity = self.files.setdefault(stamp, identity)
         return identity
+
+    def defer(self, path, identity, data, mode=None):
+        """Retain an already validated offline output until a producer needs it."""
+        path = Path(path)
+        if path.exists():
+            self.discard_deferred([path])
+            path.write_bytes(data)
+            if mode is not None: path.chmod(mode)
+            return
+        with self.lock:
+            self.deferred[str(path)] = (identity, data, mode)
+
+    def materialize(self, path):
+        path = Path(path)
+        with self.lock:
+            deferred = self.deferred.pop(str(path), None)
+        if deferred is not None and not path.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(deferred[1])
+            if deferred[2] is not None: path.chmod(deferred[2])
+
+    def discard_deferred(self, paths):
+        with self.lock:
+            for path in paths:
+                self.deferred.pop(str(path), None)
 
     def path(self, category, identity, suffix):
         return self.root/category/identity[:2]/(identity+suffix)
@@ -151,7 +183,7 @@ class Cache:
     def count(self, name, hit):
         with self.lock: self.counts[name+('_reused' if hit else '_executed')] += 1
 
-    def command(self, recipe, argv, log, outputs, invoke, env=None, timeout=180, input_bytes=None, validate=None):
+    def command(self, recipe, argv, log, outputs, invoke, env=None, timeout=180, input_bytes=None, validate=None, defer_outputs=False):
         identity = key(recipe)
         saved = self.read(identity)
         name = recipe['kind']
@@ -160,12 +192,16 @@ class Cache:
             try:
                 for label, path in outputs.items():
                     if label in record['outputs']:
-                        Path(path).parent.mkdir(parents=True, exist_ok=True)
-                        Path(path).write_bytes(self.read_blob(record['outputs'][label]))
+                        data = self.read_blob(record['outputs'][label])
                         mode = record.get('output_modes',{}).get(label)
                         # Earlier Clang build records retained bytes only.
                         if mode is None and name.startswith('build/'): mode = 0o755
-                        if mode is not None: Path(path).chmod(mode)
+                        if defer_outputs:
+                            self.defer(path, record['outputs'][label], data, mode)
+                        else:
+                            Path(path).parent.mkdir(parents=True, exist_ok=True)
+                            Path(path).write_bytes(data)
+                            if mode is not None: Path(path).chmod(mode)
             except (InvalidBlob,FileNotFoundError):
                 with self.lock: self.counts['invalid_cached_output'] += 1
             else:
@@ -174,6 +210,7 @@ class Cache:
                 self.count(name, True)
                 return record['rc'], gzip.decompress(payload['log.gz']).decode(errors='replace').split('\n', 1)[1]
         self.count(name, False)
+        self.discard_deferred(outputs.values())
         rc, text = invoke(argv, log, env, timeout, input_bytes)
         # Resource failures are not deterministic compiler results.
         if rc not in {-9, 124} and (validate is None or validate()):

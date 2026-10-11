@@ -138,7 +138,7 @@ def invoke(argv, log, env=None, timeout=180, input_bytes=None):
     return rc, output.decode(errors='replace')
 
 
-def cached_command(kind, argv, log, inputs, outputs, env=None, timeout=180, input_bytes=None, dependencies=()):
+def cached_command(kind, argv, log, inputs, outputs, env=None, timeout=180, input_bytes=None, dependencies=(), defer_outputs=False):
     """Hash actual pass inputs/binaries, not a whole compiler-source revision."""
     if CACHE is None: return invoke(argv, log, env, timeout, input_bytes)
     from cache import content
@@ -167,7 +167,11 @@ def cached_command(kind, argv, log, inputs, outputs, env=None, timeout=180, inpu
     expected = {str(p):CACHE.file(p) for p in [*inputs.values(), *binaries]}
     def unchanged():
         return all(CACHE.file(path)==identity for path,identity in expected.items())
-    return CACHE.command(recipe, argv, log, outputs, invoke, env, timeout, input_bytes, unchanged)
+    def materialized_invoke(*args):
+        for path in inputs.values(): CACHE.materialize(path)
+        return invoke(*args)
+    return CACHE.command(recipe, argv, log, outputs, materialized_invoke, env, timeout,
+                         input_bytes, unchanged, defer_outputs=defer_outputs)
 
 
 def flags(libs):
@@ -309,18 +313,34 @@ def stages(build, source, work):
 
 
 def lower(build, source, work, logdir):
+    planned = stages(build, source, work)
+    intermediates = [work/(name+'.bc') for name, _, _ in planned]
+    try:
+        result = lower_stages(build, source, work, logdir, planned)
+        if CACHE is not None and result[2] is not None:
+            # These are consumed by the existing compilation/preparation
+            # callers. Earlier cache hits need only their validated hashes.
+            CACHE.materialize(work/'types.bc')
+            CACHE.materialize(result[2])
+        return result
+    finally:
+        if CACHE is not None:
+            CACHE.discard_deferred([*intermediates, work/'program.o'])
+
+
+def lower_stages(build, source, work, logdir, planned):
     current = source
-    for stage, plugins, passes in stages(build, source, work):
+    for stage, plugins, passes in planned:
         output = work/(stage+'.bc')
         rc, text = cached_command('lower/'+stage,
             ['opt-18', *['-load-pass-plugin='+str(build/(p+'.so')) for p in plugins],
             '-passes='+passes, current, '-o', output], logdir/(stage+'.gz'),
-            {'unit':current}, {'unit':output}, environment())
+            {'unit':current}, {'unit':output}, environment(), defer_outputs=True)
         if rc: return stage, text, None
         current = output
     output = work/'program.o'
     rc, text = cached_command('lower/codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', current,
-        '-o', output], logdir/'codegen.gz', {'unit':current}, {'object':output})
+        '-o', output], logdir/'codegen.gz', {'unit':current}, {'object':output}, defer_outputs=True)
     return ('codegen', text, None) if rc else ('compiled', '', output)
 
 
