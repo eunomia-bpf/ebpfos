@@ -31,6 +31,15 @@ raw `results/p-named-units-20261011.tar.gz`, retain all six derived bodies,
 the build failure and repaired build, and actual selection manifest. No BPF
 compilation, KVM or admission gain occurred.
 
+The same selection mistake recurred in the next review: frozen WK ordinal
+7360 extracted `apply_trace_boot_options`, while the existing named reader
+selected `disable_trace_on_warning` at original ordinal 7352. The
+[two-row CSV](../../experiments/p-asm-files/source-selection-review-20261011.csv)
+and `results/p-wk-assembly-review-20261011.tar.gz` retain both manifests and
+derived units. No passes, code generation or KVM ran on either extraction.
+Use the already-published named reader when the frozen WK binary predates
+that option; its immutability does not make prepared IDs portable.
+
 The selected ordinal belonged to prepared WK IR, while the extractor consumed
 the original module. The actual manifest demonstrates the mismatch; a requested
 name in a report cannot change the body extracted. Inference: preparation can

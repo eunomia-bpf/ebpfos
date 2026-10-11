@@ -1,0 +1,3 @@
+requested,selection,module_local_id,observed,diagnostic_only,raw
+disable_trace_on_warning,WK frozen reader numeric,7360,apply_trace_boot_options,true,results/p-wk-assembly-review-20261011/unit/functions-0.tsv
+disable_trace_on_warning,named reader,7352,disable_trace_on_warning,true,results/p-wk-assembly-review-20261011/named/functions-0.tsv
