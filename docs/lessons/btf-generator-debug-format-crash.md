@@ -52,3 +52,17 @@ reject six; 1,024 effects match native. Read the first kernel BTF error before
 attributing zero-instruction failures to a pointer rule.
 
 Keep the first failing build stage and tool version. Distinguish debug-information generation from C++ compilation and BPF admission before changing a type-information requirement. Inspect the merged `.config` and the exact producer stage, since a requested fragment and an available executable do not establish completed BTF generation. This is an early diagnostic suggested by the observed failure, not a new gate or an executed control.
+
+The [October 11 WK descriptor readback/CSV](../history/wk-runs/wk-typed-store-image-743b4ca42.md)
+also distinguishes a display consumer from the completed producer. On the same
+generated ELF, `pahole -F btf -C __percpu_layout` prints the selected structure
+and exits zero with both tools: system v1.25 emits 488 `Unknown kind 17`
+diagnostics; the build's v1.31 emits 131 `BTF_KIND_DECL_TAG for unknown BTF id`
+warnings. Exact arguments, versions, counts and complete compressed stdout/stderr
+are retained in `results/wk-typed-store-image-743b4ca42/pahole-displays.json.gz`
+and its named streams. The warning source was not diagnosed. A zero display
+exit therefore does not establish complete declaration-tag handling; these
+host warnings alone do not establish malformed in-kernel BTF or a verifier
+rejection. WK retains the unchanged configuration and actual descriptor BTF
+for the pending compiler/loader and KVM measurements, without removing tags
+or weakening their contracts.
