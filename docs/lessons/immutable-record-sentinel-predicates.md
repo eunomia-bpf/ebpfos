@@ -24,6 +24,17 @@ Keep first/final hits, interior terminators, missing sentinels, source updates a
 
 ## Related lessons
 
+The [2026-10-11 header-guard check and CSV](../../experiments/v-verifier/RECORD-SENTINEL-GUARDS-20261011.md)
+exposes another independent obligation. `regs_query_register_name` has a
+mandatory header sentinel and an early-match entering branch, rather than a
+latch test and canonical preheader. A faithful scalar recurrence removes its
+352-byte table rejection, but stock KVM then rejects the live `map_value`
+return from the independent global function. Four focused loads all reject;
+no differential executes. The candidate is withdrawn and the product header
+restored. Raw `results/v-record-sentinel-guards-20261011.tar.gz` retains both
+attempts. A proven terminator does not supply a verified pointer-result ABI;
+inspect that result before treating a bounds repair as expected admission.
+
 The [wide/NULL sentinel extension and CSV](../../experiments/v-verifier/RECORD-ZERO-SENTINELS-20261010.md)
 repeat this bound-versus-predicate distinction. A 22-row immutable register
 table terminates at its actual NULL name. Retaining the next-name load for
