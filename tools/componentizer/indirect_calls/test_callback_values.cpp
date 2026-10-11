@@ -349,6 +349,53 @@ static void checkReadOnlyKoperationControls(const char *path,const char *btf) {
       {"unknown_writes",ownUnknown},{"pass",true}})<<'\n';
   }
 }
+static void checkKoperationLookupControls() {
+  for(StringRef mode:{"none","unrelated","missing-memory","malformed-function",
+      "memory-read","memory-write","readonly","extract"}) {
+    LLVMContext context;Module module("instruction-fact-lookup",context);
+    module.setDataLayout("e-p:64:64");IRBuilder<> builder(context);
+    auto *owner=Function::Create(FunctionType::get(builder.getVoidTy(),
+      {builder.getPtrTy()},false),GlobalValue::ExternalLinkage,"lookup",module);
+    builder.SetInsertPoint(BasicBlock::Create(context,"entry",owner));
+    bool readonly=mode=="readonly",extract=mode=="extract";
+    SmallVector<Type *,1> types;SmallVector<Value *,1> arguments;
+    if(!readonly){types.push_back(builder.getPtrTy());arguments.push_back(owner->getArg(0));}
+    Type *result=extract ? static_cast<Type *>(StructType::get(builder.getInt64Ty(),builder.getPtrTy())) :
+      static_cast<Type *>(builder.getInt64Ty());
+    auto *assembly=InlineAsm::get(FunctionType::get(result,types,false),"",
+      extract ? "=r,=r,r,~{memory}" : readonly ? "=r,~{memory}" : "=r,r,~{memory}",true);
+    auto *call=builder.CreateCall(assembly,arguments);ExtractValueInst *value=nullptr,*wrong=nullptr;
+    if(extract) {
+      value=cast<ExtractValueInst>(builder.CreateExtractValue(call,0));
+      wrong=cast<ExtractValueInst>(builder.CreateExtractValue(call,1));
+    }
+    if(mode!="none")call->setMetadata("source.view",MDNode::get(context,{}));
+    bool function=mode!="none" && mode!="unrelated" && mode!="malformed-function";
+    if(function)ebpfos::describeKoperation(*call,1234);
+    if(mode=="malformed-function")call->setMetadata("ebpfos.koperation.func",
+      MDNode::get(context,ConstantAsMetadata::get(builder.getInt64(1234))));
+    bool memory=mode.starts_with("memory-") || extract;
+    if(memory)ebpfos::describeKoperationMemory(*call,0,8,mode=="memory-write");
+    if(readonly)ebpfos::describeReadOnlyKoperation(*call);
+    builder.CreateRetVoid();assert(!verifyModule(module,&errs()));
+    auto attributes=call->getAttributes();auto effects=call->getMemoryEffects();
+    SmallVector<StringRef,64> before,after;context.getMDKindNames(before);
+    assert(ebpfos::koperationFunction(*call)==(function ? 1234U : 0U));
+    assert(ebpfos::readOnlyKoperation(*call)==readonly);
+    if(!readonly) {
+      auto access=ebpfos::koperationMemoryAccess(*call,call->getArgOperandUse(0));
+      assert(bool(access)==memory);
+      if(access)assert(access->bytes==8 && access->writes==(mode=="memory-write"));
+    }
+    if(extract)assert(ebpfos::koperationFunction(*value)==1234 && !ebpfos::koperationFunction(*wrong));
+    context.getMDKindNames(after);assert(before==after);
+    assert(call->getAttributes()==attributes && call->getMemoryEffects()==effects &&
+      call->getCalledOperand()==assembly && !verifyModule(module,&errs()));
+    outs()<<json::Value(json::Object{{"kind","koperation_lookup_control"},{"mode",mode},
+      {"metadata_kinds_before",before.size()},{"metadata_kinds_after",after.size()},
+      {"function",function},{"memory",memory},{"readonly",readonly},{"pass",true}})<<'\n';
+  }
+}
 int main(int argc,char **argv) {
   if(argc!=8)return 2;
   LLVMContext context;SMDiagnostic diagnostic;
@@ -362,6 +409,7 @@ int main(int argc,char **argv) {
   checkLiteralSwitchControls();
   checkLoweredMemoryControls(argv[6],argv[7]);
   checkReadOnlyKoperationControls(argv[6],argv[7]);
+  checkKoperationLookupControls();
   auto *flow=source->getFunction("singleton_flow");if(!flow)return 2;
   unsigned sourceLoads=0;
   for(auto &instruction:instructions(flow))if(auto *call=dyn_cast<CallBase>(&instruction))
@@ -458,6 +506,6 @@ int main(int argc,char **argv) {
   outs()<<json::Value(json::Object{{"code_pointer_stores",stores},{"null_pointer_stores",nullStores},
     {"code_address_observations",observations},{"source_loaded_callback",sourceLoads},
     {"local_record_controls",10},{"private_callback_controls",12},{"private_selector_controls",2},{"literal_switch_controls",8},
-    {"lowered_memory_controls",13},{"readonly_koperation_controls",8}})<<'\n';
+    {"lowered_memory_controls",13},{"readonly_koperation_controls",8},{"koperation_lookup_controls",8}})<<'\n';
   return stores && nullStores && observations && sourceLoads ? 0 : 1;
 }

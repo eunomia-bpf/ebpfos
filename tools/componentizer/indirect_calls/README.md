@@ -315,3 +315,8 @@ Frame/return-address lowering supplies that fact before image call discovery;
 discovery retains opaque reads and excludes callback writes. The snapshot,
 raw-bit result and conservative memory clobber stay intact. Missing or
 malformed tags, extra arguments and operand bundles remain unresolved.
+
+Instruction fact readers inspect only metadata attached to the instruction.
+Absent function-ID, memory or read-only tags do not register new LLVM metadata
+kinds, even when unrelated source tags are present. Discovery preserves those
+module bytes as well as the instruction effects.

@@ -35,6 +35,17 @@ its existing function-ID tag. Raw `results/sc-frame-effects-20261011.tar.gz`
 retains both initial failures, bitcode/text comparisons and final controls;
 the report's adjacent CSV records the distinct compiler and admission scopes.
 
+The [instruction-effect reader follow-up](../../experiments/sc-static-calls/EFFECT-LOOKUP-20261011.md)
+finds the same mutation in the shared function-ID and fixed-memory readers.
+An ordinary assembly call carrying an unrelated source tag adds the absent
+function-ID kind; a described operation without a footprint adds the memory
+kind. Both baseline compiler controls change bitcode despite returning no
+fact. An instruction with no attached tags already returns without adding a
+kind; the unrelated-tag case is needed to reproduce this path. The shared
+readers now inspect existing tags only; eight controls
+include absent, unrelated, malformed and valid facts. This repairs discovery
+serialization, not an open target set or an admission barrier.
+
 ## Root cause
 
 The string overload asks LLVMContext for a kind ID, creating it when absent;

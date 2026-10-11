@@ -79,6 +79,12 @@ group spans 704 sites / 419 functions / 225 CORE members; it is a prerequisite
 correction before image binding discovery, with no admission credit yet.
 Other source effects and key updates retain APIC/clock's open sets.
 
+The [instruction-effect lookup repair](EFFECT-LOOKUP-20261011.md) fixes an
+observed discovery mutation in the shared readers. Its three-body core pair
+preserves all 629 call effects and adds no unused metadata kind; 61 callback
+controls pass. No target set closes or admission gain is predicted. APIC
+read/write and clock retain their leading WK ranks and unresolved producers.
+
 Raw: `results/sc-code-dependencies-20261010.tar.gz` (`priority.json`,
 `rank_saved.py`), reading WK `132432` in place and
 [CORE-132432.csv](../m2-busybox-set/CORE-132432.csv). Earlier

@@ -7,6 +7,20 @@
 #include <optional>
 
 namespace ebpfos {
+// Discovery must not register an absent metadata kind in LLVMContext.
+// Inspect the instruction's actual tags, including when unrelated source
+// metadata is present; getMetadata(StringRef) can change serialized input.
+inline llvm::MDNode *existingKoperationMetadata(llvm::Instruction &instruction,
+                                               llvm::StringRef wanted) {
+  if (!instruction.hasMetadataOtherThanDebugLoc()) return nullptr;
+  llvm::SmallVector<std::pair<unsigned,llvm::MDNode *>,4> metadata;
+  instruction.getAllMetadataOtherThanDebugLoc(metadata);
+  llvm::SmallVector<llvm::StringRef,32> names;
+  instruction.getContext().getMDKindNames(names);
+  for (auto [kind,node] : metadata)
+    if (names[kind] == wanted) return node;
+  return nullptr;
+}
 // The native FUNC describes r0. Tied argument outputs in the inline-asm
 // aggregate are register clobbers, not additional native return values.
 inline void describeKoperation(llvm::CallInst &call, unsigned function) {
@@ -23,7 +37,7 @@ inline unsigned koperationFunction(llvm::Instruction &value) {
   }
   auto *assembly = call ? llvm::dyn_cast<llvm::InlineAsm>(call->getCalledOperand()) : nullptr;
   if (!assembly || !assembly->hasSideEffects()) return 0;
-  auto *record = call->getMetadata("ebpfos.koperation.func");
+  auto *record = existingKoperationMetadata(*call, "ebpfos.koperation.func");
   auto *operand = record && record->getNumOperands() == 1 ?
       llvm::dyn_cast<llvm::ConstantAsMetadata>(record->getOperand(0)) : nullptr;
   auto *id = operand ? llvm::dyn_cast<llvm::ConstantInt>(operand->getValue()) : nullptr;
@@ -39,18 +53,8 @@ inline bool readOnlyKoperation(llvm::CallBase &call) {
   auto *instruction = llvm::dyn_cast<llvm::CallInst>(&call);
   if (!instruction || !call.arg_empty() || call.hasOperandBundles() ||
       !call.hasMetadataOtherThanDebugLoc()) return false;
-  // getMetadata(StringRef) registers an absent kind in LLVMContext, changing
-  // serialized bitcode during discovery. Inspect only existing tags.
-  llvm::SmallVector<std::pair<unsigned,llvm::MDNode *>,4> metadata;
-  call.getAllMetadataOtherThanDebugLoc(metadata);
-  llvm::SmallVector<llvm::StringRef,32> names;
-  call.getContext().getMDKindNames(names);
-  llvm::MDNode *record = nullptr; bool function = false;
-  for (auto [kind,node] : metadata) {
-    if (names[kind] == "ebpfos.koperation.readonly") record = node;
-    if (names[kind] == "ebpfos.koperation.func") function = true;
-  }
-  return record && !record->getNumOperands() && function && koperationFunction(*instruction);
+  auto *record = existingKoperationMetadata(call, "ebpfos.koperation.readonly");
+  return record && !record->getNumOperands() && koperationFunction(*instruction);
 }
 // Retain the decoded source instruction's fixed scalar memory footprint when
 // the instruction is implemented by a single-instruction KOperation. This describes
@@ -69,7 +73,7 @@ inline std::optional<KoperationMemoryAccess> koperationMemoryAccess(
   auto *instruction = llvm::dyn_cast<llvm::CallInst>(&call);
   if (!instruction || !koperationFunction(*instruction) ||
       !call.isArgOperand(&use) || call.hasOperandBundles()) return {};
-  auto *record = call.getMetadata("ebpfos.koperation.memory");
+  auto *record = existingKoperationMetadata(call, "ebpfos.koperation.memory");
   if (!record || record->getNumOperands() != 3) return {};
   auto number = [&](unsigned index, unsigned bits) -> llvm::ConstantInt * {
     auto *operand = llvm::dyn_cast<llvm::ConstantAsMetadata>(record->getOperand(index));
