@@ -1,0 +1,1493 @@
+member,line_in_preview,record,key,value
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,rows,16
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,columns.length,3
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,columns[0],caller
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,columns[1],callee
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,columns[2],kind
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,malformed_rows,0
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,header_recognized,true
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,preface.length,0
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,schema_known,true
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,schema_source,named header
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,counts.kind.indirect_or_machine,4
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,counts.kind.import_boundary,11
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,counts.kind.compiled_direct,1
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,outcomes.length,0
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows.length,16
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[0].length,3
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[0][0],alternatives_smp_module_add
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[0][1],?
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[0][2],indirect_or_machine
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[1].length,3
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[1][0],alternatives_smp_module_add
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[1][1],?
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[1][2],indirect_or_machine
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[2].length,3
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[2][0],alternatives_smp_module_add
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[2][1],__mutex_lock_slowpath
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[2][2],import_boundary
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[3].length,3
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[3][0],alternatives_smp_module_add
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[3][1],__kmalloc_cache_noprof
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[3][2],import_boundary
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[4].length,3
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[4][0],alternatives_smp_module_add
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[4][1],_printk
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[4][2],import_boundary
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[5].length,3
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[5][0],alternatives_smp_module_add
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[5][1],__text_poke
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[5][2],import_boundary
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[6].length,3
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[6][0],alternatives_smp_module_add
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[6][1],?
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[6][2],indirect_or_machine
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[7].length,3
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[7][0],alternatives_smp_module_add
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[7][1],__mutex_unlock_slowpath
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[7][2],import_boundary
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[8].length,3
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[8][0],alternative_instructions
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[8][1],int3_selftest
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[8][2],import_boundary
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[9].length,3
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[9][0],alternative_instructions
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[9][1],ibt_save
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[9][2],import_boundary
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[10].length,3
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[10][0],alternative_instructions
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[10][1],apply_alternatives
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[10][2],import_boundary
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[11].length,3
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[11][0],alternative_instructions
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[11][1],apply_seal_endbr
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[11][2],import_boundary
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[12].length,3
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[12][0],alternative_instructions
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[12][1],ibt_restore
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[12][2],import_boundary
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[13].length,3
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[13][0],alternative_instructions
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[13][1],?
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[13][2],indirect_or_machine
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[14].length,3
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[14][0],alternative_instructions
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[14][1],alternatives_smp_module_add
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[14][2],compiled_direct
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[15].length,3
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[15][0],alternative_instructions
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[15][1],alt_reloc_selftest
+v-constant-pointer-20261011/alternatives-graph.tsv,0,json,small_rows[15][2],import_boundary
+v-constant-pointer-20261011/alternatives-prototypes.json,0,json,original,"define void @alternatives_smp_module_add(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, ptr noundef %4, ptr noundef %5) local_unnamed_addr #22 section "".text"" align 16 !dbg !2062214 {"
+v-constant-pointer-20261011/alternatives-prototypes.json,0,json,clones.length,1
+v-constant-pointer-20261011/alternatives-prototypes.json,0,json,clones[0],"define internal void @__ebpfos_constant_args_alternatives_smp_module_add_0_1_0(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3) local_unnamed_addr #22 section "".text"" align 16 !dbg !2062613 !ebpfos.source.value-abi !2062651 {"
+v-constant-pointer-20261011/artifact-sha256.json,0,json,results/v-constant-pointer-20261011/artifacts/bpf,c5f273cede0edc90dac61aabc30ceba687df418d7b8302eed8b91aed6d6b6ea8
+v-constant-pointer-20261011/artifact-sha256.json,0,json,results/v-constant-pointer-20261011/artifacts/product-bind.cpp,d54d89e9b8234801515bde6168b2ce8ad3c8b0f3660a61ab1b7fafc73fc8dfa8
+v-constant-pointer-20261011/artifact-sha256.json,0,json,results/v-constant-pointer-20261011/artifacts/control-final.bc,16bc5b60df37410c0cfab93a87bcefc49eaa14437edc552293ef0951d068eb77
+v-constant-pointer-20261011/artifact-sha256.json,0,json,results/v-constant-pointer-20261011/artifacts/prepared.bc,efdad62b34c1c50f200408250335389170353e33977873b86be0ab410fe1bb82
+v-constant-pointer-20261011/artifact-sha256.json,0,json,results/v-constant-pointer-20261011/artifacts/program.o,09c6905e305748f3d956dc3064c1f19c08ea64360f2d70d00785607ab395e392
+v-constant-pointer-20261011/artifact-sha256.json,0,json,results/v-constant-pointer-20261011/artifacts/native.bc,9b9c1d94a6a59b430f92d5bfec040876a5971cfd820bcf3f68689c6f7c87b401
+v-constant-pointer-20261011/artifact-sha256.json,0,json,results/v-constant-pointer-20261011/artifacts/native,405f6f3a3fb5a1c3d11dfeedb22b38daf15e485cf3b050fec0a5060a8718fad7
+v-constant-pointer-20261011/commit-paths.json,0,json,.length,12
+v-constant-pointer-20261011/commit-paths.json,0,json,[0],tools/componentizer/idioms/constant_pointer_arguments.h
+v-constant-pointer-20261011/commit-paths.json,0,json,[1],tools/componentizer/idioms/test_constant_pointer_arguments.py
+v-constant-pointer-20261011/commit-paths.json,0,json,[2],tools/componentizer/whole_kernel/batch_units.cpp
+v-constant-pointer-20261011/commit-paths.json,0,json,[3],tools/componentizer/idioms/fixtures/constant_pointer_inputs.c
+v-constant-pointer-20261011/commit-paths.json,0,json,[4],docs/implementation.md
+v-constant-pointer-20261011/commit-paths.json,0,json,[5],docs/lessons/optimizer-attributes-effects.md
+v-constant-pointer-20261011/commit-paths.json,0,json,[6],docs/lessons/global-verification-attribution.md
+v-constant-pointer-20261011/commit-paths.json,0,json,[7],docs/lessons/separate-extractions-duplicate-state.md
+v-constant-pointer-20261011/commit-paths.json,0,json,[8],experiments/v-verifier/X86-EVENT-REGRESSION-20261011.md
+v-constant-pointer-20261011/commit-paths.json,0,json,[9],experiments/v-verifier/CONSTANT-POINTER-ABI-20261011.md
+v-constant-pointer-20261011/commit-paths.json,0,json,[10],experiments/v-verifier/CONSTANT-POINTER-ABI-20261011.csv
+v-constant-pointer-20261011/commit-paths.json,0,json,[11],experiments/v-verifier/CONSTANT-POINTER-ABI-20261011.cases.csv
+v-constant-pointer-20261011/control-final-prepare-command.json,0,json,argv.length,6
+v-constant-pointer-20261011/control-final-prepare-command.json,0,json,argv[0],/workspaces/repository/.build/v-constant-pointer-20261011/units
+v-constant-pointer-20261011/control-final-prepare-command.json,0,json,argv[1],--prepare
+v-constant-pointer-20261011/control-final-prepare-command.json,0,json,argv[2],--input
+v-constant-pointer-20261011/control-final-prepare-command.json,0,json,argv[3],.build/v-constant-pointer-20261011/control.bc
+v-constant-pointer-20261011/control-final-prepare-command.json,0,json,argv[4],--out
+v-constant-pointer-20261011/control-final-prepare-command.json,0,json,argv[5],.build/v-constant-pointer-20261011/control-prepared-final
+v-constant-pointer-20261011/control-final-prepare-command.json,0,json,rc,0
+v-constant-pointer-20261011/control-final-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-constant-pointer-20261011/control-final-prepare.log,4,field,functions,0
+v-constant-pointer-20261011/differential/bpf-kvm.log,13,observation,text,ADMITTED btf=13 functions=11 globals=7 instructions=273
+v-constant-pointer-20261011/differential/bpf-kvm.log,13,field,btf,13
+v-constant-pointer-20261011/differential/bpf-kvm.log,13,field,functions,11
+v-constant-pointer-20261011/differential/bpf-kvm.log,13,field,globals,7
+v-constant-pointer-20261011/differential/bpf-kvm.log,13,field,instructions,273
+v-constant-pointer-20261011/differential/commands.json,0,json,.length,10
+v-constant-pointer-20261011/differential/commands.json,0,json,[0].label,native-source
+v-constant-pointer-20261011/differential/commands.json,0,json,[0].argv.length,8
+v-constant-pointer-20261011/differential/commands.json,0,json,[0].argv[0],clang-18
+v-constant-pointer-20261011/differential/commands.json,0,json,[0].argv[1],-O2
+v-constant-pointer-20261011/differential/commands.json,0,json,[0].argv[2],-g
+v-constant-pointer-20261011/differential/commands.json,0,json,[0].argv[3],-emit-llvm
+v-constant-pointer-20261011/differential/commands.json,0,json,[0].argv[4],-c
+v-constant-pointer-20261011/differential/commands.json,0,json,[0].argv[5],/workspaces/repository/tools/componentizer/idioms/fixtures/constant_pointer_inputs.c
+v-constant-pointer-20261011/differential/commands.json,0,json,[0].argv[6],-o
+v-constant-pointer-20261011/differential/commands.json,0,json,[0].argv[7],/workspaces/repository/.build/v-constant-pointer-20261011/differential/native.bc
+v-constant-pointer-20261011/differential/commands.json,0,json,[0].returncode,0
+v-constant-pointer-20261011/differential/commands.json,0,json,[1].label,bpf-source
+v-constant-pointer-20261011/differential/commands.json,0,json,[1].argv.length,4
+v-constant-pointer-20261011/differential/commands.json,0,json,[1].argv[0],opt-18
+v-constant-pointer-20261011/differential/commands.json,0,json,[1].argv[1],-passes=verify
+v-constant-pointer-20261011/differential/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-constant-pointer-20261011/differential/bpf.bc
+v-constant-pointer-20261011/differential/commands.json,0,json,[1].argv[3],-disable-output
+v-constant-pointer-20261011/differential/commands.json,0,json,[1].returncode,0
+v-constant-pointer-20261011/differential/commands.json,0,json,[2].label,bpf-argument-types
+v-constant-pointer-20261011/differential/commands.json,0,json,[2].argv.length,7
+v-constant-pointer-20261011/differential/commands.json,0,json,[2].argv[0],opt-18
+v-constant-pointer-20261011/differential/commands.json,0,json,[2].argv[1],-load-pass-plugin
+v-constant-pointer-20261011/differential/commands.json,0,json,[2].argv[2],/workspaces/repository/.build/wk-whole-kernel/20261011T020934Z/types.so
+v-constant-pointer-20261011/differential/commands.json,0,json,[2].argv[3],"-passes=ebpfos-btf-call-types,verify"
+v-constant-pointer-20261011/differential/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-constant-pointer-20261011/differential/bpf.bc
+v-constant-pointer-20261011/differential/commands.json,0,json,[2].argv[5],-o
+v-constant-pointer-20261011/differential/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-constant-pointer-20261011/differential/argument-types.bc
+v-constant-pointer-20261011/differential/commands.json,0,json,[2].returncode,0
+v-constant-pointer-20261011/differential/commands.json,0,json,[3].label,bpf-scalar-packets
+v-constant-pointer-20261011/differential/commands.json,0,json,[3].argv.length,7
+v-constant-pointer-20261011/differential/commands.json,0,json,[3].argv[0],opt-18
+v-constant-pointer-20261011/differential/commands.json,0,json,[3].argv[1],-load-pass-plugin
+v-constant-pointer-20261011/differential/commands.json,0,json,[3].argv[2],/workspaces/repository/.build/wk-whole-kernel/20261011T020934Z/arg-packets.so
+v-constant-pointer-20261011/differential/commands.json,0,json,[3].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+v-constant-pointer-20261011/differential/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-constant-pointer-20261011/differential/argument-types.bc
+v-constant-pointer-20261011/differential/commands.json,0,json,[3].argv[5],-o
+v-constant-pointer-20261011/differential/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-constant-pointer-20261011/differential/packets.bc
+v-constant-pointer-20261011/differential/commands.json,0,json,[3].returncode,0
+v-constant-pointer-20261011/differential/commands.json,0,json,[4].label,bpf-export-linkage
+v-constant-pointer-20261011/differential/commands.json,0,json,[4].argv.length,8
+v-constant-pointer-20261011/differential/commands.json,0,json,[4].argv[0],opt-18
+v-constant-pointer-20261011/differential/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-constant-pointer-20261011/differential/commands.json,0,json,[4].argv[2],-load-pass-plugin
+v-constant-pointer-20261011/differential/commands.json,0,json,[4].argv[3],/workspaces/repository/.build/wk-whole-kernel/20261011T020934Z/subprograms.so
+v-constant-pointer-20261011/differential/commands.json,0,json,[4].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-constant-pointer-20261011/differential/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-constant-pointer-20261011/differential/packets.bc
+v-constant-pointer-20261011/differential/commands.json,0,json,[4].argv[6],-o
+v-constant-pointer-20261011/differential/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-constant-pointer-20261011/differential/fixed.bc
+v-constant-pointer-20261011/differential/commands.json,0,json,[4].returncode,0
+v-constant-pointer-20261011/differential/commands.json,0,json,[5].label,bpf-object
+v-constant-pointer-20261011/differential/commands.json,0,json,[5].argv.length,7
+v-constant-pointer-20261011/differential/commands.json,0,json,[5].argv[0],llc-18
+v-constant-pointer-20261011/differential/commands.json,0,json,[5].argv[1],-mtriple=bpf
+v-constant-pointer-20261011/differential/commands.json,0,json,[5].argv[2],-mcpu=v3
+v-constant-pointer-20261011/differential/commands.json,0,json,[5].argv[3],-filetype=obj
+v-constant-pointer-20261011/differential/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/v-constant-pointer-20261011/differential/fixed.bc
+v-constant-pointer-20261011/differential/commands.json,0,json,[5].argv[5],-o
+v-constant-pointer-20261011/differential/commands.json,0,json,[5].argv[6],/workspaces/repository/.build/v-constant-pointer-20261011/differential/program.o
+v-constant-pointer-20261011/differential/commands.json,0,json,[5].returncode,0
+v-constant-pointer-20261011/differential/commands.json,0,json,[6].label,native-runner
+v-constant-pointer-20261011/differential/commands.json,0,json,[6].argv.length,8
+v-constant-pointer-20261011/differential/commands.json,0,json,[6].argv[0],clang-18
+v-constant-pointer-20261011/differential/commands.json,0,json,[6].argv[1],-O2
+v-constant-pointer-20261011/differential/commands.json,0,json,[6].argv[2],-static
+v-constant-pointer-20261011/differential/commands.json,0,json,[6].argv[3],-DNATIVE_ORACLE
+v-constant-pointer-20261011/differential/commands.json,0,json,[6].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-constant-pointer-20261011/differential/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-constant-pointer-20261011/differential/native.bc
+v-constant-pointer-20261011/differential/commands.json,0,json,[6].argv[6],-o
+v-constant-pointer-20261011/differential/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-constant-pointer-20261011/differential/native
+v-constant-pointer-20261011/differential/commands.json,0,json,[6].returncode,0
+v-constant-pointer-20261011/differential/commands.json,0,json,[7].label,bpf-runner
+v-constant-pointer-20261011/differential/commands.json,0,json,[7].argv.length,14
+v-constant-pointer-20261011/differential/commands.json,0,json,[7].argv[0],clang-18
+v-constant-pointer-20261011/differential/commands.json,0,json,[7].argv[1],-O2
+v-constant-pointer-20261011/differential/commands.json,0,json,[7].argv[2],-static
+v-constant-pointer-20261011/differential/commands.json,0,json,[7].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-constant-pointer-20261011/differential/commands.json,0,json,[7].argv[4],-I
+v-constant-pointer-20261011/differential/commands.json,0,json,[7].argv[5],/workspaces/repository/kernel/tools/lib
+v-constant-pointer-20261011/differential/commands.json,0,json,[7].argv[6],-I
+v-constant-pointer-20261011/differential/commands.json,0,json,[7].argv[7],/workspaces/repository/kernel/tools/include
+v-constant-pointer-20261011/differential/commands.json,0,json,[7].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-constant-pointer-20261011/differential/commands.json,0,json,[7].argv[9],-lelf
+v-constant-pointer-20261011/differential/commands.json,0,json,[7].argv[10],-lz
+v-constant-pointer-20261011/differential/commands.json,0,json,[7].argv[11],-lzstd
+v-constant-pointer-20261011/differential/commands.json,0,json,[7].argv[12],-o
+v-constant-pointer-20261011/differential/commands.json,0,json,[7].argv[13],/workspaces/repository/.build/v-constant-pointer-20261011/differential/bpf
+v-constant-pointer-20261011/differential/commands.json,0,json,[7].returncode,0
+v-constant-pointer-20261011/differential/commands.json,0,json,[8].label,native-kvm
+v-constant-pointer-20261011/differential/commands.json,0,json,[8].argv.length,16
+v-constant-pointer-20261011/differential/commands.json,0,json,[8].argv[0],qemu-system-x86_64
+v-constant-pointer-20261011/differential/commands.json,0,json,[8].argv[1],-enable-kvm
+v-constant-pointer-20261011/differential/commands.json,0,json,[8].argv[2],-cpu
+v-constant-pointer-20261011/differential/commands.json,0,json,[8].argv[3],host
+v-constant-pointer-20261011/differential/commands.json,0,json,[8].argv[4],-smp
+v-constant-pointer-20261011/differential/commands.json,0,json,[8].argv[5],4
+v-constant-pointer-20261011/differential/commands.json,0,json,[8].argv[6],-m
+v-constant-pointer-20261011/differential/commands.json,0,json,[8].argv[7],1024
+v-constant-pointer-20261011/differential/commands.json,0,json,[8].argv[8],-kernel
+v-constant-pointer-20261011/differential/commands.json,0,json,[8].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-constant-pointer-20261011/differential/commands.json,0,json,[8].argv[10],-initrd
+v-constant-pointer-20261011/differential/commands.json,0,json,[8].argv[11],/workspaces/repository/.build/v-constant-pointer-20261011/differential/native-initramfs.gz
+v-constant-pointer-20261011/differential/commands.json,0,json,[8].argv[12],-append
+v-constant-pointer-20261011/differential/commands.json,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-constant-pointer-20261011/differential/commands.json,0,json,[8].argv[14],-nographic
+v-constant-pointer-20261011/differential/commands.json,0,json,[8].argv[15],-no-reboot
+v-constant-pointer-20261011/differential/commands.json,0,json,[8].returncode,0
+v-constant-pointer-20261011/differential/commands.json,0,json,[8].stopped_after_marker,true
+v-constant-pointer-20261011/differential/commands.json,0,json,[9].label,bpf-kvm
+v-constant-pointer-20261011/differential/commands.json,0,json,[9].argv.length,16
+v-constant-pointer-20261011/differential/commands.json,0,json,[9].argv[0],qemu-system-x86_64
+v-constant-pointer-20261011/differential/commands.json,0,json,[9].argv[1],-enable-kvm
+v-constant-pointer-20261011/differential/commands.json,0,json,[9].argv[2],-cpu
+v-constant-pointer-20261011/differential/commands.json,0,json,[9].argv[3],host
+v-constant-pointer-20261011/differential/commands.json,0,json,[9].argv[4],-smp
+v-constant-pointer-20261011/differential/commands.json,0,json,[9].argv[5],4
+v-constant-pointer-20261011/differential/commands.json,0,json,[9].argv[6],-m
+v-constant-pointer-20261011/differential/commands.json,0,json,[9].argv[7],1024
+v-constant-pointer-20261011/differential/commands.json,0,json,[9].argv[8],-kernel
+v-constant-pointer-20261011/differential/commands.json,0,json,[9].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-constant-pointer-20261011/differential/commands.json,0,json,[9].argv[10],-initrd
+v-constant-pointer-20261011/differential/commands.json,0,json,[9].argv[11],/workspaces/repository/.build/v-constant-pointer-20261011/differential/bpf-initramfs.gz
+v-constant-pointer-20261011/differential/commands.json,0,json,[9].argv[12],-append
+v-constant-pointer-20261011/differential/commands.json,0,json,[9].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-constant-pointer-20261011/differential/commands.json,0,json,[9].argv[14],-nographic
+v-constant-pointer-20261011/differential/commands.json,0,json,[9].argv[15],-no-reboot
+v-constant-pointer-20261011/differential/commands.json,0,json,[9].returncode,0
+v-constant-pointer-20261011/differential/commands.json,0,json,[9].stopped_after_marker,true
+v-constant-pointer-20261011/differential/stock-verifier.log,1455,observation,text,processed 322 insns (limit 1000000) max_states_per_insn 1 total_states 20 peak_states 20 mark_read 0
+v-constant-pointer-20261011/differential-final/bpf-kvm.log,13,observation,text,ADMITTED btf=13 functions=11 globals=7 instructions=273
+v-constant-pointer-20261011/differential-final/bpf-kvm.log,13,field,btf,13
+v-constant-pointer-20261011/differential-final/bpf-kvm.log,13,field,functions,11
+v-constant-pointer-20261011/differential-final/bpf-kvm.log,13,field,globals,7
+v-constant-pointer-20261011/differential-final/bpf-kvm.log,13,field,instructions,273
+v-constant-pointer-20261011/differential-final/commands.json,0,json,.length,10
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[0].label,native-source
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[0].argv.length,8
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[0].argv[0],clang-18
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[0].argv[1],-O2
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[0].argv[2],-g
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[0].argv[3],-emit-llvm
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[0].argv[4],-c
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[0].argv[5],/workspaces/repository/tools/componentizer/idioms/fixtures/constant_pointer_inputs.c
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[0].argv[6],-o
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[0].argv[7],/workspaces/repository/.build/v-constant-pointer-20261011/differential-final/native.bc
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[0].returncode,0
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[1].label,bpf-source
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[1].argv.length,4
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[1].argv[0],opt-18
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[1].argv[1],-passes=verify
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-constant-pointer-20261011/differential-final/bpf.bc
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[1].argv[3],-disable-output
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[1].returncode,0
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[2].label,bpf-argument-types
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[2].argv.length,7
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[2].argv[0],opt-18
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[2].argv[1],-load-pass-plugin
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[2].argv[2],/workspaces/repository/.build/wk-whole-kernel/20261011T020934Z/types.so
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[2].argv[3],"-passes=ebpfos-btf-call-types,verify"
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-constant-pointer-20261011/differential-final/bpf.bc
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[2].argv[5],-o
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-constant-pointer-20261011/differential-final/argument-types.bc
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[2].returncode,0
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[3].label,bpf-scalar-packets
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[3].argv.length,7
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[3].argv[0],opt-18
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[3].argv[1],-load-pass-plugin
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[3].argv[2],/workspaces/repository/.build/wk-whole-kernel/20261011T020934Z/arg-packets.so
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[3].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-constant-pointer-20261011/differential-final/argument-types.bc
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[3].argv[5],-o
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-constant-pointer-20261011/differential-final/packets.bc
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[3].returncode,0
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[4].label,bpf-export-linkage
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[4].argv.length,8
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[4].argv[0],opt-18
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[4].argv[2],-load-pass-plugin
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[4].argv[3],/workspaces/repository/.build/wk-whole-kernel/20261011T020934Z/subprograms.so
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[4].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-constant-pointer-20261011/differential-final/packets.bc
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[4].argv[6],-o
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-constant-pointer-20261011/differential-final/fixed.bc
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[4].returncode,0
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[5].label,bpf-object
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[5].argv.length,7
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[5].argv[0],llc-18
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[5].argv[1],-mtriple=bpf
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[5].argv[2],-mcpu=v3
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[5].argv[3],-filetype=obj
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/v-constant-pointer-20261011/differential-final/fixed.bc
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[5].argv[5],-o
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[5].argv[6],/workspaces/repository/.build/v-constant-pointer-20261011/differential-final/program.o
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[5].returncode,0
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[6].label,native-runner
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[6].argv.length,8
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[6].argv[0],clang-18
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[6].argv[1],-O2
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[6].argv[2],-static
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[6].argv[3],-DNATIVE_ORACLE
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[6].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-constant-pointer-20261011/differential-final/native.bc
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[6].argv[6],-o
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-constant-pointer-20261011/differential-final/native
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[6].returncode,0
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[7].label,bpf-runner
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[7].argv.length,14
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[7].argv[0],clang-18
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[7].argv[1],-O2
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[7].argv[2],-static
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[7].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[7].argv[4],-I
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[7].argv[5],/workspaces/repository/kernel/tools/lib
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[7].argv[6],-I
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[7].argv[7],/workspaces/repository/kernel/tools/include
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[7].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[7].argv[9],-lelf
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[7].argv[10],-lz
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[7].argv[11],-lzstd
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[7].argv[12],-o
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[7].argv[13],/workspaces/repository/.build/v-constant-pointer-20261011/differential-final/bpf
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[7].returncode,0
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[8].label,native-kvm
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[8].argv.length,16
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[8].argv[0],qemu-system-x86_64
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[8].argv[1],-enable-kvm
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[8].argv[2],-cpu
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[8].argv[3],host
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[8].argv[4],-smp
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[8].argv[5],4
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[8].argv[6],-m
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[8].argv[7],1024
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[8].argv[8],-kernel
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[8].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[8].argv[10],-initrd
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[8].argv[11],/workspaces/repository/.build/v-constant-pointer-20261011/differential-final/native-initramfs.gz
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[8].argv[12],-append
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[8].argv[14],-nographic
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[8].argv[15],-no-reboot
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[8].returncode,0
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[8].stopped_after_marker,true
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[9].label,bpf-kvm
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[9].argv.length,16
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[9].argv[0],qemu-system-x86_64
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[9].argv[1],-enable-kvm
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[9].argv[2],-cpu
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[9].argv[3],host
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[9].argv[4],-smp
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[9].argv[5],4
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[9].argv[6],-m
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[9].argv[7],1024
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[9].argv[8],-kernel
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[9].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[9].argv[10],-initrd
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[9].argv[11],/workspaces/repository/.build/v-constant-pointer-20261011/differential-final/bpf-initramfs.gz
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[9].argv[12],-append
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[9].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[9].argv[14],-nographic
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[9].argv[15],-no-reboot
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[9].returncode,0
+v-constant-pointer-20261011/differential-final/commands.json,0,json,[9].stopped_after_marker,true
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,entry,constant_first
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,paired_cases,8192
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,differences,0
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,writer_address_input_mask,null
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,scalar_input_limit,null
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,scalar_argument_masks.length,0
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,percpu_scalar_storage,false
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,observation_start,null
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,observation_selector,false
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,writer_view,null
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,pinned_guest_cpu,null
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,verifier_entry,__wk_btf_636f6e7374616e745f6669727374
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,distinct_results.length,7938
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,first_argument_range.length,2
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,first_argument_range[0],1
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,first_argument_range[1],64
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,vcpus,4
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,input_seed_stride,1009
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,scalar_global_words.length,0
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,linker_map,null
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,linker_map_sha256,null
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,native_source,/workspaces/repository/tools/componentizer/idioms/fixtures/constant_pointer_inputs.c
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,native_control_bitcode,null
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,bpf_unit,null
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-constant-pointer-20261011/control-final.bc
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-constant-pointer-20261011/differential-final/comparison.json,0,json,plugin_sha256,9a83140330cf68253d63a56b8612d8828c7305159e0c29f3d0612e111aed2db0
+v-constant-pointer-20261011/differential-final/stock-verifier.log,1455,observation,text,processed 322 insns (limit 1000000) max_states_per_insn 1 total_states 20 peak_states 20 mark_read 0
+v-constant-pointer-20261011/duplicate-extraction-command.json,0,json,argv.length,5
+v-constant-pointer-20261011/duplicate-extraction-command.json,0,json,argv[0],llvm-link-18
+v-constant-pointer-20261011/duplicate-extraction-command.json,0,json,argv[1],.build/v-constant-pointer-20261011/source/1191.bc
+v-constant-pointer-20261011/duplicate-extraction-command.json,0,json,argv[2],.build/v-constant-pointer-20261011/source/1199.bc
+v-constant-pointer-20261011/duplicate-extraction-command.json,0,json,argv[3],-o
+v-constant-pointer-20261011/duplicate-extraction-command.json,0,json,argv[4],.build/v-constant-pointer-20261011/duplicate-diagnostic.bc
+v-constant-pointer-20261011/duplicate-extraction-command.json,0,json,rc,1
+v-constant-pointer-20261011/duplicate-extraction-command.json,0,json,inputs..build/v-constant-pointer-20261011/source/1191.bc,1fdce9328cc38eb5fd6117c8272deebb050f1fb9414661d8f8093e57e3a21d6f
+v-constant-pointer-20261011/duplicate-extraction-command.json,0,json,inputs..build/v-constant-pointer-20261011/source/1199.bc,7b289a1ec14ae32b4f800f3a24552a0b262a71b461648b43e1c02c7710d5c493
+v-constant-pointer-20261011/duplicate-extraction.log,1,observation,text,error: Linking globals named 'uniproc_patched': symbol multiply defined!
+v-constant-pointer-20261011/executed-ir-comparison.json,0,json,prepared_IR_unchanged_excluding_module_ID,true
+v-constant-pointer-20261011/host/commands.json,0,json,.length,6
+v-constant-pointer-20261011/host/commands.json,0,json,[0].label,null-source
+v-constant-pointer-20261011/host/commands.json,0,json,[0].argv.length,9
+v-constant-pointer-20261011/host/commands.json,0,json,[0].argv[0],clang-18
+v-constant-pointer-20261011/host/commands.json,0,json,[0].argv[1],-O2
+v-constant-pointer-20261011/host/commands.json,0,json,[0].argv[2],-g
+v-constant-pointer-20261011/host/commands.json,0,json,[0].argv[3],-DNULL_ARGUMENT_CONTROL
+v-constant-pointer-20261011/host/commands.json,0,json,[0].argv[4],-emit-llvm
+v-constant-pointer-20261011/host/commands.json,0,json,[0].argv[5],-c
+v-constant-pointer-20261011/host/commands.json,0,json,[0].argv[6],/workspaces/repository/results/v-constant-pointer-20261011/host/null.c
+v-constant-pointer-20261011/host/commands.json,0,json,[0].argv[7],-o
+v-constant-pointer-20261011/host/commands.json,0,json,[0].argv[8],/workspaces/repository/results/v-constant-pointer-20261011/host/null.bc
+v-constant-pointer-20261011/host/commands.json,0,json,[0].rc,0
+v-constant-pointer-20261011/host/commands.json,0,json,[1].label,null-prepare
+v-constant-pointer-20261011/host/commands.json,0,json,[1].argv.length,6
+v-constant-pointer-20261011/host/commands.json,0,json,[1].argv[0],/workspaces/repository/.build/v-constant-pointer-20261011/units
+v-constant-pointer-20261011/host/commands.json,0,json,[1].argv[1],--prepare
+v-constant-pointer-20261011/host/commands.json,0,json,[1].argv[2],--input
+v-constant-pointer-20261011/host/commands.json,0,json,[1].argv[3],/workspaces/repository/results/v-constant-pointer-20261011/host/null.bc
+v-constant-pointer-20261011/host/commands.json,0,json,[1].argv[4],--out
+v-constant-pointer-20261011/host/commands.json,0,json,[1].argv[5],/workspaces/repository/results/v-constant-pointer-20261011/host/null-prepared
+v-constant-pointer-20261011/host/commands.json,0,json,[1].rc,0
+v-constant-pointer-20261011/host/commands.json,0,json,[2].label,null-verify
+v-constant-pointer-20261011/host/commands.json,0,json,[2].argv.length,4
+v-constant-pointer-20261011/host/commands.json,0,json,[2].argv[0],opt-18
+v-constant-pointer-20261011/host/commands.json,0,json,[2].argv[1],-passes=verify
+v-constant-pointer-20261011/host/commands.json,0,json,[2].argv[2],/workspaces/repository/results/v-constant-pointer-20261011/host/null-prepared/linked.bc
+v-constant-pointer-20261011/host/commands.json,0,json,[2].argv[3],-disable-output
+v-constant-pointer-20261011/host/commands.json,0,json,[2].rc,0
+v-constant-pointer-20261011/host/commands.json,0,json,[3].label,null-ir
+v-constant-pointer-20261011/host/commands.json,0,json,[3].argv.length,4
+v-constant-pointer-20261011/host/commands.json,0,json,[3].argv[0],llvm-dis-18
+v-constant-pointer-20261011/host/commands.json,0,json,[3].argv[1],/workspaces/repository/results/v-constant-pointer-20261011/host/null-prepared/linked.bc
+v-constant-pointer-20261011/host/commands.json,0,json,[3].argv[2],-o
+v-constant-pointer-20261011/host/commands.json,0,json,[3].argv[3],-
+v-constant-pointer-20261011/host/commands.json,0,json,[3].rc,0
+v-constant-pointer-20261011/host/commands.json,0,json,[4].label,repeat-prepare
+v-constant-pointer-20261011/host/commands.json,0,json,[4].argv.length,6
+v-constant-pointer-20261011/host/commands.json,0,json,[4].argv[0],/workspaces/repository/.build/v-constant-pointer-20261011/units
+v-constant-pointer-20261011/host/commands.json,0,json,[4].argv[1],--prepare
+v-constant-pointer-20261011/host/commands.json,0,json,[4].argv[2],--input
+v-constant-pointer-20261011/host/commands.json,0,json,[4].argv[3],/workspaces/repository/results/v-constant-pointer-20261011/host/null-prepared/linked.bc
+v-constant-pointer-20261011/host/commands.json,0,json,[4].argv[4],--out
+v-constant-pointer-20261011/host/commands.json,0,json,[4].argv[5],/workspaces/repository/results/v-constant-pointer-20261011/host/repeat-prepared
+v-constant-pointer-20261011/host/commands.json,0,json,[4].rc,0
+v-constant-pointer-20261011/host/commands.json,0,json,[5].label,repeat-ir
+v-constant-pointer-20261011/host/commands.json,0,json,[5].argv.length,4
+v-constant-pointer-20261011/host/commands.json,0,json,[5].argv[0],llvm-dis-18
+v-constant-pointer-20261011/host/commands.json,0,json,[5].argv[1],/workspaces/repository/results/v-constant-pointer-20261011/host/repeat-prepared/linked.bc
+v-constant-pointer-20261011/host/commands.json,0,json,[5].argv[2],-o
+v-constant-pointer-20261011/host/commands.json,0,json,[5].argv[3],-
+v-constant-pointer-20261011/host/commands.json,0,json,[5].rc,0
+v-constant-pointer-20261011/host/null-ir.log,451,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-constant-pointer-20261011/host/null-ir.log,465,observation,text,"!16 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-constant-pointer-20261011/host/null-ir.log,772,observation,text,"!323 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !317, file: !4, line: 142, baseType: !20, size: 64, offset: 320)"
+v-constant-pointer-20261011/host/null-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-constant-pointer-20261011/host/null-prepare.log,4,field,functions,0
+v-constant-pointer-20261011/host/repeat-ir.log,451,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-constant-pointer-20261011/host/repeat-ir.log,465,observation,text,"!16 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-constant-pointer-20261011/host/repeat-ir.log,772,observation,text,"!323 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !317, file: !4, line: 142, baseType: !20, size: 64, offset: 320)"
+v-constant-pointer-20261011/host/repeat-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-constant-pointer-20261011/host/repeat-prepare.log,4,field,functions,0
+v-constant-pointer-20261011/host-final/binding-ir.log,382,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-constant-pointer-20261011/host-final/binding-ir.log,395,observation,text,"!15 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-constant-pointer-20261011/host-final/binding-ir.log,702,observation,text,"!322 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !316, file: !3, line: 142, baseType: !19, size: 64, offset: 320)"
+v-constant-pointer-20261011/host-final/binding-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-constant-pointer-20261011/host-final/binding-prepare.log,4,field,functions,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,.length,57
+v-constant-pointer-20261011/host-final/commands.json,0,json,[0].label,null-source
+v-constant-pointer-20261011/host-final/commands.json,0,json,[0].argv.length,9
+v-constant-pointer-20261011/host-final/commands.json,0,json,[0].argv[0],clang-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[0].argv[1],-O2
+v-constant-pointer-20261011/host-final/commands.json,0,json,[0].argv[2],-g
+v-constant-pointer-20261011/host-final/commands.json,0,json,[0].argv[3],-DNULL_ARGUMENT_CONTROL
+v-constant-pointer-20261011/host-final/commands.json,0,json,[0].argv[4],-emit-llvm
+v-constant-pointer-20261011/host-final/commands.json,0,json,[0].argv[5],-c
+v-constant-pointer-20261011/host-final/commands.json,0,json,[0].argv[6],results/v-constant-pointer-20261011/host-final/null.c
+v-constant-pointer-20261011/host-final/commands.json,0,json,[0].argv[7],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[0].argv[8],results/v-constant-pointer-20261011/host-final/null.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[0].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[1].label,null-prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[1].argv.length,6
+v-constant-pointer-20261011/host-final/commands.json,0,json,[1].argv[0],/workspaces/repository/.build/v-constant-pointer-20261011/units
+v-constant-pointer-20261011/host-final/commands.json,0,json,[1].argv[1],--prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[1].argv[2],--input
+v-constant-pointer-20261011/host-final/commands.json,0,json,[1].argv[3],results/v-constant-pointer-20261011/host-final/null.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[1].argv[4],--out
+v-constant-pointer-20261011/host-final/commands.json,0,json,[1].argv[5],results/v-constant-pointer-20261011/host-final/null-prepared
+v-constant-pointer-20261011/host-final/commands.json,0,json,[1].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[2].label,null-verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[2].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[2].argv[0],opt-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[2].argv[1],-passes=verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[2].argv[2],results/v-constant-pointer-20261011/host-final/null-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[2].argv[3],-disable-output
+v-constant-pointer-20261011/host-final/commands.json,0,json,[2].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[3].label,null-ir
+v-constant-pointer-20261011/host-final/commands.json,0,json,[3].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[3].argv[0],llvm-dis-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[3].argv[1],results/v-constant-pointer-20261011/host-final/null-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[3].argv[2],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[3].argv[3],-
+v-constant-pointer-20261011/host-final/commands.json,0,json,[3].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[4].label,repeat-prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[4].argv.length,6
+v-constant-pointer-20261011/host-final/commands.json,0,json,[4].argv[0],/workspaces/repository/.build/v-constant-pointer-20261011/units
+v-constant-pointer-20261011/host-final/commands.json,0,json,[4].argv[1],--prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[4].argv[2],--input
+v-constant-pointer-20261011/host-final/commands.json,0,json,[4].argv[3],results/v-constant-pointer-20261011/host-final/null-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[4].argv[4],--out
+v-constant-pointer-20261011/host-final/commands.json,0,json,[4].argv[5],results/v-constant-pointer-20261011/host-final/repeat-prepared
+v-constant-pointer-20261011/host-final/commands.json,0,json,[4].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[5].label,repeat-ir
+v-constant-pointer-20261011/host-final/commands.json,0,json,[5].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[5].argv[0],llvm-dis-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[5].argv[1],results/v-constant-pointer-20261011/host-final/repeat-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[5].argv[2],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[5].argv[3],-
+v-constant-pointer-20261011/host-final/commands.json,0,json,[5].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[6].label,extract
+v-constant-pointer-20261011/host-final/commands.json,0,json,[6].argv.length,5
+v-constant-pointer-20261011/host-final/commands.json,0,json,[6].argv[0],/workspaces/repository/.build/v-constant-pointer-20261011/units
+v-constant-pointer-20261011/host-final/commands.json,0,json,[6].argv[1],--input
+v-constant-pointer-20261011/host-final/commands.json,0,json,[6].argv[2],results/v-constant-pointer-20261011/host-final/null-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[6].argv[3],--out
+v-constant-pointer-20261011/host-final/commands.json,0,json,[6].argv[4],results/v-constant-pointer-20261011/host-final/extracted
+v-constant-pointer-20261011/host-final/commands.json,0,json,[6].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[7].label,imported-ir
+v-constant-pointer-20261011/host-final/commands.json,0,json,[7].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[7].argv[0],llvm-dis-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[7].argv[1],results/v-constant-pointer-20261011/host-final/extracted/9.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[7].argv[2],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[7].argv[3],-
+v-constant-pointer-20261011/host-final/commands.json,0,json,[7].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[8].label,definition-ir
+v-constant-pointer-20261011/host-final/commands.json,0,json,[8].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[8].argv[0],llvm-dis-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[8].argv[1],results/v-constant-pointer-20261011/host-final/extracted/10.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[8].argv[2],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[8].argv[3],-
+v-constant-pointer-20261011/host-final/commands.json,0,json,[8].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[9].label,wrong-source-verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[9].argv.length,5
+v-constant-pointer-20261011/host-final/commands.json,0,json,[9].argv[0],opt-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[9].argv[1],-passes=verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[9].argv[2],results/v-constant-pointer-20261011/host-final/wrong-source.ll
+v-constant-pointer-20261011/host-final/commands.json,0,json,[9].argv[3],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[9].argv[4],results/v-constant-pointer-20261011/host-final/wrong-source.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[9].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[10].label,matching-link
+v-constant-pointer-20261011/host-final/commands.json,0,json,[10].argv.length,9
+v-constant-pointer-20261011/host-final/commands.json,0,json,[10].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261011T020934Z/linker
+v-constant-pointer-20261011/host-final/commands.json,0,json,[10].argv[1],--units
+v-constant-pointer-20261011/host-final/commands.json,0,json,[10].argv[2],/workspaces/repository/results/v-constant-pointer-20261011/host-final/matching-units.tsv
+v-constant-pointer-20261011/host-final/commands.json,0,json,[10].argv[3],--members
+v-constant-pointer-20261011/host-final/commands.json,0,json,[10].argv[4],/workspaces/repository/results/v-constant-pointer-20261011/host-final/members
+v-constant-pointer-20261011/host-final/commands.json,0,json,[10].argv[5],--out
+v-constant-pointer-20261011/host-final/commands.json,0,json,[10].argv[6],/workspaces/repository/results/v-constant-pointer-20261011/host-final/matching-linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[10].argv[7],--graph
+v-constant-pointer-20261011/host-final/commands.json,0,json,[10].argv[8],/workspaces/repository/results/v-constant-pointer-20261011/host-final/matching-graph.tsv
+v-constant-pointer-20261011/host-final/commands.json,0,json,[10].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[11].label,wrong-link
+v-constant-pointer-20261011/host-final/commands.json,0,json,[11].argv.length,9
+v-constant-pointer-20261011/host-final/commands.json,0,json,[11].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261011T020934Z/linker
+v-constant-pointer-20261011/host-final/commands.json,0,json,[11].argv[1],--units
+v-constant-pointer-20261011/host-final/commands.json,0,json,[11].argv[2],/workspaces/repository/results/v-constant-pointer-20261011/host-final/wrong-units.tsv
+v-constant-pointer-20261011/host-final/commands.json,0,json,[11].argv[3],--members
+v-constant-pointer-20261011/host-final/commands.json,0,json,[11].argv[4],/workspaces/repository/results/v-constant-pointer-20261011/host-final/members
+v-constant-pointer-20261011/host-final/commands.json,0,json,[11].argv[5],--out
+v-constant-pointer-20261011/host-final/commands.json,0,json,[11].argv[6],/workspaces/repository/results/v-constant-pointer-20261011/host-final/wrong-linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[11].argv[7],--graph
+v-constant-pointer-20261011/host-final/commands.json,0,json,[11].argv[8],/workspaces/repository/results/v-constant-pointer-20261011/host-final/wrong-graph.tsv
+v-constant-pointer-20261011/host-final/commands.json,0,json,[11].rc,1
+v-constant-pointer-20261011/host-final/commands.json,0,json,[12].label,unprepared-ir
+v-constant-pointer-20261011/host-final/commands.json,0,json,[12].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[12].argv[0],llvm-dis-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[12].argv[1],results/v-constant-pointer-20261011/host-final/null.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[12].argv[2],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[12].argv[3],-
+v-constant-pointer-20261011/host-final/commands.json,0,json,[12].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[13].label,binding-source-verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[13].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[13].argv[0],opt-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[13].argv[1],-passes=verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[13].argv[2],results/v-constant-pointer-20261011/host-final/binding.ll
+v-constant-pointer-20261011/host-final/commands.json,0,json,[13].argv[3],-disable-output
+v-constant-pointer-20261011/host-final/commands.json,0,json,[13].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[14].label,binding-prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[14].argv.length,6
+v-constant-pointer-20261011/host-final/commands.json,0,json,[14].argv[0],/workspaces/repository/.build/v-constant-pointer-20261011/units
+v-constant-pointer-20261011/host-final/commands.json,0,json,[14].argv[1],--prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[14].argv[2],--input
+v-constant-pointer-20261011/host-final/commands.json,0,json,[14].argv[3],results/v-constant-pointer-20261011/host-final/binding.ll
+v-constant-pointer-20261011/host-final/commands.json,0,json,[14].argv[4],--out
+v-constant-pointer-20261011/host-final/commands.json,0,json,[14].argv[5],results/v-constant-pointer-20261011/host-final/binding-prepared
+v-constant-pointer-20261011/host-final/commands.json,0,json,[14].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[15].label,binding-verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[15].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[15].argv[0],opt-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[15].argv[1],-passes=verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[15].argv[2],results/v-constant-pointer-20261011/host-final/binding-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[15].argv[3],-disable-output
+v-constant-pointer-20261011/host-final/commands.json,0,json,[15].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[16].label,binding-ir
+v-constant-pointer-20261011/host-final/commands.json,0,json,[16].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[16].argv[0],llvm-dis-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[16].argv[1],results/v-constant-pointer-20261011/host-final/binding-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[16].argv[2],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[16].argv[3],-
+v-constant-pointer-20261011/host-final/commands.json,0,json,[16].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[17].label,musttail-source-verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[17].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[17].argv[0],opt-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[17].argv[1],-passes=verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[17].argv[2],results/v-constant-pointer-20261011/host-final/musttail.ll
+v-constant-pointer-20261011/host-final/commands.json,0,json,[17].argv[3],-disable-output
+v-constant-pointer-20261011/host-final/commands.json,0,json,[17].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[18].label,musttail-prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[18].argv.length,6
+v-constant-pointer-20261011/host-final/commands.json,0,json,[18].argv[0],/workspaces/repository/.build/v-constant-pointer-20261011/units
+v-constant-pointer-20261011/host-final/commands.json,0,json,[18].argv[1],--prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[18].argv[2],--input
+v-constant-pointer-20261011/host-final/commands.json,0,json,[18].argv[3],results/v-constant-pointer-20261011/host-final/musttail.ll
+v-constant-pointer-20261011/host-final/commands.json,0,json,[18].argv[4],--out
+v-constant-pointer-20261011/host-final/commands.json,0,json,[18].argv[5],results/v-constant-pointer-20261011/host-final/musttail-prepared
+v-constant-pointer-20261011/host-final/commands.json,0,json,[18].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[19].label,musttail-verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[19].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[19].argv[0],opt-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[19].argv[1],-passes=verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[19].argv[2],results/v-constant-pointer-20261011/host-final/musttail-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[19].argv[3],-disable-output
+v-constant-pointer-20261011/host-final/commands.json,0,json,[19].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[20].label,musttail-ir
+v-constant-pointer-20261011/host-final/commands.json,0,json,[20].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[20].argv[0],llvm-dis-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[20].argv[1],results/v-constant-pointer-20261011/host-final/musttail-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[20].argv[2],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[20].argv[3],-
+v-constant-pointer-20261011/host-final/commands.json,0,json,[20].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[21].label,recursive-source-verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[21].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[21].argv[0],opt-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[21].argv[1],-passes=verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[21].argv[2],results/v-constant-pointer-20261011/host-final/recursive.ll
+v-constant-pointer-20261011/host-final/commands.json,0,json,[21].argv[3],-disable-output
+v-constant-pointer-20261011/host-final/commands.json,0,json,[21].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[22].label,recursive-prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[22].argv.length,6
+v-constant-pointer-20261011/host-final/commands.json,0,json,[22].argv[0],/workspaces/repository/.build/v-constant-pointer-20261011/units
+v-constant-pointer-20261011/host-final/commands.json,0,json,[22].argv[1],--prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[22].argv[2],--input
+v-constant-pointer-20261011/host-final/commands.json,0,json,[22].argv[3],results/v-constant-pointer-20261011/host-final/recursive.ll
+v-constant-pointer-20261011/host-final/commands.json,0,json,[22].argv[4],--out
+v-constant-pointer-20261011/host-final/commands.json,0,json,[22].argv[5],results/v-constant-pointer-20261011/host-final/recursive-prepared
+v-constant-pointer-20261011/host-final/commands.json,0,json,[22].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[23].label,recursive-verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[23].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[23].argv[0],opt-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[23].argv[1],-passes=verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[23].argv[2],results/v-constant-pointer-20261011/host-final/recursive-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[23].argv[3],-disable-output
+v-constant-pointer-20261011/host-final/commands.json,0,json,[23].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[24].label,recursive-ir
+v-constant-pointer-20261011/host-final/commands.json,0,json,[24].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[24].argv[0],llvm-dis-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[24].argv[1],results/v-constant-pointer-20261011/host-final/recursive-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[24].argv[2],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[24].argv[3],-
+v-constant-pointer-20261011/host-final/commands.json,0,json,[24].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[25].label,dynamic-source
+v-constant-pointer-20261011/host-final/commands.json,0,json,[25].argv.length,9
+v-constant-pointer-20261011/host-final/commands.json,0,json,[25].argv[0],clang-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[25].argv[1],-O2
+v-constant-pointer-20261011/host-final/commands.json,0,json,[25].argv[2],-g
+v-constant-pointer-20261011/host-final/commands.json,0,json,[25].argv[3],-DNULL_ARGUMENT_CONTROL
+v-constant-pointer-20261011/host-final/commands.json,0,json,[25].argv[4],-emit-llvm
+v-constant-pointer-20261011/host-final/commands.json,0,json,[25].argv[5],-c
+v-constant-pointer-20261011/host-final/commands.json,0,json,[25].argv[6],results/v-constant-pointer-20261011/host-final/dynamic.c
+v-constant-pointer-20261011/host-final/commands.json,0,json,[25].argv[7],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[25].argv[8],results/v-constant-pointer-20261011/host-final/dynamic.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[25].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[26].label,dynamic-prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[26].argv.length,6
+v-constant-pointer-20261011/host-final/commands.json,0,json,[26].argv[0],/workspaces/repository/.build/v-constant-pointer-20261011/units
+v-constant-pointer-20261011/host-final/commands.json,0,json,[26].argv[1],--prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[26].argv[2],--input
+v-constant-pointer-20261011/host-final/commands.json,0,json,[26].argv[3],results/v-constant-pointer-20261011/host-final/dynamic.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[26].argv[4],--out
+v-constant-pointer-20261011/host-final/commands.json,0,json,[26].argv[5],results/v-constant-pointer-20261011/host-final/dynamic-prepared
+v-constant-pointer-20261011/host-final/commands.json,0,json,[26].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[27].label,dynamic-verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[27].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[27].argv[0],opt-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[27].argv[1],-passes=verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[27].argv[2],results/v-constant-pointer-20261011/host-final/dynamic-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[27].argv[3],-disable-output
+v-constant-pointer-20261011/host-final/commands.json,0,json,[27].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[28].label,dynamic-ir
+v-constant-pointer-20261011/host-final/commands.json,0,json,[28].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[28].argv[0],llvm-dis-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[28].argv[1],results/v-constant-pointer-20261011/host-final/dynamic-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[28].argv[2],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[28].argv[3],-
+v-constant-pointer-20261011/host-final/commands.json,0,json,[28].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[29].label,missing-debug-source
+v-constant-pointer-20261011/host-final/commands.json,0,json,[29].argv.length,9
+v-constant-pointer-20261011/host-final/commands.json,0,json,[29].argv[0],clang-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[29].argv[1],-O2
+v-constant-pointer-20261011/host-final/commands.json,0,json,[29].argv[2],-g0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[29].argv[3],-DNULL_ARGUMENT_CONTROL
+v-constant-pointer-20261011/host-final/commands.json,0,json,[29].argv[4],-emit-llvm
+v-constant-pointer-20261011/host-final/commands.json,0,json,[29].argv[5],-c
+v-constant-pointer-20261011/host-final/commands.json,0,json,[29].argv[6],results/v-constant-pointer-20261011/host-final/missing-debug.c
+v-constant-pointer-20261011/host-final/commands.json,0,json,[29].argv[7],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[29].argv[8],results/v-constant-pointer-20261011/host-final/missing-debug.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[29].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[30].label,missing-debug-prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[30].argv.length,6
+v-constant-pointer-20261011/host-final/commands.json,0,json,[30].argv[0],/workspaces/repository/.build/v-constant-pointer-20261011/units
+v-constant-pointer-20261011/host-final/commands.json,0,json,[30].argv[1],--prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[30].argv[2],--input
+v-constant-pointer-20261011/host-final/commands.json,0,json,[30].argv[3],results/v-constant-pointer-20261011/host-final/missing-debug.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[30].argv[4],--out
+v-constant-pointer-20261011/host-final/commands.json,0,json,[30].argv[5],results/v-constant-pointer-20261011/host-final/missing-debug-prepared
+v-constant-pointer-20261011/host-final/commands.json,0,json,[30].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[31].label,missing-debug-verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[31].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[31].argv[0],opt-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[31].argv[1],-passes=verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[31].argv[2],results/v-constant-pointer-20261011/host-final/missing-debug-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[31].argv[3],-disable-output
+v-constant-pointer-20261011/host-final/commands.json,0,json,[31].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[32].label,missing-debug-ir
+v-constant-pointer-20261011/host-final/commands.json,0,json,[32].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[32].argv[0],llvm-dis-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[32].argv[1],results/v-constant-pointer-20261011/host-final/missing-debug-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[32].argv[2],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[32].argv[3],-
+v-constant-pointer-20261011/host-final/commands.json,0,json,[32].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[33].label,constant-immutable-source
+v-constant-pointer-20261011/host-final/commands.json,0,json,[33].argv.length,8
+v-constant-pointer-20261011/host-final/commands.json,0,json,[33].argv[0],clang-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[33].argv[1],-O2
+v-constant-pointer-20261011/host-final/commands.json,0,json,[33].argv[2],-g
+v-constant-pointer-20261011/host-final/commands.json,0,json,[33].argv[3],-emit-llvm
+v-constant-pointer-20261011/host-final/commands.json,0,json,[33].argv[4],-c
+v-constant-pointer-20261011/host-final/commands.json,0,json,[33].argv[5],results/v-constant-pointer-20261011/host-final/constant-immutable.c
+v-constant-pointer-20261011/host-final/commands.json,0,json,[33].argv[6],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[33].argv[7],results/v-constant-pointer-20261011/host-final/constant-immutable.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[33].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[34].label,constant-immutable-prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[34].argv.length,6
+v-constant-pointer-20261011/host-final/commands.json,0,json,[34].argv[0],/workspaces/repository/.build/v-constant-pointer-20261011/units
+v-constant-pointer-20261011/host-final/commands.json,0,json,[34].argv[1],--prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[34].argv[2],--input
+v-constant-pointer-20261011/host-final/commands.json,0,json,[34].argv[3],results/v-constant-pointer-20261011/host-final/constant-immutable.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[34].argv[4],--out
+v-constant-pointer-20261011/host-final/commands.json,0,json,[34].argv[5],results/v-constant-pointer-20261011/host-final/constant-immutable-prepared
+v-constant-pointer-20261011/host-final/commands.json,0,json,[34].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[35].label,constant-immutable-verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[35].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[35].argv[0],opt-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[35].argv[1],-passes=verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[35].argv[2],results/v-constant-pointer-20261011/host-final/constant-immutable-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[35].argv[3],-disable-output
+v-constant-pointer-20261011/host-final/commands.json,0,json,[35].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[36].label,constant-immutable-ir
+v-constant-pointer-20261011/host-final/commands.json,0,json,[36].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[36].argv[0],llvm-dis-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[36].argv[1],results/v-constant-pointer-20261011/host-final/constant-immutable-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[36].argv[2],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[36].argv[3],-
+v-constant-pointer-20261011/host-final/commands.json,0,json,[36].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[37].label,constant-repeat-prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[37].argv.length,6
+v-constant-pointer-20261011/host-final/commands.json,0,json,[37].argv[0],/workspaces/repository/.build/v-constant-pointer-20261011/units
+v-constant-pointer-20261011/host-final/commands.json,0,json,[37].argv[1],--prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[37].argv[2],--input
+v-constant-pointer-20261011/host-final/commands.json,0,json,[37].argv[3],results/v-constant-pointer-20261011/host-final/constant-immutable-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[37].argv[4],--out
+v-constant-pointer-20261011/host-final/commands.json,0,json,[37].argv[5],results/v-constant-pointer-20261011/host-final/constant-repeat-prepared
+v-constant-pointer-20261011/host-final/commands.json,0,json,[37].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[38].label,constant-repeat-ir
+v-constant-pointer-20261011/host-final/commands.json,0,json,[38].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[38].argv[0],llvm-dis-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[38].argv[1],results/v-constant-pointer-20261011/host-final/constant-repeat-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[38].argv[2],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[38].argv[3],-
+v-constant-pointer-20261011/host-final/commands.json,0,json,[38].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[39].label,constant-unprepared-ir
+v-constant-pointer-20261011/host-final/commands.json,0,json,[39].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[39].argv[0],llvm-dis-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[39].argv[1],results/v-constant-pointer-20261011/host-final/constant-immutable.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[39].argv[2],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[39].argv[3],-
+v-constant-pointer-20261011/host-final/commands.json,0,json,[39].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[40].label,constant-poison-verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[40].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[40].argv[0],opt-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[40].argv[1],-passes=verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[40].argv[2],results/v-constant-pointer-20261011/host-final/constant-poison.ll
+v-constant-pointer-20261011/host-final/commands.json,0,json,[40].argv[3],-disable-output
+v-constant-pointer-20261011/host-final/commands.json,0,json,[40].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[41].label,constant-poison-prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[41].argv.length,6
+v-constant-pointer-20261011/host-final/commands.json,0,json,[41].argv[0],/workspaces/repository/.build/v-constant-pointer-20261011/units
+v-constant-pointer-20261011/host-final/commands.json,0,json,[41].argv[1],--prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[41].argv[2],--input
+v-constant-pointer-20261011/host-final/commands.json,0,json,[41].argv[3],results/v-constant-pointer-20261011/host-final/constant-poison.ll
+v-constant-pointer-20261011/host-final/commands.json,0,json,[41].argv[4],--out
+v-constant-pointer-20261011/host-final/commands.json,0,json,[41].argv[5],results/v-constant-pointer-20261011/host-final/constant-poison-prepared
+v-constant-pointer-20261011/host-final/commands.json,0,json,[41].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[42].label,constant-poison-ir
+v-constant-pointer-20261011/host-final/commands.json,0,json,[42].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[42].argv[0],llvm-dis-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[42].argv[1],results/v-constant-pointer-20261011/host-final/constant-poison-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[42].argv[2],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[42].argv[3],-
+v-constant-pointer-20261011/host-final/commands.json,0,json,[42].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[43].label,constant-undef-verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[43].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[43].argv[0],opt-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[43].argv[1],-passes=verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[43].argv[2],results/v-constant-pointer-20261011/host-final/constant-undef.ll
+v-constant-pointer-20261011/host-final/commands.json,0,json,[43].argv[3],-disable-output
+v-constant-pointer-20261011/host-final/commands.json,0,json,[43].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[44].label,constant-undef-prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[44].argv.length,6
+v-constant-pointer-20261011/host-final/commands.json,0,json,[44].argv[0],/workspaces/repository/.build/v-constant-pointer-20261011/units
+v-constant-pointer-20261011/host-final/commands.json,0,json,[44].argv[1],--prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[44].argv[2],--input
+v-constant-pointer-20261011/host-final/commands.json,0,json,[44].argv[3],results/v-constant-pointer-20261011/host-final/constant-undef.ll
+v-constant-pointer-20261011/host-final/commands.json,0,json,[44].argv[4],--out
+v-constant-pointer-20261011/host-final/commands.json,0,json,[44].argv[5],results/v-constant-pointer-20261011/host-final/constant-undef-prepared
+v-constant-pointer-20261011/host-final/commands.json,0,json,[44].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[45].label,constant-undef-ir
+v-constant-pointer-20261011/host-final/commands.json,0,json,[45].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[45].argv[0],llvm-dis-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[45].argv[1],results/v-constant-pointer-20261011/host-final/constant-undef-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[45].argv[2],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[45].argv[3],-
+v-constant-pointer-20261011/host-final/commands.json,0,json,[45].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[46].label,constant-inttoptr-verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[46].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[46].argv[0],opt-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[46].argv[1],-passes=verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[46].argv[2],results/v-constant-pointer-20261011/host-final/constant-inttoptr.ll
+v-constant-pointer-20261011/host-final/commands.json,0,json,[46].argv[3],-disable-output
+v-constant-pointer-20261011/host-final/commands.json,0,json,[46].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[47].label,constant-inttoptr-prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[47].argv.length,6
+v-constant-pointer-20261011/host-final/commands.json,0,json,[47].argv[0],/workspaces/repository/.build/v-constant-pointer-20261011/units
+v-constant-pointer-20261011/host-final/commands.json,0,json,[47].argv[1],--prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[47].argv[2],--input
+v-constant-pointer-20261011/host-final/commands.json,0,json,[47].argv[3],results/v-constant-pointer-20261011/host-final/constant-inttoptr.ll
+v-constant-pointer-20261011/host-final/commands.json,0,json,[47].argv[4],--out
+v-constant-pointer-20261011/host-final/commands.json,0,json,[47].argv[5],results/v-constant-pointer-20261011/host-final/constant-inttoptr-prepared
+v-constant-pointer-20261011/host-final/commands.json,0,json,[47].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[48].label,constant-inttoptr-ir
+v-constant-pointer-20261011/host-final/commands.json,0,json,[48].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[48].argv[0],llvm-dis-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[48].argv[1],results/v-constant-pointer-20261011/host-final/constant-inttoptr-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[48].argv[2],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[48].argv[3],-
+v-constant-pointer-20261011/host-final/commands.json,0,json,[48].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[49].label,constant-mutable-source
+v-constant-pointer-20261011/host-final/commands.json,0,json,[49].argv.length,8
+v-constant-pointer-20261011/host-final/commands.json,0,json,[49].argv[0],clang-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[49].argv[1],-O2
+v-constant-pointer-20261011/host-final/commands.json,0,json,[49].argv[2],-g
+v-constant-pointer-20261011/host-final/commands.json,0,json,[49].argv[3],-emit-llvm
+v-constant-pointer-20261011/host-final/commands.json,0,json,[49].argv[4],-c
+v-constant-pointer-20261011/host-final/commands.json,0,json,[49].argv[5],results/v-constant-pointer-20261011/host-final/constant-mutable.c
+v-constant-pointer-20261011/host-final/commands.json,0,json,[49].argv[6],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[49].argv[7],results/v-constant-pointer-20261011/host-final/constant-mutable.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[49].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[50].label,constant-mutable-prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[50].argv.length,6
+v-constant-pointer-20261011/host-final/commands.json,0,json,[50].argv[0],/workspaces/repository/.build/v-constant-pointer-20261011/units
+v-constant-pointer-20261011/host-final/commands.json,0,json,[50].argv[1],--prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[50].argv[2],--input
+v-constant-pointer-20261011/host-final/commands.json,0,json,[50].argv[3],results/v-constant-pointer-20261011/host-final/constant-mutable.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[50].argv[4],--out
+v-constant-pointer-20261011/host-final/commands.json,0,json,[50].argv[5],results/v-constant-pointer-20261011/host-final/constant-mutable-prepared
+v-constant-pointer-20261011/host-final/commands.json,0,json,[50].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[51].label,constant-mutable-verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[51].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[51].argv[0],opt-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[51].argv[1],-passes=verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[51].argv[2],results/v-constant-pointer-20261011/host-final/constant-mutable-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[51].argv[3],-disable-output
+v-constant-pointer-20261011/host-final/commands.json,0,json,[51].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[52].label,constant-mutable-ir
+v-constant-pointer-20261011/host-final/commands.json,0,json,[52].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[52].argv[0],llvm-dis-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[52].argv[1],results/v-constant-pointer-20261011/host-final/constant-mutable-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[52].argv[2],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[52].argv[3],-
+v-constant-pointer-20261011/host-final/commands.json,0,json,[52].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[53].label,constant-external-source
+v-constant-pointer-20261011/host-final/commands.json,0,json,[53].argv.length,8
+v-constant-pointer-20261011/host-final/commands.json,0,json,[53].argv[0],clang-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[53].argv[1],-O2
+v-constant-pointer-20261011/host-final/commands.json,0,json,[53].argv[2],-g
+v-constant-pointer-20261011/host-final/commands.json,0,json,[53].argv[3],-emit-llvm
+v-constant-pointer-20261011/host-final/commands.json,0,json,[53].argv[4],-c
+v-constant-pointer-20261011/host-final/commands.json,0,json,[53].argv[5],results/v-constant-pointer-20261011/host-final/constant-external.c
+v-constant-pointer-20261011/host-final/commands.json,0,json,[53].argv[6],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[53].argv[7],results/v-constant-pointer-20261011/host-final/constant-external.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[53].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[54].label,constant-external-prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[54].argv.length,6
+v-constant-pointer-20261011/host-final/commands.json,0,json,[54].argv[0],/workspaces/repository/.build/v-constant-pointer-20261011/units
+v-constant-pointer-20261011/host-final/commands.json,0,json,[54].argv[1],--prepare
+v-constant-pointer-20261011/host-final/commands.json,0,json,[54].argv[2],--input
+v-constant-pointer-20261011/host-final/commands.json,0,json,[54].argv[3],results/v-constant-pointer-20261011/host-final/constant-external.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[54].argv[4],--out
+v-constant-pointer-20261011/host-final/commands.json,0,json,[54].argv[5],results/v-constant-pointer-20261011/host-final/constant-external-prepared
+v-constant-pointer-20261011/host-final/commands.json,0,json,[54].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[55].label,constant-external-verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[55].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[55].argv[0],opt-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[55].argv[1],-passes=verify
+v-constant-pointer-20261011/host-final/commands.json,0,json,[55].argv[2],results/v-constant-pointer-20261011/host-final/constant-external-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[55].argv[3],-disable-output
+v-constant-pointer-20261011/host-final/commands.json,0,json,[55].rc,0
+v-constant-pointer-20261011/host-final/commands.json,0,json,[56].label,constant-external-ir
+v-constant-pointer-20261011/host-final/commands.json,0,json,[56].argv.length,4
+v-constant-pointer-20261011/host-final/commands.json,0,json,[56].argv[0],llvm-dis-18
+v-constant-pointer-20261011/host-final/commands.json,0,json,[56].argv[1],results/v-constant-pointer-20261011/host-final/constant-external-prepared/linked.bc
+v-constant-pointer-20261011/host-final/commands.json,0,json,[56].argv[2],-o
+v-constant-pointer-20261011/host-final/commands.json,0,json,[56].argv[3],-
+v-constant-pointer-20261011/host-final/commands.json,0,json,[56].rc,0
+v-constant-pointer-20261011/host-final/constant-external-ir.log,236,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-constant-pointer-20261011/host-final/constant-external-ir.log,251,observation,text,"!17 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-constant-pointer-20261011/host-final/constant-external-ir.log,368,observation,text,"!134 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !128, file: !3, line: 24, baseType: !6, size: 64, offset: 320)"
+v-constant-pointer-20261011/host-final/constant-external-ir.log,388,observation,text,"!154 = !DILocalVariable(name: ""result"", scope: !146, file: !3, line: 44, type: !6)"
+v-constant-pointer-20261011/host-final/constant-external-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-constant-pointer-20261011/host-final/constant-external-prepare.log,4,field,functions,0
+v-constant-pointer-20261011/host-final/constant-immutable-ir.log,472,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-constant-pointer-20261011/host-final/constant-immutable-ir.log,495,observation,text,"!25 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-constant-pointer-20261011/host-final/constant-immutable-ir.log,611,observation,text,"!141 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !135, file: !3, line: 24, baseType: !6, size: 64, offset: 320)"
+v-constant-pointer-20261011/host-final/constant-immutable-ir.log,631,observation,text,"!161 = !DILocalVariable(name: ""result"", scope: !153, file: !3, line: 44, type: !6)"
+v-constant-pointer-20261011/host-final/constant-immutable-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-constant-pointer-20261011/host-final/constant-immutable-prepare.log,4,field,functions,0
+v-constant-pointer-20261011/host-final/constant-inttoptr-ir.log,413,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-constant-pointer-20261011/host-final/constant-inttoptr-ir.log,436,observation,text,"!25 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-constant-pointer-20261011/host-final/constant-inttoptr-ir.log,552,observation,text,"!141 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !135, file: !3, line: 24, baseType: !6, size: 64, offset: 320)"
+v-constant-pointer-20261011/host-final/constant-inttoptr-ir.log,572,observation,text,"!161 = !DILocalVariable(name: ""result"", scope: !153, file: !3, line: 44, type: !6)"
+v-constant-pointer-20261011/host-final/constant-inttoptr-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-constant-pointer-20261011/host-final/constant-inttoptr-prepare.log,4,field,functions,0
+v-constant-pointer-20261011/host-final/constant-mutable-ir.log,236,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-constant-pointer-20261011/host-final/constant-mutable-ir.log,258,observation,text,"!24 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-constant-pointer-20261011/host-final/constant-mutable-ir.log,375,observation,text,"!141 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !135, file: !3, line: 24, baseType: !6, size: 64, offset: 320)"
+v-constant-pointer-20261011/host-final/constant-mutable-ir.log,395,observation,text,"!161 = !DILocalVariable(name: ""result"", scope: !153, file: !3, line: 44, type: !6)"
+v-constant-pointer-20261011/host-final/constant-mutable-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-constant-pointer-20261011/host-final/constant-mutable-prepare.log,4,field,functions,0
+v-constant-pointer-20261011/host-final/constant-poison-ir.log,413,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-constant-pointer-20261011/host-final/constant-poison-ir.log,436,observation,text,"!25 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-constant-pointer-20261011/host-final/constant-poison-ir.log,552,observation,text,"!141 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !135, file: !3, line: 24, baseType: !6, size: 64, offset: 320)"
+v-constant-pointer-20261011/host-final/constant-poison-ir.log,572,observation,text,"!161 = !DILocalVariable(name: ""result"", scope: !153, file: !3, line: 44, type: !6)"
+v-constant-pointer-20261011/host-final/constant-poison-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-constant-pointer-20261011/host-final/constant-poison-prepare.log,4,field,functions,0
+v-constant-pointer-20261011/host-final/constant-repeat-ir.log,472,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-constant-pointer-20261011/host-final/constant-repeat-ir.log,495,observation,text,"!25 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-constant-pointer-20261011/host-final/constant-repeat-ir.log,611,observation,text,"!141 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !135, file: !3, line: 24, baseType: !6, size: 64, offset: 320)"
+v-constant-pointer-20261011/host-final/constant-repeat-ir.log,631,observation,text,"!161 = !DILocalVariable(name: ""result"", scope: !153, file: !3, line: 44, type: !6)"
+v-constant-pointer-20261011/host-final/constant-repeat-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-constant-pointer-20261011/host-final/constant-repeat-prepare.log,4,field,functions,0
+v-constant-pointer-20261011/host-final/constant-undef-ir.log,413,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-constant-pointer-20261011/host-final/constant-undef-ir.log,436,observation,text,"!25 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-constant-pointer-20261011/host-final/constant-undef-ir.log,552,observation,text,"!141 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !135, file: !3, line: 24, baseType: !6, size: 64, offset: 320)"
+v-constant-pointer-20261011/host-final/constant-undef-ir.log,572,observation,text,"!161 = !DILocalVariable(name: ""result"", scope: !153, file: !3, line: 44, type: !6)"
+v-constant-pointer-20261011/host-final/constant-undef-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-constant-pointer-20261011/host-final/constant-undef-prepare.log,4,field,functions,0
+v-constant-pointer-20261011/host-final/constant-unprepared-ir.log,236,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+v-constant-pointer-20261011/host-final/constant-unprepared-ir.log,260,observation,text,"!26 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-constant-pointer-20261011/host-final/constant-unprepared-ir.log,376,observation,text,"!142 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !136, file: !3, line: 24, baseType: !9, size: 64, offset: 320)"
+v-constant-pointer-20261011/host-final/constant-unprepared-ir.log,396,observation,text,"!162 = !DILocalVariable(name: ""result"", scope: !154, file: !3, line: 44, type: !9)"
+v-constant-pointer-20261011/host-final/definition-ir.log,91,observation,text,"!7 = distinct !DICompileUnit(language: DW_LANG_C11, file: !8, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-constant-pointer-20261011/host-final/dynamic-ir.log,382,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-constant-pointer-20261011/host-final/dynamic-ir.log,395,observation,text,"!15 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-constant-pointer-20261011/host-final/dynamic-ir.log,702,observation,text,"!322 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !316, file: !3, line: 142, baseType: !19, size: 64, offset: 320)"
+v-constant-pointer-20261011/host-final/dynamic-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-constant-pointer-20261011/host-final/dynamic-prepare.log,4,field,functions,0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,rows,11
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,columns.length,5
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,columns[0],id
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,columns[1],function
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,columns[2],callees
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,columns[3],indirect
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,columns[4],assembly
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,malformed_rows,0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,header_recognized,true
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,preface.length,0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,schema_known,true
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,schema_source,named header
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,outcomes.length,0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows.length,11
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[0].length,5
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[0][0],0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[0][1],six_forwarded_unused
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[0][2],six_with_unused
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[0][3],0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[0][4],0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[1].length,5
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[1][0],1
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[1][1],six_with_unused
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[1][2],
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[1][3],0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[1][4],0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[2].length,5
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[2][0],2
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[2][1],six_with_reads
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[2][2],
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[2][3],0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[2][4],0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[3].length,5
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[3][0],3
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[3][1],six_with_chain
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[3][2],
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[3][3],0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[3][4],0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[4].length,5
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[4][0],4
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[4][1],address_words
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[4][2],
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[4][3],0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[4][4],0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[5].length,5
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[5][0],5
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[5][1],five_addresses
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[5][2],address_words
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[5][3],0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[5][4],0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[6].length,5
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[6][0],6
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[6][1],six_pointer_offsets
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[6][2],
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[6][3],0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[6][4],0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[7].length,5
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[7][0],7
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[7][1],nine
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[7][2],
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[7][3],0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[7][4],0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[8].length,5
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[8][0],8
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[8][1],eight_optional_outputs
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[8][2],
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[8][3],0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[8][4],0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[9].length,5
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[9][0],9
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[9][1],__v_scalar_driver
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[9][2],__ebpfos_null_args_eight_optional_outputs_4
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[9][3],0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[9][4],0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[10].length,5
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[10][0],10
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[10][1],__ebpfos_null_args_eight_optional_outputs_4
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[10][2],
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[10][3],0
+v-constant-pointer-20261011/host-final/extracted/functions-0.tsv,0,json,small_rows[10][4],0
+v-constant-pointer-20261011/host-final/imported-ir.log,55,observation,text,"!7 = distinct !DICompileUnit(language: DW_LANG_C11, file: !8, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-constant-pointer-20261011/host-final/imported-ir.log,70,observation,text,"!22 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !14, file: !8, line: 142, baseType: !18, size: 64, offset: 320)"
+v-constant-pointer-20261011/host-final/matching-graph.tsv,0,json,rows,1
+v-constant-pointer-20261011/host-final/matching-graph.tsv,0,json,columns.length,3
+v-constant-pointer-20261011/host-final/matching-graph.tsv,0,json,columns[0],caller
+v-constant-pointer-20261011/host-final/matching-graph.tsv,0,json,columns[1],callee
+v-constant-pointer-20261011/host-final/matching-graph.tsv,0,json,columns[2],kind
+v-constant-pointer-20261011/host-final/matching-graph.tsv,0,json,malformed_rows,0
+v-constant-pointer-20261011/host-final/matching-graph.tsv,0,json,header_recognized,true
+v-constant-pointer-20261011/host-final/matching-graph.tsv,0,json,preface.length,0
+v-constant-pointer-20261011/host-final/matching-graph.tsv,0,json,schema_known,true
+v-constant-pointer-20261011/host-final/matching-graph.tsv,0,json,schema_source,named header
+v-constant-pointer-20261011/host-final/matching-graph.tsv,0,json,counts.kind.compiled_direct,1
+v-constant-pointer-20261011/host-final/matching-graph.tsv,0,json,outcomes.length,0
+v-constant-pointer-20261011/host-final/matching-graph.tsv,0,json,small_rows.length,1
+v-constant-pointer-20261011/host-final/matching-graph.tsv,0,json,small_rows[0].length,3
+v-constant-pointer-20261011/host-final/matching-graph.tsv,0,json,small_rows[0][0],__v_scalar_driver
+v-constant-pointer-20261011/host-final/matching-graph.tsv,0,json,small_rows[0][1],__ebpfos_null_args_eight_optional_outputs_4
+v-constant-pointer-20261011/host-final/matching-graph.tsv,0,json,small_rows[0][2],compiled_direct
+v-constant-pointer-20261011/host-final/matching-units.tsv,0,json,rows,2
+v-constant-pointer-20261011/host-final/matching-units.tsv,0,json,columns.length,2
+v-constant-pointer-20261011/host-final/matching-units.tsv,0,json,columns[0],function
+v-constant-pointer-20261011/host-final/matching-units.tsv,0,json,columns[1],unit
+v-constant-pointer-20261011/host-final/matching-units.tsv,0,json,malformed_rows,0
+v-constant-pointer-20261011/host-final/matching-units.tsv,0,json,header_recognized,true
+v-constant-pointer-20261011/host-final/matching-units.tsv,0,json,preface.length,0
+v-constant-pointer-20261011/host-final/matching-units.tsv,0,json,schema_known,true
+v-constant-pointer-20261011/host-final/matching-units.tsv,0,json,schema_source,named header
+v-constant-pointer-20261011/host-final/matching-units.tsv,0,json,outcomes.length,0
+v-constant-pointer-20261011/host-final/matching-units.tsv,0,json,small_rows.length,2
+v-constant-pointer-20261011/host-final/matching-units.tsv,0,json,small_rows[0].length,2
+v-constant-pointer-20261011/host-final/matching-units.tsv,0,json,small_rows[0][0],__v_scalar_driver
+v-constant-pointer-20261011/host-final/matching-units.tsv,0,json,small_rows[0][1],/workspaces/repository/results/v-constant-pointer-20261011/host-final/extracted/9.bc
+v-constant-pointer-20261011/host-final/matching-units.tsv,0,json,small_rows[1].length,2
+v-constant-pointer-20261011/host-final/matching-units.tsv,0,json,small_rows[1][0],__ebpfos_null_args_eight_optional_outputs_4
+v-constant-pointer-20261011/host-final/matching-units.tsv,0,json,small_rows[1][1],/workspaces/repository/results/v-constant-pointer-20261011/host-final/extracted/10.bc
+v-constant-pointer-20261011/host-final/missing-debug-ir.log,312,observation,text,"!4 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-constant-pointer-20261011/host-final/missing-debug-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-constant-pointer-20261011/host-final/missing-debug-prepare.log,4,field,functions,0
+v-constant-pointer-20261011/host-final/musttail-ir.log,370,observation,text,ret i64 %result
+v-constant-pointer-20261011/host-final/musttail-ir.log,456,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-constant-pointer-20261011/host-final/musttail-ir.log,469,observation,text,"!15 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-constant-pointer-20261011/host-final/musttail-ir.log,776,observation,text,"!322 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !316, file: !3, line: 142, baseType: !19, size: 64, offset: 320)"
+v-constant-pointer-20261011/host-final/musttail-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-constant-pointer-20261011/host-final/musttail-prepare.log,4,field,functions,0
+v-constant-pointer-20261011/host-final/null-ir.log,451,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-constant-pointer-20261011/host-final/null-ir.log,464,observation,text,"!15 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-constant-pointer-20261011/host-final/null-ir.log,771,observation,text,"!322 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !316, file: !3, line: 142, baseType: !19, size: 64, offset: 320)"
+v-constant-pointer-20261011/host-final/null-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-constant-pointer-20261011/host-final/null-prepare.log,4,field,functions,0
+v-constant-pointer-20261011/host-final/recursive-ir.log,453,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-constant-pointer-20261011/host-final/recursive-ir.log,466,observation,text,"!15 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-constant-pointer-20261011/host-final/recursive-ir.log,773,observation,text,"!322 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !316, file: !3, line: 142, baseType: !19, size: 64, offset: 320)"
+v-constant-pointer-20261011/host-final/recursive-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-constant-pointer-20261011/host-final/recursive-prepare.log,4,field,functions,0
+v-constant-pointer-20261011/host-final/repeat-ir.log,451,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-constant-pointer-20261011/host-final/repeat-ir.log,464,observation,text,"!15 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-constant-pointer-20261011/host-final/repeat-ir.log,771,observation,text,"!322 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !316, file: !3, line: 142, baseType: !19, size: 64, offset: 320)"
+v-constant-pointer-20261011/host-final/repeat-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-constant-pointer-20261011/host-final/repeat-prepare.log,4,field,functions,0
+v-constant-pointer-20261011/host-final/summary.json,0,json,cases.null.specialized,true
+v-constant-pointer-20261011/host-final/summary.json,0,json,cases.dynamic.specialized,false
+v-constant-pointer-20261011/host-final/summary.json,0,json,cases.missing-debug.specialized,false
+v-constant-pointer-20261011/host-final/summary.json,0,json,constant_cases.immutable.bound_bodies,4
+v-constant-pointer-20261011/host-final/summary.json,0,json,constant_cases.poison.bound_bodies,3
+v-constant-pointer-20261011/host-final/summary.json,0,json,constant_cases.poison.invalid_address_not_bound,true
+v-constant-pointer-20261011/host-final/summary.json,0,json,constant_cases.undef.bound_bodies,3
+v-constant-pointer-20261011/host-final/summary.json,0,json,constant_cases.undef.invalid_address_not_bound,true
+v-constant-pointer-20261011/host-final/summary.json,0,json,constant_cases.inttoptr.bound_bodies,3
+v-constant-pointer-20261011/host-final/summary.json,0,json,constant_cases.inttoptr.invalid_address_not_bound,true
+v-constant-pointer-20261011/host-final/summary.json,0,json,constant_cases.mutable.bound_bodies,0
+v-constant-pointer-20261011/host-final/summary.json,0,json,constant_cases.external.bound_bodies,0
+v-constant-pointer-20261011/host-final/summary.json,0,json,distinct_global_and_interior_addresses_preserved,true
+v-constant-pointer-20261011/host-final/summary.json,0,json,idempotent,true
+v-constant-pointer-20261011/host-final/summary.json,0,json,original_interface_preserved,true
+v-constant-pointer-20261011/host-final/summary.json,0,json,source_parameter_indices_and_types_preserved,true
+v-constant-pointer-20261011/host-final/summary.json,0,json,extracted_contract_retained,true
+v-constant-pointer-20261011/host-final/summary.json,0,json,linker_refuses_remaining_source_type_mismatch,true
+v-constant-pointer-20261011/host-final/summary.json,0,json,dynamic_binding_and_musttail_preserved,true
+v-constant-pointer-20261011/host-final/summary.json,0,json,recursive_specialization_reused,true
+v-constant-pointer-20261011/host-final/summary.json,0,json,stock_admission_claim,false
+v-constant-pointer-20261011/host-final/unprepared-ir.log,382,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+v-constant-pointer-20261011/host-final/unprepared-ir.log,402,observation,text,"!22 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-constant-pointer-20261011/host-final/unprepared-ir.log,700,observation,text,"!320 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !314, file: !3, line: 142, baseType: !5, size: 64, offset: 320)"
+v-constant-pointer-20261011/host-final/wrong-link.log,1,observation,text,component unit source type mismatch: __ebpfos_null_args_eight_optional_outputs_4
+v-constant-pointer-20261011/host-final/wrong-units.tsv,0,json,rows,2
+v-constant-pointer-20261011/host-final/wrong-units.tsv,0,json,columns.length,2
+v-constant-pointer-20261011/host-final/wrong-units.tsv,0,json,columns[0],function
+v-constant-pointer-20261011/host-final/wrong-units.tsv,0,json,columns[1],unit
+v-constant-pointer-20261011/host-final/wrong-units.tsv,0,json,malformed_rows,0
+v-constant-pointer-20261011/host-final/wrong-units.tsv,0,json,header_recognized,true
+v-constant-pointer-20261011/host-final/wrong-units.tsv,0,json,preface.length,0
+v-constant-pointer-20261011/host-final/wrong-units.tsv,0,json,schema_known,true
+v-constant-pointer-20261011/host-final/wrong-units.tsv,0,json,schema_source,named header
+v-constant-pointer-20261011/host-final/wrong-units.tsv,0,json,outcomes.length,0
+v-constant-pointer-20261011/host-final/wrong-units.tsv,0,json,small_rows.length,2
+v-constant-pointer-20261011/host-final/wrong-units.tsv,0,json,small_rows[0].length,2
+v-constant-pointer-20261011/host-final/wrong-units.tsv,0,json,small_rows[0][0],__v_scalar_driver
+v-constant-pointer-20261011/host-final/wrong-units.tsv,0,json,small_rows[0][1],/workspaces/repository/results/v-constant-pointer-20261011/host-final/extracted/9.bc
+v-constant-pointer-20261011/host-final/wrong-units.tsv,0,json,small_rows[1].length,2
+v-constant-pointer-20261011/host-final/wrong-units.tsv,0,json,small_rows[1][0],__ebpfos_null_args_eight_optional_outputs_4
+v-constant-pointer-20261011/host-final/wrong-units.tsv,0,json,small_rows[1][1],/workspaces/repository/results/v-constant-pointer-20261011/host-final/wrong-source.bc
+v-constant-pointer-20261011/host-final-checks.log,1,observation,text,"{""cases"": {""null"": {""specialized"": true}, ""dynamic"": {""specialized"": false}, ""missing-debug"": {""specialized"": false}}, ""constant_cases"": {""immutable"": {""bound_bodies"": 4}, ""poison"": {""bound_bodies"": 3, ""invalid_address_not_bound"": true}, ""undef"": {""bound_bodies"": 3, ""invalid_address_not_bound"": true}, ""inttoptr"": {""bound_bodies"": 3, ""invalid_address_not_bound"": true}, ""mutable"": {""bound_bodies"": 0}, ""external"": {""bound_bodies"": 0}}, ""distinct_global_and_interior_addresses_preserved"": true, ""idempotent"": true, ""original_interface_preserved"": true, ""source_parameter_indices_and_types_preserved"": true, ""extracted_contract_retained"": true, ""linker_refuses_remaining_source_type_mismatch"": true, ""dynamic_binding_and_musttail_preserved"": true, ""recursive_specialization_reused"": true, ""stock_admission_claim"": false}"
+v-constant-pointer-20261011/host-final-checks.log,1,json_log_field,distinct_global_and_interior_addresses_preserved,true
+v-constant-pointer-20261011/host-final-checks.log,1,json_log_field,idempotent,true
+v-constant-pointer-20261011/host-final-checks.log,1,json_log_field,original_interface_preserved,true
+v-constant-pointer-20261011/host-final-checks.log,1,json_log_field,source_parameter_indices_and_types_preserved,true
+v-constant-pointer-20261011/host-final-checks.log,1,json_log_field,extracted_contract_retained,true
+v-constant-pointer-20261011/host-final-checks.log,1,json_log_field,linker_refuses_remaining_source_type_mismatch,true
+v-constant-pointer-20261011/host-final-checks.log,1,json_log_field,dynamic_binding_and_musttail_preserved,true
+v-constant-pointer-20261011/host-final-checks.log,1,json_log_field,recursive_specialization_reused,true
+v-constant-pointer-20261011/host-final-checks.log,1,json_log_field,stock_admission_claim,false
+v-constant-pointer-20261011/host-final-command.json,0,json,argv.length,8
+v-constant-pointer-20261011/host-final-command.json,0,json,argv[0],python3
+v-constant-pointer-20261011/host-final-command.json,0,json,argv[1],tools/componentizer/idioms/test_constant_pointer_arguments.py
+v-constant-pointer-20261011/host-final-command.json,0,json,argv[2],--units
+v-constant-pointer-20261011/host-final-command.json,0,json,argv[3],.build/v-constant-pointer-20261011/units
+v-constant-pointer-20261011/host-final-command.json,0,json,argv[4],--linker
+v-constant-pointer-20261011/host-final-command.json,0,json,argv[5],.build/wk-whole-kernel/20261011T020934Z/linker
+v-constant-pointer-20261011/host-final-command.json,0,json,argv[6],--out
+v-constant-pointer-20261011/host-final-command.json,0,json,argv[7],results/v-constant-pointer-20261011/host-final
+v-constant-pointer-20261011/host-final-command.json,0,json,rc,0
+v-constant-pointer-20261011/product-bind-command.json,0,json,argv.length,16
+v-constant-pointer-20261011/product-bind-command.json,0,json,argv[0],clang++-18
+v-constant-pointer-20261011/product-bind-command.json,0,json,argv[1],-O2
+v-constant-pointer-20261011/product-bind-command.json,0,json,argv[2],-I/usr/lib/llvm-18/include
+v-constant-pointer-20261011/product-bind-command.json,0,json,argv[3],-std=c++17
+v-constant-pointer-20261011/product-bind-command.json,0,json,argv[4],-fno-exceptions
+v-constant-pointer-20261011/product-bind-command.json,0,json,argv[5],-funwind-tables
+v-constant-pointer-20261011/product-bind-command.json,0,json,argv[6],-D_GNU_SOURCE
+v-constant-pointer-20261011/product-bind-command.json,0,json,argv[7],-D__STDC_CONSTANT_MACROS
+v-constant-pointer-20261011/product-bind-command.json,0,json,argv[8],-D__STDC_FORMAT_MACROS
+v-constant-pointer-20261011/product-bind-command.json,0,json,argv[9],-D__STDC_LIMIT_MACROS
+v-constant-pointer-20261011/product-bind-command.json,0,json,argv[10],-L/usr/lib/llvm-18/lib
+v-constant-pointer-20261011/product-bind-command.json,0,json,argv[11],-lLLVM-18
+v-constant-pointer-20261011/product-bind-command.json,0,json,argv[12],-std=c++17
+v-constant-pointer-20261011/product-bind-command.json,0,json,argv[13],.build/v-constant-pointer-20261011/product-bind.cpp
+v-constant-pointer-20261011/product-bind-command.json,0,json,argv[14],-o
+v-constant-pointer-20261011/product-bind-command.json,0,json,argv[15],.build/v-constant-pointer-20261011/product-bind
+v-constant-pointer-20261011/product-bind-command.json,0,json,rc,0
+v-constant-pointer-20261011/scoped-commands.json,0,json,.length,8
+v-constant-pointer-20261011/scoped-commands.json,0,json,[0].label,alternatives-link
+v-constant-pointer-20261011/scoped-commands.json,0,json,[0].argv.length,11
+v-constant-pointer-20261011/scoped-commands.json,0,json,[0].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261011T020934Z/linker
+v-constant-pointer-20261011/scoped-commands.json,0,json,[0].argv[1],--input
+v-constant-pointer-20261011/scoped-commands.json,0,json,[0].argv[2],/workspaces/repository/.build/wk-whole-kernel/20261011T020934Z/prepared/linked.bc
+v-constant-pointer-20261011/scoped-commands.json,0,json,[0].argv[3],--members
+v-constant-pointer-20261011/scoped-commands.json,0,json,[0].argv[4],/workspaces/repository/results/v-constant-pointer-20261011/alternatives-members
+v-constant-pointer-20261011/scoped-commands.json,0,json,[0].argv[5],--entry
+v-constant-pointer-20261011/scoped-commands.json,0,json,[0].argv[6],alternative_instructions
+v-constant-pointer-20261011/scoped-commands.json,0,json,[0].argv[7],--out
+v-constant-pointer-20261011/scoped-commands.json,0,json,[0].argv[8],/workspaces/repository/results/v-constant-pointer-20261011/alternatives-source.bc
+v-constant-pointer-20261011/scoped-commands.json,0,json,[0].argv[9],--graph
+v-constant-pointer-20261011/scoped-commands.json,0,json,[0].argv[10],/workspaces/repository/results/v-constant-pointer-20261011/alternatives-graph.tsv
+v-constant-pointer-20261011/scoped-commands.json,0,json,[0].rc,0
+v-constant-pointer-20261011/scoped-commands.json,0,json,[1].label,alternatives-bind
+v-constant-pointer-20261011/scoped-commands.json,0,json,[1].argv.length,3
+v-constant-pointer-20261011/scoped-commands.json,0,json,[1].argv[0],/workspaces/repository/.build/v-constant-pointer-20261011/product-bind
+v-constant-pointer-20261011/scoped-commands.json,0,json,[1].argv[1],/workspaces/repository/results/v-constant-pointer-20261011/alternatives-source.bc
+v-constant-pointer-20261011/scoped-commands.json,0,json,[1].argv[2],/workspaces/repository/results/v-constant-pointer-20261011/alternatives-candidate.bc
+v-constant-pointer-20261011/scoped-commands.json,0,json,[1].rc,0
+v-constant-pointer-20261011/scoped-commands.json,0,json,[2].label,alternatives-baseline-extract
+v-constant-pointer-20261011/scoped-commands.json,0,json,[2].argv.length,8
+v-constant-pointer-20261011/scoped-commands.json,0,json,[2].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261011T020934Z/units
+v-constant-pointer-20261011/scoped-commands.json,0,json,[2].argv[1],--input
+v-constant-pointer-20261011/scoped-commands.json,0,json,[2].argv[2],/workspaces/repository/results/v-constant-pointer-20261011/alternatives-source.bc
+v-constant-pointer-20261011/scoped-commands.json,0,json,[2].argv[3],--out
+v-constant-pointer-20261011/scoped-commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-constant-pointer-20261011/alternatives-baseline-units
+v-constant-pointer-20261011/scoped-commands.json,0,json,[2].argv[5],--select-function
+v-constant-pointer-20261011/scoped-commands.json,0,json,[2].argv[6],alternative_instructions
+v-constant-pointer-20261011/scoped-commands.json,0,json,[2].argv[7],--lazy-input=true
+v-constant-pointer-20261011/scoped-commands.json,0,json,[2].rc,0
+v-constant-pointer-20261011/scoped-commands.json,0,json,[3].label,alternatives-candidate-extract
+v-constant-pointer-20261011/scoped-commands.json,0,json,[3].argv.length,8
+v-constant-pointer-20261011/scoped-commands.json,0,json,[3].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261011T020934Z/units
+v-constant-pointer-20261011/scoped-commands.json,0,json,[3].argv[1],--input
+v-constant-pointer-20261011/scoped-commands.json,0,json,[3].argv[2],/workspaces/repository/results/v-constant-pointer-20261011/alternatives-candidate.bc
+v-constant-pointer-20261011/scoped-commands.json,0,json,[3].argv[3],--out
+v-constant-pointer-20261011/scoped-commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-constant-pointer-20261011/alternatives-candidate-units
+v-constant-pointer-20261011/scoped-commands.json,0,json,[3].argv[5],--select-function
+v-constant-pointer-20261011/scoped-commands.json,0,json,[3].argv[6],alternative_instructions
+v-constant-pointer-20261011/scoped-commands.json,0,json,[3].argv[7],--lazy-input=true
+v-constant-pointer-20261011/scoped-commands.json,0,json,[3].rc,0
+v-constant-pointer-20261011/scoped-commands.json,0,json,[4].label,sysctl-link
+v-constant-pointer-20261011/scoped-commands.json,0,json,[4].argv.length,11
+v-constant-pointer-20261011/scoped-commands.json,0,json,[4].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261011T020934Z/linker
+v-constant-pointer-20261011/scoped-commands.json,0,json,[4].argv[1],--input
+v-constant-pointer-20261011/scoped-commands.json,0,json,[4].argv[2],/workspaces/repository/.build/wk-whole-kernel/20261011T020934Z/prepared/linked.bc
+v-constant-pointer-20261011/scoped-commands.json,0,json,[4].argv[3],--members
+v-constant-pointer-20261011/scoped-commands.json,0,json,[4].argv[4],/workspaces/repository/results/v-constant-pointer-20261011/sysctl-members
+v-constant-pointer-20261011/scoped-commands.json,0,json,[4].argv[5],--entry
+v-constant-pointer-20261011/scoped-commands.json,0,json,[4].argv[6],proc_doulongvec_minmax_conv
+v-constant-pointer-20261011/scoped-commands.json,0,json,[4].argv[7],--out
+v-constant-pointer-20261011/scoped-commands.json,0,json,[4].argv[8],/workspaces/repository/results/v-constant-pointer-20261011/sysctl-source.bc
+v-constant-pointer-20261011/scoped-commands.json,0,json,[4].argv[9],--graph
+v-constant-pointer-20261011/scoped-commands.json,0,json,[4].argv[10],/workspaces/repository/results/v-constant-pointer-20261011/sysctl-graph.tsv
+v-constant-pointer-20261011/scoped-commands.json,0,json,[4].rc,0
+v-constant-pointer-20261011/scoped-commands.json,0,json,[5].label,sysctl-bind
+v-constant-pointer-20261011/scoped-commands.json,0,json,[5].argv.length,3
+v-constant-pointer-20261011/scoped-commands.json,0,json,[5].argv[0],/workspaces/repository/.build/v-constant-pointer-20261011/product-bind
+v-constant-pointer-20261011/scoped-commands.json,0,json,[5].argv[1],/workspaces/repository/results/v-constant-pointer-20261011/sysctl-source.bc
+v-constant-pointer-20261011/scoped-commands.json,0,json,[5].argv[2],/workspaces/repository/results/v-constant-pointer-20261011/sysctl-candidate.bc
+v-constant-pointer-20261011/scoped-commands.json,0,json,[5].rc,0
+v-constant-pointer-20261011/scoped-commands.json,0,json,[6].label,sysctl-baseline-extract
+v-constant-pointer-20261011/scoped-commands.json,0,json,[6].argv.length,8
+v-constant-pointer-20261011/scoped-commands.json,0,json,[6].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261011T020934Z/units
+v-constant-pointer-20261011/scoped-commands.json,0,json,[6].argv[1],--input
+v-constant-pointer-20261011/scoped-commands.json,0,json,[6].argv[2],/workspaces/repository/results/v-constant-pointer-20261011/sysctl-source.bc
+v-constant-pointer-20261011/scoped-commands.json,0,json,[6].argv[3],--out
+v-constant-pointer-20261011/scoped-commands.json,0,json,[6].argv[4],/workspaces/repository/.build/v-constant-pointer-20261011/sysctl-baseline-units
+v-constant-pointer-20261011/scoped-commands.json,0,json,[6].argv[5],--select-function
+v-constant-pointer-20261011/scoped-commands.json,0,json,[6].argv[6],proc_doulongvec_minmax_conv
+v-constant-pointer-20261011/scoped-commands.json,0,json,[6].argv[7],--lazy-input=true
+v-constant-pointer-20261011/scoped-commands.json,0,json,[6].rc,0
+v-constant-pointer-20261011/scoped-commands.json,0,json,[7].label,sysctl-candidate-extract
+v-constant-pointer-20261011/scoped-commands.json,0,json,[7].argv.length,8
+v-constant-pointer-20261011/scoped-commands.json,0,json,[7].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261011T020934Z/units
+v-constant-pointer-20261011/scoped-commands.json,0,json,[7].argv[1],--input
+v-constant-pointer-20261011/scoped-commands.json,0,json,[7].argv[2],/workspaces/repository/results/v-constant-pointer-20261011/sysctl-candidate.bc
+v-constant-pointer-20261011/scoped-commands.json,0,json,[7].argv[3],--out
+v-constant-pointer-20261011/scoped-commands.json,0,json,[7].argv[4],/workspaces/repository/.build/v-constant-pointer-20261011/sysctl-candidate-units
+v-constant-pointer-20261011/scoped-commands.json,0,json,[7].argv[5],--select-function
+v-constant-pointer-20261011/scoped-commands.json,0,json,[7].argv[6],proc_doulongvec_minmax_conv
+v-constant-pointer-20261011/scoped-commands.json,0,json,[7].argv[7],--lazy-input=true
+v-constant-pointer-20261011/scoped-commands.json,0,json,[7].rc,0
+v-constant-pointer-20261011/scoped-results.json,0,json,.length,4
+v-constant-pointer-20261011/scoped-results.json,0,json,[0].function,alternative_instructions
+v-constant-pointer-20261011/scoped-results.json,0,json,[0].variant,baseline
+v-constant-pointer-20261011/scoped-results.json,0,json,[0].stage,codegen
+v-constant-pointer-20261011/scoped-results.json,0,json,[0].message,"error: kernel-src/arch/x86/kernel/alternative.c:2447:3: in function alternative_instructions void (): 0x5c95956ad800: i64 = GlobalAddress<ptr @alternatives_smp_module_add> 0, kernel-src/arch/x86/kernel/alternative.c:2447:3 too many arguments"
+v-constant-pointer-20261011/scoped-results.json,0,json,[0].object,false
+v-constant-pointer-20261011/scoped-results.json,0,json,[1].function,alternative_instructions
+v-constant-pointer-20261011/scoped-results.json,0,json,[1].variant,candidate
+v-constant-pointer-20261011/scoped-results.json,0,json,[1].stage,compiled
+v-constant-pointer-20261011/scoped-results.json,0,json,[1].message,
+v-constant-pointer-20261011/scoped-results.json,0,json,[1].object,true
+v-constant-pointer-20261011/scoped-results.json,0,json,[2].function,proc_doulongvec_minmax_conv
+v-constant-pointer-20261011/scoped-results.json,0,json,[2].variant,baseline
+v-constant-pointer-20261011/scoped-results.json,0,json,[2].stage,codegen
+v-constant-pointer-20261011/scoped-results.json,0,json,[2].message,"error: kernel-src/kernel/sysctl.c:1008:10: in function proc_doulongvec_minmax_conv i32 (ptr, ptr, ptr, ptr, ptr): 0x5667850e83a0: i64 = GlobalAddress<ptr @proc_get_long> 0, kernel-src/kernel/sysctl.c:1008:10 @[ kernel-src/kernel/sysctl.c:1046:9 ] too many arguments"
+v-constant-pointer-20261011/scoped-results.json,0,json,[2].object,false
+v-constant-pointer-20261011/scoped-results.json,0,json,[3].function,proc_doulongvec_minmax_conv
+v-constant-pointer-20261011/scoped-results.json,0,json,[3].variant,candidate
+v-constant-pointer-20261011/scoped-results.json,0,json,[3].stage,compiled
+v-constant-pointer-20261011/scoped-results.json,0,json,[3].message,
+v-constant-pointer-20261011/scoped-results.json,0,json,[3].object,true
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,rows,6
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,columns.length,3
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,columns[0],caller
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,columns[1],callee
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,columns[2],kind
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,malformed_rows,0
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,header_recognized,true
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,preface.length,0
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,schema_known,true
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,schema_source,named header
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,counts.kind.import_boundary,5
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,counts.kind.compiled_direct,1
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,outcomes.length,0
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows.length,6
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[0].length,3
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[0][0],proc_doulongvec_minmax_conv
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[0][1],proc_first_pos_non_zero_ignore
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[0][2],import_boundary
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[1].length,3
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[1][0],proc_doulongvec_minmax_conv
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[1][1],proc_get_long
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[1][2],compiled_direct
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[2].length,3
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[2][0],proc_doulongvec_minmax_conv
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[2][1],proc_put_long
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[2][2],import_boundary
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[3].length,3
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[3][0],proc_get_long
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[3][1],_parse_integer_fixup_radix
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[3][2],import_boundary
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[4].length,3
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[4][0],proc_get_long
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[4][1],_parse_integer
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[4][2],import_boundary
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[5].length,3
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[5][0],proc_get_long
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[5][1],memchr
+v-constant-pointer-20261011/sysctl-graph.tsv,0,json,small_rows[5][2],import_boundary
+v-constant-pointer-20261011/sysctl-prototypes.json,0,json,original,"define fastcc noundef i32 @proc_get_long(ptr nocapture noundef nonnull %0, ptr nocapture noundef nonnull ""ebpfos.scalar.writer.extent""=""8"" %1, ptr nocapture noundef nonnull writeonly ""ebpfos.scalar.writer.extent""=""8"" %2, ptr nocapture noundef nonnull writeonly ""ebpfos.scalar.writer.extent""=""1"" %3, ptr noundef nonnull readonly %4, ptr noundef writeonly %5) unnamed_addr #133 section "".text"" align 16 !dbg !2062412 !ebpfos.source.value-abi !2062426 {"
+v-constant-pointer-20261011/sysctl-prototypes.json,0,json,clones.length,1
+v-constant-pointer-20261011/sysctl-prototypes.json,0,json,clones[0],"define internal fastcc noundef i32 @__ebpfos_constant_args_proc_get_long_4_5_0(ptr nocapture noundef nonnull %0, ptr nocapture noundef nonnull ""ebpfos.scalar.writer.extent""=""8"" %1, ptr nocapture noundef nonnull writeonly ""ebpfos.scalar.writer.extent""=""8"" %2, ptr nocapture noundef nonnull writeonly ""ebpfos.scalar.writer.extent""=""1"" %3) unnamed_addr #133 section "".text"" align 16 !dbg !2062515 !ebpfos.source.value-abi !2062529 {"
+v-constant-pointer-20261011/units-build-command.json,0,json,argv.length,24
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[0],clang++-18
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[1],-O2
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[2],-I/usr/lib/llvm-18/include
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[3],-std=c++17
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[4],-fno-exceptions
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[5],-funwind-tables
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[6],-D_GNU_SOURCE
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[7],-D__STDC_CONSTANT_MACROS
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[8],-D__STDC_FORMAT_MACROS
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[9],-D__STDC_LIMIT_MACROS
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[10],-L/usr/lib/llvm-18/lib
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[11],-lLLVM-18
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[12],-std=c++17
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[13],-I
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[14],kernel/tools/lib
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[15],-I
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[16],kernel/tools/include
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[17],/workspaces/repository/.build/v-constant-pointer-20261011/compiler/tools/componentizer/whole_kernel/batch_units.cpp
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[18],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[19],-lelf
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[20],-lz
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[21],-lzstd
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[22],-o
+v-constant-pointer-20261011/units-build-command.json,0,json,argv[23],/workspaces/repository/.build/v-constant-pointer-20261011/units
+v-constant-pointer-20261011/units-build-command.json,0,json,rc,0
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv.length,24
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[0],clang++-18
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[1],-O2
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[2],-I/usr/lib/llvm-18/include
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[3],-std=c++17
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[4],-fno-exceptions
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[5],-funwind-tables
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[6],-D_GNU_SOURCE
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[7],-D__STDC_CONSTANT_MACROS
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[8],-D__STDC_FORMAT_MACROS
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[9],-D__STDC_LIMIT_MACROS
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[10],-L/usr/lib/llvm-18/lib
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[11],-lLLVM-18
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[12],-std=c++17
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[13],-I
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[14],kernel/tools/lib
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[15],-I
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[16],kernel/tools/include
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[17],/workspaces/repository/.build/v-constant-pointer-20261011/compiler/tools/componentizer/whole_kernel/batch_units.cpp
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[18],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[19],-lelf
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[20],-lz
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[21],-lzstd
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[22],-o
+v-constant-pointer-20261011/units-build-final-command.json,0,json,argv[23],/workspaces/repository/.build/v-constant-pointer-20261011/units
+v-constant-pointer-20261011/units-build-final-command.json,0,json,rc,0
+v-constant-pointer-20261011.tar.gz:artifact-counts,0,json,regular_files,228
+v-constant-pointer-20261011.tar.gz:artifact-counts,0,json,member_bytes,228664522
+v-constant-pointer-20261011.tar.gz:artifact-counts,0,json,extensions..log,101
+v-constant-pointer-20261011.tar.gz:artifact-counts,0,json,extensions..gz,33
+v-constant-pointer-20261011.tar.gz:artifact-counts,0,json,extensions..bc,43
+v-constant-pointer-20261011.tar.gz:artifact-counts,0,json,extensions..o,3
+v-constant-pointer-20261011.tar.gz:artifact-counts,0,json,extensions..tsv,6
+v-constant-pointer-20261011.tar.gz:artifact-counts,0,json,extensions.[no suffix],5
+v-constant-pointer-20261011.tar.gz:artifact-counts,0,json,extensions..json,19
+v-constant-pointer-20261011.tar.gz:artifact-counts,0,json,extensions..c,9
+v-constant-pointer-20261011.tar.gz:artifact-counts,0,json,extensions..cpp,1
+v-constant-pointer-20261011.tar.gz:artifact-counts,0,json,extensions..ll,7
+v-constant-pointer-20261011.tar.gz:artifact-counts,0,json,extensions..py,1
+v-constant-pointer-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,3
