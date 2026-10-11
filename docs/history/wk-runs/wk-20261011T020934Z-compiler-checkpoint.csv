@@ -1548,3 +1548,16 @@ load preparation snapshot,reported_prepared_inventory,2500,inventory entries,com
 load preparation snapshot,total_inventory,21360,inventory entries,compiler-checkpoint/load-preparation-progress.json.gz
 load preparation snapshot,new_observer_compiler_calls,0,calls,compiler-checkpoint/load-preparation-progress.json.gz
 load preparation snapshot,new_observer_KVM_calls,0,calls,compiler-checkpoint/load-preparation-progress.json.gz
+landed ABI repair readback,repair_commit,49731a6fdba2bc1eb696c32f0a1e88e1a7af89a2,commit,compiler-checkpoint/repaired-regression-readback.json.gz
+landed ABI repair readback,current_input_hash,43133d3380e6c85c26d9f74af225796c038e4a6f58b48e0ea3dc04d0165cf522,sha256,compiler-checkpoint/repaired-regression-readback.json.gz
+landed ABI repair readback,artifacts/selected/13557.bc,17f598a3acf6f7e49a454b4194930bbb0d752dcd4036ba8bcdba3cb18b897291,sha256,compiler-checkpoint/repaired-regression-readback.json.gz
+landed ABI repair readback,artifacts/source-bpf.bc,63506cb807b4d01a2b936bc6532a867dec4d9d6d5fcc1ee00a504bf34ade9eeb,sha256,compiler-checkpoint/repaired-regression-readback.json.gz
+landed ABI repair readback,focused_own_body_admitted,True,retained named KVM verdict,compiler-checkpoint/repaired-regression-readback.json.gz
+landed ABI repair readback,focused_body_instructions,5,instructions,compiler-checkpoint/repaired-regression-readback.json.gz
+landed ABI repair readback,focused_processed_instructions,16,instructions,compiler-checkpoint/repaired-regression-readback.json.gz
+landed ABI repair readback,WK_full_round_recovery,pending,state,compiler-checkpoint/repaired-regression-readback.json.gz
+landed ABI repair readback,observer_new_compiler_calls,0,calls,compiler-checkpoint/repaired-regression-readback.json.gz
+landed ABI repair readback,observer_new_KVM_calls,0,calls,compiler-checkpoint/repaired-regression-readback.json.gz
+landed ABI repair readback,controller_pid,2549854,process,compiler-checkpoint/repaired-regression-readback.json.gz
+landed ABI repair readback,reported_prepared_inventory,9200,inventory entries,compiler-checkpoint/repaired-regression-readback.json.gz
+landed ABI repair readback,total_inventory,21360,inventory entries,compiler-checkpoint/repaired-regression-readback.json.gz
