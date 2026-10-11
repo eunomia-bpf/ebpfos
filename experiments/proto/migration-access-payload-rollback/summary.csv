@@ -1,0 +1,7 @@
+run,mode,policy,trials,source_entries,count_reservations,successful_publications,failed_binding_publications,failed_contributions_removed,payload_restorations,held_failures,continuations_completed,reservations,releases,migrations,copies_refused,revived_completed_claims,changed_accepted_delta,wrong_counter_sums,count_underflows,changed_markers,timeouts,unexpected_errors
+proto-migration-access-payload-rollback-20261011-01,native,restore_after_consumption,16,176,16,16,16,16,16,16,32,16,16,16,48,16,16,16,16,16,0,0
+proto-migration-access-payload-rollback-20261011-01,native,restore_before_consumption,16,176,16,16,16,16,16,0,16,16,16,16,48,0,0,0,0,0,0,0
+proto-migration-access-payload-rollback-20261011-01,native,distinct_payload,16,176,16,16,16,16,0,16,16,16,16,16,48,0,0,0,0,0,0,0
+proto-migration-access-payload-rollback-20261011-01,compiled,restore_after_consumption,16,176,16,16,16,16,16,16,32,16,16,16,48,16,16,16,16,16,0,0
+proto-migration-access-payload-rollback-20261011-01,compiled,restore_before_consumption,16,176,16,16,16,16,16,0,16,16,16,16,48,0,0,0,0,0,0,0
+proto-migration-access-payload-rollback-20261011-01,compiled,distinct_payload,16,176,16,16,16,16,0,16,16,16,16,16,48,0,0,0,0,0,0,0

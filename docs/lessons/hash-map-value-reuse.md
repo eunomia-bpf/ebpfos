@@ -114,3 +114,31 @@ source mutation protocols, now during failed publication. Count cleanup alone
 cannot restore accepted work. Ordered restoration is a finite control, not a
 general concurrent rollback rule; distinct preparation leaves resource cleanup
 and later reuse open. The earlier allocation and lifetime limits still apply.
+
+## Restoring saved claim state after consumption (2026-10-11)
+
+[Payload rollback across consumption](../../experiments/proto/migration-access-payload-rollback/README.md)
+holds a failed producer before restoration/cleanup while the accepted entry
+claims and completes the overwritten payload. All 48 failures per guest are
+actual -E2BIG binding insertions. In all sixteen late-restoration trials per
+guest, copying back the saved whole record changes completed active zero back
+to one. Failed cleanup correctly removes its last contribution and releases
+access. After layout copying, another claim succeeds, uses the old offset to
+change the marker and subtracts zero pending to UINT64_MAX. The first accepted
+entry also used the failed increment, leaving the counter two too high.
+
+Sixteen restore-before-consumption and sixteen distinct unbound preparation
+controls per guest preserve the accepted sum, marker and count; their repeated
+claims refuse 125. All 96 native/stock-JIT cases / 1,152 snapshots / 192 reports /
+1,056 entries match, including the bad policy. Forty-eight stock loads admit at
+unchanged budgets. First builds, guests and extraction pass; timeouts and
+unexpected errors are zero. Reservation/release totals balance even when work
+is revived. Last failed-contribution cleanup releases access only when it
+actually removes the final contribution.
+
+Saved payload includes mutable claim state. Restoring it can reverse completion
+metadata without reversing the already-completed field update. Restoration
+requires exclusion from consumption or preservation of intervening changes;
+this experiment measures the lost claim, not a general ownership solution.
+The ordered and distinct-slot controls establish only their finite schedules.
+General concurrent rollback, reclamation and source synchronization remain open.

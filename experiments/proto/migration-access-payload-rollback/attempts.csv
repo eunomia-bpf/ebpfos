@@ -1,0 +1,3 @@
+run,mode,controller_rc,trials,stage_rows,actor_reports,source_entries,successful_loads,count_reservations,successful_publications,failed_binding_publications,failed_contributions_removed,payload_restorations,held_failures,continuations_completed,reservations,releases,migrations,copy_attempts,copies_refused,revived_completed_claims,changed_accepted_delta,wrong_counter_sums,count_underflows,changed_markers,timeouts,recursion_misses,unexpected_errors
+proto-migration-access-payload-rollback-20261011-01,native,0,48,576,96,528,0,48,48,48,48,32,32,64,48,48,48,192,144,16,16,16,16,16,0,0,0
+proto-migration-access-payload-rollback-20261011-01,compiled,0,48,576,96,528,48,48,48,48,48,32,32,64,48,48,48,192,144,16,16,16,16,16,0,0,0
