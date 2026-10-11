@@ -1,11 +1,13 @@
 # Assembly batch
 
-[Repaired-image WK snapshot/CSV](wk-readback-145603-20261011.md): 33 saved
-loads in the existing 67-function cohort retain eight MC admissions, with no
-observed gain/loss. All 18 compiled exchange/XOR bodies still stop at missing
-callee BTF; remaining MC loads and the whole-image verdict are pending.
+[Completed repaired-image WK results/CSV](wk-readback-145603-20261011.md):
+**17,625 compiled / 2,978 admitted / 2,753 closure-complete**. The existing
+67-function cohort retains all 11 MC admissions, with zero gains/losses.
+All 18 compiled exchange/XOR bodies still stop at missing callee BTF;
+core context, register and pointer barriers remain. The frozen loader lacks
+field-authority transport; matching-library results remain pending.
 
-[Completed WK results/CSV](wk-core-load-115921-20261011.md): **17,248 compiled /
+[Previous C6 WK results/CSV](wk-core-load-115921-20261011.md): **17,248 compiled /
 2,975 own-body admitted / 2,753 closure-complete**, zero losses versus `081925`.
 P's 41 MC definitions retain 11 admissions (39 compile, previously 37).
 All 18 compiled exchange/XOR bodies stop at missing callee BTF before checks;
