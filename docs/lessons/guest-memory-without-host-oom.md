@@ -46,3 +46,14 @@ guests with the same RAM, CPUs, compiled objects and verifier limits; recovery
 and the whole saved-log audit remain pending at the observation. A generic
 boot/transport warning must be read together with the actual guest panic,
 without turning missing records into compiler or verifier rejections.
+
+Guest 97 of `wk-20261011T175901Z` recurs with the same loader signal 9 and
+explicit memory-deadlock panic after readiness and result-begin, but no
+result-end, completion or archive despite QEMU returning zero. The
+[paired failure readback and CSV](../history/wk-runs/wk-20261011T175901Z-transport-readback.md)
+preserve its actual four-vCPU/4-GiB invocation and all 128 expected candidates.
+The other observed failure, guest 88, has no readiness or panic and ends with
+controller termination after boot-ROM text; these failure classes must remain
+separate. No host counter comparison or allocation/function cause is established.
+Missing-load recovery and full admission/closure remain pending at this bounded
+observation; no RAM, verifier budget or compiled body is changed.
