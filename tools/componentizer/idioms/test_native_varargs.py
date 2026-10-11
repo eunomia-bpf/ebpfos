@@ -198,7 +198,8 @@ define void @root(ptr %source) {
         escaped_ir = run('escaped-ir', ['llvm-dis-18', prepared, '-o', '-'])
         assert '@saved_collect = internal global ptr @collect' in escaped_ir
         assert 'define internal i64 @collect(i64' in escaped_ir
-        assert escaped_ir.count('call i64 (i64, ...) @__ebpfos_direct_varargs_collect(') == 4
+        assert escaped_ir.count('call i64 @__ebpfos_direct_varargs_collect(') == 4
+        assert 'va_state' in escaped_ir
         assert 'call i64 (i64, ...) %' in escaped_ir  # Original callback path remains.
         run('escaped-repeat', [a.units.resolve(), '--prepare', '--input', prepared,
             '--out', a.out / 'escaped-repeat'])
@@ -247,11 +248,12 @@ define void @root(ptr %source) {
             ('weak', 'weak dso_local', '', 'i64 7', False),
             ('interposable', '', '', 'i64 7', False),
             ('binding', 'dso_local', ', !ebpfos.binding !0', 'i64 7', False),
+            ('binding-call-only', 'dso_local', ', !ebpfos.binding !0', 'i64 7', False),
             ('floating-profile', 'dso_local', '', 'double 1.0', False),
             ('wide-profile', 'dso_local', '', 'i128 1', False),
         ):
             source = a.out / ('direct-' + name + '.ll')
-            saved = 'null' if name == 'stored-address' else '@f'
+            saved = 'null' if name in ('stored-address', 'binding-call-only') else '@f'
             store = 'store ptr @f, ptr @escape\n' if name == 'stored-address' else ''
             extra = '%fp = call i64 (i64, ...) @f(i64 %x, double 1.0)\n' if name == 'mixed-profile' else ''
             body = 'store ptr @f, ptr @last\n' if name == 'self-address' else ''
@@ -268,6 +270,10 @@ define void @root(ptr %source) {
             if name == 'self-address': assert ir.count('store ptr @f, ptr @last') == 2
             if name == 'stored-address': assert 'store ptr @f, ptr @escape' in ir
             if name == 'mixed-profile': assert 'call i64 (i64, ...) @f(i64 %x, double 1.000000e+00)' in ir
+            if name == 'binding-call-only':
+                assert 'call i64 (i64, ...) @f(i64 %x, i64 7)' in ir
+                assert 'define dso_local i64 @f(i64' in ir and '...)' in next(
+                    x for x in ir.splitlines() if x.startswith('define') and '@f(' in x)
             direct_cases[name] = {'specialized': wanted, 'original_retained': True}
     summary = {'mixed_integer_widths': True, 'pointer_slots_preserved': True,
         'pointer_results_and_logical_prototypes_retained': True,

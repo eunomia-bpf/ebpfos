@@ -116,6 +116,17 @@ def main():
         body=re.search(r'(?ms)^define[^\n]*@'+name+r'\([^\n]*\n(.*?)^}',text)[1]
         assert '@memory_apply(' not in body
         assert body.count('store volatile i64')==48
+    variadic=a.out/'variadic-control.bc'
+    run('variadic-control-source',['clang-18','-O2','-g','-DVARIADIC_MEMORY_CONTROL',
+        '-emit-llvm','-c',fixture,'-o',variadic])
+    variadic_prepared=a.out/'variadic-control-prepared'
+    run('variadic-control-prepare',[a.units.resolve(),'--prepare','--input',variadic,'--out',variadic_prepared])
+    run('variadic-control-verify',['opt-18','-passes=verify',variadic_prepared/'linked.bc','-disable-output'])
+    text=run('variadic-control-ir',['llvm-dis-18',variadic_prepared/'linked.bc','-o','-'])
+    body=re.search(r'(?ms)^define[^\n]*@memory_step\([^\n]*\n(.*?)^}',text)[1]
+    assert '@memory_apply(' not in body and body.count('store volatile i64')==6
+    assert 'call void @llvm.va_start' not in text
+    assert 'sysv-x86_64-gp6-overflow8' in text
     result=dict(cases=verdicts,source_effects_and_write_declarations_retained=True,
                 open_dependency_retained=True,idempotent=True,generic_body_inlined=True,
                 shared_large_generic_body_inlined=True,

@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Generic ABI control: five aliased memory inputs plus dynamic scalar inputs.
 typedef unsigned long word;
+#ifdef VARIADIC_MEMORY_CONTROL
+#include <stdarg.h>
+#endif
 static volatile word cells[5];
 struct input { word argument[5], result; };
 
@@ -8,7 +11,16 @@ __attribute__((noinline)) void memory_configure(word seed) {
   for (unsigned i=0;i<5;++i)cells[i]=seed*(13+i*17)+i;
 }
 __attribute__((noinline)) word memory_apply(volatile word *a,volatile word *b,
-    volatile word *c,volatile word *d,volatile word *e,word seed,word flags) {
+    volatile word *c,volatile word *d,volatile word *e,word seed,
+#ifdef VARIADIC_MEMORY_CONTROL
+    ...) {
+  va_list args;
+  va_start(args,seed);
+  word flags=va_arg(args,word);
+  va_end(args);
+#else
+    word flags) {
+#endif
 #ifdef LARGE_SHARED_MEMORY_CONTROL
 #pragma clang loop unroll(full)
   for (unsigned iteration=0;iteration<8;++iteration) {

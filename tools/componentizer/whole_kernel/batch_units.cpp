@@ -230,6 +230,10 @@ int main(int argc, char **argv) {
     while (unsigned count = ebpfos::lowerAddressValueArguments(*source, true)) addresses += count;
     unsigned specializations = ebpfos::specializeConstantPointerArguments(*source);
     errs() << "CONSTANT_POINTER_SPECIALIZATIONS functions=" << specializations << '\n';
+    // The argument-save list can make a source variadic interface wider than
+    // BPF's registers. Legalize it while its real body is still available, so
+    // the same full-body argument inlining can remove unsupported direct calls.
+    errs() << "NATIVE_VARARGS_ABI functions=" << ebpfos::lowerNativeVarargs(*source) << '\n';
     while (unsigned count = ebpfos::lowerAddressValueArguments(*source, true)) addresses += count;
     if (component_link::inlineRegisterInputs(*source)) {
       // Inlining changes the source-use graphs, not parameter permissions.

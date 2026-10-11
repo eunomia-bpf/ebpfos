@@ -90,6 +90,19 @@ plus the missing-BTF-environment emission attempt. Keep source descriptions,
 linkage and matching environment in scoped diagnostics; neither a tool-induced
 rejection nor corrected generic execution establishes a Linux admission.
 
+[Varargs preparation analysis/CSVs](../../experiments/v-verifier/VARARGS-PREPARATION-20261011.md)
+records a later ordering failure: lowering the argument-save ABI after
+extraction leaves a wide direct callee without a body available for inlining.
+Preparing that ABI first emits four real device-registration callers while
+retaining the original variadic export and its actual address initializer.
+`llvm.compiler.used` alone referenced the address-holder declaration, not its
+initializer; the scoped comparison therefore retained the real holder too.
+A binding-only control also exposed a physical-interface rewrite despite its
+binding metadata. Refusing that rewrite preserves the binding's source ABI.
+Final host controls and 8,192 separate native/eBPF KVM pairs pass; WK admission
+is pending. Raw `results/v-varargs-order-20261011.tar.gz` also retains the
+initial runner's wrong canonical-directory argument, which stopped before KVM.
+
 ## Shared memory-call legalization, 2026-10-11
 
 [Shared-memory ABI analysis/CSVs](../../experiments/v-verifier/SHARED-MEMORY-ABI-20261011.md)

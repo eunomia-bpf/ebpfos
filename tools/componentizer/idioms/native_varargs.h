@@ -200,7 +200,11 @@ inline unsigned lowerNativeVarargs(llvm::Module &module) {
     Plan plan{&function, nullptr, unsigned(function.arg_size()), {}, {}, {}};
     for (User *user : function.users()) {
       auto *call = dyn_cast<CallInst>(user);
-      if (!nativeVarargsCall(call, function)) { supported = false; break; }
+      // A binding's target interface remains the source interface, even when
+      // this module contains only a direct spelling of its current target.
+      if (!nativeVarargsCall(call, function) || call->getMetadata("ebpfos.binding")) {
+        supported = false; break;
+      }
       plan.calls.push_back(call);
     }
     for (unsigned i = 0; i < function.arg_size(); ++i)
