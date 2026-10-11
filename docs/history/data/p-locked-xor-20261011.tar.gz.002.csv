@@ -1,0 +1,713 @@
+member,line_in_preview,record,key,value
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[15][3],global
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[15][4],-1
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[15][5],21
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[15][6],sample
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[15][7],6
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[15][8],2
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[15][9],1
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[15][10],1
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[15][11],global
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[15][12],half
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[16].length,13
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[16][0],16
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[16][1],xor16_register
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[16][2],0
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[16][3],global
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[16][4],-1
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[16][5],21
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[16][6],sample
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[16][7],6
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[16][8],2
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[16][9],1
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[16][10],1
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[16][11],global
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[16][12],half
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[17].length,13
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[17][0],17
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[17][1],linux_xor16
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[17][2],0
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[17][3],global
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[17][4],-1
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[17][5],21
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[17][6],sample
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[17][7],6
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[17][8],2
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[17][9],1
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[17][10],1
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[17][11],global
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[17][12],half
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[18].length,13
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[18][0],22
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[18][1],sign_8_s
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[18][2],0
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[18][3],global
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[18][4],-1
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[18][5],21
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[18][6],sample
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[18][7],4
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[18][8],1
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[18][9],1
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[18][10],1
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[18][11],global
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[18][12],byte
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[19].length,13
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[19][0],23
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[19][1],sign_8_ns
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[19][2],0
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[19][3],global
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[19][4],-1
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[19][5],21
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[19][6],sample
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[19][7],4
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[19][8],1
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[19][9],1
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[19][10],1
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[19][11],global
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[19][12],byte
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[20].length,13
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[20][0],24
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[20][1],sign_16_s
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[20][2],0
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[20][3],global
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[20][4],-1
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[20][5],21
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[20][6],sample
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[20][7],6
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[20][8],2
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[20][9],1
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[20][10],1
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[20][11],global
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[20][12],half
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[21].length,13
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[21][0],25
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[21][1],sign_16_ns
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[21][2],0
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[21][3],global
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[21][4],-1
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[21][5],21
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[21][6],sample
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[21][7],6
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[21][8],2
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[21][9],1
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[21][10],1
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[21][11],global
+p-locked-xor-20261011/host-sf/sites.tsv,0,json,small_rows[21][12],half
+p-locked-xor-20261011/host-sf.log,1,observation,text,"{""checks"": 30, ""passed"": 30}"
+p-locked-xor-20261011/host-sf.log,1,json_log_field,checks,30
+p-locked-xor-20261011/host-sf.log,1,json_log_field,passed,30
+p-locked-xor-20261011/host.log,6,observation,text,"body=s.split('@'+name+'(',1)[1].split('\n}',1)[0];assert 'lock ' in body and '!ebpfos.koperation.memory' not in body,body;checks.append(dict(case='refuse-'+name,passed=1))"
+p-locked-xor-20261011/host.log,6,field,body,"s.split('@'+name+'(',1)[1].split('\n}',1)[0];assert"
+p-locked-xor-20261011/host.log,6,field,case,"'refuse-'+name,passed=1))"
+p-locked-xor-20261011/host.log,8,observation,text,AssertionError: ) local_unnamed_addr #0 !dbg !139 {
+p-locked-xor-20261011/kernel-build-command.json,0,json,.length,7
+p-locked-xor-20261011/kernel-build-command.json,0,json,[0],make
+p-locked-xor-20261011/kernel-build-command.json,0,json,[1],-C
+p-locked-xor-20261011/kernel-build-command.json,0,json,[2],/workspaces/repository/.build/p-locked-xor-20261011/kernel-source
+p-locked-xor-20261011/kernel-build-command.json,0,json,[3],O=/workspaces/repository/.build/p-locked-xor-20261011/image
+p-locked-xor-20261011/kernel-build-command.json,0,json,[4],LLVM=-18
+p-locked-xor-20261011/kernel-build-command.json,0,json,[5],-j4
+p-locked-xor-20261011/kernel-build-command.json,0,json,[6],bzImage
+p-locked-xor-20261011/kernel-build.log,747477,repeated_observation,occurrences,2
+p-locked-xor-20261011/kernel-build.log,747477,repeated_observation,last_source_line,775646
+p-locked-xor-20261011/kernel-build.log,971472,repeated_observation,occurrences,25
+p-locked-xor-20261011/kernel-build.log,971472,repeated_observation,last_source_line,973966
+p-locked-xor-20261011/kernel-build.log,973995,repeated_observation,occurrences,11
+p-locked-xor-20261011/kernel-build.log,973995,repeated_observation,last_source_line,975162
+p-locked-xor-20261011/kernel-build.log,1406359,repeated_observation,occurrences,37
+p-locked-xor-20261011/kernel-build.log,1406359,repeated_observation,last_source_line,1408161
+p-locked-xor-20261011/kernel-build.log,25853,observation,text,".) CON  C500A | TsEtNaAtTiEc( D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a_sCsO_N#D#__,n aCmOeU#N#T__tA RcGlSa(sXs)_)#(#X_)n"
+p-locked-xor-20261011/kernel-build.log,33173,observation,text,"294 | st  a561t | i_c_ D_E_FaIlNwEa_yUsN_LiOnClKi_nGeU AcRlDa(s_sn_a#m#e_,n a_mtey#p#e_,t  _culnalsosc_k#,# __n_aVmAe_#A#ReGxSt_#_#)_       c        o\n"
+p-locked-xor-20261011/kernel-build.log,334149,observation,text,500 | st  a168t | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#o#c_kn(a.m.e.#)# __t_ cctlxa_sbstf__a#c#q_uniarmees#(#___cVoAn_sAtRrGuSc_t_o)r
+p-locked-xor-20261011/kernel-build.log,410657,observation,text,"tat   i86c |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1as(sl_o#c#a_ln_alomcek#, local_lo#c_k_t __percpu,"
+p-locked-xor-20261011/kernel-build.log,478815,observation,text,500 | st  a168t | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatxs_sl_o#c#k_(n.a.m.e)# #___tc tcxl_abstsf__#a#c_qnuaimree#s#(__c_oVnAs_tArRuGcSt_o_r)(
+p-locked-xor-20261011/kernel-build.log,738144,observation,text,294 | st  a168t | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#o#c_kn(a.m.e.#)# __t_ cctlxa_sbst_f#_#a_cnqaumier#e#se(x_t_#V#A__cAoRnGsSt_r_u)c
+p-locked-xor-20261011/kernel-build.log,747477,observation,text,500 | st  a168t | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#o#c_kn(a.m.e.#)# __t_ cctlxa_sbst_f#_#a_cnqaumier#e#s_(c_o_nVsAt_rAuRcGtSo_r_()_
+p-locked-xor-20261011/kernel-build.log,969324,observation,text,CC      kernel/panic.o
+p-locked-xor-20261011/kernel-build.log,971332,observation,text,"561 | __DEFINE_UNLOCK_GUARD(_name, In file included from _/workspaces/repository/.build/p-locked-xor-20261011/kernel-source/kernel/panic.c:t14:"
+p-locked-xor-20261011/kernel-build.log,971399,observation,text,/workspaces/repository/.build/p-locked-xor-20261011/kernel-source/kernel/panic.c:<scratch space>:76:1: note: expanded from here
+p-locked-xor-20261011/kernel-build.log,971472,observation,text,In file included from /workspaces/repository/.build/p-locked-xor-20261011/kernel-source/kernel/panic.c:14:
+p-locked-xor-20261011/kernel-build.log,971528,observation,text,500 | static __always_inline class_##_name##_t clIn file included from a/workspaces/repository/.build/p-locked-xor-20261011/kernel-source/kernel/panic.css_##_name##_constructor(_type *l) \
+p-locked-xor-20261011/kernel-build.log,972388,observation,text,"253 | DEFINE_LOCK_GUARD_1(mutex, struct mutex, In file included from m/workspaces/repository/.build/p-locked-xor-20261011/kernel-source/kernel/panic.cu:tex_lock(_T-14>l:"
+p-locked-xor-20261011/kernel-build.log,972482,observation,text,In file included from 263/workspaces/repository/.build/p-locked-xor-20261011/kernel-source/kernel/panic.c: | 14:
+p-locked-xor-20261011/kernel-build.log,973720,observation,text,500 | static __always_inline class_##_name#In file included from #/workspaces/repository/.build/p-locked-xor-20261011/kernel-source/kernel/panic.c_:t14 :
+p-locked-xor-20261011/kernel-build.log,973795,observation,text,"K_GUAR   D14( | _#n admeef,i n_et y_p_ec,t x__ubntlfo_cakc,q u_i_rVeAs_(A.R.G.S)_ __)_       In file included from a        /workspaces/repository/.build/p-locked-xor-20261011/kernel-source/kernel/panic.ct\:t"
+p-locked-xor-20261011/kernel-build.log,973995,observation,text,In file included from /workspaces/repository/.build/p-locked-xor-20261011/kernel-source/kernel/panic.c:15:
+p-locked-xor-20261011/kernel-build.log,1034102,observation,text,294 | st  a168t | i#c  d_e_failnwea y_s__aicnqluiinre ecsl_acsts_x#_#l_oncakm(e.#.#._)t  _c_lcatsxs__b#t#f__naacmqeu#i#reexst(#_#__VcAo_nAsRtGrSu_c_t)o
+p-locked-xor-20261011/kernel-build.log,1035244,observation,text,| sta  t301i | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_ #        #___naacmqeu#i#r_ets _ccltaxs_sl_o#c#k_(n_a_mVeA#_#A_RcGoSn_s_t)r
+p-locked-xor-20261011/kernel-build.log,1148456,observation,text,294 | sta  t301i | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_ #        #___naacmqeu#i#r_ets _ccltaxs_sl_o#c#k_(n_a_mVeA#_#AeRxGtS#_#__)c
+p-locked-xor-20261011/kernel-build.log,1160526,observation,text,500 | st  a168t | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#o#c_kn(a.m.e.#)# __t_ cctlxa_sbst_f#_#a_cnqaumie##_croenss(t_r_uVcAt_oArR(G_St_y_p)e
+p-locked-xor-20261011/kernel-build.log,1193277,observation,text,"500 | stat  i255c |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a_sCsO_N#D#(_mnuatmeex#,# __ti nctlra,s sm_u#t#e_xn_almoec#k#__icnotnesrtrruupcttiobrl(e_(t_yTp-e> l*olc)k )\,"
+p-locked-xor-20261011/kernel-build.log,1388876,observation,text,"585 | #  d500 | setfaitniec  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a_sCsO_N#D#(_Xn.a.m.e)# #C_OtN CcAlTaEsNsA_T#E#(_DnEaFmIeN#E#__LcOoCKn_sGtUrAuRcDt_o1r_(C_OtNyDp_e,  *ClO)U N\T"
+p-locked-xor-20261011/kernel-build.log,1405207,observation,text,CC      arch/x86/boot/compressed/error.o
+p-locked-xor-20261011/kernel-build.log,1406251,observation,text,In file included from 13/workspaces/repository/.build/p-locked-xor-20261011/kernel-source/arch/x86/boot/compressed/error.c | :c7l:
+p-locked-xor-20261011/kernel-build.log,1406315,observation,text,88 | cIn file included from l/workspaces/repository/.build/p-locked-xor-20261011/kernel-source/arch/x86/boot/compressed/error.ca:s7s:
+p-locked-xor-20261011/kernel-build.log,1406359,observation,text,In file included from /workspaces/repository/.build/p-locked-xor-20261011/kernel-source/arch/x86/boot/compressed/error.c:7:
+p-locked-xor-20261011/kernel-build.log,1406843,observation,text,261 | DECLARE_LOCK_GUARDIn file included from _/workspaces/repository/.build/p-locked-xor-20261011/kernel-source/arch/x86/boot/compressed/error.c1:_7A:
+p-locked-xor-20261011/kernel-build.log,1406938,observation,text,/workspaces/repository/.build/p-locked-xor-20261011/kernel-source/include/linux/args.h:25:24: note: In file included from expanded from macro '__CONCAT'/workspaces/repository/.build/p-locked-xor-20261011/kernel-source/arch/x86/boot/compressed/error.c
+p-locked-xor-20261011/kernel-build.log,1407392,observation,text,"14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""contexIn file included from t/workspaces/repository/.build/p-locked-xor-20261011/kernel-source/arch/x86/boot/compressed/error.c_:a7c:"
+p-locked-xor-20261011/kernel-build.log,1409981,observation,text,"500 | st  a561t | i_c_ D_E_FaIlNwEa_yUsN_LiOnClKi_nGeU AcRlDa(s_sn_a#m#e_,n a_mtey#p#e_,t  _culnalsosc_k#,# __n_aVmAe_#A#R_GcSo_n_s)t       r        u\c"
+p-locked-xor-20261011/kernel-build.log,1415657,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#1)
+p-locked-xor-20261011/kernel-sf-build.log,4722,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#2)
+p-locked-xor-20261011/kop-bindings.so.build.log,2,observation,text,/workspaces/repository/.build/p-locked-xor-20261011/source/componentizer/idioms/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
+p-locked-xor-20261011/kop-bindings.so.build.log,5,observation,text,1 error generated.
+p-locked-xor-20261011/matrix-command.json,0,json,.length,13
+p-locked-xor-20261011/matrix-command.json,0,json,[0],clang++-18
+p-locked-xor-20261011/matrix-command.json,0,json,[1],-O2
+p-locked-xor-20261011/matrix-command.json,0,json,[2],-static
+p-locked-xor-20261011/matrix-command.json,0,json,[3],-I/workspaces/repository/.build/p-locked-xor-20261011/kernel-source/tools/include/uapi
+p-locked-xor-20261011/matrix-command.json,0,json,[4],-I/workspaces/repository/.build/p-locked-xor-20261011/kernel-source/tools/lib
+p-locked-xor-20261011/matrix-command.json,0,json,[5],-I/workspaces/repository/.build/p-locked-xor-20261011/kernel-source/tools/include
+p-locked-xor-20261011/matrix-command.json,0,json,[6],tests/typed-kernel-memory/locked_bits.cpp
+p-locked-xor-20261011/matrix-command.json,0,json,[7],.build/u-locked-byte/libbpf/libbpf.a
+p-locked-xor-20261011/matrix-command.json,0,json,[8],-lelf
+p-locked-xor-20261011/matrix-command.json,0,json,[9],-lz
+p-locked-xor-20261011/matrix-command.json,0,json,[10],-lzstd
+p-locked-xor-20261011/matrix-command.json,0,json,[11],-o
+p-locked-xor-20261011/matrix-command.json,0,json,[12],/workspaces/repository/.build/p-locked-xor-20261011/matrix
+p-locked-xor-20261011/matrix-command.json.gz,0,json,argv.length,16
+p-locked-xor-20261011/matrix-command.json.gz,0,json,argv[0],qemu-system-x86_64
+p-locked-xor-20261011/matrix-command.json.gz,0,json,argv[1],-enable-kvm
+p-locked-xor-20261011/matrix-command.json.gz,0,json,argv[2],-cpu
+p-locked-xor-20261011/matrix-command.json.gz,0,json,argv[3],host
+p-locked-xor-20261011/matrix-command.json.gz,0,json,argv[4],-smp
+p-locked-xor-20261011/matrix-command.json.gz,0,json,argv[5],4
+p-locked-xor-20261011/matrix-command.json.gz,0,json,argv[6],-m
+p-locked-xor-20261011/matrix-command.json.gz,0,json,argv[7],1024
+p-locked-xor-20261011/matrix-command.json.gz,0,json,argv[8],-kernel
+p-locked-xor-20261011/matrix-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-locked-xor-20261011/image/arch/x86/boot/bzImage
+p-locked-xor-20261011/matrix-command.json.gz,0,json,argv[10],-initrd
+p-locked-xor-20261011/matrix-command.json.gz,0,json,argv[11],/workspaces/repository/.build/p-locked-xor-20261011/matrix-initramfs.gz
+p-locked-xor-20261011/matrix-command.json.gz,0,json,argv[12],-append
+p-locked-xor-20261011/matrix-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-locked-xor-20261011/matrix-command.json.gz,0,json,argv[14],-nographic
+p-locked-xor-20261011/matrix-command.json.gz,0,json,argv[15],-no-reboot
+p-locked-xor-20261011/matrix-command.json.gz,0,json,image_sha256,7e284b851f49005852fb03f055a677415622713f3b70c63142254bd4f083e7e6
+p-locked-xor-20261011/matrix-matrix.txt.gz,1,observation,text,BITS_CASE name=stack_and8 admitted=1 expected=1 errno=0 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,1,field,name,stack_and8
+p-locked-xor-20261011/matrix-matrix.txt.gz,1,field,admitted,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,1,field,expected,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,1,field,errno,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,1,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,2,observation,text,BITS_CASE name=typed_and8 admitted=1 expected=1 errno=0 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,2,field,name,typed_and8
+p-locked-xor-20261011/matrix-matrix.txt.gz,2,field,admitted,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,2,field,expected,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,2,field,errno,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,2,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,3,observation,text,BITS_CASE name=stack_or8 admitted=1 expected=1 errno=0 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,3,field,name,stack_or8
+p-locked-xor-20261011/matrix-matrix.txt.gz,3,field,admitted,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,3,field,expected,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,3,field,errno,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,3,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,4,observation,text,BITS_CASE name=typed_or8 admitted=1 expected=1 errno=0 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,4,field,name,typed_or8
+p-locked-xor-20261011/matrix-matrix.txt.gz,4,field,admitted,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,4,field,expected,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,4,field,errno,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,4,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,5,observation,text,BITS_CASE name=stack_xor8 admitted=1 expected=1 errno=0 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,5,field,name,stack_xor8
+p-locked-xor-20261011/matrix-matrix.txt.gz,5,field,admitted,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,5,field,expected,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,5,field,errno,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,5,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,6,observation,text,BITS_CASE name=typed_xor8 admitted=1 expected=1 errno=0 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,6,field,name,typed_xor8
+p-locked-xor-20261011/matrix-matrix.txt.gz,6,field,admitted,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,6,field,expected,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,6,field,errno,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,6,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,7,observation,text,BITS_CASE name=stack_and16 admitted=1 expected=1 errno=0 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,7,field,name,stack_and16
+p-locked-xor-20261011/matrix-matrix.txt.gz,7,field,admitted,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,7,field,expected,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,7,field,errno,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,7,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,8,observation,text,BITS_CASE name=typed_and16 admitted=1 expected=1 errno=0 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,8,field,name,typed_and16
+p-locked-xor-20261011/matrix-matrix.txt.gz,8,field,admitted,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,8,field,expected,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,8,field,errno,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,8,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,9,observation,text,BITS_CASE name=stack_or16 admitted=1 expected=1 errno=0 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,9,field,name,stack_or16
+p-locked-xor-20261011/matrix-matrix.txt.gz,9,field,admitted,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,9,field,expected,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,9,field,errno,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,9,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,10,observation,text,BITS_CASE name=typed_or16 admitted=1 expected=1 errno=0 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,10,field,name,typed_or16
+p-locked-xor-20261011/matrix-matrix.txt.gz,10,field,admitted,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,10,field,expected,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,10,field,errno,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,10,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,11,observation,text,BITS_CASE name=stack_xor16 admitted=1 expected=1 errno=0 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,11,field,name,stack_xor16
+p-locked-xor-20261011/matrix-matrix.txt.gz,11,field,admitted,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,11,field,expected,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,11,field,errno,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,11,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,12,observation,text,BITS_CASE name=typed_xor16 admitted=1 expected=1 errno=0 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,12,field,name,typed_xor16
+p-locked-xor-20261011/matrix-matrix.txt.gz,12,field,admitted,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,12,field,expected,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,12,field,errno,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,12,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,13,observation,text,BITS_CASE name=missing_field_xor admitted=0 expected=0 errno=13 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,13,field,name,missing_field_xor
+p-locked-xor-20261011/matrix-matrix.txt.gz,13,field,admitted,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,13,field,expected,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,13,field,errno,13
+p-locked-xor-20261011/matrix-matrix.txt.gz,13,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,14,observation,text,BITS_CASE name=partial_pointer_xor admitted=0 expected=0 errno=13 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,14,field,name,partial_pointer_xor
+p-locked-xor-20261011/matrix-matrix.txt.gz,14,field,admitted,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,14,field,expected,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,14,field,errno,13
+p-locked-xor-20261011/matrix-matrix.txt.gz,14,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,15,observation,text,BITS_CASE name=unmarked_raw_xor admitted=0 expected=0 errno=2 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,15,field,name,unmarked_raw_xor
+p-locked-xor-20261011/matrix-matrix.txt.gz,15,field,admitted,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,15,field,expected,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,15,field,errno,2
+p-locked-xor-20261011/matrix-matrix.txt.gz,15,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,16,observation,text,BITS_CASE name=missing_field admitted=0 expected=0 errno=13 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,16,field,name,missing_field
+p-locked-xor-20261011/matrix-matrix.txt.gz,16,field,admitted,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,16,field,expected,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,16,field,errno,13
+p-locked-xor-20261011/matrix-matrix.txt.gz,16,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,17,observation,text,BITS_CASE name=another_function_authority admitted=0 expected=0 errno=13 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,17,field,name,another_function_authority
+p-locked-xor-20261011/matrix-matrix.txt.gz,17,field,admitted,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,17,field,expected,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,17,field,errno,13
+p-locked-xor-20261011/matrix-matrix.txt.gz,17,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,18,observation,text,BITS_CASE name=scalar_destination admitted=0 expected=0 errno=13 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,18,field,name,scalar_destination
+p-locked-xor-20261011/matrix-matrix.txt.gz,18,field,admitted,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,18,field,expected,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,18,field,errno,13
+p-locked-xor-20261011/matrix-matrix.txt.gz,18,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,19,observation,text,BITS_CASE name=readonly_scalar admitted=0 expected=0 errno=13 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,19,field,name,readonly_scalar
+p-locked-xor-20261011/matrix-matrix.txt.gz,19,field,admitted,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,19,field,expected,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,19,field,errno,13
+p-locked-xor-20261011/matrix-matrix.txt.gz,19,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,20,observation,text,BITS_CASE name=outside_object admitted=0 expected=0 errno=13 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,20,field,name,outside_object
+p-locked-xor-20261011/matrix-matrix.txt.gz,20,field,admitted,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,20,field,expected,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,20,field,errno,13
+p-locked-xor-20261011/matrix-matrix.txt.gz,20,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,21,observation,text,BITS_CASE name=partial_pointer admitted=0 expected=0 errno=13 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,21,field,name,partial_pointer
+p-locked-xor-20261011/matrix-matrix.txt.gz,21,field,admitted,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,21,field,expected,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,21,field,errno,13
+p-locked-xor-20261011/matrix-matrix.txt.gz,21,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,22,observation,text,BITS_CASE name=wrong_payload admitted=0 expected=0 errno=22 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,22,field,name,wrong_payload
+p-locked-xor-20261011/matrix-matrix.txt.gz,22,field,admitted,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,22,field,expected,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,22,field,errno,22
+p-locked-xor-20261011/matrix-matrix.txt.gz,22,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,23,observation,text,BITS_CASE name=privileged_uninitialized_read admitted=1 expected=1 errno=0 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,23,field,name,privileged_uninitialized_read
+p-locked-xor-20261011/matrix-matrix.txt.gz,23,field,admitted,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,23,field,expected,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,23,field,errno,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,23,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,24,observation,text,BITS_CASE name=stock_uninitialized_read admitted=1 expected=1 errno=0 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,24,field,name,stock_uninitialized_read
+p-locked-xor-20261011/matrix-matrix.txt.gz,24,field,admitted,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,24,field,expected,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,24,field,errno,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,24,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,25,observation,text,BITS_CASE name=outside_stack admitted=0 expected=0 errno=13 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,25,field,name,outside_stack
+p-locked-xor-20261011/matrix-matrix.txt.gz,25,field,admitted,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,25,field,expected,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,25,field,errno,13
+p-locked-xor-20261011/matrix-matrix.txt.gz,25,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,26,observation,text,BITS_CASE name=scratch_native admitted=1 expected=1 errno=0 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,26,field,name,scratch_native
+p-locked-xor-20261011/matrix-matrix.txt.gz,26,field,admitted,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,26,field,expected,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,26,field,errno,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,26,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,27,observation,text,BITS_EFFECT name=scratch_native rc=0 return=0 expected=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,27,field,name,scratch_native
+p-locked-xor-20261011/matrix-matrix.txt.gz,27,field,rc,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,27,field,return,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,27,field,expected,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,28,observation,text,BITS_CASE name=scratch_native_local admitted=1 expected=1 errno=0 executed=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,28,field,name,scratch_native_local
+p-locked-xor-20261011/matrix-matrix.txt.gz,28,field,admitted,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,28,field,expected,1
+p-locked-xor-20261011/matrix-matrix.txt.gz,28,field,errno,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,28,field,executed,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,29,observation,text,BITS_EFFECT name=scratch_native_local rc=0 return=0 expected=0
+p-locked-xor-20261011/matrix-matrix.txt.gz,29,field,name,scratch_native_local
+p-locked-xor-20261011/matrix-matrix.txt.gz,29,field,rc,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,29,field,return,0
+p-locked-xor-20261011/matrix-matrix.txt.gz,29,field,expected,0
+p-locked-xor-20261011/memory-logical-host.log,3,observation,text,Ran 3 tests in 1.292s
+p-locked-xor-20261011/memory-logical-host.log,5,observation,text,OK
+p-locked-xor-20261011/original-extract-command.json,0,json,.length,7
+p-locked-xor-20261011/original-extract-command.json,0,json,[0],.build/wk-whole-kernel/20261011T081925Z/units
+p-locked-xor-20261011/original-extract-command.json,0,json,[1],--input
+p-locked-xor-20261011/original-extract-command.json,0,json,[2],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+p-locked-xor-20261011/original-extract-command.json,0,json,[3],--out
+p-locked-xor-20261011/original-extract-command.json,0,json,[4],/workspaces/repository/.build/p-locked-xor-20261011/original-units
+p-locked-xor-20261011/original-extract-command.json,0,json,[5],--select-function
+p-locked-xor-20261011/original-extract-command.json,0,json,[6],"__filemap_get_folio_mpol,filemap_fault,folio_unlock,folio_end_read,folio_mark_dirty_lock,unlock_page,truncate_inode_pages_range,mapping_try_invalidate,invalidate_inode_pages2_range,shmem_undo_range,shmem_get_partial_folio,shmem_get_folio_gfp,shmem_read_folio_gfp,shmem_file_read_iter,shmem_file_splice_read,shmem_symlink,shmem_get_link,fault_dirty_shared_page,page_cache_pipe_buf_try_steal,vfs_dedupe_file_range_compare"
+p-locked-xor-20261011/original-loads/commands.json,0,json,.length,4
+p-locked-xor-20261011/original-loads/commands.json,0,json,[0].function,folio_unlock
+p-locked-xor-20261011/original-loads/commands.json,0,json,[0].label,driver
+p-locked-xor-20261011/original-loads/commands.json,0,json,[0].argv.length,9
+p-locked-xor-20261011/original-loads/commands.json,0,json,[0].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261011T081925Z/driver
+p-locked-xor-20261011/original-loads/commands.json,0,json,[0].argv[1],--input
+p-locked-xor-20261011/original-loads/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/p-locked-xor-20261011/compile-final/10923/types.bc
+p-locked-xor-20261011/original-loads/commands.json,0,json,[0].argv[3],--entry
+p-locked-xor-20261011/original-loads/commands.json,0,json,[0].argv[4],folio_unlock
+p-locked-xor-20261011/original-loads/commands.json,0,json,[0].argv[5],--btf
+p-locked-xor-20261011/original-loads/commands.json,0,json,[0].argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+p-locked-xor-20261011/original-loads/commands.json,0,json,[0].argv[7],--out
+p-locked-xor-20261011/original-loads/commands.json,0,json,[0].argv[8],/workspaces/repository/.build/p-locked-xor-20261011/original-loads/10923/driver.bc
+p-locked-xor-20261011/original-loads/commands.json,0,json,[0].rc,0
+p-locked-xor-20261011/original-loads/commands.json,0,json,[1].function,folio_unlock
+p-locked-xor-20261011/original-loads/commands.json,0,json,[1].label,codegen
+p-locked-xor-20261011/original-loads/commands.json,0,json,[1].argv.length,7
+p-locked-xor-20261011/original-loads/commands.json,0,json,[1].argv[0],llc-18
+p-locked-xor-20261011/original-loads/commands.json,0,json,[1].argv[1],-mtriple=bpf
+p-locked-xor-20261011/original-loads/commands.json,0,json,[1].argv[2],-mcpu=v3
+p-locked-xor-20261011/original-loads/commands.json,0,json,[1].argv[3],-filetype=obj
+p-locked-xor-20261011/original-loads/commands.json,0,json,[1].argv[4],/workspaces/repository/.build/p-locked-xor-20261011/original-loads/10923/driver.bc
+p-locked-xor-20261011/original-loads/commands.json,0,json,[1].argv[5],-o
+p-locked-xor-20261011/original-loads/commands.json,0,json,[1].argv[6],/workspaces/repository/.build/p-locked-xor-20261011/original-loads/10923/program.o
+p-locked-xor-20261011/original-loads/commands.json,0,json,[1].rc,0
+p-locked-xor-20261011/original-loads/commands.json,0,json,[2].function,folio_end_read
+p-locked-xor-20261011/original-loads/commands.json,0,json,[2].label,driver
+p-locked-xor-20261011/original-loads/commands.json,0,json,[2].argv.length,9
+p-locked-xor-20261011/original-loads/commands.json,0,json,[2].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261011T081925Z/driver
+p-locked-xor-20261011/original-loads/commands.json,0,json,[2].argv[1],--input
+p-locked-xor-20261011/original-loads/commands.json,0,json,[2].argv[2],/workspaces/repository/.build/p-locked-xor-20261011/compile-final/10927/types.bc
+p-locked-xor-20261011/original-loads/commands.json,0,json,[2].argv[3],--entry
+p-locked-xor-20261011/original-loads/commands.json,0,json,[2].argv[4],folio_end_read
+p-locked-xor-20261011/original-loads/commands.json,0,json,[2].argv[5],--btf
+p-locked-xor-20261011/original-loads/commands.json,0,json,[2].argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+p-locked-xor-20261011/original-loads/commands.json,0,json,[2].argv[7],--out
+p-locked-xor-20261011/original-loads/commands.json,0,json,[2].argv[8],/workspaces/repository/.build/p-locked-xor-20261011/original-loads/10927/driver.bc
+p-locked-xor-20261011/original-loads/commands.json,0,json,[2].rc,0
+p-locked-xor-20261011/original-loads/commands.json,0,json,[3].function,folio_end_read
+p-locked-xor-20261011/original-loads/commands.json,0,json,[3].label,codegen
+p-locked-xor-20261011/original-loads/commands.json,0,json,[3].argv.length,7
+p-locked-xor-20261011/original-loads/commands.json,0,json,[3].argv[0],llc-18
+p-locked-xor-20261011/original-loads/commands.json,0,json,[3].argv[1],-mtriple=bpf
+p-locked-xor-20261011/original-loads/commands.json,0,json,[3].argv[2],-mcpu=v3
+p-locked-xor-20261011/original-loads/commands.json,0,json,[3].argv[3],-filetype=obj
+p-locked-xor-20261011/original-loads/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/p-locked-xor-20261011/original-loads/10927/driver.bc
+p-locked-xor-20261011/original-loads/commands.json,0,json,[3].argv[5],-o
+p-locked-xor-20261011/original-loads/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/p-locked-xor-20261011/original-loads/10927/program.o
+p-locked-xor-20261011/original-loads/commands.json,0,json,[3].rc,0
+p-locked-xor-20261011/original-loads/field-authority.tsv.gz,0,json,rows,102660
+p-locked-xor-20261011/original-loads/field-authority.tsv.gz,0,json,columns.length,4
+p-locked-xor-20261011/original-loads/field-authority.tsv.gz,0,json,columns[0],function
+p-locked-xor-20261011/original-loads/field-authority.tsv.gz,0,json,columns[1],btf_id
+p-locked-xor-20261011/original-loads/field-authority.tsv.gz,0,json,columns[2],offset
+p-locked-xor-20261011/original-loads/field-authority.tsv.gz,0,json,columns[3],size
+p-locked-xor-20261011/original-loads/field-authority.tsv.gz,0,json,malformed_rows,0
+p-locked-xor-20261011/original-loads/field-authority.tsv.gz,0,json,header_recognized,true
+p-locked-xor-20261011/original-loads/field-authority.tsv.gz,0,json,preface.length,0
+p-locked-xor-20261011/original-loads/field-authority.tsv.gz,0,json,schema_known,true
+p-locked-xor-20261011/original-loads/field-authority.tsv.gz,0,json,schema_source,named header
+p-locked-xor-20261011/original-loads/field-authority.tsv.gz,0,json,outcomes.length,0
+p-locked-xor-20261011/original-loads/field-authority.tsv.gz,0,json,small_rows.length,0
+p-locked-xor-20261011/original-loads/verdicts.json,0,json,10923.rc,-2
+p-locked-xor-20261011/original-loads/verdicts.json,0,json,10923.errno,2
+p-locked-xor-20261011/original-loads/verdicts.json,0,json,10923.stage,open
+p-locked-xor-20261011/original-loads/verdicts.json,0,json,10923.load_instructions,0
+p-locked-xor-20261011/original-loads/verdicts.json,0,json,10923.global_functions,0
+p-locked-xor-20261011/original-loads/verdicts.json,0,json,10923.verifier_log,
+p-locked-xor-20261011/original-loads/verdicts.json,0,json,10923.libbpf_log,"libbpf: elf: skipping unrecognized data section(22) .eh_frame
+libbpf: elf: skipping relo section(23) .rel.eh_frame for section(22) .eh_frame
+libbpf: failed to find BTF for extern 'folio_wake_bit' [118] section: -2
+"
+p-locked-xor-20261011/original-loads/verdicts.json,0,json,10927.rc,-2
+p-locked-xor-20261011/original-loads/verdicts.json,0,json,10927.errno,2
+p-locked-xor-20261011/original-loads/verdicts.json,0,json,10927.stage,open
+p-locked-xor-20261011/original-loads/verdicts.json,0,json,10927.load_instructions,0
+p-locked-xor-20261011/original-loads/verdicts.json,0,json,10927.global_functions,0
+p-locked-xor-20261011/original-loads/verdicts.json,0,json,10927.verifier_log,
+p-locked-xor-20261011/original-loads/verdicts.json,0,json,10927.libbpf_log,"libbpf: elf: skipping unrecognized data section(22) .eh_frame
+libbpf: elf: skipping relo section(23) .rel.eh_frame for section(22) .eh_frame
+libbpf: failed to find BTF for extern 'folio_wake_bit' [120] section: -2
+"
+p-locked-xor-20261011/publication-correction.json,0,json,kernel_commit,743b4ca42b0f9837d43208c71addebdede999e47
+p-locked-xor-20261011/publication-correction.json,0,json,initial_push,origin HEAD:main; created remote main
+p-locked-xor-20261011/publication-correction.json,0,json,corrected_push,origin HEAD:ebpfos/v7.1.8; existing configured upstream
+p-locked-xor-20261011/publication-correction.json,0,json,removed_own_extra_branch,origin :refs/heads/main; remote tip checked equal to owned commit
+p-locked-xor-20261011/publication-correction.json,0,json,final_remote,"743b4ca42b0f9837d43208c71addebdede999e47	refs/heads/ebpfos/v7.1.8
+"
+p-locked-xor-20261011/selected-compilation-final.json,0,json,.length,20
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[0].source_id,10872
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[0].function,__filemap_get_folio_mpol
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[0].compiled,true
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[0].stage,compiled
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[0].message,
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[0].instructions,197
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[1].source_id,10903
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[1].function,filemap_fault
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[1].compiled,true
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[1].stage,compiled
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[1].message,
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[1].instructions,468
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[2].source_id,10923
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[2].function,folio_unlock
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[2].compiled,true
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[2].stage,compiled
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[2].message,
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[2].instructions,10
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[3].source_id,10927
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[3].function,folio_end_read
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[3].compiled,true
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[3].stage,compiled
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[3].message,
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[3].instructions,15
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[4].source_id,11074
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[4].function,folio_mark_dirty_lock
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[4].compiled,true
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[4].stage,compiled
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[4].message,
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[4].instructions,25
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[5].source_id,11119
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[5].function,unlock_page
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[5].compiled,true
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[5].stage,compiled
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[5].message,
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[5].instructions,17
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[6].source_id,11213
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[6].function,truncate_inode_pages_range
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[6].compiled,false
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[6].stage,codegen
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[6].message,"error: kernel-src/mm/truncate.c:388:6: in function truncate_inode_pages_range void (ptr, i64, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[6].instructions,null
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[7].source_id,11221
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[7].function,mapping_try_invalidate
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[7].compiled,false
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[7].stage,codegen
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[7].message,"error: kernel-src/mm/truncate.c:0:0: in function mapping_try_invalidate i64 (ptr, i64, i64, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[7].instructions,null
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[8].source_id,11224
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[8].function,invalidate_inode_pages2_range
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[8].compiled,false
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[8].stage,codegen
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[8].message,"error: kernel-src/mm/truncate.c:691:8: in function invalidate_inode_pages2_range i32 (ptr, i64, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[8].instructions,null
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[9].source_id,11379
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[9].function,shmem_undo_range
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[9].compiled,false
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[9].stage,codegen
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[9].message,"error: kernel-src/mm/shmem.c:0:0: in function shmem_undo_range void (ptr, i64, i64, i1): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[9].instructions,null
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[10].source_id,11381
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[10].function,shmem_get_partial_folio
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[10].compiled,true
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[10].stage,compiled
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[10].message,
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[10].instructions,52
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[11].source_id,11385
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[11].function,shmem_get_folio_gfp
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[11].compiled,false
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[11].stage,assembly-requirements
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[11].message,error: unlowered x86 assembly: opcode=CALL64pcrel32; configured machine features required for alternatives in shmem_get_folio_gfp at line 2149128827
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[11].instructions,null
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[12].source_id,11392
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[12].function,shmem_read_folio_gfp
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[12].compiled,true
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[12].stage,compiled
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[12].message,
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[12].instructions,26
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[13].source_id,11398
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[13].function,shmem_file_read_iter
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[13].compiled,true
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[13].stage,compiled
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[13].message,
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[13].instructions,163
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[14].source_id,11402
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[14].function,shmem_file_splice_read
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[14].compiled,true
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[14].stage,compiled
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[14].message,
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[14].instructions,174
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[15].source_id,11417
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[15].function,shmem_symlink
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[15].compiled,true
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[15].stage,compiled
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[15].message,
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[15].instructions,199
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[16].source_id,11425
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[16].function,shmem_get_link
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[16].compiled,true
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[16].stage,compiled
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[16].message,
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[16].instructions,68
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[17].source_id,12002
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[17].function,fault_dirty_shared_page
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[17].compiled,true
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[17].stage,compiled
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[17].message,
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[17].instructions,108
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[18].source_id,14195
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[18].function,page_cache_pipe_buf_try_steal
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[18].compiled,true
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[18].stage,compiled
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[18].message,
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[18].instructions,57
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[19].source_id,14363
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[19].function,vfs_dedupe_file_range_compare
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[19].compiled,true
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[19].stage,compiled
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[19].message,
+p-locked-xor-20261011/selected-compilation-final.json,0,json,[19].instructions,204
+p-locked-xor-20261011/selected-compilation.json,0,json,.length,20
+p-locked-xor-20261011/selected-compilation.json,0,json,[0].source_id,10872
+p-locked-xor-20261011/selected-compilation.json,0,json,[0].function,__filemap_get_folio_mpol
+p-locked-xor-20261011/selected-compilation.json,0,json,[0].compiled,true
+p-locked-xor-20261011/selected-compilation.json,0,json,[0].stage,compiled
+p-locked-xor-20261011/selected-compilation.json,0,json,[0].message,
+p-locked-xor-20261011/selected-compilation.json,0,json,[0].instructions,197
+p-locked-xor-20261011/selected-compilation.json,0,json,[1].source_id,10903
+p-locked-xor-20261011/selected-compilation.json,0,json,[1].function,filemap_fault
+p-locked-xor-20261011/selected-compilation.json,0,json,[1].compiled,true
+p-locked-xor-20261011/selected-compilation.json,0,json,[1].stage,compiled
+p-locked-xor-20261011/selected-compilation.json,0,json,[1].message,
+p-locked-xor-20261011/selected-compilation.json,0,json,[1].instructions,468
+p-locked-xor-20261011/selected-compilation.json,0,json,[2].source_id,10923
+p-locked-xor-20261011/selected-compilation.json,0,json,[2].function,folio_unlock
+p-locked-xor-20261011/selected-compilation.json,0,json,[2].compiled,true
+p-locked-xor-20261011/selected-compilation.json,0,json,[2].stage,compiled
+p-locked-xor-20261011/selected-compilation.json,0,json,[2].message,
+p-locked-xor-20261011/selected-compilation.json,0,json,[2].instructions,10
+p-locked-xor-20261011/selected-compilation.json,0,json,[3].source_id,10927
+p-locked-xor-20261011/selected-compilation.json,0,json,[3].function,folio_end_read
+p-locked-xor-20261011/selected-compilation.json,0,json,[3].compiled,true
+p-locked-xor-20261011/selected-compilation.json,0,json,[3].stage,compiled
+p-locked-xor-20261011/selected-compilation.json,0,json,[3].message,
+p-locked-xor-20261011/selected-compilation.json,0,json,[3].instructions,15
+p-locked-xor-20261011/selected-compilation.json,0,json,[4].source_id,11074
+p-locked-xor-20261011/selected-compilation.json,0,json,[4].function,folio_mark_dirty_lock
+p-locked-xor-20261011/selected-compilation.json,0,json,[4].compiled,true
+p-locked-xor-20261011/selected-compilation.json,0,json,[4].stage,compiled
+p-locked-xor-20261011/selected-compilation.json,0,json,[4].message,
+p-locked-xor-20261011/selected-compilation.json,0,json,[4].instructions,25
+p-locked-xor-20261011/selected-compilation.json,0,json,[5].source_id,11119
+p-locked-xor-20261011/selected-compilation.json,0,json,[5].function,unlock_page
+p-locked-xor-20261011/selected-compilation.json,0,json,[5].compiled,true
+p-locked-xor-20261011/selected-compilation.json,0,json,[5].stage,compiled
+p-locked-xor-20261011/selected-compilation.json,0,json,[5].message,
+p-locked-xor-20261011/selected-compilation.json,0,json,[5].instructions,17
+p-locked-xor-20261011/selected-compilation.json,0,json,[6].source_id,11213
+p-locked-xor-20261011/selected-compilation.json,0,json,[6].function,truncate_inode_pages_range
+p-locked-xor-20261011/selected-compilation.json,0,json,[6].compiled,false
+p-locked-xor-20261011/selected-compilation.json,0,json,[6].stage,codegen
+p-locked-xor-20261011/selected-compilation.json,0,json,[6].message,"error: kernel-src/mm/truncate.c:388:6: in function truncate_inode_pages_range void (ptr, i64, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-locked-xor-20261011/selected-compilation.json,0,json,[6].instructions,null
+p-locked-xor-20261011/selected-compilation.json,0,json,[7].source_id,11221
+p-locked-xor-20261011/selected-compilation.json,0,json,[7].function,mapping_try_invalidate
+p-locked-xor-20261011/selected-compilation.json,0,json,[7].compiled,false
+p-locked-xor-20261011/selected-compilation.json,0,json,[7].stage,codegen
+p-locked-xor-20261011/selected-compilation.json,0,json,[7].message,"error: kernel-src/mm/truncate.c:0:0: in function mapping_try_invalidate i64 (ptr, i64, i64, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-locked-xor-20261011/selected-compilation.json,0,json,[7].instructions,null
+p-locked-xor-20261011/selected-compilation.json,0,json,[8].source_id,11224
+p-locked-xor-20261011/selected-compilation.json,0,json,[8].function,invalidate_inode_pages2_range
+p-locked-xor-20261011/selected-compilation.json,0,json,[8].compiled,false
+p-locked-xor-20261011/selected-compilation.json,0,json,[8].stage,codegen
+p-locked-xor-20261011/selected-compilation.json,0,json,[8].message,"error: kernel-src/mm/truncate.c:691:8: in function invalidate_inode_pages2_range i32 (ptr, i64, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-locked-xor-20261011/selected-compilation.json,0,json,[8].instructions,null
+p-locked-xor-20261011/selected-compilation.json,0,json,[9].source_id,11379
+p-locked-xor-20261011/selected-compilation.json,0,json,[9].function,shmem_undo_range
+p-locked-xor-20261011/selected-compilation.json,0,json,[9].compiled,false
+p-locked-xor-20261011/selected-compilation.json,0,json,[9].stage,codegen
+p-locked-xor-20261011/selected-compilation.json,0,json,[9].message,"error: kernel-src/mm/shmem.c:0:0: in function shmem_undo_range void (ptr, i64, i64, i1): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-locked-xor-20261011/selected-compilation.json,0,json,[9].instructions,null
+p-locked-xor-20261011/selected-compilation.json,0,json,[10].source_id,11381
+p-locked-xor-20261011/selected-compilation.json,0,json,[10].function,shmem_get_partial_folio
+p-locked-xor-20261011/selected-compilation.json,0,json,[10].compiled,true
+p-locked-xor-20261011/selected-compilation.json,0,json,[10].stage,compiled
+p-locked-xor-20261011/selected-compilation.json,0,json,[10].message,
+p-locked-xor-20261011/selected-compilation.json,0,json,[10].instructions,52
+p-locked-xor-20261011/selected-compilation.json,0,json,[11].source_id,11385
+p-locked-xor-20261011/selected-compilation.json,0,json,[11].function,shmem_get_folio_gfp
+p-locked-xor-20261011/selected-compilation.json,0,json,[11].compiled,false
+p-locked-xor-20261011/selected-compilation.json,0,json,[11].stage,assembly-requirements
+p-locked-xor-20261011/selected-compilation.json,0,json,[11].message,error: unlowered x86 assembly: opcode=CALL64pcrel32; function reads incoming state not bound by its caller ABI: unbound.register.0 in shmem_get_folio_gfp at line 2149128827
+p-locked-xor-20261011/selected-compilation.json,0,json,[11].instructions,null
+p-locked-xor-20261011/selected-compilation.json,0,json,[12].source_id,11392
+p-locked-xor-20261011/selected-compilation.json,0,json,[12].function,shmem_read_folio_gfp
+p-locked-xor-20261011/selected-compilation.json,0,json,[12].compiled,true
+p-locked-xor-20261011/selected-compilation.json,0,json,[12].stage,compiled
+p-locked-xor-20261011/selected-compilation.json,0,json,[12].message,
+p-locked-xor-20261011/selected-compilation.json,0,json,[12].instructions,26
+p-locked-xor-20261011/selected-compilation.json,0,json,[13].source_id,11398
+p-locked-xor-20261011/selected-compilation.json,0,json,[13].function,shmem_file_read_iter
+p-locked-xor-20261011/selected-compilation.json,0,json,[13].compiled,true
+p-locked-xor-20261011/selected-compilation.json,0,json,[13].stage,compiled
+p-locked-xor-20261011/selected-compilation.json,0,json,[13].message,
+p-locked-xor-20261011/selected-compilation.json,0,json,[13].instructions,163
+p-locked-xor-20261011/selected-compilation.json,0,json,[14].source_id,11402
+p-locked-xor-20261011/selected-compilation.json,0,json,[14].function,shmem_file_splice_read
+p-locked-xor-20261011/selected-compilation.json,0,json,[14].compiled,true
+p-locked-xor-20261011/selected-compilation.json,0,json,[14].stage,compiled
+p-locked-xor-20261011/selected-compilation.json,0,json,[14].message,
+p-locked-xor-20261011/selected-compilation.json,0,json,[14].instructions,174
+p-locked-xor-20261011/selected-compilation.json,0,json,[15].source_id,11417
+p-locked-xor-20261011/selected-compilation.json,0,json,[15].function,shmem_symlink
+p-locked-xor-20261011/selected-compilation.json,0,json,[15].compiled,true
+p-locked-xor-20261011/selected-compilation.json,0,json,[15].stage,compiled
+p-locked-xor-20261011/selected-compilation.json,0,json,[15].message,
+p-locked-xor-20261011/selected-compilation.json,0,json,[15].instructions,199
+p-locked-xor-20261011/selected-compilation.json,0,json,[16].source_id,11425
+p-locked-xor-20261011/selected-compilation.json,0,json,[16].function,shmem_get_link
+p-locked-xor-20261011/selected-compilation.json,0,json,[16].compiled,true
+p-locked-xor-20261011/selected-compilation.json,0,json,[16].stage,compiled
+p-locked-xor-20261011/selected-compilation.json,0,json,[16].message,
+p-locked-xor-20261011/selected-compilation.json,0,json,[16].instructions,68
+p-locked-xor-20261011/selected-compilation.json,0,json,[17].source_id,12002
+p-locked-xor-20261011/selected-compilation.json,0,json,[17].function,fault_dirty_shared_page
+p-locked-xor-20261011/selected-compilation.json,0,json,[17].compiled,true
+p-locked-xor-20261011/selected-compilation.json,0,json,[17].stage,compiled
+p-locked-xor-20261011/selected-compilation.json,0,json,[17].message,
+p-locked-xor-20261011/selected-compilation.json,0,json,[17].instructions,108
+p-locked-xor-20261011/selected-compilation.json,0,json,[18].source_id,14195
+p-locked-xor-20261011/selected-compilation.json,0,json,[18].function,page_cache_pipe_buf_try_steal
+p-locked-xor-20261011/selected-compilation.json,0,json,[18].compiled,true
+p-locked-xor-20261011/selected-compilation.json,0,json,[18].stage,compiled
+p-locked-xor-20261011/selected-compilation.json,0,json,[18].message,
+p-locked-xor-20261011/selected-compilation.json,0,json,[18].instructions,57
+p-locked-xor-20261011/selected-compilation.json,0,json,[19].source_id,14363
+p-locked-xor-20261011/selected-compilation.json,0,json,[19].function,vfs_dedupe_file_range_compare
+p-locked-xor-20261011/selected-compilation.json,0,json,[19].compiled,true
+p-locked-xor-20261011/selected-compilation.json,0,json,[19].stage,compiled
+p-locked-xor-20261011/selected-compilation.json,0,json,[19].message,
+p-locked-xor-20261011/selected-compilation.json,0,json,[19].instructions,204
+p-locked-xor-20261011.tar.gz:artifact-counts,0,json,regular_files,570
+p-locked-xor-20261011.tar.gz:artifact-counts,0,json,member_bytes,190512578
+p-locked-xor-20261011.tar.gz:artifact-counts,0,json,extensions..json,28
+p-locked-xor-20261011.tar.gz:artifact-counts,0,json,extensions..log,95
+p-locked-xor-20261011.tar.gz:artifact-counts,0,json,extensions..bc,26
+p-locked-xor-20261011.tar.gz:artifact-counts,0,json,extensions..gz,380
+p-locked-xor-20261011.tar.gz:artifact-counts,0,json,extensions..o,10
+p-locked-xor-20261011.tar.gz:artifact-counts,0,json,extensions..ll,4
+p-locked-xor-20261011.tar.gz:artifact-counts,0,json,extensions..c,10
+p-locked-xor-20261011.tar.gz:artifact-counts,0,json,extensions..tsv,9
+p-locked-xor-20261011.tar.gz:artifact-counts,0,json,extensions..txt,1
+p-locked-xor-20261011.tar.gz:artifact-counts,0,json,extensions..diff,1
+p-locked-xor-20261011.tar.gz:artifact-counts,0,json,extensions..h,1
+p-locked-xor-20261011.tar.gz:artifact-counts,0,json,extensions..cpp,1
+p-locked-xor-20261011.tar.gz:artifact-counts,0,json,extensions..py,4
+p-locked-xor-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,10

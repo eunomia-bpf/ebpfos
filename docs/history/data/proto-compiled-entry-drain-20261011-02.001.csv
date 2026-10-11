@@ -1,0 +1,25 @@
+member,line_in_preview,record,key,value
+proto-compiled-entry-drain-20261011-02/header-input.json.gz,0,json,path,/workspaces/repository/results/proto-active-helper-rebind-20261011-03/headers-and-build-source.tar.gz
+proto-compiled-entry-drain-20261011-02/header-input.json.gz,0,json,revision,b809cfaaf37b
+proto-compiled-entry-drain-20261011-02/module-build.log.gz,1,observation,text,"{""argv"": [""make"", ""-s"", ""-C"", ""/workspaces/repository/results/proto-compiled-entry-drain-20261011-02/work/source"", ""O=/workspaces/repository/results/proto-compiled-entry-drain-20261011-02/work/prepared"", ""M=/workspaces/repository/results/proto-compiled-entry-drain-20261011-02/work/module"", ""-j2"", ""modules""], ""rc"": 2}"
+proto-compiled-entry-drain-20261011-02/module-build.log.gz,1,json_log_field,rc,2
+proto-compiled-entry-drain-20261011-02/module-build.log.gz,1,field,O,"/workspaces/repository/results/proto-compiled-entry-drain-20261011-02/work/prepared"","
+proto-compiled-entry-drain-20261011-02/module-build.log.gz,1,field,M,"/workspaces/repository/results/proto-compiled-entry-drain-20261011-02/work/module"","
+proto-compiled-entry-drain-20261011-02/module-build.log.gz,3,observation,text,probe.c:57:39: error: ‘GATE_OPEN’ undeclared (first use in this function); did you mean ‘ATTR_OPEN’?
+proto-compiled-entry-drain-20261011-02/module-build.log.gz,8,observation,text,make[3]: *** [/workspaces/repository/results/proto-compiled-entry-drain-20261011-02/work/source/scripts/Makefile.build:289: probe.o] Error 1
+proto-compiled-entry-drain-20261011-02/module-build.log.gz,9,observation,text,make[2]: *** [/workspaces/repository/results/proto-compiled-entry-drain-20261011-02/work/source/Makefile:2165: .] Error 2
+proto-compiled-entry-drain-20261011-02/module-build.log.gz,10,observation,text,make[1]: *** [/workspaces/repository/results/proto-compiled-entry-drain-20261011-02/work/source/Makefile:248: __sub-make] Error 2
+proto-compiled-entry-drain-20261011-02/module-build.log.gz,11,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+proto-compiled-entry-drain-20261011-02/failure.log.gz,8,observation,text,RuntimeError: module-build: probe.c: In function ‘invoke’:
+proto-compiled-entry-drain-20261011-02/failure.log.gz,9,observation,text,probe.c:57:39: error: ‘GATE_OPEN’ undeclared (first use in this function); did you mean ‘ATTR_OPEN’?
+proto-compiled-entry-drain-20261011-02/failure.log.gz,14,observation,text,make[3]: *** [/workspaces/repository/results/proto-compiled-entry-drain-20261011-02/work/source/scripts/Makefile.build:289: probe.o] Error 1
+proto-compiled-entry-drain-20261011-02/failure.log.gz,15,observation,text,make[2]: *** [/workspaces/repository/results/proto-compiled-entry-drain-20261011-02/work/source/Makefile:2165: .] Error 2
+proto-compiled-entry-drain-20261011-02/failure.log.gz,16,observation,text,make[1]: *** [/workspaces/repository/results/proto-compiled-entry-drain-20261011-02/work/source/Makefile:248: __sub-make] Error 2
+proto-compiled-entry-drain-20261011-02/failure.log.gz,17,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+proto-compiled-entry-drain-20261011-02/controller-syntax-repair.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-fsyntax-only"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", ""experiments/proto/compiled-entry-drain/control.cpp""], ""rc"": 0}"
+proto-compiled-entry-drain-20261011-02/controller-syntax-repair.log.gz,1,json_log_field,rc,0
+proto-compiled-entry-drain-20261011-02/native-compiler.log.gz,1,observation,text,"{""argv"": [""gcc"", ""--version""], ""rc"": 0}"
+proto-compiled-entry-drain-20261011-02/native-compiler.log.gz,1,json_log_field,rc,0
+proto-compiled-entry-drain-20261011-02:artifact-counts,0,json,regular_files,17
+proto-compiled-entry-drain-20261011-02:artifact-counts,0,json,member_bytes,15200
+proto-compiled-entry-drain-20261011-02:artifact-counts,0,json,extensions..gz,17
