@@ -12,6 +12,12 @@ Every incoming pointer, callback overlay, extent and dominating declaration
 remains checked. No nominal pointer type or call-field identity is recovered.
 The two remaining writes select storage through CPU-offset tables.
 
+These are two-body diagnostic counts. The later [caller-storage check](CALLER-STORAGE-EFFECTS-20261011.md)
+materializes all three recorded callers of `dequeue_entities`: their incoming
+storage leaves 23 stores unresolved. Exporting the helper previously omitted
+21 of those checks; the generic repair preserves them. The earlier scoped
+recoveries do not establish a complete image writer ledger.
+
 The saved CORE graph puts these writers in **14,346 / 14,345** overlapping
 image closures. Clock read leads the saved call ranking at **1,491 CORE /
 14,389 image** roots; APIC read has **1,485 / 14,368**. Completed WK `115921`

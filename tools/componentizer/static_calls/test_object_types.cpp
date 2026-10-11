@@ -3347,6 +3347,32 @@ int main(int argc,char **argv) {
      !privateInputEffects.fields.at({unsigned(unionCallback),1}).unknown.count("unresolved_field_write")) {
     errs()<<"private input lost an actual parent's callback overlay\n";return 1;
   }
+  // Exporting a body changes neither its callers' storage nor their union
+  // overlays. Open public inputs must not become finite callback values.
+  privateOverlay->setLinkage(GlobalValue::ExternalLinkage);
+  privateData->setLinkage(GlobalValue::ExternalLinkage);
+  json::Object exportedRow;
+  if(recovered.closedInputs(privateOverlay) || recovered.closedInputs(privateData) ||
+     privateInputEffects.nonCodeSpan(privateOverlaySlot,1,0,privateOverlayWrite) ||
+     !privateInputEffects.nonCodeSpan(privateDataSlot,1,0,privateDataWrite) ||
+     !privateInputEffects.scopeUnknownWrite(privateOverlaySlot,1,privateOverlayWrite,exportedRow) ||
+     !recovered.effectFlow(privateData->getArg(0),nullptr).unknown.count("parameter_flow")) {
+    errs()<<"exported input lost known caller storage or closed public values\n";return 1;
+  }
+  // Actual data-only callers cannot supply the absent storage contract of
+  // a public primitive pointer, or permit an access beyond its native type.
+  recovered.objectAssumptions[privateData->getArg(0)]=word;
+  if(privateInputEffects.nonCodeSpan(privateData->getArg(0),1,0,privateDataWrite))return 1;
+  recovered.objectAssumptions[privateData->getArg(0)]=mergeChild;
+  if(privateInputEffects.nonCodeSpan(privateDataSlot,17,0,privateDataWrite))return 1;
+  privateOverlay->setLinkage(GlobalValue::InternalLinkage);
+  privateData->setLinkage(GlobalValue::InternalLinkage);
+  auto *escapedPrivate=new GlobalVariable(*module,privateOverlay->getType(),false,
+    GlobalValue::InternalLinkage,privateOverlay,"escaped_parent_overlay_writer");
+  if(recovered.closedInputs(privateOverlay) ||
+     privateInputEffects.nonCodeSpan(privateOverlaySlot,1,0,privateOverlayWrite))return 1;
+  escapedPrivate->eraseFromParent();
+  errs()<<"known_caller_storage_survives_exports_and_address_taken_open_inputs=pass\n";
   // A formal declaration can add an overlay even when all callers supply
   // data objects. Refusing one actual must not publish the others' effects.
   recovered.sourceViews[privateData->getArg(0)].push_back({privateData->getArg(0),-8,

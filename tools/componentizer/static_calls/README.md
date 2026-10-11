@@ -87,6 +87,11 @@ Exact object addresses pass through private actual arguments and defined
 returns. Constant descriptor loads use their initializer; mutable reads keep
 their uncertainty. Private store destinations and stored values stay paired,
 so a proven write to another object cannot add its method to this object.
+Known direct callers also constrain storage effects after a helper is exported
+or its address is taken. Their enclosing layouts cannot disappear with a
+linkage change. Open inputs still require their native aggregate storage
+contract; actual callers cannot supply a missing public contract or close its
+callable values.
 Nested record/array subobjects and union members contribute initializer leaves
 at their BTF byte offsets; nested fields keep their nominal record identity.
 Union indexing recovers candidates without proving an active member or closing

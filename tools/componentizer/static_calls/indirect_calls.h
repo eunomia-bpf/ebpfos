@@ -1226,6 +1226,12 @@ struct IndirectAnalysis {
   }
   bool argumentSpanDomains(Argument *argument,uint64_t bytes,int64_t offset,
                            Instruction *use,const SpanVisitor &visit) {
+    unsigned root=a.objectType(argument);auto *native=a.btf.type(a.btf.strip(root));
+    // Known callers constrain memory effects even after a function is
+    // exported for BPF linking. They do not close its public value inputs
+    // or supply a missing native parameter contract.
+    if(!a.closedInputs(argument->getParent()) &&
+       (!native || (!btf_is_struct(native) && !btf_is_union(native) && !btf_is_array(native))))return false;
     if(spanArguments.size()>=24 || !spanArguments.insert(argument).second)return false;
     bool valid=true;
     for(auto *call:a.effectCallers[argument->getParent()]) {
@@ -1235,9 +1241,8 @@ struct IndirectAnalysis {
     }
     bool effectPresent;
     if(valid)valid=effectSpanDomains(argument,bytes,offset,use,visit,effectPresent);
-    // A private parameter's native declaration is another view of its
+    // A parameter's native declaration is another view of its
     // incoming storage, not a replacement for the actual objects' parents.
-    unsigned root=a.objectType(argument);auto *native=a.btf.type(a.btf.strip(root));
     if(valid && native && (btf_is_struct(native) || btf_is_union(native) || btf_is_array(native)))
       valid=offset>=0 && visit(root,offset,bytes);
     for(auto &view:a.sourceViews[argument])if(valid && spanViewApplies(view,use)) {
@@ -1377,7 +1382,7 @@ struct IndirectAnalysis {
       if(!effectSpanDomains(base,bytes,offset,use,visit,cpuEffectPresent))return false;
       effectPresent |= cpuEffectPresent;
     }
-    if(auto *argument=dyn_cast<Argument>(base);argument && a.closedInputs(argument->getParent()))
+    if(auto *argument=dyn_cast<Argument>(base);argument && !a.effectCallers[argument->getParent()].empty())
       return argumentSpanDomains(argument,bytes,offset,use,visit);
     if(auto *local=dyn_cast<AllocaInst>(base)) {
       auto found=a.localEffectStorage.find(local);
@@ -1818,7 +1823,7 @@ struct IndirectAnalysis {
       if(seeded)a.objectAssumptions.erase(base);
       spanMerges.erase(base);return data;
     }
-    if(auto *argument=dyn_cast<Argument>(base);argument && a.closedInputs(argument->getParent())) {
+    if(auto *argument=dyn_cast<Argument>(base);argument && !a.effectCallers[argument->getParent()].empty()) {
       // Follow all retained source inputs before the nominal parameter type:
       // equal child types may have different enclosing callback overlays.
       std::set<Field> affected;

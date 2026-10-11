@@ -33,6 +33,17 @@ is not candidate credit, and this scoped query does not close whole-image
 private inputs, binding updates or the write ledger. No product rule or KVM
 result follows. Raw: `results/sc-scheduler-spans-20261011.tar.gz`.
 
+The [caller-storage repair and CSV](../../experiments/sc-static-calls/CALLER-STORAGE-EFFECTS-20261011.md)
+reproduce the same omitted-caller problem after export. With all three recorded
+callers materialized, canonical `dequeue_entities` has 23 unresolved stores;
+the WK-exported body previously had only two because its public linkage skipped
+incoming storage domains. Checking known callers independently of value-set
+closure restores 21 checks. Public primitive inputs still lack a storage
+contract, and public callback values remain open. The old compiler fails the
+new export control; the repaired suites and unchanged actual bodies pass.
+This is conservative effect discovery, with no KVM result or admission credit.
+Raw: `results/sc-core-cpu-select-effects-20261011.tar.gz`.
+
 The [stored-value correction and CSV](../../experiments/sc-static-calls/STORED-CODE-20261011.md)
 reproduce a source-effect omission: the direct-literal predicate missed a
 function carried through an SSA merge before storage, allowing an erased
