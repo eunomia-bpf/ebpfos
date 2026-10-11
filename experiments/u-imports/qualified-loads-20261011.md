@@ -24,7 +24,7 @@ new binding list, trust promotion, verifier limit or annotation is added.
 
 The two canonical task-field qualifiers are absent in the GCC-built L1 BTF.
 A [metadata-only fixture](../../tests/typed-kernel-memory/l1-qualified-fields-control.patch)
-restores `task_struct.robust_list: user` and `trc_reader_scp: percpu` solely for
+applied with `git apply --unidiff-zero`, restores `task_struct.robust_list: user` and `trc_reader_scp: percpu` solely for
 the paired controls. The fixture is removed before the production replay and
 landing. Initial canonical-stock global controls stopped at ambiguous
 `task_struct` BTF lookup, not a tested qualifier rejection. The source contract

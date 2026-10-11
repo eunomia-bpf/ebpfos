@@ -282,3 +282,14 @@ suite passes 51 groups; the interrupted suite is not counted as successful.
 [Analysis/CSV](../../experiments/sc-static-calls/CPU-WRITE-EFFECTS-20261011.md)
 cites initial/final snapshots and logs in
 `results/sc-cpu-write-effects-20261011.tar.gz`. Neither failure ran a guest.
+
+## Shared inline helpers across LLVM plugins, 2026-10-11
+
+V's [stored-address analysis/CSV](../../experiments/v-verifier/STORED-ADDRESS-ABI-20261011.md)
+retains a plugin-order control. The old type plugin and new argument plugin
+both exported weak `pointerRepresentationStorage` symbols. Loading the old
+type plugin first produced zero address rewrites; reversing their order
+rewrote the same saved input. A single-plugin host pass therefore did not
+validate the mixed pipeline. Rebuilding both consumers from the same frozen
+headers restored the intended focused comparison; WK's next full build must
+consume the committed headers. No verifier rule or budget changed.

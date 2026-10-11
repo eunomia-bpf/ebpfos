@@ -78,3 +78,15 @@ one classifier's negative cannot stand in for every consumer's exclusion.
 - [Registration tags versus pointer contracts](registration-tags-versus-pointer-contracts.md).
 - [BPF call ABI](bpf-call-abi.md).
 - [Debug type recovery](debug-type-recovery.md).
+
+## Stored-address ABI recurrence, 2026-10-11
+
+The [stored-address analysis/CSV](../../experiments/v-verifier/STORED-ADDRESS-ABI-20261011.md)
+retains an initial 14-instruction rejection: the storage proof mistook the
+compiler-generated destination `arg:nonnull` qualifier for source ownership,
+leaving the saved input as unsized `void *`. The existing
+`scalarArgumentSource(..., false, true)` option accepts that ABI qualifier
+while retaining exact source layout, field annotations and slot bounds.
+Dereferenced inputs, atomic stores, external slots and owned fields remain
+excluded. This repairs representation transport through the existing numeric
+ABI; it supplies no pointee or publication authority.

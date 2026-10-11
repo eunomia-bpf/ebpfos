@@ -1,0 +1,220 @@
+kind,function,argument,key,value,evidence
+identity,,,commit,e18c610d84ae0474a680b0e5a6c51e1d0e1b877a,results/v-stored-address-abi-20261011/baseline.json
+identity,,,scope,stored-only address ABI; scoped affected originals; no whole-image round,results/v-stored-address-abi-20261011/baseline.json
+wk,,,completed_cluster_size,121,results/wk-20261011T052645Z/per-function.jsonl.gz
+wk,,,newly_admitted,pending_next_containing_full_run,WK sole full run; this compiler rule absent from 081925 snapshot
+source_screen,HUF_DecompressFastArgs_init,1,stored_address_numeric_graph,new_source_match,results/v-stored-address-abi-20261011/screen.csv
+source_screen,ZSTD_checkContinuity,1,stored_address_numeric_graph,new_source_match,results/v-stored-address-abi-20261011/screen.csv
+source_screen,ZSTD_insertBlock,1,stored_address_numeric_graph,new_source_match,results/v-stored-address-abi-20261011/screen.csv
+source_screen,__kfifo_init,1,stored_address_numeric_graph,new_source_match,results/v-stored-address-abi-20261011/screen.csv
+source_screen,bpf_dynptr_init,1,stored_address_numeric_graph,new_source_match,results/v-stored-address-abi-20261011/screen.csv
+source_screen,bpf_mem_alloc_set_dtor,2,stored_address_numeric_graph,code,results/v-stored-address-abi-20261011/screen.csv
+source_screen,freader_init_from_file,1,stored_address_numeric_graph,new_source_match,results/v-stored-address-abi-20261011/screen.csv
+source_screen,freader_init_from_file,3,stored_address_numeric_graph,new_source_match,results/v-stored-address-abi-20261011/screen.csv
+source_screen,insn_decode,1,stored_address_numeric_graph,new_source_match,results/v-stored-address-abi-20261011/screen.csv
+source_screen,insn_init,1,stored_address_numeric_graph,new_source_match,results/v-stored-address-abi-20261011/screen.csv
+scoped,HUF_DecompressFastArgs_init,,baseline_codegen_rc,0,results/v-stored-address-abi-20261011/scoped-summary.json
+scoped,HUF_DecompressFastArgs_init,,baseline_unsized_pointer_indices,"[1, 2]",results/v-stored-address-abi-20261011/scoped-HUF_DecompressFastArgs_init-baseline-physical.json
+physical,HUF_DecompressFastArgs_init,0,baseline_parameter,"{""argument"": 0, ""kind"": 2, ""name"": """", ""pointee_bytes"": 152, ""pointee_kind"": 4, ""pointee_name"": """", ""tags"": [""arg:nonnull""]}",results/v-stored-address-abi-20261011/scoped-HUF_DecompressFastArgs_init-baseline-physical.json
+physical,HUF_DecompressFastArgs_init,1,baseline_parameter,"{""argument"": 1, ""kind"": 2, ""name"": """", ""pointee_bytes"": 0, ""pointee_kind"": 0, ""pointee_name"": ""void"", ""tags"": []}",results/v-stored-address-abi-20261011/scoped-HUF_DecompressFastArgs_init-baseline-physical.json
+physical,HUF_DecompressFastArgs_init,2,baseline_parameter,"{""argument"": 2, ""kind"": 2, ""name"": """", ""pointee_bytes"": 0, ""pointee_kind"": 0, ""pointee_name"": ""void"", ""tags"": []}",results/v-stored-address-abi-20261011/scoped-HUF_DecompressFastArgs_init-baseline-physical.json
+physical,HUF_DecompressFastArgs_init,3,baseline_parameter,"{""argument"": 3, ""kind"": 2, ""name"": """", ""pointee_bytes"": 4, ""pointee_kind"": 1, ""pointee_name"": ""unsigned int"", ""tags"": []}",results/v-stored-address-abi-20261011/scoped-HUF_DecompressFastArgs_init-baseline-physical.json
+physical,HUF_DecompressFastArgs_init,4,baseline_parameter,"{""argument"": 4, ""kind"": 2, ""name"": """", ""pointee_bytes"": 16, ""pointee_kind"": 4, ""pointee_name"": ""__ebpfos_scalar_tail_2"", ""tags"": []}",results/v-stored-address-abi-20261011/scoped-HUF_DecompressFastArgs_init-baseline-physical.json
+physical,HUF_DecompressFastArgs_init,,baseline_.text_sha256,35894ed1d92080722a1155fab45f9a58b9cd5a98dd570e46fc90d390d967162e,results/v-stored-address-abi-20261011/scoped-HUF_DecompressFastArgs_init-baseline-physical.json
+scoped,HUF_DecompressFastArgs_init,,candidate_codegen_rc,0,results/v-stored-address-abi-20261011/scoped-summary.json
+scoped,HUF_DecompressFastArgs_init,,candidate_unsized_pointer_indices,[1],results/v-stored-address-abi-20261011/scoped-HUF_DecompressFastArgs_init-candidate-physical.json
+physical,HUF_DecompressFastArgs_init,0,candidate_parameter,"{""argument"": 0, ""kind"": 2, ""name"": """", ""pointee_bytes"": 152, ""pointee_kind"": 4, ""pointee_name"": """", ""tags"": [""arg:nonnull""]}",results/v-stored-address-abi-20261011/scoped-HUF_DecompressFastArgs_init-candidate-physical.json
+physical,HUF_DecompressFastArgs_init,1,candidate_parameter,"{""argument"": 1, ""kind"": 2, ""name"": """", ""pointee_bytes"": 0, ""pointee_kind"": 0, ""pointee_name"": ""void"", ""tags"": []}",results/v-stored-address-abi-20261011/scoped-HUF_DecompressFastArgs_init-candidate-physical.json
+physical,HUF_DecompressFastArgs_init,2,candidate_parameter,"{""argument"": 2, ""kind"": 2, ""name"": """", ""pointee_bytes"": 4, ""pointee_kind"": 1, ""pointee_name"": ""unsigned int"", ""tags"": []}",results/v-stored-address-abi-20261011/scoped-HUF_DecompressFastArgs_init-candidate-physical.json
+physical,HUF_DecompressFastArgs_init,3,candidate_parameter,"{""argument"": 3, ""kind"": 1, ""name"": ""unsigned long"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-HUF_DecompressFastArgs_init-candidate-physical.json
+physical,HUF_DecompressFastArgs_init,4,candidate_parameter,"{""argument"": 4, ""kind"": 2, ""name"": """", ""pointee_bytes"": 16, ""pointee_kind"": 4, ""pointee_name"": ""__ebpfos_scalar_tail_2"", ""tags"": []}",results/v-stored-address-abi-20261011/scoped-HUF_DecompressFastArgs_init-candidate-physical.json
+physical,HUF_DecompressFastArgs_init,,candidate_.text_sha256,105a03c7f44fdf2f3d57608be6bfc71684e6f15bd8ae477c78dd60d99d7f9341,results/v-stored-address-abi-20261011/scoped-HUF_DecompressFastArgs_init-candidate-physical.json
+scoped,ZSTD_checkContinuity,,baseline_codegen_rc,0,results/v-stored-address-abi-20261011/scoped-summary.json
+scoped,ZSTD_checkContinuity,,baseline_unsized_pointer_indices,[1],results/v-stored-address-abi-20261011/scoped-ZSTD_checkContinuity-baseline-physical.json
+physical,ZSTD_checkContinuity,0,baseline_parameter,"{""argument"": 0, ""kind"": 2, ""name"": """", ""pointee_bytes"": 95960, ""pointee_kind"": 4, ""pointee_name"": ""ZSTD_DCtx_s"", ""tags"": [""arg:untrusted""]}",results/v-stored-address-abi-20261011/scoped-ZSTD_checkContinuity-baseline-physical.json
+physical,ZSTD_checkContinuity,1,baseline_parameter,"{""argument"": 1, ""kind"": 2, ""name"": """", ""pointee_bytes"": 0, ""pointee_kind"": 0, ""pointee_name"": ""void"", ""tags"": []}",results/v-stored-address-abi-20261011/scoped-ZSTD_checkContinuity-baseline-physical.json
+physical,ZSTD_checkContinuity,2,baseline_parameter,"{""argument"": 2, ""kind"": 1, ""name"": ""unsigned long"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-ZSTD_checkContinuity-baseline-physical.json
+physical,ZSTD_checkContinuity,,baseline_.text_sha256,e5045bbe6fea276ef6f20bd0ad5736df9dc0c1105d8ebac7264452a3557bdee0,results/v-stored-address-abi-20261011/scoped-ZSTD_checkContinuity-baseline-physical.json
+scoped,ZSTD_checkContinuity,,candidate_codegen_rc,0,results/v-stored-address-abi-20261011/scoped-summary.json
+scoped,ZSTD_checkContinuity,,candidate_unsized_pointer_indices,[1],results/v-stored-address-abi-20261011/scoped-ZSTD_checkContinuity-candidate-physical.json
+physical,ZSTD_checkContinuity,0,candidate_parameter,"{""argument"": 0, ""kind"": 2, ""name"": """", ""pointee_bytes"": 95960, ""pointee_kind"": 4, ""pointee_name"": ""ZSTD_DCtx_s"", ""tags"": [""arg:untrusted""]}",results/v-stored-address-abi-20261011/scoped-ZSTD_checkContinuity-candidate-physical.json
+physical,ZSTD_checkContinuity,1,candidate_parameter,"{""argument"": 1, ""kind"": 2, ""name"": """", ""pointee_bytes"": 0, ""pointee_kind"": 0, ""pointee_name"": ""void"", ""tags"": []}",results/v-stored-address-abi-20261011/scoped-ZSTD_checkContinuity-candidate-physical.json
+physical,ZSTD_checkContinuity,2,candidate_parameter,"{""argument"": 2, ""kind"": 1, ""name"": ""unsigned long"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-ZSTD_checkContinuity-candidate-physical.json
+physical,ZSTD_checkContinuity,,candidate_.text_sha256,e5045bbe6fea276ef6f20bd0ad5736df9dc0c1105d8ebac7264452a3557bdee0,results/v-stored-address-abi-20261011/scoped-ZSTD_checkContinuity-candidate-physical.json
+scoped,ZSTD_insertBlock,,baseline_codegen_rc,0,results/v-stored-address-abi-20261011/scoped-summary.json
+scoped,ZSTD_insertBlock,,baseline_unsized_pointer_indices,[1],results/v-stored-address-abi-20261011/scoped-ZSTD_insertBlock-baseline-physical.json
+physical,ZSTD_insertBlock,0,baseline_parameter,"{""argument"": 0, ""kind"": 2, ""name"": """", ""pointee_bytes"": 95960, ""pointee_kind"": 4, ""pointee_name"": ""ZSTD_DCtx_s"", ""tags"": [""arg:untrusted""]}",results/v-stored-address-abi-20261011/scoped-ZSTD_insertBlock-baseline-physical.json
+physical,ZSTD_insertBlock,1,baseline_parameter,"{""argument"": 1, ""kind"": 2, ""name"": """", ""pointee_bytes"": 0, ""pointee_kind"": 0, ""pointee_name"": ""void"", ""tags"": []}",results/v-stored-address-abi-20261011/scoped-ZSTD_insertBlock-baseline-physical.json
+physical,ZSTD_insertBlock,2,baseline_parameter,"{""argument"": 2, ""kind"": 1, ""name"": ""unsigned long"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-ZSTD_insertBlock-baseline-physical.json
+physical,ZSTD_insertBlock,,baseline_.text_sha256,86662f99f1ca01c724be9a83274224da411273b251a4056f9ce5ef819cdc16af,results/v-stored-address-abi-20261011/scoped-ZSTD_insertBlock-baseline-physical.json
+scoped,ZSTD_insertBlock,,candidate_codegen_rc,0,results/v-stored-address-abi-20261011/scoped-summary.json
+scoped,ZSTD_insertBlock,,candidate_unsized_pointer_indices,[1],results/v-stored-address-abi-20261011/scoped-ZSTD_insertBlock-candidate-physical.json
+physical,ZSTD_insertBlock,0,candidate_parameter,"{""argument"": 0, ""kind"": 2, ""name"": """", ""pointee_bytes"": 95960, ""pointee_kind"": 4, ""pointee_name"": ""ZSTD_DCtx_s"", ""tags"": [""arg:untrusted""]}",results/v-stored-address-abi-20261011/scoped-ZSTD_insertBlock-candidate-physical.json
+physical,ZSTD_insertBlock,1,candidate_parameter,"{""argument"": 1, ""kind"": 2, ""name"": """", ""pointee_bytes"": 0, ""pointee_kind"": 0, ""pointee_name"": ""void"", ""tags"": []}",results/v-stored-address-abi-20261011/scoped-ZSTD_insertBlock-candidate-physical.json
+physical,ZSTD_insertBlock,2,candidate_parameter,"{""argument"": 2, ""kind"": 1, ""name"": ""unsigned long"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-ZSTD_insertBlock-candidate-physical.json
+physical,ZSTD_insertBlock,,candidate_.text_sha256,86662f99f1ca01c724be9a83274224da411273b251a4056f9ce5ef819cdc16af,results/v-stored-address-abi-20261011/scoped-ZSTD_insertBlock-candidate-physical.json
+scoped,__kfifo_init,,baseline_codegen_rc,0,results/v-stored-address-abi-20261011/scoped-summary.json
+scoped,__kfifo_init,,baseline_unsized_pointer_indices,[1],results/v-stored-address-abi-20261011/scoped-__kfifo_init-baseline-physical.json
+physical,__kfifo_init,0,baseline_parameter,"{""argument"": 0, ""kind"": 2, ""name"": """", ""pointee_bytes"": 24, ""pointee_kind"": 4, ""pointee_name"": ""__kfifo"", ""tags"": [""arg:nonnull""]}",results/v-stored-address-abi-20261011/scoped-__kfifo_init-baseline-physical.json
+physical,__kfifo_init,1,baseline_parameter,"{""argument"": 1, ""kind"": 2, ""name"": """", ""pointee_bytes"": 0, ""pointee_kind"": 0, ""pointee_name"": ""void"", ""tags"": []}",results/v-stored-address-abi-20261011/scoped-__kfifo_init-baseline-physical.json
+physical,__kfifo_init,2,baseline_parameter,"{""argument"": 2, ""kind"": 1, ""name"": ""unsigned int"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-__kfifo_init-baseline-physical.json
+physical,__kfifo_init,3,baseline_parameter,"{""argument"": 3, ""kind"": 1, ""name"": ""unsigned long"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-__kfifo_init-baseline-physical.json
+physical,__kfifo_init,,baseline_.text_sha256,c2183d5dbfbfc8a90b45700cef861bdcc91711f927c52646da6220b5a1dc8c76,results/v-stored-address-abi-20261011/scoped-__kfifo_init-baseline-physical.json
+scoped,__kfifo_init,,candidate_codegen_rc,0,results/v-stored-address-abi-20261011/scoped-summary.json
+scoped,__kfifo_init,,candidate_unsized_pointer_indices,[],results/v-stored-address-abi-20261011/scoped-__kfifo_init-candidate-physical.json
+physical,__kfifo_init,0,candidate_parameter,"{""argument"": 0, ""kind"": 2, ""name"": """", ""pointee_bytes"": 24, ""pointee_kind"": 4, ""pointee_name"": ""__kfifo"", ""tags"": [""arg:nonnull""]}",results/v-stored-address-abi-20261011/scoped-__kfifo_init-candidate-physical.json
+physical,__kfifo_init,1,candidate_parameter,"{""argument"": 1, ""kind"": 1, ""name"": ""unsigned int"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-__kfifo_init-candidate-physical.json
+physical,__kfifo_init,2,candidate_parameter,"{""argument"": 2, ""kind"": 1, ""name"": ""unsigned long"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-__kfifo_init-candidate-physical.json
+physical,__kfifo_init,3,candidate_parameter,"{""argument"": 3, ""kind"": 2, ""name"": """", ""pointee_bytes"": 8, ""pointee_kind"": 4, ""pointee_name"": ""__ebpfos_scalar_tail_1"", ""tags"": []}",results/v-stored-address-abi-20261011/scoped-__kfifo_init-candidate-physical.json
+physical,__kfifo_init,,candidate_.text_sha256,5657956d25aa6f7d8138f620517a0b93d80a48da7ef94202a529525e72852a56,results/v-stored-address-abi-20261011/scoped-__kfifo_init-candidate-physical.json
+scoped,bpf_dynptr_init,,baseline_codegen_rc,0,results/v-stored-address-abi-20261011/scoped-summary.json
+scoped,bpf_dynptr_init,,baseline_unsized_pointer_indices,[1],results/v-stored-address-abi-20261011/scoped-bpf_dynptr_init-baseline-physical.json
+physical,bpf_dynptr_init,0,baseline_parameter,"{""argument"": 0, ""kind"": 2, ""name"": """", ""pointee_bytes"": 16, ""pointee_kind"": 4, ""pointee_name"": ""bpf_dynptr_kern"", ""tags"": [""arg:nonnull""]}",results/v-stored-address-abi-20261011/scoped-bpf_dynptr_init-baseline-physical.json
+physical,bpf_dynptr_init,1,baseline_parameter,"{""argument"": 1, ""kind"": 2, ""name"": """", ""pointee_bytes"": 0, ""pointee_kind"": 0, ""pointee_name"": ""void"", ""tags"": []}",results/v-stored-address-abi-20261011/scoped-bpf_dynptr_init-baseline-physical.json
+physical,bpf_dynptr_init,2,baseline_parameter,"{""argument"": 2, ""kind"": 6, ""name"": ""bpf_dynptr_type"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-bpf_dynptr_init-baseline-physical.json
+physical,bpf_dynptr_init,3,baseline_parameter,"{""argument"": 3, ""kind"": 1, ""name"": ""unsigned int"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-bpf_dynptr_init-baseline-physical.json
+physical,bpf_dynptr_init,4,baseline_parameter,"{""argument"": 4, ""kind"": 1, ""name"": ""unsigned int"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-bpf_dynptr_init-baseline-physical.json
+physical,bpf_dynptr_init,,baseline_.text_sha256,be25a3aaa0313a25155b7667eb267dfbf4969fa051e2cea5c52987ede30e9e9e,results/v-stored-address-abi-20261011/scoped-bpf_dynptr_init-baseline-physical.json
+scoped,bpf_dynptr_init,,candidate_codegen_rc,0,results/v-stored-address-abi-20261011/scoped-summary.json
+scoped,bpf_dynptr_init,,candidate_unsized_pointer_indices,[],results/v-stored-address-abi-20261011/scoped-bpf_dynptr_init-candidate-physical.json
+physical,bpf_dynptr_init,0,candidate_parameter,"{""argument"": 0, ""kind"": 2, ""name"": """", ""pointee_bytes"": 16, ""pointee_kind"": 4, ""pointee_name"": ""bpf_dynptr_kern"", ""tags"": [""arg:nonnull""]}",results/v-stored-address-abi-20261011/scoped-bpf_dynptr_init-candidate-physical.json
+physical,bpf_dynptr_init,1,candidate_parameter,"{""argument"": 1, ""kind"": 6, ""name"": ""bpf_dynptr_type"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-bpf_dynptr_init-candidate-physical.json
+physical,bpf_dynptr_init,2,candidate_parameter,"{""argument"": 2, ""kind"": 1, ""name"": ""unsigned int"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-bpf_dynptr_init-candidate-physical.json
+physical,bpf_dynptr_init,3,candidate_parameter,"{""argument"": 3, ""kind"": 1, ""name"": ""unsigned int"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-bpf_dynptr_init-candidate-physical.json
+physical,bpf_dynptr_init,4,candidate_parameter,"{""argument"": 4, ""kind"": 2, ""name"": """", ""pointee_bytes"": 8, ""pointee_kind"": 4, ""pointee_name"": ""__ebpfos_scalar_tail_1"", ""tags"": []}",results/v-stored-address-abi-20261011/scoped-bpf_dynptr_init-candidate-physical.json
+physical,bpf_dynptr_init,,candidate_.text_sha256,f98d62ca2097c44827566453227754a90bee54aa3113ff46092b5d31e5e1276f,results/v-stored-address-abi-20261011/scoped-bpf_dynptr_init-candidate-physical.json
+scoped,freader_init_from_file,,baseline_codegen_rc,0,results/v-stored-address-abi-20261011/scoped-summary.json
+scoped,freader_init_from_file,,baseline_unsized_pointer_indices,[1],results/v-stored-address-abi-20261011/scoped-freader_init_from_file-baseline-physical.json
+physical,freader_init_from_file,0,baseline_parameter,"{""argument"": 0, ""kind"": 2, ""name"": """", ""pointee_bytes"": 56, ""pointee_kind"": 4, ""pointee_name"": ""freader"", ""tags"": [""arg:nonnull""]}",results/v-stored-address-abi-20261011/scoped-freader_init_from_file-baseline-physical.json
+physical,freader_init_from_file,1,baseline_parameter,"{""argument"": 1, ""kind"": 2, ""name"": """", ""pointee_bytes"": 0, ""pointee_kind"": 0, ""pointee_name"": ""void"", ""tags"": []}",results/v-stored-address-abi-20261011/scoped-freader_init_from_file-baseline-physical.json
+physical,freader_init_from_file,2,baseline_parameter,"{""argument"": 2, ""kind"": 1, ""name"": ""unsigned int"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-freader_init_from_file-baseline-physical.json
+physical,freader_init_from_file,3,baseline_parameter,"{""argument"": 3, ""kind"": 2, ""name"": """", ""pointee_bytes"": 168, ""pointee_kind"": 4, ""pointee_name"": ""file"", ""tags"": []}",results/v-stored-address-abi-20261011/scoped-freader_init_from_file-baseline-physical.json
+physical,freader_init_from_file,4,baseline_parameter,"{""argument"": 4, ""kind"": 1, ""name"": ""_Bool"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-freader_init_from_file-baseline-physical.json
+physical,freader_init_from_file,,baseline_.text_sha256,ae44dacf7a01695c9271da7d753dfe3af34088e1584c35ad20afef525b9f4118,results/v-stored-address-abi-20261011/scoped-freader_init_from_file-baseline-physical.json
+scoped,freader_init_from_file,,candidate_codegen_rc,0,results/v-stored-address-abi-20261011/scoped-summary.json
+scoped,freader_init_from_file,,candidate_unsized_pointer_indices,[],results/v-stored-address-abi-20261011/scoped-freader_init_from_file-candidate-physical.json
+physical,freader_init_from_file,0,candidate_parameter,"{""argument"": 0, ""kind"": 2, ""name"": """", ""pointee_bytes"": 56, ""pointee_kind"": 4, ""pointee_name"": ""freader"", ""tags"": [""arg:nonnull""]}",results/v-stored-address-abi-20261011/scoped-freader_init_from_file-candidate-physical.json
+physical,freader_init_from_file,1,candidate_parameter,"{""argument"": 1, ""kind"": 1, ""name"": ""unsigned int"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-freader_init_from_file-candidate-physical.json
+physical,freader_init_from_file,2,candidate_parameter,"{""argument"": 2, ""kind"": 1, ""name"": ""_Bool"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-freader_init_from_file-candidate-physical.json
+physical,freader_init_from_file,3,candidate_parameter,"{""argument"": 3, ""kind"": 2, ""name"": """", ""pointee_bytes"": 16, ""pointee_kind"": 4, ""pointee_name"": ""__ebpfos_scalar_tail_2"", ""tags"": []}",results/v-stored-address-abi-20261011/scoped-freader_init_from_file-candidate-physical.json
+physical,freader_init_from_file,,candidate_.text_sha256,4b9a3d46e1f8488f25856527cdfcd214f91e837076b24455e5b90169dfef0e8b,results/v-stored-address-abi-20261011/scoped-freader_init_from_file-candidate-physical.json
+scoped,insn_decode,,baseline_codegen_rc,0,results/v-stored-address-abi-20261011/scoped-summary.json
+scoped,insn_decode,,baseline_unsized_pointer_indices,[1],results/v-stored-address-abi-20261011/scoped-insn_decode-baseline-physical.json
+physical,insn_decode,0,baseline_parameter,"{""argument"": 0, ""kind"": 2, ""name"": """", ""pointee_bytes"": 112, ""pointee_kind"": 4, ""pointee_name"": ""insn"", ""tags"": [""arg:untrusted""]}",results/v-stored-address-abi-20261011/scoped-insn_decode-baseline-physical.json
+physical,insn_decode,1,baseline_parameter,"{""argument"": 1, ""kind"": 2, ""name"": """", ""pointee_bytes"": 0, ""pointee_kind"": 0, ""pointee_name"": ""void"", ""tags"": []}",results/v-stored-address-abi-20261011/scoped-insn_decode-baseline-physical.json
+physical,insn_decode,2,baseline_parameter,"{""argument"": 2, ""kind"": 1, ""name"": ""int"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-insn_decode-baseline-physical.json
+physical,insn_decode,3,baseline_parameter,"{""argument"": 3, ""kind"": 6, ""name"": ""insn_mode"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-insn_decode-baseline-physical.json
+physical,insn_decode,,baseline_.text_sha256,856859cb05042d5aa9651b5bdade4a6f2592bfa516bb708d1003432b83989216,results/v-stored-address-abi-20261011/scoped-insn_decode-baseline-physical.json
+scoped,insn_decode,,candidate_codegen_rc,0,results/v-stored-address-abi-20261011/scoped-summary.json
+scoped,insn_decode,,candidate_unsized_pointer_indices,[1],results/v-stored-address-abi-20261011/scoped-insn_decode-candidate-physical.json
+physical,insn_decode,0,candidate_parameter,"{""argument"": 0, ""kind"": 2, ""name"": """", ""pointee_bytes"": 112, ""pointee_kind"": 4, ""pointee_name"": ""insn"", ""tags"": [""arg:untrusted""]}",results/v-stored-address-abi-20261011/scoped-insn_decode-candidate-physical.json
+physical,insn_decode,1,candidate_parameter,"{""argument"": 1, ""kind"": 2, ""name"": """", ""pointee_bytes"": 0, ""pointee_kind"": 0, ""pointee_name"": ""void"", ""tags"": []}",results/v-stored-address-abi-20261011/scoped-insn_decode-candidate-physical.json
+physical,insn_decode,2,candidate_parameter,"{""argument"": 2, ""kind"": 1, ""name"": ""int"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-insn_decode-candidate-physical.json
+physical,insn_decode,3,candidate_parameter,"{""argument"": 3, ""kind"": 6, ""name"": ""insn_mode"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-insn_decode-candidate-physical.json
+physical,insn_decode,,candidate_.text_sha256,856859cb05042d5aa9651b5bdade4a6f2592bfa516bb708d1003432b83989216,results/v-stored-address-abi-20261011/scoped-insn_decode-candidate-physical.json
+scoped,insn_init,,baseline_codegen_rc,0,results/v-stored-address-abi-20261011/scoped-summary.json
+scoped,insn_init,,baseline_unsized_pointer_indices,[1],results/v-stored-address-abi-20261011/scoped-insn_init-baseline-physical.json
+physical,insn_init,0,baseline_parameter,"{""argument"": 0, ""kind"": 2, ""name"": """", ""pointee_bytes"": 112, ""pointee_kind"": 4, ""pointee_name"": ""insn"", ""tags"": [""arg:nonnull""]}",results/v-stored-address-abi-20261011/scoped-insn_init-baseline-physical.json
+physical,insn_init,1,baseline_parameter,"{""argument"": 1, ""kind"": 2, ""name"": """", ""pointee_bytes"": 0, ""pointee_kind"": 0, ""pointee_name"": ""void"", ""tags"": []}",results/v-stored-address-abi-20261011/scoped-insn_init-baseline-physical.json
+physical,insn_init,2,baseline_parameter,"{""argument"": 2, ""kind"": 1, ""name"": ""int"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-insn_init-baseline-physical.json
+physical,insn_init,3,baseline_parameter,"{""argument"": 3, ""kind"": 1, ""name"": ""int"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-insn_init-baseline-physical.json
+physical,insn_init,,baseline_.text_sha256,8cd4f17b5186a22042e4fd3746bffca9aa89f60be10f9606e0c2f51db109b641,results/v-stored-address-abi-20261011/scoped-insn_init-baseline-physical.json
+scoped,insn_init,,candidate_codegen_rc,0,results/v-stored-address-abi-20261011/scoped-summary.json
+scoped,insn_init,,candidate_unsized_pointer_indices,[],results/v-stored-address-abi-20261011/scoped-insn_init-candidate-physical.json
+physical,insn_init,0,candidate_parameter,"{""argument"": 0, ""kind"": 2, ""name"": """", ""pointee_bytes"": 112, ""pointee_kind"": 4, ""pointee_name"": ""insn"", ""tags"": [""arg:nonnull""]}",results/v-stored-address-abi-20261011/scoped-insn_init-candidate-physical.json
+physical,insn_init,1,candidate_parameter,"{""argument"": 1, ""kind"": 1, ""name"": ""int"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-insn_init-candidate-physical.json
+physical,insn_init,2,candidate_parameter,"{""argument"": 2, ""kind"": 1, ""name"": ""int"", ""pointee_bytes"": 0, ""pointee_kind"": null, ""pointee_name"": null, ""tags"": []}",results/v-stored-address-abi-20261011/scoped-insn_init-candidate-physical.json
+physical,insn_init,3,candidate_parameter,"{""argument"": 3, ""kind"": 2, ""name"": """", ""pointee_bytes"": 8, ""pointee_kind"": 4, ""pointee_name"": ""__ebpfos_scalar_tail_1"", ""tags"": []}",results/v-stored-address-abi-20261011/scoped-insn_init-candidate-physical.json
+physical,insn_init,,candidate_.text_sha256,c543db491fd6280a2b3112908bb0f31e198945123f0e8e7f0c4657f3bbb9f384,results/v-stored-address-abi-20261011/scoped-insn_init-candidate-physical.json
+scope,,,cleared_prototype_candidates,"__kfifo_init,bpf_dynptr_init,freader_init_from_file,insn_init",results/v-stored-address-abi-20261011/scoped-summary.json
+scope,,,partial_prototype_candidates,HUF_DecompressFastArgs_init,results/v-stored-address-abi-20261011/scoped-summary.json
+scope,,,unchanged_prototype_candidates,"ZSTD_checkContinuity,ZSTD_insertBlock,insn_decode",results/v-stored-address-abi-20261011/scoped-summary.json
+scope,,,affected_quick_checked_functions,8,results/v-stored-address-abi-20261011/scoped-summary.json
+scope,,,new_full_runs,0,results/v-stored-address-abi-20261011/scoped-summary.json
+scope,,,new_linux_loads,0,results/v-stored-address-abi-20261011/scoped-summary.json
+regression,regsafe,,new_stored_address_match,0,results/v-stored-address-abi-20261011/screen.csv; scanned named regression rows
+regression,regs_exact,,new_stored_address_match,0,results/v-stored-address-abi-20261011/screen.csv; scanned named regression rows
+regression,init_scattered_cpuid_features,,new_stored_address_match,0,results/v-stored-address-abi-20261011/screen.csv; scanned named regression rows
+regression,inat_get_avx_attribute,,new_stored_address_match,0,results/v-stored-address-abi-20261011/screen.csv; scanned named regression rows
+regression,is_x86_event,,new_stored_address_match,0,results/v-stored-address-abi-20261011/screen.csv; scanned named regression rows
+host,,,positive_cases,25,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,excluded_cases,38,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,read_address_argument_type_checks,True,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,idempotent,True,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,pointer_result_and_source_prototype_retained,True,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,prepared_reader_slot_retained_and_body_rechecked,True,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,ignored_forwarding_propagates_in_either_module_order_and_rechecks_bodies,True,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,read_forwarding_declarations_retained_and_changed_bodies_rechecked,True,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,extracted_logical_abi_preserved,True,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,linker_refuses_pointer_record_mismatch,True,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,callback_table_source_prototype_preserved,True,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,unused_argument_linker_refuses_pointer_record_mismatch,True,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,unused_call_preserves_operand_effects,True,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,returned_view_profiles,14,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,excluded_returned_view_profiles,16,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,returned_call_results_checked_for_writes,True,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,scalar_return_callers_close_returned_view_uses,True,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,explicit_narrow_address_roundtrip_excluded,True,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,pointer_promises_do_not_change_prepared_result_interface,True,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,returned_views_lower_in_either_module_order_and_after_extraction,True,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,pointer_derived_indices_use_prepared_address_words_after_extraction,True,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,narrowed_alignment_indices_and_forwarded_views_retained,True,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,null_and_reconstructed_index_bases_excluded,True,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,loaded_indices_keep_input_interface_and_packed_records_are_not_repacked,True,results/v-stored-address-abi-20261011/final-host/summary.json
+host,,,stock_admission_claim,False,results/v-stored-address-abi-20261011/final-host/summary.json
+differential,store_address_value,,paired_cases,8192,results/v-stored-address-abi-20261011/coherent-differential/comparison.json
+differential,store_address_value,,differences,0,results/v-stored-address-abi-20261011/coherent-differential/comparison.json
+differential,store_address_value,,vcpus,4,results/v-stored-address-abi-20261011/coherent-differential/comparison.json
+differential,store_address_value,,image,/workspaces/repository/.build/wk-typed-store-a79e8e343/image/arch/x86/boot/bzImage,results/v-stored-address-abi-20261011/coherent-differential/comparison.json
+differential,store_address_value,,image_sha256,29ff660fa443c51d2c73e0d179cf8f0db222638828465e696e76088703d7be58,results/v-stored-address-abi-20261011/coherent-differential/comparison.json
+differential,store_address_value,,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,results/v-stored-address-abi-20261011/coherent-differential/comparison.json
+differential,store_address_value,,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,results/v-stored-address-abi-20261011/coherent-differential/comparison.json
+differential,store_address_value,,verifier_entry,__wk_btf_73746f72655f616464726573735f76616c7565,results/v-stored-address-abi-20261011/coherent-differential/comparison.json
+differential,store_address_value,,distinct_return_values,8000,results/v-stored-address-abi-20261011/coherent-differential/comparison.json
+differential,store_address_value,,llvm_version,Ubuntu LLVM version 18.1.3,results/v-stored-address-abi-20261011/coherent-differential/comparison.json
+differential,store_address_value,,native_guest_identity,ESCcESC[?7lESC[2JLinux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,results/v-stored-address-abi-20261011/coherent-differential/native-kvm.log
+differential,store_address_value,,native_cases_sha256,0291a39ef1bde68d00f140dd778ad380ba61ae881053b0641970abfbe5092604,results/v-stored-address-abi-20261011/coherent-differential/native-kvm.log
+case,store_address_value,0,native_six_output_words,0000000000340000 0000000100000100 0000000000000001 0000000100340100 0000000100000101 000000e11110e1ae,results/v-stored-address-abi-20261011/coherent-differential/native-kvm.log
+case,store_address_value,1,native_six_output_words,0000000000360000 0000000100000200 0000000000000001 0000000100360200 0000000100000202 000000e111b9c32d,results/v-stored-address-abi-20261011/coherent-differential/native-kvm.log
+case,store_address_value,4095,native_six_output_words,8000000000320000 0000000080004040 0000000000000001 8000000080324040 0000000080004080 0000007090a0982f,results/v-stored-address-abi-20261011/coherent-differential/native-kvm.log
+case,store_address_value,8191,native_six_output_words,000000007fcdffff 0000000080004040 0000000000000001 00000000ffcdbfbf 0000000080004080 0000009a6faef65b,results/v-stored-address-abi-20261011/coherent-differential/native-kvm.log
+differential,store_address_value,,bpf_guest_identity,ESCcESC[?7lESC[2JLinux (none) 7.1.8 #1 SMP PREEMPT Sun Oct 11 07:25:12 UTC 2026 x86_64 GNU/Linux,results/v-stored-address-abi-20261011/coherent-differential/bpf-kvm.log
+differential,store_address_value,,bpf_cases_sha256,0291a39ef1bde68d00f140dd778ad380ba61ae881053b0641970abfbe5092604,results/v-stored-address-abi-20261011/coherent-differential/bpf-kvm.log
+case,store_address_value,0,bpf_six_output_words,0000000000340000 0000000100000100 0000000000000001 0000000100340100 0000000100000101 000000e11110e1ae,results/v-stored-address-abi-20261011/coherent-differential/bpf-kvm.log
+case,store_address_value,1,bpf_six_output_words,0000000000360000 0000000100000200 0000000000000001 0000000100360200 0000000100000202 000000e111b9c32d,results/v-stored-address-abi-20261011/coherent-differential/bpf-kvm.log
+case,store_address_value,4095,bpf_six_output_words,8000000000320000 0000000080004040 0000000000000001 8000000080324040 0000000080004080 0000007090a0982f,results/v-stored-address-abi-20261011/coherent-differential/bpf-kvm.log
+case,store_address_value,8191,bpf_six_output_words,000000007fcdffff 0000000080004040 0000000000000001 00000000ffcdbfbf 0000000080004080 0000009a6faef65b,results/v-stored-address-abi-20261011/coherent-differential/bpf-kvm.log
+differential,store_address_value,,verifier_summary,processed 56 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,results/v-stored-address-abi-20261011/coherent-differential/stock-verifier.log
+attempt,store_address_value,,initial-differential_native_executed_cases,8192,results/v-stored-address-abi-20261011/initial-differential/native-kvm.log
+attempt,store_address_value,,initial-differential_native_status,0,results/v-stored-address-abi-20261011/initial-differential/native-kvm.log
+attempt,store_address_value,,initial-differential_bpf_executed_cases,0,results/v-stored-address-abi-20261011/initial-differential/bpf-kvm.log
+attempt,store_address_value,,initial-differential_bpf_status,1,results/v-stored-address-abi-20261011/initial-differential/bpf-kvm.log
+attempt,store_address_value,,differential_native_executed_cases,8192,results/v-stored-address-abi-20261011/differential/native-kvm.log
+attempt,store_address_value,,differential_native_status,0,results/v-stored-address-abi-20261011/differential/native-kvm.log
+attempt,store_address_value,,differential_bpf_executed_cases,8192,results/v-stored-address-abi-20261011/differential/bpf-kvm.log
+attempt,store_address_value,,differential_bpf_status,0,results/v-stored-address-abi-20261011/differential/bpf-kvm.log
+attempt,store_address_value,,coherent-differential_native_executed_cases,8192,results/v-stored-address-abi-20261011/coherent-differential/native-kvm.log
+attempt,store_address_value,,coherent-differential_native_status,0,results/v-stored-address-abi-20261011/coherent-differential/native-kvm.log
+attempt,store_address_value,,coherent-differential_bpf_executed_cases,8192,results/v-stored-address-abi-20261011/coherent-differential/bpf-kvm.log
+attempt,store_address_value,,coherent-differential_bpf_status,0,results/v-stored-address-abi-20261011/coherent-differential/bpf-kvm.log
+attempt,store_address_value,,initial_verifier_failure,arg#1 reference type('UNKNOWN ') size cannot be determined: -22; 14 processed instructions,results/v-stored-address-abi-20261011/initial-differential/stock-verifier.log
+toolchain,,,interposition-old-types-first_address_rewrites,0,results/v-stored-address-abi-20261011/interposition-old-types-first.log
+toolchain,,,interposition-new-packets-first_address_rewrites,1,results/v-stored-address-abi-20261011/interposition-new-packets-first.log
+identity,,,units_sha256,4e0bd25be9531214b3c53de642f6a06a762bb945b3c6c15bca6a80f7f2162da1,results/v-stored-address-abi-20261011/units
+identity,,,arg-packets.so_sha256,b1669fab96dc1bd077864c28b71d6a6701e3d77580aac2324699615b39c82ca0,results/v-stored-address-abi-20261011/arg-packets.so
+identity,,,types.so_sha256,b17cee1184e6bbd9b06ed47fbb6a502bee16a5f6e3cd38f8f54d6733cbfe3d45,results/v-stored-address-abi-20261011/types.so
+identity,,,initial-types.so_sha256,3ae8bc24803a8872cd7fd722d76b56b24a7d03a52e75a6a9be19b5412e5d4e0b,results/v-stored-address-abi-20261011/initial-types.so
+identity,,,initial-arg-packets.so_sha256,f4207a978d60ed050149d12157606640d08b2a345b67949a14037b7e34d42c03,results/v-stored-address-abi-20261011/initial-arg-packets.so
+identity,,,program.o_sha256,9310d3b3212974e7fc4ec247bea5e200bfab960c4a98c0754a8e829820ade233,results/v-stored-address-abi-20261011/differential-build/program.o
+identity,,,program.o_sha256,9310d3b3212974e7fc4ec247bea5e200bfab960c4a98c0754a8e829820ade233,results/v-stored-address-abi-20261011/coherent-differential-build/program.o
+identity,,,control.c_sha256,6bdd76f6cd4d80a3b3557e618e1c3406cd1105dc913e6adaa2be29d096c9504d,results/v-stored-address-abi-20261011/control.c
+identity,,,native.bc_sha256,8cdecdf5c288182686fec10892f1439cd248cbfb32706b59c8f795a76849b173,results/v-stored-address-abi-20261011/native.bc
+identity,,,linked.bc_sha256,3e50fd45089e892f61034eee1aa10116854b37aaa57651f3a6240e4d37dfc3c7,results/v-stored-address-abi-20261011/generic-prepared/linked.bc
+source_identity,,,tools/componentizer/idioms/address_value_arguments.h_sha256,2f8643ce6385b738634f502b6fe4c1eab9aae66fc3fc7d8a03af38fc7f035cd6,results/v-stored-address-abi-20261011/source/tools/componentizer/idioms/address_value_arguments.h
+source_identity,,,tools/componentizer/idioms/pointer_representation_stores.h_sha256,552dde2482a639a22c57b0369a5cf2ac40deb9e76e333e09e5d088e08ecc53d0,results/v-stored-address-abi-20261011/source/tools/componentizer/idioms/pointer_representation_stores.h
+source_identity,,,tools/componentizer/idioms/test_address_value_arguments.py_sha256,efe0f9ea609991d379ec1c4bf7c5ce652fa04aa551a011a42ca9d402fa521599,results/v-stored-address-abi-20261011/source/tools/componentizer/idioms/test_address_value_arguments.py
+source_identity,,,tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c_sha256,4cc4d5936af714f0d9dc0687debab99f8d88ddf5dbc6d61559a24eee1527aa5b,results/v-stored-address-abi-20261011/source/tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c
+archive,,,archive,results/v-stored-address-abi-20261011.tar.gz,verified every raw member against raw-manifest.json
+archive,,,bytes,44217609,verified every raw member against raw-manifest.json
+archive,,,files,3351,verified every raw member against raw-manifest.json
+archive,,,sha256,2c2fc63c638b8743933115c590962efb77f9df60d27a3a8960ca9b8e111df2ef,verified every raw member against raw-manifest.json

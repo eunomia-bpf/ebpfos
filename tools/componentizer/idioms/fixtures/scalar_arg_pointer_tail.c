@@ -139,13 +139,34 @@ __attribute__((noinline)) word eight_optional_outputs(volatile word *a,
   return *a * 67 + *b * 127 + *c * 257 + *d * 521 + seed + amount;
 }
 #endif
+#ifdef ADDRESS_VALUE_STORE_CONTROL
+struct address_slot { void *saved; word cookie; };
+// A saved address is observed as representation bits; it is never dereferenced.
+__attribute__((noinline)) void store_address_value(struct address_slot *out,
+    void *value, word cookie) {
+  out->saved=value;
+  out->cookie=cookie;
+}
+#endif
 struct context { word args[5]; word result; };
 #ifdef ADDRESS_SMALL_COPY_CONTROL
 __attribute__((optnone))
 #endif
 __attribute__((section("syscall"))) int __v_scalar_driver(struct context *ctx) {
   word p = ctx->args[2] ^ ctx->args[4], q = ctx->args[3] + ctx->args[1];
-#ifdef ADDRESS_SMALL_COPY_CONTROL
+#ifdef ADDRESS_VALUE_STORE_CONTROL
+  volatile word *words=ctx->args;
+  word seed=words[0], bits=words[1] ^ (words[2] << 17);
+  struct address_slot slot={(void *)0,0};
+  store_address_value(&slot,(void *)bits,seed*257+words[4]);
+  words[0]=(word)slot.saved;
+  words[1]=slot.cookie;
+  words[2]=slot.saved==(void *)bits;
+  words[3]=(word)slot.saved ^ slot.cookie;
+  words[4]=slot.cookie+seed;
+  ctx->result=words[0]*17+words[1]*31+words[2]*47+words[3]*67+words[4]*127;
+  return 0;
+#elif defined(ADDRESS_SMALL_COPY_CONTROL)
   volatile word *words=ctx->args;
   word seed=words[0];
   struct node leaf={(const struct node *)0,p};

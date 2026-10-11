@@ -5,3 +5,4 @@ final,counterexample,global qualifier checks pass; original runqueues VAR lost p
 complete,pass,five admits and fifteen rejects with qualifier fixture
 product,pass,"fixture removed: direct template rejects, selected global admits"
 differential,pass,4096 sequential pairs and 32 four-CPU rounds match separate native Linux
+fixture-replay,pass,zero-context fixture passes git apply --check --unidiff-zero against the landed kernel

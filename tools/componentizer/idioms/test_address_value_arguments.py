@@ -109,7 +109,13 @@ define internal i64 @forward(ptr %output, ptr %input) !dbg !20 {
         ('forwarded-atomic', '%r = call i64 @forward(ptr %b, ptr %a)\n ret i64 %r', forwarding.replace('load volatile ptr, ptr %input, align 8', 'load atomic ptr, ptr %input acquire, align 8'), '', slot_signature, '', False),
         ('forwarded-unknown', '%r = call i64 @forward(ptr %b, ptr %a)\n ret i64 %r', forwarding.replace('ret i64 19, !dbg !25', 'call void @unknown(ptr %input), !dbg !25\n ret i64 19, !dbg !25') + '\ndeclare void @unknown(ptr)', '', slot_signature, '', False),
         ('stored-pointer', '%x = load ptr, ptr %a\n store ptr %x, ptr %b\n ret i64 %n', slots, '', slot_signature, '', True),
-        ('stored-incoming', 'store ptr %a, ptr %b\n ret i64 %n', slots, '', slot_signature, '', False),
+        ('stored-incoming', 'store ptr %a, ptr %b\n ret i64 %n', slots, '', slot_signature, '', True),
+        ('stored-incoming-nonnull-output', 'store ptr %a, ptr %b\n ret i64 %n', slots+'\n!17 = !{!18}\n!18 = !{!"btf_decl_tag", !"arg:nonnull"}', '', slot_signature, '', True),
+        ('stored-incoming-nonnull-owned', 'store ptr %a, ptr %b\n ret i64 %n', slots+'\n!17 = !{!18}\n!18 = !{!"btf_decl_tag", !"arg:nonnull"}', '', slot_signature, ', annotations: !7', False),
+        ('stored-incoming-dereference', 'store ptr %a, ptr %b\n %x = load i64, ptr %a\n ret i64 %x', slots, '', slot_signature, '', False),
+        ('stored-incoming-atomic', 'store atomic ptr %a, ptr %b release, align 8\n ret i64 %n', slots, '', slot_signature, '', False),
+        ('stored-incoming-external', 'store ptr %a, ptr @external_slot\n ret i64 %n', slots + '\n@external_slot = global ptr null', '', slot_signature, '', False),
+        ('stored-incoming-owned', 'store ptr %a, ptr %b\n ret i64 %n', slots, '', slot_signature, ', annotations: !7', False),
         ('stored-atomic', '%x = load ptr, ptr %a\n store atomic ptr %x, ptr %b release, align 8\n ret i64 %n', slots, '', slot_signature, '', False),
         ('stored-external', '%x = load ptr, ptr %a\n store ptr %x, ptr @external_slot\n ret i64 %n', slots + '\n@external_slot = global ptr null', '', slot_signature, '', False),
         ('stored-partial', '%x = load ptr, ptr %a\n %bits = ptrtoint ptr %x to i64\n %small = trunc i64 %bits to i32\n store i32 %small, ptr %b\n ret i64 %n', slots, '', slot_signature, '', False),
@@ -174,6 +180,8 @@ define i64 @caller(i64 %n, ptr %memory) {
 declare void @llvm.dbg.value(metadata, metadata, metadata)
 !16 = !DILocalVariable(name: "output", arg: 2, scope: !4, file: !1, line: 1, type: !15)
 '''
+        if name in ('stored-incoming-nonnull-output', 'stored-incoming-nonnull-owned'):
+            extra = extra.replace('type: !15)', 'type: !15, annotations: !17)')
         p = source(name, body, extra, attributes, signature, tag)
         output = a.out / (name + '.bc')
         run(name, [*opt, p, '-o', output])

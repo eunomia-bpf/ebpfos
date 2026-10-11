@@ -1,11 +1,7 @@
 diff --git a/tools/bpf/resolve_btfids/percpu_layout.c b/tools/bpf/resolve_btfids/percpu_layout.c
-index 58840b4bf..16ac184a5 100644
 --- a/tools/bpf/resolve_btfids/percpu_layout.c
 +++ b/tools/bpf/resolve_btfids/percpu_layout.c
-@@ -15,6 +15,36 @@ static int by_offset(const void *left, const void *right)
- 	return (a->offset > b->offset) - (a->offset < b->offset);
- }
- 
+@@ -17,0 +18,30 @@
 +/* Test-only: recover two actual canonical source qualifiers in this GCC BTF.
 + * No memory layout, field obligation, write authority or trust is added.
 + */
@@ -36,14 +32,5 @@ index 58840b4bf..16ac184a5 100644
 + return 0;
 +}
 +
- struct btf *btf_percpu_layout(const struct btf *source, const char *alias)
- {
- 	const struct btf_type *section, *variable;
-@@ -96,6 +126,7 @@ struct btf *btf_percpu_layout(const struct btf *source, const char *alias)
- 	err = btf__add_var(result, alias, BTF_VAR_GLOBAL_ALLOCATED, root_id);
- 	if (err != alias_id)
- 		goto out;
+@@ -98,0 +129 @@
 +	if (qualified_load_fixture(result)) goto out;
- 	free(fields);
- 	return result;
- out:

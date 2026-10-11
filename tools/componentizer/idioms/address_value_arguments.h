@@ -46,8 +46,8 @@ inline bool unusedAddressArgument(llvm::Argument &argument) {
   return true;
 }
 // Hashing and comparing an incoming address consumes its representation, even
-// when the hash indexes a different object. Close every pointer use: no load,
-// store, reconstructed pointer, escaped call or acquired memory authority.
+// when the hash indexes a different object. Close every pointer use: no
+// dereference, reconstructed pointer, escaped call or acquired memory authority.
 inline bool numericAddressArgument(llvm::Argument &argument) {
   using namespace llvm;
   SmallVector<Value *, 8> pending{&argument}; SmallPtrSet<Value *, 16> seen;
@@ -65,6 +65,13 @@ inline bool numericAddressArgument(llvm::Argument &argument) {
         observed = true; continue;
       }
       if (isa<ICmpInst>(user)) { observed = true; continue; }
+      // Saving a full address in declared unowned representation storage
+      // observes its bits. The destination keeps its own bounded write ABI;
+      // this value obtains no pointee, reference or publication authority.
+      if (auto *store = dyn_cast<StoreInst>(user); store &&
+          store->getValueOperand() == value && pointerRepresentationStore(*store)) {
+        observed = true; continue;
+      }
       if (auto *gep = dyn_cast<GetElementPtrInst>(user)) {
         if (gep->getPointerOperand() != value || gep->getPointerAddressSpace()) return false;
         pending.push_back(gep); continue;

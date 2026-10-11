@@ -70,7 +70,9 @@ inline bool pointerRepresentationStorage(llvm::Value *address) {
   auto *argument=destination ? destination->root : nullptr;
   if(!argument || argument->hasByValAttr() || argument->hasInAllocaAttr() ||
       argument->hasPreallocatedAttr())return false;
-  auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(scalarArgumentSource(*argument)));
+  // arg:nonnull constrains the output address, not its slot ownership.
+  // Keep checking the exact unannotated source fields after ABI recovery.
+  auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(scalarArgumentSource(*argument, false, true)));
   if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
       !pointer->getAnnotations().empty() || pointer->getDWARFAddressSpace() ||
       pointer->getSizeInBits()!=64)return false;
