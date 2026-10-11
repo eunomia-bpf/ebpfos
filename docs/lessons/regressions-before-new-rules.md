@@ -38,6 +38,14 @@ and the selected 15-root closure lower bound pass independent readback.
 This recurrence makes the first-stop distinction concrete: removal of an
 internal-map loader barrier can expose a later body failure rather than
 supply admission. It is selected load feedback, not a full-image delta.
+The [49-root filesystem/memory tail/CSV](../history/wk-runs/wk-early-losses-20261011T0716.md)
+recovers 44 more map-stopped bodies and V's `bad_inode_rename2` argument-ABI
+failure. Its real whole-source body independently admits and is selected-closed;
+four named nullable-pointer rejections remain. All 49 actual objects/raw
+triplets, 103 named checks and the 34-root selected closure bound match
+readback. This supplies the prepared-source counterpart to the scoped ABI
+repair, without turning multiple compiler/image changes into isolated rule
+credit or aggregating differing sysfs protocols into a whole-image verdict.
 
 ## What happened
 

@@ -1,0 +1,189 @@
+scope,function_or_metric,before_or_prior_cause,after_or_value,unit_or_verdict,raw_source
+selected KVM,all_named_subprogram_records,,103,value,result.json.gz
+selected KVM,baseline,,"""results/wk-20261011T020934Z""",value,result.json.gz
+selected KVM,compiled,,49,value,result.json.gz
+selected KVM,control_seconds,,50.913766712881625,seconds,result.json.gz
+selected KVM,entries_executed,,false,value,result.json.gz
+selected KVM,guest_memory_mib,,4096,value,result.json.gz
+selected KVM,guest_vcpus,,4,value,result.json.gz
+selected KVM,independent_compile_calls,,0,value,result.json.gz
+selected KVM,operations,,"{""stock_load_executed"": 49}",value,result.json.gz
+selected KVM,own_body_admitted,,45,value,result.json.gz
+selected KVM,own_body_statuses,,"{""admitted"": 45, ""rejected"": 4}",value,result.json.gz
+selected KVM,parent,,"""results/wk-20261011T052645Z""",value,result.json.gz
+selected KVM,parent_rows_modified,,false,value,result.json.gz
+selected KVM,preparation_calls,,0,value,result.json.gz
+selected KVM,recovered_by_prior_cause,,"{""codegen: unsupported argument ABI"": 1, ""map_ownership: map is exclusively owned by another BPF program"": 44}",value,result.json.gz
+selected KVM,scope,,"""all newly prepared prior-loss roots excluding the previous disjoint 264-root cohorts, bounded selected KVM feedback only; not a full-image admission or closure delta""",value,result.json.gz
+selected KVM,selected,,49,value,result.json.gz
+selected KVM,stock_phase_seconds,,38.76221917569637,seconds,result.json.gz
+independent raw audit,compared_fields,,"[""admitted"", ""own_body_verdict"", ""global_root_verified"", ""verification"", ""verifier_class"", ""verifier_message"", ""verifier_instruction"", ""failed_subprogram"", ""subprogram_verdicts"", ""load_verification""]",value,audit.json.gz
+independent raw audit,complete_loaded_object_keys_matched,,true,value,audit.json.gz
+independent raw audit,complete_raw_records,,49,value,audit.json.gz
+independent raw audit,elapsed_seconds,,5.67771777883172,seconds,audit.json.gz
+independent raw audit,named_subprogram_records,,103,value,audit.json.gz
+independent raw audit,new_KVM_calls,,0,value,audit.json.gz
+independent raw audit,new_compiler_calls,,0,value,audit.json.gz
+independent raw audit,parent_objects_and_fields_unchanged,,true,value,audit.json.gz
+independent raw audit,partial_closure_lower_bound_matched,,true,value,audit.json.gz
+independent raw audit,scope,,"""independent complete raw-triplet, named-subprogram, whole-object/protocol and partial fixed-point readback; no new compiler/KVM calls""",value,audit.json.gz
+independent raw audit,selected,,49,value,audit.json.gz
+actual load protocol,verifier_log_level,,2,value,verdict-cache-inputs.json.gz
+actual load protocol,section_layout,,"""ordinary BPF sections""",value,verdict-cache-inputs.json.gz
+actual load protocol,guest_sysfs,,"""mounted before loading""",value,verdict-cache-inputs.json.gz
+actual load protocol,field_authority_sha256,,"""dc60f6d9223c0756c338d78992a643415aca3fe494d89286ad92443fcfd0531f""",value,verdict-cache-inputs.json.gz
+actual verifier,image,,02f0344391264e5dd7de3d15a8ed600074cfe9f6887c734bbeaa8481accb4e89,sha256,verdict-cache-inputs.json.gz
+actual verifier,btf,,e2bce75af19bc3c3f5614db6e28880e7da0c72183748aef5f455a2a3537abea3,sha256,verdict-cache-inputs.json.gz
+actual verifier,loader,,a0c3a1241da90f396f2a8dcc2fe281286b0823d511422cc6d6a29d46aa191680,sha256,verdict-cache-inputs.json.gz
+partial fixed-point lower bound,selected_closed,,34,functions,result.json.gz
+selected named root,__initstub__kmod_vmstat__471_2231_vmstat_late_init7,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,__initstub__kmod_vmstat__471_2231_vmstat_late_init7,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,__initstub__kmod_vmstat__471_2231_vmstat_late_init7,,a53d5a93ce0f49fff397b0a0f238ee6d3816db4592f8a044dda1d3d7c8dbe9d7,sha256,selection.json.gz
+selected named root,memmap_boot_pages_add,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,memmap_boot_pages_add,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,memmap_boot_pages_add,,a341b98757b7fed0000a6963a48aee08c202d1c2aea435bba0bc0ab8de731087,sha256,selection.json.gz
+selected named root,early_init_on_free,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,early_init_on_free,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,early_init_on_free,,8d4459c0aef02ad4a2d5f2412be5122985aff5306b128be9e43f4e16f176461c,sha256,selection.json.gz
+selected named root,cmdline_parse_movablecore,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,cmdline_parse_movablecore,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,cmdline_parse_movablecore,,7e6bff22d6afab593dda05b61d9f47a5496ebeaaae85bade1b4a032828b63243,sha256,selection.json.gz
+selected named root,calculate_node_totalpages,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,calculate_node_totalpages,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,calculate_node_totalpages,,6d7dee72ebc03163098d3858c6df474dab7392d4adebb4869e646147dd43b6b8,sha256,selection.json.gz
+selected named root,__initstub__kmod_percpu__565_3388_percpu_enable_async4,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,__initstub__kmod_percpu__565_3388_percpu_enable_async4,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,__initstub__kmod_percpu__565_3388_percpu_enable_async4,,01d51c1e5be4fe2d12c86ef55b8357d28cf6f9926739a268b9a1b156ccf2dee8,sha256,selection.json.gz
+selected named root,pcpu_nr_pages,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,pcpu_nr_pages,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,pcpu_nr_pages,,905c13d50b58ef79314b110446bf317cfd632b594c723d03fbdf5e0587480c7b,sha256,selection.json.gz
+selected named root,setup_slab_nomerge,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,setup_slab_nomerge,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,setup_slab_nomerge,,38ce3b4076643f98288bab4fb0d5f5e0cb9a548c81ec4ecd5226bd697534a9f0,sha256,selection.json.gz
+selected named root,setup_slab_merge,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,setup_slab_merge,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,setup_slab_merge,,82fbd9bee0b59d278272b5310f780c911143598e4c5b445cac58735b74b442bf,sha256,selection.json.gz
+selected named root,slab_unmergeable,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,slab_unmergeable,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,slab_unmergeable,,99d48ea10265525a92ac21e5b834d9ccb7668b4871232f1148dc2c38e74a6101,sha256,selection.json.gz
+selected named root,workingset_eviction,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,workingset_eviction,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,workingset_eviction,,988bbf72e9a3b38ea430b2d3d64e07629c0aface9d17d75bcdb6253d97965c59,sha256,selection.json.gz
+selected named root,set_nohugevmalloc,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,set_nohugevmalloc,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,set_nohugevmalloc,,dc0a6e8181fb7f30f4a3fb4aef8dd1e4202a95563ce7418131021c7f2f031b5b,sha256,selection.json.gz
+selected named root,set_nohugeiomap,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,set_nohugeiomap,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,set_nohugeiomap,,285894b4c0a47cf53de6f8a5d0f393a72e14292fe8bcdba57c38ca6e70429d43,sha256,selection.json.gz
+selected named root,should_skip_region,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,should_skip_region,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,should_skip_region,,a31b082500599e59af15a5b2b532c9bf4bc6c02d2bf97ac09eed014ef26afe95,sha256,selection.json.gz
+selected named root,memblock_has_mirror,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,memblock_has_mirror,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,memblock_has_mirror,,7cd7b948f11fe41af869620cce43ebabbd15bf8a0ffddac7e0521f79e4f4b74f,sha256,selection.json.gz
+selected named root,memblock_set_current_limit,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,memblock_set_current_limit,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,memblock_set_current_limit,,0ac0ba3147c3dc023c6b893bdc0b54b22956c21f7ebbd372d0d9174f2f33fee1,sha256,selection.json.gz
+selected named root,memblock_allow_resize,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,memblock_allow_resize,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,memblock_allow_resize,,af92e61ba475911e6d39ee8387f793a50e55e71ff8b3644b3d35b8fc2cfd7f8d,sha256,selection.json.gz
+selected named root,reset_all_zones_managed_pages,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,reset_all_zones_managed_pages,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,reset_all_zones_managed_pages,,0b03466128e5f3af411bb9c0c7a5430b06c6a17a7ef3610da4805647698c58a8,sha256,selection.json.gz
+selected named root,setup_slub_min_order,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,setup_slub_min_order,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,setup_slub_min_order,,2041232f704c507736dbd4bca327fbce6930a7094b525f917b97e4cdb59c22f8,sha256,selection.json.gz
+selected named root,setup_slub_max_order,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,setup_slub_max_order,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,setup_slub_max_order,,ee91150e1921601b162891480cdc544c1c208b69f026464f10f4c59703eb82c8,sha256,selection.json.gz
+selected named root,early_ioremap_debug_setup,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,early_ioremap_debug_setup,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,early_ioremap_debug_setup,,a4fbc9048111a66d9b70690e4537c9d8b8278eee1cb47b2c38c9bc96b6435c78,sha256,selection.json.gz
+selected named root,__initstub__kmod_early_ioremap__438_105_check_early_ioremap_leak7,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,__initstub__kmod_early_ioremap__438_105_check_early_ioremap_leak7,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,__initstub__kmod_early_ioremap__438_105_check_early_ioremap_leak7,,86a4e8be014ebd89146c5f1c6d031183b329a9bfdc7e8d5dbb76ba8219f9c136,sha256,selection.json.gz
+selected named root,early_ioremap_reset,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,early_ioremap_reset,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,early_ioremap_reset,,a7ab6fa5ddb0448f351e6540c1b759698a4e0fb4487726097375f1b51029bf8a,sha256,selection.json.gz
+selected named root,early_ioremap_setup,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,early_ioremap_setup,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,early_ioremap_setup,,c7df39a7c678e8fefb496d1725f2b42c24f3974d71d332be3406da536c3f40ad,sha256,selection.json.gz
+selected named root,execmem_is_rox,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,execmem_is_rox,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,execmem_is_rox,,9cbbf0d49d11f6b2f9b622a0fb43b1a8502877ba42b98462a43fbbdb3220ecd7,sha256,selection.json.gz
+selected named root,get_max_files,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,get_max_files,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,get_max_files,,faeff301e15d7fa5024cebf1dd2a3c58b8b2c66c7c0e1c26cfb9d3912b105b0e,sha256,selection.json.gz
+selected named root,files_maxfiles_init,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,files_maxfiles_init,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,files_maxfiles_init,,fd46903a0c6c91efbf3c4f29e910a32834b9f65be21ce21c3936f47a7262572d,sha256,selection.json.gz
+selected named root,path_noexec,pointer_provenance: # invalid mem access '<symbol>',R1 invalid mem access 'untrusted_ptr_or_null_',rejected,per-function.jsonl.gz
+selected closure lower bound,path_noexec,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,path_noexec,,46a8941228d795690ec93e87d6fc990227cc8d7d13d972cdca630158db8f4ae1,sha256,selection.json.gz
+selected named root,too_many_pipe_buffers_soft,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,too_many_pipe_buffers_soft,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,too_many_pipe_buffers_soft,,e283d8ff38a72fdae860ede4c4b1c3595129f885ae9b0535ba958772473e6445,sha256,selection.json.gz
+selected named root,too_many_pipe_buffers_hard,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,too_many_pipe_buffers_hard,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,too_many_pipe_buffers_hard,,ca56ca1d4c5c2cd0675dc89b5a8548b3d64ac9eb3253da203a64a548640dfc8c,sha256,selection.json.gz
+selected named root,may_open_dev,pointer_provenance: # invalid mem access '<symbol>',R1 invalid mem access 'untrusted_ptr_or_null_',rejected,per-function.jsonl.gz
+selected closure lower bound,may_open_dev,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,may_open_dev,,53fa309ee716725268190ef20cc2c8b17f64369758612fbd01e40d8c5d785fe5,sha256,selection.json.gz
+selected named root,set_dhash_entries,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,set_dhash_entries,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,set_dhash_entries,,6ebc1eb13bd7e10f6f7ff63532a63391784f8793c0a2000e2745e70c39f1b3f1,sha256,selection.json.gz
+selected named root,vfs_pressure_ratio,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,vfs_pressure_ratio,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,vfs_pressure_ratio,,1613e5cb520cfbc2e002d1e4910b4afd409072349731e0d9ce0b4a338a5a4603,sha256,selection.json.gz
+selected named root,set_ihash_entries,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,set_ihash_entries,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,set_ihash_entries,,f688a7076b89a1a6261a4013d950daa61d650784288476e31f53d1f67a9672a9,sha256,selection.json.gz
+selected named root,inode_set_ctime_deleg,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,inode_set_ctime_deleg,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,inode_set_ctime_deleg,,3256710b5db41546ce2b705d82f02cb184d841199aeeec798f75bc37fb8dc3ec,sha256,selection.json.gz
+selected named root,inode_needs_sync,pointer_provenance: # invalid mem access '<symbol>',R2 invalid mem access 'untrusted_ptr_or_null_',rejected,per-function.jsonl.gz
+selected closure lower bound,inode_needs_sync,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,inode_needs_sync,,0dd1e33453fee7d331380e81c8847d669c2d9411707811235fe09a0ccb148030,sha256,selection.json.gz
+selected named root,bad_inode_rename2,codegen: unsupported argument ABI,,admitted,per-function.jsonl.gz
+selected closure lower bound,bad_inode_rename2,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,bad_inode_rename2,,26de74a962b6ff667aaff8939cbbaa7e83383050c82ad03d87e790265e8ee619,sha256,selection.json.gz
+selected named root,set_mphash_entries,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,set_mphash_entries,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,set_mphash_entries,,efb2d90c7b169b8cba8e1bd38170f129f9227997a2b21b18e62b5e766c80a0df,sha256,selection.json.gz
+selected named root,set_mhash_entries,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,set_mhash_entries,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,set_mhash_entries,,763c147be04c38f05689d38db362c7e3d7cb43d3d8fd4786e0e2b5d8c84ea828,sha256,selection.json.gz
+selected named root,initramfs_options_setup,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,initramfs_options_setup,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,initramfs_options_setup,,9b42211ab4fae67daed21bdfc78ea5703fc96b6464c2b0ec7268f7d60f238309,sha256,selection.json.gz
+selected named root,__mnt_is_readonly,pointer_provenance: # invalid mem access '<symbol>',R1 invalid mem access 'untrusted_ptr_or_null_',rejected,per-function.jsonl.gz
+selected closure lower bound,__mnt_is_readonly,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,__mnt_is_readonly,,c4cfe2ba33d04e5b30218ed68fce9a93e13c15b26c495076b8bfb0bb2d2f1a29,sha256,selection.json.gz
+selected named root,ns_match,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,ns_match,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,ns_match,,e1e94d77b38e12c0f0322b0c298698744a75b6f2bee2b6916fbfcf3028990842,sha256,selection.json.gz
+selected named root,early_proc_mem_force_override,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,early_proc_mem_force_override,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,early_proc_mem_force_override,,b8f2f44d1a1e3dde79ed9769a284ad914ba66e209a42bed2f3ccfe2200379122,sha256,selection.json.gz
+selected named root,set_proc_pid_nlink,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,set_proc_pid_nlink,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,set_proc_pid_nlink,,f99fa111e729d9785607880795ebdaa8e1144835c7a25b3cb6080f5071575712,sha256,selection.json.gz
+selected named root,int_seq_start,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,int_seq_start,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,int_seq_start,,d74ae4e7a5d746c51f55dedae3098d85f5bff6e1f257ffa09e700d6a34f5ab20,sha256,selection.json.gz
+selected named root,char2uni,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,char2uni,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,char2uni,,72dad6c470eadbe2cb7806b0443d53fe4397bee620263900ae100bfbe7f8bf06,sha256,selection.json.gz
+selected named root,tracefs_initialized,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,tracefs_initialized,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,tracefs_initialized,,02b62b3488559a9507ee511290761f41d465176bab1202e0d73af42f57357476,sha256,selection.json.gz
+selected named root,debug_locks_off,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,debug_locks_off,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,debug_locks_off,,01d94534eb8ada79fdde7dc35708b89c39c38394dc38ee3f8a548d92143708ea,sha256,selection.json.gz
+selected named root,__initstub__kmod_blake2s__173_155_blake2s_mod_init4,map_ownership: map is exclusively owned by another BPF program,,admitted,per-function.jsonl.gz
+selected closure lower bound,__initstub__kmod_blake2s__173_155_blake2s_mod_init4,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,__initstub__kmod_blake2s__173_155_blake2s_mod_init4,,f61c188739e2dc163131c4d1dc470e63a8b5d31b99af8488e1fb398ea2e52946,sha256,selection.json.gz
+normalized cause only,pointer_provenance: # invalid mem access '<symbol>',,4,functions,result.json.gz
+mandatory cause display,inline assembly (explicit total),,0,functions,result.json.gz
+mandatory cause display,codegen: unimplemented opcode,,0,functions,result.json.gz
+mandatory cause display,dependency not compiled,,0,functions,result.json.gz
