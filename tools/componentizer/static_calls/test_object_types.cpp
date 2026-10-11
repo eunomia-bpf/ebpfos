@@ -2661,6 +2661,68 @@ int main(int argc,char **argv) {
      mergeEffects.nonCodeSpan(equalDataSlot,9,0,equalUse)) {
     errs()<<"common nominal child lost an incoming native parent's data/code extent\n";return 1;
   }
+  // A container declaration on the selected pointer describes this write,
+  // without becoming a fact about unrelated uses of either incoming value.
+  auto selectedRecord=[&](const char *name,unsigned tail) {
+    int parent=btf__add_struct(types.data,name,32);
+    if(parent<0 || btf__add_field(types.data,"prefix",word,0,0)<0 ||
+       btf__add_field(types.data,"child",mergeChild,64,0)<0 ||
+       btf__add_field(types.data,"tail",tail,192,0)<0)return -1;
+    return parent;
+  };
+  int selectedParent=selectedRecord("selected_span_parent",word);
+  int selectedCodeParent=selectedRecord("selected_span_code_parent",btf_members(types.type(unionCallback))[1].type);
+  if(selectedParent<0 || selectedCodeParent<0)return 2;
+  auto *selectedFunction=Function::Create(FunctionType::get(builder.getVoidTy(),
+    {add->getType(),add->getType(),builder.getInt1Ty()},false),
+    GlobalValue::ExternalLinkage,"selected_native_span_controls",*module);
+  IRBuilder<> selectedBuilder(BasicBlock::Create(context,"entry",selectedFunction));
+  auto *selectedPointer=selectedBuilder.CreateSelect(selectedFunction->getArg(2),
+    selectedFunction->getArg(0),selectedFunction->getArg(1));
+  auto *selectedDeclaration=cast<Instruction>(selectedBuilder.CreateConstGEP1_64(
+    builder.getInt8Ty(),selectedPointer,-8));
+  auto *selectedTail=selectedBuilder.CreateConstGEP1_64(builder.getInt8Ty(),selectedPointer,16);
+  auto *selectedWrite=selectedBuilder.CreateStore(builder.getInt64(1),selectedTail);
+  auto *selectedReturn=selectedBuilder.CreateRetVoid();
+  for(unsigned index=0;index<2;++index)
+    recovered.objectAssumptions[selectedFunction->getArg(index)]=mergeChild;
+  recovered.sourceViews[selectedPointer]={{selectedPointer,0,unsigned(mergeChild),{selectedDeclaration}},
+    {selectedPointer,-8,unsigned(selectedParent),{selectedDeclaration}}};
+  IndirectAnalysis selectedEffects(recovered);
+  errs()<<"selected native span positive="<<selectedEffects.nonCodeSpan(selectedTail,8,0,selectedWrite)
+    <<" overrun="<<selectedEffects.nonCodeSpan(selectedTail,9,0,selectedWrite)
+    <<" unrelated="<<selectedEffects.nonCodeSpan(selectedFunction->getArg(0),8,16,selectedWrite)
+    <<" field="<<recovered.addressField(selectedTail,0,selectedWrite).first
+    <<" child="<<recovered.objectType(selectedPointer)<<" parent="<<selectedParent<<"\n";
+  if(!selectedEffects.nonCodeSpan(selectedTail,8,0,selectedWrite) ||
+     selectedEffects.nonCodeSpan(selectedTail,9,0,selectedWrite) ||
+     selectedEffects.nonCodeSpan(selectedFunction->getArg(0),8,16,selectedWrite) ||
+     recovered.objectType(selectedPointer)!=unsigned(mergeChild))return 1;
+  auto *selectedRight=selectedFunction->getArg(1);
+  recovered.sourceViews[selectedRight]={{selectedRight,-8,unsigned(selectedCodeParent),{selectedDeclaration}}};
+  if(selectedEffects.nonCodeSpan(selectedTail,8,0,selectedWrite)){errs()<<"selected refusal 1 failed\n";return 1;}
+  recovered.sourceViews[selectedRight][0].record=ordinaryParent;
+  if(selectedEffects.nonCodeSpan(selectedTail,8,0,selectedWrite)){errs()<<"selected refusal 2 failed\n";return 1;}
+  recovered.sourceViews.erase(selectedRight);
+  recovered.sourceViews[selectedPointer][1].record=selectedCodeParent;
+  if(selectedEffects.nonCodeSpan(selectedTail,8,0,selectedWrite)){errs()<<"selected refusal 3 failed\n";return 1;}
+  recovered.sourceViews[selectedPointer][1].record=selectedParent;
+  recovered.sourceViews[selectedPointer][1].definitions={selectedReturn};
+  if(selectedEffects.nonCodeSpan(selectedTail,8,0,selectedWrite)){errs()<<"selected refusal 4 failed\n";return 1;}
+  recovered.sourceViews[selectedPointer][1].definitions={selectedDeclaration};
+  auto *selectedInst=cast<SelectInst>(selectedPointer);
+  selectedInst->setFalseValue(ConstantPointerNull::get(cast<PointerType>(add->getType())));
+  if(selectedEffects.nonCodeSpan(selectedTail,8,0,selectedWrite)){errs()<<"selected refusal 5 failed\n";return 1;}
+  selectedInst->setFalseValue(selectedRight);
+  recovered.objectAssumptions.erase(selectedRight);
+  if(selectedEffects.nonCodeSpan(selectedTail,8,0,selectedWrite)){errs()<<"selected refusal 6 failed\n";return 1;}
+  recovered.objectAssumptions[selectedRight]=mergeChild;
+  selectedEffects.erasedCodeObjects.insert(selectedRight);
+  if(selectedEffects.nonCodeSpan(selectedTail,8,0,selectedWrite)){errs()<<"selected refusal 7 failed\n";return 1;}
+  selectedEffects.erasedCodeObjects.erase(selectedRight);
+  if(!selectedEffects.nonCodeSpan(selectedTail,8,0,selectedWrite) ||
+     verifyFunction(*selectedFunction,&errs()))return 1;
+  outs()<<"Selected source containers cover only the selected span; incoming overlays, smaller parents, NULL/unknown, erased code, extent and dominance refusals retained: pass\n";
   json::Object mergedWrite=recovered.site(equalUse);
   bool mergedScoped=mergeEffects.scopeUnknownWrite(equalSlot,1,equalUse,mergedWrite);
   errs()<<"equal_child_write_scope="<<mergedScoped<<"\n";

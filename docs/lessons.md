@@ -1209,6 +1209,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [BTF fields append to the last record](lessons/btf-builder-appends-last-record.md) — Interleaved struct construction left the first control record empty; finish its fields before adding another type.
+
 - [Inline MSR reads add their own exception records](lessons/inline-msr-reads-add-exception-records.md) — A two-record host expectation omitted inline RDMSR recovery entries and failed after a successful guest, requiring an audit repair rather than another run.
 - [A PTE value's integer type must match its print format](lessons/pte-value-print-format-type.md) — Equal-width integer types failed the format check before KVM, and casting the printed value repaired the diagnostic without changing PTE operations.
 - [Kernel CPU capacity was required to equal the test topology](lessons/kernel-cpu-capacity-versus-test-topology.md) — The compiler guest runner replaced an exact four-CPU build limit with capacity of at least four, retaining its actual four-CPU boot observation.

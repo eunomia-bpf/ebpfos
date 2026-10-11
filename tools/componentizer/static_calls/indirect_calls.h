@@ -1699,13 +1699,28 @@ struct IndirectAnalysis {
         return size>0 && at>=0 && dataSpan(domain,at,width) && dataSpan(domain,0,size);
       });
   }
-  bool nonCodeSpan(Value *address,uint64_t bytes,int64_t displacement=0,Instruction *use=nullptr) {
+  struct SelectedSpanViews {
+    unsigned child=0;
+    std::vector<Analysis::SourceView> views;
+  };
+  bool nonCodeSpan(Value *address,uint64_t bytes,int64_t displacement=0,Instruction *use=nullptr,
+                   const SelectedSpanViews *selected=nullptr) {
     if(a.conflictingLocal(address) || mayHaveErasedStorageOrigin(address))return false;
     if(!a.recordAddressSafe(address,[&](Value *index){return integerRange(index,true,use);},bytes,displacement))
       return wrappedRecordDataSpan(address,bytes,displacement,use);
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
     if(__builtin_add_overflow(offset,displacement,&offset))return false;
     if(erasedCodeObjects.count(base))return false;
+    auto ordinaryViews=a.sourceViews[base];
+    if(selected && !selected->views.empty()) {
+      // The current merge selects this exact incoming address. An enclosing
+      // source declaration on that selection is usable only for this span;
+      // it is not a declaration of every other use of the incoming pointer.
+      int64_t inputOffset=0;
+      auto *inputBase=GetPointerBaseWithConstantOffset(address,inputOffset,a.m.getDataLayout());
+      if(!inputOffset && a.objectType(inputBase)==selected->child)
+        ordinaryViews.insert(ordinaryViews.end(),selected->views.begin(),selected->views.end());
+    }
     if(auto area=cpuAreaSpan(address,bytes,displacement,use,[&](unsigned type,int64_t at,uint64_t width) {
       return at>=0 && dataSpan(type,at,width);
     }))return *area;
@@ -1723,7 +1738,7 @@ struct IndirectAnalysis {
       }
       // Ordinary declarations remain additional views of this same storage;
       // an alternative cannot hide a callback overlay or a smaller extent.
-      if(effectView)for(auto &view:a.sourceViews[base])
+      if(effectView)for(auto &view:ordinaryViews)
         if(spanViewApplies(view,use ? use : dyn_cast<Instruction>(address))) {
           if(effectContainsRecord(base,view.record,view.offset,use ? use : dyn_cast<Instruction>(address)))continue;
           int64_t delta;
@@ -1749,14 +1764,27 @@ struct IndirectAnalysis {
       unsigned seed=a.objectType(base);bool seeded=seed && !a.objectAssumptions.count(base);
       if(seeded)a.objectAssumptions[base]=seed;
       std::set<Value *> leaves,merges;bool data=spanInputs(base,leaves,merges);
+      SelectedSpanViews incoming;incoming.child=seed;
+      if(seed)for(auto &view:ordinaryViews)
+        if(view.offset<0 && view.offset!=INT64_MIN && spanViewApplies(view,use) &&
+           a.embeddedRecord(view.record,seed,-view.offset))incoming.views.push_back(view);
       if(data)data=visitSpanInputs(base,leaves,merges,[&](auto *input) {
-        return nonCodeSpan(input,bytes,offset,use);
+        return nonCodeSpan(input,bytes,offset,use,&incoming);
       },[&](auto *merge) {
         bool effectPresent;
         if(!effectSpanDomains(merge,bytes,offset,use,[&](unsigned type,int64_t at,uint64_t width) {
           return at>=0 && dataSpan(type,at,width);
         },effectPresent))return false;
         for(auto &view:a.sourceViews[merge])if(spanViewApplies(view,use)) {
+          // The native child is a subobject, not the complete allocation.
+          // A source container on this selection may cover bytes beyond it,
+          // but every selected parent must cover the complete data span.
+          if(seed && view.record==seed && !view.offset && a.objectType(merge)==seed &&
+             !incoming.views.empty() && llvm::all_of(incoming.views,[&](auto &parent) {
+               int64_t at;
+               return !__builtin_sub_overflow(offset,parent.offset,&at) && at>=0 &&
+                 dataSpan(parent.record,at,bytes);
+             }))continue;
           if(effectPresent && effectContainsRecord(merge,view.record,view.offset,use))continue;
           int64_t delta;
           if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
@@ -1793,7 +1821,7 @@ struct IndirectAnalysis {
         // An enclosing union may overlay this native data subobject with
         // a callback. All applicable parents must exclude code for the full
         // span, even when it fits entirely inside the original data view.
-        for(auto &view:a.sourceViews[base]) {
+        for(auto &view:ordinaryViews) {
           int64_t embedding,delta;
           if(!spanViewApplies(view,use ? use : dyn_cast<Instruction>(address)) ||
              __builtin_sub_overflow(int64_t(0),view.offset,&embedding) ||
@@ -1810,8 +1838,7 @@ struct IndirectAnalysis {
       // through to another view.
       if(effectView && *effectView && effectContainsRecord(base,root,0,use ? use : dyn_cast<Instruction>(address)))return true;
       std::optional<std::pair<unsigned,int64_t>> enclosing;
-      auto found=a.sourceViews.find(base);
-      if(found!=a.sourceViews.end())for(auto &candidate:found->second) {
+      for(auto &candidate:ordinaryViews) {
         int64_t embedding,delta;
         if(!spanViewApplies(candidate,use ? use : dyn_cast<Instruction>(address)) ||
            __builtin_sub_overflow(int64_t(0),candidate.offset,&embedding) ||

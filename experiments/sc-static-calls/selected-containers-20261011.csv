@@ -1,0 +1,35 @@
+record,scope,function,instruction,metric,before,after,population
+store_delta,canonical,__dequeue_entity,170,source_data_span,0,1,two materialized bodies
+count,canonical,__dequeue_entity,,stores,35,35,two materialized bodies
+count,canonical,__dequeue_entity,,unresolved_data_spans,19,18,two materialized bodies
+count,canonical,dequeue_entities,,stores,35,35,two materialized bodies
+count,canonical,dequeue_entities,,unresolved_data_spans,11,11,two materialized bodies
+store_delta,prepared,__dequeue_entity,170,source_data_span,0,1,two materialized bodies
+count,prepared,__dequeue_entity,,stores,35,35,two materialized bodies
+count,prepared,__dequeue_entity,,unresolved_data_spans,19,18,two materialized bodies
+count,prepared,dequeue_entities,,stores,35,35,two materialized bodies
+count,prepared,dequeue_entities,,unresolved_data_spans,11,11,two materialized bodies
+screen,canonical,,,guarded_NULL_only_refusals,0,0,70 stores
+priority,WK115921,__ebpfos_bound_apic_call_read,,compiled_roots_blocked,12208,12208,overlapping compiled roots
+priority,WK115921,__ebpfos_bound_apic_call_write,,compiled_roots_blocked,12207,12207,overlapping compiled roots
+priority,WK115921,ktime_get_with_offset,,compiled_roots_blocked,12203,12203,overlapping compiled roots
+priority,WK115921,fwnode_property_read_int_array,,compiled_roots_blocked,12203,12203,overlapping compiled roots
+priority,saved132432,struct clocksource.read,,CORE_roots,1491,1491,1928 CORE members / 21462 image roots
+priority,saved132432,struct clocksource.read,,image_roots,14389,14389,1928 CORE members / 21462 image roots
+priority,saved132432,__SCK__apic_call_read,,CORE_roots,1485,1485,1928 CORE members / 21462 image roots
+priority,saved132432,__SCK__apic_call_read,,image_roots,14368,14368,1928 CORE members / 21462 image roots
+priority,saved132432,__dequeue_entity,,image_roots_reaching_writer,14346,14346,21462 image roots; CORE member
+priority,saved132432,dequeue_entities,,image_roots_reaching_writer,14345,14345,21462 image roots; CORE member
+WK,115921,,,compiled,17248,17248,20965 roots; no isolated SC delta
+WK,115921,,,own_body_admitted,2975,2975,20965 roots; no isolated SC delta
+WK,115921,,,closure_complete,2753,2753,20965 roots; no isolated SC delta
+WK,115921,,,unresolved_indirect_bodies,2189,2189,20965 roots; no isolated SC delta
+WK,115921,,,SC_owned_admission_losses,0,0,20965 roots; no isolated SC delta
+toolchain,interleaved,,,BTF_field_append,0,1,first/second record field counts
+toolchain,completed,,,BTF_field_append,1,1,first/second record field counts
+check,focused,static_suite_exit,,exit_or_count,0,0,host checks; no admission claim
+check,focused,indirect_suite_exit,,exit_or_count,0,0,host checks; no admission claim
+check,focused,object_boundary_exit,,exit_or_count,0,0,host checks; no admission claim
+check,focused,BTF_API_reproduction_exit,,exit_or_count,0,0,host checks; no admission claim
+check,focused,KVM_runs,,exit_or_count,0,0,host checks; no admission claim
+check,focused,whole_image_rounds,,exit_or_count,0,0,host checks; no admission claim

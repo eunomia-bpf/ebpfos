@@ -396,3 +396,12 @@ returns remain code through SSA and integer encoding, including decoded
 assembly outputs with displacements. This is a storage-effect classification;
 source addresses, allocation bounds and generated instructions are unchanged.
 [Scoped core evidence](../../../experiments/sc-static-calls/RECORD-DOMAIN-EFFECTS-20261011.md).
+
+A validated enclosing record on a pointer merge constrains the selected write.
+Carry that view only while checking its exact, nominally matching inputs;
+it does not describe other uses of those pointers. Every incoming overlay,
+smaller parent and complete byte span still constrains the effect. The native
+child's extent is a subobject extent when all selected source parents cover
+the access. Unknown inputs and erased code remain unresolved; this changes
+neither pointer types nor call identities.
+[Scoped scheduler evidence](../../../experiments/sc-static-calls/SELECTED-CONTAINERS-20261011.md).
