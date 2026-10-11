@@ -40,3 +40,14 @@ new_descriptor_symbol/bpf_ebpfos_kop_wbnoinvd,True,descriptor-symbols.json.gz
 symbol_readback_initial_exit,1,symbol-prefix-refusal.log.gz
 symbol_readback_initial_wrong_names,6,image-readback-first.py.gz
 symbol_readback_correct_kfuncs_present,6,descriptor-symbols.json.gz
+retirement/scope,"""retired published committed source and Kbuild intermediates only; final queued image/configuration retained""",retirement.json.gz
+retirement/publication_commit,"""0efabfd76""",retirement.json.gz
+retirement/source_regular_files,93673,retirement.json.gz
+retirement/source_bytes,1586502087,retirement.json.gz
+retirement/image_intermediate_regular_files,4244,retirement.json.gz
+retirement/image_intermediate_bytes,589394094,retirement.json.gz
+retirement/image_intermediate_symlinks,2,retirement.json.gz
+retirement/retained_hashes,"{""/workspaces/repository/.build/wk-typed-store-675d31bd1/image/.config"": ""758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906"", ""/workspaces/repository/.build/wk-typed-store-675d31bd1/image/arch/x86/boot/bzImage"": ""6f399f94dfb155fa70ad35f9a55a927eff237766a6a452291970abc59fb0bfd6"", ""/workspaces/repository/.build/wk-typed-store-675d31bd1/image/vmlinux"": ""42b287d3c709204e098917ee9e44307d306a5de7782aad97e92ab68245f5f99b""}",retirement.json.gz
+retirement/canonical_assets_copied,false,retirement.json.gz
+retirement/active_baseline_build_untouched,true,retirement.json.gz
+retirement/observed_unix,1791686984.7086098,retirement.json.gz
