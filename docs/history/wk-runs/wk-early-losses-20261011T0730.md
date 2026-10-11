@@ -23,3 +23,5 @@ Normalized causes rank alone; idiom/diagnostic breakdowns remain in `result.json
 | dependency not compiled | 0 |
 
 The sole whole-image controller continues; its verified a79e8e343 descriptor refresh and frozen one-plugin timing replay remain queued at completed audited boundaries. Only this diagnostic's derived load-object symlinks and private loader/codec scratch are retired after analysis and CSV publication. Parent objects, exact cache receipts and compressed evidence remain. No canonical IR, BTF or image is copied.
+
+After analysis and CSV publication `1e63d9a11` reached `origin/main`, retirement removed 37 derived load-object symlinks and two private loader/codec files (5650696 bytes). All 37 parent objects, exact verdict cache receipts, compressed per-function/named tables and raw KVM records remain. `retirement.json.gz` and its recipe retain the readback. No parent unit/object, canonical input or other lane’s output was removed.
