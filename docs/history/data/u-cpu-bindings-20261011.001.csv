@@ -1,0 +1,208 @@
+member,line_in_preview,record,key,value
+u-cpu-bindings-20261011/2536-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261011T115921Z/driver"", ""--input"", ""/workspaces/repository/.build/u-cpu-bindings-next/2536/types.bc"", ""--entry"", ""init_cea_offsets"", ""--btf"", ""/workspaces/repository/.build/wk-typed-store-abcf8e9b6/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-cpu-bindings-next/2536/driver.bc""], ""rc"": 0}"
+u-cpu-bindings-20261011/2536-driver.log.gz,1,json_log_field,rc,0
+u-cpu-bindings-20261011/bindings.so-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/tools/componentizer/static_calls/pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-cpu-bindings-next/tools/bindings.so""], ""rc"": 0}"
+u-cpu-bindings-20261011/bindings.so-build.log.gz,1,json_log_field,rc,0
+u-cpu-bindings-20261011/bindings.so-build.log.gz,1,field,std,"c++17"","
+u-cpu-bindings-20261011/bindings.so-build.log.gz,1,field,std,"c++17"","
+u-cpu-bindings-20261011/2720-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261011T115921Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-cpu-bindings-next/2720/driver.bc"", ""--btf"", ""/workspaces/repository/.build/wk-typed-store-abcf8e9b6/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-cpu-bindings-next/2720/table.tsv"", ""--load-table"", ""/workspaces/repository/.build/u-cpu-bindings-next/2720/fields.tsv"", ""--report"", ""/workspaces/repository/.build/u-cpu-bindings-next/2720/sites.tsv""], ""rc"": 0}"
+u-cpu-bindings-20261011/2720-fields.log.gz,1,json_log_field,rc,0
+u-cpu-bindings-20261011/offsets.json.gz,0,json,.length,2
+u-cpu-bindings-20261011/offsets.json.gz,0,json,[0].function,init_cea_offsets
+u-cpu-bindings-20261011/offsets.json.gz,0,json,[0].id,2536
+u-cpu-bindings-20261011/offsets.json.gz,0,json,[0].source_sha256,0328620339d453352680ae212669c83212dd06eeaa7357231ca0351fd42b90e2
+u-cpu-bindings-20261011/offsets.json.gz,0,json,[0].rc,-22
+u-cpu-bindings-20261011/offsets.json.gz,0,json,[0].errno,22
+u-cpu-bindings-20261011/offsets.json.gz,0,json,[0].stage,load
+u-cpu-bindings-20261011/offsets.json.gz,0,json,[0].load_instructions,146
+u-cpu-bindings-20261011/offsets.json.gz,0,json,[0].global_functions,0
+u-cpu-bindings-20261011/offsets.json.gz,0,json,[0].message,Validating __wk_btf_696e69745f6365615f6f666673657473() func#1...; processed 98 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0
+u-cpu-bindings-20261011/offsets.json.gz,0,json,[1].function,nr_processes
+u-cpu-bindings-20261011/offsets.json.gz,0,json,[1].id,2720
+u-cpu-bindings-20261011/offsets.json.gz,0,json,[1].source_sha256,5fa9c3710e7bc671a814764a8ddb8ab9367d68939fc1ef2d9b854a858749e00b
+u-cpu-bindings-20261011/offsets.json.gz,0,json,[1].rc,-22
+u-cpu-bindings-20261011/offsets.json.gz,0,json,[1].errno,22
+u-cpu-bindings-20261011/offsets.json.gz,0,json,[1].stage,load
+u-cpu-bindings-20261011/offsets.json.gz,0,json,[1].load_instructions,155
+u-cpu-bindings-20261011/offsets.json.gz,0,json,[1].global_functions,0
+u-cpu-bindings-20261011/offsets.json.gz,0,json,[1].message,Validating __wk_btf_6e725f70726f636573736573() func#1...; processed 99 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0
+u-cpu-bindings-20261011/2720-llc.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-cpu-bindings-next/2720/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-bindings-next/2720/driver.o""], ""rc"": 0}"
+u-cpu-bindings-20261011/2720-llc.log.gz,1,json_log_field,rc,0
+u-cpu-bindings-20261011/2720-llc.log.gz,1,field,mtriple,"bpf"","
+u-cpu-bindings-20261011/2720-llc.log.gz,1,field,mcpu,"v3"","
+u-cpu-bindings-20261011/2720-llc.log.gz,1,field,filetype,"obj"","
+u-cpu-bindings-20261011/assembly.so-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/tools/componentizer/plan/x86_ir_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so""], ""rc"": 0}"
+u-cpu-bindings-20261011/assembly.so-build.log.gz,1,json_log_field,rc,0
+u-cpu-bindings-20261011/assembly.so-build.log.gz,1,field,std,"c++17"","
+u-cpu-bindings-20261011/assembly.so-build.log.gz,1,field,std,"c++17"","
+u-cpu-bindings-20261011/2536-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261011T115921Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-cpu-bindings-next/2536/driver.bc"", ""--btf"", ""/workspaces/repository/.build/wk-typed-store-abcf8e9b6/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-cpu-bindings-next/2536/table.tsv"", ""--load-table"", ""/workspaces/repository/.build/u-cpu-bindings-next/2536/fields.tsv"", ""--report"", ""/workspaces/repository/.build/u-cpu-bindings-next/2536/sites.tsv""], ""rc"": 0}"
+u-cpu-bindings-20261011/2536-fields.log.gz,1,json_log_field,rc,0
+u-cpu-bindings-20261011/kop-bindings.so-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/tools/componentizer/idioms/koperation_bindings.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-cpu-bindings-next/tools/kop-bindings.so""], ""rc"": 0}"
+u-cpu-bindings-20261011/kop-bindings.so-build.log.gz,1,json_log_field,rc,0
+u-cpu-bindings-20261011/kop-bindings.so-build.log.gz,1,field,std,"c++17"","
+u-cpu-bindings-20261011/kop-bindings.so-build.log.gz,1,field,std,"c++17"","
+u-cpu-bindings-20261011/2720-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261011T115921Z/driver"", ""--input"", ""/workspaces/repository/.build/u-cpu-bindings-next/2720/types.bc"", ""--entry"", ""nr_processes"", ""--btf"", ""/workspaces/repository/.build/wk-typed-store-abcf8e9b6/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-cpu-bindings-next/2720/driver.bc""], ""rc"": 0}"
+u-cpu-bindings-20261011/2720-driver.log.gz,1,json_log_field,rc,0
+u-cpu-bindings-20261011/2536-llc.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-cpu-bindings-next/2536/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-bindings-next/2536/driver.o""], ""rc"": 0}"
+u-cpu-bindings-20261011/2536-llc.log.gz,1,json_log_field,rc,0
+u-cpu-bindings-20261011/2536-llc.log.gz,1,field,mtriple,"bpf"","
+u-cpu-bindings-20261011/2536-llc.log.gz,1,field,mcpu,"v3"","
+u-cpu-bindings-20261011/2536-llc.log.gz,1,field,filetype,"obj"","
+u-cpu-bindings-20261011/offsets-command.json.gz,0,json,argv.length,16
+u-cpu-bindings-20261011/offsets-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cpu-bindings-20261011/offsets-command.json.gz,0,json,argv[1],-enable-kvm
+u-cpu-bindings-20261011/offsets-command.json.gz,0,json,argv[2],-cpu
+u-cpu-bindings-20261011/offsets-command.json.gz,0,json,argv[3],host
+u-cpu-bindings-20261011/offsets-command.json.gz,0,json,argv[4],-smp
+u-cpu-bindings-20261011/offsets-command.json.gz,0,json,argv[5],4
+u-cpu-bindings-20261011/offsets-command.json.gz,0,json,argv[6],-m
+u-cpu-bindings-20261011/offsets-command.json.gz,0,json,argv[7],1024
+u-cpu-bindings-20261011/offsets-command.json.gz,0,json,argv[8],-kernel
+u-cpu-bindings-20261011/offsets-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-abcf8e9b6/image/arch/x86/boot/bzImage
+u-cpu-bindings-20261011/offsets-command.json.gz,0,json,argv[10],-initrd
+u-cpu-bindings-20261011/offsets-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-bindings-next/offsets-initramfs.gz
+u-cpu-bindings-20261011/offsets-command.json.gz,0,json,argv[12],-append
+u-cpu-bindings-20261011/offsets-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cpu-bindings-20261011/offsets-command.json.gz,0,json,argv[14],-nographic
+u-cpu-bindings-20261011/offsets-command.json.gz,0,json,argv[15],-no-reboot
+u-cpu-bindings-20261011/offsets-command.json.gz,0,json,image_sha256,771929831cd8cc1fc56c16ba05817365b7571be914a2a869861559c1087a458c
+u-cpu-bindings-20261011/field-tool-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/tools/componentizer/idioms/field_write_table.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-cpu-bindings-next/tools/field-tool""], ""rc"": 0}"
+u-cpu-bindings-20261011/field-tool-build.log.gz,1,json_log_field,rc,0
+u-cpu-bindings-20261011/field-tool-build.log.gz,1,field,std,"c++17"","
+u-cpu-bindings-20261011/field-tool-build.log.gz,1,field,std,"c++17"","
+u-cpu-bindings-20261011/new-compile/11528/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-cpu-bindings-next/new-11528/idioms.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-bindings-next/new-11528/assembly.bc""], ""rc"": 1}"
+u-cpu-bindings-20261011/new-compile/11528/assembly.gz,1,json_log_field,rc,1
+u-cpu-bindings-20261011/new-compile/11528/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/kop-bindings.so"","
+u-cpu-bindings-20261011/new-compile/11528/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so"","
+u-cpu-bindings-20261011/new-compile/11528/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-cpu-bindings-20261011/new-compile/11528/assembly.gz,2,observation,text,LLVM ERROR: Could not load library '/workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so': /workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so: cannot open shared object file: No such file or directory
+u-cpu-bindings-20261011/new-compile/11528/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/u-cpu-bindings-next/selected/11528.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-bindings-next/new-11528/idioms.bc""], ""rc"": 0}"
+u-cpu-bindings-20261011/new-compile/11528/idioms.gz,1,json_log_field,rc,0
+u-cpu-bindings-20261011/new-compile/11528/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/sections.so"","
+u-cpu-bindings-20261011/new-compile/11528/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/clamp.so"","
+u-cpu-bindings-20261011/new-compile/11528/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/fences.so"","
+u-cpu-bindings-20261011/new-compile/11528/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+u-cpu-bindings-20261011/new-compile/54/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-cpu-bindings-next/new-54/idioms.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-bindings-next/new-54/assembly.bc""], ""rc"": 1}"
+u-cpu-bindings-20261011/new-compile/54/assembly.gz,1,json_log_field,rc,1
+u-cpu-bindings-20261011/new-compile/54/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/kop-bindings.so"","
+u-cpu-bindings-20261011/new-compile/54/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so"","
+u-cpu-bindings-20261011/new-compile/54/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-cpu-bindings-20261011/new-compile/54/assembly.gz,2,observation,text,LLVM ERROR: Could not load library '/workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so': /workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so: cannot open shared object file: No such file or directory
+u-cpu-bindings-20261011/new-compile/54/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/u-cpu-bindings-next/selected/54.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-bindings-next/new-54/idioms.bc""], ""rc"": 0}"
+u-cpu-bindings-20261011/new-compile/54/idioms.gz,1,json_log_field,rc,0
+u-cpu-bindings-20261011/new-compile/54/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/sections.so"","
+u-cpu-bindings-20261011/new-compile/54/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/clamp.so"","
+u-cpu-bindings-20261011/new-compile/54/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/fences.so"","
+u-cpu-bindings-20261011/new-compile/54/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+u-cpu-bindings-20261011/final-compile/11528/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/u-cpu-bindings-next/final-11528/types.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-bindings-next/final-11528/assembly-requirements.bc""], ""rc"": 1}"
+u-cpu-bindings-20261011/final-compile/11528/assembly-requirements.gz,1,json_log_field,rc,1
+u-cpu-bindings-20261011/final-compile/11528/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so"","
+u-cpu-bindings-20261011/final-compile/11528/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+u-cpu-bindings-20261011/final-compile/11528/assembly-requirements.gz,2,observation,text,error: unlowered x86 assembly: segmented opcode=MOV8rm; typed CPU/context storage binding required in __mod_zone_page_state
+u-cpu-bindings-20261011/final-compile/11528/assembly-requirements.gz,2,field,opcode,MOV8rm;
+u-cpu-bindings-20261011/final-compile/11528/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-cpu-bindings-next/final-11528/idioms.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-bindings-next/final-11528/assembly.bc""], ""rc"": 0}"
+u-cpu-bindings-20261011/final-compile/11528/assembly.gz,1,json_log_field,rc,0
+u-cpu-bindings-20261011/final-compile/11528/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/kop-bindings.so"","
+u-cpu-bindings-20261011/final-compile/11528/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so"","
+u-cpu-bindings-20261011/final-compile/11528/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-cpu-bindings-20261011/final-compile/11528/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/offsets.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/u-cpu-bindings-next/final-11528/assembly.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-bindings-next/final-11528/optimize.bc""], ""rc"": 0}"
+u-cpu-bindings-20261011/final-compile/11528/optimize.gz,1,json_log_field,rc,0
+u-cpu-bindings-20261011/final-compile/11528/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/memory.so"","
+u-cpu-bindings-20261011/final-compile/11528/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/bounds.so"","
+u-cpu-bindings-20261011/final-compile/11528/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/cttz.so"","
+u-cpu-bindings-20261011/final-compile/11528/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/returns.so"","
+u-cpu-bindings-20261011/final-compile/11528/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/offsets.so"","
+u-cpu-bindings-20261011/final-compile/11528/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+u-cpu-bindings-20261011/final-compile/11528/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-cpu-bindings-next/final-11528/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-bindings-next/final-11528/types.bc""], ""rc"": 0}"
+u-cpu-bindings-20261011/final-compile/11528/types.gz,1,json_log_field,rc,0
+u-cpu-bindings-20261011/final-compile/11528/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/types.so"","
+u-cpu-bindings-20261011/final-compile/11528/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/abi.so"","
+u-cpu-bindings-20261011/final-compile/11528/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/arg-packets.so"","
+u-cpu-bindings-20261011/final-compile/11528/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/subprograms.so"","
+u-cpu-bindings-20261011/final-compile/11528/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/fences.so"","
+u-cpu-bindings-20261011/final-compile/11528/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/wide-integers.so"","
+u-cpu-bindings-20261011/final-compile/11528/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-cpu-bindings-20261011/final-compile/11528/types.gz,5,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":1,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":2,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-cpu-bindings-20261011/final-compile/11528/types.gz,5,json_log_field,call_parameters,0
+u-cpu-bindings-20261011/final-compile/11528/types.gz,5,json_log_field,container_relations,0
+u-cpu-bindings-20261011/final-compile/11528/types.gz,5,json_log_field,field_accesses,1
+u-cpu-bindings-20261011/final-compile/11528/types.gz,5,json_log_field,fixed_memory_equalities,0
+u-cpu-bindings-20261011/final-compile/11528/types.gz,5,json_log_field,forward_enums,0
+u-cpu-bindings-20261011/final-compile/11528/types.gz,5,json_log_field,global_storage_roots,0
+u-cpu-bindings-20261011/final-compile/11528/types.gz,5,json_log_field,import_prototypes,0
+u-cpu-bindings-20261011/final-compile/11528/types.gz,5,json_log_field,integer_pointer_values,0
+u-cpu-bindings-20261011/final-compile/11528/types.gz,5,json_log_field,koperation_pointer_results,0
+u-cpu-bindings-20261011/final-compile/11528/types.gz,5,json_log_field,loop_pointer_values,0
+u-cpu-bindings-20261011/final-compile/11528/types.gz,5,json_log_field,pointer_exchanges,0
+u-cpu-bindings-20261011/final-compile/11528/types.gz,5,json_log_field,pointer_values,2
+u-cpu-bindings-20261011/final-compile/11528/types.gz,5,json_log_field,prototypes,0
+u-cpu-bindings-20261011/final-compile/11528/types.gz,5,json_log_field,read_chain_loads,0
+u-cpu-bindings-20261011/final-compile/11528/types.gz,5,json_log_field,same_object_pointer_differences,0
+u-cpu-bindings-20261011/final-compile/11528/types.gz,5,json_log_field,typed_object_parameters,0
+u-cpu-bindings-20261011/final-compile/11528/types.gz,5,json_log_field,unused_pointer_operands,0
+u-cpu-bindings-20261011/final-compile/11528/types.gz,5,json_log_field,user_address_copies,0
+u-cpu-bindings-20261011/final-compile/11528/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/u-cpu-bindings-next/selected/11528.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-bindings-next/final-11528/idioms.bc""], ""rc"": 0}"
+u-cpu-bindings-20261011/final-compile/11528/idioms.gz,1,json_log_field,rc,0
+u-cpu-bindings-20261011/final-compile/11528/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/sections.so"","
+u-cpu-bindings-20261011/final-compile/11528/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/clamp.so"","
+u-cpu-bindings-20261011/final-compile/11528/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/fences.so"","
+u-cpu-bindings-20261011/final-compile/11528/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+u-cpu-bindings-20261011/final-compile/54/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/u-cpu-bindings-next/final-54/types.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-bindings-next/final-54/assembly-requirements.bc""], ""rc"": 0}"
+u-cpu-bindings-20261011/final-compile/54/assembly-requirements.gz,1,json_log_field,rc,0
+u-cpu-bindings-20261011/final-compile/54/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so"","
+u-cpu-bindings-20261011/final-compile/54/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+u-cpu-bindings-20261011/final-compile/54/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-cpu-bindings-next/final-54/idioms.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-bindings-next/final-54/assembly.bc""], ""rc"": 0}"
+u-cpu-bindings-20261011/final-compile/54/assembly.gz,1,json_log_field,rc,0
+u-cpu-bindings-20261011/final-compile/54/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/kop-bindings.so"","
+u-cpu-bindings-20261011/final-compile/54/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so"","
+u-cpu-bindings-20261011/final-compile/54/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-cpu-bindings-20261011/final-compile/54/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/offsets.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/u-cpu-bindings-next/final-54/assembly.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-bindings-next/final-54/optimize.bc""], ""rc"": 0}"
+u-cpu-bindings-20261011/final-compile/54/optimize.gz,1,json_log_field,rc,0
+u-cpu-bindings-20261011/final-compile/54/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/memory.so"","
+u-cpu-bindings-20261011/final-compile/54/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/bounds.so"","
+u-cpu-bindings-20261011/final-compile/54/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/cttz.so"","
+u-cpu-bindings-20261011/final-compile/54/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/returns.so"","
+u-cpu-bindings-20261011/final-compile/54/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/offsets.so"","
+u-cpu-bindings-20261011/final-compile/54/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+u-cpu-bindings-20261011/final-compile/54/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-cpu-bindings-next/final-54/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-bindings-next/final-54/types.bc""], ""rc"": 0}"
+u-cpu-bindings-20261011/final-compile/54/types.gz,1,json_log_field,rc,0
+u-cpu-bindings-20261011/final-compile/54/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/types.so"","
+u-cpu-bindings-20261011/final-compile/54/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/abi.so"","
+u-cpu-bindings-20261011/final-compile/54/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/arg-packets.so"","
+u-cpu-bindings-20261011/final-compile/54/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/subprograms.so"","
+u-cpu-bindings-20261011/final-compile/54/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/fences.so"","
+u-cpu-bindings-20261011/final-compile/54/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/wide-integers.so"","
+u-cpu-bindings-20261011/final-compile/54/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-cpu-bindings-20261011/final-compile/54/types.gz,5,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":3,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":1,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-cpu-bindings-20261011/final-compile/54/types.gz,5,json_log_field,call_parameters,0
+u-cpu-bindings-20261011/final-compile/54/types.gz,5,json_log_field,container_relations,0
+u-cpu-bindings-20261011/final-compile/54/types.gz,5,json_log_field,field_accesses,0
+u-cpu-bindings-20261011/final-compile/54/types.gz,5,json_log_field,fixed_memory_equalities,0
+u-cpu-bindings-20261011/final-compile/54/types.gz,5,json_log_field,forward_enums,0
+u-cpu-bindings-20261011/final-compile/54/types.gz,5,json_log_field,global_storage_roots,1
+u-cpu-bindings-20261011/final-compile/54/types.gz,5,json_log_field,import_prototypes,3
+u-cpu-bindings-20261011/final-compile/54/types.gz,5,json_log_field,integer_pointer_values,0
+u-cpu-bindings-20261011/final-compile/54/types.gz,5,json_log_field,koperation_pointer_results,0
+u-cpu-bindings-20261011/final-compile/54/types.gz,5,json_log_field,loop_pointer_values,0
+u-cpu-bindings-20261011/final-compile/54/types.gz,5,json_log_field,pointer_exchanges,0
+u-cpu-bindings-20261011/final-compile/54/types.gz,5,json_log_field,pointer_values,1
+u-cpu-bindings-20261011/final-compile/54/types.gz,5,json_log_field,prototypes,0
+u-cpu-bindings-20261011/final-compile/54/types.gz,5,json_log_field,read_chain_loads,0
+u-cpu-bindings-20261011/final-compile/54/types.gz,5,json_log_field,same_object_pointer_differences,0
+u-cpu-bindings-20261011/final-compile/54/types.gz,5,json_log_field,typed_object_parameters,0
+u-cpu-bindings-20261011/final-compile/54/types.gz,5,json_log_field,unused_pointer_operands,0
+u-cpu-bindings-20261011/final-compile/54/types.gz,5,json_log_field,user_address_copies,0
+u-cpu-bindings-20261011/final-compile/54/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-cpu-bindings-next/final-54/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-bindings-next/final-54/program.o""], ""rc"": 0}"
+u-cpu-bindings-20261011/final-compile/54/codegen.gz,1,json_log_field,rc,0
+u-cpu-bindings-20261011/final-compile/54/codegen.gz,1,field,mtriple,"bpf"","
+u-cpu-bindings-20261011/final-compile/54/codegen.gz,1,field,mcpu,"v3"","
+u-cpu-bindings-20261011/final-compile/54/codegen.gz,1,field,filetype,"obj"","
+u-cpu-bindings-20261011/final-compile/54/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/u-cpu-bindings-next/selected/54.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-bindings-next/final-54/idioms.bc""], ""rc"": 0}"
+u-cpu-bindings-20261011/final-compile/54/idioms.gz,1,json_log_field,rc,0
+u-cpu-bindings-20261011/final-compile/54/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/sections.so"","
+u-cpu-bindings-20261011/final-compile/54/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/clamp.so"","
+u-cpu-bindings-20261011/final-compile/54/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/fences.so"","
+u-cpu-bindings-20261011/final-compile/54/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+u-cpu-bindings-20261011:artifact-counts,0,json,regular_files,37
+u-cpu-bindings-20261011:artifact-counts,0,json,member_bytes,37853
+u-cpu-bindings-20261011:artifact-counts,0,json,extensions..gz,37
