@@ -12,10 +12,10 @@ The original record preserves call/effect/dependency observations or their archi
 
 The original report and CSV refer to the archived inputs and compiler/image identities actually recorded there. Missing identities and invocations remain unknown; no current source state is substituted. Source inventories, object headers, host compilation and verifier processing lines do not by themselves establish executed native/BPF equivalence. Repeated diagnostics do not count as independent experiments. The original bounded control does not establish arbitrary interleavings, whole-kernel admission, all-eBPF boot or BusyBox.
 
- Current per-function admission belongs to WK, separately from these archived observations.
+Current per-function admission belongs to WK, separately from these archived observations.
 
 This maintenance changes documentation/storage only. It ran no compiler, verifier, KVM, whole-image round or fixture and copied no canonical IR/BTF/image.
 
 ## Retention
 
-No documented extraction hold or current executable consumer was found. Raw remains until this analysis and every linked CSV are pushed/indexed; retirement checks actual age and open readers.
+Another lane recorded raw retirement at `394d73252` after evidence publication. M2 did not delete this raw. The analysis and every linked CSV were already pushed at that recorded retirement; the original paths are historical and no rerun is claimed. The shared index records raw availability; companion links are reconciled separately.
