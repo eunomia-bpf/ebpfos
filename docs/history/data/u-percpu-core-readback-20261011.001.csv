@@ -1,0 +1,159 @@
+member,line_in_preview,record,key,value
+u-percpu-core-readback-20261011/linker-first.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/.build/u-cpu-idioms-next/snapshot/tools/componentizer/component_link/link.cpp"", ""/workspaces/repository/tools/ownership/btf_model.cpp"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-cpu-idioms-next/products/linker""], ""rc"": 1}"
+u-percpu-core-readback-20261011/linker-first.log.gz,1,json_log_field,rc,1
+u-percpu-core-readback-20261011/linker-first.log.gz,1,field,std,"c++17"","
+u-percpu-core-readback-20261011/linker-first.log.gz,1,field,std,"c++17"","
+u-percpu-core-readback-20261011/linker-first.log.gz,2,observation,text,/workspaces/repository/.build/u-cpu-idioms-next/snapshot/tools/componentizer/component_link/link.cpp:30:10: fatal error: '../../ownership/btf_model.h' file not found
+u-percpu-core-readback-20261011/linker-first.log.gz,5,observation,text,1 error generated.
+u-percpu-core-readback-20261011/commands.json.gz,0,json,.length,2
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0].length,26
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][0],clang++-18
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][1],-O2
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][2],-I/usr/lib/llvm-18/include
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][3],-std=c++17
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][4],-fno-exceptions
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][5],-funwind-tables
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][6],-D_GNU_SOURCE
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][7],-D__STDC_CONSTANT_MACROS
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][8],-D__STDC_FORMAT_MACROS
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][9],-D__STDC_LIMIT_MACROS
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][10],-L/usr/lib/llvm-18/lib
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][11],-lLLVM-18
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][12],-std=c++17
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][13],-fPIC
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][14],-shared
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][15],"-Wl,-z,defs"
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][16],-I
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][17],/workspaces/repository/kernel/tools/lib
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][18],-I
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][19],/workspaces/repository/kernel/tools/include
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][20],/workspaces/repository/.build/u-cpu-idioms-next/snapshot/tools/componentizer/idioms/koperation_bindings.cpp
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][21],-l:libbpf.so.1
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][22],-lelf
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][23],-lz
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][24],-o
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[0][25],/workspaces/repository/.build/u-cpu-idioms-next/kop-bindings.so
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1].length,23
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1][0],clang++-18
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1][1],-O2
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1][2],-I/usr/lib/llvm-18/include
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1][3],-std=c++17
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1][4],-fno-exceptions
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1][5],-funwind-tables
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1][6],-D_GNU_SOURCE
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1][7],-D__STDC_CONSTANT_MACROS
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1][8],-D__STDC_FORMAT_MACROS
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1][9],-D__STDC_LIMIT_MACROS
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1][10],-L/usr/lib/llvm-18/lib
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1][11],-lLLVM-18
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1][12],-std=c++17
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1][13],-fPIC
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1][14],-shared
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1][15],"-Wl,-z,defs"
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1][16],-I
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1][17],/workspaces/repository/kernel/tools/lib
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1][18],-I
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1][19],/workspaces/repository/kernel/tools/include
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1][20],/workspaces/repository/.build/u-cpu-idioms-next/snapshot/tools/componentizer/plan/x86_ir_pass.cpp
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1][21],-o
+u-percpu-core-readback-20261011/commands.json.gz,0,json,[1][22],/workspaces/repository/.build/u-cpu-idioms-next/assembly.so
+u-percpu-core-readback-20261011/1057.driver-0.log.gz,1,observation,text,"{""argv"": ["".build/u-cpu-idioms-next/products/driver"", ""--input"", "".build/u-cpu-idioms-next/compile-1057/types.bc"", ""--entry"", ""__do_trace_irq_work_entry"", ""--btf"", "".build/wk-typed-store-3fde97bea/image/vmlinux"", ""--out"", "".build/u-cpu-idioms-next/1057-driver.bc""], ""rc"": 0}"
+u-percpu-core-readback-20261011/1057.driver-0.log.gz,1,json_log_field,rc,0
+u-percpu-core-readback-20261011/5189.driver-2.log.gz,1,observation,text,"{""argv"": ["".build/u-cpu-idioms-next/products/field-tool"", ""--input"", "".build/u-cpu-idioms-next/5189-driver.bc"", ""--btf"", "".build/wk-typed-store-3fde97bea/image/vmlinux"", ""--table"", "".build/u-cpu-idioms-next/5189.scalar"", ""--load-table"", "".build/u-cpu-idioms-next/5189.fields"", ""--report"", "".build/u-cpu-idioms-next/5189.sites""], ""rc"": 0}"
+u-percpu-core-readback-20261011/5189.driver-2.log.gz,1,json_log_field,rc,0
+u-percpu-core-readback-20261011/retired-tool.json.gz,0,json,path,/workspaces/repository/.build/u-gs-xadd/tools/units
+u-percpu-core-readback-20261011/retired-tool.json.gz,0,json,symlink_target,/workspaces/repository/.build/wk-whole-kernel/20261011T115921Z/units
+u-percpu-core-readback-20261011/retired-tool.json.gz,0,json,target_exists,false
+u-percpu-core-readback-20261011/retired-tool.json.gz,0,json,failed_shell_exit,127
+u-percpu-core-readback-20261011/2720.driver-0.log.gz,1,observation,text,"{""argv"": ["".build/u-cpu-idioms-next/products/driver"", ""--input"", "".build/u-cpu-idioms-next/compile-2720/types.bc"", ""--entry"", ""nr_processes"", ""--btf"", "".build/wk-typed-store-3fde97bea/image/vmlinux"", ""--out"", "".build/u-cpu-idioms-next/2720-driver.bc""], ""rc"": 0}"
+u-percpu-core-readback-20261011/2720.driver-0.log.gz,1,json_log_field,rc,0
+u-percpu-core-readback-20261011/2536.driver-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", "".build/u-cpu-idioms-next/2536-driver.bc"", ""-o"", "".build/u-cpu-idioms-next/2536.o""], ""rc"": 0}"
+u-percpu-core-readback-20261011/2536.driver-1.log.gz,1,json_log_field,rc,0
+u-percpu-core-readback-20261011/2536.driver-1.log.gz,1,field,mtriple,"bpf"","
+u-percpu-core-readback-20261011/2536.driver-1.log.gz,1,field,mcpu,"v3"","
+u-percpu-core-readback-20261011/2536.driver-1.log.gz,1,field,filetype,"obj"","
+u-percpu-core-readback-20261011/2536.driver-0.log.gz,1,observation,text,"{""argv"": ["".build/u-cpu-idioms-next/products/driver"", ""--input"", "".build/u-cpu-idioms-next/compile-2536/types.bc"", ""--entry"", ""init_cea_offsets"", ""--btf"", "".build/wk-typed-store-3fde97bea/image/vmlinux"", ""--out"", "".build/u-cpu-idioms-next/2536-driver.bc""], ""rc"": 0}"
+u-percpu-core-readback-20261011/2536.driver-0.log.gz,1,json_log_field,rc,0
+u-percpu-core-readback-20261011/8254.driver-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", "".build/u-cpu-idioms-next/8254-driver.bc"", ""-o"", "".build/u-cpu-idioms-next/8254.o""], ""rc"": 0}"
+u-percpu-core-readback-20261011/8254.driver-1.log.gz,1,json_log_field,rc,0
+u-percpu-core-readback-20261011/8254.driver-1.log.gz,1,field,mtriple,"bpf"","
+u-percpu-core-readback-20261011/8254.driver-1.log.gz,1,field,mcpu,"v3"","
+u-percpu-core-readback-20261011/8254.driver-1.log.gz,1,field,filetype,"obj"","
+u-percpu-core-readback-20261011/2536.driver-2.log.gz,1,observation,text,"{""argv"": ["".build/u-cpu-idioms-next/products/field-tool"", ""--input"", "".build/u-cpu-idioms-next/2536-driver.bc"", ""--btf"", "".build/wk-typed-store-3fde97bea/image/vmlinux"", ""--table"", "".build/u-cpu-idioms-next/2536.scalar"", ""--load-table"", "".build/u-cpu-idioms-next/2536.fields"", ""--report"", "".build/u-cpu-idioms-next/2536.sites""], ""rc"": 0}"
+u-percpu-core-readback-20261011/2536.driver-2.log.gz,1,json_log_field,rc,0
+u-percpu-core-readback-20261011/8254.driver-0.log.gz,1,observation,text,"{""argv"": ["".build/u-cpu-idioms-next/products/driver"", ""--input"", "".build/u-cpu-idioms-next/compile-8254/types.bc"", ""--entry"", ""__irq_work_queue_local"", ""--btf"", "".build/wk-typed-store-3fde97bea/image/vmlinux"", ""--out"", "".build/u-cpu-idioms-next/8254-driver.bc""], ""rc"": 0}"
+u-percpu-core-readback-20261011/8254.driver-0.log.gz,1,json_log_field,rc,0
+u-percpu-core-readback-20261011/focused-command.json.gz,0,json,argv.length,16
+u-percpu-core-readback-20261011/focused-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-core-readback-20261011/focused-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-core-readback-20261011/focused-command.json.gz,0,json,argv[2],-cpu
+u-percpu-core-readback-20261011/focused-command.json.gz,0,json,argv[3],host
+u-percpu-core-readback-20261011/focused-command.json.gz,0,json,argv[4],-smp
+u-percpu-core-readback-20261011/focused-command.json.gz,0,json,argv[5],4
+u-percpu-core-readback-20261011/focused-command.json.gz,0,json,argv[6],-m
+u-percpu-core-readback-20261011/focused-command.json.gz,0,json,argv[7],1024
+u-percpu-core-readback-20261011/focused-command.json.gz,0,json,argv[8],-kernel
+u-percpu-core-readback-20261011/focused-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+u-percpu-core-readback-20261011/focused-command.json.gz,0,json,argv[10],-initrd
+u-percpu-core-readback-20261011/focused-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-idioms-next/focused-initramfs.gz
+u-percpu-core-readback-20261011/focused-command.json.gz,0,json,argv[12],-append
+u-percpu-core-readback-20261011/focused-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-core-readback-20261011/focused-command.json.gz,0,json,argv[14],-nographic
+u-percpu-core-readback-20261011/focused-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-core-readback-20261011/focused-command.json.gz,0,json,image_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+u-percpu-core-readback-20261011/2720.driver-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", "".build/u-cpu-idioms-next/2720-driver.bc"", ""-o"", "".build/u-cpu-idioms-next/2720.o""], ""rc"": 0}"
+u-percpu-core-readback-20261011/2720.driver-1.log.gz,1,json_log_field,rc,0
+u-percpu-core-readback-20261011/2720.driver-1.log.gz,1,field,mtriple,"bpf"","
+u-percpu-core-readback-20261011/2720.driver-1.log.gz,1,field,mcpu,"v3"","
+u-percpu-core-readback-20261011/2720.driver-1.log.gz,1,field,filetype,"obj"","
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,.length,5
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[0].id,1057
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[0].function,__do_trace_irq_work_entry
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[0].stage,compiled
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[0].message,
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[0].object,/workspaces/repository/.build/u-cpu-idioms-next/compile-1057/program.o
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[1].id,2536
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[1].function,init_cea_offsets
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[1].stage,compiled
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[1].message,
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[1].object,/workspaces/repository/.build/u-cpu-idioms-next/compile-2536/program.o
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[2].id,2720
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[2].function,nr_processes
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[2].stage,compiled
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[2].message,
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[2].object,/workspaces/repository/.build/u-cpu-idioms-next/compile-2720/program.o
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[3].id,5189
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[3].function,console_srcu_read_lock
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[3].stage,compiled
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[3].message,
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[3].object,/workspaces/repository/.build/u-cpu-idioms-next/compile-5189/program.o
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[4].id,8254
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[4].function,__irq_work_queue_local
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[4].stage,compiled
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[4].message,
+u-percpu-core-readback-20261011/compilation.json.gz,0,json,[4].object,/workspaces/repository/.build/u-cpu-idioms-next/compile-8254/program.o
+u-percpu-core-readback-20261011/1057.driver-2.log.gz,1,observation,text,"{""argv"": ["".build/u-cpu-idioms-next/products/field-tool"", ""--input"", "".build/u-cpu-idioms-next/1057-driver.bc"", ""--btf"", "".build/wk-typed-store-3fde97bea/image/vmlinux"", ""--table"", "".build/u-cpu-idioms-next/1057.scalar"", ""--load-table"", "".build/u-cpu-idioms-next/1057.fields"", ""--report"", "".build/u-cpu-idioms-next/1057.sites""], ""rc"": 0}"
+u-percpu-core-readback-20261011/1057.driver-2.log.gz,1,json_log_field,rc,0
+u-percpu-core-readback-20261011/5189.driver-0.log.gz,1,observation,text,"{""argv"": ["".build/u-cpu-idioms-next/products/driver"", ""--input"", "".build/u-cpu-idioms-next/compile-5189/types.bc"", ""--entry"", ""console_srcu_read_lock"", ""--btf"", "".build/wk-typed-store-3fde97bea/image/vmlinux"", ""--out"", "".build/u-cpu-idioms-next/5189-driver.bc""], ""rc"": 0}"
+u-percpu-core-readback-20261011/5189.driver-0.log.gz,1,json_log_field,rc,0
+u-percpu-core-readback-20261011/linker-fixed.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/.build/u-cpu-idioms-next/snapshot/tools/componentizer/component_link/link.cpp"", ""/workspaces/repository/.build/u-cpu-idioms-next/snapshot/tools/ownership/btf_model.cpp"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-cpu-idioms-next/products/linker""], ""rc"": 0}"
+u-percpu-core-readback-20261011/linker-fixed.log.gz,1,json_log_field,rc,0
+u-percpu-core-readback-20261011/linker-fixed.log.gz,1,field,std,"c++17"","
+u-percpu-core-readback-20261011/linker-fixed.log.gz,1,field,std,"c++17"","
+u-percpu-core-readback-20261011/5189.driver-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", "".build/u-cpu-idioms-next/5189-driver.bc"", ""-o"", "".build/u-cpu-idioms-next/5189.o""], ""rc"": 0}"
+u-percpu-core-readback-20261011/5189.driver-1.log.gz,1,json_log_field,rc,0
+u-percpu-core-readback-20261011/5189.driver-1.log.gz,1,field,mtriple,"bpf"","
+u-percpu-core-readback-20261011/5189.driver-1.log.gz,1,field,mcpu,"v3"","
+u-percpu-core-readback-20261011/5189.driver-1.log.gz,1,field,filetype,"obj"","
+u-percpu-core-readback-20261011/8254.driver-2.log.gz,1,observation,text,"{""argv"": ["".build/u-cpu-idioms-next/products/field-tool"", ""--input"", "".build/u-cpu-idioms-next/8254-driver.bc"", ""--btf"", "".build/wk-typed-store-3fde97bea/image/vmlinux"", ""--table"", "".build/u-cpu-idioms-next/8254.scalar"", ""--load-table"", "".build/u-cpu-idioms-next/8254.fields"", ""--report"", "".build/u-cpu-idioms-next/8254.sites""], ""rc"": 0}"
+u-percpu-core-readback-20261011/8254.driver-2.log.gz,1,json_log_field,rc,0
+u-percpu-core-readback-20261011/2720.driver-2.log.gz,1,observation,text,"{""argv"": ["".build/u-cpu-idioms-next/products/field-tool"", ""--input"", "".build/u-cpu-idioms-next/2720-driver.bc"", ""--btf"", "".build/wk-typed-store-3fde97bea/image/vmlinux"", ""--table"", "".build/u-cpu-idioms-next/2720.scalar"", ""--load-table"", "".build/u-cpu-idioms-next/2720.fields"", ""--report"", "".build/u-cpu-idioms-next/2720.sites""], ""rc"": 0}"
+u-percpu-core-readback-20261011/2720.driver-2.log.gz,1,json_log_field,rc,0
+u-percpu-core-readback-20261011/1057.driver-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", "".build/u-cpu-idioms-next/1057-driver.bc"", ""-o"", "".build/u-cpu-idioms-next/1057.o""], ""rc"": 0}"
+u-percpu-core-readback-20261011/1057.driver-1.log.gz,1,json_log_field,rc,0
+u-percpu-core-readback-20261011/1057.driver-1.log.gz,1,field,mtriple,"bpf"","
+u-percpu-core-readback-20261011/1057.driver-1.log.gz,1,field,mcpu,"v3"","
+u-percpu-core-readback-20261011/1057.driver-1.log.gz,1,field,filetype,"obj"","
+u-percpu-core-readback-20261011:artifact-counts,0,json,regular_files,58
+u-percpu-core-readback-20261011:artifact-counts,0,json,member_bytes,5314853
+u-percpu-core-readback-20261011:artifact-counts,0,json,extensions..gz,58
