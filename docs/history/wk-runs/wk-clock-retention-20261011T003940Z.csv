@@ -30,3 +30,9 @@ host diagnostics,full_suite_tests,130
 host diagnostics,elapsed_seconds,36.51693128421903
 scope,new_KVM_calls,0
 scope,new_admission_credit,0
+post-publication payload retirement,path,.build/wk-whole-kernel/clock-retention-003940
+post-publication payload retirement,files,1
+post-publication payload retirement,regular_bytes,85
+post-publication payload retirement,published_commit,2333be4a8
+post-publication payload retirement,canonical_inputs_copied,False
+post-publication payload retirement,generated_directory_absent,True

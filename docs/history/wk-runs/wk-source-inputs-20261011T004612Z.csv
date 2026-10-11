@@ -84,3 +84,9 @@ lib/crypto/x86/sha256-ni-asm.o,sha256,396dae2f0f0ed7eff50302edcf23d5d9cb7a176d0e
 lib/crypto/x86/sha256-ssse3-asm.o,bytes,7400
 lib/crypto/x86/sha256-ssse3-asm.o,sha256,78f8fec1efd59c7e6f659cae6c080d7da18bc12b333aa3f0422e059d8ab61b8f
 negative fixtures,same-size changed bytes and changed relative name,distinct locations
+post-publication payload retirement,path,.build/wk-whole-kernel/source-inputs-004612
+post-publication payload retirement,files,2
+post-publication payload retirement,regular_bytes,251726
+post-publication payload retirement,published_commit,813525182
+post-publication payload retirement,canonical_inputs_copied,False
+post-publication payload retirement,generated_directory_absent,True
