@@ -1,0 +1,7 @@
+run,mode,policy,trials,source_entries,overlapping_submissions,successful_parent_publications,successful_second_publications,failed_first_publications,publication_claims,failed_publication_cleanup_claims,failed_publication_cleanup_refusals,continuations_completed,continuations_rejected,reservations,releases,retained_reservations,phantom_contributions,migrations,copies_rejected,reads_rejected,changed_markers,missing_published_updates,timeouts,unexpected_errors
+proto-migration-access-overlapping-submissions-20261011-01,native,shared_word,16,192,16,16,16,16,32,0,16,32,16,16,0,16,16,0,48,16,0,0,0,0
+proto-migration-access-overlapping-submissions-20261011-01,native,separate_words,16,192,16,16,16,16,32,16,0,32,16,16,16,0,0,16,32,0,0,0,0,0
+proto-migration-access-overlapping-submissions-20261011-01,native,cleanup_before_other_completion,16,192,16,16,16,16,32,16,0,32,16,16,16,0,0,16,32,0,0,0,0,0
+proto-migration-access-overlapping-submissions-20261011-01,compiled,shared_word,16,192,16,16,16,16,32,0,16,32,16,16,0,16,16,0,48,16,0,0,0,0
+proto-migration-access-overlapping-submissions-20261011-01,compiled,separate_words,16,192,16,16,16,16,32,16,0,32,16,16,16,0,0,16,32,0,0,0,0,0
+proto-migration-access-overlapping-submissions-20261011-01,compiled,cleanup_before_other_completion,16,192,16,16,16,16,32,16,0,32,16,16,16,0,0,16,32,0,0,0,0,0

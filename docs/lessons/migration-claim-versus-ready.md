@@ -763,3 +763,48 @@ death, source lock/RCU discipline, generated continuations, Linux workqueue
 drain, whole-call quiescence and retirement remain open. Counts are diagnostic,
 not a product per-call charge. This extends the existing cleanup/access trap;
 no compiler, kernel or verifier rule changes. Safety remains in design.md.
+
+## One overlapping submission cleared another's cleanup ownership
+
+[Migration access overlapping submissions](../../experiments/proto/migration-access-overlapping-submissions/README.md)
+measures two overlapping source submissions sharing one pending-work group.
+A parent takes one reservation, publishes key 0 in a capacity-two kernel HASH
+map, increments the counter and returns. CPU 2 adds a contribution 1→2, claims
+publication ownership and holds before inserting key 1. CPU 1 adds another
+contribution 2→3 and really publishes key 2. In completion-first cases, key 2
+completes 3→2 and clears its ownership; key 0 then completes 2→1. Both stored
+records remain in the map, now inactive. All 48 held key 1 publications per
+separate native/stock-JIT KVM guest fail -E2BIG=-7 because keys 0 and 2 occupy
+the slots. All 48 key 2 publications succeed. Both guests use actual kernel maps.
+
+All 16 shared-word cases assign both submissions the same ownership storage.
+Key 2's completion clears it before key 1's failure cleanup. Cleanup expects
+two, receives zero and skips subtraction, leaving phantom pending one, group
+access held and version five after both stored continuations finish. Both
+ownership words and stored active flags are zero: zero ownership flags alone
+do not establish that every pending contribution was removed. The post-cleanup
+copy attempt and read reject 16, finite refusals rather than an infinite-hang
+claim. All 16 separate-word cases let key 2 clear only its own word. Key 1's
+cleanup claims its retained two, subtracts 1→0 and releases access correctly.
+
+All 16 shared-word controls resume the failed publication before the other
+continuations complete. Cleanup clears two and subtracts 3→2; key 2 later
+receives zero when clearing ownership but finishes its still-counted work
+2→1, and key 0 finishes 1→0. Copying/read preserve the updates. This control
+measures one successful order, not general safety of shared ownership. Every
+policy preserves all published updates and markers; only cleanup availability
+fails. Native/JIT match 96 trials / 1,440 snapshots / 192 reports / 1,152 entries.
+Each guest takes 48 reservations, releases 32 and retains sixteen in the
+intentional shared-word cases. All 48 stock loads admit at unchanged budgets;
+first builds, guests and extraction pass with zero timeouts, recursion misses
+or unexpected errors. Both boots report unstable tracing clocks and switch
+to the global clock; no timing claim. Compressed raw evidence remains retained.
+
+One group's access may protect several pending contributions, but a completion
+must clear only its own submission's cleanup ownership. Separate words preserve
+the two measured orders. General claim contention, cancellation of multiple
+submissions, ownership-word/group reuse, retries, other allocation failures,
+owner death, source lock/RCU discipline, generated continuations, Linux workqueue
+drain, whole-call quiescence and retirement remain open. Counts are diagnostic,
+not a product per-call charge. This extends the existing cleanup/access trap;
+no compiler, kernel or verifier rule changes. Safety remains in design.md.
