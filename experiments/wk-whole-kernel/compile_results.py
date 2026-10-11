@@ -30,8 +30,17 @@ class CompileResults:
                     for stage, plugins, passes in self.stages]
         pipeline.append(dict(stage='codegen', binary=binary(shutil.which('llc-18')),
                              argv=['-mtriple=bpf', '-mcpu=v3', '-filetype=obj']))
-        self.prefixes = [key(dict(pipeline=pipeline[:n], context=self.cache.context))
+        # Lowering consumes the actual IR, plugins, BTF/settings and LLVM.
+        # The verifier image and loader's static archive enter the load key;
+        # they are not read by opt/llc and cannot change this saved output.
+        context = {name:value for name, value in self.cache.context.items()
+                   if name not in ('image', 'libbpf')}
+        self.prefixes = [key(dict(pipeline=pipeline[:n], context=context))
                          for n in range(1, len(pipeline)+1)]
+        # Read the previous recipe only under this exact current context,
+        # then migrate validated receipts; a key cleanup is not a cold rerun.
+        self.legacy_prefixes = [key(dict(pipeline=pipeline[:n], context=self.cache.context))
+                               for n in range(1, len(pipeline)+1)]
         self.checkpoint = next((n for n, (stage, _, _) in enumerate(self.stages)
                                 if stage == 'memory-lowering'), None)
 
@@ -65,7 +74,12 @@ class CompileResults:
     def resume(self, input_hash, work, logdir):
         if self.checkpoint is None or not self.stable():
             return None
-        saved = self.cache.read(self.prefix_identity(input_hash))
+        identity = self.prefix_identity(input_hash)
+        saved = self.cache.read(identity)
+        legacy = key(dict(kind='function-lowering-prefix', input=input_hash,
+                          pipeline=self.legacy_prefixes[self.checkpoint]))
+        if saved is None and legacy != identity:
+            saved = self.cache.read(legacy)
         if saved is None:
             self.cache.count('function_prefix', False)
             return None
@@ -75,6 +89,8 @@ class CompileResults:
         except (InvalidBlob, FileNotFoundError):
             self.cache.count('function_prefix_invalid', False)
             return None
+        if legacy != identity and self.cache.read(identity) is None:
+            self.cache.put(identity, record, logs)
         for name, body in logs.items():
             target = logdir/name
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -93,9 +109,13 @@ class CompileResults:
             return None
         # A failure uses only the passes reached before it. Changes to later
         # passes cannot change that recorded failure; earlier changes miss.
-        for prefix in reversed(self.prefixes):
+        for prefix, legacy_prefix in reversed(list(zip(self.prefixes, self.legacy_prefixes))):
             identity = self.identity(input_hash, prefix)
             saved = self.cache.read(identity)
+            legacy = self.identity(input_hash, legacy_prefix)
+            migrated = saved is None and legacy != identity
+            if migrated:
+                saved = self.cache.read(legacy)
             if saved is None:
                 continue
             record, logs = saved
@@ -105,6 +125,8 @@ class CompileResults:
             except (InvalidBlob, FileNotFoundError):
                 self.cache.count('function_result_invalid', False)
                 continue
+            if migrated:
+                self.cache.put(identity, record, logs)
             row = dict(record['row'], id=index, function=function,
                        compilation_cached=True, compilation_cache_key=identity,
                        compilation_cache_origin=record['origin'])

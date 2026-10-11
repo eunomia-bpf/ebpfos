@@ -172,7 +172,7 @@ def invoke(argv, log, env=None, timeout=180, input_bytes=None):
 def cached_command(kind, argv, log, inputs, outputs, env=None, timeout=180, input_bytes=None, dependencies=(), defer_outputs=False):
     """Hash actual pass inputs/binaries, not a whole compiler-source revision."""
     if CACHE is None: return invoke(argv, log, env, timeout, input_bytes)
-    from cache import content
+    from cache import content, key
     argv = list(map(str, argv))
     names = {str(path):'$INPUT:'+label for label,path in inputs.items()}
     names.update({str(path):'$OUTPUT:'+label for label,path in outputs.items()})
@@ -190,7 +190,10 @@ def cached_command(kind, argv, log, inputs, outputs, env=None, timeout=180, inpu
     recipe = dict(kind=kind, argv=[normalized(arg) for arg in argv],
                   inputs={label:CACHE.file(path) for label,path in inputs.items()},
                   binaries={str(p) if p not in dependencies else p.name:CACHE.file(p) for p in binaries},
-                  context=CACHE.context, environment=settings,
+                  context=({name:value for name, value in CACHE.context.items()
+                            if name not in ('image', 'libbpf')}
+                           if kind.startswith('lower/') or kind == 'link/codegen'
+                           else CACHE.context), environment=settings,
                   stdin=content(input_bytes) if input_bytes is not None else None)
     recipe['argv'][0] = Path(argv[0]).name
     # Build paths differ between runs; binaries are identified by content.
@@ -201,6 +204,16 @@ def cached_command(kind, argv, log, inputs, outputs, env=None, timeout=180, inpu
     def materialized_invoke(*args):
         for path in inputs.values(): CACHE.materialize(path)
         return invoke(*args)
+    legacy = dict(recipe, context=CACHE.context)
+    if (legacy != recipe and CACHE.read(key(recipe)) is None
+            and CACHE.read(key(legacy)) is not None):
+        result = CACHE.command(legacy, argv, log, outputs, materialized_invoke, env, timeout,
+                               input_bytes, unchanged, defer_outputs=defer_outputs)
+        # command validated/restored the old receipt (or repaired a bad blob).
+        # Publish its alias only for this exact current consumed-input recipe.
+        saved = CACHE.read(key(legacy))
+        if saved is not None and unchanged(): CACHE.put(key(recipe), *saved)
+        return result
     return CACHE.command(recipe, argv, log, outputs, materialized_invoke, env, timeout,
                          input_bytes, unchanged, defer_outputs=defer_outputs)
 

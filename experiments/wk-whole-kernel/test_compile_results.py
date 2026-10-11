@@ -69,6 +69,44 @@ class TerminalCompilation(unittest.TestCase):
         (self.root/'early.so').write_bytes(b'changed reached compiler')
         self.assertIsNone(self.plan().restore(row['input_ir_hash'], 7, 'body', self.root/'restored'))
 
+    def test_image_and_loader_library_change_reuses_exact_compilation(self):
+        self.cache.context.update(image='before image', libbpf='before loader library',
+                                  btf='descriptor', llvm='shared LLVM')
+        row = self.row()
+        self.assertTrue(self.plan().save(row, b'ELF body', b'typed IR', self.logs()))
+        self.cache.context.update(image='after image', libbpf='after loader library')
+        actual = self.plan().restore(row['input_ir_hash'], 7, 'body', self.root/'restored')
+        self.assertIsNotNone(actual)
+        self.assertTrue(actual['compilation_cached'])
+        self.assertEqual(gzip.decompress((self.root/'restored/objects/7.o.gz').read_bytes()),
+                         b'ELF body')
+        for name, data in self.logs().items():
+            self.assertEqual((self.root/'restored/compile/7'/name).read_bytes(), data)
+        for field in ('btf', 'llvm'):
+            with self.subTest(field=field):
+                previous = self.cache.context[field]
+                self.cache.context[field] = 'changed consumed input'
+                self.assertIsNone(self.plan().restore(row['input_ir_hash'], 7, 'body',
+                                                     self.root/'invalidated'))
+                self.cache.context[field] = previous
+
+    def test_legacy_receipt_migrates_without_recompiling_or_changing_logs(self):
+        self.cache.context.update(image='current image', libbpf='current loader library')
+        plan = self.plan(); row = self.row()
+        self.assertTrue(plan.save(row, b'ELF body', b'typed IR', self.logs()))
+        identity = plan.identity(row['input_ir_hash'], plan.prefixes[-1])
+        legacy = plan.identity(row['input_ir_hash'], plan.legacy_prefixes[-1])
+        self.assertNotEqual(identity, legacy)
+        saved = self.cache.read(identity)
+        self.cache.put(legacy, *saved)
+        self.cache.path('records', identity, '.zip').unlink()
+        restored = plan.restore(row['input_ir_hash'], 7, 'body', self.root/'migrated')
+        self.assertIsNotNone(restored)
+        self.assertEqual(self.cache.read(identity), saved)
+        self.cache.context.update(image='next image', libbpf='next loader library')
+        self.assertIsNotNone(self.plan().restore(row['input_ir_hash'], 7, 'body',
+                                               self.root/'next-image'))
+
     def test_missing_or_damaged_outputs_and_transient_failures_are_not_reused(self):
         row = self.row(False)
         for rc in [-9, 124]:
@@ -145,6 +183,38 @@ class LoweringPrefix(TerminalCompilation):
         self.cache.context = {'canonical': 'changed'}
         self.assertIsNone(self.plan().resume(self.row()['input_ir_hash'], work, logs))
         self.assertFalse(logs.exists())
+
+    def test_prefix_survives_image_and_loader_library_change(self):
+        self.cache.context.update(image='before image', libbpf='before loader library')
+        logs = self.seed_prefix()
+        self.cache.context.update(image='after image', libbpf='after loader library')
+        source, suffix = self.plan().resume(self.row()['input_ir_hash'], self.root/'work',
+                                            self.root/'resumed')
+        self.assertEqual([stage for stage, _, _ in suffix], ['types'])
+        self.assertEqual(self.cache.file(source), content(b'actual lowered IR'))
+        self.assertEqual((self.root/'resumed/early.gz').read_bytes(), logs['early.gz'])
+
+    def test_legacy_prefix_migrates_only_after_blob_validation(self):
+        self.cache.context.update(image='current image', libbpf='current loader library')
+        plan = self.plan(); self.seed_prefix(plan)
+        identity = plan.prefix_identity(self.row()['input_ir_hash'])
+        legacy = key(dict(kind='function-lowering-prefix', input=self.row()['input_ir_hash'],
+                          pipeline=plan.legacy_prefixes[plan.checkpoint]))
+        saved = self.cache.read(identity)
+        self.cache.put(legacy, *saved)
+        self.cache.path('records', identity, '.zip').unlink()
+        blob = self.cache.path('blobs', content(b'actual lowered IR'), '.gz')
+        blob.write_bytes(b'corrupt legacy prefix')
+        self.assertIsNone(plan.resume(self.row()['input_ir_hash'], self.root/'work',
+                                     self.root/'corrupt-logs'))
+        self.assertIsNone(self.cache.read(identity))
+        self.cache.blob(b'actual lowered IR')
+        self.assertIsNotNone(plan.resume(self.row()['input_ir_hash'], self.root/'work',
+                                        self.root/'migrated-logs'))
+        self.assertEqual(self.cache.read(identity), saved)
+        self.cache.context.update(image='next image', libbpf='next loader library')
+        self.assertIsNotNone(self.plan().resume(self.row()['input_ir_hash'], self.root/'next',
+                                               self.root/'next-logs'))
 
     def test_failed_prefix_and_midrun_binary_change_are_not_published(self):
         self.seed_prefix(rc=1)

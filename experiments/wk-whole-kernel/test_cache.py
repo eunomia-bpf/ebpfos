@@ -91,6 +91,66 @@ class Caching(unittest.TestCase):
         self.assertEqual(len(calls),3)
         self.assertEqual((self.root/'output').read_bytes(),b'changed body')
 
+    def test_lowering_image_and_loader_library_are_not_consumed_inputs(self):
+        source = self.root/'input'; source.write_bytes(b'actual unit fixture')
+        compiler = self.root/'opt'; compiler.write_bytes(b'actual compiler fixture')
+        descriptor = self.root/'btf'; descriptor.write_bytes(b'actual descriptor fixture')
+        output = self.root/'output'; calls = []
+        def invoke(argv, log, *args):
+            calls.append(1)
+            output.write_bytes(source.read_bytes())
+            log.write_bytes(gzip.compress(b'{"rc":0}\nactual lowering fixture log'))
+            return 0, 'actual lowering fixture log'
+        def lower():
+            return run.cached_command('lower/types', [compiler, source, output],
+                self.root/'log.gz', {'unit':source}, {'unit':output},
+                {'EBPFOS_TYPE_BTF':str(descriptor)})
+        self.cache.context.update(image='before', libbpf='before', btf='fixed', llvm='fixed')
+        with patch.object(run, 'CACHE', self.cache), patch.object(run, 'invoke', invoke):
+            lower()
+            output.unlink()
+            self.cache.context.update(image='after', libbpf='after')
+            lower()
+            self.assertEqual(len(calls), 1)
+            self.assertEqual(output.read_bytes(), source.read_bytes())
+            descriptor.write_bytes(b'changed consumed descriptor')
+            lower()
+            self.assertEqual(len(calls), 2)
+            self.cache.context['llvm'] = 'changed shared LLVM'
+            lower()
+            self.assertEqual(len(calls), 3)
+            compiler.write_bytes(b'changed reached compiler')
+            lower()
+            self.assertEqual(len(calls), 4)
+            source.write_bytes(b'changed consumed unit')
+            lower()
+            self.assertEqual(len(calls), 5)
+
+    def test_old_stage_receipt_migrates_before_cross_image_reuse(self):
+        source = self.root/'input'; source.write_bytes(b'unit fixture')
+        compiler = self.root/'opt'; compiler.write_bytes(b'compiler fixture')
+        output = self.root/'output'; calls = []
+        self.cache.context.update(image='current image', libbpf='current loader library')
+        def invoke(argv, log, *args):
+            calls.append(1); output.write_bytes(source.read_bytes())
+            log.write_bytes(gzip.compress(b'{"rc":0}\nactual fixture output'))
+            return 0, 'actual fixture output'
+        command = self.cache.command
+        def old_recipe(recipe, *args, **kwargs):
+            return command(dict(recipe, context=self.cache.context), *args, **kwargs)
+        def lower():
+            return run.cached_command('lower/codegen', [compiler, source, output],
+                self.root/'log.gz', {'unit':source}, {'object':output})
+        with patch.object(run, 'CACHE', self.cache), patch.object(run, 'invoke', invoke):
+            with patch.object(self.cache, 'command', old_recipe): lower()
+            original_log = (self.root/'log.gz').read_bytes()
+            lower()
+            self.cache.context.update(image='next image', libbpf='next loader library')
+            output.unlink(); lower()
+        self.assertEqual(calls, [1])
+        self.assertEqual(output.read_bytes(), source.read_bytes())
+        self.assertEqual((self.root/'log.gz').read_bytes(), original_log)
+
     def test_failed_and_killed_compilation_are_distinct(self):
         calls=[]
         def invoke(argv,log,env,timeout,input_bytes):
