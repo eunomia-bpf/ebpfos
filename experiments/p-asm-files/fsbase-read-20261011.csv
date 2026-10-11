@@ -150,3 +150,7 @@ assembly_body,sev_verify_cbit,unavailable,unavailable,no observed caller ABI,ass
 assembly_body,this_cpu_cmpxchg16b_emu,unavailable,unavailable,no observed caller ABI,assembly-report.json
 assembly_body,verify_cpu,unavailable,unavailable,no observed caller ABI,assembly-report.json
 assembly_body,warn_thunk_thunk,unavailable,unavailable,no observed caller ABI,assembly-report.json
+retirement,removed_build_bytes,,,2274154478,retirement.json; compressed archive
+retirement,retained_handoff_bytes,,,77913450,retirement.json; compressed archive
+retirement,expanded_raw_bytes,,,273700800,retirement.json; compressed archive
+retirement,archive_bytes,,,32730512,retirement.json; compressed archive

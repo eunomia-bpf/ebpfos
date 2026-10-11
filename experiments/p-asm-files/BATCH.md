@@ -29,7 +29,10 @@ section collision, nonzero test-run repeat, interrupted serial encoding,
 missing snapshot patch, libbpf linking, and a foreign unfinished kernel
 file), the successful GCC diagnostic, and the final LLVM-image logs.
 The adjacent CSV separates those attempts from the published differential.
-Existing lessons record each recurrence; two final host methods pass.
+Existing lessons record each recurrence; two final host methods pass. After analysis and CSV
+were pushed in `46e6b9996`, 2,274,154,478 bytes of build/source scratch and
+273,700,800 bytes of expanded raw were retired; the matching 77,913,450-byte
+handoff and 32,730,512-byte compressed archive remain.
 
 [Goto-output CSV](goto-output-20261011.csv) cites
 [`results/p-goto-output-20261011.tar.gz`](../../results/p-goto-output-20261011.tar.gz)
