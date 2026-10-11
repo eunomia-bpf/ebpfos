@@ -1,0 +1,18 @@
+scope,metric,value,raw_source
+host watcher readback,observed_at,"""2026-10-11T12:14:22Z""",watch-boundary/readback.json.gz
+host watcher readback,controller_pid,4042110,watch-boundary/readback.json.gz
+host watcher readback,controller_count,1,watch-boundary/readback.json.gz
+host watcher readback,current_run,"""wk-20261011T115921Z""",watch-boundary/readback.json.gz
+host watcher readback,current_kernel_build,"""/workspaces/repository/.build/wk-typed-store-c6e040983/image""",watch-boundary/readback.json.gz
+host watcher readback,current_source_key,"""bf792c4e6150553ee4d99e6a09a833f62101b438d052c05fe4ccc541c8d9a5b0""",watch-boundary/readback.json.gz
+host watcher readback,current_image,"""5249affa16bb2b5be23864d6b51ab0e0a46ea502af1b1058550bf12f4bc42570""",watch-boundary/readback.json.gz
+host watcher readback,partial_attempts,5400,watch-boundary/readback.json.gz
+host watcher readback,partial_inventory,21439,watch-boundary/readback.json.gz
+host watcher readback,partial_emitted,4278,watch-boundary/readback.json.gz
+host watcher readback,queued_pin,"""9613b4be09cc6d730cd71eeb2ef4ddad5d09a647""",watch-boundary/readback.json.gz
+host watcher readback,queued_kernel_build,"""/workspaces/repository/.build/wk-typed-store-9613b4be0/image""",watch-boundary/readback.json.gz
+host watcher readback,queued_image,"""e724fb6195cc183eae6608e7dec46e74e864e1ee1dc4fd697f35135c66b053cd""",watch-boundary/readback.json.gz
+host watcher readback,queued_btf_full_elf,"""ba23116398df5d6b59ec85cdad5462809eab236e34e1be58c5da54a02ab5a028""",watch-boundary/readback.json.gz
+host watcher readback,configuration_delta,{},watch-boundary/readback.json.gz
+host watcher readback,current_whole_image_complete,false,watch-boundary/readback.json.gz
+host watcher readback,queued_image_kvm_verdict,false,watch-boundary/readback.json.gz

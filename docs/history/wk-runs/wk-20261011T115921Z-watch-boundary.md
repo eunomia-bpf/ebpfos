@@ -1,0 +1,9 @@
+# WK: active compilation and queued L1 handoff
+
+Raw: `results/wk-20261011T115921Z/watch-boundary/`; [small state extract](wk-20261011T115921Z-watch-boundary.csv). At 2026-10-11T12:14:22Z, the sole controller is PID 4042110 on the C6 L1 image, source key `bf792c4e6150553ee4d99e6a09a833f62101b438d052c05fe4ccc541c8d9a5b0`. Its retained log reports 5400 attempts and 4278 emitted bodies out of 21439 original/auxiliary entries. These partial inventory counts are host compiler feedback; they establish neither original-function admission nor closure-complete. This run has no completed whole-image verdict yet.
+
+U's [published image build and CSV](wk-typed-store-image-9613b4be0.md) queues pushed pin `9613b4be09cc6d730cd71eeb2ef4ddad5d09a647`. Reading the built image and full descriptor ELF reproduces its published SHA256 values: `e724fb6195cc183eae6608e7dec46e74e864e1ee1dc4fd697f35135c66b053cd` and `ba23116398df5d6b59ec85cdad5462809eab236e34e1be58c5da54a02ab5a028`. The configuration has zero differences from the canonical configuration; verifier budgets are unchanged. This image has no KVM verdict in this readback.
+
+The existing sole-controller handoff consumes the request after the current completed run and saved-verdict audit. Its next source compilation uses the new descriptor BTF, field authority and complete verdict context. No duplicate controller, full extraction or benchmark is launched. Changed canonical/image inputs populate the matching cache context; later compiler reruns reuse unchanged content-addressed prefixes and loaded-object contexts. The prior stock/L1 paired verdicts and completed production counts remain separate. No source entry execution or BusyBox result is claimed.
+
+This step changes reporting only. No raw, current intermediate, canonical input or cache payload is removed.
