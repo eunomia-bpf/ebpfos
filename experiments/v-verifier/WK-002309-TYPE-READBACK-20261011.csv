@@ -1,0 +1,12 @@
+id,function,compiled,own_body_admitted,closure_complete,own_body_verdict,instructions,run,snapshot_git,new_kvm_loads
+201,x86_del_exclusive,True,False,False,rejected,16,20261011T002309Z,b049b71dd8b7b1f8d867e8a810ba49bfa9890d21,0
+982,set_emergency_nmi_handler,True,False,False,rejected,13,20261011T002309Z,b049b71dd8b7b1f8d867e8a810ba49bfa9890d21,0
+1474,init_scattered_cpuid_features,True,True,True,admitted,508,20261011T002309Z,b049b71dd8b7b1f8d867e8a810ba49bfa9890d21,0
+6467,ntp_clear,True,True,True,admitted,26,20261011T002309Z,b049b71dd8b7b1f8d867e8a810ba49bfa9890d21,0
+6473,ntp_adjtimex,True,True,True,admitted,428,20261011T002309Z,b049b71dd8b7b1f8d867e8a810ba49bfa9890d21,0
+9529,regsafe,True,True,False,admitted,746,20261011T002309Z,b049b71dd8b7b1f8d867e8a810ba49bfa9890d21,0
+9531,regs_exact,True,True,False,admitted,234,20261011T002309Z,b049b71dd8b7b1f8d867e8a810ba49bfa9890d21,0
+12413,vma_modify_flags_uffd,False,False,False,not_compiled,,20261011T002309Z,b049b71dd8b7b1f8d867e8a810ba49bfa9890d21,0
+12551,has_managed_zone,True,False,False,rejected,10,20261011T002309Z,b049b71dd8b7b1f8d867e8a810ba49bfa9890d21,0
+16268,processor_validated_ids_update,True,False,False,rejected,103,20261011T002309Z,b049b71dd8b7b1f8d867e8a810ba49bfa9890d21,0
+20939,inat_get_avx_attribute,True,True,True,admitted,48,20261011T002309Z,b049b71dd8b7b1f8d867e8a810ba49bfa9890d21,0
