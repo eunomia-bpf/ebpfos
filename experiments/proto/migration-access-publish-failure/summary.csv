@@ -1,0 +1,7 @@
+run,mode,policy,trials,source_entries,published_records,real_publication_failures,failed_access_cleanup,continuations_completed,early_copy_rejections,late_copy_rejections,migrations,reads_rejected,reservations,releases,leaked_reservations,changed_markers,lost_counter_updates,unexpected_errors
+proto-migration-access-publish-failure-20261011-01,native,no_failure,16,96,16,0,0,16,16,0,16,0,16,16,0,0,0,0
+proto-migration-access-publish-failure-20261011-01,native,leave_reservation,16,112,16,16,0,16,16,16,0,16,32,16,16,0,0,0
+proto-migration-access-publish-failure-20261011-01,native,release_failed_access,16,112,16,16,16,16,16,0,16,0,32,32,0,0,0,0
+proto-migration-access-publish-failure-20261011-01,compiled,no_failure,16,96,16,0,0,16,16,0,16,0,16,16,0,0,0,0
+proto-migration-access-publish-failure-20261011-01,compiled,leave_reservation,16,112,16,16,0,16,16,16,0,16,32,16,16,0,0,0
+proto-migration-access-publish-failure-20261011-01,compiled,release_failed_access,16,112,16,16,16,16,16,0,16,0,32,32,0,0,0,0

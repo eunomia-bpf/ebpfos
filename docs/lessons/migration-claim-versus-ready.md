@@ -348,3 +348,37 @@ measurable with real records and is not the product's width. Production count
 bounds, concurrent writers, owner death, retry, general quiescence and retirement
 remain open. No per-call product charge, compiler or verifier rule is added;
 replacement safety remains in design.md.
+
+## Failed continuation publication leaked an access reservation
+
+[Migration access publish failure](../../experiments/proto/migration-access-publish-failure/README.md)
+measures a real kernel HASH map at capacity one. The first parent publishes a
+pending continuation and returns with its reservation retained. The second
+parent reserves access, but publishing a different key fails with raw -E2BIG=-7.
+Both separate native and stock-JIT KVM guests use actual kernel map capacity;
+no fixture boolean or host model injects the failure. All 32 second attempts
+per guest fail, leave the new key absent and perform no counter write.
+
+All 16 policies that leave the failed entry's reservation behind retain count 4
+after the existing continuation completes and its record becomes inactive.
+Later copy/read attempts reject with 16 even though no active record remains.
+All 16 cleanup controls subtract only the failed reservation, preserve existing
+access during early closure, then copy/read correctly after its completion.
+Counter, marker and successful continuation return match the no-failure control
+in every policy; the missing cleanup blocks progress rather than corrupting
+fields. Native/JIT match 96 trials and 640 source entries; all 48 stock loads
+admit with unchanged budgets. Each guest takes 80 reservations, releases 64 and
+retains 16 in the negative cases. First builds, guests and independent extraction
+succeed, with zero recursion misses or unexpected errors. Compressed evidence
+remains retained.
+
+A count can lose correspondence with active work on the failure path too:
+finishing every published continuation does not release access whose record
+never existed. Returning an error does not undo the preceding acquisition.
+Releasing the failed entry's own reservation restores the pre-attempt count
+without clearing the existing reservation. Only real HASH capacity exhaustion
+and serialized calls are measured; ENOMEM, concurrent publication, retry,
+record deletion/reuse, owner death, source lock/RCU discipline, general quiescence
+and code retirement remain open. Two blocked copy attempts are observed, not an
+infinite-hang claim. No per-call product charge or compiler/verifier/kernel rule
+is added; replacement safety remains in design.md.

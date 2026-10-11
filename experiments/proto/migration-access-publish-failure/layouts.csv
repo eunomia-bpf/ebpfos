@@ -1,0 +1,16 @@
+run,programs,record,member,record_bytes,offset,member_bytes
+proto-migration-access-publish-failure-20261011-01,48,continuation,active,24,16,8
+proto-migration-access-publish-failure-20261011-01,48,continuation,delta,24,8,8
+proto-migration-access-publish-failure-20261011-01,48,continuation,offset,24,0,8
+proto-migration-access-publish-failure-20261011-01,48,observations,acquired,72,32,8
+proto-migration-access-publish-failure-20261011-01,48,observations,deferred,72,48,8
+proto-migration-access-publish-failure-20261011-01,48,observations,execution_cpu,72,8,8
+proto-migration-access-publish-failure-20261011-01,48,observations,map_status,72,64,8
+proto-migration-access-publish-failure-20261011-01,48,observations,operation,72,0,8
+proto-migration-access-publish-failure-20261011-01,48,observations,previous,72,24,8
+proto-migration-access-publish-failure-20261011-01,48,observations,released,72,40,8
+proto-migration-access-publish-failure-20261011-01,48,observations,returned,72,16,8
+proto-migration-access-publish-failure-20261011-01,48,observations,writes,72,56,8
+proto-migration-access-publish-failure-20261011-01,48,shared_state,version,24,16,8
+proto-migration-access-publish-failure-20261011-01,48,shared_state,word0,24,0,8
+proto-migration-access-publish-failure-20261011-01,48,shared_state,word1,24,8,8
