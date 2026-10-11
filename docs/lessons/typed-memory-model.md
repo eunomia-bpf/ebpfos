@@ -52,6 +52,15 @@ On 2026-10-10 [84d7786f](https://github.com/eunomia-bpf/ebpfos/commit/84d7786fcd
 
 ## Root cause
 
+The [October 11 `is_x86_event` regression diagnosis/CSV](../../experiments/v-verifier/X86-EVENT-REGRESSION-20261011.md)
+reads WK's saved `0326` KVM checkpoint. An unchanged source unit moves from
+scalar-address reader calls to an untrusted typed argument and `pmu` reload;
+the reload remains nullable and the following source field read rejects.
+The earlier reader admission establishes no nonnull field/phase fact for
+the typed body. Correct source offsets alone cannot repair that missing
+obligation. No new execution, annotation or pointer contract is introduced;
+the regression remains open under the approved model and pointer-work hold.
+
 At fixed source `a554703c`, the 2026-10-10
 [list/tree phase record](../history/data/proto-list-tree-writer-phases-20261010.md)
 adds a native KVM counterexample to a blanket field invariant. A single-vCPU,

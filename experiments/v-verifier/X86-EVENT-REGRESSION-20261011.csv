@@ -1,0 +1,29 @@
+scope,metric,value,unit_or_owner,raw_source
+is_x86_event,current_object_sha256,6b829b58e1ab93eaab46e1c2c4fd511840766e901b50a43160249aa11c4a5c6f,,per-function.jsonl.gz
+is_x86_event,function,is_x86_event,,per-function.jsonl.gz
+is_x86_event,id,210,,per-function.jsonl.gz
+is_x86_event,input_ir_hash,cf914aee530e71abe9b84d835b4b316f005f1cce09264afbedaffd4f7c493f10,,per-function.jsonl.gz
+is_x86_event,prior_admitted,True,,per-function.jsonl.gz
+is_x86_event,prior_compiled,True,,per-function.jsonl.gz
+is_x86_event,prior_input_ir_hash,cf914aee530e71abe9b84d835b4b316f005f1cce09264afbedaffd4f7c493f10,,per-function.jsonl.gz
+is_x86_event,prior_object_sha256,6145057e32a1aa77b9b149298b84df09a0c076f533efae08875119b255426bae,,per-function.jsonl.gz
+is_x86_event,prior_own_body_verdict,admitted,,per-function.jsonl.gz
+is_x86_event,prior_verdict_key,63db09b8dfaa7008c3099b430ba4f4ab37829aa4c16d237ea29a94a5e9b579d3,,per-function.jsonl.gz
+is_x86_event,prior_verification,admitted,,per-function.jsonl.gz
+is_x86_event,selection,changed prior admission,,per-function.jsonl.gz
+is_x86_event,own_body_verdict,rejected,,per-function.jsonl.gz
+is_x86_event,admitted,False,,per-function.jsonl.gz
+is_x86_event,verification,verifier_failure,,per-function.jsonl.gz
+is_x86_event,cause,pointer_provenance: # invalid mem access '<symbol>',,per-function.jsonl.gz
+is_x86_event,verifier_message,R1 invalid mem access 'untrusted_ptr_or_null_',,per-function.jsonl.gz
+is_x86_event,verdict_cache_key,5267d0d571b064ed04bd5d2dbf2bb8134b3adecbcb5cdaf66a2462af48ca4027,,per-function.jsonl.gz
+is_x86_event,closure_complete_lower_bound,False,,per-function.jsonl.gz
+lowering_diagnosis,new_KVM_runs,0,V,saved WK records only
+lowering_diagnosis,new_admissions,0,V,saved WK records only
+lowering_diagnosis,regression_open,True,V,per-function.jsonl.gz
+lowering_diagnosis,source_pmu_offset,152,V,results/wk-20261011T020934Z/units/210.bc.gz
+lowering_diagnosis,source_type_offset,88,V,results/wk-20261011T020934Z/units/210.bc.gz
+lowering_diagnosis,source_capabilities_offset,92,V,results/wk-20261011T020934Z/units/210.bc.gz
+lowering_diagnosis,prior_interface,scalar-address readers,V,results/wk-early-ready-20261011T0326/is_x86_event-prior.verifier.gz
+lowering_diagnosis,current_reload_type,untrusted_ptr_or_null_pmu,V,results/wk-early-ready-20261011T0326/kvm/0.tar.gz:210.verifier
+lowering_diagnosis,product_change,False,V,no candidate implemented
