@@ -483,3 +483,41 @@ cancellation, owner death, source lock/RCU discipline, generated continuations,
 whole-call quiescence and retirement remain open. Two blocked copy attempts are
 observed, not an infinite-hang claim. No product per-call charge or compiler,
 kernel or verifier rule changes; replacement safety remains in design.md.
+
+## A descendant joined after the group's last reservation was released
+
+[Migration access descendant](../../experiments/proto/migration-access-descendant/README.md)
+starts with one parent reservation and one pending continuation. After the
+parent returns and admission closes, that continuation creates a descendant.
+All 16 late enrollments per separate native/stock-JIT KVM guest subtract the
+last completion and release access before increasing remaining work and
+publishing the descendant. Copying succeeds while that new record remains
+pending; its saved counter offset then increments the marker, loses its counter
+update and returns the wrong value. All 16 enrollments before completion release
+retain access, reject the between-children copy with 16 and preserve both updates
+when the descendant finishes. All 16 controls finish both before copying and
+also preserve results, despite the same late-enrollment policy.
+
+The descendant did not exist when the parent returned. This differs from two
+initial siblings and a failed second submission. Every policy closes admission
+before either continuation starts. Increasing remaining work after release
+cannot restore the group's access. The group's ownership flag prevents double
+release: final counts balance and both records are inactive even in corrupted
+cases. Those final values do not establish safety of the earlier copy.
+
+The final native/JIT pair matches 96 trials / 960 actual entries; each guest
+creates 48 descendants, completes 96 continuations and takes/releases 96
+reservations. All 48 stock loads admit at unchanged budgets. A complete earlier
+pair is retained: its control was inaccurately named finish-before-close;
+correcting that string to finish-before-copy and repeating preserves identical
+BPF/native field-body objects and matching histories. Combined extracts retain
+192 trials / 1,920 entries and 96 admissions, including original policy names.
+Both builds, four guests and extracts pass with zero unexpected errors or
+recursion misses. Compressed raw evidence remains retained.
+
+New work must join the protected group before its last access is released.
+This extends the existing early-release trap, with serialized explicit source
+entries. Concurrent enrollment, memory ordering, real workqueue drain, failure,
+owner death, source lock/RCU discipline, generated continuations, whole-call
+quiescence and retirement remain open. No product per-call charge or compiler,
+kernel or verifier rule changes; replacement safety remains in design.md.

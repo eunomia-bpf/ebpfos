@@ -1,0 +1,5 @@
+run,mode,controller_rc,trials,source_entries,successful_loads,parent_returns,continuations_completed,new_descendants,descendants_enrolled_after_release,reservations,releases,copy_attempts,copies_rejected,migrations,changed_markers,recursion_misses,unexpected_errors
+proto-migration-access-descendant-20261011-01,native,0,48,480,0,48,96,48,32,96,96,144,96,48,16,0,0
+proto-migration-access-descendant-20261011-01,compiled,0,48,480,48,48,96,48,32,96,96,144,96,48,16,0,0
+proto-migration-access-descendant-20261011-02,native,0,48,480,0,48,96,48,32,96,96,144,96,48,16,0,0
+proto-migration-access-descendant-20261011-02,compiled,0,48,480,48,48,96,48,32,96,96,144,96,48,16,0,0

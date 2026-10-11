@@ -1,0 +1,13 @@
+run,mode,policy,trials,source_entries,parent_returns,continuations_completed,new_descendants,descendants_enrolled_after_release,reservations,releases,migrations,copies_rejected,copies_with_unreserved_descendant,changed_markers,missing_descendant_updates,unexpected_errors
+proto-migration-access-descendant-20261011-01,native,enroll_after_release,16,160,16,32,16,16,32,32,16,32,16,16,16,0
+proto-migration-access-descendant-20261011-01,native,enroll_before_release,16,160,16,32,16,0,32,32,16,32,0,0,0,0
+proto-migration-access-descendant-20261011-01,native,finish_before_copy,16,160,16,32,16,16,32,32,16,32,0,0,0,0
+proto-migration-access-descendant-20261011-01,compiled,enroll_after_release,16,160,16,32,16,16,32,32,16,32,16,16,16,0
+proto-migration-access-descendant-20261011-01,compiled,enroll_before_release,16,160,16,32,16,0,32,32,16,32,0,0,0,0
+proto-migration-access-descendant-20261011-01,compiled,finish_before_copy,16,160,16,32,16,16,32,32,16,32,0,0,0,0
+proto-migration-access-descendant-20261011-02,native,enroll_after_release,16,160,16,32,16,16,32,32,16,32,16,16,16,0
+proto-migration-access-descendant-20261011-02,native,enroll_before_release,16,160,16,32,16,0,32,32,16,32,0,0,0,0
+proto-migration-access-descendant-20261011-02,native,finish_before_copy,16,160,16,32,16,16,32,32,16,32,0,0,0,0
+proto-migration-access-descendant-20261011-02,compiled,enroll_after_release,16,160,16,32,16,16,32,32,16,32,16,16,16,0
+proto-migration-access-descendant-20261011-02,compiled,enroll_before_release,16,160,16,32,16,0,32,32,16,32,0,0,0,0
+proto-migration-access-descendant-20261011-02,compiled,finish_before_copy,16,160,16,32,16,16,32,32,16,32,0,0,0,0
