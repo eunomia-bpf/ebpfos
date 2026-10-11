@@ -42,7 +42,11 @@ target triple = "bpf"
 @records = internal global [17 x { i64, i32, i8, ptr }] zeroinitializer
 @tagged_fields = internal global [17 x { ptr addrspace(1) }] zeroinitializer
 @nested = internal global [17 x { i32, [2 x i64] }] zeroinitializer
+@dense_prefix = internal global { [7 x i32], [7 x i32] } zeroinitializer
+@padded_prefix = internal global { [7 x i32], i64 } zeroinitializer
+@bitmap_rows = internal global [7 x { [512 x i64] }] zeroinitializer
 @sink = internal global ptr null
+declare i64 @observe(ptr)
 declare void @may_not_return()
 '''
     narrow = '%index = sext i32 %i to i64\n'
@@ -273,6 +277,44 @@ ret i64 -1
     cases['cyclic_allocation'] = ('i64', 'i32 %i, i1 %which', narrow +
         'br label %loop\nloop:\n%base = phi ptr [ @a, %0 ], [ %base, %loop ]\n' +
         chosen_gep + '%value = load i64, ptr %p\nbr i1 %which, label %loop, label %done\ndone:\nret i64 %value', 0)
+    prefix_read = '%index = zext i32 %i to i64\n%p = getelementptr [7 x i32], ptr @dense_prefix, i64 0, i64 %index\n%value = load volatile i32, ptr %p\nret i32 %value'
+    cases['dense_prefix_read'] = ('i32', 'i32 %i', prefix_read, 1)
+    cases['padded_prefix_read'] = ('i32', 'i32 %i', prefix_read.replace('@dense_prefix', '@padded_prefix'), 0)
+    cases['prefix_wrapping'] = ('i32', 'i64 %index', prefix_read.replace('%index = zext i32 %i to i64\n', ''), 0)
+    cases['prefix_escape'] = ('ptr', 'i32 %i', prefix_read.split('%value')[0] + 'ret ptr %p', 0)
+    bitmap = '''%index = zext i32 %i to i64
+%valid = icmp ult i32 %bit, 32768
+br i1 %valid, label %access, label %done
+access:
+%row = getelementptr [7 x { [512 x i64] }], ptr @bitmap_rows, i64 0, i64 %index
+%wide = zext i32 %bit to i64
+%word = ashr i64 %wide, 6
+%p = getelementptr i64, ptr %row, i64 %word
+%value = load volatile i64, ptr %p
+%observed = call i64 @observe(ptr %row)
+ret i64 %value
+done:
+ret i64 0
+'''
+    cases['guarded_bitmap_call'] = ('i64', 'i32 %i, i32 %bit', bitmap, 1)
+    cases['guarded_bitmap_leaf'] = ('i64', 'i32 %i, i32 %bit', bitmap.replace('%observed = call i64 @observe(ptr %row)\n', ''), 1)
+    cases['bitmap_call_before_read'] = ('i64', 'i32 %i, i32 %bit', bitmap.replace('%value = load volatile i64, ptr %p\n%observed = call i64 @observe(ptr %row)', '%observed = call i64 @observe(ptr %row)\n%value = load volatile i64, ptr %p'), 0)
+    cases['bitmap_cross_row'] = ('i64', 'i32 %i, i32 %bit', bitmap.replace('32768', '32832'), 0)
+    cases['bitmap_no_guard'] = ('i64', 'i32 %i, i32 %bit', bitmap.replace('br i1 %valid, label %access, label %done', 'br label %access'), 0)
+    cases['bitmap_shift_negative'] = ('i64', 'i32 %i, i32 %bit', bitmap.replace('%wide = zext', '%wide = sext'), 0)
+    cases['bitmap_call_only'] = ('i64', 'i32 %i, i32 %bit', bitmap.replace('%value = load volatile i64, ptr %p\n', '').replace('ret i64 %value','ret i64 %observed'), 0)
+    cases['bitmap_call_partial_path'] = ('i64', 'i32 %i, i32 %bit', bitmap.replace('%value = load volatile i64, ptr %p\n', 'br i1 %valid, label %read, label %call\nread:\n%value = load volatile i64, ptr %p\nbr label %call\ncall:\n').replace('ret i64 %value', 'ret i64 %observed'), 0)
+    cases['bitmap_narrow_index'] = ('i64', 'i32 %i, i32 %bit', bitmap.replace('%word = ashr i64 %wide, 6', '%word = lshr i32 %bit, 6').replace('i64 %word', 'i32 %word'), 1)
+    cases['bitmap_narrow_negative'] = ('i64', 'i32 %i, i8 %small', '%index = zext i32 %i to i64\n%row = getelementptr [7 x { [512 x i64] }], ptr @bitmap_rows, i64 0, i64 %index\n%p = getelementptr i64, ptr %row, i8 %small\n%value = load volatile i64, ptr %p\nret i64 %value', 0)
+    prefix = prefix.replace('@dense_prefix = internal global { [7 x i32], [7 x i32] } zeroinitializer',
+        '@dense_prefix = internal global { [7 x i32], [7 x i32] } { [7 x i32] [' +
+        ', '.join('i32 ' + str(101 + i * 31) for i in range(7)) + '], [7 x i32] [' +
+        ', '.join('i32 ' + str(101 + i * 31) for i in range(7, 14)) + '] }')
+    bitmap_values = ', '.join('{ [512 x i64] } { [512 x i64] [' +
+        ', '.join('i64 ' + str(17 + r * 1009 + c * 37) for c in range(512)) + '] }'
+        for r in range(7))
+    prefix = prefix.replace('@bitmap_rows = internal global [7 x { [512 x i64] }] zeroinitializer',
+        '@bitmap_rows = internal global [7 x { [512 x i64] }] [' + bitmap_values + ']')
     cells = ', '.join('i64 ' + str(101 + i * 37) for i in range(10))
     prefix = prefix.replace('@a = internal global [10 x i64] zeroinitializer',
                             '@a = internal global [10 x i64] [' + cells + ']')
@@ -318,14 +360,14 @@ ret i64 -1
     libraries = []
     for variant, path in [('before', work / 'controls.ll'), ('after', work / 'lowered.ll')]:
         # Also observe address identity in the modular-pointer control.
-        text = path.read_text().replace('target triple = "bpf"',
+        text = path.read_text().replace('declare i64 @observe(ptr)', '').replace('target triple = "bpf"',
                                        'target triple = "x86_64-pc-linux-gnu"')
         # Supply the diagnostic library's unresolved declaration after the
         # pass; the exclusion check above still uses an external allocation.
         text = text.replace('@external = external global [10 x i64]',
                             '@external = internal global [10 x i64] zeroinitializer')
         text = text.replace('declare void @may_not_return()',
-                            'define void @may_not_return() { ret void }')
+                            'define i64 @observe(ptr %p) { ret i64 0 }\ndefine void @may_not_return() { ret void }')
         text += '''\ndefine i1 @wrap_returns_cell_one() {
   %p = getelementptr [10 x i64], ptr @a, i64 0, i64 2305843009213693953
   %q = getelementptr [10 x i64], ptr @a, i64 0, i64 1
@@ -342,6 +384,33 @@ ret i64 -1
         assert library.wrap_returns_cell_one()
         libraries.append(library)
     pairs = 0
+    for library in libraries:
+        library.dense_prefix_read.argtypes = [ctypes.c_uint32]
+        library.dense_prefix_read.restype = ctypes.c_uint32
+    for index in range(14):
+        before, after = (library.dense_prefix_read(index) for library in libraries)
+        assert before == after == 101 + index * 31, (index, before, after)
+        pairs += 1
+    for library in libraries:
+        library.bitmap_narrow_negative.argtypes = [ctypes.c_uint32, ctypes.c_int8]
+        library.bitmap_narrow_negative.restype = ctypes.c_uint64
+    for row in range(1, 7):
+        for small in (-128, -1, 0, 127):
+            before, after = (library.bitmap_narrow_negative(row, small) for library in libraries)
+            cell = row * 512 + small
+            expected = 17 + (cell // 512) * 1009 + (cell % 512) * 37
+            assert before == after == expected, (row, small, before, after)
+            pairs += 1
+    for name in ('guarded_bitmap_call', 'guarded_bitmap_leaf', 'bitmap_narrow_index'):
+        for library in libraries:
+            getattr(library, name).argtypes = [ctypes.c_uint32, ctypes.c_uint32]
+            getattr(library, name).restype = ctypes.c_uint64
+        for row in range(7):
+            for bit in (0, 1, 63, 64, 127, 128, 16383, 32704, 32767, 32768, 0xffffffff):
+                before, after = (getattr(library, name)(row, bit) for library in libraries)
+                expected = 17 + row * 1009 + (bit >> 6) * 37 if bit < 32768 else 0
+                assert before == after == expected, (name, row, bit, before, after)
+                pairs += 1
     for name in ('row_field', 'row_array_form', 'row_nested_offset', 'row_store'):
         for library in libraries:
             function = getattr(library, name)

@@ -69,6 +69,17 @@ Raw: `results/u-subtraction-loops-20261010.tar.gz`, `execution-admission/`,
 `execution-admission-stats/` and `integrated-canonical/`; its CSV retains the
 failed and successful loads.
 
+The [bitmap-row check/CSVs](../../experiments/v-verifier/BITMAP-ROW-BOUNDS-20261011.md)
+recurs in the same eight-MiB rolling buffer: `__bitmap_weight` reaches
+1,000,001 processed instructions and the syscall returns ENOSPC, losing
+`topology_get_logical_id`'s earlier success. Re-loading unchanged objects
+with stock fixed-head logging (`2 | 8`) retains that named independent
+verdict; both candidate loads still fail. The generic differential's first
+helper also rejects its nullable pointer prototype. Adding a NULL branch
+to that helper's source admits all four generic exports, without adding a
+compiler contract. The failed and completed attempts remain in
+`results/v-bitmap-row-bounds-20261011.tar.gz`.
+
 The next retained [September 21 diagnostic run](https://github.com/eunomia-bpf/ebpfos/commit/4408fdf4bfd18f2c75cfa094abc7769adbcf209f) supplies the missing executed error pair for the preceding source repair. Its complete five-file patch includes the whole 323-line guest console, command, identities, diagnosis and empty stderr. A four-vCPU, 8192M KVM guest reports `silent_errno=7`, `diagnostic_errno=28`, `log_true_size=5402561` and `log_buffer_size=4194304`. The terminal compiler marker retains errno 7 and exit 1; the printed 8,113-byte tail ends with the 8,193-jump complexity refusal at 100,617 processed instructions, limit 1,000,000, total states 2,656 and peak states 1,989. Thus ENOSPC on the diagnostic retry did mask a different primary E2BIG load outcome; restoring the error did not admit the request. The retained diagnosis explicitly reports no admission, JIT, publication or BusyBox execution.
 
 The actual console identifies `Linux 7.1.8-g20f282c95f63-dirty`, GCC 13.3.0 and GNU ld 2.42; the request digest is `c09ba13664fa0126c6815887127af91d7279f6858ea16c13ae01f5eba2745683` and compiler digest `37121268a3fcfe24e7774f1ad850ea137f77dc31f9c5bd55d61214357cc37345`. The image/config digests match the preceding frozen-65ff runs, but the dirty banner is not an exact clean-kernel source identity or a claim of pristine stock verification. The [historical compiler source](https://github.com/eunomia-bpf/ebpfos/blob/cdd7581535213823761bf57713342c06424bc99e/cmd/ebpfos-upstream-jit-compiler.c) uses the then-private invariant flag. This is evidence about the actual diagnostic path and unchanged reported budgets, not a present product acceptance route. [Retained identity/console](https://github.com/eunomia-bpf/ebpfos/blob/4408fdf4bfd18f2c75cfa094abc7769adbcf209f/results/jit-call-result-traversal-65ff-diagnostic-kvm-20260921/stdout.txt).

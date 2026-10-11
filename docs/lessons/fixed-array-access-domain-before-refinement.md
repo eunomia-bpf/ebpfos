@@ -54,6 +54,18 @@ size. Scoped stock admission succeeds; 8,192 separate generic native/eBPF
 KVM pairs match. Tail and modular-address host controls pass; WK whole-image
 credit remains pending.
 
+The [bitmap-row follow-up/CSVs](../../experiments/v-verifier/BITMAP-ROW-BOUNDS-20261011.md)
+recurs with a dynamic within-row word offset and a later real callee. A
+source-bounded scalar load establishes the original row's allocation domain
+only on executions that reach it; it must dominate every call using that
+row. Calls before the load and loads on only one incoming path remain
+excluded. GEP also sign-extends narrow child indices: an unsigned bound
+larger than their signed positive half would permit negative offsets into
+another row. The controls retain those cross-row reads unchanged, along
+with dense-prefix tail cells. Scoped stock KVM independently verifies
+`topology_get_logical_id`; its real callee still exceeds the work limit.
+8,192 generic native/eBPF pairs match; WK credit remains pending.
+
 The same obstruction remained for exact integer fields of larger records.
 The [record-array extension/CSV](../../experiments/v-verifier/RECORD-ARRAY-BOUNDS-20261010.md)
 retains a 128-row, 72-byte-stride source allocation: both IO-APIC readers

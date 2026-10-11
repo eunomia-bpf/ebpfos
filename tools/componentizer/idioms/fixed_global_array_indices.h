@@ -7,6 +7,7 @@
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
 #include "llvm/IR/InstIterator.h"
+#include "llvm/IR/Dominators.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/Support/KnownBits.h"
 #include "llvm/Support/MathExtras.h"
@@ -66,6 +67,36 @@ inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
     return record && !record->isOpaque() && llvm::all_of(record->elements(),
         [&](Type *field) { return self(self, field); });
   };
+  DominatorTree dominance(function);
+  // Prove a nonnegative child index against source control flow, without
+  // inserting a new guard or changing the original memory operation.
+  auto below = [&](auto &&self, Value *value, uint64_t limit,
+                   Instruction *context, unsigned depth) -> bool {
+    auto *type = dyn_cast<IntegerType>(value->getType());
+    if (!type || type->getBitWidth() > 64 || !limit || depth > 8) return false;
+    unsigned width = type->getBitWidth();
+    if (width < 64 && limit >= (uint64_t(1) << width)) return true;
+    APInt bound(width, limit);
+    if (computeKnownBits(value, layout, 0, nullptr, context, &dominance)
+            .getMaxValue().ult(bound) ||
+        evolution.getUnsignedRange(evolution.getSCEV(value)).getUnsignedMax().ult(bound) ||
+        isImpliedByDomCondition(CmpInst::ICMP_ULT, value,
+            ConstantInt::get(type, limit), context, layout).value_or(false)) return true;
+    if (auto *extend = dyn_cast<ZExtInst>(value))
+      return self(self, extend->getOperand(0), limit, context, depth + 1);
+    auto *shift = dyn_cast<BinaryOperator>(value);
+    auto *amount = shift ? dyn_cast<ConstantInt>(shift->getOperand(1)) : nullptr;
+    if (!amount || (shift->getOpcode() != Instruction::LShr &&
+                    shift->getOpcode() != Instruction::AShr)) return false;
+    unsigned bits = amount->getLimitedValue(64);
+    if (bits >= width || limit > (UINT64_MAX >> bits)) return false;
+    // A signed shift needs a nonnegative input before it can use the same
+    // unsigned bound. ZExt from a narrower source establishes this directly.
+    if (shift->getOpcode() == Instruction::AShr &&
+        !computeKnownBits(shift->getOperand(0), layout, 0, nullptr, context,
+                          &dominance).isNonNegative()) return false;
+    return self(self, shift->getOperand(0), limit << bits, context, depth + 1);
+  };
   struct Plan { GetElementPtrInst *row; unsigned operand; uint64_t count; };
   SmallVector<Plan, 8> plans;
   for (Instruction &instruction : instructions(function)) {
@@ -79,13 +110,19 @@ inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
     bool scalarView = row->getNumIndices() == 1 &&
         row->getSourceElementType()->isIntegerTy() &&
         (!array || row->getSourceElementType() != array->getElementType());
-    if (!array && !scalarView) continue;
-    Type *element = scalarView ? row->getSourceElementType() : array->getElementType();
-    uint64_t count = scalarView ? 0 : array->getNumElements();
+    auto *view = dyn_cast<ArrayType>(row->getSourceElementType());
+    // A prefix array view can cover later fields in the same dense allocation.
+    // Use the full cell count, so defined accesses beyond the prefix survive.
+    bool prefixView = !array && view && row->getNumIndices() == 2 &&
+        view->getElementType()->isIntegerTy();
+    if (!array && !scalarView && !prefixView) continue;
+    Type *element = scalarView ? row->getSourceElementType() :
+        prefixView ? view->getElementType() : array->getElementType();
+    uint64_t count = scalarView || prefixView ? 0 : array->getNumElements();
     // Bit operations use an integer-word view of scalar or nested bitmap
     // storage. Recover cells only from its exact allocation: every leaf has
     // this integer type, and record offsets/extent contain no padding.
-    if (scalarView) {
+    if (scalarView || prefixView) {
       if (!element->isIntegerTy() || element->getIntegerBitWidth() < 8 ||
           element->getIntegerBitWidth() > 64 ||
           !isPowerOf2_32(element->getIntegerBitWidth())) continue;
@@ -124,6 +161,8 @@ inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
     unsigned operand = 0;
     if (row->getSourceElementType() == element && row->getNumIndices() == 1) operand = 1;
     if (array && row->getSourceElementType() == array && row->getNumIndices() >= 2)
+      if (auto *zero = dyn_cast<ConstantInt>(row->getOperand(1)); zero && zero->isZero()) operand = 2;
+    if (prefixView)
       if (auto *zero = dyn_cast<ConstantInt>(row->getOperand(1)); zero && zero->isZero()) operand = 2;
     if (!operand) continue;
     Value *index = row->getOperand(operand);
@@ -169,6 +208,8 @@ inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
     SmallVector<std::pair<Value *, uint64_t>, 8> pending{{row, offset}};
     SmallPtrSet<Value *, 16> seen;
     bool accessed = false, supported = true;
+    SmallVector<LoadInst *, 8> witnesses;
+    SmallVector<CallBase *, 4> calls;
     while (!pending.empty() && supported) {
       auto [address, offset] = pending.pop_back_val();
       if (!seen.insert(address).second) continue;
@@ -176,11 +217,43 @@ inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
         User *user = use.getUser();
         if (auto *field = dyn_cast<GetElementPtrInst>(user); field && &use == &field->getOperandUse(0)) {
           APInt displacement(64, 0);
-          if (!field->accumulateConstantOffset(layout, displacement) || displacement.isNegative() ||
-              displacement.getZExtValue() >= stride - offset) { supported = false; break; }
-          pending.emplace_back(field, offset + displacement.getZExtValue());
+          uint64_t child = 0;
+          if (field->accumulateConstantOffset(layout, displacement)) {
+            if (displacement.isNegative() || displacement.getZExtValue() >= stride - offset) {
+              supported = false; break;
+            }
+            child = displacement.getZExtValue();
+          } else {
+            MapVector<Value *, APInt> terms;
+            if (!record || !field->collectOffset(layout, 64, terms, displacement) ||
+                terms.size() != 1 || displacement.isNegative() ||
+                displacement.getZExtValue() >= stride - offset ||
+                terms.begin()->second.isNegative() || terms.begin()->second.isZero()) {
+              supported = false; break;
+            }
+            uint64_t scale = terms.begin()->second.getZExtValue();
+            uint64_t start = displacement.getZExtValue();
+            uint64_t cells = (stride - offset - start) / scale;
+            // GEP sign-extends narrow indices. An unsigned range alone must
+            // not admit their negative half, even for a very large row.
+            auto *childType = dyn_cast<IntegerType>(terms.begin()->first->getType());
+            uint64_t limit = childType && childType->getBitWidth() <= 64 ?
+                std::min(cells, uint64_t(1) << (childType->getBitWidth() - 1)) : 0;
+            if (!limit || !below(below, terms.begin()->first, limit, field, 0)) {
+              supported = false; break;
+            }
+            child = start + (cells - 1) * scale;
+          }
+          pending.emplace_back(field, offset + child);
           continue;
         }
+        // A later call can retain the original row only after a scalar load
+        // within that row has executed. Defined execution of that witness
+        // implies the original row is in the actual allocation. The modulo
+        // is then identity even if the call observes the pointer itself.
+        if (auto *call = dyn_cast<CallBase>(user); record && call &&
+            call->getCalledFunction() && call->isArgOperand(&use) &&
+            !call->hasOperandBundles()) { calls.push_back(call); continue; }
         Type *value = nullptr;
         if (auto *load = dyn_cast<LoadInst>(user); load && !load->isAtomic() && &use == &load->getOperandUse(0))
           value = load->getType();
@@ -194,9 +267,14 @@ inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
             value->getIntegerBitWidth() > 64 || !isPowerOf2_32(value->getIntegerBitWidth()) ||
             layout.getTypeStoreSize(value) > stride - offset ||
             (!record && (offset || layout.getTypeStoreSize(value) != stride))) { supported = false; break; }
+        if (auto *load = dyn_cast<LoadInst>(user)) witnesses.push_back(load);
         accessed = true;
       }
     }
+    for (auto *call : calls)
+      supported &= llvm::any_of(witnesses, [&](LoadInst *load) {
+        return dominance.dominates(load, call);
+      });
     if (supported && accessed) plans.push_back({row, operand, count});
   }
   for (auto [row, operand, count] : plans) {
