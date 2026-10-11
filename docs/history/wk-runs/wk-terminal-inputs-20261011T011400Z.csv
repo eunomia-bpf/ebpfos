@@ -5154,3 +5154,14 @@ parent readback,,scope,separate parent body and typed-unit readback; no compiler
 parent readback,,seconds,1.6219634041190147
 host suite,,tests_passed,134
 host suite,,seconds,0.651
+committed host suite,,commit,a1bc3519c
+committed host suite,,new_KVM_calls,0
+committed host suite,,source,committed WK runner and test sources; foreign uncommitted run.py/type test excluded
+committed host suite,,tests_passed,133
+post-publication generated retirement,,published_analysis_commit,a1bc3519c
+post-publication generated retirement,,generated_regular_files,12
+post-publication generated retirement,,generated_bytes,2107900
+post-publication generated retirement,,generated_symlinks,150
+post-publication generated retirement,,duplicated_output_files,2082
+post-publication generated retirement,,duplicated_output_bytes,257518999
+post-publication generated retirement,,generated_directory_exists_after,False
