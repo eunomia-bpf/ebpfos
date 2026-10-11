@@ -1,0 +1,23 @@
+revision,source,line,text
+b0864fc75,tools/componentizer/component_link/test-units.py,44,"        run('clang', '-g', '-O1', '-c', work / 'source.c', '-o', work / 'image.o')"
+b0864fc75,tools/componentizer/component_link/test-units.py,45,"        run('pahole', '-J', work / 'image.o')"
+b0864fc75,tools/componentizer/component_link/test-units.py,46,"        addresses, native = work / 'addresses.tsv', work / 'native.txt'"
+b0864fc75,tools/componentizer/component_link/test-units.py,47,        addresses.write_text('first\t1000\nsecond\t2000\nshared\t3000\nunrelated\t4000\n')
+b0864fc75,tools/componentizer/component_link/test-units.py,48,        native.write_text('first\nsecond\nshared\nunrelated\n')
+b0864fc75,tools/componentizer/component_link/test-units.py,49,"        run(splitter, '--input', work / 'source.bc', '--out', work / 'cut', '--count', '4',"
+b0864fc75,tools/componentizer/component_link/link.cpp,208,"static bool readNativeAddresses(std::map<std::string, uint64_t> &result) {"
+b0864fc75,tools/componentizer/component_link/link.cpp,209,  if (NativeAddresses.empty()) return true;
+b0864fc75,tools/componentizer/component_link/link.cpp,210,  std::ifstream input(NativeAddresses);
+b0864fc75,tools/componentizer/component_link/link.cpp,211,"  if (!input) { errs() << ""cannot read native addresses\n""; return false; }"
+b0864fc75,tools/componentizer/component_link/link.cpp,212,"  std::string symbol, hex;"
+b0864fc75,tools/componentizer/component_link/link.cpp,213,  while (input >> symbol) {
+b0864fc75,tools/componentizer/component_link/link.cpp,214,    uint64_t address;
+b0864fc75,tools/componentizer/component_link/link.cpp,215,"    if (!(input >> hex) || StringRef(hex).getAsInteger(16, address)) {"
+b0864fc75,tools/componentizer/component_link/link.cpp,216,"      errs() << ""invalid native address: "" << symbol << '\n'; return false;"
+b0864fc75,tools/componentizer/component_link/link.cpp,217,    }
+b0864fc75,tools/componentizer/component_link/link.cpp,218,"    auto [found, inserted] = result.emplace(symbol, address);"
+b0864fc75,tools/componentizer/component_link/link.cpp,219,    if (!inserted && found->second != address) {
+b0864fc75,tools/componentizer/component_link/link.cpp,220,"      errs() << ""ambiguous native address: "" << symbol << '\n'; return false;"
+b0864fc75,tools/componentizer/component_link/link.cpp,221,    }
+b0864fc75,tools/componentizer/component_link/link.cpp,222,  }
+b0864fc75,tools/componentizer/component_link/link.cpp,223,  return true;

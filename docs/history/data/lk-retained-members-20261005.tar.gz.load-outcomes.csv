@@ -1,0 +1,26 @@
+member,line,kind,fields,text
+kvm/console.log,198,LK_COMPONENT_CPUS,{},LK_COMPONENT_CPUS 4
+kvm/console.log,199,LK_COMPONENT_LIBBPF,{},LK_COMPONENT_LIBBPF v1.8
+kvm/console.log,200,LK_COMPONENT_FLAGS,{},LK_COMPONENT_FLAGS 0
+kvm/console.log,203,LK_COMPONENT_HARNESS_FAIL,{},LK_COMPONENT_HARNESS_FAIL programs
+kvm/console.log,204,LK_COMPONENT_GUEST_EXIT=1,"{""LK_COMPONENT_GUEST_EXIT"": ""1""}",LK_COMPONENT_GUEST_EXIT=1
+kvm-final/console.log,199,LK_COMPONENT_CPUS,{},LK_COMPONENT_CPUS 4
+kvm-final/console.log,200,LK_COMPONENT_LIBBPF,{},LK_COMPONENT_LIBBPF v1.8
+kvm-final/console.log,201,LK_COMPONENT_FLAGS,{},LK_COMPONENT_FLAGS 0
+kvm-final/console.log,204,LK_COMPONENT_VERIFIER_BEGIN,"{""object"": ""/object-0.o"", ""program"": ""root""}",LK_COMPONENT_VERIFIER_BEGIN object=/object-0.o program=root
+kvm-final/console.log,206,verification,{},verification time 63 usec
+kvm-final/console.log,208,processed,{},processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+kvm-final/console.log,210,LK_COMPONENT_VERIFIER_END,{},LK_COMPONENT_VERIFIER_END
+kvm-final/console.log,211,LK_COMPONENT_FUNCTION,"{""linkage"": ""1"", ""program"": ""root"", ""symbol"": ""root""}",LK_COMPONENT_FUNCTION program=root symbol=root linkage=1
+kvm-final/console.log,212,LK_COMPONENT_FUNCTION,"{""linkage"": ""1"", ""program"": ""root"", ""symbol"": ""helper""}",LK_COMPONENT_FUNCTION program=root symbol=helper linkage=1
+kvm-final/console.log,213,LK_COMPONENT_RESULT,"{""admitted_functions"": ""2"", ""composed_count"": ""0"", ""execution"": ""not_run"", ""global"": ""2"", ""member_copies"": ""2"", ""object"": ""/object-0.o"", ""object_programs"": ""1"", ""per_call_cost"": ""unmeasured"", ""programs_loaded"": ""1"", ""rc"": ""0"", ""static"": ""0"", ""verification_load_wall_ns"": ""5999368""}",LK_COMPONENT_RESULT object=/object-0.o rc=0 object_programs=1 programs_loaded=1 admitted_functions=2 global=2 static=0 member_copies=2 verification_load_wall_ns=5999368 per_call_cost=unmeasured composed_count=0 execution=not_run
+kvm-final/console.log,216,LK_COMPONENT_VERIFIER_BEGIN,"{""object"": ""/object-1.o"", ""program"": ""root""}",LK_COMPONENT_VERIFIER_BEGIN object=/object-1.o program=root
+kvm-final/console.log,218,verification,{},verification time 49 usec
+kvm-final/console.log,220,processed,{},processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+kvm-final/console.log,222,LK_COMPONENT_VERIFIER_END,{},LK_COMPONENT_VERIFIER_END
+kvm-final/console.log,223,LK_COMPONENT_FUNCTION,"{""linkage"": ""1"", ""program"": ""root"", ""symbol"": ""root""}",LK_COMPONENT_FUNCTION program=root symbol=root linkage=1
+kvm-final/console.log,224,LK_COMPONENT_FUNCTION,"{""linkage"": ""1"", ""program"": ""root"", ""symbol"": ""helper""}",LK_COMPONENT_FUNCTION program=root symbol=helper linkage=1
+kvm-final/console.log,225,LK_COMPONENT_RESULT,"{""admitted_functions"": ""2"", ""composed_count"": ""0"", ""execution"": ""not_run"", ""global"": ""2"", ""member_copies"": ""2"", ""object"": ""/object-1.o"", ""object_programs"": ""1"", ""per_call_cost"": ""unmeasured"", ""programs_loaded"": ""1"", ""rc"": ""0"", ""static"": ""0"", ""verification_load_wall_ns"": ""121771""}",LK_COMPONENT_RESULT object=/object-1.o rc=0 object_programs=1 programs_loaded=1 admitted_functions=2 global=2 static=0 member_copies=2 verification_load_wall_ns=121771 per_call_cost=unmeasured composed_count=0 execution=not_run
+kvm-final/console.log,226,LK_COMPONENT_TOTAL,"{""active"": ""2"", ""admitted_functions"": ""2"", ""composed_count"": ""0"", ""execution"": ""not_run"", ""per_call_cost"": ""unmeasured"", ""programs_loaded"": ""2""}",LK_COMPONENT_TOTAL programs_loaded=2 active=2 admitted_functions=2 per_call_cost=unmeasured composed_count=0 execution=not_run
+kvm-final/console.log,227,LK_COMPONENT_DIAGNOSTIC_DONE,{},LK_COMPONENT_DIAGNOSTIC_DONE
+kvm-final/console.log,228,LK_COMPONENT_GUEST_EXIT=0,"{""LK_COMPONENT_GUEST_EXIT"": ""0""}",LK_COMPONENT_GUEST_EXIT=0

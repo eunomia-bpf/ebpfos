@@ -1,0 +1,9 @@
+member,line,symbol,address_hex_text,parsed_unsigned_address,scope
+units/addresses.tsv,1,first,1000,4096,"synthetic fixture identity, not measured live address"
+units/addresses.tsv,2,second,2000,8192,"synthetic fixture identity, not measured live address"
+units/addresses.tsv,3,shared,3000,12288,"synthetic fixture identity, not measured live address"
+units/addresses.tsv,4,unrelated,4000,16384,"synthetic fixture identity, not measured live address"
+units-final/addresses.tsv,1,first,1000,4096,"synthetic fixture identity, not measured live address"
+units-final/addresses.tsv,2,second,2000,8192,"synthetic fixture identity, not measured live address"
+units-final/addresses.tsv,3,shared,3000,12288,"synthetic fixture identity, not measured live address"
+units-final/addresses.tsv,4,unrelated,4000,16384,"synthetic fixture identity, not measured live address"
