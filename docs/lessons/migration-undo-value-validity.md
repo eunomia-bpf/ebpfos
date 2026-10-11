@@ -210,3 +210,34 @@ reuse; it does not establish concurrent journal snapshots, attempt wrap,
 owner-death recovery or general retirement. No performance or production wait
 bound is measured. This extends the existing recovery lesson; design replacement
 safety and AGENTS.md retain the requirements.
+
+## The saved counter and ownership word came from different attempts
+
+[Migration journal sampling](../../experiments/proto/migration-journal-sampling/README.md)
+holds recovery between reading the saved validity/counter and reading the
+ownership word. Both read orders retain their sampled word for the final
+compare-and-exchange; neither replaces it at the claim. Another recovery,
+a completed normal write and a second failing migration reuse the same journal
+while the first recovery remains active.
+
+All 16 data-first trials per separate native/stock-JIT KVM guest retain the
+first counter, then sample and claim the second attempt. They lose the completed
+update despite a successful exclusive atomic claim. All 16 attempt-first
+controls retain the first ownership word, then read the second counter. Their
+claims fail against the second ownership word and return ECANCELED=125 without
+inverse or cleanup stores; fresh recovery restores the updated counter.
+All 16 return-before-reuse controls also preserve original-access history.
+Native and JIT match 128 trials, 1,536 shared snapshots and 256 actor reports;
+all 64 stock loads admit. Each guest completes 640 entries and 48 held undos,
+with zero diagnostic timeouts, unexpected errors or recursion misses. First
+builds, guests and extraction succeed; compressed evidence is retained.
+
+A sampled attempt number cannot identify data read before it across reuse.
+The prior saved-attempt measurement kept both reads before its hold; this
+measurement separates them. Reading ownership first and checking the same
+full word after data reads rejects the demonstrated mixture, even when the
+data belongs to a later attempt. This needs no extra journal bytes here and
+establishes no general snapshot algorithm or performance result. Arbitrary
+field interleavings, attempt-number wrap, owner death and code retirement
+remain open. This extends the existing recovery lesson; design replacement
+safety and AGENTS.md retain the requirements.

@@ -1,0 +1,3 @@
+run,mode,status,trials,shared_snapshots,actor_reports,source_entries,writes,reads,claims,prefix_failures,abort_calls,valid_undos,aborts_rejected,aborts_without_effect,held_undos,release_calls,wrong_final_reads,timeouts,controller_rc,errors
+proto-migration-journal-sampling-20261011-01,native,completed_and_extracted,64,768,128,640,128,128,96,96,144,96,16,32,48,48,16,0,0,0
+proto-migration-journal-sampling-20261011-01,compiled,completed_and_extracted,64,768,128,640,128,128,96,96,144,96,16,32,48,48,16,0,0,0
