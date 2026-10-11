@@ -125,6 +125,14 @@ List functions that would become admissible if this rule alone succeeded. If the
 
 ## Related lessons
 
+The [October 11 memory-inlining screen and CSV](../../experiments/v-verifier/MEMORY-INLINE-SCREEN-20261011.md)
+removes a real `norecurse` eligibility restriction but admits neither scoped
+Linux caller. Kallsyms retains its CPU-assembly helper exclusion; xattr moves
+from an argument-count error to its callee's unresolved target/prototype/write
+effects. The generic control matches 8,192 separate native/eBPF pairs, which
+does not close those source obligations. The compiler candidate is withheld;
+raw `results/v-memory-inline-attribute-20261011.tar.gz` retains both arms.
+
 The [core atomic-result screen](../../experiments/sc-static-calls/CORE-ATOMIC-SOURCES-20261011.md)
 checks twelve highly reached CORE bodies before implementing pointer-result
 recovery. Across 71 decoded read/write sites, neither an actual BTF pointer

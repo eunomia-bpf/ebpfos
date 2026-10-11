@@ -61,6 +61,14 @@ the diagnostic's original scope and transcription status.
 
 ## Related lessons
 
+The [October 11 memory-inlining control](../../experiments/v-verifier/MEMORY-INLINE-SCREEN-20261011.md)
+first nests module-level `forceattrs` after function passes and gets
+`unknown function pass 'forceattrs'`. Explicit `function(mem2reg,simplifycfg)`
+ends that adaptor before `forceattrs`. The final control instead removes the
+ordinary `norecurse` fact from optimized IR before ABI preparation, retaining
+the failed command and both O0 writer rejections. Raw:
+`results/v-memory-inline-attribute-20261011.tar.gz`.
+
 [Native instrumentation on BPF](native-instrumentation-on-bpf-target.md),
 [target triple before a specific pass](target-triple-before-specific-pass.md),
 [assembly backend residue](assembly-backend-residue.md),

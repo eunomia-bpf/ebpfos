@@ -56,6 +56,13 @@ collision differs from [duplicate main-module state](python-main-module-state.md
 
 ## Related lessons
 
+The [October 11 memory-inlining screen](../../experiments/v-verifier/MEMORY-INLINE-SCREEN-20261011.md)
+repeats `PyInit_types` when `types.so` shares the scoped script directory.
+`python3 -I` repairs the lookup before the explicitly selected WK helper is
+imported. Its failed import launches no compiler or guest; raw
+`results/v-memory-inline-attribute-20261011.tar.gz` retains
+`failed-scoped-lower-import.log` alongside the later scoped lowering.
+
 Check binary/plugin names in the script directory too: `types.so` can shadow the standard library before the intended replay begins. The recorded `python3 -P` repair removes that unsafe search entry without changing product code or stock acceptance. Host import evidence remains separate from the later completed [subtraction-loop control](guarded-subtraction-loops.md).
 
 [Loop direction](px2-loop-counter-direction.md), [IR function order](ir-function-order-reporting.md), [Python main-module state](python-main-module-state.md), [guest output attribution](interleaved-serial-records.md).

@@ -1,0 +1,36 @@
+scope,metric,value
+decision,rule,remove norecurse prerequisite for small memory-helper inlining
+decision,product_change,withheld
+decision,Linux_new_admissions,0
+decision,Linux_compiled_baseline,0
+decision,Linux_compiled_candidate,0
+baseline/update_iter,stage,codegen
+baseline/update_iter,compiled,0
+baseline/update_iter,input_sha256,91a2076dcb0f83794711848213f879052af2d75336e0fa73b5a498c457fe86f1
+baseline/update_iter,failure,ftrace_mod_get_kallsym has too many arguments
+baseline/__vfs_setxattr_noperm,stage,codegen
+baseline/__vfs_setxattr_noperm,compiled,0
+baseline/__vfs_setxattr_noperm,input_sha256,197723a7db618e3d68753d060f687a5998a840b30c2f9f9162f7339842ab9992
+baseline/__vfs_setxattr_noperm,failure,ftrace_mod_get_kallsym has too many arguments
+candidate/update_iter,stage,codegen
+candidate/update_iter,compiled,0
+candidate/update_iter,input_sha256,91a2076dcb0f83794711848213f879052af2d75336e0fa73b5a498c457fe86f1
+candidate/update_iter,failure,ftrace_mod_get_kallsym has too many arguments
+candidate/__vfs_setxattr_noperm,stage,types
+candidate/__vfs_setxattr_noperm,compiled,0
+candidate/__vfs_setxattr_noperm,input_sha256,aab3f6698da8f8b5995bfed764af015715356173c98d4abc47368eeab0d842cb
+candidate/__vfs_setxattr_noperm,failure,unresolved xattr_handler.set target/prototype/write effects
+differential,paired_cases,8192
+differential,differences,0
+differential,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+differential,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+differential,plugin_sha256,1b754bab9902749ca1feba7a7ac7ff3ef303e3cf3cda3c5a81fa6190d26195c1
+differential,native_control_bitcode,/workspaces/repository/.build/v-memory-inline-attribute-20261011/optimized-native.bc
+differential,bpf_control_bitcode,/workspaces/repository/.build/v-memory-inline-attribute-20261011/optimized-candidate.bc
+differential,processed_instructions,158
+differential,ordinary_exports_independently_verified,3
+retained_failures,unoptimized-writer,mem_or_null observation writer; BPF cases 0
+retained_failures,o0-writer,mem_or_null observation writer; BPF cases 0
+retained_failures,import,PyInit_types; no compilation
+retained_failures,pass-nesting,unknown function pass forceattrs; no guest
+retained_failures,binding,scoped linker lost dso_local; restored actual source binding
