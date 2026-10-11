@@ -34,6 +34,28 @@ loop/store causes does not imply every target remains admitted after other
 rules change. The adjacent 31-row CSV retains exact current causes/source
 hashes; no new compiler/KVM run or admission gain is claimed.
 
+The [paired stock/L1 image CSV](../history/wk-runs/wk-20261010T201109Z.csv),
+published on 2026-10-10 in [8af90cb1](https://github.com/eunomia-bpf/ebpfos/commit/8af90cb1c89fd0e0de6e49d866b246ec0281e880),
+retains 34 gained and nine lost own-body admissions, net +25; closure gains
+are 18 with one loss, net +17. Its lost bodies are `find_pid_ns`,
+`find_task_by_pid_ns`, `incomplete_read_marks`, `pagemap_scan_pte_hole`,
+`rt_mutex_init_proxy_locked`, `trace_ctxwake_bin`, `trace_fn_bin`,
+`trace_fn_hex` and `trace_print_printk_msg_only`; the mutex body also loses
+closure-complete. This changes image/BTF with a frozen compiler, so those
+losses are not by themselves compiler regressions or evidence that the
+typed-store check alone caused them. The
+[paired analysis](../history/wk-runs/wk-20261010T201109Z.md) retains the full
+comparison, missing dependencies and unmeasured bodies without causal guesses.
+
+On 2026-10-11, [b4031cb4](https://github.com/eunomia-bpf/ebpfos/commit/b4031cb4b4857581012f99b6457a415a33dc4e64)
+published the next [same-L1 round and CSV](../history/wk-runs/wk-20261010T222602Z.md):
+14,198 compiled / 2,958 admitted / 2,737 closed originals of 20,965.
+Compilation loses 29 bodies while admission gains 11 and closure gains nine,
+with no admission/closure losses. The aggregate publication does not name
+those 29 compilation losses or isolate a rule; its complete saved function
+table is the next diagnostic input. A higher admission total does not repair
+that separate compilation loss. Test entries are never executed.
+
 ## Root cause
 
 The [completed `073245` named delta and CSV](../history/wk-runs/wk-20261010T073245Z-delta.md)
@@ -96,6 +118,16 @@ Running whole-unit specialization everywhere is simple and may discover more con
 
 Leaving the historical section option off recovered the measured two objects but did not establish faithful compilation of configured alternatives or section metadata. Feature-aware lowering preserves the actual configured machine path at greater compiler/MC effort, while retained gains and losses reveal which bodies remain unsupported. Comparing all root names and failure stages costs small report effort; treating equal totals as no regression loses that information. Today C++ lowering must implement the configured Linux effects and leave stock checks unchanged; ignoring section behavior or raising verifier limits would not repair source fidelity. These loads measured no original source execution or runtime performance. [Whole matched section record](https://github.com/eunomia-bpf/ebpfos/blob/be605af82a13f2d7e7aeee9fdcf8d83cb874519e/experiments/m2-busybox-set/STATUS.md), [later feature-aware record](https://github.com/eunomia-bpf/ebpfos/blob/46f683172b1855625859a7f240a821516be6a955/experiments/m2-busybox-set/STATUS.md). [Design Compilation and Measurement](../design.md).
 
+Inference from these two [completed comparisons](../history/wk-runs/wk-20261010T222602Z.md):
+retaining the compilation, own-body and closure lost sets separately costs
+saved-row analysis but catches different failures hidden by net totals.
+Investigating the same-L1 lost bodies first can locate a changed compiler
+fact; blaming the stricter verifier from the headline cannot explain a
+body that no longer compiles. Returning to an older image may recover counts
+while changing the measured contracts. Repair requires faithful generic
+lowering and unchanged budgets under [Design P3/P4/P9](../design.md#required-properties);
+no source execution, runtime benefit or causal repair is established here.
+
 ## Decision and rule location
 
 [Implementation lane rules](../implementation.md) says owners fix regressions before new rules. [Design P4](../design.md) requires semantic fidelity; the [WK archive](../history/2026-10-10-wk-whole-kernel-rounds.md) records gained/lost functions.
@@ -117,5 +149,8 @@ Compare every root's admission outcome before and after a newly inserted optimiz
 Hold the compiler, source image and selected functions fixed while changing one section option. Retain objects from the control even if they later reject, then compare the exact emitted-root sets when totals match. The 260-object feature round exchanged three recovered bodies for three lost ones. [Whole matched section record](https://github.com/eunomia-bpf/ebpfos/blob/be605af82a13f2d7e7aeee9fdcf8d83cb874519e/experiments/m2-busybox-set/STATUS.md), [later feature-aware record](https://github.com/eunomia-bpf/ebpfos/blob/46f683172b1855625859a7f240a821516be6a955/experiments/m2-busybox-set/STATUS.md).
 
 ## Related lessons
+
+[Actual image/BTF comparison scope](measurement-identity-drift.md) and
+[unmeasured bodies versus verifier rejections](partial-stock-cohort-scope.md).
 
 [loop scalar range](loop-scalar-range.md), [shared state extraction](shared-state-extraction.md), [duplicate image batches](duplicate-image-batches.md).

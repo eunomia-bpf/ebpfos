@@ -73,6 +73,18 @@ and canonical stock; no counts or budgets change. The complete paired result
 is still pending. Report instructions must preserve the measured image as
 well as the descriptive label; they do not need a new product identity gate.
 
+On 2026-10-10, [8af90cb1](https://github.com/eunomia-bpf/ebpfos/commit/8af90cb1c89fd0e0de6e49d866b246ec0281e880)
+published the first completed [paired stock/L1 image comparison and CSV](../history/wk-runs/wk-20261010T201109Z.md).
+The frozen compiler artifacts and pass list are common to both arms, but
+each compiles bindings and bodies against its matching descriptor BTF/image.
+Stock `181917` has 13,964 compiled / 2,922 admitted / 2,711 closed originals;
+L1 `201109` has 14,227 / 2,947 / 2,728, out of the same 20,965 source functions.
+Configuration differences are empty. This is an image/BTF delta including
+other L1 changes, not an isolated gain from the approved pointer-store rule.
+The raw identities, complete per-function comparison and both audits remain
+under `results/wk-20261010T{181917,201109}Z/` or their retained archives.
+No entries execute, and no boot or BusyBox claim follows.
+
 ## Root cause
 
 Inference: shared names and totals concealed changed experiment inputs. More observed calls can come from a different measurement window, not improved code.
@@ -120,6 +132,18 @@ This fits [Design Measurement](../design.md#measurement-and-testing) and
 [AGENTS.md's actual-verifier reporting obligation](../../AGENTS.md).
 [2026-10-10 report source and controls](https://github.com/eunomia-bpf/ebpfos/commit/d1a06bad5fb482f9b949e6a56d798c6613dc8310).
 
+Inference from the [paired result](../history/wk-runs/wk-20261010T201109Z.md):
+rebinding the same compiler against each actual image costs fresh preparation
+and loads, but preserves the callable IDs and prototypes that each verifier
+checks. Replaying numeric KOperation IDs from the stock image would use a
+different binding, even with equal descriptor counts. Holding compiler bytes
+fixed makes this image comparison meaningful; it does not isolate every L1
+change. A single-rule compiler comparison would need the same image/BTF and
+one controlled compiler change. These choices preserve source and stock
+checking semantics under [Design Measurement](../design.md#measurement-and-testing)
+and add no runtime gate. The recorded cache clocks stop before reporting and
+audit; neither measures runtime speed nor complete incremental latency.
+
 ## Decision and rule location
 
 [Design Measurement](../design.md) requires a full rerun for canonical changes; [AGENTS.md](../../AGENTS.md) requires real compiler/verifier identities.
@@ -159,5 +183,10 @@ reporting bug before any new guest claim. They do not establish a paired
 verifier result. [Image/report control and CSV](../history/wk-runs/wk-typed-store-image-094d11884.md).
 
 ## Related lessons
+
+[The paired image's lost-name accounting](regressions-before-new-rules.md)
+retains nine admission losses despite its net gain; the later same-L1
+compiler round must be compared with L1, rather than silently returning to
+the canonical stock baseline.
 
 [test snapshot runtime fixtures](test-snapshot-runtime-fixtures.md), [changed vmlinux](changed-vmlinux.md), [descriptor id drift](descriptor-id-drift.md), [performance attribution](performance-attribution.md).
