@@ -8,7 +8,7 @@
 #include "llvm/IR/Operator.h"
 
 namespace ebpfos {
-// A finite choice of immutable source symbols is a physical scalar result ABI.
+// A finite choice of fixed source symbol addresses is a physical scalar result ABI.
 // Decode it at every direct caller using those same symbols and byte offsets;
 // never convert the selector to an address or infer a pointee from its bits.
 inline unsigned lowerFiniteSymbolResults(llvm::Module &module) {
@@ -53,7 +53,10 @@ inline unsigned lowerFiniteSymbolResults(llvm::Module &module) {
         if(!isa<ConstantPointerNull>(constant)) {
           APInt offset(64,0);
           auto *root=dyn_cast<GlobalVariable>(constant->stripAndAccumulateConstantOffsets(layout,offset,false));
-          if(!root || !root->isConstant() || !root->hasInitializer() || root->isInterposable() ||
+          // Selecting a fixed address does not inspect or freeze its contents.
+          // Mutable objects keep the same storage and caller reads/writes;
+          // runtime pointer loads still cannot become selector leaves.
+          if(!root || !root->hasInitializer() || root->isInterposable() ||
               root->isThreadLocal() || root->getAddressSpace() ||
               root->getMetadata("ebpfos.percpu.symbol") || root->getSection().contains(".data..percpu") ||
               root->getName().empty() || !root->getValueType()->isSized())return false;

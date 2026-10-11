@@ -163,3 +163,15 @@ attribute at the existing separate-unit ABI comparison: missing or different
 orders reject, while matching units link. The rule lives in
 `tools/componentizer/idioms/finite_symbol_results.h`; it grants no pointer
 authority and inserts no integer-to-address conversion.
+
+The same [finite-symbol control/CSV](../../experiments/v-verifier/FINITE-SYMBOL-RESULTS-20261011.md)
+now distinguishes a constant address from constant contents. Core
+`ns_tree_from_type` returns nine fixed choices even though its eight global
+objects are mutable; requiring `GlobalVariable::isConstant()` excluded that
+actual WK return-ABI failure. Removing that content restriction leaves the
+global definitions identical and retains all existing storage/origin exclusions.
+The mutable representative matches 8,192 separate native/eBPF KVM pairs,
+including writes through the decoded address. Separate-unit checks first
+reject duplicate mutable definitions, then pass with one storage owner and
+reject mismatched decoder orders. Raw:
+`results/v-mutable-symbol-results-20261011.tar.gz`; WK gain is pending.

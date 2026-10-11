@@ -68,3 +68,41 @@ consumed tool/source,tools/componentizer/idioms/test_finite_symbol_results.cpp,5
 consumed tool/source,tools/componentizer/idioms/test_finite_symbol_results.py,97baad443e815d3ed4dd695e5db6612aa3781e906559f1065111f2bd67227878,sha256,identity.json
 consumed tool/source,experiments/v-verifier/scalar_differential_runner.c,b2b7f8f30c5bc7dc75e7bbff0e4ef45aa59d067e6ebbe7e5375bf5de5294cf7e,sha256,identity.json
 consumed tool/source,tools/componentizer/whole_kernel/scalar_test_driver.cpp,a0ce1fa69435c65feaaa7578f5d6da3d499dc9052857708d22c917c8e2948140,sha256,identity.json
+mutable-symbol result ABI,containing_WK_admission_delta,pending,functions,WK next containing full run
+ns_tree_from_type,WK_115921_id,3932,function id,results/v-mutable-symbol-results-20261011/wk-readback.json
+ns_tree_from_type,WK_115921_own_admitted,0,boolean,results/v-mutable-symbol-results-20261011/wk-readback.json
+ns_tree_from_type,WK_115921_rejection,At subprogram exit the register R0 is not a scalar value (map_value),message,results/v-mutable-symbol-results-20261011/wk-readback.json
+ns_tree_from_type,WK_115921_blocking_callees,0,functions,results/v-mutable-symbol-results-20261011/wk-readback.json
+ns_tree_from_type,WK_115921_blocking_dependencies,0,dependencies,results/v-mutable-symbol-results-20261011/wk-readback.json
+ns_tree_from_type,canonical_source_unit_id,3925,count,results/v-mutable-symbol-results-20261011/scoped/summary.json
+ns_tree_from_type,choices,9,count,results/v-mutable-symbol-results-20261011/scoped/summary.json
+ns_tree_from_type,baseline_changed,0,count,results/v-mutable-symbol-results-20261011/scoped/summary.json
+ns_tree_from_type,candidate_changed,1,count,results/v-mutable-symbol-results-20261011/scoped/summary.json
+ns_tree_from_type,global_definitions_identical,true,boolean,results/v-mutable-symbol-results-20261011/scoped/summary.json
+ns_tree_from_type,baseline_emitted,true,boolean,results/v-mutable-symbol-results-20261011/scoped/summary.json
+ns_tree_from_type,candidate_emitted,true,boolean,results/v-mutable-symbol-results-20261011/scoped/summary.json
+ns_tree_from_type,no_integer_to_pointer,true,boolean,results/v-mutable-symbol-results-20261011/scoped/summary.json
+mutable KVM differential,paired_cases,8192,count,results/v-mutable-symbol-results-20261011/differential/coverage.json
+mutable KVM differential,distinct_six_word_tuples,7540,count,results/v-mutable-symbol-results-20261011/differential/coverage.json
+mutable KVM differential,observed_words,6,count,results/v-mutable-symbol-results-20261011/differential/coverage.json
+mutable KVM differential,differences,0,pairs,results/v-mutable-symbol-results-20261011/differential/comparison.json
+chosen_mutable,independent_global_admitted,1,boolean,results/v-mutable-symbol-results-20261011/differential/stock-verifier.log
+mutable KVM differential,processed_instructions,1770,insns,results/v-mutable-symbol-results-20261011/differential/stock-verifier.log
+mutable KVM differential,image_sha256,771929831cd8cc1fc56c16ba05817365b7571be914a2a869861559c1087a458c,sha256,results/v-mutable-symbol-results-20261011/differential/comparison.json
+mutable KVM differential,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,sha256,results/v-mutable-symbol-results-20261011/differential/comparison.json
+mutable KVM differential,plugin_sha256,f195ad2f8485f5fe08e168386cbbdd82094d496311e96f997cffe8e2db4e33df,sha256,results/v-mutable-symbol-results-20261011/differential/comparison.json
+mutable host control,host_pairs,8192,count,results/v-mutable-symbol-results-20261011/host-final/summary.json
+mutable host control,mismatches,0,count,results/v-mutable-symbol-results-20261011/host-final/summary.json
+mutable host control,lowered,3,count,results/v-mutable-symbol-results-20261011/host-final/summary.json
+mutable host control,public_c_results_unchanged,6,count,results/v-mutable-symbol-results-20261011/host-final/summary.json
+mutable host control,private_graph_exclusions,4,count,results/v-mutable-symbol-results-20261011/host-final/summary.json
+mutable host control,forced_fast_mutable_lowered,true,boolean,results/v-mutable-symbol-results-20261011/host-final/summary.json
+mutable host control,source_effects_preserved,true,boolean,results/v-mutable-symbol-results-20261011/host-final/summary.json
+mutable host control,null_and_identity,true,boolean,results/v-mutable-symbol-results-20261011/host-final/summary.json
+mutable host control,one_past_identity,true,boolean,results/v-mutable-symbol-results-20261011/host-final/summary.json
+mutable host control,mutable_contents_and_writes,true,boolean,results/v-mutable-symbol-results-20261011/host-final/summary.json
+mutable host control,idempotent,true,boolean,results/v-mutable-symbol-results-20261011/host-final/summary.json
+mutable host control,unit_link_checks,true,boolean,results/v-mutable-symbol-results-20261011/host-final/summary.json
+mutable host control,kvm_execution,false,boolean,results/v-mutable-symbol-results-20261011/host-final/summary.json
+mutable raw archive,sha256,6f6cc36ac292bbc3fe3c366a72e8e1fc3e84a3ac16e5b09b766d521a9d71586c,sha256,results/v-mutable-symbol-results-20261011.tar.gz
+mutable raw archive,compressed_bytes,4198058,bytes,results/v-mutable-symbol-results-20261011.tar.gz

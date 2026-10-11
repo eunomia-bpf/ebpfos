@@ -8,6 +8,11 @@ typedef unsigned long word;
 static const unsigned char a[] = "first-buffer";
 static const unsigned char b[] = "second-buffer";
 volatile word effects;
+static volatile word mutable_a[2],mutable_b[2];
+static __attribute__((noinline)) volatile word *chosen_mutable(unsigned n) {
+ switch(n&3) {case 0:return mutable_a;case 1:return mutable_b;
+             case 2:return mutable_a+1;default:return 0;}
+}
 static __attribute__((noinline)) const unsigned char *chosen(unsigned n) {
  effects = effects * 3 + n;
  switch (n & 3) {case 0:return a;case 1:return b;case 2:return a+2;default:return 0;}
@@ -30,6 +35,12 @@ static inline void observe_symbols(const word in[5],word out[6]) {
  out[3]=effects;
  out[4]=(word)(one_past((unsigned)in[2])-a);
  out[5]=(word)(one_past(0)==a);
+ mutable_a[0]=in[1];mutable_a[1]=in[2];mutable_b[0]=in[3];mutable_b[1]=in[4];
+ volatile word *q=chosen_mutable((unsigned)in[0]);
+ if(q)*q^=in[3];
+ out[1]^=q ? *q : 37;
+ out[2]^=((word)(q==mutable_a)<<3) | ((word)(q==mutable_b)<<4) | ((word)(q==mutable_a+1)<<5);
+ out[3]^=mutable_a[0]^mutable_a[1]^mutable_b[0]^mutable_b[1];
 }
 struct request {word argument[5],result;};
 __attribute__((section("syscall"),noinline)) int __v_scalar_driver(struct request *r) {
@@ -78,7 +89,7 @@ def main():
     twice=run('twice-ir',['llvm-dis-18',a.out/'twice.bc','-o','-'])
     def body(text,name):
         return re.search(r'^define [^\n]*@'+name+r'\([^\n]*\{\n(.*?)^}',text,re.M|re.S).group(1)
-    for name in ('chosen','one_past'):
+    for name in ('chosen','one_past','chosen_mutable'):
         assert re.search(r'^define .*i32 @'+name+r'\(',revised,re.M),name
         assert 'ret ptr' not in body(revised,name)
         assert body(revised,name).count('store volatile ')==body(original,name).count('store volatile ')
@@ -87,9 +98,9 @@ def main():
         assert re.search(r'^define .*ptr @'+name+r'\(',revised,re.M),name
     # Exercise graph exclusions after the calling-convention eligibility check,
     # without changing the C ABI or execution of the representative control.
-    excluded=('mutable_result','incoming','dynamic','integer_address','escaped')
+    excluded=('incoming','dynamic','integer_address','escaped')
     eligibility=original
-    for name in excluded:
+    for name in (*excluded,'mutable_result'):
         eligibility=re.sub(r'^define dso_local (?=[^\n]*@'+name+r'\()',
             'define dso_local fastcc ',eligibility,flags=re.M)
     (a.out/'eligibility.ll').write_text(eligibility)
@@ -98,6 +109,7 @@ def main():
     eligibility=run('eligibility-ir',['llvm-dis-18',a.out/'eligibility-candidate.bc','-o','-'])
     for name in excluded:
         assert re.search(r'^define .*fastcc .*ptr @'+name+r'\(',eligibility,re.M),name
+    assert re.search(r'^define .*fastcc .*i32 @mutable_result\(',eligibility,re.M)
     assert 'ptrtoint' not in body(revised,'chosen')
     assert '"ebpfos.symbol.results"=' in revised and '!ebpfos.source.value-abi' in revised
     for label,source in [('baseline','source.bc'),('candidate','candidate.bc')]:
@@ -108,7 +120,7 @@ def main():
     if a.units and a.linker:
         run('prepare',[a.units.resolve(),'--prepare','--input',a.out/'source.bc','--out',a.out/'prepared'])
         run('extract',[a.units.resolve(),'--input',a.out/'prepared/linked.bc','--out',a.out/'units',
-            '--select-function=chosen','--select-function=one_past','--select-function=__v_scalar_driver'])
+            '--select-function=chosen','--select-function=one_past','--select-function=chosen_mutable','--select-function=__v_scalar_driver'])
         rows=list(csv.DictReader((a.out/'units/functions-0.tsv').open(),delimiter='\t'))
         ids={row['function']:row['id'] for row in rows}
         # One storage definition for the same shared effects symbol. Imported
@@ -118,28 +130,38 @@ def main():
             text=run(name+'-unit-ir',['llvm-dis-18',unit,'-o','-'])
             text=text.replace('@effects = dso_local global i64 0,',
                               '@effects = external dso_local global i64,')
+            if name=='__v_scalar_driver':
+                for symbol in ('mutable_a','mutable_b'):
+                    text=text.replace('@'+symbol+' = dso_local global [2 x i64] zeroinitializer,',
+                                      '@'+symbol+' = external dso_local global [2 x i64],')
             (a.out/(name+'-bound.ll')).write_text(text)
             run(name+'-state-binding',['opt-18','-passes=verify',a.out/(name+'-bound.ll'),'-o',unit])
-        callee=run('callee-ir',['llvm-dis-18',a.out/'units'/(ids['chosen']+'.bc'),'-o','-'])
-        convention=re.search(r'"ebpfos.symbol.results"="([^"]*)"',callee).group(0)
-        (a.out/'members').write_text('__v_scalar_driver\nchosen\none_past\n')
-        for label,text in [('matching',callee),('missing',callee.replace(convention,'')),
-                           ('different-order',callee.replace(convention,'"ebpfos.symbol.results"="N;"'))]:
-            (a.out/(label+'.ll')).write_text(text)
-            run(label+'-ir',['opt-18','-passes=verify',a.out/(label+'.ll'),'-o',a.out/(label+'.bc')])
-            (a.out/'index.tsv').write_text('function\tunit\n__v_scalar_driver\tunits/'+ids['__v_scalar_driver']+
-                '.bc\none_past\tunits/'+ids['one_past']+'.bc\nchosen\t'+label+'.bc\n')
-            argv=list(map(str,[a.linker.resolve(),'--members',(a.out/'members').resolve(),
-                '--units',(a.out/'index.tsv').resolve(),'--out',(a.out/(label+'-linked.bc')).resolve(),
-                '--graph',(a.out/(label+'-graph.tsv')).resolve()]))
-            result=subprocess.run(argv,capture_output=True,text=True)
-            (a.out/(label+'-link.log')).write_text(result.stdout+result.stderr)
-            commands.append(dict(label=label+'-link',argv=argv,rc=result.returncode))
-            assert (result.returncode==0)==(label=='matching'),label
-            if label!='matching':assert 'source type mismatch: chosen' in result.stderr,label
+        members=('__v_scalar_driver','chosen','one_past','chosen_mutable')
+        (a.out/'members').write_text('\n'.join(members)+'\n')
+        for target in ('chosen','chosen_mutable'):
+            callee=run(target+'-callee-ir',['llvm-dis-18',a.out/'units'/(ids[target]+'.bc'),'-o','-'])
+            convention=re.search(r'"ebpfos.symbol.results"="([^"]*)"',callee).group(0)
+            for variant,text in [('matching',callee),('missing',callee.replace(convention,'')),
+                                 ('different-order',callee.replace(convention,'"ebpfos.symbol.results"="N;"'))]:
+                label=target+'-'+variant
+                (a.out/(label+'.ll')).write_text(text)
+                run(label+'-ir',['opt-18','-passes=verify',a.out/(label+'.ll'),'-o',a.out/(label+'.bc')])
+                (a.out/'index.tsv').write_text('function\tunit\n'+''.join(
+                    name+'\t'+(label+'.bc' if name==target else 'units/'+ids[name]+'.bc')+'\n'
+                    for name in members))
+                argv=list(map(str,[a.linker.resolve(),'--members',(a.out/'members').resolve(),
+                    '--units',(a.out/'index.tsv').resolve(),'--out',(a.out/(label+'-linked.bc')).resolve(),
+                    '--graph',(a.out/(label+'-graph.tsv')).resolve()]))
+                result=subprocess.run(argv,capture_output=True,text=True)
+                (a.out/(label+'-link.log')).write_text(result.stdout+result.stderr)
+                commands.append(dict(label=label+'-link',argv=argv,rc=result.returncode))
+                assert (result.returncode==0)==(variant=='matching'),label
+                if variant!='matching':assert 'source type mismatch: '+target in result.stderr,label
         (a.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
-    summary=dict(host_pairs=8192,mismatches=0,lowered=2,excluded=6,
+    summary=dict(host_pairs=8192,mismatches=0,lowered=3,
+        public_c_results_unchanged=6,private_graph_exclusions=4,forced_fast_mutable_lowered=True,
         source_effects_preserved=True,null_and_identity=True,one_past_identity=True,
+        mutable_contents_and_writes=True,
         idempotent=True,unit_link_checks=bool(a.units and a.linker),kvm_execution=False)
     (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
 
