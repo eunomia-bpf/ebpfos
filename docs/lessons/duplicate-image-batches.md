@@ -22,6 +22,15 @@ Independent full batches simplify local experiments but increase peak RAM, guest
 
 Inspect running image readers and guest launchers before starting a diagnostic. Derive a bounded target set from WK rows and leave the final full-image count to WK.
 
+The [October 11 matching-L1 regression checkpoint/CSV](../history/wk-runs/wk-20261011T175901Z-regression-checkpoint.md)
+repeats a process-inventory trap: searching all `ps args` text counts the
+diagnostic shell containing that same search string as another watcher.
+Its publication assertion stops without deleting raw or launching a batch.
+The retained shell reproducer and structured `/proc` argv readback under
+`results/wk-20261011T175901Z/regression-checkpoint/` distinguish that false
+match from the sole real watcher, PID 4042110. The correction changes no
+compiler/KVM result and starts no second whole-image run.
+
 ## Related lessons
 
 [workspace group oom](workspace-group-oom.md), [disk pressure](disk-pressure.md), [zero gain probes](zero-gain-probes.md).

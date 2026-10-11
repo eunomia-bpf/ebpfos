@@ -150,6 +150,16 @@ The [completed C6 cohort readback/CSV](../history/wk-runs/wk-20261011T115921Z-st
 
 The [alignment follow-up/CSV](../history/wk-runs/wk-20261011T115921Z-store-alignment-diagnostics.md) corrects those last two labels: both actual tails contain explicit `misaligned access` errors omitted by the same whitelist, at 64-bit atomic exchange instruction 19 and 32-bit atomic fetch-add instruction 12. Their logs are only 3,359/3,685 bytes, with actual `-13` returns; neither is saturated. The parser must recognize the diagnostic, rather than interpreting an atomic store opcode as a silent stop. Two new regressions fail before repair; six focused/219 total host tests pass after it. All 110 actual named checks are reparsed, with unchanged rejection/instruction identities and admission/closure totals; the two sizes normalize to one `memory_alignment` cause, leaving zero silent stores in this cohort. Compressed sources, logs and full corrected cause/name tables remain under `results/wk-20261011T115921Z/store-alignment-diagnostics/`. No new compiler/KVM call or verifier-semantic change follows.
 
+The [matching-L1 regression checkpoint/CSV](../history/wk-runs/wk-20261011T175901Z-regression-checkpoint.md)
+retains a host selector that called the failure-only `cause` formatter on a
+previously admitted row. Its absent failure stage caused a `TypeError` before
+any guest; the saved recipe and failure reproducer are under
+`results/wk-20261011T175901Z/regression-checkpoint/`. The corrected selector
+records no failure cause for admissions and clusters only nonadmitted rows.
+The subsequent four actual KVM loads retain one admission/closure and three
+named rejections, without admission gains or losses. Zero mandatory display
+rows remain distinct from the three observed normalized failure causes.
+
 ## Options and trade-offs
 
 Crossed sets support exploratory breakdowns but explode category count and obscure expected gain. Cause-first ranking is cheap, stable and directs effort at a generic compiler rule; retaining idiom breakdowns preserves source context without claiming causal proof. Over-normalizing can merge distinct causes, so original messages remain necessary. No runtime performance changes follow from report regrouping; the fit is P9’s failure-cluster loop.

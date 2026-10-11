@@ -1,0 +1,138 @@
+scope,metric,value,raw_source
+selected regression checkpoint,population_compiled,7,regression-checkpoint/result.json.gz
+selected regression checkpoint,population_total,7,regression-checkpoint/result.json.gz
+selected regression checkpoint,selected_compiled,4,regression-checkpoint/result.json.gz
+selected regression checkpoint,selected_own_body_admitted,1,regression-checkpoint/result.json.gz
+selected regression checkpoint,selected_closure_complete,1,regression-checkpoint/result.json.gz
+selected regression checkpoint,gained,[],regression-checkpoint/result.json.gz
+selected regression checkpoint,lost,[],regression-checkpoint/result.json.gz
+selected regression checkpoint,retained_admitted,['init_scattered_cpuid_features'],regression-checkpoint/result.json.gz
+selected regression checkpoint,retained_nonadmitted,"['init_cea_offsets', 'is_x86_event', 'nr_processes']",regression-checkpoint/result.json.gz
+selected regression checkpoint,compiler_calls,0,regression-checkpoint/result.json.gz
+selected regression checkpoint,preparation_calls,0,regression-checkpoint/result.json.gz
+selected regression checkpoint,fresh_kvm_loads,4,regression-checkpoint/result.json.gz
+selected regression checkpoint,reused_verdicts,0,regression-checkpoint/result.json.gz
+selected regression checkpoint,machine_receipts_migrated,4,regression-checkpoint/result.json.gz
+selected regression checkpoint,load_phase_seconds,12.544517893344164,regression-checkpoint/result.json.gz
+selected regression checkpoint,control_seconds,21.90898286830634,regression-checkpoint/result.json.gz
+selected regression checkpoint,image,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1,regression-checkpoint/result.json.gz
+selected regression checkpoint,btf,f1a04c50800327f51d1561e35b6e0b0c2bf3bda99b15324f5c9020d8d17e3491,regression-checkpoint/result.json.gz
+selected regression checkpoint,loader,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea,regression-checkpoint/result.json.gz
+selected regression checkpoint,kernel_configuration_delta,{},regression-checkpoint/result.json.gz
+selected regression checkpoint,entries_executed,False,regression-checkpoint/result.json.gz
+selected regression checkpoint,whole_parent_rows_changed,False,regression-checkpoint/result.json.gz
+pre-verdict selection,regsafe,not prepared,regression-checkpoint/selection.json.gz
+pre-verdict selection,regs_exact,not prepared,regression-checkpoint/selection.json.gz
+pre-verdict selection,init_scattered_cpuid_features,ready complete source graph,regression-checkpoint/selection.json.gz
+pre-verdict selection,inat_get_avx_attribute,not prepared,regression-checkpoint/selection.json.gz
+pre-verdict selection,is_x86_event,ready complete source graph,regression-checkpoint/selection.json.gz
+pre-verdict selection,init_cea_offsets,ready complete source graph,regression-checkpoint/selection.json.gz
+pre-verdict selection,nr_processes,ready complete source graph,regression-checkpoint/selection.json.gz
+normalized cause only,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,1,regression-checkpoint/result.json.gz
+normalized cause only,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1,regression-checkpoint/result.json.gz
+normalized cause only,pointer_provenance: # invalid mem access '<symbol>',1,regression-checkpoint/result.json.gz
+normalized cause only,codegen: unimplemented opcode,0,regression-checkpoint/result.json.gz
+normalized cause only,dependency not compiled,0,regression-checkpoint/result.json.gz
+normalized cause only,inline assembly,0,regression-checkpoint/result.json.gz
+named selected is_x86_event,rc,-13,regression-checkpoint/per-function.jsonl.gz
+named selected is_x86_event,errno,13,regression-checkpoint/per-function.jsonl.gz
+named selected is_x86_event,stage,load,regression-checkpoint/per-function.jsonl.gz
+named selected is_x86_event,verification,verifier_failure,regression-checkpoint/per-function.jsonl.gz
+named selected is_x86_event,own_body_verdict,rejected,regression-checkpoint/per-function.jsonl.gz
+named selected is_x86_event,load_verification,verifier_failure,regression-checkpoint/per-function.jsonl.gz
+named selected is_x86_event,failed_subprogram,is_x86_event,regression-checkpoint/per-function.jsonl.gz
+named selected is_x86_event,verifier_class,pointer_provenance,regression-checkpoint/per-function.jsonl.gz
+named selected is_x86_event,verifier_message,R1 invalid mem access 'untrusted_ptr_or_null_',regression-checkpoint/per-function.jsonl.gz
+selected source closure,is_x86_event,False,regression-checkpoint/result.json.gz
+named selected init_scattered_cpuid_features,rc,0,regression-checkpoint/per-function.jsonl.gz
+named selected init_scattered_cpuid_features,errno,22,regression-checkpoint/per-function.jsonl.gz
+named selected init_scattered_cpuid_features,stage,load,regression-checkpoint/per-function.jsonl.gz
+named selected init_scattered_cpuid_features,verification,admitted,regression-checkpoint/per-function.jsonl.gz
+named selected init_scattered_cpuid_features,own_body_verdict,admitted,regression-checkpoint/per-function.jsonl.gz
+named selected init_scattered_cpuid_features,load_verification,admitted,regression-checkpoint/per-function.jsonl.gz
+named selected init_scattered_cpuid_features,failed_subprogram,,regression-checkpoint/per-function.jsonl.gz
+named selected init_scattered_cpuid_features,verifier_class,,regression-checkpoint/per-function.jsonl.gz
+named selected init_scattered_cpuid_features,verifier_message,,regression-checkpoint/per-function.jsonl.gz
+selected source closure,init_scattered_cpuid_features,True,regression-checkpoint/result.json.gz
+named selected init_cea_offsets,rc,-22,regression-checkpoint/per-function.jsonl.gz
+named selected init_cea_offsets,errno,22,regression-checkpoint/per-function.jsonl.gz
+named selected init_cea_offsets,stage,load,regression-checkpoint/per-function.jsonl.gz
+named selected init_cea_offsets,verification,verifier_failure,regression-checkpoint/per-function.jsonl.gz
+named selected init_cea_offsets,own_body_verdict,rejected,regression-checkpoint/per-function.jsonl.gz
+named selected init_cea_offsets,load_verification,verifier_failure,regression-checkpoint/per-function.jsonl.gz
+named selected init_cea_offsets,failed_subprogram,init_cea_offsets,regression-checkpoint/per-function.jsonl.gz
+named selected init_cea_offsets,verifier_class,offset_bounds,regression-checkpoint/per-function.jsonl.gz
+named selected init_cea_offsets,verifier_message,math between map_value pointer and register with unbounded min value is not allowed,regression-checkpoint/per-function.jsonl.gz
+selected source closure,init_cea_offsets,False,regression-checkpoint/result.json.gz
+named selected nr_processes,rc,-22,regression-checkpoint/per-function.jsonl.gz
+named selected nr_processes,errno,22,regression-checkpoint/per-function.jsonl.gz
+named selected nr_processes,stage,load,regression-checkpoint/per-function.jsonl.gz
+named selected nr_processes,verification,verifier_failure,regression-checkpoint/per-function.jsonl.gz
+named selected nr_processes,own_body_verdict,rejected,regression-checkpoint/per-function.jsonl.gz
+named selected nr_processes,load_verification,verifier_failure,regression-checkpoint/per-function.jsonl.gz
+named selected nr_processes,failed_subprogram,nr_processes,regression-checkpoint/per-function.jsonl.gz
+named selected nr_processes,verifier_class,offset_bounds,regression-checkpoint/per-function.jsonl.gz
+named selected nr_processes,verifier_message,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,regression-checkpoint/per-function.jsonl.gz
+selected source closure,nr_processes,False,regression-checkpoint/result.json.gz
+actual receipt init_scattered_cpuid_features,object_sha256,68f55af36f6e8a15cdcb9f0b87cdcf942bd93aa03f6888d08e67986523b6e897,regression-checkpoint/result.json.gz
+actual receipt init_scattered_cpuid_features,active_batch_key,73881b7f317f854f68a838317d45d3ebd2df71164bf210135b06a0f180a870d2,regression-checkpoint/result.json.gz
+actual receipt init_scattered_cpuid_features,machine_key,ab6fa3d6d80afcdeecfcd88c1b34232ded5732ba4f49c02467ed093b23dd505e,regression-checkpoint/result.json.gz
+actual receipt is_x86_event,object_sha256,6b829b58e1ab93eaab46e1c2c4fd511840766e901b50a43160249aa11c4a5c6f,regression-checkpoint/result.json.gz
+actual receipt is_x86_event,active_batch_key,aa3e27142cd75ae0cde157ba22297bb2d29c03fccf0a62236cab48fae1a9e9e8,regression-checkpoint/result.json.gz
+actual receipt is_x86_event,machine_key,3f821ac2cd7f9484276259ca640bf2a997d89556166e5239b3abaa35f6759412,regression-checkpoint/result.json.gz
+actual receipt init_cea_offsets,object_sha256,2d671df9ca18c6343818ad89898575ff2d5d388f5db9e9006d1c64e4f66d0779,regression-checkpoint/result.json.gz
+actual receipt init_cea_offsets,active_batch_key,c5bb9933440543b5c992365cafc8c2bce0a3f2c10e7771cbaf988bba22aed5ec,regression-checkpoint/result.json.gz
+actual receipt init_cea_offsets,machine_key,a4274dc621397dfd0c9a7b1f76f555859089a169881def13c72e0373f774b599,regression-checkpoint/result.json.gz
+actual receipt nr_processes,object_sha256,bff19deb8ea9dee3a05f7c68737b90fd1dda6cd77e0f24aff369c8ccb4d81e10,regression-checkpoint/result.json.gz
+actual receipt nr_processes,active_batch_key,cd1009d55e17f8f7fcf6feaca6394a26ca8d013e1257f512986c70f6a6ea505b,regression-checkpoint/result.json.gz
+actual receipt nr_processes,machine_key,e38f5b73e8971e994a582cd66e6d256cc5340559fadd7a26d3bded0d16e0a9c2,regression-checkpoint/result.json.gz
+named subprogram 1,is_x86_event,rejected,regression-checkpoint/per-function.jsonl.gz
+named subprogram 1,init_scattered_cpuid_features,admitted,regression-checkpoint/per-function.jsonl.gz
+named subprogram 1,init_cea_offsets,rejected,regression-checkpoint/per-function.jsonl.gz
+named subprogram 1,nr_processes,rejected,regression-checkpoint/per-function.jsonl.gz
+actual guest protocol,verifier_log_level,2,regression-checkpoint/result.json.gz
+actual guest protocol,section_layout,ordinary BPF sections,regression-checkpoint/result.json.gz
+actual guest protocol,guest_sysfs,mounted before loading,regression-checkpoint/result.json.gz
+actual guest protocol,field_authority_sha256,62687c96e5262fd187c901ed0ef41bd755445d08bd37d47622625bfd6baff63b,regression-checkpoint/result.json.gz
+actual guest protocol,guest_cpus,4,regression-checkpoint/result.json.gz
+actual guest protocol,guest_memory_mb,4096,regression-checkpoint/result.json.gz
+actual real body is_x86_event,instruction_bytes,64,regression-checkpoint/audit.json.gz
+actual real body is_x86_event,global_binding,1,regression-checkpoint/audit.json.gz
+actual real body is_x86_event,loaded_root_bytes_identical,True,regression-checkpoint/audit.json.gz
+actual real body is_x86_event,real_compiled_helpers,[],regression-checkpoint/audit.json.gz
+actual real body is_x86_event,whole_load_rc,-13,regression-checkpoint/audit.json.gz
+actual real body is_x86_event,residual_errno,13,regression-checkpoint/audit.json.gz
+actual real body is_x86_event,global_functions,0,regression-checkpoint/audit.json.gz
+actual real body is_x86_event,load_instructions,12,regression-checkpoint/audit.json.gz
+actual real body init_scattered_cpuid_features,instruction_bytes,4064,regression-checkpoint/audit.json.gz
+actual real body init_scattered_cpuid_features,global_binding,1,regression-checkpoint/audit.json.gz
+actual real body init_scattered_cpuid_features,loaded_root_bytes_identical,True,regression-checkpoint/audit.json.gz
+actual real body init_scattered_cpuid_features,real_compiled_helpers,[],regression-checkpoint/audit.json.gz
+actual real body init_scattered_cpuid_features,whole_load_rc,0,regression-checkpoint/audit.json.gz
+actual real body init_scattered_cpuid_features,residual_errno,22,regression-checkpoint/audit.json.gz
+actual real body init_scattered_cpuid_features,global_functions,2,regression-checkpoint/audit.json.gz
+actual real body init_scattered_cpuid_features,load_instructions,419,regression-checkpoint/audit.json.gz
+actual real body init_cea_offsets,instruction_bytes,1144,regression-checkpoint/audit.json.gz
+actual real body init_cea_offsets,global_binding,1,regression-checkpoint/audit.json.gz
+actual real body init_cea_offsets,loaded_root_bytes_identical,True,regression-checkpoint/audit.json.gz
+actual real body init_cea_offsets,real_compiled_helpers,[],regression-checkpoint/audit.json.gz
+actual real body init_cea_offsets,whole_load_rc,-22,regression-checkpoint/audit.json.gz
+actual real body init_cea_offsets,residual_errno,22,regression-checkpoint/audit.json.gz
+actual real body init_cea_offsets,global_functions,0,regression-checkpoint/audit.json.gz
+actual real body init_cea_offsets,load_instructions,146,regression-checkpoint/audit.json.gz
+actual real body nr_processes,instruction_bytes,1208,regression-checkpoint/audit.json.gz
+actual real body nr_processes,global_binding,1,regression-checkpoint/audit.json.gz
+actual real body nr_processes,loaded_root_bytes_identical,True,regression-checkpoint/audit.json.gz
+actual real body nr_processes,real_compiled_helpers,"[{'function': '__ebpfos_read_64_a8', 'ELF_binding': 2, 'instruction_bytes': 16, 'loaded_bytes_identical': True}]",regression-checkpoint/audit.json.gz
+actual real body nr_processes,whole_load_rc,-22,regression-checkpoint/audit.json.gz
+actual real body nr_processes,residual_errno,22,regression-checkpoint/audit.json.gz
+actual real body nr_processes,global_functions,0,regression-checkpoint/audit.json.gz
+actual real body nr_processes,load_instructions,155,regression-checkpoint/audit.json.gz
+independent readback,seconds,1.9781129341572523,regression-checkpoint/audit.json.gz
+independent readback,complete_triplets,4,regression-checkpoint/audit.json.gz
+independent readback,named_global_checks,4,regression-checkpoint/audit.json.gz
+independent readback,matching_cache_receipts,8,regression-checkpoint/audit.json.gz
+independent readback,selected_uncompiled_callees,0,regression-checkpoint/audit.json.gz
+publication process readback,substring_reproducer_return,1,regression-checkpoint/publication-process-failure-reproducer.log.gz
+publication process readback,actual_watcher_count,1,regression-checkpoint/publication.json.gz
+publication process readback,actual_watcher_pid,4042110,regression-checkpoint/publication.json.gz

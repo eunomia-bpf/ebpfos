@@ -187,3 +187,14 @@ under `results/v-memory-call-abi-20261011/`; successful loading alone is not
 an executed case, and naming conventions are not BTF evidence.
 
 The [implicit-result comparison/CSV](../../experiments/v-verifier/IMPLICIT-INTEGER-RESULTS-20261011.md) repeats the plain-name lookup mistake: both encoded globals are independently safe, but `MISSING_GLOBAL_ROOT implicit_result_control` stops execution. Reusing the same control and checking its emitted BTF name yields 8,192 matching native/eBPF pairs. The first admitted load retains zero executed eBPF cases.
+
+The [matching-L1 regression checkpoint/CSV](../history/wk-runs/wk-20261011T175901Z-regression-checkpoint.md)
+first equates a one-member original source graph with root-plus-entry ELF.
+That host audit stops on `nr_processes`: both its independent and loaded
+objects contain the real weak global `__ebpfos_read_64_a8`, with identical
+16-byte bodies. Comparing the complete actual compiled function set fixes
+the audit without deleting that helper or supplying a placeholder. All four
+root bodies also match byte-for-byte; four named global checks retain one
+admission and three rejections. The failed audit and corrected readback remain
+under `results/wk-20261011T175901Z/regression-checkpoint/`; no second guest or
+new helper admission is inferred from ELF binding or whole-load aggregates.
