@@ -281,3 +281,32 @@ Exclusive recovery and a successful store cannot reconstruct original values
 from a payload already changed by failed preparation. Retained original fields
 recover accepted work in this finite schedule; concurrent recovery, reuse,
 interrupted journal publication and another recovery failure remain open.
+
+## Returning failed recovery ownership for retry (2026-10-11)
+
+[Recovery retry](../../experiments/proto/migration-access-recovery-retry/README.md)
+starts with accepted work claimed and original fields retained after real
+publication/initial-restoration failures. Recovery claims active 2→3 and its
+store really fails -EEXIST. Both policies preserve journal validity and pending
+one. Sixteen claims per guest return phase 3→2; sixteen keep active three.
+
+All ordinary consumers after the failure refuse under both policies, without
+applying prepared fields or changing pending. Returning phase two lets all
+sixteen correct-operation retries per guest claim recovery, restore original
+fields and finish accepted work, releasing access once and permitting layout
+copying. Keeping the returned call's running phase blocks all sixteen retries:
+no store is attempted, accepted work remains pending, and copying/reading refuse.
+Both preserve markers, without count underflow or revival of completed claims.
+
+All 64 separate native/stock-JIT cases / 1,088 snapshots / 128 reports / 1,024
+entries match, including blocked work. Each guest records 32 actual -7
+publications, 64 actual -17 stores and sixteen successful retry restorations.
+All 32 stock loads admit at unchanged budgets; first builds, guests and extraction
+pass. Timeouts and unexpected execution errors are zero. The failure is a
+controlled real map-flag refusal, not an injected return or allocator/OOM test.
+
+A returning recovery failure needs a phase a later recovery can acquire.
+Returning recovery ownership is separate from reopening ordinary consumption;
+phase two protects prepared fields while permitting this retry. This measures
+one failed recovery and one retry, not repeated-failure progress, concurrent
+recovery, owner death or call-frame/code retirement.
