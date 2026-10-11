@@ -61,6 +61,12 @@ the typed body. Correct source offsets alone cannot repair that missing
 obligation. No new execution, annotation or pointer contract is introduced;
 the regression remains open under the approved model and pointer-work hold.
 
+The same analysis/CSV now reads completed WK `052645Z`: `is_x86_event`
+still rejects the nullable typed reload, while all four earlier V repairs
+remain admitted. Recovery of the earlier losses does not retire this later
+regression. The NULL writer below still excludes a blanket non-null field
+annotation; no additional rule or KVM run follows from this readback.
+
 The same regression's writer-table readback finds a real NULL assignment to
 `perf_event.pmu` in `perf_try_init_event`'s error path (source line 13118).
 U's archived accounting records two writes, one NULL and one maybe-NULL,

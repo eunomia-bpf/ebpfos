@@ -36,3 +36,38 @@ perf_event.pmu,saved_writer_effective_nullable,1,U saved accounting,results/u-nu
 perf_event.pmu,saved_writer_0,perf_try_init_event:maybe_null,U saved accounting,results/u-nullable-store-20261010.tar.gz:u-nullable-store-20261010/image-pointer-authority.tsv
 perf_event.pmu,saved_writer_1,perf_try_init_event:null,U saved accounting,results/u-nullable-store-20261010.tar.gz:u-nullable-store-20261010/image-pointer-authority.tsv
 perf_event.pmu,source_null_store,event->pmu = NULL,source inspection,kernel/kernel/events/core.c:13118
+inat_get_avx_attribute,wk_052645Z_id,20939,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+inat_get_avx_attribute,wk_052645Z_compiled,True,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+inat_get_avx_attribute,wk_052645Z_own_body_admitted,True,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+inat_get_avx_attribute,wk_052645Z_own_body_verdict,admitted,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+inat_get_avx_attribute,wk_052645Z_verifier_message,,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+inat_get_avx_attribute,wk_052645Z_closure_complete,True,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+inat_get_avx_attribute,wk_052645Z_input_ir_hash,cb73d2c88c73908a6433cb017cc5c8cee60992473940878cb20e0d29cdec30e2,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+init_scattered_cpuid_features,wk_052645Z_id,1474,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+init_scattered_cpuid_features,wk_052645Z_compiled,True,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+init_scattered_cpuid_features,wk_052645Z_own_body_admitted,True,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+init_scattered_cpuid_features,wk_052645Z_own_body_verdict,admitted,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+init_scattered_cpuid_features,wk_052645Z_verifier_message,,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+init_scattered_cpuid_features,wk_052645Z_closure_complete,True,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+init_scattered_cpuid_features,wk_052645Z_input_ir_hash,8010c8fa09c72d2a55be0dd8e0d86480e359b426e37ab7c1d78074d1e52e2bb6,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+is_x86_event,wk_052645Z_id,210,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+is_x86_event,wk_052645Z_compiled,True,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+is_x86_event,wk_052645Z_own_body_admitted,False,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+is_x86_event,wk_052645Z_own_body_verdict,rejected,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+is_x86_event,wk_052645Z_verifier_message,R1 invalid mem access 'untrusted_ptr_or_null_',V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+is_x86_event,wk_052645Z_closure_complete,False,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+is_x86_event,wk_052645Z_input_ir_hash,cf914aee530e71abe9b84d835b4b316f005f1cce09264afbedaffd4f7c493f10,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+regs_exact,wk_052645Z_id,9531,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+regs_exact,wk_052645Z_compiled,True,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+regs_exact,wk_052645Z_own_body_admitted,True,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+regs_exact,wk_052645Z_own_body_verdict,admitted,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+regs_exact,wk_052645Z_verifier_message,,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+regs_exact,wk_052645Z_closure_complete,False,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+regs_exact,wk_052645Z_input_ir_hash,044c9a4368996d58e61d2098661ac6bc8ceeeb4507d78d6ce63c1c1c67a71163,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+regsafe,wk_052645Z_id,9529,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+regsafe,wk_052645Z_compiled,True,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+regsafe,wk_052645Z_own_body_admitted,True,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+regsafe,wk_052645Z_own_body_verdict,admitted,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+regsafe,wk_052645Z_verifier_message,,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+regsafe,wk_052645Z_closure_complete,False,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz
+regsafe,wk_052645Z_input_ir_hash,1656cbce150b8669f226183c9910cd1c587f02f0e24da2c1abdb6110e8d5f2e6,V readback,results/wk-20261011T052645Z/per-function.jsonl.gz

@@ -2,7 +2,8 @@
 
 | Compiler rule | Functions newly admitted | Differential test |
 |---|---|---|
-| Existing typed-object parameter lowering | 0; WK's `0326` checkpoint loses one previously admitted body, `is_x86_event`. Repair remains open under the pointer-work hold | No new run; diagnosis uses WK's saved KVM logs |
+| Existing typed-object parameter lowering | 0; WK's completed `052645Z` still rejects `is_x86_event`: `R1 invalid mem access 'untrusted_ptr_or_null_'`. Checked phase evidence remains missing | No new run; saved WK verdict |
+| Earlier pointer/scalar regression repairs | All four remain admitted in `052645Z`: `regsafe`, `regs_exact`, `init_scattered_cpuid_features`, `inat_get_avx_attribute` | Existing differential evidence; no rerun |
 
 The independent source-unit hash is unchanged. The old loaded body uses
 scalar-address reader calls; the current body uses a stock untrusted
@@ -33,3 +34,10 @@ Evidence: `results/wk-early-ready-20261011T0326/` (prior verifier/verdict,
 [analysis/CSV](../../docs/history/wk-runs/wk-early-ready-20261011T0326.md).
 No independent batch, KVM load, or source execution was launched.
 [Diagnosis data](X86-EVENT-REGRESSION-20261011.csv).
+
+The latest readback also cites
+`results/wk-20261011T052645Z/per-function.jsonl.gz`, already covered by
+[WK's analysis/CSV](../../docs/history/wk-runs/wk-20261011T052645Z.md).
+The four earlier repairs do not establish recovery of this later regression.
+No new rule is added while it remains unresolved; no blanket annotation or
+return to scalar-address readers is justified by the existing NULL writer.
