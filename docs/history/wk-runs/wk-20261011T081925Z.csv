@@ -97,3 +97,5 @@ cache operation,link/codegen_executed,16103,operations,summary.json.gz
 cache operation,link/source_executed,1467,operations,summary.json.gz
 cache operation,stock_load_executed,17245,operations,summary.json.gz
 before report/audit,elapsed,10117.349645284005,seconds,summary.json.gz
+completed batch cache clock,elapsed,10513.366755938157,seconds,completed-clock.json.gz
+completed batch cache clock,scope,through first report/audit/publication and payload retention; before cache pruning,scope,completed-clock.json.gz

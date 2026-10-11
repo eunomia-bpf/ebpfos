@@ -1,100 +1,77 @@
 scope,metric,value,unit,raw_source
-incomplete run,stock_admission_complete,False,boolean,no summary.json.gz
-completed compilation only,compiled_originals,17217,functions,compiler-checkpoint.json.gz
-completed compilation only,compiled_auxiliary,353,functions,compiler-checkpoint.json.gz
-completed compilation only,original_denominator,20965,functions,compiler-checkpoint.json.gz
-completed compilation only,compiled_total,17570,functions,compiler-checkpoint.json.gz
-normalized compiler cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2186,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: typed CPU/context storage binding required,497,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,306,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=STAC; effect instruction requires its lowering: STAC,149,functions,compiler-checkpoint.json.gz
-normalized compiler cause,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",97,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=CLI; effect instruction requires its lowering: CLI,86,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,69,functions,compiler-checkpoint.json.gz
-normalized compiler cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",61,functions,compiler-checkpoint.json.gz
-normalized compiler cause,codegen: unsupported argument ABI,59,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=STI; effect instruction requires its lowering: STI,43,functions,compiler-checkpoint.json.gz
-normalized compiler cause,codegen: BPF stack limit exceeded,28,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,22,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding,19,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,17,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,13,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,12,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,9,functions,compiler-checkpoint.json.gz
-normalized compiler cause,codegen: unsupported LLVM opcode,7,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,6,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,6,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=LIDT64m; effect instruction requires its lowering: LIDT64m,5,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,4,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,4,functions,compiler-checkpoint.json.gz
-normalized compiler cause,codegen: aggregate returns are not supported,4,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=LGDT64m; effect instruction requires its lowering: LGDT64m,3,functions,compiler-checkpoint.json.gz
-normalized compiler cause,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",3,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=SGDT64m; effect instruction requires its lowering: SGDT64m,2,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,functions,compiler-checkpoint.json.gz
-normalized compiler cause,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",2,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=XCHG16rm; KOperation binding missing: locked_xchg16,2,functions,compiler-checkpoint.json.gz
-normalized compiler cause,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",2,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,2,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: function reads incoming state not bound by its caller ABI: unbound.register.8,1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: locked opcode=XOR8mr; atomic memory update requires typed storage or instruction-result binding,1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=HLT; effect instruction requires its lowering: HLT,1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,functions,compiler-checkpoint.json.gz
-normalized compiler cause,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,functions,compiler-checkpoint.json.gz
-normalized compiler cause explicit total,unimplemented opcode,0,functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),_copy_from_user,11887,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),copy_from_kernel_nofault,11862,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__ebpfos_bound_apic_call_read,11860,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__ebpfos_bound_apic_call_write,11859,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__mod_zone_page_state,11856,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),fwnode_property_read_int_array,11855,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),ktime_get_with_offset,11855,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),mod_node_page_state,11853,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),native_write_cr4,11853,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),strncpy_from_user,11853,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),ktime_get_real_ts64,11851,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),simple_read_from_buffer,11851,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),emulate_push_stack,11850,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),fwnode_get_next_child_node,11850,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),ktime_get,11850,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),strnlen_user,11850,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__next_mem_range,11849,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__ns_ref_active_get,11849,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__ns_ref_active_put,11849,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__wake_up_common,11849,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),check_zeroed_user,11849,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),return_to_handler,11849,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__apply_microcode,11848,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__irq_disable,11848,compiled original functions,compiler-checkpoint.json.gz
-source dependency (overlapping sets),__irq_domain_activate_irq,11848,compiled original functions,compiler-checkpoint.json.gz
-source dependency only,dependency not compiled,12111,compiled original functions,compiler-checkpoint.json.gz
-compile cache operation,blob_decode_executed,79574,operations,compiler-checkpoint.json.gz
-compile cache operation,blob_decode_reused,41105,operations,compiler-checkpoint.json.gz
-compile cache operation,extraction_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,function_prefix_reused,21396,operations,compiler-checkpoint.json.gz
-compile cache operation,function_result_executed,21396,operations,compiler-checkpoint.json.gz
-compile cache operation,image/original-inventory_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,image/prepared-inventory_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,image/prepared_snapshot_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,image/source-names_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/assembly-requirements_executed,4188,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/assembly-requirements_reused,14968,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/codegen_executed,3760,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/codegen_reused,13914,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/refine_executed,21396,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/types_executed,5298,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/types_reused,16098,operations,compiler-checkpoint.json.gz
-compile phase before preparation,cache_elapsed,680.3579845055938,seconds,compiler-checkpoint.json.gz
+original functions,denominator,20965,functions,summary.json.gz
+original functions,measured,20965,functions,summary.json.gz
+original functions,compiled,17217,functions,summary.json.gz
+original functions,own_body_admitted,2962,functions,summary.json.gz
+original functions,closure_complete,2734,functions,summary.json.gz
+auxiliary functions,measured,431,functions,summary.json.gz
+auxiliary functions,compiled,353,functions,summary.json.gz
+auxiliary functions,admitted,13,functions,summary.json.gz
+delta versus results/wk-20261011T081925Z,compiled,0,functions,summary.json.gz
+delta versus results/wk-20261011T081925Z,admitted,5,functions,summary.json.gz
+delta versus results/wk-20261011T081925Z,closure_complete,-1,functions,summary.json.gz
+normalized cause,dependency not compiled,12299,functions,summary.json.gz
+normalized cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2186,functions,summary.json.gz
+normalized cause,assembly: typed CPU/context storage binding required,735,functions,summary.json.gz
+normalized cause,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,306,functions,summary.json.gz
+normalized cause,pointer_provenance: # invalid mem access 'mem_or_null',303,functions,summary.json.gz
+normalized cause,verifier_limit: The sequence of # jumps is too complex.,220,functions,summary.json.gz
+normalized cause,loop_bound: infinite loop detected at insn #,195,functions,summary.json.gz
+normalized cause,assembly: opcode=STAC; effect instruction requires its lowering: STAC,149,functions,summary.json.gz
+normalized cause,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,121,functions,summary.json.gz
+normalized cause,pointer_provenance: # invalid mem access 'scalar',119,functions,summary.json.gz
+normalized cause,no_diagnostic_store,99,functions,summary.json.gz
+normalized cause,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",97,functions,summary.json.gz
+normalized cause,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",94,functions,summary.json.gz
+normalized cause,assembly: opcode=CLI; effect instruction requires its lowering: CLI,86,functions,summary.json.gz
+normalized cause,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object,75,functions,summary.json.gz
+normalized cause,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,69,functions,summary.json.gz
+normalized cause,codegen: unsupported argument ABI,62,functions,summary.json.gz
+normalized cause,verifier_limit: BPF program is too large. Processed # insn,62,functions,summary.json.gz
+normalized cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",61,functions,summary.json.gz
+normalized cause,codegen: unimplemented opcode,0,functions,summary.json.gz
+blocking callee (overlapping sets),_copy_from_user,12158,functions,summary.json.gz
+blocking callee (overlapping sets),copy_from_kernel_nofault,12133,functions,summary.json.gz
+blocking callee (overlapping sets),__ebpfos_bound_apic_call_read,12131,functions,summary.json.gz
+blocking callee (overlapping sets),__ebpfos_bound_apic_call_write,12130,functions,summary.json.gz
+blocking callee (overlapping sets),__mod_zone_page_state,12127,functions,summary.json.gz
+blocking callee (overlapping sets),fwnode_property_read_int_array,12126,functions,summary.json.gz
+blocking callee (overlapping sets),ktime_get_with_offset,12126,functions,summary.json.gz
+blocking callee (overlapping sets),mod_node_page_state,12124,functions,summary.json.gz
+blocking callee (overlapping sets),native_write_cr4,12124,functions,summary.json.gz
+blocking callee (overlapping sets),strncpy_from_user,12124,functions,summary.json.gz
+cache operation,image/source-names_reused,1,operations,summary.json.gz
+cache operation,blob_decode_executed,103445,operations,summary.json.gz
+cache operation,image/original-inventory_reused,1,operations,summary.json.gz
+cache operation,image/prepared_snapshot_reused,1,operations,summary.json.gz
+cache operation,image/prepared-inventory_reused,1,operations,summary.json.gz
+cache operation,extraction_reused,1,operations,summary.json.gz
+cache operation,function_result_executed,21396,operations,summary.json.gz
+cache operation,function_prefix_reused,21396,operations,summary.json.gz
+cache operation,lower/refine_executed,22863,operations,summary.json.gz
+cache operation,lower/types_reused,16647,operations,summary.json.gz
+cache operation,blob_decode_reused,41577,operations,summary.json.gz
+cache operation,lower/assembly-requirements_reused,15495,operations,summary.json.gz
+cache operation,lower/codegen_reused,14277,operations,summary.json.gz
+cache operation,lower/types_executed,6216,operations,summary.json.gz
+cache operation,lower/assembly-requirements_executed,5044,operations,summary.json.gz
+cache operation,lower/codegen_executed,4542,operations,summary.json.gz
+cache operation,image/field-authority_reused,1,operations,summary.json.gz
+cache operation,leaf_symbols_reused,3882,operations,summary.json.gz
+cache operation,preparation_result_reused,12807,operations,summary.json.gz
+cache operation,preparation_result_executed,4763,operations,summary.json.gz
+cache operation,preparation_failure_executed,4763,operations,summary.json.gz
+cache operation,link/driver_executed,3296,operations,summary.json.gz
+cache operation,link/codegen_executed,3284,operations,summary.json.gz
+cache operation,link/source_reused,1467,operations,summary.json.gz
+cache operation,link/driver_reused,1467,operations,summary.json.gz
+cache operation,lower/idioms_reused,1467,operations,summary.json.gz
+cache operation,lower/assembly_reused,1467,operations,summary.json.gz
+cache operation,lower/optimize_reused,1467,operations,summary.json.gz
+cache operation,lower/memory-lowering_reused,1467,operations,summary.json.gz
+cache operation,leaf_symbols_executed,83,operations,summary.json.gz
+cache operation,link/codegen_reused,12,operations,summary.json.gz
+cache operation,stock_load_reused,16659,operations,summary.json.gz
+cache operation,stock_load_executed,586,operations,summary.json.gz
+cache operation,stock_load_limited_reused,206,operations,summary.json.gz
+before report/audit,elapsed,1455.6915196059272,seconds,summary.json.gz
