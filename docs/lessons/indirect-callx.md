@@ -112,3 +112,23 @@ preserve the failed control and successful host checks; KVM/WK remain pending.
 ## Related lessons
 
 [callable storage derived pointers](callable-storage-derived-pointers.md), [static call bindings](static-call-bindings.md), [barrier dependency closure](barrier-dependency-closure.md), [native imports](native-imports.md).
+
+### Fixed memory effects after instruction lowering
+
+[Scoped core checks](../../experiments/sc-static-calls/LOWERED-FOOTPRINTS-20261011.md)
+retain four scalar atomic writes in three scheduling/locking functions after the existing
+instruction lifter emits KOperations. Treating their proof-call bytes as x86
+assembly lost the decoded fixed footprint and introduced false unknown
+callback writers. The call-target analysis now consumes the existing memory
+metadata and rechecks its actual span; callback overlaps, missing footprints
+and unknown storage remain unresolved. This does not close APIC/clock or
+establish admission. WK prepares image bindings before inline lowering, so
+these late-stage scoped corrections do not predict a whole-image gain.
+
+The first direct control exposed a reporting-cache crash: the new summary
+returned before filling the x86 MC cache, while reporting still used
+`map::at`. Reporting now keeps that cache path only for actual MC summaries.
+The same controls retain function-address bits in erased scalar storage; a
+scalar footprint cannot turn them into ordinary data. Evidence and the first
+failed controls are in `results/sc-lowered-footprints-20261011.tar.gz`; the
+adjacent CSV records the paired summaries and final control verdicts.

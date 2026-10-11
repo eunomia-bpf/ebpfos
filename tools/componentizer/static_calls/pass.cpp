@@ -5,6 +5,7 @@
 #include "binding.h"
 #include "../indirect_calls/asm_memory_effects.h"
 #include "../indirect_calls/asm_body_calls.h"
+#include "../plan/koperation_result.h"
 #include "../idioms/percpu_current_offset.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "../component_link/parameter_debug.h"

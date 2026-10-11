@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Inspect stored/observed values after actual constant callback lowering.
 #include "../static_calls/pass.cpp"
+#include "../plan/koperation_emitter.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Instructions.h"
@@ -227,8 +228,70 @@ static void checkLocalRecordControls(const char *path,const char *btf) {
     assert(!verifyModule(*module,&errs()));
   }
 }
+static void checkLoweredMemoryControls(const char *path,const char *btf) {
+  for(StringRef mode:{"data-write","data-read","callback-write","callback-read",
+      "partial","overrun","unknown","missing","malformed","extra-pointer",
+      "erased-data","bundle","unknown-index"}) {
+    LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(path,diagnostic,context);
+    assert(module);auto *counter=module->getNamedGlobal("private_counter");
+    auto *ops=module->getNamedGlobal("mutable_operations");assert(counter && ops);
+    auto *control=Function::Create(FunctionType::get(Type::getVoidTy(context),
+      {PointerType::getUnqual(context),Type::getInt64Ty(context)},false),
+      GlobalValue::ExternalLinkage,"footprint_control",*module);
+    IRBuilder<> builder(BasicBlock::Create(context,"entry",control));
+    Value *address=counter;
+    if(mode.starts_with("callback") || mode=="partial")address=ops;
+    if(mode=="partial" || mode=="overrun")
+      address=builder.CreateGEP(builder.getInt8Ty(),address,builder.getInt64(mode=="partial" ? 4 : 8));
+    if(mode=="unknown")address=control->getArg(0);
+    if(mode=="unknown-index")address=builder.CreateGEP(builder.getInt64Ty(),counter,control->getArg(1));
+    Value *delta=builder.getInt64(1);
+    if(mode=="erased-data")delta=builder.CreatePtrToInt(module->getFunction("target_add"),builder.getInt64Ty());
+    bool writes=!mode.ends_with("read");
+    auto *value=koperation_data::emitKoperation(builder,1234,0,{address,delta},64,true,mode=="partial" ? 4 : 8,writes);
+    auto *call=cast<CallInst>(cast<ExtractValueInst>(value)->getAggregateOperand());
+    if(mode=="missing")call->setMetadata("ebpfos.koperation.memory",nullptr);
+    if(mode=="malformed")call->setMetadata("ebpfos.koperation.memory",MDNode::get(context,{}));
+    if(mode=="extra-pointer" || mode=="bundle") {
+      SmallVector<Value *> arguments;for(auto &argument:call->args())arguments.push_back(argument);
+      auto *assembly=cast<InlineAsm>(call->getCalledOperand());
+      SmallVector<OperandBundleDef,1> bundles;
+      if(mode=="bundle")bundles.emplace_back("deopt",std::vector<Value *>{builder.getInt32(0)});
+      if(mode=="extra-pointer") {
+        arguments.push_back(control->getArg(0));
+        SmallVector<Type *> types;for(auto *argument:arguments)types.push_back(argument->getType());
+        assembly=InlineAsm::get(FunctionType::get(call->getType(),types,false),
+          assembly->getAsmString(),"={r0},={r1},={r2},1,2,r,~{memory}",true);
+      }
+      auto *replacement=CallInst::Create(assembly->getFunctionType(),assembly,arguments,bundles,"",call);
+      replacement->copyMetadata(*call);call->replaceAllUsesWith(replacement);call->eraseFromParent();call=replacement;
+    }
+    builder.CreateRetVoid();assert(!verifyModule(*module,&errs()));
+    Analysis source(*module,btf,false);IndirectAnalysis effects(source);effects.discover();
+    bool scoped=mode=="callback-write" || mode=="partial";
+    bool unknown=mode=="overrun" || mode=="unknown" || mode=="missing" ||
+      mode=="malformed" || mode=="extra-pointer" || mode=="erased-data" ||
+      mode=="bundle" || mode=="unknown-index";
+    bool ownUnknown=false;
+    for(auto &row:effects.unattributedWrites)if(auto *object=row.getAsObject())
+      ownUnknown |= object->getString("function")=="footprint_control";
+    if(ownUnknown!=unknown) {
+      errs()<<"lowered memory control: "<<mode<<" expected "<<unknown<<" actual "<<ownUnknown<<'\n';
+      for(auto &row:effects.unattributedWrites)errs()<<row<<'\n';
+    }
+    assert(ownUnknown==unknown);
+    if(!unknown && !scoped)assert(!effects.opaqueWrites);
+    bool ownScope=false;
+    for(auto &row:effects.scopedWrites)if(auto *object=row.getAsObject())
+      ownScope |= object->getString("function")=="footprint_control";
+    assert(ownScope==scoped);
+    assert(!verifyModule(*module,&errs()));
+    outs()<<json::Value(json::Object{{"kind","lowered_memory_control"},{"mode",mode},
+      {"unknown_writes",unknown},{"scoped_callback_write",scoped},{"pass",true}})<<'\n';
+  }
+}
 int main(int argc,char **argv) {
-  if(argc!=6)return 2;
+  if(argc!=8)return 2;
   LLVMContext context;SMDiagnostic diagnostic;
   auto module=parseIRFile(argv[1],diagnostic,context);if(!module)return 2;
   auto *target=module->getFunction("target");auto *saved=module->getNamedGlobal("saved");
@@ -238,6 +301,7 @@ int main(int argc,char **argv) {
   checkPrivateCallbackControls(argv[2],argv[3]);
   checkPrivateSelectorControls(argv[3]);
   checkLiteralSwitchControls();
+  checkLoweredMemoryControls(argv[6],argv[7]);
   auto *flow=source->getFunction("singleton_flow");if(!flow)return 2;
   unsigned sourceLoads=0;
   for(auto &instruction:instructions(flow))if(auto *call=dyn_cast<CallBase>(&instruction))
@@ -333,6 +397,7 @@ int main(int argc,char **argv) {
   }
   outs()<<json::Value(json::Object{{"code_pointer_stores",stores},{"null_pointer_stores",nullStores},
     {"code_address_observations",observations},{"source_loaded_callback",sourceLoads},
-    {"local_record_controls",10},{"private_callback_controls",12},{"private_selector_controls",2},{"literal_switch_controls",8}})<<'\n';
+    {"local_record_controls",10},{"private_callback_controls",12},{"private_selector_controls",2},{"literal_switch_controls",8},
+    {"lowered_memory_controls",13}})<<'\n';
   return stores && nullStores && observations && sourceLoads ? 0 : 1;
 }

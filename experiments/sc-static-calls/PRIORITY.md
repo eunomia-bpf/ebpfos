@@ -145,3 +145,9 @@ Earlier immutable-array specialization and compiler controls: [STATUS.md](STATUS
 
 [Full report](../../docs/history/2026-10-10-sc-static-calls-rounds.md#callback-producer-priority-before-condensation). [Audit](../../results/docs-cleanup-sc-callback-producer-priority-20261010.tar.gz).
 [Cleanup CSV](cleanup-sc-callback-producer-priority.csv).
+
+The [lowered-footprint correction](LOWERED-FOOTPRINTS-20261011.md) retains
+four decoded atomic writes in three scheduling/locking functions as data effects after
+lowering. Other writers keep APIC/clock open. Image binding preparation
+precedes inline lowering; the scoped correction predicts no immediate
+admission gain. WK acceptance and differential execution remain pending.

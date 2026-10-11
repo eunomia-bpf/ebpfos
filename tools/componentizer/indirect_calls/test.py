@@ -548,7 +548,7 @@ def main():
          '-l:libbpf.so.1', '-lelf', '-lz'])
     run([out/'callback-values',out/'argument_escape_fixture-lowered.bc',
          out/'argument_escape_fixture.bc',out/'argument_escape_fixture.o',
-         out/'argument_taken_fixture.bc',out/'argument_taken_fixture.o'])
+         out/'argument_taken_fixture.bc',out/'argument_taken_fixture.o',out/'fixture.bc',out/'fixture.o'])
     if args.subprograms:
         # Exercise the actual final BPF compiler path on both resolved
         # dispatches and an open source field; native diagnostics still work.

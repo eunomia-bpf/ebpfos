@@ -266,6 +266,9 @@ struct IndirectAnalysis {
                cast->getType()->getPointerAddressSpace())))
             a.effectFlow(cast->getOperand(0),nullptr,&loads);
         }
+      if(auto *call=dyn_cast<CallBase>(&i))if(auto memory=loweredMemory(call))
+        for(auto &argument:call->args())if(codeValue(argument))
+          markErasedCode(memory->first,call);
       Value *value=nullptr,*address=nullptr;
       if(auto *store=dyn_cast<StoreInst>(&i)){value=store->getValueOperand();address=store->getPointerOperand();}
       if(auto *store=dyn_cast<AtomicRMWInst>(&i)){value=store->getValOperand();address=store->getPointerOperand();}
@@ -594,12 +597,30 @@ struct IndirectAnalysis {
       PointerType::getUnqual(context),PointerType::getUnqual(context));
     return layout.getStructLayout(record)->getSizeInBytes();
   }
+  std::optional<std::pair<Value *,ebpfos::KoperationMemoryAccess>> loweredMemory(CallBase *call) {
+    // The instruction lifter retains its complete fixed scalar footprint.
+    // Proof-call bytes are not x86 instructions and cannot recover it. A
+    // missing footprint does not imply a memory-free operation.
+    std::optional<std::pair<Value *,ebpfos::KoperationMemoryAccess>> result;
+    for(auto &argument:call->args())if(argument->getType()->isPtrOrPtrVectorTy()) {
+      auto memory=ebpfos::koperationMemoryAccess(*call,argument);
+      if(!memory || result)return {};
+      result=std::make_pair(argument.get(),*memory);
+    }
+    return result;
+  }
   ebpfos::AssemblyMemoryEffects callEffects(CallBase *call) {
     // These intrinsics operate on named registers, not addressable callback
     // storage. LLVM's conservative memory attributes also keep their order
     // relative to other state changes. Retain those attributes and the call;
     // this effect summary grants no register/stack/continuation authority.
     if(registerEffect(call)>=0)return {false,false,{}};
+    if(auto memory=loweredMemory(call)) {
+      bool data=nonCodeSpan(memory->first,memory->second.bytes,0,call);
+      // Preserve possible reads (including the old word of an atomic) and
+      // writes to callback storage. This establishes no pointer authority.
+      return {!data,memory->second.writes && !data,{}};
+    }
     if(auto bytes=varargsExtent(call)) {
       if(!*bytes)return {false,false,{}};
       bool copy=cast<IntrinsicInst>(call)->getIntrinsicID()==Intrinsic::vacopy;
@@ -2272,7 +2293,7 @@ struct IndirectAnalysis {
           if(!*bytes)++varargsNoMemory;
           else if(!memory.writes)++varargsDataWrites;
         }
-        if(c->isInlineAsm() && ebpfos::assemblyMemoryEffectsEligible(*c))
+        if(c->isInlineAsm() && !loweredMemory(c) && ebpfos::assemblyMemoryEffectsEligible(*c))
           if(auto &summary=assemblyEffects.at(c);summary) {
             if(summary->reads && !memory.reads)++assemblyDataOwners[&f][0];
             if(summary->writes && !memory.writes)++assemblyDataOwners[&f][1];
@@ -2286,6 +2307,8 @@ struct IndirectAnalysis {
           r["callee"]=a.operand(c->getCalledOperand());
           auto bytes=varargsExtent(c);
           bool scoped=bytes && *bytes && scopeUnknownWrite(c->getArgOperand(0),*bytes,c,r);
+          if(!scoped)if(auto memory=loweredMemory(c))
+            scoped=scopeUnknownWrite(memory->first,memory->second.bytes,c,r);
           if(!scoped && !scopeAssemblyWrite(c,r)) {
             unattributedWrites.push_back(std::move(r));opaqueWrites=true;
           }

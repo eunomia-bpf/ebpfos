@@ -1,0 +1,124 @@
+scope,arm,function,site,metric,value,core,detail
+touched_source,before,__schedule,,lifted,7,1,
+touched_source,before,atomic_dec_and_mutex_lock,,lifted,3,0,
+touched_source,before,refcount_dec_and_mutex_lock,,lifted,5,0,
+touched_discovery,before,,,unattributed_writes,16,,three touched bodies; other definitions not materialized
+touched_discovery,before,,,scoped_writes,0,,three touched bodies; other definitions not materialized
+touched_discovery,before,,,opaque_writes,True,,three touched bodies; other definitions not materialized
+touched_source,before,__schedule,610,bytes,4,1,kernel-src/arch/x86/include/asm/atomic.h:53
+touched_source,before,__schedule,610,data,True,1,kernel-src/arch/x86/include/asm/atomic.h:53
+touched_source,before,__schedule,610,writes,True,1,kernel-src/arch/x86/include/asm/atomic.h:53
+touched_source,before,__schedule,610,callback_reads,True,1,kernel-src/arch/x86/include/asm/atomic.h:53
+touched_source,before,__schedule,610,callback_writes,True,1,kernel-src/arch/x86/include/asm/atomic.h:53
+touched_source,before,__schedule,610,scoped,True,1,kernel-src/arch/x86/include/asm/atomic.h:53
+touched_source,before,atomic_dec_and_mutex_lock,86,bytes,8,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,before,atomic_dec_and_mutex_lock,86,data,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,before,atomic_dec_and_mutex_lock,86,writes,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,before,atomic_dec_and_mutex_lock,86,callback_reads,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,before,atomic_dec_and_mutex_lock,86,callback_writes,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,before,atomic_dec_and_mutex_lock,86,scoped,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,before,refcount_dec_and_mutex_lock,85,bytes,8,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,before,refcount_dec_and_mutex_lock,85,data,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,before,refcount_dec_and_mutex_lock,85,writes,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,before,refcount_dec_and_mutex_lock,85,callback_reads,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,before,refcount_dec_and_mutex_lock,85,callback_writes,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,before,refcount_dec_and_mutex_lock,85,scoped,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,before,refcount_dec_and_mutex_lock,168,bytes,8,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,before,refcount_dec_and_mutex_lock,168,data,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,before,refcount_dec_and_mutex_lock,168,writes,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,before,refcount_dec_and_mutex_lock,168,callback_reads,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,before,refcount_dec_and_mutex_lock,168,callback_writes,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,before,refcount_dec_and_mutex_lock,168,scoped,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,before,,,module_verified,True,,
+touched_source,after,__schedule,,lifted,7,1,
+touched_source,after,atomic_dec_and_mutex_lock,,lifted,3,0,
+touched_source,after,refcount_dec_and_mutex_lock,,lifted,5,0,
+touched_discovery,after,,,unattributed_writes,12,,three touched bodies; other definitions not materialized
+touched_discovery,after,,,scoped_writes,0,,three touched bodies; other definitions not materialized
+touched_discovery,after,,,opaque_writes,True,,three touched bodies; other definitions not materialized
+touched_source,after,__schedule,610,bytes,4,1,kernel-src/arch/x86/include/asm/atomic.h:53
+touched_source,after,__schedule,610,data,True,1,kernel-src/arch/x86/include/asm/atomic.h:53
+touched_source,after,__schedule,610,writes,True,1,kernel-src/arch/x86/include/asm/atomic.h:53
+touched_source,after,__schedule,610,callback_reads,False,1,kernel-src/arch/x86/include/asm/atomic.h:53
+touched_source,after,__schedule,610,callback_writes,False,1,kernel-src/arch/x86/include/asm/atomic.h:53
+touched_source,after,__schedule,610,scoped,True,1,kernel-src/arch/x86/include/asm/atomic.h:53
+touched_source,after,atomic_dec_and_mutex_lock,86,bytes,8,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,after,atomic_dec_and_mutex_lock,86,data,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,after,atomic_dec_and_mutex_lock,86,writes,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,after,atomic_dec_and_mutex_lock,86,callback_reads,False,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,after,atomic_dec_and_mutex_lock,86,callback_writes,False,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,after,atomic_dec_and_mutex_lock,86,scoped,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,after,refcount_dec_and_mutex_lock,85,bytes,8,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,after,refcount_dec_and_mutex_lock,85,data,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,after,refcount_dec_and_mutex_lock,85,writes,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,after,refcount_dec_and_mutex_lock,85,callback_reads,False,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,after,refcount_dec_and_mutex_lock,85,callback_writes,False,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,after,refcount_dec_and_mutex_lock,85,scoped,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,after,refcount_dec_and_mutex_lock,168,bytes,8,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,after,refcount_dec_and_mutex_lock,168,data,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,after,refcount_dec_and_mutex_lock,168,writes,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,after,refcount_dec_and_mutex_lock,168,callback_reads,False,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,after,refcount_dec_and_mutex_lock,168,callback_writes,False,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,after,refcount_dec_and_mutex_lock,168,scoped,True,0,kernel-src/arch/x86/include/asm/atomic64_64.h:101
+touched_source,after,,,module_verified,True,,
+compiler_control,,data-write,,pass,True,,
+compiler_control,,data-write,,unknown_writes,False,,
+compiler_control,,data-write,,scoped_callback_write,False,,
+compiler_control,,data-read,,pass,True,,
+compiler_control,,data-read,,unknown_writes,False,,
+compiler_control,,data-read,,scoped_callback_write,False,,
+compiler_control,,callback-write,,pass,True,,
+compiler_control,,callback-write,,unknown_writes,False,,
+compiler_control,,callback-write,,scoped_callback_write,True,,
+compiler_control,,callback-read,,pass,True,,
+compiler_control,,callback-read,,unknown_writes,False,,
+compiler_control,,callback-read,,scoped_callback_write,False,,
+compiler_control,,partial,,pass,True,,
+compiler_control,,partial,,unknown_writes,False,,
+compiler_control,,partial,,scoped_callback_write,True,,
+compiler_control,,overrun,,pass,True,,
+compiler_control,,overrun,,unknown_writes,True,,
+compiler_control,,overrun,,scoped_callback_write,False,,
+compiler_control,,unknown,,pass,True,,
+compiler_control,,unknown,,unknown_writes,True,,
+compiler_control,,unknown,,scoped_callback_write,False,,
+compiler_control,,missing,,pass,True,,
+compiler_control,,missing,,unknown_writes,True,,
+compiler_control,,missing,,scoped_callback_write,False,,
+compiler_control,,malformed,,pass,True,,
+compiler_control,,malformed,,unknown_writes,True,,
+compiler_control,,malformed,,scoped_callback_write,False,,
+compiler_control,,extra-pointer,,pass,True,,
+compiler_control,,extra-pointer,,unknown_writes,True,,
+compiler_control,,extra-pointer,,scoped_callback_write,False,,
+compiler_control,,erased-data,,pass,True,,
+compiler_control,,erased-data,,unknown_writes,True,,
+compiler_control,,erased-data,,scoped_callback_write,False,,
+compiler_control,,bundle,,pass,True,,
+compiler_control,,bundle,,unknown_writes,True,,
+compiler_control,,bundle,,scoped_callback_write,False,,
+compiler_control,,unknown-index,,pass,True,,
+compiler_control,,unknown-index,,unknown_writes,True,,
+compiler_control,,unknown-index,,scoped_callback_write,False,,
+compiler_controls,,,,local_record_controls,10,,
+compiler_controls,,,,private_callback_controls,12,,
+compiler_controls,,,,private_selector_controls,2,,
+compiler_controls,,,,literal_switch_controls,8,,
+compiler_controls,,,,lowered_memory_controls,13,,
+host_suite,,,,static,pass,,static-controls-frozen.log
+host_suite,,,,indirect,pass,,indirect-controls-frozen.log
+WK_222602,,__schedule,,compiled,False,1,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+WK_222602,,__schedule,,own_body_admitted,False,1,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+WK_222602,,__schedule,,closure_complete,False,1,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+WK_222602,,atomic_dec_and_mutex_lock,,compiled,False,0,assembly: typed CPU/context storage binding required
+WK_222602,,atomic_dec_and_mutex_lock,,own_body_admitted,False,0,assembly: typed CPU/context storage binding required
+WK_222602,,atomic_dec_and_mutex_lock,,closure_complete,False,0,assembly: typed CPU/context storage binding required
+WK_222602,,refcount_dec_and_mutex_lock,,compiled,False,0,assembly: typed CPU/context storage binding required
+WK_222602,,refcount_dec_and_mutex_lock,,own_body_admitted,False,0,assembly: typed CPU/context storage binding required
+WK_222602,,refcount_dec_and_mutex_lock,,closure_complete,False,0,assembly: typed CPU/context storage binding required
+saved_132432,,struct clocksource.read,,core_roots,1491,,overlapping roots
+saved_132432,,struct clocksource.read,,image_roots,14389,,overlapping roots
+saved_132432,,__SCK__apic_call_read,,core_roots,1485,,overlapping roots
+saved_132432,,__SCK__apic_call_read,,image_roots,14368,,overlapping roots
+WK_222602,,__ebpfos_bound_apic_call_read,,blocked_compiled_closures,9314,,overlapping roots; target set remains open
+WK_222602,,ktime_get_with_offset,,blocked_compiled_closures,9310,,overlapping roots; target set remains open

@@ -299,3 +299,13 @@ increment loops also use unsigned strict endpoint guards when all initial values
 are below the endpoint. Captures, code bits, negative offsets, inclusive overruns
 and unknown ranges remain unresolved. These facts classify source effects;
 they neither alter Linux instructions nor supply generated pointer authority.
+
+Fixed scalar KOperations retain the instruction lifter's existing memory
+footprint metadata. Discovery checks that complete span against the actual
+storage views instead of decoding emitted BPF proof bytes as x86. Data-only
+spans introduce no callback effect; overlapping callbacks retain unknown
+writers on every affected field. Missing/malformed footprints, additional
+pointer arguments, operand bundles, unknown addresses and overruns remain
+opaque. Known function-address operands still mark erased code storage.
+Neither metadata path changes instructions, memory attributes or pointer
+permissions; an absent footprint never implies a memory-free operation.
