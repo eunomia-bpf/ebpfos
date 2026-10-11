@@ -1,0 +1,5 @@
+run,mode,policy,patches,outer_calls,helper_calls,mixed_outer_calls,post_new_calls,local_errors,timeouts,errors
+proto-active-helper-rebind-20261011-04,native,active_caller,16,32,64,16,16,0,0,0
+proto-active-helper-rebind-20261011-04,native,after_return,16,32,64,0,16,0,0,0
+proto-active-helper-rebind-20261011-04,compiled,active_caller,16,32,64,16,16,0,0,0
+proto-active-helper-rebind-20261011-04,compiled,after_return,16,32,64,0,16,0,0,0

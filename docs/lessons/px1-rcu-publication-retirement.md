@@ -17,6 +17,16 @@ binding; it cannot substantiate the zero-per-call-cost direct binding in
 a precise overhead estimate. The experiment distinguishes publication from
 retirement, and bounded observations from a protocol proof.
 
+The [compiled helper replacement prototype](../../experiments/proto/active-helper-rebind/analysis.md)
+on 2026-10-11 distinguishes a live caller from its mutable callee entry.
+All 16 stock `freplace` changes between two helper calls produce mixed versions,
+matching 16 native Linux static-call cases. All 16 changes after caller return
+preserve one version; all following calls select the new helper. RCU protection
+around the caller does not freeze that binding. Both code objects remain loaded,
+so this tests whole-call consistency rather than unloading. Raw:
+`results/proto-active-helper-rebind-20261011-04/`; the linked analysis/CSVs retain
+earlier return rejection, partial execution and preparation failure.
+
 ## Root cause
 
 Inference: publishing a new pointer and waiting until no old reader can execute are different events.

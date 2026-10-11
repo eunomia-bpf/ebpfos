@@ -1,0 +1,9 @@
+run,mode,guest_ran,controller_rc,cases,setup,outcome
+proto-active-helper-rebind-20261011-01,native,1,0,32,nonzero_scalar_return,complete
+proto-active-helper-rebind-20261011-01,compiled,1,7,0,nonzero_scalar_return,extension_return_rejected
+proto-active-helper-rebind-20261011-02,native,1,0,32,zero_return_shared_result,complete
+proto-active-helper-rebind-20261011-02,compiled,1,14,2,zero_return_shared_result,compatibility_reattach_failed
+proto-active-helper-rebind-20261011-03,native,0,,0,zero_return_shared_result,header_archive_missing
+proto-active-helper-rebind-20261011-03,compiled,0,,0,zero_return_shared_result,header_archive_missing
+proto-active-helper-rebind-20261011-04,native,1,0,32,zero_return_shared_result,complete
+proto-active-helper-rebind-20261011-04,compiled,1,0,32,zero_return_shared_result,complete
