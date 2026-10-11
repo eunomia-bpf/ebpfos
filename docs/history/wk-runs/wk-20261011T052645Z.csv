@@ -1,2 +1,13 @@
 scope,metric,value,unit,raw_source
 incomplete run,stock_admission_complete,False,boolean,no summary.json.gz
+new descriptor-image startup,scope,"""live source/image startup observation, not a completed compiler or KVM result""",observation,startup-observation.json.gz
+new descriptor-image startup,controller_pid,2549854,observation,startup-observation.json.gz
+new descriptor-image startup,observed_unix,1791696769.8693342,observation,startup-observation.json.gz
+new descriptor-image startup,source_key,"""31cb5ee269298e6746a46c146d8a949d3156996867dd9d4cd57aebb29dddb830""",observation,startup-observation.json.gz
+new descriptor-image startup,kernel_build,"""/workspaces/repository/.build/wk-typed-store-9aa2fda47/image""",observation,startup-observation.json.gz
+new descriptor-image startup,image_sha256,"""02f0344391264e5dd7de3d15a8ed600074cfe9f6887c734bbeaa8481accb4e89""",observation,startup-observation.json.gz
+new descriptor-image startup,btf_sha256,"""e2bce75af19bc3c3f5614db6e28880e7da0c72183748aef5f455a2a3537abea3""",observation,startup-observation.json.gz
+new descriptor-image startup,loader_sha256,"""a0c3a1241da90f396f2a8dcc2fe281286b0823d511422cc6d6a29d46aa191680""",observation,startup-observation.json.gz
+new descriptor-image startup,compiled_rows_observed,0,observation,startup-observation.json.gz
+new descriptor-image startup,guest_archives_observed,0,observation,startup-observation.json.gz
+new descriptor-image startup,entries_executed,false,observation,startup-observation.json.gz
