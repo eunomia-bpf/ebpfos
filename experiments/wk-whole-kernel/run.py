@@ -934,7 +934,9 @@ def run_once(args):
         if not KERNEL_BUILD:
             raise RuntimeError('field authority requires the typed-store L1 kernel build')
         packed(run/'field-authority.tsv.gz', field_table.read_bytes())
-    rc, names = invoke([build/'driver', '--input', CANONICAL/'linked-ir.bc', '--out', '/dev/null', '--source-names'], run/'source-names.gz')
+    rc, names = cached_command('image/source-names',
+        [build/'driver', '--input', CANONICAL/'linked-ir.bc', '--out', '/dev/null', '--source-names'],
+        run/'source-names.gz', {'unit':CANONICAL/'linked-ir.bc'}, {})
     if rc: raise RuntimeError('source debug names: '+names[-2000:])
     packed(run/'function-debug-names.tsv.gz', names.encode())
     linker_map = preparation_linker_map(snapshot)
