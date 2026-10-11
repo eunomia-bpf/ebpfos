@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,local_slots,spills,source_loops,remaining_loops,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,pending,calls,reads,maximum_reads,errors,rejection,raw
+0,-22,0,0,0,80,4,0,2,2,153,1000000,10,10,0,0,0,0,0,0,0,0,0,infinite loop at insn 61,results/proto-printk-sequence-verified-steps-20261011-06
+1,0,385,1832,99952,112,4,4,2,1,693,1000000,43,43,2,1,0,160,1245,1725,28903,1755,0,,results/proto-printk-sequence-verified-steps-20261011-06
+16,0,448,2117,99952,112,4,4,2,1,756,1000000,51,51,2,1,1,160,75,555,28903,1755,0,,results/proto-printk-sequence-verified-steps-20261011-06

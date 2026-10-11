@@ -76,3 +76,18 @@ previous stock load controls. Raw
 mutation, summary and byte-comparison CSVs retain the final scope. Pre-loop
 read results and captured address cells have source-time meaning even when
 only the inner loop is resumed.
+
+## Retry reloads and per-attempt head capture, 2026-10-11
+
+The [printk sequence retry cut](../../experiments/proto/printk-sequence-verified-steps/analysis.md)
+tests both source-time meanings in one real closure. Sixty controlled native
+histories advance the finalized sequence by four on every retry; descriptor
+validation also advances the live head by 17 after its earlier load. The cut
+resumes the retry header, reloads the sequence and uses the head captured in
+that attempt's SSA values. Both one-/sixteen-call entries match all 160 native
+observations, including 100 uninstrumented original controls, and preserve
+every source read. Freezing the sequence across retries or rereading the head
+after validation would compute different answers for these histories; those
+incorrect variants were not separately executed. Raw `results/proto-printk-sequence-verified-steps-20261011-06/`
+and adjacent CSVs retain the measured scope. These staged private fixtures
+establish no arbitrary SMP publication or lifetime contract.

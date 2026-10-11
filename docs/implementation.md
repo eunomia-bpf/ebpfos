@@ -231,8 +231,16 @@ KVM/JIT comparisons preserve results and all 73,880 word reads. Primitive and
 sixteen-call group verify independently at 288/351 processed instructions;
 the record is 168 bytes. Earlier interior-pointer type loss and native observer
 attributes are retained and repaired. No WK gain or compiled-runtime proof.
-Next unmeasured ranked blocker: `prb_next_reserve_seq` (12,273 overlapping
-compiled callers in the recorded priority table).
+The [printk sequence retry steps](../experiments/proto/printk-sequence-verified-steps/README.md)
+retain `prb_next_reserve_seq`'s real validation helpers and bounded copy while
+cutting its unrestricted retry: 320 separate-native/JIT comparisons match
+results, all 57,806 source reads and final fixture contents with a 112-byte
+record. Native original execution covers 100 stable cases; 60 retry histories
+stage writes at actual source reads. Earlier record-load instrumentation and
+hidden-visibility checks remain recorded. Primitive and sixteen-call group
+verify independently at 693/756 processed instructions. Typed source memory,
+SMP publication and compiled re-entry remain open. Next unmeasured ranked blocker:
+`ftrace_lookup_ip` (12,272 overlapping compiled callers in the priority table).
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

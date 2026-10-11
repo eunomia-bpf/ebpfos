@@ -1,0 +1,7 @@
+attempt,failed_host_stage,host_rc,native_rc,compiled_rc,reported,diagnostic,raw
+1,shape-build,1,,,0,shape-build: missing InlineAsm definition,results/proto-printk-sequence-verified-steps-20261011-01
+2,shape-build,1,,,0,shape-build: missing InlineAsm definition after selective loop-cut preparation,results/proto-printk-sequence-verified-steps-20261011-02
+3,reader-link,1,,,0,reader-link: wchar_size module flag mismatch,results/proto-printk-sequence-verified-steps-20261011-03
+4,,0,0,4,0,source observer also instrumented the synthetic record input load; scalar argument rejected,results/proto-printk-sequence-verified-steps-20261011-04
+5,,0,0,0,0,all comparisons pass; source hidden visibility still checks primitive in caller context,results/proto-printk-sequence-verified-steps-20261011-05
+6,,0,0,0,1,primitive visibility corrected; final reported run,results/proto-printk-sequence-verified-steps-20261011-06

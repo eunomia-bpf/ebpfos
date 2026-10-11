@@ -2,6 +2,16 @@
 
 A BPF load may contain many global functions, check some successfully and then reject another. Neither the load return code nor an aggregate success count identifies the named root’s verdict.
 
+The [printk retry prototype](../../experiments/proto/printk-sequence-verified-steps/analysis.md)
+retains an LLVM-cloning recurrence: attempt `-05` loads and executes both
+forms, but the cloned primitive inherits the kernel's hidden visibility and
+has no independent success marker. Its group does verify independently.
+Default visibility on the existing record interface in `-06` makes both
+primitive and group receive named independent checks. All 320 comparisons
+and loaded/JIT sizes match; sixteen-call proof work falls 6,460→756 processed
+instructions. An accepted caller-context check was real admission, but not
+independent primitive verification. No verifier rule or budget changes.
+
 ## What happened
 
 The [numeric-index reader control/CSV](../../experiments/v-verifier/NUMERIC-INDEX-READERS-20261011.md)

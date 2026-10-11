@@ -75,3 +75,14 @@ This adapter repair implements no arbitrary typed pointer storage or lifetime
 rule. Pure record-relative addresses can be reconstructed from a retained
 typed argument; genuine source pointers still need their actual type, bounds
 and lifetime. No compensating cast or verifier analysis change is used.
+
+The [printk retry prototype](../../experiments/proto/printk-sequence-verified-steps/analysis.md)
+adds the same distinction for real local descriptor storage. Its `-04` source
+observer mistakenly instruments the adapter's input-address slot through the
+record pointer, then passes that typed pointer to a scalar helper. Both offered
+loads reject; no BPF entry executes. Excluding record-relative adapter loads
+repairs this refusal. The cut also recomputes constant local-storage addresses
+from the typed record argument, retaining the bounded copy's SSA index.
+The reported 112-byte record includes those local objects and spill slots;
+the actual BTF extent excludes the larger diagnostic reserve. This is fixture
+record access, not a proof for source pointer fields or arbitrary local layouts.
