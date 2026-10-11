@@ -4,6 +4,17 @@ A read-only pointer argument can describe either an address-word read or a compl
 
 ## What happened
 
+V's [October 11 KOperation reader screen/CSV](../../experiments/v-verifier/KOPERATION-READ-BOUNDS-20261011.md)
+repeats the loss of input extent at another ABI boundary. A withdrawn scalar-read
+candidate gives three actual checksum/hash prototypes `arg:untrusted`, with
+unchanged executable bytes. L1 initializes that void argument with size zero;
+`bpf_ebpfos_x86_zeropad_mov64` still requires eight bytes. The same guarded
+generic control passes 8,192 separate-native pairs with the existing bounded
+prototype and rejects before execution with the candidate's size-zero prototype.
+The committed host regression also rejects the candidate. Read-only effects and
+unused tied outputs do not preserve a callee's required input extent. Raw:
+`results/v-koperation-readers-20261011.tar.gz`; no compiler rule or admission gain.
+
 On 2026-10-10 WK preparation lost `copy_irq_alloc_info`, admitted in the earlier `212020Z` batch. Linux copies or clears a complete 72-byte record. Address-word preparation expanded its memcpy before the existing record-transfer analysis ran. Later lowering loaded a pointer from the source's first eight bytes and copied through that value; the verifier rejected a destination byte store through an untrusted BTF record. Both rejected and restored bodies had 30 instructions. Commit `9d4e5e8a739449578d9b2b327e8dd9753792cd11` records the correction; `results/u-copy-regression-20261010.tar.gz` retains the original canonical unit, both preparations, commands and stock KVM logs. [Control](../../tests/record-copy-regression/README.md).
 
 The restored original body passed stock admission and separate native-Linux comparison for 256 non-NULL and 256 NULL inputs, comparing all 72 bytes and native guards. This checks private record representations, not shared-object takeover or arbitrary pointer dereferences. The added NULL diagnostic caller initially produced an unnamed global BTF parameter; that failed load and libbpf fallback were retained, then the caller metadata was corrected. WK's next whole-image run must measure the admission delta. [Control and limits](../../tests/record-copy-regression/README.md).

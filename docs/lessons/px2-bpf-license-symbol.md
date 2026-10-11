@@ -4,6 +4,12 @@ The recorded failure or scope limit shows why a BPF section name can collide wit
 
 ## What happened
 
+The [October 11 KOperation reader control/CSV](../../experiments/v-verifier/KOPERATION-READ-BOUNDS-20261011.md)
+also named a fixture variable `license` in section `license`, stopping LLVM 18
+before KVM. Removing that duplicate fixture declaration lets the existing
+component pass supply the GPL section. The initial log remains under
+`initial-license-collision/` in `results/v-koperation-readers-20261011.tar.gz`.
+
 On 2026-10-10 the prototype/archive lane recorded the following evidence. These are its reported observations; this lessons lane did not rerun the experiment.
 
 LLVM 18 rejected a variable named `license` placed in section `license` as an

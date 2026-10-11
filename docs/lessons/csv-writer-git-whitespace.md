@@ -1,5 +1,11 @@
 # Default CSV line endings failed the Git whitespace check
 
+V's [October 11 KOperation reader report/CSV](../../experiments/v-verifier/KOPERATION-READ-BOUNDS-20261011.md)
+repeated the default CSV terminator error. The staged whitespace check stopped
+the dependent commit. Normalizing the 27 data rows to LF preserves every parsed
+field; `publication/initial-CRLF-check.log` and `LF-repair.json` remain in
+`results/v-koperation-readers-20261011.tar.gz`. No compiler or KVM result changed.
+
 Valid CSV formatting can still conflict with repository publication checks. Opening a Python output stream with `newline=''` does not override the CSV writer's default record terminator.
 
 ## What happened

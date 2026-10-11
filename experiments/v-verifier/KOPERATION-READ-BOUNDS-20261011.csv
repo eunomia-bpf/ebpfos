@@ -1,0 +1,28 @@
+kind,function,case,compiled,prototype_changed,WK_own_body_admitted,native_executed,bpf_executed,paired_cases,differences,result,verifier_message
+WK111520,init_scattered_cpuid_features,,True,,True,,,,,,
+WK111520,regsafe,,True,,True,,,,,,access beyond struct bpf_idmap at off 4812 size 4
+WK111520,regs_exact,,True,,True,,,,,,access beyond struct bpf_idmap at off 4812 size 4
+WK111520,ZSTD_findFrameSizeInfo,,True,,False,,,,,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+WK111520,ZSTD_findFrameCompressedSize,,True,,False,,,,,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+WK111520,__siphash_unaligned,,True,,False,,,,,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+WK111520,__hsiphash_unaligned,,True,,False,,,,,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+WK111520,ip_compute_csum,,True,,False,,,,,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+WK111520,csum_partial,,True,,False,,,,,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+WK111520,inat_get_avx_attribute,,True,,True,,,,,,
+scoped_candidate,__siphash_unaligned,,True,True,,,,,,withdrawn; IR and executable bytes unchanged; no own-body load,
+scoped_candidate,__hsiphash_unaligned,,True,True,,,,,,withdrawn; IR and executable bytes unchanged; no own-body load,
+scoped_candidate,csum_partial,,True,True,,,,,,withdrawn; IR and executable bytes unchanged; no own-body load,
+scoped_candidate,ZSTD_findFrameSizeInfo,,True,False,,,,,,unchanged first-argument ABI,
+scoped_candidate,ZSTD_findFrameCompressedSize,,True,False,,,,,,unchanged first-argument ABI,
+scoped_candidate,ip_compute_csum,,True,False,,,,,,unchanged first-argument ABI,
+host_setup,koperation_read_control,initial-missing-driver,,,,0,0,0,,failed before BPF execution,
+host_setup,koperation_read_control,initial-license-collision,,,,0,0,0,,failed before BPF execution,
+KVM,koperation_read_control,rejected-void-abi,,,,8192,0,0,,failed before BPF execution,"invalid access to memory, mem_size=0 off=0 size=8"
+KVM,koperation_read_control,rejected-nullable-abi,,,,8192,0,0,,failed before BPF execution,Possibly NULL pointer passed to trusted arg0
+KVM,koperation_read_control,retained-bounded-abi,,,,8192,8192,8192,0,PASS,
+KVM,koperation_read_control,rejected-bounded-footprint,,,,1,0,0,,failed before BPF execution,"invalid access to memory, mem_size=0 off=0 size=8"
+host_control,,host-retained-bounds,,,,,,,,"{""bounded_input_bytes"": 8, ""excluded"": 10, ""executable_bytes_unchanged"": true, ""idempotent"": true, ""instructions_unchanged"": true, ""stock_admission_claim"": false, ""void_inputs_not_promoted"": 2}",
+host_control,,host-readers,,,,,,,,"{""excluded"": 10, ""executable_bytes_unchanged"": true, ""idempotent"": true, ""instructions_unchanged"": true, ""readers"": 2, ""stock_admission_claim"": false}",
+host_control,,host-memory,,,,,,,,"{""active_and_inactive_null_calls_refused"": false, ""addresses_and_null_calls_preserved"": true, ""atomic_operations_and_ordering_preserved"": true, ""closed_writer_calls_preserved"": true, ""conditional_stores_preserved"": true, ""executable_bytes_unchanged"": true, ""idempotent"": true, ""mismatched_and_offset_callees_excluded"": true, ""module_order_independent"": true, ""no_IR_nonnull_inference"": true, ""null_sensitive_outputs_excluded"": true, ""readonly_primitive_inputs"": 6, ""required_ABI_survives_one_body_extraction"": false, ""source_pointees_and_widths_retained"": true, ""stock_admission_claim"": false, ""writable_scalar_outputs"": 15, ""writes_escapes_and_tags_excluded"": true}",
+host_mutation,,host-counterfactual,,,,,,,,expected rejection: candidate emits 3 read-only void contracts,
+acceptance,,withdrawn scalar KOperation read ABI,,,,,,,,0 functions newly admitted; no compiler rule pushed,
