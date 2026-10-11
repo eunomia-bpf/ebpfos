@@ -1,5 +1,24 @@
 # Assembly batch
 
+[Narrow-XCHG binding CSV](narrow-xchg-binding-20261011.csv) cites
+`results/p-narrow-xchg-20261011/` (compressed as
+`results/p-narrow-xchg-20261011.tar.gz`). LLVM 18.1.3 host controls only;
+two original WK `052645` inputs queried without changing their IR.
+
+| Rule | Functions newly admitted | Differential test |
+|---|---:|---|
+| MC XCHG8/16rm binds tied register results and identical typed memory operands to exact-width operation descriptors | **0; pending U.** Both spin-lock slowpaths identify missing `locked_xchg16`; the current image supplies neither width | KVM unrun until real descriptors exist. Nineteen host methods pass; three BTF controls accept exact unsigned ABIs and reject incorrect pointer/value types; four existing wide exchanges emit identical BPF bytes |
+
+U handoff: `locked_xchg8: u32(u8*,u32)` and
+`locked_xchg16: u32(u16*,u32)`, payload equal to the descriptor ID. Each
+must exchange exactly its source bytes atomically, return the zero-extended
+old value and preserve flags/DF. P emits one call with the exact write
+footprint and truncates its result; no descriptor retains the original asm.
+Placeholder IDs were used only for host binding controls, never loaded.
+The raw retains an initial stale wide-control assertion and its correction.
+The previous all-120 handoff remains the file-body result; this change is
+inline constraint binding. Whole-image acceptance remains WK's next run.
+
 Latest completed WK `045218`: **15,578/20,965 compiled; 2,548 own-body admitted;
 2,398 closure-complete** ([analysis and key CSV](../../docs/history/wk-runs/wk-20261011T045218Z.md)).
 Its loop-plugin replay gains three admissions and loses none; it supplies no
@@ -15,7 +34,7 @@ rows from that run. No new compiler/KVM call or P-rule gain is claimed.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---:|---|
-| Exact-width, implicitly locked XCHG16rm: atomic-effect contract needed (U); MC width binding follows (P) | Unmeasured. `queued_spin_lock_slowpath` and `resilient_queued_spin_lock_slowpath` now reach this first failure after CPU-storage lowering | Unrun; current subword contracts implement AND/OR, not exchange |
+| Exact-width, implicitly locked XCHG16rm: atomic-effect contract needed (U); MC width binding implemented above (P) | Unmeasured. `queued_spin_lock_slowpath` and `resilient_queued_spin_lock_slowpath` now reach this first failure after CPU-storage lowering | Unrun; current subword contracts implement AND/OR, not exchange |
 
 Exchange must return the old halfword, preserve flags and update exactly two
 bytes atomically. The existing 32-bit exchange cannot supply that footprint.

@@ -1,0 +1,17 @@
+rule,scope,verdict,newly_admitted,evidence
+XCHG16 MC constraint binding,queued_spin_lock_slowpath,KOperation binding missing: locked_xchg16,0,results/p-narrow-xchg-20261011/5067-candidate.json
+XCHG16 MC constraint binding,resilient_queued_spin_lock_slowpath,KOperation binding missing: locked_xchg16,0,results/p-narrow-xchg-20261011/9829-candidate.json
+narrow_xchg_host_controls,baseline,expected baseline refusal,0,results/p-narrow-xchg-20261011/baseline-controls.log
+narrow_xchg_host_controls,candidate,pass,0,results/p-narrow-xchg-20261011/candidate-controls.log
+test_asm_mc_refusal.py,candidate,pass,0,results/p-narrow-xchg-20261011/test_asm_mc_refusal.py.log
+test_asm_narrow_atomic_words.py,candidate,pass,0,results/p-narrow-xchg-20261011/test_asm_narrow_atomic_words.py.log
+Exact unsigned BTF ABI,correct/locked_xchg8,bound,0,results/p-narrow-xchg-20261011/correct-bindings.ll
+Exact unsigned BTF ABI,correct/locked_xchg16,bound,0,results/p-narrow-xchg-20261011/correct-bindings.ll
+Exact unsigned BTF ABI,wrong_pointer/locked_xchg8,refused,0,results/p-narrow-xchg-20261011/wrong_pointer-bindings.ll
+Exact unsigned BTF ABI,wrong_pointer/locked_xchg16,bound,0,results/p-narrow-xchg-20261011/wrong_pointer-bindings.ll
+Exact unsigned BTF ABI,signed_value/locked_xchg8,bound,0,results/p-narrow-xchg-20261011/signed_value-bindings.ll
+Exact unsigned BTF ABI,signed_value/locked_xchg16,refused,0,results/p-narrow-xchg-20261011/signed_value-bindings.ll
+Existing XCHG32/64 and pointer forms,four controls,identical BPF object bytes,0,results/p-narrow-xchg-20261011/wide-regression.json
+Image descriptor discovery,e87ba7d05,111 descriptors; locked_xchg8/16 absent,0,results/p-narrow-xchg-20261011/image-bindings.log
+Initial wide control,host assertion,failed on volatile spelling and required empty barriers; corrected,0,results/p-narrow-xchg-20261011/wide-regression-initial-failure.json
+Narrow exchange differential,KVM,unrun: real instruction descriptors unavailable,0,results/p-narrow-xchg-20261011/binding-discovery.json

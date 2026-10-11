@@ -1275,7 +1275,7 @@ static bool liftXchg(CallBase *call, InlineAsm *assembly,
     return false;
   unsigned bits = type->isPointerTy() ? 64 :
       type->isIntegerTy() ? type->getIntegerBitWidth() : 0;
-  if (bits != 32 && bits != 64) return false;
+  if (bits != 8 && bits != 16 && bits != 32 && bits != 64) return false;
   std::vector<BoundOperand> operands;
   Value *memory = nullptr, *duplicate = nullptr, *replacement = nullptr;
   unsigned argument = 0, outputs = 0;
@@ -1300,7 +1300,7 @@ static bool liftXchg(CallBase *call, InlineAsm *assembly,
     if (constraint.Type == InlineAsm::isOutput) {
       if (outputs == 0 && !constraint.isIndirect && code == "r") {
         bound.reg = "R12";
-        bound.text = bits == 32 ? "%r12d" : "%r12";
+        bound.text = registerText(12, bits);
       } else if (outputs == 1 && constraint.isIndirect && code == "m" &&
                  argument < call->arg_size()) {
         memoryArgument = argument;
@@ -1316,7 +1316,7 @@ static bool liftXchg(CallBase *call, InlineAsm *assembly,
       if (!constraint.isIndirect && code == "0" && !replacement) {
         replacement = value;
         bound.reg = "R12";
-        bound.text = bits == 32 ? "%r12d" : "%r12";
+        bound.text = registerText(12, bits);
       } else if (constraint.isIndirect && code == "m" && !duplicate) {
         duplicateArgument = argument - 1;
         duplicate = value;
@@ -1356,7 +1356,7 @@ static bool liftXchg(CallBase *call, InlineAsm *assembly,
       !instruction.getOperand(0).isReg() ||
       !instruction.getOperand(1).isReg() ||
       StringRef(registerInfo->getName(instruction.getOperand(0).getReg())) !=
-          (bits == 32 ? "R12D" : "R12") ||
+          (bits == 8 ? "R12B" : bits == 16 ? "R12W" : bits == 32 ? "R12D" : "R12") ||
       instruction.getOperand(0).getReg() !=
           instruction.getOperand(1).getReg() ||
       !instruction.getOperand(2).isReg() ||
@@ -1374,18 +1374,23 @@ static bool liftXchg(CallBase *call, InlineAsm *assembly,
   // Memory XCHG is implicitly locked, with or without a LOCK prefix.
   // Its native unaligned form cannot acquire an invented IR alignment.
   if (memory->getType()->getPointerAddressSpace()) return false;
-  bool nativeLocked =
+  // BPF atomic exchanges have word/doubleword widths only. A subword
+  // exchange needs its own exact-width instruction contract even when
+  // aligned: widening it would also exchange neighboring source bytes.
+  bool narrow = bits < 32;
+  bool nativeLocked = narrow ||
       sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8;
   // Scalar descriptors cannot return the authority of a pointer-valued slot.
   if (nativeLocked && type->isPointerTy()) {
     if (requirement) *requirement = "pointer exchange requires source alignment and typed pointer storage";
     return false;
   }
+  std::string descriptorName = narrow ? "locked_xchg" + std::to_string(bits) :
+      "atomic" + std::to_string(bits);
   unsigned descriptor = nativeLocked ?
-      koperation_data::descriptorId(*call->getModule(),
-          bits == 32 ? "atomic32" : "atomic64") : 0;
+      koperation_data::descriptorId(*call->getModule(), descriptorName) : 0;
   if (nativeLocked && !descriptor) {
-    if (requirement) *requirement = "KOperation binding missing: atomic" + std::to_string(bits);
+    if (requirement) *requirement = "KOperation binding missing: " + descriptorName;
     return false;
   }
   if (requirement) return false;
@@ -1397,7 +1402,14 @@ static bool liftXchg(CallBase *call, InlineAsm *assembly,
                                 "", "~{memory}", true);
   if (memoryClobber) builder.CreateCall(barrier);
   Value *old;
-  if (nativeLocked) {
+  if (narrow) {
+    // U supplies u32(u8*/u16*,u32): one implicitly locked XCHG, old value
+    // zero-extended, no flag or DF change. No contract means no emission.
+    Value *word = koperation_data::emitKoperation(builder, descriptor,
+        descriptor, {memory, builder.CreateZExt(replacement, builder.getInt32Ty())},
+        32, true, bits / 8, true);
+    old = builder.CreateTrunc(word, type);
+  } else if (nativeLocked) {
     old = koperation_data::emitAtomicExchange(builder, descriptor,
                                              memory, replacement);
   } else {

@@ -36,6 +36,19 @@ catalog methods then pass. Initial and corrected host logs are retained in
 keep this diagnostic repair separate from stock admission and differential
 execution. Updating the count to forty-six would repeat the same trap.
 
+## IR assertion recurrence, 2026-10-11
+
+The narrow-XCHG host screen on 2026-10-11 repeated the incidental-output
+trap: its first wide regression assertion expected `atomicrmw xchg` and
+no inline assembly. The existing compiler correctly emitted four
+`atomicrmw volatile xchg` operations and eight empty memory barriers.
+The corrected check retains volatile exchanges and their barriers and
+compares complete BPF object bytes between the frozen arms; they match.
+[Analysis/CSV](../../experiments/p-asm-files/BATCH.md) cites
+`results/p-narrow-xchg-20261011.tar.gz`, including
+`wide-regression-initial-failure.json` and the final comparison. This is
+a host test correction, with no KVM or admission credit.
+
 ## Related lessons
 
 [Unlocked carry contract](unlocked-bit-carry-contract.md), [unnecessary admission gates](unnecessary-admission-gates.md), [unwired regression tests](unwired-regression-tests.md), [frozen compiler header layout](frozen-compiler-header-layout.md).
