@@ -4,6 +4,15 @@ Counts from different images, compiler recipes, root sets or workload windows ca
 
 ## What happened
 
+SC's [October 11 priority refresh and CSV](../../experiments/sc-static-calls/PRIORITY.md)
+find a stale-count assertion in the saved-graph reporter: it required WK
+`145603` reach counts to equal an older graph's counts and refused to rank it.
+Reuse frozen root membership, then recompute with M2's reachability tool.
+Four forward and eight reverse-group checks agree; these source counts are
+separate from WK's 20,965-original admission population. The failed reporter,
+corrected receipts and scoped trace-buffer query remain in
+`results/sc-call-priority-145603-20261011.tar.gz`; no new KVM or admission gain.
+
 V's [type-cluster screen/CSV](../../experiments/v-verifier/TYPE-CLUSTER-SCREEN-20261011.md)
 initially expected all 42 prepared argument-ABI failures to have canonical
 source bodies. The assertion stops before publication: 41 names resolve;

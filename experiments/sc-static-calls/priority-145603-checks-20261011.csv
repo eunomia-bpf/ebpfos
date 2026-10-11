@@ -1,0 +1,13 @@
+check,subject,value,scope
+independent_reverse_traversal_agrees,__SCK__apic_call_read,1586/14909,CORE/image source roots
+independent_reverse_traversal_agrees,__SCK__apic_call_write,1586/14908,CORE/image source roots
+independent_reverse_traversal_agrees,struct bpf_prog.bpf_func,1586/14894,CORE/image source roots
+independent_reverse_traversal_agrees,struct clocksource.read,1592/14927,CORE/image source roots
+independent_reverse_traversal_agrees,struct fwnode_operations.get_parent,1591/14914,CORE/image source roots
+independent_reverse_traversal_agrees,struct fwnode_operations.property_read_int_array,1586/14905,CORE/image source roots
+independent_reverse_traversal_agrees,struct fwnode_operations.put,1591/14907,CORE/image source roots
+independent_reverse_traversal_agrees,struct pmu.pmu_enable,1590/14902,CORE/image source roots
+independent_forward_traversal,M2 four roots,4,saved graph
+LLVM verified; unproved stores retained,trace_event_buffer_lock_reserve,15,one materialized canonical source body
+source type,ring_buffer_event,4,BTF prefix bytes; flexible tail has no capacity
+functions newly admitted,reporting repair and withheld span exclusion,0,no compiler rule or KVM

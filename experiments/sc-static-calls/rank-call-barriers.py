@@ -34,10 +34,11 @@ def main():
     functions = list(csv.DictReader(io.StringIO(data['functions.tsv.gz'].decode()), delimiter='\t'))
     graph = {r['function']: {'callees': list(filter(None, r['callees'].split(',')))} for r in functions}
     masks, _ = reachability(graph, roots)
-    # Catch a stale ranking/core join before publishing new priorities.
+    # The saved ranking supplies the frozen image population, not expected
+    # counts for a later WK graph. Recompute those counts with M2's tool;
+    # its independent traversal below checks the graph actually being ranked.
     assert len(graph) == len(functions)
     assert core <= set(roots)
-    assert all(masks[r['function']].bit_count() == int(r['image_closures']) for r in saved_ranking)
     core_mask = sum(1 << i for i, name in enumerate(roots) if name in core)
     owners = defaultdict(set)
     sites = defaultdict(int)
@@ -84,6 +85,7 @@ def main():
     assert all(sum(bool(mask & bit) for bit in bits) == counts[name] for name, mask in masks.items())
     args.raw.mkdir(parents=True, exist_ok=True)
     summary = dict(wk_run=str(args.wk_run), m2_ranking=str(args.m2_ranking), core_csv=str(args.core_csv),
+                   source_graph='functions.tsv.gz', graph_records=len(graph),
                    image_roots=len(roots), core_roots=len(core), open_groups=len(rows),
                    unresolved_sites=len(fields['unresolved_calls']),
                    incomplete_static_bindings=sum(not r['complete'] for r in bindings['bindings']),
