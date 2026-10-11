@@ -46,6 +46,14 @@ triplets, 103 named checks and the 34-root selected closure bound match
 readback. This supplies the prepared-source counterpart to the scoped ABI
 repair, without turning multiple compiler/image changes into isolated rule
 credit or aggregating differing sysfs protocols into a whole-image verdict.
+The [next disjoint tail/CSV](../history/wk-runs/wk-early-losses-20261011T0730.md)
+measures 37 further real prepared originals: 35 named admissions and
+27 selected closed roots. Every raw triplet, 58 named records and
+complete loaded-object/protocol key passes independent readback. Prior
+first-stop causes and current failures remain in the CSV; recovery cannot
+be inferred from object readiness or a previously removed loader barrier.
+This continues early regression feedback without substituting its selected
+clock or incomplete source-member coverage for whole-image completion.
 
 ## What happened
 
