@@ -77,6 +77,16 @@ lookups match original canonical IR in a separate stock guest. The installed
 Linux exception table and faults are not exercised. Raw:
 `results/u-halving-search-20261011/`; whole-image WK admission remains pending.
 
+[The core follow-up and CSV](../../experiments/u-imports/halving-core-followup-20261011.md)
+adds `btf_record_find`'s independent KVM admission using the unchanged rule.
+Signed midpoint searches require a different proof: canonical LLVM retains
+wrapping `sub`/`add`, not `nsw`. The retained 32-step host arithmetic diagnostic
+starts at `(0,INT_MAX)` and reaches a fixed midpoint of `-2147483647` while
+the source continuation remains true. Do not infer geometric progress from
+the word “binary search” or from signed division alone; require a proved
+non-overflowing span. No rule relaxation or native execution follows from
+this diagnostic. Raw: `results/u-halving-core-followup-20261011/`.
+
 ## Related lessons
 
 [loop scalar range](loop-scalar-range.md), [native fallback](native-fallback.md), [copy in staging](copy-in-staging.md).

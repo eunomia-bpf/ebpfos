@@ -1,0 +1,123 @@
+kind,function,arm,verdict,rc,processed,instructions,detail,sha256,path
+KVM,btf_record_find,base,reject,-28,51657,83,The sequence of 8193 jumps is too complex.; log capacity also returns ENOSPC,,results/u-halving-core-followup-20261011/base.verifier.gz
+KVM,btf_record_find,rule,admit,0,12665,92,independent source global safe; complete load succeeds,,results/u-halving-core-followup-20261011/rule.verifier.gz
+tool,abi.so,base,,,,,,ff435456492acd94fc4e2e1cb05fdbb7d78d717762b1b405ab7fe7528dca51c8,.build/u-cpu-core-reads/products/abi.so
+tool,arg-packets.so,base,,,,,,9c58a2a4f8f3eda01e95c2f535e2e429bff733f9bb9042ebed2f2e87cc485dff,.build/u-cpu-core-reads/products/arg-packets.so
+tool,asm-files.so,base,,,,,,c47bb8c97d8ab66b28bd54b274de858ee8a95577fa90bf2a63b93f0d1b6cfc1b,.build/u-cpu-core-reads/products/asm-files.so
+tool,assembly.so,base,,,,,,b7672b29632df87f6ebd16cd75c49c1819788deb75a8f53d85d29e8acce74909,.build/u-cpu-core-reads/products/assembly.so
+tool,bindings.so,base,,,,,,633cb739c901267fb05d1845a5b49ac9ce168150b062cfdc02583a9274a69a97,.build/u-cpu-core-reads/products/bindings.so
+tool,bounds.so,base,,,,,,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6,.build/u-cpu-core-reads/products/bounds.so
+tool,clamp.so,base,,,,,,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49,.build/u-cpu-core-reads/products/clamp.so
+tool,cttz.so,base,,,,,,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650,.build/u-cpu-core-reads/products/cttz.so
+tool,driver,base,,,,,,86614b5b57c77396749ddfb734a1c4f75fd7761ae82980bc81930eca1e71ff3a,.build/u-cpu-core-reads/products/driver
+tool,fences.so,base,,,,,,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e,.build/u-cpu-core-reads/products/fences.so
+tool,field-tool,base,,,,,,b2c64f115eba9270a7c2aa5336e8dfba69729cb9bc93da8ec773f2709528a91e,.build/u-cpu-core-reads/products/field-tool
+tool,field_authority.o,base,,,,,,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff,.build/u-cpu-core-reads/products/field_authority.o
+tool,field_authority_load.o,base,,,,,,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30,.build/u-cpu-core-reads/products/field_authority_load.o
+tool,identities.so,base,,,,,,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3,.build/u-cpu-core-reads/products/identities.so
+tool,induction.so,base,,,,,,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f,.build/u-cpu-core-reads/products/induction.so
+tool,kop-bindings.so,base,,,,,,d52fac39f75c465180e92346b320c3f22b5681bc546f986279db52262bd0025e,.build/u-cpu-core-reads/products/kop-bindings.so
+tool,linker,base,,,,,,b53a446b413f7338b12ee94c71ffc9f2df7b2259ce0fb11ee1af2d2c3e1e55a8,.build/u-cpu-core-reads/products/linker
+tool,loader,base,,,,,,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea,.build/u-cpu-core-reads/products/loader
+tool,loop-counts.so,base,,,,,,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a,.build/u-cpu-core-reads/products/loop-counts.so
+tool,memory.so,base,,,,,,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78,.build/u-cpu-core-reads/products/memory.so
+tool,offsets.so,base,,,,,,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c,.build/u-cpu-core-reads/products/offsets.so
+tool,result-codec,base,,,,,,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55,.build/u-cpu-core-reads/products/result-codec
+tool,returns.so,base,,,,,,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b,.build/u-cpu-core-reads/products/returns.so
+tool,rounded.so,base,,,,,,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47,.build/u-cpu-core-reads/products/rounded.so
+tool,roundtrips.so,base,,,,,,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c,.build/u-cpu-core-reads/products/roundtrips.so
+tool,scalar-switches.so,base,,,,,,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a,.build/u-cpu-core-reads/products/scalar-switches.so
+tool,scaled.so,base,,,,,,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39,.build/u-cpu-core-reads/products/scaled.so
+tool,sections.so,base,,,,,,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f,.build/u-cpu-core-reads/products/sections.so
+tool,subprograms.so,base,,,,,,569abdc6d16e65c85db36e6031f57348ec85c23ae0933aafdfe50f3566ddc905,.build/u-cpu-core-reads/products/subprograms.so
+tool,tables.so,base,,,,,,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e,.build/u-cpu-core-reads/products/tables.so
+tool,types.so,base,,,,,,6962756de156a7b28439e096635b5ea5eb924e9e4bde5c9fb74e4b66b38c278e,.build/u-cpu-core-reads/products/types.so
+tool,units,base,,,,,,8c56a968d214d377a9eb6cf4d9e8bde0544b0941d03fa6447ff9ecd2de368afc,.build/u-cpu-core-reads/products/units
+tool,wide-integers.so,base,,,,,,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784,.build/u-cpu-core-reads/products/wide-integers.so
+tool,abi.so,rule,,,,,,ff435456492acd94fc4e2e1cb05fdbb7d78d717762b1b405ab7fe7528dca51c8,.build/u-loop-work/products/abi.so
+tool,arg-packets.so,rule,,,,,,9c58a2a4f8f3eda01e95c2f535e2e429bff733f9bb9042ebed2f2e87cc485dff,.build/u-loop-work/products/arg-packets.so
+tool,asm-files.so,rule,,,,,,c47bb8c97d8ab66b28bd54b274de858ee8a95577fa90bf2a63b93f0d1b6cfc1b,.build/u-loop-work/products/asm-files.so
+tool,assembly.so,rule,,,,,,b7672b29632df87f6ebd16cd75c49c1819788deb75a8f53d85d29e8acce74909,.build/u-loop-work/products/assembly.so
+tool,bindings.so,rule,,,,,,633cb739c901267fb05d1845a5b49ac9ce168150b062cfdc02583a9274a69a97,.build/u-loop-work/products/bindings.so
+tool,bounds.so,rule,,,,,,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6,.build/u-loop-work/products/bounds.so
+tool,clamp.so,rule,,,,,,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49,.build/u-loop-work/products/clamp.so
+tool,cttz.so,rule,,,,,,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650,.build/u-loop-work/products/cttz.so
+tool,driver,rule,,,,,,86614b5b57c77396749ddfb734a1c4f75fd7761ae82980bc81930eca1e71ff3a,.build/u-loop-work/products/driver
+tool,fences.so,rule,,,,,,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e,.build/u-loop-work/products/fences.so
+tool,field-tool,rule,,,,,,b2c64f115eba9270a7c2aa5336e8dfba69729cb9bc93da8ec773f2709528a91e,.build/u-loop-work/products/field-tool
+tool,field_authority.o,rule,,,,,,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff,.build/u-loop-work/products/field_authority.o
+tool,field_authority_load.o,rule,,,,,,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30,.build/u-loop-work/products/field_authority_load.o
+tool,identities.so,rule,,,,,,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3,.build/u-loop-work/products/identities.so
+tool,induction.so,rule,,,,,,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f,.build/u-loop-work/products/induction.so
+tool,kop-bindings.so,rule,,,,,,d52fac39f75c465180e92346b320c3f22b5681bc546f986279db52262bd0025e,.build/u-loop-work/products/kop-bindings.so
+tool,linker,rule,,,,,,b53a446b413f7338b12ee94c71ffc9f2df7b2259ce0fb11ee1af2d2c3e1e55a8,.build/u-loop-work/products/linker
+tool,loader,rule,,,,,,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea,.build/u-loop-work/products/loader
+tool,loop-counts.so,rule,,,,,,6417f2dbc1cab1f0c31ca9a60e278daee3887a116f1d2281ea8a532f7adcae82,.build/u-loop-work/products/loop-counts.so
+tool,memory.so,rule,,,,,,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78,.build/u-loop-work/products/memory.so
+tool,offsets.so,rule,,,,,,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c,.build/u-loop-work/products/offsets.so
+tool,result-codec,rule,,,,,,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55,.build/u-loop-work/products/result-codec
+tool,returns.so,rule,,,,,,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b,.build/u-loop-work/products/returns.so
+tool,rounded.so,rule,,,,,,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47,.build/u-loop-work/products/rounded.so
+tool,roundtrips.so,rule,,,,,,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c,.build/u-loop-work/products/roundtrips.so
+tool,scalar-switches.so,rule,,,,,,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a,.build/u-loop-work/products/scalar-switches.so
+tool,scaled.so,rule,,,,,,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39,.build/u-loop-work/products/scaled.so
+tool,sections.so,rule,,,,,,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f,.build/u-loop-work/products/sections.so
+tool,subprograms.so,rule,,,,,,569abdc6d16e65c85db36e6031f57348ec85c23ae0933aafdfe50f3566ddc905,.build/u-loop-work/products/subprograms.so
+tool,tables.so,rule,,,,,,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e,.build/u-loop-work/products/tables.so
+tool,types.so,rule,,,,,,6962756de156a7b28439e096635b5ea5eb924e9e4bde5c9fb74e4b66b38c278e,.build/u-loop-work/products/types.so
+tool,units,rule,,,,,,8c56a968d214d377a9eb6cf4d9e8bde0544b0941d03fa6447ff9ecd2de368afc,.build/u-loop-work/products/units
+tool,wide-integers.so,rule,,,,,,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784,.build/u-loop-work/products/wide-integers.so
+image,L1 3fde97bea,,,,,,,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1,.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+source,__mod_zone_page_state,,,,,,,3dadfa74e4cf3faf04b4b17584eb5d354f6049adfbb505df38a49eed1b6acd2a,results/u-halving-core-followup-20261011/u-gs-store-range-11528.bc.gz
+source,console_srcu_read_unlock,,,,,,,d0bd97f067e8ad885540f033bfa1b3d78f821ed5180c4bf5e2b022e3c476858d,results/u-halving-core-followup-20261011/u-gs-store-range-5188.bc.gz
+source,__srcu_read_unlock,,,,,,,04df2dca473a6969bab8a24692d2314f0347979a10299b00610a3451d6485c61,results/u-halving-core-followup-20261011/u-gs-store-range-5784.bc.gz
+source,ftrace_filter_pid_sched_switch_probe,,,,,,,e0958b41e96bd3517be61164435e2134c74050d1606d5c226e618fc771d0a49e,results/u-halving-core-followup-20261011/u-gs-store-range-6986.bc.gz
+source,ignore_task_cpu,,,,,,,6115fbed65d75ebc5001fb3d820a033ba73b2cdbb209109885c9cb0ad1c794c5,results/u-halving-core-followup-20261011/u-gs-store-range-7000.bc.gz
+source,find_equiv_id,,,,,,,81717fdf911d4119347634e1c6495e345a73d7c27445760624b0557a573011c5,results/u-halving-core-followup-20261011/u-search-next-1772.bc.gz
+source,bpf_find_linfo,,,,,,,22fbd484bd9a9bd8e20018b07b78d7c59f9adfb65b99d1036ca9444ac1eb9d80,results/u-halving-core-followup-20261011/u-search-next-8399.bc.gz
+source,btf_record_find,,,,,,,014472d004c57189b3477dfdf60d1739d2360ca4199b4a4d8191ad3465645d24,results/u-halving-core-followup-20261011/u-search-next-8550.bc.gz
+source,bpf_find_containing_subprog,,,,,,,f73ef1fd4e36e71937bbf674d542d69901a33811c5779533e874bef50464a00d,results/u-halving-core-followup-20261011/u-search-next-8597.bc.gz
+source,bpf_find_subprog,,,,,,,bda8eba86158b6732dbfefb3b21ae85ffe75661b5801febf5091c3598ebaad27,results/u-halving-core-followup-20261011/u-search-next-8598.bc.gz
+host arithmetic diagnostic,signed 32-bit midpoint,0,,,,,"{""left"": ""0"", ""midpoint"": ""-1073741824"", ""right"": ""2147483647"", ""step"": ""0"", ""wrapped_span_plus_one"": ""-2147483648""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,1,,,,,"{""left"": ""-1073741824"", ""midpoint"": ""-1610612736"", ""right"": ""2147483647"", ""step"": ""1"", ""wrapped_span_plus_one"": ""-1073741824""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,2,,,,,"{""left"": ""-1610612736"", ""midpoint"": ""-1879048192"", ""right"": ""2147483647"", ""step"": ""2"", ""wrapped_span_plus_one"": ""-536870912""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,3,,,,,"{""left"": ""-1879048192"", ""midpoint"": ""-2013265920"", ""right"": ""2147483647"", ""step"": ""3"", ""wrapped_span_plus_one"": ""-268435456""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,4,,,,,"{""left"": ""-2013265920"", ""midpoint"": ""-2080374784"", ""right"": ""2147483647"", ""step"": ""4"", ""wrapped_span_plus_one"": ""-134217728""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,5,,,,,"{""left"": ""-2080374784"", ""midpoint"": ""-2113929216"", ""right"": ""2147483647"", ""step"": ""5"", ""wrapped_span_plus_one"": ""-67108864""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,6,,,,,"{""left"": ""-2113929216"", ""midpoint"": ""-2130706432"", ""right"": ""2147483647"", ""step"": ""6"", ""wrapped_span_plus_one"": ""-33554432""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,7,,,,,"{""left"": ""-2130706432"", ""midpoint"": ""-2139095040"", ""right"": ""2147483647"", ""step"": ""7"", ""wrapped_span_plus_one"": ""-16777216""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,8,,,,,"{""left"": ""-2139095040"", ""midpoint"": ""-2143289344"", ""right"": ""2147483647"", ""step"": ""8"", ""wrapped_span_plus_one"": ""-8388608""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,9,,,,,"{""left"": ""-2143289344"", ""midpoint"": ""-2145386496"", ""right"": ""2147483647"", ""step"": ""9"", ""wrapped_span_plus_one"": ""-4194304""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,10,,,,,"{""left"": ""-2145386496"", ""midpoint"": ""-2146435072"", ""right"": ""2147483647"", ""step"": ""10"", ""wrapped_span_plus_one"": ""-2097152""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,11,,,,,"{""left"": ""-2146435072"", ""midpoint"": ""-2146959360"", ""right"": ""2147483647"", ""step"": ""11"", ""wrapped_span_plus_one"": ""-1048576""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,12,,,,,"{""left"": ""-2146959360"", ""midpoint"": ""-2147221504"", ""right"": ""2147483647"", ""step"": ""12"", ""wrapped_span_plus_one"": ""-524288""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,13,,,,,"{""left"": ""-2147221504"", ""midpoint"": ""-2147352576"", ""right"": ""2147483647"", ""step"": ""13"", ""wrapped_span_plus_one"": ""-262144""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,14,,,,,"{""left"": ""-2147352576"", ""midpoint"": ""-2147418112"", ""right"": ""2147483647"", ""step"": ""14"", ""wrapped_span_plus_one"": ""-131072""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,15,,,,,"{""left"": ""-2147418112"", ""midpoint"": ""-2147450880"", ""right"": ""2147483647"", ""step"": ""15"", ""wrapped_span_plus_one"": ""-65536""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,16,,,,,"{""left"": ""-2147450880"", ""midpoint"": ""-2147467264"", ""right"": ""2147483647"", ""step"": ""16"", ""wrapped_span_plus_one"": ""-32768""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,17,,,,,"{""left"": ""-2147467264"", ""midpoint"": ""-2147475456"", ""right"": ""2147483647"", ""step"": ""17"", ""wrapped_span_plus_one"": ""-16384""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,18,,,,,"{""left"": ""-2147475456"", ""midpoint"": ""-2147479552"", ""right"": ""2147483647"", ""step"": ""18"", ""wrapped_span_plus_one"": ""-8192""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,19,,,,,"{""left"": ""-2147479552"", ""midpoint"": ""-2147481600"", ""right"": ""2147483647"", ""step"": ""19"", ""wrapped_span_plus_one"": ""-4096""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,20,,,,,"{""left"": ""-2147481600"", ""midpoint"": ""-2147482624"", ""right"": ""2147483647"", ""step"": ""20"", ""wrapped_span_plus_one"": ""-2048""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,21,,,,,"{""left"": ""-2147482624"", ""midpoint"": ""-2147483136"", ""right"": ""2147483647"", ""step"": ""21"", ""wrapped_span_plus_one"": ""-1024""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,22,,,,,"{""left"": ""-2147483136"", ""midpoint"": ""-2147483392"", ""right"": ""2147483647"", ""step"": ""22"", ""wrapped_span_plus_one"": ""-512""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,23,,,,,"{""left"": ""-2147483392"", ""midpoint"": ""-2147483520"", ""right"": ""2147483647"", ""step"": ""23"", ""wrapped_span_plus_one"": ""-256""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,24,,,,,"{""left"": ""-2147483520"", ""midpoint"": ""-2147483584"", ""right"": ""2147483647"", ""step"": ""24"", ""wrapped_span_plus_one"": ""-128""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,25,,,,,"{""left"": ""-2147483584"", ""midpoint"": ""-2147483616"", ""right"": ""2147483647"", ""step"": ""25"", ""wrapped_span_plus_one"": ""-64""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,26,,,,,"{""left"": ""-2147483616"", ""midpoint"": ""-2147483632"", ""right"": ""2147483647"", ""step"": ""26"", ""wrapped_span_plus_one"": ""-32""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,27,,,,,"{""left"": ""-2147483632"", ""midpoint"": ""-2147483640"", ""right"": ""2147483647"", ""step"": ""27"", ""wrapped_span_plus_one"": ""-16""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,28,,,,,"{""left"": ""-2147483640"", ""midpoint"": ""-2147483644"", ""right"": ""2147483647"", ""step"": ""28"", ""wrapped_span_plus_one"": ""-8""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,29,,,,,"{""left"": ""-2147483644"", ""midpoint"": ""-2147483646"", ""right"": ""2147483647"", ""step"": ""29"", ""wrapped_span_plus_one"": ""-4""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,30,,,,,"{""left"": ""-2147483646"", ""midpoint"": ""-2147483647"", ""right"": ""2147483647"", ""step"": ""30"", ""wrapped_span_plus_one"": ""-2""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+host arithmetic diagnostic,signed 32-bit midpoint,31,,,,,"{""left"": ""-2147483647"", ""midpoint"": ""-2147483647"", ""right"": ""2147483647"", ""step"": ""31"", ""wrapped_span_plus_one"": ""-1""}",,results/u-halving-core-followup-20261011/signed-midpoint-diagnostic.csv.gz
+source inspection,init_cea_offsets,,no relaxation,,,,CPU index <8 is not a valid remote object producer; source has no NULL check,,
+source inspection,nr_processes,,no relaxation,,,,CPU index <8 is not a valid remote object producer; source has no NULL check,,
+source inspection,__srcu_read_unlock,,no relaxation,,,,unrestricted signed cookie indexes loaded per-CPU pointer,,
+source inspection,console_srcu_read_unlock,,no relaxation,,,,unrestricted signed cookie indexes loaded per-CPU pointer,,
+source inspection,ftrace_filter_pid_sched_switch_probe,,no relaxation,,,,loaded per-CPU write destination has no source NULL check,,
+source inspection,ignore_task_cpu,,no relaxation,,,,loaded per-CPU write destination has no source NULL check,,
+source inspection,__mod_zone_page_state,,no relaxation,,,,unrestricted signed field index; loaded per-CPU pointer has no source NULL check,,
+source inspection,bpf_find_containing_subprog,,no relaxation,,,,signed midpoint addition/division can fail to progress after wrap,,
+source inspection,bpf_find_linfo,,no relaxation,,,,signed midpoint addition/division can fail to progress after wrap,,
+source inspection,bpf_find_subprog,,no relaxation,,,,calls bpf_find_containing_subprog; no new geometric match,,
+source inspection,find_equiv_id,,no relaxation,,,,linear count loop; no geometric match,,
