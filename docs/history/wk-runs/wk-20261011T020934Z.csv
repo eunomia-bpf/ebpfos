@@ -1,5 +1,5 @@
 scope,metric,value,unit,raw_source
-partial compilation,attempted,4600,functions,progress.json.gz
-partial compilation,compiled,3200,functions,progress.json.gz
+partial compilation,attempted,11600,functions,progress.json.gz
+partial compilation,compiled,8217,functions,progress.json.gz
 partial compilation,inventory,21360,functions,progress.json.gz
 incomplete run,stock_admission_complete,False,boolean,no summary.json.gz
