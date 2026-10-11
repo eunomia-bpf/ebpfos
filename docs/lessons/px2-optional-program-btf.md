@@ -51,6 +51,15 @@ Preserving both the failed-BTF execution and accepted-BTF controls retains the a
 
 ## Notice it early
 
+The [October 11 GS store control](../../experiments/u-imports/percpu-stores-20261011.md)
+replaced only its diagnostic caller with a call-frame/stack carrier to avoid
+the separate map lease. LLVM `deleteBody()` cleared its debug subprogram;
+libbpf then skipped function BTF and authority preparation rejected `EINVAL`.
+Restoring the original subprogram produced independent global verification;
+no static or optional-BTF fallback was counted. Both the failed
+`retry-context-fixed/` and final `final-fields/` logs remain compressed under
+`results/u-percpu-stores-20261011/`.
+
 Read libbpf’s BTF diagnostics and global-function records before counting the final load as a typed-contract result.
 
 Follow an object through stock load, metadata inspection, component admission and any publication separately. Check cached entry/member BTF and retain the stock verdict even if a later inspection fails. The [paired census](https://github.com/eunomia-bpf/ebpfos/blob/7b4086ed/experiments/lk-component-linker/STATUS.md#incremental-cohort-census-and-sixth-composed-source) also distinguishes complete objects from unknown transient loads during rollback.

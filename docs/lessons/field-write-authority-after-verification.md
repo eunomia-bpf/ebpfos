@@ -61,6 +61,18 @@ bound before load, and cache keys include changed writer/field permissions.
 
 ## Notice it early
 
+The [October 11 GS store control](../../experiments/u-imports/percpu-stores-20261011.md)
+found two preparation recurrences. Exposing a per-CPU symbol as `.ksyms`
+removes its initializer, so ordinary global-root accounting silently lost
+all four instruction footprints. The table now shares the complete native
+VAR/DATASEC/layout matcher with explicit selection; twelve host controls
+require exact width/offset rows. A stale binder/libbpf pair then printed
+`field authority missing for func#1`; rebuilding both against current source
+delivered seven rows owned by the independent source global. Raw host failure,
+`retry-debug/`, `retry-authority/`, `retry-libbpf/` and `final-fields/` preserve
+these distinct attempts. Metadata discovery is not permission: the actual
+KOperation proof still passes stock bounds and the active writer's table.
+
 Trace when each authority input becomes available: source analysis, object generation, BPF load/verification and publication. If a field grant first appears after verification, it cannot justify that load. Compare the same source field written by a permitted function and by an unrelated function, and distinguish candidate generation, installed authority and actual admission changes. These are suggested controls inferred from the missing-program and post-load-descriptor evidence; the recorded candidate exclusion tests and zero-delta loads did not execute them. [Initial report](https://github.com/eunomia-bpf/ebpfos/blob/fc01fef4fc1e/experiments/u-imports/FIELD-DECLARATIONS.md), [updated report](https://github.com/eunomia-bpf/ebpfos/blob/485ed5bfa369/experiments/u-imports/FIELD-DECLARATIONS.md).
 
 ## Related lessons

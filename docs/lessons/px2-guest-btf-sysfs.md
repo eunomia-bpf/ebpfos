@@ -16,6 +16,12 @@ An earlier October 4 instance appears in the [whole S era report](https://github
 
 ## Root cause
 
+The [October 11 GS store control](../../experiments/u-imports/percpu-stores-20261011.md)
+repeated this setup failure while reusing a guest helper that mounted only
+proc/dev. `results/u-percpu-stores-20261011/candidate-serial.log.gz` retains the
+missing-BTF message; `retry-sysfs/` mounts sysfs on the same image and reaches
+all fifteen real load cases. The initial run contributes no verifier verdict.
+
 The initramfs had not mounted sysfs before calibration. Mounting it exposed the BTF already present in the image.
 
 ## Options and trade-offs

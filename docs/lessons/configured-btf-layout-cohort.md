@@ -20,6 +20,15 @@ Reuse saves build effort and disk but is valid only for compatible source/layout
 
 ## Notice it early
 
+The [October 11 GS store control](../../experiments/u-imports/percpu-stores-20261011.md)
+caught an unintended default pahole 1.25 invocation before BTF generation and
+rebuilt with the configured 1.31 global-VAR tool. The first build was terminated,
+not counted as a candidate image. Its private source also used a typedef absent
+from native field BTF; the unchanged nominal/layout matcher refused it. Fixing
+the control's declarations to describe the actual native record recovered the
+binding without relaxing product matching. Failed builds and source snapshots
+are in `results/u-percpu-stores-20261011/diagnostics/` and later attempt directories.
+
 The [typed-store retry](../../experiments/u-imports/typed-store-read-facts-20261010.md)
 also selected `task_struct.cgroups` from the stock read-safe field list, but
 canonical `CONFIG_CGROUPS=n` removes that actual source field. The runner prints

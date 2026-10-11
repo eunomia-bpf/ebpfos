@@ -1,0 +1,17 @@
+case,admitted,errno,executed,message,raw
+width8,1,0,0,processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/u-percpu-stores-20261011/final-fields/candidate/width8.verifier.gz
+width16,1,0,0,processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/u-percpu-stores-20261011/final-fields/candidate/width16.verifier.gz
+width32,1,0,0,processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/u-percpu-stores-20261011/final-fields/candidate/width32.verifier.gz
+width64,1,0,0,processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/u-percpu-stores-20261011/final-fields/candidate/width64.verifier.gz
+missing_authority,0,13,0,pointer store: field authority missing for func#0 type=33195 off=12 size=4,results/u-percpu-stores-20261011/final-fields/candidate/missing_authority.verifier.gz
+another_function_authority,0,13,0,pointer store: field authority missing for func#0 type=33195 off=12 size=4,results/u-percpu-stores-20261011/final-fields/candidate/another_function_authority.verifier.gz
+scalar_template,0,13,0,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",results/u-percpu-stores-20261011/final-fields/candidate/scalar_template.verifier.gz
+shifted_template,0,13,0,dereference of modified percpu_ptr_ ptr R1 off=4 disallowed,results/u-percpu-stores-20261011/final-fields/candidate/shifted_template.verifier.gz
+readonly_scalar,0,13,0,R0 cannot write into rdonly_mem,results/u-percpu-stores-20261011/final-fields/candidate/readonly_scalar.verifier.gz
+outside_object,0,13,0,access beyond struct ebpfos_percpu_store_sample at off 32 size 4,results/u-percpu-stores-20261011/final-fields/candidate/outside_object.verifier.gz
+scalar7_pointer_field,0,13,0,pointer store: immediate is not a nullable null pointer,results/u-percpu-stores-20261011/final-fields/candidate/scalar7_pointer_field.verifier.gz
+null_pointer_field,1,0,0,processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/u-percpu-stores-20261011/final-fields/candidate/null_pointer_field.verifier.gz
+too_wide_immediate,0,22,0,func#0 @0,results/u-percpu-stores-20261011/final-fields/candidate/too_wide_immediate.verifier.gz
+negative_offset,0,22,0,func#0 @0,results/u-percpu-stores-20261011/final-fields/candidate/negative_offset.verifier.gz
+nullable_reload_destination,0,13,0,R0 invalid mem access 'ptr_or_null_',results/u-percpu-stores-20261011/final-fields/candidate/nullable_reload_destination.verifier.gz
+source_store_test_independent_global,1,0,1024,processed 88 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0,results/u-percpu-stores-20261011/final-fields/candidate/source.verifier.gz

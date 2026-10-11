@@ -1819,8 +1819,14 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
   if (liftedOpcode) *liftedOpcode = opcode.str();
   IRBuilder<> builder(call);
   if (gs) {
-    memory = gsCurrentCpuPointer(builder, memory, bits, x86_effects::CpuAccess::Write);
-    if (!memory) return false;
+    if (!encoded.isImm())return false;
+    builder.SetCurrentDebugLocation(call->getDebugLoc());
+    if (!x86_effects::cpuNativeImmediateStore(builder,memory,bits,
+                                            builder.getIntN(bits,encoded.getImm())))return false;
+    if (memoryClobber)
+      builder.CreateCall(InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),"","~{memory}",true));
+    if (returnsRegister)call->replaceAllUsesWith(source);
+    call->eraseFromParent();return true;
   }
   FunctionType *barrierType = FunctionType::get(builder.getVoidTy(), false);
   InlineAsm *barrier = InlineAsm::get(barrierType, "", "~{memory}", true);

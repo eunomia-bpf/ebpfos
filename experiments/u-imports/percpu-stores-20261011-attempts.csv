@@ -1,0 +1,9 @@
+attempt,result,raw
+initial,setup failure: sysfs not mounted; native 1024 completes,results/u-percpu-stores-20261011/candidate-serial.log.gz
+retry-sysfs,matrix passed; source zero-instruction EBUSY map ownership,results/u-percpu-stores-20261011/retry-sysfs/candidate/source.verifier.gz
+retry-context,host preparation failed: missing DebugInfoMetadata include; no guest,results/u-percpu-stores-20261011/retry-context/diagnostics/context-driver-build.log.gz
+retry-context-fixed,caller missing BTF after deleteBody; prepare EINVAL; no execution,results/u-percpu-stores-20261011/retry-context-fixed/candidate/execution.stderr.gz
+retry-debug,source field authority missing; no execution,results/u-percpu-stores-20261011/retry-debug/candidate/source.verifier.gz
+retry-authority,rebuilt binder; stale libbpf transport still misses table; no execution,results/u-percpu-stores-20261011/retry-authority/candidate/source.verifier.gz
+retry-libbpf,all four GS writes verify; aggregate wide observation crosses fields; no execution,results/u-percpu-stores-20261011/retry-libbpf/candidate/source.verifier.gz
+final-fields,exact field observations; 5 admits/10 rejects and 1024 separate native matches,results/u-percpu-stores-20261011/final-fields/candidate-serial.log.gz

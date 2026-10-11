@@ -66,6 +66,34 @@ inline Value *cpuNativeRead(IRBuilder<> &builder, Value *address, unsigned bits)
   return builder.CreateTruncOrBitCast(read,builder.getIntNTy(bits));
 }
 
+// A source immediate MOV keeps GS selection and the write in one instruction.
+// Its proof calls stock this_cpu_ptr and writes the same field. Scalar symbols
+// remain read-only; pointer fields still pass the generic stored-value check.
+inline bool cpuNativeImmediateStore(IRBuilder<> &builder, Value *address,
+                                    unsigned bits, ConstantInt *value) {
+  if (!value || (bits!=8 && bits!=16 && bits!=32 && bits!=64))return false;
+  APInt immediate=value->getValue().sextOrTrunc(bits);
+  if (bits==64 && !immediate.isSignedIntN(32))return false;
+  auto *module=builder.GetInsertBlock()->getModule();
+  auto field=cpuFieldAddress(address,bits/8,module->getDataLayout());
+  if (!field || !field->indices.empty() || field->first>32767 ||
+      !field->global->getMetadata("ebpfos.percpu.symbol"))return false;
+  unsigned id=koperation_data::descriptorId(*module,"percpu_store"+std::to_string(bits));
+  if (!id)return false;
+  uint64_t word=immediate.zextOrTrunc(32).getZExtValue();
+  exposeCpuSymbol(*field->global);
+  auto *result=koperation_data::emitKoperation(builder,id,(word<<16)|field->first,
+      {field->global},64,true);
+  auto *call=cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
+  // The argument names the whole template, not the selected field. Keep the
+  // complete footprint separately; opaque-effect consumers stay conservative.
+  call->setMetadata("ebpfos.koperation.percpu-store",MDNode::get(module->getContext(),{
+      ConstantAsMetadata::get(builder.getInt32(bits)),
+      ConstantAsMetadata::get(builder.getInt32(field->first)),
+      ConstantAsMetadata::get(builder.getInt32(word))}));
+  return true;
+}
+
 inline unsigned cpuInstances(const Module &module) {
   if (auto *table = module.getNamedMetadata("ebpfos.cpu.instances")) {
     if (table->getNumOperands() == 1 && table->getOperand(0)->getNumOperands() == 1)

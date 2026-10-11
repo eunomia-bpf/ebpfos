@@ -39,3 +39,14 @@ Check explicit and omitted alignment separately in the emitted code, and report 
 ## Related lessons
 
 [source alignment versus verifier storage](source-alignment-versus-verifier-storage.md), [machine flags and atomicity](machine-flags-and-atomicity.md), [percpu pointer cpu identity](percpu-pointer-cpu-identity.md).
+
+## Aggregate observer crossed scalar fields
+
+The [October 11 GS store control](../../experiments/u-imports/percpu-stores-20261011.md)
+verified all four exact stores, then rejected an optimized eight-byte observation
+spanning byte/neighbor/half/word members: `access beyond the end of member byte`.
+The instruction-family control now observes each field with its explicit volatile
+source width, identically in native and BPF arms. This repairs the diagnostic,
+not general aggregate-copy lowering; stock BTF checks remain intact. Raw failed
+`retry-libbpf/` and successful `final-fields/` attempts are retained under
+`results/u-percpu-stores-20261011/`.

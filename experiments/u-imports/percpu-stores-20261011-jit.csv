@@ -1,0 +1,5 @@
+width,offset,native_memory_operations,assembly,raw
+8,8,1,"13a:	65 c6 87 08 00 00 00 	movb   $0xff,%gs:0x8(%rdi)",results/u-percpu-stores-20261011/final-fields/candidate/source-jit-disassembly.txt.gz
+16,10,1,"14e:	65 66 c7 87 0a 00 00 	movw   $0xffff,%gs:0xa(%rdi)",results/u-percpu-stores-20261011/final-fields/candidate/source-jit-disassembly.txt.gz
+32,12,1,"164:	65 c7 87 0c 00 00 00 	movl   $0xffffffff,%gs:0xc(%rdi)",results/u-percpu-stores-20261011/final-fields/candidate/source-jit-disassembly.txt.gz
+64,16,1,"17b:	65 48 c7 87 10 00 00 	movq   $0xffffffff80000000,%gs:0x10(%rdi)",results/u-percpu-stores-20261011/final-fields/candidate/source-jit-disassembly.txt.gz

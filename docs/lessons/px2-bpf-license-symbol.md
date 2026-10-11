@@ -47,3 +47,12 @@ only the variable to `_license` allowed both objects to compile; the following
 stock guest rejected the unbounded retry and admitted one phase. The native
 guest had already completed and was not repeated. Its adjacent `attempts.csv`
 keeps preparation failure separate from verifier rejection and native execution.
+
+## BTF ID labels at LTO
+
+The [October 11 GS store control](../../experiments/u-imports/percpu-stores-20261011.md)
+repeated the global assembler namespace collision: `BTF_KFUNCS_START(store32_ids)`
+and `store64_ids` collided with fault-store labels during LTO despite C static
+objects. Prefixing the ID labels by their actual family fixed the build; exported
+descriptor names stayed unchanged. Failed and corrected link logs remain in
+`results/u-percpu-stores-20261011/diagnostics/`; no failed image is a KVM verdict.

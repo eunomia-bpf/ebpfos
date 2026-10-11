@@ -2,6 +2,7 @@
 // Whole-image source write declarations. No instruction or BTF is rewritten.
 #include "../btf_image.h"
 #include "percpu_symbol_types.h"
+#include "percpu_store_footprint.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -118,6 +119,18 @@ struct Binding {
 static ebpfos::ImageTypes *StorageTypes;
 // Follow source pointer cells, not erased integer addresses or an assumed
 // allocation. This selects only a layout; it adds no pointer trust/lifetime.
+static unsigned originalCpuType(GlobalVariable &global,const ebpfos::BTF &image) {
+  if (global.isConstant() || global.isThreadLocal() || global.getAddressSpace())return 0;
+  auto ids=image.find(BTF_KIND_VAR,global.getName());
+  if (ids.size()!=1 || !StorageTypes || StorageTypes->declarationTags.count(ids[0]) ||
+      !x86_effects::matchesStorage(*StorageTypes,global.getValueType(),image.type(ids[0])->type))return 0;
+  for (auto id:image.find(BTF_KIND_DATASEC,".data..percpu")) {
+    auto *section=image.type(id);
+    for (unsigned n=0;n<btf_vlen(section);++n)
+      if (btf_var_secinfos(section)[n].type==ids[0])return image.strip(image.type(ids[0])->type);
+  }
+  return 0;
+}
 static Binding pointerBinding(Value *pointer,Function &function,const btf_type *signature,
     const ebpfos::BTF &image,SmallPtrSetImpl<Value *> &active) {
   Binding result;
@@ -135,6 +148,12 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
     result.reason=result.root?"":"missing_or_changed_prototype";
   } else if (auto *global=dyn_cast<GlobalVariable>(base)) {
     result.origin="global";
+    if (global->getSection()==".ksyms" && global->getMetadata("ebpfos.percpu.symbol")) {
+      result.root=originalCpuType(*global,image);
+      result.origin="percpu_object";
+      result.reason=result.root?"":"missing_or_changed_percpu_symbol";
+      active.erase(pointer);return result;
+    }
     auto ids=image.find(BTF_KIND_VAR,global->getName());
     if (ids.size()==1 && global->hasInitializer() && !global->isConstant() &&
         !global->isThreadLocal() && !global->isExternallyInitialized() &&
@@ -153,16 +172,8 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
     if (number && number->getZExtValue()==154 && global &&
         !global->isConstant() && !global->isThreadLocal() &&
         !global->getAddressSpace()) {
-      auto ids=image.find(BTF_KIND_VAR,global->getName());
-      bool perCpu=false;
-      if (ids.size()==1)for (auto id:image.find(BTF_KIND_DATASEC,".data..percpu")) {
-        auto *section=image.type(id);
-        for (unsigned n=0;n<btf_vlen(section);++n)
-          perCpu |= btf_var_secinfos(section)[n].type==ids[0];
-      }
-      if (perCpu && StorageTypes && !StorageTypes->declarationTags.count(ids[0]) &&
-          x86_effects::matchesStorage(*StorageTypes,global->getValueType(),image.type(ids[0])->type)) {
-        result.root=image.strip(image.type(ids[0])->type);
+      if (auto root=originalCpuType(*global,image)) {
+        result.root=root;
         result.origin="percpu_object";result.reason="";
       }
     }
@@ -476,6 +487,9 @@ int main(int argc,char **argv) {
       } else if (auto *exchange=dyn_cast<AtomicCmpXchgInst>(&instruction)) {
         destination=exchange->getPointerOperand();value=exchange->getNewValOperand();atomic=true;isVolatile=exchange->isVolatile();
       } else if (auto *transfer=dyn_cast<MemIntrinsic>(&instruction)) destination=transfer->getRawDest();
+      else if (auto store=ebpfos::percpuStoreFootprint(instruction,image)) {
+        destination=store->first;value=store->second;isVolatile=true;
+      }
       if (!destination) continue;
       unsigned bytes=0,root=0;int argument=-1;int64_t offset=0;
       std::string origin="unknown",status="unresolved",detail="unknown_pointer",typeName;

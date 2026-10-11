@@ -1,0 +1,13 @@
+case,passed,executed,raw
+store8,True,0,results/u-percpu-stores-20261011/diagnostics/host-final.log.gz
+store16,True,0,results/u-percpu-stores-20261011/diagnostics/host-final.log.gz
+store32,True,0,results/u-percpu-stores-20261011/diagnostics/host-final.log.gz
+store64,True,0,results/u-percpu-stores-20261011/diagnostics/host-final.log.gz
+refuse-outside,True,0,results/u-percpu-stores-20261011/diagnostics/host-final.log.gz
+refuse-negative,True,0,results/u-percpu-stores-20261011/diagnostics/host-final.log.gz
+refuse-dynamic,True,0,results/u-percpu-stores-20261011/diagnostics/host-final.log.gz
+refuse-register_store,True,0,results/u-percpu-stores-20261011/diagnostics/host-final.log.gz
+exact-source-fields,True,0,results/u-percpu-stores-20261011/diagnostics/host-final.log.gz
+idempotent,True,0,results/u-percpu-stores-20261011/diagnostics/host-final.log.gz
+refuse-layout-mismatch,True,0,results/u-percpu-stores-20261011/diagnostics/host-final.log.gz
+refuse-missing-descriptor,True,0,results/u-percpu-stores-20261011/diagnostics/host-final.log.gz
