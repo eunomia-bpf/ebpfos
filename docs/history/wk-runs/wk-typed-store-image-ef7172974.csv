@@ -68,3 +68,14 @@ selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_xor32,True,descriptor-symb
 selected_descriptor_symbol/bpf_ebpfos_kop_percpu_area_xor64,True,descriptor-symbols.json.gz
 selected_descriptor_symbol/bpf_ebpfos_kop_locked_xor8,True,descriptor-symbols.json.gz
 selected_descriptor_symbol/bpf_ebpfos_kop_locked_xor16,True,descriptor-symbols.json.gz
+retirement/scope,"""retired published committed source and Kbuild intermediates only; final queued image/configuration retained""",retirement.json.gz
+retirement/publication_commit,"""061fb5463""",retirement.json.gz
+retirement/source_regular_files,93685,retirement.json.gz
+retirement/source_bytes,1586553505,retirement.json.gz
+retirement/image_intermediate_regular_files,4254,retirement.json.gz
+retirement/image_intermediate_bytes,594296292,retirement.json.gz
+retirement/image_intermediate_symlinks,2,retirement.json.gz
+retirement/retained_hashes,"{""/workspaces/repository/.build/wk-typed-store-ef7172974/image/.config"": ""758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906"", ""/workspaces/repository/.build/wk-typed-store-ef7172974/image/arch/x86/boot/bzImage"": ""25bdda0d5955e67dae4159e0c75267857a4171f764514529fbcb37f6144decf5"", ""/workspaces/repository/.build/wk-typed-store-ef7172974/image/vmlinux"": ""dc948cae3a083ad2e254898d6bbb489d8d30d7a6abfe729777dd8acd8680af88""}",retirement.json.gz
+retirement/canonical_assets_copied,false,retirement.json.gz
+retirement/active_baseline_build_untouched,true,retirement.json.gz
+retirement/observed_unix,1791716008.2780442,retirement.json.gz
