@@ -16,6 +16,8 @@ The October 11 [early WK checkpoint and CSV](../history/wk-runs/wk-early-ready-2
 
 ## Root cause
 
+The October 11 [full WK loss partition and named CSV](../history/wk-runs/wk-20261011T020934Z-admission-losses.md), raw `results/wk-20261011T020934Z/admission-losses/`, expands the two early repeats to 393 ownership stops among 414 original admission losses. Only 18 losses have named body rejections; 395 are unchecked and one is uncompiled. The same image/BTF now uses the field-authority loader, whose preparation sets the component flag. That is a changed checking context, not evidence that the 393 bodies newly fail stock instructions. The readback does not isolate a map lifetime cause or demonstrate any loading-recipe repair; exact names, complete-object comparisons and raw messages remain available before choosing a fix. Keeping the unmeasured ownership cluster visible preserves the real safety boundary instead of removing the component flag or relaxing verification to recover a count.
+
 The record attributes the second-load refusal to L1's exclusive map lease. Inference: treating map ownership as program ownership conflated a state object's lifetime with the lifetime of one method. FD closure was not immediate retirement of the program's lease.
 
 The October 4 evidence isolates the load context rather than a compiler repair: identical program bytes gave different outcomes when the earlier map owner was present. Inference: summing individually admitted methods would conceal a publication conflict if that total were labeled as a complete load. The recorded lease attribution does not establish a stock verifier rejection of the source body.

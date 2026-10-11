@@ -2,7 +2,7 @@
 
 Last completed run: compiled **15578/20,965**; own-body admitted **2545/20,965**; closure-complete **2398/20,965**. All-eBPF boot/BusyBox untested.
 
-Delta from previous full run on the same IR/BTF/guest image: compiled +1380 (1381 gained/1 lost); own-body admitted -413 (1 gained/414 lost); closure-complete -339 (1 gained/340 lost). No per-rule attribution.
+Delta from previous full run on the same IR/BTF/guest image: compiled +1380 (1381 gained/1 lost); own-body admitted -413 (1 gained/414 lost); closure-complete -339 (1 gained/340 lost). No per-rule attribution. [Named loss partition/CSV](../../docs/history/wk-runs/wk-20261011T020934Z-admission-losses.md): 393 map-ownership stops, 18 body rejections, one uncompiled, two other unchecked; sole gain `has_managed_zone`.
 
 Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `2c01257669ea` KVM, limits unchanged. Own-body admission is this verifier’s named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
