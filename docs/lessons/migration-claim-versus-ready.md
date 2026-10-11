@@ -57,3 +57,33 @@ accessor in this fixture; it establishes no general multi-reader/writer
 protocol, ordinary-call cost, source-lock lowering or code retirement.
 Design replacement safety and AGENTS.md retain the requirements; no new
 product or verifier rule is added.
+
+## A successful access retry retained an earlier field selection
+
+[Migration access retry](../../experiments/proto/migration-access-retry/README.md)
+holds an ordinary writer after it reads original=0 and selects counter offset
+0, but before reserving access. Migration claims busy, swaps the two words
+and publishes ready=2. The writer's first CAS expecting 0 fails against 2;
+both policies then reserve ready=2 to active=6 successfully. All 16 retries
+retaining the old offset per separate native/stock-JIT KVM guest increment
+the marker at offset 0. Write returns, following reads, final counter, marker
+and sum are wrong despite successful exclusive access and release back to 2.
+
+All 16 controls select offset 8 again from the version that their retry owns.
+They preserve every original-access value and return. Native and JIT match
+96 trials, 768 shared snapshots and 192 actor reports; all 48 stock loads
+admit. Each guest completes 304 source entries and 48 held writers. Its
+96 ordinary writes make 96 first access claims, 32 fail, and all 32 retries
+succeed; all 96 completed reservations release. Unexpected errors, recursion
+misses and diagnostic timeouts are zero. First builds, guests and extraction
+succeed, with compressed primary evidence retained.
+
+The earlier active-access control acquired its reservation before the hold.
+Here a successful retry owns the current layout but can still retain a field
+address selected before that ownership. Recomputing that selection from the
+owned version protects the demonstrated boundary without extra shared bytes.
+It adds selection work on the retry path; no relative performance is measured.
+Multiple readers/writers, repeated failures, version reuse, source locks/RCU,
+automatic lowering and general retirement remain open. This extends the
+existing migration lesson; design replacement safety and AGENTS.md retain
+the requirements, with no new product or verifier rule.

@@ -1,0 +1,7 @@
+run,mode,policy,trials,source_entries,writes,reads,migrations,held_writers,first_access_claims,failed_first_access_claims,access_retries,successful_access_claims,access_releases,retry_claims_with_stale_offsets,retry_claims_with_current_offsets,wrong_first_write_returns,wrong_following_reads,wrong_final_counters,wrong_final_markers,wrong_sums,final_states_matching_baseline,timeouts,errors
+proto-migration-access-retry-20261011-01,native,no_migration,16,80,32,32,0,16,32,0,0,32,32,0,0,0,0,0,0,0,16,0,0
+proto-migration-access-retry-20261011-01,native,retry_saved_layout,16,112,32,32,16,16,32,16,16,32,32,16,0,16,16,16,16,16,0,0,0
+proto-migration-access-retry-20261011-01,native,retry_current_layout,16,112,32,32,16,16,32,16,16,32,32,0,16,0,0,0,0,0,16,0,0
+proto-migration-access-retry-20261011-01,compiled,no_migration,16,80,32,32,0,16,32,0,0,32,32,0,0,0,0,0,0,0,16,0,0
+proto-migration-access-retry-20261011-01,compiled,retry_saved_layout,16,112,32,32,16,16,32,16,16,32,32,16,0,16,16,16,16,16,0,0,0
+proto-migration-access-retry-20261011-01,compiled,retry_current_layout,16,112,32,32,16,16,32,16,16,32,32,0,16,0,0,0,0,0,16,0,0
