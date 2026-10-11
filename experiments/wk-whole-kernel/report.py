@@ -116,6 +116,14 @@ def cause(row):
     if row.get('dependency_status') == 'dependency binding unresolved': return 'dependency binding unresolved'
     stage = row['compiler_stage'] if not row['compiled'] else row.get('verifier_class', row['verification'])
     text = row.get('compiler_message', '') if not row['compiled'] else row.get('verifier_message', '')
+    if row['compiled'] and row.get('verification') == 'link_failure' and (stage or '').startswith('linked_') and row.get('preparation_cause'):
+        # Linked preparation runs the same compiler passes. Its terminal
+        # phase stays in the row/log; opcode and source spelling must not
+        # split a shared compiler cause into several smaller clusters.
+        # Old saved rows retain their old partition until their raw logs
+        # are enriched. That also keeps an in-flight old reporter compatible
+        # with the independent audit importing this updated module.
+        return row['preparation_cause']
     if stage == 'load_entry':
         stage = row.get('load_verifier_class') or stage
         text = row.get('load_verifier_message', text)
@@ -241,6 +249,7 @@ def refresh_preparation_failures(run, rows):
         with gzip.open(identity, 'rt') as stream: recipes = json.load(stream).get('lowering_stages', [])
     with RawDirectory(run/'link') as raw:
         for row in rows:
+            row.pop('preparation_cause', None)
             if row.get('verification') != 'link_failure': continue
             hint = (row.get('verifier_class') or '').removeprefix('linked_')
             stages = dict.fromkeys(['source','driver', *[stage[0] for stage in recipes], hint,'codegen'])
@@ -258,6 +267,10 @@ def refresh_preparation_failures(run, rows):
                     category, diagnostic = 'batch_timeout', 'load preparation exceeded compiler timeout'
                 row.update(verifier_class=category, verifier_message=diagnostic,
                            preparation_stage=stage, preparation_rc=rc)
+                if category.startswith('linked_'):
+                    failed = dict(compiled=False, compiler_stage=stage,
+                                  compiler_message=diagnostic)
+                    row['preparation_cause'] = compiler_cause(failed, text)[0]
                 break
 
 

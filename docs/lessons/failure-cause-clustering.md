@@ -51,6 +51,18 @@ so one cause cannot split by encoded function identity.
 Recognizing a diagnostic cannot supply a callee's proof or isolated rule gain.
 Raw: `results/wk-ready-gains-20261011T073540Z/`.
 
+The [linked-preparation cause control/CSV](../history/wk-runs/wk-linked-preparation-causes-20261011.md)
+finds the same split across compiler phases: five segmented opcode spellings
+hide one typed CPU/context storage barrier. Raw-log enrichment now applies
+the independent compiler normalizer to 151 saved preparation stops: five
+storage rows become one 130-function cause; the 21 nonnull ABI failures stay
+separate. Actual terminal phases, diagnostics and unchecked own-body flags
+remain. Legacy rows retain their old partition until enriched, keeping the
+in-flight reporter compatible with a fresh-process audit; reporting refreshes
+after worker joins at the replay boundary. All 192 host tests pass; no new
+compiler/KVM call, admission, closure gain or full incremental timing follows.
+Raw: `results/wk-20261011T081925Z/linked-cause-control/`.
+
 ## Root cause
 
 The October 11 [SC ranked-source check and CSV](../../experiments/sc-static-calls/CORE-FIELD-PREREQUISITES-20261011.md)

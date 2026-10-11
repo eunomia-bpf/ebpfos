@@ -1,0 +1,90 @@
+"""Keep linked compiler stops distinct from body verdicts, grouped by cause."""
+import copy
+import gzip
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from report import cause, compiler_cause, failure_clusters, owner, refresh_preparation_failures
+
+
+class LinkedCompilerCauses(unittest.TestCase):
+    def row(self, stage, text, **fields):
+        row = dict(id=1, compiled=True, admitted=False, verification='link_failure',
+                    verifier_class='linked_'+stage, verifier_message=text,
+                    function='root', own_body_verdict='not_checked',
+                    idiom_candidates=[], **fields)
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);logs=root/'link/1';logs.mkdir(parents=True)
+            (logs/(stage+'.gz')).write_bytes(gzip.compress((json.dumps(dict(rc=1))+'\n'+text).encode()))
+            refresh_preparation_failures(root,[row])
+        return row
+
+    def test_segmented_opcodes_share_actual_missing_cpu_binding(self):
+        rows=[]
+        for opcode in ['MOV8rm','MOV16rm','MOV32rm','MOV64rm','MOV64mi32']:
+            text=f'error: unlowered x86 assembly: segmented opcode={opcode}; typed CPU/context storage binding required in caller_{opcode}'
+            row=self.row('assembly-requirements',text)
+            rows.append(row)
+            self.assertEqual(cause(row), compiler_cause(dict(compiled=False,compiler_stage='assembly-requirements'),text)[0])
+            self.assertEqual(owner(cause(row),[]),'U')
+        rows[0]['idiom_candidates']=['per_cpu']
+        saved=copy.deepcopy(rows)
+        clusters=failure_clusters(rows)
+        self.assertEqual([(c['cause'],c['functions']) for c in clusters],
+                         [('assembly: typed CPU/context storage binding required',5)])
+        self.assertEqual(len(clusters[0]['idiom_breakdown']),2)
+        self.assertEqual(len(clusters[0]['diagnostic_breakdown']),5)
+        self.assertEqual(rows,saved)
+
+    def test_first_requirement_and_exception_kind_remain_distinct(self):
+        cpu='error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in caller'
+        fault='error: unlowered x86 assembly: exception opcode=MOV64rm type=3 data=3 fixup=.text:9 in caller'
+        self.assertEqual(cause(self.row('assembly-requirements',cpu+'\n'+fault)),
+                         'assembly: typed CPU/context storage binding required')
+        self.assertEqual(cause(self.row('assembly-requirements',fault+'\n'+cpu)),
+                         'assembly: Linux exception recovery (MOV64rm, type 3)')
+        other=cause(self.row('assembly-requirements',fault.replace('type=3','type=20')))
+        self.assertEqual(other,'assembly: Linux exception recovery (MOV64rm, type 20)')
+        self.assertEqual(owner(other,[]),'P')
+
+    def test_backend_abi_and_opcode_use_existing_compiler_causes(self):
+        for text,expected in [
+                ('error: src.c:91:9: in function caller void (ptr): too many args', 'codegen: unsupported argument ABI'),
+                ('LLVM ERROR: unimplemented opcode', 'codegen: unimplemented opcode'),
+                ("error: couldn't allocate output register for constraint 'q'", 'codegen: x86 inline assembly reached BPF backend')]:
+            self.assertEqual(cause(self.row('codegen',text)),expected)
+
+    def test_dependencies_process_stops_and_named_verdicts_keep_priority(self):
+        text='error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required'
+        row=self.row('assembly-requirements',text,dependency_status='dependency not compiled')
+        self.assertEqual(cause(row),'dependency not compiled')
+        for stage,expected in [('batch_process','batch_process: killed'),('batch_timeout','batch_timeout: killed'),('component_link','component_link: killed')]:
+            row=self.row('types','killed');row['verifier_class']=stage
+            self.assertEqual(cause(row),expected)
+        row=self.row('types','invalid mem access scalar')
+        row.update(verification='rejected',verifier_class='pointer_provenance',own_body_verdict='rejected')
+        saved=copy.deepcopy(row)
+        self.assertEqual(cause(row),'pointer_provenance: invalid mem access scalar')
+        self.assertEqual(row,saved)
+
+    def test_legacy_partition_waits_for_raw_log_enrichment(self):
+        text='error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required'
+        row=dict(id=1,compiled=True,verification='link_failure',verifier_class='linked_assembly-requirements',
+                 verifier_message=text,own_body_verdict='not_checked',admitted=False)
+        self.assertTrue(cause(row).startswith('linked_assembly-requirements:'))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);logs=root/'link/1';logs.mkdir(parents=True)
+            raw=gzip.compress((json.dumps(dict(rc=1))+'\n'+text).encode())
+            (logs/'assembly-requirements.gz').write_bytes(raw)
+            refresh_preparation_failures(root,[row])
+            self.assertEqual((logs/'assembly-requirements.gz').read_bytes(),raw)
+            self.assertEqual(cause(row),'assembly: typed CPU/context storage binding required')
+            row.update(verification='admitted',admitted=True,own_body_verdict='admitted')
+            refresh_preparation_failures(root,[row])
+            self.assertNotIn('preparation_cause',row)
+        self.assertTrue(row['admitted'])
+
+
+if __name__=='__main__': unittest.main()

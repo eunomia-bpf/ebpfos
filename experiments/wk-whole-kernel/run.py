@@ -1166,7 +1166,10 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
     original_names = {r['function'] for r in original}
     final = [r for r in rows.values() if r['function'] in original_names]
     packed_rows(run/'per-function.jsonl.gz', sorted(final, key=lambda r:r['id']))
-    from report import publish
+    # The sequential frozen replay reloads run while retaining imported
+    # report helpers. Refresh reporting after every worker has joined.
+    import importlib
+    publish = importlib.reload(importlib.import_module('report')).publish
     auxiliary = [r for r in rows.values() if r['function'] not in original_names]
     publish(run, final, inventory, args.limit, auxiliary)
     if not args.limit: audit_results(run)
