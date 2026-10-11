@@ -118,6 +118,24 @@ struct Binding {
 // One matching-image view for this analysis invocation, sharing the native
 // BTF and the compiler's physical storage matcher (including real padding).
 static ebpfos::ImageTypes *StorageTypes;
+static DenseMap<GlobalVariable *,ebpfos::Address> OriginalStorageRoots;
+// Native optimization can remove a VAR without removing the source object.
+// The shared matcher requires its complete debug declaration (including
+// pointees/tags) and physical layout. This identifies storage only: no
+// authority is inferred from an unverified pointer metadata attachment.
+static unsigned originalGlobalType(GlobalVariable &global,const ebpfos::BTF &image,
+                                   const DataLayout &layout) {
+  if (!global.hasInitializer() || global.isThreadLocal() ||
+      global.isExternallyInitialized() || global.getAddressSpace())return 0;
+  auto ids=image.find(BTF_KIND_VAR,global.getName());
+  if (ids.size()==1)
+    return storageLayout(global.getValueType(),image.type(ids.front())->type,image,layout) ?
+        image.strip(image.type(ids.front())->type):0;
+  // An ambiguous existing VAR is not a missing VAR.
+  if (!ids.empty())return 0;
+  auto found=OriginalStorageRoots.find(&global);
+  return found==OriginalStorageRoots.end()?0:image.strip(found->second.object);
+}
 // Follow source pointer cells, not erased integer addresses or an assumed
 // allocation. This selects only a layout; it adds no pointer trust/lifetime.
 static unsigned originalCpuType(GlobalVariable &global,const ebpfos::BTF &image) {
@@ -161,11 +179,7 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
       result.reason=result.root?"":"missing_or_changed_percpu_symbol";
       active.erase(pointer);return result;
     }
-    auto ids=image.find(BTF_KIND_VAR,global->getName());
-    if (ids.size()==1 && global->hasInitializer() && !global->isConstant() &&
-        !global->isThreadLocal() && !global->isExternallyInitialized() &&
-        storageLayout(global->getValueType(),image.type(ids.front())->type,image,layout))
-      result.root=image.strip(image.type(ids.front())->type);
+    if (!global->isConstant())result.root=originalGlobalType(*global,image,layout);
     result.reason=result.root?"":"missing_or_external_global";
   } else if (auto *call=dyn_cast<CallBase>(base)) {
     // this_cpu_ptr selects an original BTF per-CPU symbol. Its fields use
@@ -421,10 +435,8 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
       if (!global.isConstant()) ++unknown;
       continue;
     }
-    auto ids=image.find(BTF_KIND_VAR,global.getName());
-    if (ids.size()!=1) { if (!global.isConstant()) ++unknown;continue; }
-    unsigned root=image.strip(image.type(ids.front())->type);
-    if (!storageLayout(global.getValueType(),root,image,layout)) {
+    unsigned root=originalGlobalType(global,image,layout);
+    if (!root) {
       if (!global.isConstant()) ++unknown;continue;
     }
     auto visit=[&](auto &&self,Constant *value,Type *type,uint64_t offset) -> void {
@@ -481,6 +493,7 @@ int main(int argc,char **argv) {
   if (btf__pointer_size(image.data)!=module->getDataLayout().getPointerSize(0)) {
     errs()<<"source BTF/IR pointer sizes differ\n"; return 1;
   }
+  x86_effects::sourceStorageRoots(*module,storage,OriginalStorageRoots,true);
   if (int result=pointerFacts(*module,image)) return result;
   std::error_code ec;
   raw_fd_ostream table(Table,ec);

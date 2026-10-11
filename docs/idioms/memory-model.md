@@ -167,8 +167,11 @@ separate-native read records; literal NULL rejects `NULL violates read-side
 nonnull field`. Matching image refresh is queued for WK. GCC
 also passes 62 required cases; its 15 unqualified primitive diagnostics do not
 validate native tags. Untrusted globals cannot select writable CPU objects.
-Canonical SRCU now compiles but its write authority remains unresolved;
-the core zone index and remote scalar-delta regressions remain open. Keep those
+[Canonical SRCU field identity](../../experiments/u-imports/srcu-authority-20261011.md)
+now resolves both counter destinations from its complete source declaration
+when native optimization removed the VAR. Its real KVM object still stops
+before verification on the static-call extern; no admission or execution is proved.
+The core zone index and remote scalar-delta regressions remain open. Keep those
 as required proofs, with no inserted source checks, new annotations or promotions.
 
 Typed JIT reads can yield zero where native Linux faults or exception recovery

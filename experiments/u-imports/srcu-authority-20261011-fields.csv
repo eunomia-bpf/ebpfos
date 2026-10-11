@@ -1,0 +1,5 @@
+scope,arm,id,function,site,origin,argument,btf_id,type,offset,size,volatile,atomic,status,field_or_reason
+host source write analysis,before,0,__do_trace_initcall_level,0,global_indirect,-1,0,,0,8,1,0,unresolved,missing_or_external_global
+host source write analysis,before,0,__do_trace_initcall_level,1,global_indirect,-1,0,,8,8,1,0,unresolved,missing_or_external_global
+host source write analysis,after,0,__do_trace_initcall_level,0,global_indirect,-1,44370,srcu_ctr,0,8,1,0,field,srcu_locks.counter
+host source write analysis,after,0,__do_trace_initcall_level,1,global_indirect,-1,44370,srcu_ctr,8,8,1,0,field,srcu_unlocks.counter

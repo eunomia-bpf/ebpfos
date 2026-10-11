@@ -117,7 +117,41 @@ def main():
         '--table',out/'wrong-table.tsv','--report',out/'wrong-writes.tsv'])
     wrong=list(csv.DictReader((out/'wrong-writes.tsv').read_text().splitlines(),delimiter='\t'))
     assert len(wrong)==1 and wrong[0]['status']=='unresolved' and wrong[0]['field_or_reason']=='missing_or_external_global',wrong
-    summary={'controls':25,'field_declarations':len(table),'source_unchanged':True,
+    # Optimized native VAR removal must not erase a complete source storage
+    # declaration. Same-size shapes alone, erased pointers and declarations
+    # still supply no authority. These are analysis controls, not contracts.
+    extra='''struct owner fresh_owner;
+void fresh_loaded(unsigned long x){fresh_owner.data->value=x;}
+void fresh_null(void){fresh_owner.data=0;}
+'''
+    variants={
+        'missing-var':(PREFIX+extra,True,True),
+        'renamed-field':(PREFIX.replace('struct state *data;', 'struct state *renamed;')+
+            extra.replace('.data','.renamed'),True,False),
+        'erased-pointee':(PREFIX.replace('struct state *data;', 'unsigned long data;')+
+            extra.replace('fresh_owner.data->','((struct state *)fresh_owner.data)->'),True,False),
+        'external-root':(PREFIX+extra.replace('struct owner fresh_owner;',
+            'extern struct owner fresh_owner;'),True,False),
+        'missing-debug':(PREFIX+extra,False,False),
+    }
+    for label,(code,debug,accepted) in variants.items():
+        (out/(label+'.c')).write_text(code)
+        command(label+'-ir',['clang-18','-O1',*(['-g'] if debug else []),'-emit-llvm','-c',
+            out/(label+'.c'),'-o',out/(label+'.bc')])
+        command(label,[args.tool.resolve(),'--input',out/(label+'.bc'),'--btf',out/'reference.o',
+            '--table',out/(label+'-table.tsv'),'--report',out/(label+'-writes.tsv'),
+            '--load-table',out/(label+'-load.tsv'),'--pointer-table',out/(label+'-pointer.tsv'),
+            '--nullability',out/(label+'-nullability.tsv')])
+        grants=list(csv.DictReader((out/(label+'-load.tsv')).open(),delimiter='\t'))
+        assert bool(grants)==accepted,(label,grants)
+        if accepted:
+            assert {(r['function'],r['offset'],r['size']) for r in grants}=={
+                ('fresh_loaded','0','8'),('fresh_null','0','8')},grants
+            facts=list(csv.DictReader((out/(label+'-nullability.tsv')).open(),delimiter='\t'))
+            facts=[r for r in facts if r['type']=='owner']
+            assert len(facts)==1 and facts[0]['initializers']=='1' and facts[0]['nulls']=='2'
+            assert facts[0]['effective_nullable']=='1' and facts[0]['candidate_nonnull']=='0'
+    summary={'controls':30,'field_declarations':len(table),'source_unchanged':True,
              'deterministic':True,'stock_admission_claim':False}
     (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     print(json.dumps(summary))

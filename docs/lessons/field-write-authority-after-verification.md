@@ -112,3 +112,17 @@ both canonical accounting globals independently admit. Raw failed source
 load and all six canonical load attempts remain in
 `results/u-percpu-arithmetic-20261011/`; WK gain remains pending. This is
 pre-load write-set extraction, not a new write or provenance contract.
+
+## Removed native VAR, 2026-10-11
+
+The [SRCU write-table control/CSVs](../../experiments/u-imports/srcu-authority-20261011.md)
+finds no native `tracepoint_srcu` VAR even though the canonical IR retains its
+complete definition and initializer. Requiring that VAR alone loses both
+`srcu_ctr` counter destinations. The existing complete source/native graph and
+physical storage matcher recovers their exact source fields; ambiguous VARs,
+incompatible names/pointees, fragments and external roots still grant nothing.
+Initializer accounting follows the same storage identity and promotes no reads.
+All 50 host controls pass. The real four-vCPU KVM attempts stop before the
+verifier on the missing static-call extern, so neither proves admission or
+execution. Raw: `results/u-srcu-authority-20261011/`. Declaration recovery is
+separate from runtime pointer validity, writer authority binding and closure.
