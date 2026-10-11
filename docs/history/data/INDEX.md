@@ -1,8 +1,8 @@
 # Retained result records
 
-Inventory updated 2026-10-11T01:13:48.126565+00:00. 3166 entries.
+Inventory updated 2026-10-11T01:15:50.365155+00:00. 3169 entries.
 
-Recorded retained storage: 23,058,575,360 allocated bytes (21.475 GiB). Raw storage freed and recorded in this inventory: 65,348,345,856 allocated bytes (60.860 GiB).
+Recorded retained storage: 23,409,270,784 allocated bytes (21.802 GiB). Raw storage freed and recorded in this inventory: 65,348,345,856 allocated bytes (60.860 GiB).
 
 Coverage and remaining evidence limits: [review](REVIEW.md), [totals](review.csv).
 
@@ -3135,7 +3135,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | wk-gains-20261010T053749Z | 81,920 | 2026-10-10T05:37:49Z | WK: wk-gains-20261010T053749Z | [wk-gains-20261010T053749Z.md](../../../docs/history/data/wk-gains-20261010T053749Z.md) | [wk-gains-20261010T053749Z.001.csv](../../../docs/history/data/wk-gains-20261010T053749Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-gains-20261010T054642Z | 77,824 | 2026-10-10T05:46:42Z | WK: wk-gains-20261010T054642Z | [wk-gains-20261010T054642Z.md](../../../docs/history/data/wk-gains-20261010T054642Z.md) | [wk-gains-20261010T054642Z.001.csv](../../../docs/history/data/wk-gains-20261010T054642Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-20261010T065157Z | 447,164,416 | 2026-10-10T06:51:57Z | WK: wk-20261010T065157Z | [wk-20261010T065157Z.md](../../../docs/history/data/wk-20261010T065157Z.md) | [wk-20261010T065157Z.001.csv](../../../docs/history/data/wk-20261010T065157Z.001.csv) | missing since prior inventory (removed outside DA) |
-| wk-cache | 2,585,899,008 | 2026-10-10T07:32:40.329862+00:00 | WK: wk-cache | [wk-cache.md](../../../docs/history/data/wk-cache.md) | [wk-cache.001.csv](../../../docs/history/data/wk-cache.001.csv) | retained WK (excluded from cleanup) (further review retained) |
+| wk-cache | 2,586,599,424 | 2026-10-10T07:32:40.329862+00:00 | WK: wk-cache | [wk-cache.md](../../../docs/history/data/wk-cache.md) | [wk-cache.001.csv](../../../docs/history/data/wk-cache.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-20261010T073245Z | 388,308,992 | 2026-10-10T07:32:45Z | WK: wk-20261010T073245Z | [wk-20261010T073245Z.md](../../../docs/history/data/wk-20261010T073245Z.md) | [wk-20261010T073245Z.001.csv](../../../docs/history/data/wk-20261010T073245Z.001.csv) | missing since prior inventory (removed outside DA) |
 | wk-20261010T103220Z | 372,953,088 | 2026-10-10T10:32:20Z | WK: wk-20261010T103220Z | [wk-20261010T103220Z.md](../../../docs/history/data/wk-20261010T103220Z.md) | [wk-20261010T103220Z.001.csv](../../../docs/history/data/wk-20261010T103220Z.001.csv) | missing since prior inventory (removed outside DA) |
 | wk-20261010T110731Z | 408,854,528 | 2026-10-10T11:07:31Z | WK: wk-20261010T110731Z | [wk-20261010T110731Z.md](../../../docs/history/data/wk-20261010T110731Z.md) | [wk-20261010T110731Z.001.csv](../../../docs/history/data/wk-20261010T110731Z.001.csv) | missing since prior inventory (removed outside DA) |
@@ -3147,10 +3147,11 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | wk-typed-store-image-094d11884 | 5,742,592 | 2026-10-10T19:20:51.610519+00:00 | WK: wk-typed-store-image-094d11884 | [wk-typed-store-image-094d11884.md](../../../docs/history/data/wk-typed-store-image-094d11884.md) | [wk-typed-store-image-094d11884.001.csv](../../../docs/history/data/wk-typed-store-image-094d11884.001.csv), [wk-typed-store-image-094d11884.published-host-preparation.csv](../../../docs/history/data/wk-typed-store-image-094d11884.published-host-preparation.csv) | retained WK (excluded from cleanup); committed image preparation is host-only; use WK producer report |
 | wk-20261010T201109Z | 561,291,264 | 2026-10-10T20:11:09Z | WK: wk-20261010T201109Z | [wk-20261010T201109Z.md](../../../docs/history/data/wk-20261010T201109Z.md) | [wk-20261010T201109Z.001.csv](../../../docs/history/data/wk-20261010T201109Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-20261010T222602Z | 514,658,304 | 2026-10-10T22:26:02Z | WK: wk-20261010T222602Z | [wk-20261010T222602Z.md](../../../docs/history/data/wk-20261010T222602Z.md) | [wk-20261010T222602Z.001.csv](../../../docs/history/data/wk-20261010T222602Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
-| p-configured-refusal-20261011 | 4,669,440 | 2026-10-11 | P: p-configured-refusal-20261011 |  |  | retained directory |
+| p-configured-refusal-20261011 | 4,669,440 | 2026-10-11 | P: p-configured-refusal-20261011 |  |  | missing since prior inventory (removed outside DA) |
+| p-configured-refusal-20261011.tar.gz | 1,556,480 | 2026-10-11 | P: p-configured-refusal-20261011 |  |  | retained archive |
 | p-named-units-20261011.tar.gz | 684,032 | 2026-10-11 | P: p-named-units-20261011 |  |  | retained archive |
 | proto-core-mask-unfold-20261011 | 64,708,608 | 2026-10-11 | PROTO: proto-core-mask-unfold-20261011 |  |  | retained directory |
-| proto-hrtimer-retry-steps-20261011 | 128,581,632 | 2026-10-11 | PROTO: proto-hrtimer-retry-steps-20261011 |  |  | retained directory |
+| proto-hrtimer-retry-steps-20261011 | 134,696,960 | 2026-10-11 | PROTO: proto-hrtimer-retry-steps-20261011 |  |  | retained directory |
 | proto-percpu-gs-origin-20261011 | 67,026,944 | 2026-10-11 | PROTO: proto-percpu-gs-origin-20261011 |  |  | retained directory |
 | px1-work-prefix-cancel-20261011b | 65,536 | 2026-10-11 | PX1: px1-work-prefix-cancel-20261011b | [px1-work-prefix-cancel-20261011b.md](../../../docs/history/data/px1-work-prefix-cancel-20261011b.md) | [px1-work-prefix-cancel-20261011b.001.csv](../../../docs/history/data/px1-work-prefix-cancel-20261011b.001.csv), [px1-work-prefix-cancel-20261011b.002.csv](../../../docs/history/data/px1-work-prefix-cancel-20261011b.002.csv), [px1-work-prefix-cancel-20261011b.native-history.csv](../../../docs/history/data/px1-work-prefix-cancel-20261011b.native-history.csv) | retained directory |
 | px3-nmi-context-contract-20261011-02 | 15,175,680 | 2026-10-11 | PX3: px3-nmi-context-contract-20261011-02 | [px3-nmi-context-contract-20261011-02.md](../../../docs/history/data/px3-nmi-context-contract-20261011-02.md) | [px3-nmi-context-contract-20261011-02.001.csv](../../../docs/history/data/px3-nmi-context-contract-20261011-02.001.csv), [px3-nmi-context-contract-20261011-02.measurements.csv](../../../docs/history/data/px3-nmi-context-contract-20261011-02.measurements.csv), [px3-nmi-context-contract-20261011-02.commands-and-audit.csv](../../../docs/history/data/px3-nmi-context-contract-20261011-02.commands-and-audit.csv) | retained directory |
@@ -3160,19 +3161,21 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | sc-inline-scope-20261011.tar.gz | 15,679,488 | 2026-10-11 | SC: sc-inline-scope-20261011 |  |  | retained archive |
 | sc-record-assembly-20261011 | 8,486,912 | 2026-10-11 | SC: sc-record-assembly-20261011 |  |  | missing since prior inventory (removed outside DA) |
 | sc-record-assembly-20261011.tar.gz | 6,086,656 | 2026-10-11 | SC: sc-record-assembly-20261011 |  |  | retained archive |
-| sc-record-inputs-20261011 | 8,478,720 | 2026-10-11 | SC: sc-record-inputs-20261011 |  |  | retained directory |
+| sc-record-inputs-20261011 | 8,478,720 | 2026-10-11 | SC: sc-record-inputs-20261011 |  |  | missing since prior inventory (removed outside DA) |
+| sc-record-inputs-20261011.tar.gz | 11,046,912 | 2026-10-11 | SC: sc-record-inputs-20261011 |  |  | retained archive |
 | u-load-authority-20261011 | 2,564,096 | 2026-10-11 | U: u-load-authority-20261011 | [u-load-authority-20261011.md](../../../docs/history/data/u-load-authority-20261011.md) | [u-load-authority-20261011.001.csv](../../../docs/history/data/u-load-authority-20261011.001.csv), [u-load-authority-20261011.002.csv](../../../docs/history/data/u-load-authority-20261011.002.csv), [u-load-authority-20261011.observed-verdicts.csv](../../../docs/history/data/u-load-authority-20261011.observed-verdicts.csv), [u-load-authority-20261011.observed-summary.csv](../../../docs/history/data/u-load-authority-20261011.observed-summary.csv), [u-load-authority-20261011.host-controls.csv](../../../docs/history/data/u-load-authority-20261011.host-controls.csv) | missing since prior inventory (removed outside DA) |
 | u-load-authority-20261011.tar.gz | 5,410,816 | 2026-10-11 | U: u-load-authority-20261011 |  |  | retained archive |
-| u-typed-object-arguments-20261011 | 1,613,824 | 2026-10-11 | U: u-typed-object-arguments-20261011 |  |  | retained directory |
+| u-typed-object-arguments-20261011 | 1,671,168 | 2026-10-11 | U: u-typed-object-arguments-20261011 |  |  | retained directory |
 | v-global-record-allocation-20261011.tar.gz | 9,527,296 | 2026-10-11 | V: v-global-record-allocation-20261011 |  |  | retained archive |
 | v-global-record-atomics-20261011 | 24,285,184 | 2026-10-11 | V: v-global-record-atomics-20261011 |  |  | missing since prior inventory (removed outside DA) |
 | v-global-record-atomics-20261011.tar.gz | 9,281,536 | 2026-10-11 | V: v-global-record-atomics-20261011 |  |  | retained archive |
-| v-record-field-bounds-20261011 | 20,623,360 | 2026-10-11 | V: v-record-field-bounds-20261011 |  |  | retained directory |
+| v-record-field-bounds-20261011 | 22,024,192 | 2026-10-11 | V: v-record-field-bounds-20261011 |  |  | retained directory |
 | v-selected-allocations-20261011.tar.gz | 8,491,008 | 2026-10-11 | V: v-selected-allocations-20261011 |  |  | retained archive |
-| wk-20261011T002309Z | 4,614,369,280 | 2026-10-11T00:23:09Z | WK: wk-20261011T002309Z | [wk-20261011T002309Z.md](../../../docs/history/data/wk-20261011T002309Z.md) | [wk-20261011T002309Z.001.csv](../../../docs/history/data/wk-20261011T002309Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
+| wk-20261011T002309Z | 4,653,617,152 | 2026-10-11T00:23:09Z | WK: wk-20261011T002309Z | [wk-20261011T002309Z.md](../../../docs/history/data/wk-20261011T002309Z.md) | [wk-20261011T002309Z.001.csv](../../../docs/history/data/wk-20261011T002309Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-early-regressions-20261011T002447Z | 278,528 | 2026-10-11T00:24:47Z | WK: wk-early-regressions-20261011T002447Z | [wk-early-regressions-20261011T002447Z.md](../../../docs/history/data/wk-early-regressions-20261011T002447Z.md) | [wk-early-regressions-20261011T002447Z.001.csv](../../../docs/history/data/wk-early-regressions-20261011T002447Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-l1-delta-20261011T003008Z | 10,203,136 | 2026-10-11T00:30:08Z | WK: wk-l1-delta-20261011T003008Z |  |  | retained WK (excluded from cleanup) |
 | wk-clock-retention-20261011T003940Z | 73,728 | 2026-10-11T00:39:40Z | WK: wk-clock-retention-20261011T003940Z |  |  | retained WK (excluded from cleanup) |
 | wk-history | 2,399,592,448 | 2026-10-11T00:41:21.311949+00:00 | WK: wk-history | [wk-history.md](../../../docs/history/data/wk-history.md) | [wk-history.001.csv](../../../docs/history/data/wk-history.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-source-inputs-20261011T004612Z | 69,632 | 2026-10-11T00:46:12Z | WK: wk-source-inputs-20261011T004612Z |  |  | retained WK (excluded from cleanup) |
 | wk-opt-split-20261011T005709Z | 27,344,896 | 2026-10-11T00:57:09Z | WK: wk-opt-split-20261011T005709Z |  |  | retained WK (excluded from cleanup) |
+| wk-terminal-inputs-20261011T011400Z | 303,718,400 | 2026-10-11T01:14:00Z | WK: wk-terminal-inputs-20261011T011400Z |  |  | retained WK (excluded from cleanup) |
