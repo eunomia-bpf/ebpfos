@@ -38,6 +38,29 @@ class PointerStoreDiagnostics(unittest.TestCase):
         text = FIELD_ERROR+'\n'+RAW.replace(FIELD_ERROR, 'R1 !read_ok')
         self.assertEqual(run.verifier_failure(text), ('R1 !read_ok', 48))
 
+    def check_misaligned_atomic(self, function, instruction, operation, size):
+        diagnostic = f'misaligned access off (0x0; 0xffffffffffffffff)+0 size {size}'
+        text = (f'Validating __wk_btf_{function.encode().hex()}() func#1...\n'
+                f'{instruction}: {operation}\n{diagnostic}\n'
+                'processed 15 insns (limit 1000000) max_states_per_insn 0\n')
+        self.assertEqual(run.verifier_failure(text), (diagnostic, instruction))
+        row = dict(id=0, function=function, compiled=True)
+        run.apply_verdict(row, dict(rc=-13, errno=13, stage='load'), text,
+                          'libbpf: prog: BPF program load failed')
+        self.assertEqual(row['own_body_verdict'], 'rejected')
+        self.assertEqual(row['verifier_instruction'], instruction)
+        self.assertEqual(row['verifier_message'], diagnostic)
+        self.assertEqual(row['verifier_class'], 'memory_alignment')
+        self.assertEqual(report.owner(report.cause(row), []), 'V')
+
+    def test_atomic_exchange_alignment_has_a_real_diagnostic(self):
+        self.check_misaligned_atomic('bpf_kptr_xchg', 19,
+            '(db) r0 = atomic64_xchg((u64 *)(r1 +0), r0)', 8)
+
+    def test_atomic_fetch_add_alignment_has_a_real_diagnostic(self):
+        self.check_misaligned_atomic('ebpfos_admission_binding_get', 12,
+            '(c3) r0 = atomic_fetch_add((u32 *)(r1 +0), r0)', 4)
+
     def test_completed_report_refreshes_only_stateless_parser(self):
         marker = object()
         with tempfile.TemporaryDirectory() as tmp:

@@ -184,7 +184,7 @@ def owner(cause, candidates):
     if category == 'koperation_registration': return 'U'
     if 'Named registers not implemented for this target' in cause: return 'P'
     if 'unimplemented opcode' in cause or 'unsupported LLVM opcode' in cause: return 'U'
-    if category in {'pointer_provenance','memory_bounds','offset_bounds','btf_prototype','btf_metadata','global_linkage','btf_failure','elf_section'}: return 'V'
+    if category in {'pointer_provenance','memory_bounds','memory_alignment','offset_bounds','btf_prototype','btf_metadata','global_linkage','btf_failure','elf_section'}: return 'V'
     if category in {'unresolved_symbol','unresolved_indirect_call','uncompiled_callee','unavailable_body','call_structure','dependency binding unresolved'}: return 'SC'
     # MC has identified a segmented access. Its missing obligation is the
     # original per-CPU area's typed producer, owned by U, not instruction

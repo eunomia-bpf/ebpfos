@@ -17,6 +17,8 @@ def classify(text):
     text = re.sub(r'__wk_btf_[0-9a-f]+', '<function>', text)
     if re.search(r'^pointer store: field authority\b', text, re.I):
         return 'field_authority'
+    if re.search(r'^misaligned access\b', text, re.I):
+        return 'memory_alignment'
     if text.startswith('no terminating verifier diagnostic'):
         return 'no_diagnostic_store' if 'memory store' in text else 'no_diagnostic'
     if re.search(r"^libbpf:.*bad (?:call|map) relo.*in section '",text,re.I):
@@ -64,7 +66,7 @@ def verifier_failure(text):
         r"not allowed|prohibited|unsupported|unreleased reference|recursive call|infinite loop|back-edge|"
         r"too (?:many|large|complex)|out of bounds|not a scalar|exceeds|unbounded|must be|expected.*(?:type|pointer)|"
         r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid|"
-        r"pointer store:|map is exclusively owned by another BPF program|"
+        r"pointer store:|misaligned access|map is exclusively owned by another BPF program|"
         r"kfunc btf_id \d+ is not registered as a KOperation|"
         r"bad relo|undefined symbol|failed to (?:resolve|find BTF)|not supported|do not support|"
         r"return value not void or scalar|\bR\d+ !read_ok\b|invalid|cannot", re.I)
@@ -77,5 +79,4 @@ def verifier_failure(text):
         kind = 'memory store' if opcode and int(opcode[1],16) & 7 in {2,3} else 'instruction'
         return 'no terminating verifier diagnostic (last instruction: '+kind+')', last_instruction
     return message(text), None
-
 
