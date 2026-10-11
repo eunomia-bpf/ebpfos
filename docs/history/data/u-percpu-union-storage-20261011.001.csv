@@ -1,0 +1,537 @@
+member,line_in_preview,record,key,value
+u-percpu-union-storage-20261011/apic-llc.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-cpu-core-reads/apic-driver.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-core-reads/apic.o""], ""rc"": 0}"
+u-percpu-union-storage-20261011/apic-llc.log.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/apic-llc.log.gz,1,field,mtriple,"bpf"","
+u-percpu-union-storage-20261011/apic-llc.log.gz,1,field,mcpu,"v3"","
+u-percpu-union-storage-20261011/apic-llc.log.gz,1,field,filetype,"obj"","
+u-percpu-union-storage-20261011/read-describe.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-core-reads/read-bpf"", ""describe"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/image/vmlinux""], ""rc"": 0}"
+u-percpu-union-storage-20261011/read-describe.log.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/apic-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-core-reads/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-cpu-core-reads/apic-driver.bc"", ""--btf"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-cpu-core-reads/apic.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-cpu-core-reads/apic.fields"", ""--report"", ""/workspaces/repository/.build/u-cpu-core-reads/apic.sites""], ""rc"": 0}"
+u-percpu-union-storage-20261011/apic-fields.log.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/read-llc.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-cpu-core-reads/read-lowered.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-core-reads/read.o""], ""rc"": 0}"
+u-percpu-union-storage-20261011/read-llc.log.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/read-llc.log.gz,1,field,mtriple,"bpf"","
+u-percpu-union-storage-20261011/read-llc.log.gz,1,field,mcpu,"v3"","
+u-percpu-union-storage-20261011/read-llc.log.gz,1,field,filetype,"obj"","
+u-percpu-union-storage-20261011/read-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-DCPU_NUMBER_OFFSET=81960"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_operands.c"", ""-o"", ""/workspaces/repository/.build/u-cpu-core-reads/read-source.bc""], ""rc"": 0}"
+u-percpu-union-storage-20261011/read-source.log.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/read-source.log.gz,1,field,DCPU_NUMBER_OFFSET,"81960"","
+u-percpu-union-storage-20261011/apic-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-core-reads/products/driver"", ""--input"", ""/workspaces/repository/.build/u-cpu-core-reads/complete-2000/types.bc"", ""--entry"", ""__lapic_update_tsc_freq"", ""--btf"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-cpu-core-reads/apic-driver.bc""], ""rc"": 0}"
+u-percpu-union-storage-20261011/apic-driver.log.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/apic-load-command.json.gz,0,json,argv.length,16
+u-percpu-union-storage-20261011/apic-load-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-union-storage-20261011/apic-load-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-union-storage-20261011/apic-load-command.json.gz,0,json,argv[2],-cpu
+u-percpu-union-storage-20261011/apic-load-command.json.gz,0,json,argv[3],host
+u-percpu-union-storage-20261011/apic-load-command.json.gz,0,json,argv[4],-smp
+u-percpu-union-storage-20261011/apic-load-command.json.gz,0,json,argv[5],4
+u-percpu-union-storage-20261011/apic-load-command.json.gz,0,json,argv[6],-m
+u-percpu-union-storage-20261011/apic-load-command.json.gz,0,json,argv[7],1024
+u-percpu-union-storage-20261011/apic-load-command.json.gz,0,json,argv[8],-kernel
+u-percpu-union-storage-20261011/apic-load-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+u-percpu-union-storage-20261011/apic-load-command.json.gz,0,json,argv[10],-initrd
+u-percpu-union-storage-20261011/apic-load-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-core-reads/apic-load-initramfs.gz
+u-percpu-union-storage-20261011/apic-load-command.json.gz,0,json,argv[12],-append
+u-percpu-union-storage-20261011/apic-load-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-union-storage-20261011/apic-load-command.json.gz,0,json,argv[14],-nographic
+u-percpu-union-storage-20261011/apic-load-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-union-storage-20261011/apic-load-command.json.gz,0,json,image_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+u-percpu-union-storage-20261011/read-lower.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-cpu-core-reads/read-source.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-core-reads/read-lowered.bc""], ""rc"": 0}"
+u-percpu-union-storage-20261011/read-lower.log.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/read-lower.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/kop-bindings.so"","
+u-percpu-union-storage-20261011/read-lower.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/assembly.so"","
+u-percpu-union-storage-20261011/read-lower.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-percpu-union-storage-20261011/read-native-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-cpu-core-reads/read-source.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-core-reads/read-native.o""], ""rc"": 0}"
+u-percpu-union-storage-20261011/read-native-object.log.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/read-native-object.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-percpu-union-storage-20261011/read-native-object.log.gz,1,field,filetype,"obj"","
+u-percpu-union-storage-20261011/read-control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_operands.cpp"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-cpu-core-reads/read-bpf""], ""rc"": 0}"
+u-percpu-union-storage-20261011/read-control-build.log.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/read-control-build.log.gz,1,field,std,"c++17"","
+u-percpu-union-storage-20261011/read-native-command.json.gz,0,json,argv.length,16
+u-percpu-union-storage-20261011/read-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-union-storage-20261011/read-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-union-storage-20261011/read-native-command.json.gz,0,json,argv[2],-cpu
+u-percpu-union-storage-20261011/read-native-command.json.gz,0,json,argv[3],host
+u-percpu-union-storage-20261011/read-native-command.json.gz,0,json,argv[4],-smp
+u-percpu-union-storage-20261011/read-native-command.json.gz,0,json,argv[5],4
+u-percpu-union-storage-20261011/read-native-command.json.gz,0,json,argv[6],-m
+u-percpu-union-storage-20261011/read-native-command.json.gz,0,json,argv[7],1024
+u-percpu-union-storage-20261011/read-native-command.json.gz,0,json,argv[8],-kernel
+u-percpu-union-storage-20261011/read-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-percpu-union-storage-20261011/read-native-command.json.gz,0,json,argv[10],-initrd
+u-percpu-union-storage-20261011/read-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-core-reads/read-native-initramfs.gz
+u-percpu-union-storage-20261011/read-native-command.json.gz,0,json,argv[12],-append
+u-percpu-union-storage-20261011/read-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-union-storage-20261011/read-native-command.json.gz,0,json,argv[14],-nographic
+u-percpu-union-storage-20261011/read-native-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-union-storage-20261011/read-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-percpu-union-storage-20261011/read-native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DNATIVE_ORACLE"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_operands.cpp"", ""/workspaces/repository/.build/u-cpu-core-reads/read-native.o"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-cpu-core-reads/read-native""], ""rc"": 0}"
+u-percpu-union-storage-20261011/read-native-build.log.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/read-native-build.log.gz,1,field,std,"c++17"","
+u-percpu-union-storage-20261011/read-candidate-command.json.gz,0,json,argv.length,16
+u-percpu-union-storage-20261011/read-candidate-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-union-storage-20261011/read-candidate-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-union-storage-20261011/read-candidate-command.json.gz,0,json,argv[2],-cpu
+u-percpu-union-storage-20261011/read-candidate-command.json.gz,0,json,argv[3],host
+u-percpu-union-storage-20261011/read-candidate-command.json.gz,0,json,argv[4],-smp
+u-percpu-union-storage-20261011/read-candidate-command.json.gz,0,json,argv[5],4
+u-percpu-union-storage-20261011/read-candidate-command.json.gz,0,json,argv[6],-m
+u-percpu-union-storage-20261011/read-candidate-command.json.gz,0,json,argv[7],1024
+u-percpu-union-storage-20261011/read-candidate-command.json.gz,0,json,argv[8],-kernel
+u-percpu-union-storage-20261011/read-candidate-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+u-percpu-union-storage-20261011/read-candidate-command.json.gz,0,json,argv[10],-initrd
+u-percpu-union-storage-20261011/read-candidate-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-core-reads/read-candidate-initramfs.gz
+u-percpu-union-storage-20261011/read-candidate-command.json.gz,0,json,argv[12],-append
+u-percpu-union-storage-20261011/read-candidate-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-union-storage-20261011/read-candidate-command.json.gz,0,json,argv[14],-nographic
+u-percpu-union-storage-20261011/read-candidate-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-union-storage-20261011/read-candidate-command.json.gz,0,json,image_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,4,observation,text,"APIC {'apic.json': '{""rc"":-2,""errno"":2,""stage"":""open"",""load_instructions"":0,""global_functions"":0}\n', 'apic.verifier': '', 'libbpf.log': ""libbpf: elf: skipping unrecognized data section(24) .eh_frame\nlibbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame\nlibbpf: failed to find BTF for extern 'clockevents_update_freq' [44] section: -2\n""}"
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,21,observation,text,OPERAND case=read admitted=1 errno=0 executed=1 global=0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,21,field,case,read
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,21,field,admitted,1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,21,field,errno,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,21,field,executed,1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,21,field,global,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,22,observation,text,OPERAND case=update admitted=1 errno=0 executed=0 global=0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,22,field,case,update
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,22,field,admitted,1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,22,field,errno,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,22,field,executed,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,22,field,global,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,23,observation,text,OPERAND case=missing_field admitted=0 errno=13 executed=0 global=0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,23,field,case,missing_field
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,23,field,admitted,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,23,field,errno,13
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,23,field,executed,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,23,field,global,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,24,observation,text,OPERAND case=other_global_field admitted=0 errno=13 executed=0 global=0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,24,field,case,other_global_field
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,24,field,admitted,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,24,field,errno,13
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,24,field,executed,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,24,field,global,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,25,observation,text,OPERAND case=null_argument admitted=0 errno=13 executed=0 global=1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,25,field,case,null_argument
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,25,field,admitted,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,25,field,errno,13
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,25,field,executed,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,25,field,global,1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,26,observation,text,OPERAND case=selected_argument admitted=0 errno=22 executed=0 global=1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,26,field,case,selected_argument
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,26,field,admitted,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,26,field,errno,22
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,26,field,executed,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,26,field,global,1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,27,observation,text,OPERAND case=untrusted_argument admitted=0 errno=13 executed=0 global=1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,27,field,case,untrusted_argument
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,27,field,admitted,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,27,field,errno,13
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,27,field,executed,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,27,field,global,1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,28,observation,text,OPERAND case=global_read admitted=1 errno=0 executed=1 global=1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,28,field,case,global_read
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,28,field,admitted,1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,28,field,errno,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,28,field,executed,1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,28,field,global,1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,29,observation,text,OPERAND case=global_update admitted=1 errno=0 executed=0 global=1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,29,field,case,global_update
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,29,field,admitted,1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,29,field,errno,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,29,field,executed,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,29,field,global,1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,30,observation,text,OPERAND case=global_missing_field admitted=0 errno=13 executed=0 global=1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,30,field,case,global_missing_field
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,30,field,admitted,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,30,field,errno,13
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,30,field,executed,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,30,field,global,1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,31,observation,text,OPERAND case=global_other_field admitted=0 errno=13 executed=0 global=1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,31,field,case,global_other_field
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,31,field,admitted,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,31,field,errno,13
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,31,field,executed,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,31,field,global,1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,32,observation,text,OPERAND case=incompatible_pointee admitted=0 errno=13 executed=0 global=1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,32,field,case,incompatible_pointee
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,32,field,admitted,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,32,field,errno,13
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,32,field,executed,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,32,field,global,1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,33,observation,text,OPERAND case=template_dereference admitted=0 errno=13 executed=0 global=1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,33,field,case,template_dereference
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,33,field,admitted,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,33,field,errno,13
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,33,field,executed,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,33,field,global,1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,34,observation,text,OPERAND case=scalar_argument admitted=0 errno=22 executed=0 global=1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,34,field,case,scalar_argument
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,34,field,admitted,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,34,field,errno,22
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,34,field,executed,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,34,field,global,1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,35,observation,text,OPERAND case=offset_argument admitted=0 errno=13 executed=0 global=1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,35,field,case,offset_argument
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,35,field,admitted,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,35,field,errno,13
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,35,field,executed,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,35,field,global,1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,36,observation,text,OPERAND case=global_chain admitted=1 errno=0 executed=1 global=1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,36,field,case,global_chain
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,36,field,admitted,1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,36,field,errno,0
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,36,field,executed,1
+u-percpu-union-storage-20261011/focused/replay-fixed.log.gz,36,field,global,1
+u-percpu-union-storage-20261011/focused/storage-test.log.gz,9,observation,text,if result.returncode: raise RuntimeError(result.stdout+result.stderr)
+u-percpu-union-storage-20261011/focused/baseline.json.gz,0,json,stage,assembly-requirements
+u-percpu-union-storage-20261011/focused/baseline.json.gz,0,json,diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in __lapic_update_tsc_freq at line 2160750402
+"
+u-percpu-union-storage-20261011/focused/baseline.json.gz,0,json,object,
+u-percpu-union-storage-20261011/focused/storage-test-third.log.gz,2,observation,text,"precise PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 5, 'fixed_memory_equalities': 0, 'forward_enums': 0, 'global_storage_roots': 3, 'import_prototypes': 0, 'integer_pointer_values': 2, 'koperation_pointer_results': 0, 'loop_pointer_values': 0, 'pointer_exchanges': 0, 'pointer_values': 7, 'prototypes': 0, 'read_chain_loads': 0, 'same_object_pointer_differences': 0, 'typed_object_parameters': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0}"
+u-percpu-union-storage-20261011/focused/storage-test-third.log.gz,3,observation,text,"forward PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 5, 'fixed_memory_equalities': 0, 'forward_enums': 0, 'global_storage_roots': 3, 'import_prototypes': 0, 'integer_pointer_values': 2, 'koperation_pointer_results': 0, 'loop_pointer_values': 0, 'pointer_exchanges': 0, 'pointer_values': 7, 'prototypes': 0, 'read_chain_loads': 0, 'same_object_pointer_differences': 0, 'typed_object_parameters': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0}"
+u-percpu-union-storage-20261011/focused/storage-test-third.log.gz,4,observation,text,"integer_expression PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 5, 'fixed_memory_equalities': 0, 'forward_enums': 0, 'global_storage_roots': 3, 'import_prototypes': 0, 'integer_pointer_values': 2, 'koperation_pointer_results': 0, 'loop_pointer_values': 0, 'pointer_exchanges': 0, 'pointer_values': 7, 'prototypes': 0, 'read_chain_loads': 0, 'same_object_pointer_differences': 0, 'typed_object_parameters': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0}"
+u-percpu-union-storage-20261011/focused/storage-test-third.log.gz,5,observation,text,"missing PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 1, 'fixed_memory_equalities': 0, 'forward_enums': 0, 'global_storage_roots': 1, 'import_prototypes': 0, 'integer_pointer_values': 0, 'koperation_pointer_results': 0, 'loop_pointer_values': 0, 'pointer_exchanges': 0, 'pointer_values': 1, 'prototypes': 0, 'read_chain_loads': 0, 'same_object_pointer_differences': 0, 'typed_object_parameters': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0}"
+u-percpu-union-storage-20261011/focused/storage-test-third.log.gz,6,observation,text,"extern PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 1, 'fixed_memory_equalities': 0, 'forward_enums': 0, 'global_storage_roots': 1, 'import_prototypes': 0, 'integer_pointer_values': 0, 'koperation_pointer_results': 0, 'loop_pointer_values': 0, 'pointer_exchanges': 0, 'pointer_values': 1, 'prototypes': 0, 'read_chain_loads': 0, 'same_object_pointer_differences': 0, 'typed_object_parameters': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0}"
+u-percpu-union-storage-20261011/focused/storage-test-third.log.gz,7,observation,text,"expression PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 1, 'fixed_memory_equalities': 0, 'forward_enums': 0, 'global_storage_roots': 1, 'import_prototypes': 0, 'integer_pointer_values': 0, 'koperation_pointer_results': 0, 'loop_pointer_values': 0, 'pointer_exchanges': 0, 'pointer_values': 1, 'prototypes': 0, 'read_chain_loads': 0, 'same_object_pointer_differences': 0, 'typed_object_parameters': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0}"
+u-percpu-union-storage-20261011/focused/storage-test-third.log.gz,8,observation,text,"wrong_source PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 0, 'fixed_memory_equalities': 0, 'forward_enums': 0, 'global_storage_roots': 0, 'import_prototypes': 0, 'integer_pointer_values': 0, 'koperation_pointer_results': 0, 'loop_pointer_values': 0, 'pointer_exchanges': 0, 'pointer_values': 0, 'prototypes': 0, 'read_chain_loads': 0, 'same_object_pointer_differences': 0, 'typed_object_parameters': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0}"
+u-percpu-union-storage-20261011/focused/storage-test-third.log.gz,9,observation,text,"wrong_ir PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 0, 'fixed_memory_equalities': 0, 'forward_enums': 0, 'global_storage_roots': 0, 'import_prototypes': 0, 'integer_pointer_values': 0, 'koperation_pointer_results': 0, 'loop_pointer_values': 0, 'pointer_exchanges': 0, 'pointer_values': 0, 'prototypes': 0, 'read_chain_loads': 0, 'same_object_pointer_differences': 0, 'typed_object_parameters': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0}"
+u-percpu-union-storage-20261011/focused/storage-test-third.log.gz,10,observation,text,"wrong_bound PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 2, 'fixed_memory_equalities': 0, 'forward_enums': 0, 'global_storage_roots': 2, 'import_prototypes': 0, 'integer_pointer_values': 0, 'koperation_pointer_results': 0, 'loop_pointer_values': 0, 'pointer_exchanges': 0, 'pointer_values': 2, 'prototypes': 0, 'read_chain_loads': 0, 'same_object_pointer_differences': 0, 'typed_object_parameters': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0}"
+u-percpu-union-storage-20261011/focused/storage-test-third.log.gz,11,observation,text,"ambiguous PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 2, 'fixed_memory_equalities': 0, 'forward_enums': 0, 'global_storage_roots': 2, 'import_prototypes': 0, 'integer_pointer_values': 0, 'koperation_pointer_results': 0, 'loop_pointer_values': 0, 'pointer_exchanges': 0, 'pointer_values': 2, 'prototypes': 0, 'read_chain_loads': 0, 'same_object_pointer_differences': 0, 'typed_object_parameters': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0}"
+u-percpu-union-storage-20261011/focused/storage-test-final.log.gz,2,observation,text,"precise PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 5, 'fixed_memory_equalities': 0, 'forward_enums': 0, 'global_storage_roots': 3, 'import_prototypes': 0, 'integer_pointer_values': 2, 'koperation_pointer_results': 0, 'loop_pointer_values': 0, 'pointer_exchanges': 0, 'pointer_values': 7, 'prototypes': 0, 'read_chain_loads': 0, 'same_object_pointer_differences': 0, 'typed_object_parameters': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0}"
+u-percpu-union-storage-20261011/focused/storage-test-final.log.gz,3,observation,text,"forward PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 5, 'fixed_memory_equalities': 0, 'forward_enums': 0, 'global_storage_roots': 3, 'import_prototypes': 0, 'integer_pointer_values': 2, 'koperation_pointer_results': 0, 'loop_pointer_values': 0, 'pointer_exchanges': 0, 'pointer_values': 7, 'prototypes': 0, 'read_chain_loads': 0, 'same_object_pointer_differences': 0, 'typed_object_parameters': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0}"
+u-percpu-union-storage-20261011/focused/storage-test-final.log.gz,4,observation,text,"integer_expression PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 5, 'fixed_memory_equalities': 0, 'forward_enums': 0, 'global_storage_roots': 3, 'import_prototypes': 0, 'integer_pointer_values': 2, 'koperation_pointer_results': 0, 'loop_pointer_values': 0, 'pointer_exchanges': 0, 'pointer_values': 7, 'prototypes': 0, 'read_chain_loads': 0, 'same_object_pointer_differences': 0, 'typed_object_parameters': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0}"
+u-percpu-union-storage-20261011/focused/storage-test-final.log.gz,5,observation,text,"missing PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 1, 'fixed_memory_equalities': 0, 'forward_enums': 0, 'global_storage_roots': 1, 'import_prototypes': 0, 'integer_pointer_values': 0, 'koperation_pointer_results': 0, 'loop_pointer_values': 0, 'pointer_exchanges': 0, 'pointer_values': 1, 'prototypes': 0, 'read_chain_loads': 0, 'same_object_pointer_differences': 0, 'typed_object_parameters': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0}"
+u-percpu-union-storage-20261011/focused/storage-test-final.log.gz,6,observation,text,"extern PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 1, 'fixed_memory_equalities': 0, 'forward_enums': 0, 'global_storage_roots': 1, 'import_prototypes': 0, 'integer_pointer_values': 0, 'koperation_pointer_results': 0, 'loop_pointer_values': 0, 'pointer_exchanges': 0, 'pointer_values': 1, 'prototypes': 0, 'read_chain_loads': 0, 'same_object_pointer_differences': 0, 'typed_object_parameters': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0}"
+u-percpu-union-storage-20261011/focused/storage-test-final.log.gz,7,observation,text,"expression PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 1, 'fixed_memory_equalities': 0, 'forward_enums': 0, 'global_storage_roots': 1, 'import_prototypes': 0, 'integer_pointer_values': 0, 'koperation_pointer_results': 0, 'loop_pointer_values': 0, 'pointer_exchanges': 0, 'pointer_values': 1, 'prototypes': 0, 'read_chain_loads': 0, 'same_object_pointer_differences': 0, 'typed_object_parameters': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0}"
+u-percpu-union-storage-20261011/focused/storage-test-final.log.gz,8,observation,text,"wrong_source PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 0, 'fixed_memory_equalities': 0, 'forward_enums': 0, 'global_storage_roots': 0, 'import_prototypes': 0, 'integer_pointer_values': 0, 'koperation_pointer_results': 0, 'loop_pointer_values': 0, 'pointer_exchanges': 0, 'pointer_values': 0, 'prototypes': 0, 'read_chain_loads': 0, 'same_object_pointer_differences': 0, 'typed_object_parameters': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0}"
+u-percpu-union-storage-20261011/focused/storage-test-final.log.gz,9,observation,text,"wrong_ir PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 0, 'fixed_memory_equalities': 0, 'forward_enums': 0, 'global_storage_roots': 0, 'import_prototypes': 0, 'integer_pointer_values': 0, 'koperation_pointer_results': 0, 'loop_pointer_values': 0, 'pointer_exchanges': 0, 'pointer_values': 0, 'prototypes': 0, 'read_chain_loads': 0, 'same_object_pointer_differences': 0, 'typed_object_parameters': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0}"
+u-percpu-union-storage-20261011/focused/storage-test-final.log.gz,10,observation,text,"wrong_bound PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 2, 'fixed_memory_equalities': 0, 'forward_enums': 0, 'global_storage_roots': 2, 'import_prototypes': 0, 'integer_pointer_values': 0, 'koperation_pointer_results': 0, 'loop_pointer_values': 0, 'pointer_exchanges': 0, 'pointer_values': 2, 'prototypes': 0, 'read_chain_loads': 0, 'same_object_pointer_differences': 0, 'typed_object_parameters': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0}"
+u-percpu-union-storage-20261011/focused/storage-test-final.log.gz,11,observation,text,"ambiguous PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 2, 'fixed_memory_equalities': 0, 'forward_enums': 0, 'global_storage_roots': 2, 'import_prototypes': 0, 'integer_pointer_values': 0, 'koperation_pointer_results': 0, 'loop_pointer_values': 0, 'pointer_exchanges': 0, 'pointer_values': 2, 'prototypes': 0, 'read_chain_loads': 0, 'same_object_pointer_differences': 0, 'typed_object_parameters': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0}"
+u-percpu-union-storage-20261011/focused/kop-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-fPIC"", ""-shared"", ""-Wl,-z,defs"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""tools/componentizer/idioms/koperation_bindings.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-o"", "".build/u-cpu-core-reads/kop-bindings.so""], ""rc"": 0}"
+u-percpu-union-storage-20261011/focused/kop-build.log.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/focused/kop-build.log.gz,1,field,std,"c++17"","
+u-percpu-union-storage-20261011/focused/kop-build.log.gz,1,field,std,"c++17"","
+u-percpu-union-storage-20261011/focused/replay.log.gz,10,observation,text,ImportError: dynamic module does not define module export function (PyInit_types)
+u-percpu-union-storage-20261011/focused/inspect-new-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", "".build/u-cpu-core-reads/inspect.cpp"", ""-O1"", ""-Itools/componentizer"", ""-Ikernel/tools/lib"", ""-Ikernel/tools/include"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-L.build/libbpf-syscall-probe/build"", ""-lbpf"", ""-Wl,-rpath,/workspaces/repository/.build/libbpf-syscall-probe/build"", ""-o"", "".build/u-cpu-core-reads/inspect-new""], ""rc"": 0}"
+u-percpu-union-storage-20261011/focused/inspect-new-build.log.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/focused/inspect-new-build.log.gz,1,field,std,"c++17"","
+u-percpu-union-storage-20261011/focused/inspect-new-build.log.gz,1,field,std,"c++17"","
+u-percpu-union-storage-20261011/focused/storage-test-second.log.gz,9,observation,text,if result.returncode: raise RuntimeError(result.stdout+result.stderr)
+u-percpu-union-storage-20261011/focused/storage-test-second.log.gz,11,observation,text,RuntimeError: hidden_pointer_union: unexpected physical union match
+u-percpu-union-storage-20261011/focused/types-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-fPIC"", ""-shared"", ""-Wl,-z,defs"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""tools/componentizer/btf_type_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-o"", "".build/u-cpu-core-reads/types.so""], ""rc"": 0}"
+u-percpu-union-storage-20261011/focused/types-build.log.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/focused/types-build.log.gz,1,field,std,"c++17"","
+u-percpu-union-storage-20261011/focused/types-build.log.gz,1,field,std,"c++17"","
+u-percpu-union-storage-20261011/focused/complete.json.gz,0,json,.length,2
+u-percpu-union-storage-20261011/focused/complete.json.gz,0,json,[0].id,20908
+u-percpu-union-storage-20261011/focused/complete.json.gz,0,json,[0].stage,types
+u-percpu-union-storage-20261011/focused/complete.json.gz,0,json,[0].diagnostic,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in __const_udelay: void (i64) line=203
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":1,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+u-percpu-union-storage-20261011/focused/complete.json.gz,0,json,[0].object,
+u-percpu-union-storage-20261011/focused/complete.json.gz,0,json,[1].id,2000
+u-percpu-union-storage-20261011/focused/complete.json.gz,0,json,[1].stage,compiled
+u-percpu-union-storage-20261011/focused/complete.json.gz,0,json,[1].diagnostic,
+u-percpu-union-storage-20261011/focused/complete.json.gz,0,json,[1].object,/workspaces/repository/.build/u-cpu-core-reads/complete-2000/program.o
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-idioms-next/products/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/u-cpu-core-reads/baseline-2000/types.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-core-reads/baseline-2000/assembly-requirements.bc""], ""rc"": 1}"
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/assembly-requirements.gz,1,json_log_field,rc,1
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-idioms-next/products/assembly.so"","
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/assembly-requirements.gz,2,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in __lapic_update_tsc_freq at line 2160750402
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/assembly-requirements.gz,2,field,opcode,MOV64rm;
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-idioms-next/products/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-idioms-next/products/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-cpu-core-reads/baseline-2000/idioms.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-core-reads/baseline-2000/assembly.bc""], ""rc"": 0}"
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/assembly.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-idioms-next/products/kop-bindings.so"","
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-idioms-next/products/assembly.so"","
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-idioms-next/products/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-idioms-next/products/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-idioms-next/products/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-idioms-next/products/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-idioms-next/products/offsets.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/u-cpu-core-reads/baseline-2000/assembly.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-core-reads/baseline-2000/optimize.bc""], ""rc"": 0}"
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/optimize.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-idioms-next/products/memory.so"","
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-idioms-next/products/bounds.so"","
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-idioms-next/products/cttz.so"","
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-idioms-next/products/returns.so"","
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-idioms-next/products/offsets.so"","
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-idioms-next/products/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-idioms-next/products/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-idioms-next/products/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-idioms-next/products/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-idioms-next/products/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-idioms-next/products/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-cpu-core-reads/baseline-2000/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-core-reads/baseline-2000/types.bc""], ""rc"": 0}"
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-idioms-next/products/types.so"","
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-idioms-next/products/abi.so"","
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-idioms-next/products/arg-packets.so"","
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-idioms-next/products/subprograms.so"","
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-idioms-next/products/fences.so"","
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-idioms-next/products/wide-integers.so"","
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,6,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":1,""integer_pointer_values"":0,""koperation_pointer_results"":1,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":2,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,6,json_log_field,call_parameters,1
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,6,json_log_field,container_relations,0
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,6,json_log_field,field_accesses,0
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,6,json_log_field,fixed_memory_equalities,0
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,6,json_log_field,forward_enums,0
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,6,json_log_field,global_storage_roots,0
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,6,json_log_field,import_prototypes,1
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,6,json_log_field,integer_pointer_values,0
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,6,json_log_field,koperation_pointer_results,1
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,6,json_log_field,loop_pointer_values,0
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,6,json_log_field,pointer_exchanges,0
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,6,json_log_field,pointer_values,2
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,6,json_log_field,prototypes,0
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,6,json_log_field,read_chain_loads,0
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,6,json_log_field,same_object_pointer_differences,0
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,6,json_log_field,typed_object_parameters,0
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,6,json_log_field,unused_pointer_operands,0
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/types.gz,6,json_log_field,user_address_copies,0
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-idioms-next/products/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-idioms-next/products/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-idioms-next/products/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/u-cpu-core-reads/lapic/2000.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-core-reads/baseline-2000/idioms.bc""], ""rc"": 0}"
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/idioms.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-idioms-next/products/sections.so"","
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-idioms-next/products/clamp.so"","
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-idioms-next/products/fences.so"","
+u-percpu-union-storage-20261011/focused/baseline-logs/2000/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/u-cpu-core-reads/complete-2000/types.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-core-reads/complete-2000/assembly-requirements.bc""], ""rc"": 0}"
+u-percpu-union-storage-20261011/focused/complete-logs/2000/assembly-requirements.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/focused/complete-logs/2000/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/assembly.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-cpu-core-reads/complete-2000/idioms.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-core-reads/complete-2000/assembly.bc""], ""rc"": 0}"
+u-percpu-union-storage-20261011/focused/complete-logs/2000/assembly.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/focused/complete-logs/2000/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/kop-bindings.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/assembly.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/offsets.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/u-cpu-core-reads/complete-2000/assembly.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-core-reads/complete-2000/optimize.bc""], ""rc"": 0}"
+u-percpu-union-storage-20261011/focused/complete-logs/2000/optimize.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/focused/complete-logs/2000/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/memory.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/bounds.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/cttz.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/returns.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/offsets.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-cpu-core-reads/complete-2000/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-core-reads/complete-2000/types.bc""], ""rc"": 0}"
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/types.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/abi.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/arg-packets.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/subprograms.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/fences.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/wide-integers.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,6,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":1,""integer_pointer_values"":0,""koperation_pointer_results"":1,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":2,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,6,json_log_field,call_parameters,1
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,6,json_log_field,container_relations,0
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,6,json_log_field,field_accesses,0
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,6,json_log_field,fixed_memory_equalities,0
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,6,json_log_field,forward_enums,0
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,6,json_log_field,global_storage_roots,0
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,6,json_log_field,import_prototypes,1
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,6,json_log_field,integer_pointer_values,0
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,6,json_log_field,koperation_pointer_results,1
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,6,json_log_field,loop_pointer_values,0
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,6,json_log_field,pointer_exchanges,0
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,6,json_log_field,pointer_values,2
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,6,json_log_field,prototypes,0
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,6,json_log_field,read_chain_loads,0
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,6,json_log_field,same_object_pointer_differences,0
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,6,json_log_field,typed_object_parameters,0
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,6,json_log_field,unused_pointer_operands,0
+u-percpu-union-storage-20261011/focused/complete-logs/2000/types.gz,6,json_log_field,user_address_copies,0
+u-percpu-union-storage-20261011/focused/complete-logs/2000/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-cpu-core-reads/complete-2000/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-core-reads/complete-2000/program.o""], ""rc"": 0}"
+u-percpu-union-storage-20261011/focused/complete-logs/2000/codegen.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/focused/complete-logs/2000/codegen.gz,1,field,mtriple,"bpf"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/codegen.gz,1,field,mcpu,"v3"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/codegen.gz,1,field,filetype,"obj"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/u-cpu-core-reads/lapic/2000.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-core-reads/complete-2000/idioms.bc""], ""rc"": 0}"
+u-percpu-union-storage-20261011/focused/complete-logs/2000/idioms.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/focused/complete-logs/2000/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/sections.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/clamp.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/fences.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/2000/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+u-percpu-union-storage-20261011/focused/complete-logs/20908/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-cpu-core-reads/complete-20908/idioms.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-core-reads/complete-20908/assembly.bc""], ""rc"": 0}"
+u-percpu-union-storage-20261011/focused/complete-logs/20908/assembly.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/focused/complete-logs/20908/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/kop-bindings.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/20908/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/assembly.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/20908/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-percpu-union-storage-20261011/focused/complete-logs/20908/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/offsets.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/u-cpu-core-reads/complete-20908/assembly.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-core-reads/complete-20908/optimize.bc""], ""rc"": 0}"
+u-percpu-union-storage-20261011/focused/complete-logs/20908/optimize.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/focused/complete-logs/20908/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/memory.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/20908/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/bounds.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/20908/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/cttz.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/20908/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/returns.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/20908/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/offsets.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/20908/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-cpu-core-reads/complete-20908/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-core-reads/complete-20908/types.bc""], ""rc"": 1}"
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,1,json_log_field,rc,1
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/types.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/abi.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/arg-packets.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/subprograms.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/fences.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/wide-integers.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,5,observation,text,LLVM ERROR: unresolved indirect call target set before BPF code generation
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,7,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":1,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,7,json_log_field,call_parameters,0
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,7,json_log_field,container_relations,0
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,7,json_log_field,field_accesses,0
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,7,json_log_field,fixed_memory_equalities,0
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,7,json_log_field,forward_enums,0
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,7,json_log_field,global_storage_roots,0
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,7,json_log_field,import_prototypes,1
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,7,json_log_field,integer_pointer_values,0
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,7,json_log_field,koperation_pointer_results,0
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,7,json_log_field,loop_pointer_values,0
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,7,json_log_field,pointer_exchanges,0
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,7,json_log_field,pointer_values,0
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,7,json_log_field,prototypes,0
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,7,json_log_field,read_chain_loads,0
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,7,json_log_field,same_object_pointer_differences,0
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,7,json_log_field,typed_object_parameters,0
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,7,json_log_field,unused_pointer_operands,0
+u-percpu-union-storage-20261011/focused/complete-logs/20908/types.gz,7,json_log_field,user_address_copies,0
+u-percpu-union-storage-20261011/focused/complete-logs/20908/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-core-reads/products/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/u-cpu-core-reads/selected/20908.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-core-reads/complete-20908/idioms.bc""], ""rc"": 0}"
+u-percpu-union-storage-20261011/focused/complete-logs/20908/idioms.gz,1,json_log_field,rc,0
+u-percpu-union-storage-20261011/focused/complete-logs/20908/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/sections.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/20908/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/clamp.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/20908/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-core-reads/products/fences.so"","
+u-percpu-union-storage-20261011/focused/complete-logs/20908/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+u-percpu-union-storage-20261011/apic/apic.json.gz,0,json,rc,-2
+u-percpu-union-storage-20261011/apic/apic.json.gz,0,json,errno,2
+u-percpu-union-storage-20261011/apic/apic.json.gz,0,json,stage,open
+u-percpu-union-storage-20261011/apic/apic.json.gz,0,json,load_instructions,0
+u-percpu-union-storage-20261011/apic/apic.json.gz,0,json,global_functions,0
+u-percpu-union-storage-20261011/apic/libbpf.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'clockevents_update_freq' [44] section: -2
+u-percpu-union-storage-20261011/read-candidate/effects.csv.gz,0,json,rows,3072
+u-percpu-union-storage-20261011/read-candidate/effects.csv.gz,0,json,columns.length,4
+u-percpu-union-storage-20261011/read-candidate/effects.csv.gz,0,json,columns[0],cpu
+u-percpu-union-storage-20261011/read-candidate/effects.csv.gz,0,json,columns[1],case
+u-percpu-union-storage-20261011/read-candidate/effects.csv.gz,0,json,columns[2],contract
+u-percpu-union-storage-20261011/read-candidate/effects.csv.gz,0,json,columns[3],result
+u-percpu-union-storage-20261011/read-candidate/effects.csv.gz,0,json,malformed_rows,0
+u-percpu-union-storage-20261011/read-candidate/effects.csv.gz,0,json,header_recognized,true
+u-percpu-union-storage-20261011/read-candidate/effects.csv.gz,0,json,preface.length,0
+u-percpu-union-storage-20261011/read-candidate/effects.csv.gz,0,json,schema_known,true
+u-percpu-union-storage-20261011/read-candidate/effects.csv.gz,0,json,schema_source,named header
+u-percpu-union-storage-20261011/read-candidate/effects.csv.gz,0,json,counts.result.0,768
+u-percpu-union-storage-20261011/read-candidate/effects.csv.gz,0,json,counts.result.1,768
+u-percpu-union-storage-20261011/read-candidate/effects.csv.gz,0,json,counts.result.2,768
+u-percpu-union-storage-20261011/read-candidate/effects.csv.gz,0,json,counts.result.3,768
+u-percpu-union-storage-20261011/read-candidate/effects.csv.gz,0,json,outcomes.length,0
+u-percpu-union-storage-20261011/read-candidate/effects.csv.gz,0,json,small_rows.length,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,3,observation,text,OPERAND case=read admitted=1 errno=0 executed=1 global=0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,3,field,case,read
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,3,field,admitted,1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,3,field,errno,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,3,field,executed,1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,3,field,global,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,4,observation,text,OPERAND case=update admitted=1 errno=0 executed=0 global=0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,4,field,case,update
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,4,field,admitted,1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,4,field,errno,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,4,field,executed,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,4,field,global,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,5,observation,text,OPERAND case=missing_field admitted=0 errno=13 executed=0 global=0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,5,field,case,missing_field
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,5,field,admitted,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,5,field,errno,13
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,5,field,executed,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,5,field,global,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,6,observation,text,OPERAND case=other_global_field admitted=0 errno=13 executed=0 global=0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,6,field,case,other_global_field
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,6,field,admitted,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,6,field,errno,13
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,6,field,executed,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,6,field,global,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,7,observation,text,OPERAND case=null_argument admitted=0 errno=13 executed=0 global=1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,7,field,case,null_argument
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,7,field,admitted,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,7,field,errno,13
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,7,field,executed,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,7,field,global,1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,8,observation,text,OPERAND case=selected_argument admitted=0 errno=22 executed=0 global=1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,8,field,case,selected_argument
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,8,field,admitted,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,8,field,errno,22
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,8,field,executed,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,8,field,global,1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,9,observation,text,OPERAND case=untrusted_argument admitted=0 errno=13 executed=0 global=1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,9,field,case,untrusted_argument
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,9,field,admitted,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,9,field,errno,13
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,9,field,executed,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,9,field,global,1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,10,observation,text,OPERAND case=global_read admitted=1 errno=0 executed=1 global=1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,10,field,case,global_read
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,10,field,admitted,1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,10,field,errno,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,10,field,executed,1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,10,field,global,1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,11,observation,text,OPERAND case=global_update admitted=1 errno=0 executed=0 global=1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,11,field,case,global_update
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,11,field,admitted,1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,11,field,errno,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,11,field,executed,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,11,field,global,1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,12,observation,text,OPERAND case=global_missing_field admitted=0 errno=13 executed=0 global=1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,12,field,case,global_missing_field
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,12,field,admitted,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,12,field,errno,13
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,12,field,executed,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,12,field,global,1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,13,observation,text,OPERAND case=global_other_field admitted=0 errno=13 executed=0 global=1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,13,field,case,global_other_field
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,13,field,admitted,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,13,field,errno,13
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,13,field,executed,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,13,field,global,1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,14,observation,text,OPERAND case=incompatible_pointee admitted=0 errno=13 executed=0 global=1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,14,field,case,incompatible_pointee
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,14,field,admitted,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,14,field,errno,13
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,14,field,executed,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,14,field,global,1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,15,observation,text,OPERAND case=template_dereference admitted=0 errno=13 executed=0 global=1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,15,field,case,template_dereference
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,15,field,admitted,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,15,field,errno,13
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,15,field,executed,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,15,field,global,1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,16,observation,text,OPERAND case=scalar_argument admitted=0 errno=22 executed=0 global=1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,16,field,case,scalar_argument
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,16,field,admitted,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,16,field,errno,22
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,16,field,executed,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,16,field,global,1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,17,observation,text,OPERAND case=offset_argument admitted=0 errno=13 executed=0 global=1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,17,field,case,offset_argument
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,17,field,admitted,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,17,field,errno,13
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,17,field,executed,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,17,field,global,1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,18,observation,text,OPERAND case=global_chain admitted=1 errno=0 executed=1 global=1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,18,field,case,global_chain
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,18,field,admitted,1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,18,field,errno,0
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,18,field,executed,1
+u-percpu-union-storage-20261011/read-candidate/control.log.gz,18,field,global,1
+u-percpu-union-storage-20261011/read-native/effects.csv.gz,0,json,rows,3072
+u-percpu-union-storage-20261011/read-native/effects.csv.gz,0,json,columns.length,4
+u-percpu-union-storage-20261011/read-native/effects.csv.gz,0,json,columns[0],cpu
+u-percpu-union-storage-20261011/read-native/effects.csv.gz,0,json,columns[1],case
+u-percpu-union-storage-20261011/read-native/effects.csv.gz,0,json,columns[2],contract
+u-percpu-union-storage-20261011/read-native/effects.csv.gz,0,json,columns[3],result
+u-percpu-union-storage-20261011/read-native/effects.csv.gz,0,json,malformed_rows,0
+u-percpu-union-storage-20261011/read-native/effects.csv.gz,0,json,header_recognized,true
+u-percpu-union-storage-20261011/read-native/effects.csv.gz,0,json,preface.length,0
+u-percpu-union-storage-20261011/read-native/effects.csv.gz,0,json,schema_known,true
+u-percpu-union-storage-20261011/read-native/effects.csv.gz,0,json,schema_source,named header
+u-percpu-union-storage-20261011/read-native/effects.csv.gz,0,json,counts.result.0,768
+u-percpu-union-storage-20261011/read-native/effects.csv.gz,0,json,counts.result.1,768
+u-percpu-union-storage-20261011/read-native/effects.csv.gz,0,json,counts.result.2,768
+u-percpu-union-storage-20261011/read-native/effects.csv.gz,0,json,counts.result.3,768
+u-percpu-union-storage-20261011/read-native/effects.csv.gz,0,json,outcomes.length,0
+u-percpu-union-storage-20261011/read-native/effects.csv.gz,0,json,small_rows.length,0
+u-percpu-union-storage-20261011:artifact-counts,0,json,regular_files,140
+u-percpu-union-storage-20261011:artifact-counts,0,json,member_bytes,7155853
+u-percpu-union-storage-20261011:artifact-counts,0,json,extensions..gz,140
