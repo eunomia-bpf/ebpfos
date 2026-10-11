@@ -1,0 +1,7 @@
+run,mode,policy,trials,source_entries,held_enrollments,positive_samples,count_changed_before_increment,failed_comparisons,successful_comparisons,zero_count_revivals,enrollments,enrollments_rejected,continuations_completed,continuations_rejected,reservations,releases,migrations,copies_rejected,copies_with_unreserved_descendant,changed_markers,missing_accepted_updates,timeouts,unexpected_errors
+proto-migration-access-enrollment-compare-20261011-01,native,check_then_add,16,176,16,16,16,0,0,16,16,0,32,0,16,16,16,48,16,16,16,0,0
+proto-migration-access-enrollment-compare-20261011-01,native,compare_count,16,176,16,16,16,16,0,0,0,16,16,16,16,16,16,48,0,0,0,0,0
+proto-migration-access-enrollment-compare-20261011-01,native,compare_before_completion,16,176,16,16,0,0,16,0,16,0,32,0,16,16,16,48,0,0,0,0,0
+proto-migration-access-enrollment-compare-20261011-01,compiled,check_then_add,16,176,16,16,16,0,0,16,16,0,32,0,16,16,16,48,16,16,16,0,0
+proto-migration-access-enrollment-compare-20261011-01,compiled,compare_count,16,176,16,16,16,16,0,0,0,16,16,16,16,16,16,48,0,0,0,0,0
+proto-migration-access-enrollment-compare-20261011-01,compiled,compare_before_completion,16,176,16,16,0,0,16,0,16,0,32,0,16,16,16,48,0,0,0,0,0

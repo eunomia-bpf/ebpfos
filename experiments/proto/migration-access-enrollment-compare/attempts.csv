@@ -1,0 +1,3 @@
+run,mode,controller_rc,trials,stage_rows,actor_reports,source_entries,successful_loads,held_enrollments,positive_samples,count_changed_before_increment,failed_comparisons,successful_comparisons,zero_count_revivals,enrollments,enrollments_rejected,continuations_completed,continuations_rejected,reservations,releases,migrations,copy_attempts,copies_rejected,changed_markers,timeouts,recursion_misses,unexpected_errors
+proto-migration-access-enrollment-compare-20261011-01,native,0,48,624,96,528,0,48,48,32,16,16,16,32,16,80,16,48,48,48,192,144,16,0,0,0
+proto-migration-access-enrollment-compare-20261011-01,compiled,0,48,624,96,528,48,48,48,32,16,16,16,32,16,80,16,48,48,48,192,144,16,0,0,0

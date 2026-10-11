@@ -559,3 +559,40 @@ owner death, real workqueue drain, source lock/RCU discipline, generated
 continuations, whole-call quiescence and retirement remain open. Counts are a
 diagnostic, not a product per-call charge. No compiler, kernel or verifier rule
 changes; replacement safety remains in design.md.
+
+## A positive pending count changed before enrollment
+
+[Migration access enrollment compare](../../experiments/proto/migration-access-enrollment-compare/README.md)
+measures producers that all initially observe group ownership=1 and pending=1.
+CPU 2 saves that count and the descendant's offset, then holds before enrollment.
+CPU 1 completes the last continuation, decrements pending 1→0, releases access
+and copies the fields. All 16 separate nonzero-check/increment policies per
+separate native/stock-JIT KVM guest later accept pending 0→1 and publish the
+old offset; their descendant updates the marker and loses its accepted counter
+increment. An earlier positive sample does not protect a later increment.
+
+All 16 compare-and-swap attempts against the changed count expect one, receive
+zero and reject with 11 without publishing a record. The subsequent inactive
+record attempt rejects 125; every admitted update is preserved. All 16 controls
+perform that same comparison before the first completion starts: CAS succeeds
+1→2, both updates are preserved and copying waits for the descendant. This
+executes both the failed and successful positive-count comparison paths left
+open by the previous zero-count refusal test. No retries are executed.
+
+Native/JIT match 96 trials / 1,248 snapshots / 192 reports / 1,056 entries.
+Each guest observes 48 held producers with positive samples, accepts 32
+enrollments, rejects sixteen, completes eighty continuation attempts and
+rejects sixteen. All 48 stock loads admit at unchanged budgets; first builds,
+guests and extraction pass with zero timeouts, recursion misses or unexpected
+errors. Every final pending count is zero, both records are inactive and each
+trial takes/releases one reservation, including the corrupted cases.
+Compressed raw evidence remains retained.
+
+The nonzero test and increment must not be separated by a completion that
+invalidates the observation. Atomic comparison rejects this measured race.
+This extends the existing access/readiness trap; it does not establish retries,
+count overflow, group reuse or a count restored to the same value, publication
+ordering, cancellation, failures, owner death, source lock/RCU discipline,
+Linux workqueue drain, generated continuations, whole-call quiescence or
+retirement. Counts remain a diagnostic, not a product per-call charge. No
+compiler, kernel or verifier rule changes; safety remains in design.md.
