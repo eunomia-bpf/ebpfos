@@ -1,0 +1,7 @@
+run,mode,policy,trials,source_entries,held_completions,zero_count_holds,enrollments,enrollments_rejected,continuations_completed,continuations_rejected,reservations,releases,migrations,copies_rejected,copies_with_unreserved_descendant,changed_markers,missing_accepted_updates,timeouts,unexpected_errors
+proto-migration-access-zero-enrollment-20261011-01,native,active_flag_only,16,176,16,16,16,0,32,0,16,16,16,48,16,16,16,0,0
+proto-migration-access-zero-enrollment-20261011-01,native,nonzero_count,16,176,16,16,0,16,16,16,16,16,16,48,0,0,0,0,0
+proto-migration-access-zero-enrollment-20261011-01,native,enroll_before_completion,16,176,16,0,16,0,32,0,16,16,16,48,0,0,0,0,0
+proto-migration-access-zero-enrollment-20261011-01,compiled,active_flag_only,16,176,16,16,16,0,32,0,16,16,16,48,16,16,16,0,0
+proto-migration-access-zero-enrollment-20261011-01,compiled,nonzero_count,16,176,16,16,0,16,16,16,16,16,16,48,0,0,0,0,0
+proto-migration-access-zero-enrollment-20261011-01,compiled,enroll_before_completion,16,176,16,0,16,0,32,0,16,16,16,48,0,0,0,0,0

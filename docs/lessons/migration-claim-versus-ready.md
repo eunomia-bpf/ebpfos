@@ -521,3 +521,41 @@ entries. Concurrent enrollment, memory ordering, real workqueue drain, failure,
 owner death, source lock/RCU discipline, generated continuations, whole-call
 quiescence and retirement remain open. No product per-call charge or compiler,
 kernel or verifier rule changes; replacement safety remains in design.md.
+
+## Zero pending work was revived before a selected release
+
+[Migration access zero enrollment](../../experiments/proto/migration-access-zero-enrollment/README.md)
+measures a group still holding access after its last completion has reduced
+pending work to zero. CPU 2 performs its field update, subtracts completion and
+holds before releasing the reservation. CPU 1 sees group ownership=1 and
+attempts enrollment during that interval. All 16 flag-only enrollments per
+separate native/stock-JIT KVM guest accept pending 0→1 and publish a descendant.
+CPU 2's saved last-completion result still causes release on resume. Copying
+then succeeds while the descendant remains pending; its saved counter offset
+updates the marker and loses its accepted counter increment.
+
+All 16 nonzero-count checks reject enrollment with 125 and publish no record;
+a subsequent inactive-record attempt also rejects. Every admitted update is
+preserved. All 16 controls that enroll into pending work before CPU 2 starts
+retain access after its completion and preserve both updates. Their enrollment
+uses the flag-only policy at a positive count. The guarded positive-count CAS
+and comparison races/retries are not executed. This measures refusal to revive
+zero pending work, not a general concurrent enrollment algorithm.
+
+Native/JIT match 96 trials / 1,248 snapshots / 192 reports / 1,056 entries.
+Each guest observes 48 held completions (32 with zero pending work), accepts
+32 enrollments, rejects sixteen, completes eighty continuation attempts and
+rejects sixteen. All 48 stock loads admit at unchanged budgets; first builds,
+guests and extraction succeed with zero timeouts, recursion misses or unexpected
+errors. Every final pending count is zero, both records are inactive and each
+trial takes/releases exactly one reservation, even in the corrupted cases.
+Compressed raw evidence remains retained.
+
+Unlike the preceding enrollment-after-release test, the reservation is still
+active when enrollment occurs. Ownership alone cannot authorize new work after
+a last completion has selected release. This extends the existing early-release
+trap. General enrollment races, publication ordering, cancellation, failures,
+owner death, real workqueue drain, source lock/RCU discipline, generated
+continuations, whole-call quiescence and retirement remain open. Counts are a
+diagnostic, not a product per-call charge. No compiler, kernel or verifier rule
+changes; replacement safety remains in design.md.
