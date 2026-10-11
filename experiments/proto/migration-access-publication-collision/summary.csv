@@ -1,0 +1,7 @@
+run,mode,policy,trials,source_entries,count_reservations,successful_parent_publications,successful_competing_publications,successful_held_publications,failed_held_publications,replaced_pending_records,failed_contributions_removed,continuations_completed,continuations_refused,reservations,releases,retained_reservations,migrations,copies_refused,reads_refused,final_nonzero_pending,count_underflows,changed_markers,missing_published_updates,timeouts,unexpected_errors
+proto-migration-access-publication-collision-20261011-01,native,overwrite_pending,16,224,32,16,16,16,0,16,0,32,16,16,0,16,0,80,16,16,0,0,16,0,0
+proto-migration-access-publication-collision-20261011-01,native,insert_only,16,224,32,16,16,0,16,0,16,32,16,16,16,0,16,64,0,0,0,0,0,0,0
+proto-migration-access-publication-collision-20261011-01,native,distinct_keys,16,224,32,16,16,16,0,0,0,48,0,16,16,0,16,64,0,0,0,0,0,0,0
+proto-migration-access-publication-collision-20261011-01,compiled,overwrite_pending,16,224,32,16,16,16,0,16,0,32,16,16,0,16,0,80,16,16,0,0,16,0,0
+proto-migration-access-publication-collision-20261011-01,compiled,insert_only,16,224,32,16,16,0,16,0,16,32,16,16,16,0,16,64,0,0,0,0,0,0,0
+proto-migration-access-publication-collision-20261011-01,compiled,distinct_keys,16,224,32,16,16,16,0,0,0,48,0,16,16,0,16,64,0,0,0,0,0,0,0

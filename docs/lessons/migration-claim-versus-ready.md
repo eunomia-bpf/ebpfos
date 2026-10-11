@@ -945,3 +945,49 @@ continuations, Linux workqueue drain, whole-call quiescence and retirement
 remain open. Counts are diagnostic, not a product per-call charge. This extends
 the existing access/reuse trap; no compiler, kernel or verifier rule changes.
 Safety remains in design.md.
+
+## Successful publication replaced pending work without removing its contribution
+
+[Migration access publication collision](../../experiments/proto/migration-access-publication-collision/README.md)
+measures two producers targeting one still-pending kernel HASH key. The returned
+parent holds one access reservation and publishes key 0. CPU 2 reserves pending
+1→2 and holds before publication. CPU 1 reserves 2→3 and really publishes its
+work at key 1. CPU 2 resumes publication at key 1. Both separate native/stock-JIT
+KVM guests use actual kernel map helpers/API flags and actual return values.
+
+All 16 replacement publications per guest use BPF_ANY and return success,
+overwriting the competitor's active key 1 record. The increment changes from
+parent delta+6 to parent delta+4. No failure cleanup runs. Key 0 and surviving
+key 1 complete 3→2→1; another key 1 invocation refuses 125 as inactive. Every
+stored record is inactive, but pending one and access remain held at version
+five. The competitor's accepted update is missing; COPY and final READ refuse
+16. This is finite refusal evidence, not an infinite-hang claim. No marker
+change or count underflow occurs.
+
+All 16 insert-only publications use BPF_NOEXIST at the same key and actually
+fail -EEXIST=-17. Cleanup removes their own contribution 3→2 and preserves the
+competitor's record. Both accepted continuations finish 2→1→0, release access
+and allow copying. Map capacity is three and key 2 is unused; this is collision
+refusal rather than capacity failure. All 16 distinct-key controls put the
+competitor at key 2; both replacement-capable writes insert new records and
+all three continuations finish 3→2→1→0, preserving every accepted update.
+
+Native/JIT match 96 trials / 1,440 snapshots / 192 reports / 1,344 entries.
+Each guest observes 96 successful count reservations, 128 successful publications
+and sixteen actual insert-only failures; sixteen pending records are replaced
+and sixteen failed contributions are removed. Forty-eight group reservations
+are taken, 32 released and sixteen retained. All 48 stock loads admit at
+unchanged budgets. First builds, guests and extraction pass with zero timeouts,
+recursion misses or unexpected execution errors. Compressed raw remains.
+
+A successful update establishes that the record was stored, not that another
+pending item exists. Accounting must follow which work survives publication.
+The compiler/runtime must preserve the source's treatment of existing work;
+blanket insert-only publication is not a general lowering. These finite controls
+measure collision refusal with owned cleanup and preservation through distinct
+keys. Concurrent completion during replacement, deliberate coalescing, deletion
+or reuse of keys, other allocation failures, cancellation, owner death, source
+lock/RCU discipline, generated continuations, Linux workqueue drain, whole-call
+quiescence and retirement remain open. Counts are diagnostic, not a product
+per-call charge. This extends the existing publication/access trap; no compiler,
+kernel or verifier rule changes. Safety remains in design.md.
