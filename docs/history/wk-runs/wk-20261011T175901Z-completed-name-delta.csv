@@ -1,0 +1,237 @@
+scope,metric,function,before,after,before_state,after_state,before_cause,after_cause,owner,evidence
+gradient,compiled/before,,17625,,,,,,,gradient-delta.json.gz
+gradient,compiled/after,,17638,,,,,,,gradient-delta.json.gz
+gradient,compiled/net,,13,,,,,,,gradient-delta.json.gz
+gained,compiled,__ftrace_trace_stack,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,__lapic_update_tsc_freq,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,acpi_processor_get_throttling_ptc,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,acpi_processor_set_throttling_ptc,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,amd_fill_cpuid4_info,False,True,not_compiled,admitted,assembly: typed CPU/context storage binding required,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,bpf_event_output,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,bpf_get_stack_raw_tp,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,bpf_get_stackid_raw_tp,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,bpf_perf_event_output,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,bpf_perf_event_output_raw_tp,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,bpf_perf_event_output_tp,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,bpf_try_get_buffers,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,compiled,trace_event_buffer_lock_reserve,False,True,not_compiled,not_checked,assembly: typed CPU/context storage binding required,dependency not compiled,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gradient,admitted/before,,2978,,,,,,,gradient-delta.json.gz
+gradient,admitted/after,,3012,,,,,,,gradient-delta.json.gz
+gradient,admitted/net,,34,,,,,,,gradient-delta.json.gz
+gained,admitted,__intel_pmu_pebs_enable,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,__printk_deferred_enter,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,__printk_deferred_exit,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,__printk_safe_enter,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,__printk_safe_exit,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,_local_bh_enable,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,account_guest_time,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,account_steal_time,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,account_user_time,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,amd_fill_cpuid4_info,False,True,not_compiled,admitted,assembly: typed CPU/context storage binding required,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,bpf_jit_find_kfunc_model,False,True,rejected,admitted,loop_bound: infinite loop detected at insn #,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,bpf_preempt_disable,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,bpf_rcu_read_lock,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,btf_field_type_name,False,True,rejected,admitted,return_abi: At subprogram exit the register # is not a scalar value (map_value),own-body admitted,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,btf_find_dtor_kfunc,False,True,not_checked,admitted,verifier_limit: The sequence of # jumps is too complex.,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,btf_find_struct_meta,False,True,not_checked,admitted,verifier_limit: The sequence of # jumps is too complex.,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,btf_kfunc_flags,False,True,not_checked,admitted,verifier_limit: The sequence of # jumps is too complex.,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,btf_kfunc_id_set_contains,False,True,not_checked,admitted,verifier_limit: The sequence of # jumps is too complex.,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,btf_record_find,False,True,not_checked,admitted,verifier_limit: The sequence of # jumps is too complex.,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,cattr_name,False,True,rejected,admitted,return_abi: At subprogram exit the register # is not a scalar value (map_value),own-body admitted,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,core_relo_kind_str,False,True,rejected,admitted,return_abi: At subprogram exit the register # is not a scalar value (map_value),own-body admitted,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,cp_in_range16,False,True,not_checked,admitted,verifier_limit: The sequence of # jumps is too complex.,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,cp_in_range32,False,True,not_checked,admitted,verifier_limit: The sequence of # jumps is too complex.,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,ct_kernel_enter,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,ct_nmi_enter,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,ct_nmi_exit,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,disable_trace_buffered_event,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,e820_type_to_string,False,True,rejected,admitted,return_abi: At subprogram exit the register # is not a scalar value (map_value),own-body admitted,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,enable_trace_buffered_event,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,mark_ptr_or_null_reg,False,True,not_checked,admitted,verifier_limit: The sequence of # jumps is too complex.,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,ns_tree_from_type,False,True,rejected,admitted,return_abi: At subprogram exit the register # is not a scalar value (map_value),own-body admitted,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,reg_btf_record,False,True,not_checked,admitted,verifier_limit: The sequence of # jumps is too complex.,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,scalar_reg_for_stack,False,True,rejected,admitted,return_abi: At subprogram exit the register # is not a scalar value (map_value),own-body admitted,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,admitted,search_extable,False,True,not_checked,admitted,verifier_limit: The sequence of # jumps is too complex.,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gradient,closure_complete/before,,2753,,,,,,,gradient-delta.json.gz
+gradient,closure_complete/after,,2784,,,,,,,gradient-delta.json.gz
+gradient,closure_complete/net,,31,,,,,,,gradient-delta.json.gz
+gained,closure_complete,__intel_pmu_pebs_enable,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,__printk_deferred_enter,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,__printk_deferred_exit,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,__printk_safe_enter,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,__printk_safe_exit,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,_local_bh_enable,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,account_guest_time,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,account_steal_time,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,account_user_time,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,amd_fill_cpuid4_info,False,True,not_compiled,admitted,assembly: typed CPU/context storage binding required,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,bpf_jit_find_kfunc_model,False,True,rejected,admitted,loop_bound: infinite loop detected at insn #,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,bpf_preempt_disable,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,bpf_rcu_read_lock,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,btf_field_type_name,False,True,rejected,admitted,return_abi: At subprogram exit the register # is not a scalar value (map_value),own-body admitted,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,btf_find_dtor_kfunc,False,True,not_checked,admitted,verifier_limit: The sequence of # jumps is too complex.,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,btf_find_struct_meta,False,True,not_checked,admitted,verifier_limit: The sequence of # jumps is too complex.,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,btf_kfunc_flags,False,True,not_checked,admitted,verifier_limit: The sequence of # jumps is too complex.,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,btf_kfunc_id_set_contains,False,True,not_checked,admitted,verifier_limit: The sequence of # jumps is too complex.,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,btf_record_find,False,True,not_checked,admitted,verifier_limit: The sequence of # jumps is too complex.,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,cattr_name,False,True,rejected,admitted,return_abi: At subprogram exit the register # is not a scalar value (map_value),own-body admitted,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,core_relo_kind_str,False,True,rejected,admitted,return_abi: At subprogram exit the register # is not a scalar value (map_value),own-body admitted,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,cp_in_range16,False,True,not_checked,admitted,verifier_limit: The sequence of # jumps is too complex.,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,cp_in_range32,False,True,not_checked,admitted,verifier_limit: The sequence of # jumps is too complex.,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,disable_trace_buffered_event,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,e820_type_to_string,False,True,rejected,admitted,return_abi: At subprogram exit the register # is not a scalar value (map_value),own-body admitted,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,enable_trace_buffered_event,False,True,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,mark_ptr_or_null_reg,False,True,not_checked,admitted,verifier_limit: The sequence of # jumps is too complex.,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,ns_tree_from_type,False,True,rejected,admitted,return_abi: At subprogram exit the register # is not a scalar value (map_value),own-body admitted,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,reg_btf_record,False,True,not_checked,admitted,verifier_limit: The sequence of # jumps is too complex.,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,scalar_reg_for_stack,False,True,rejected,admitted,return_abi: At subprogram exit the register # is not a scalar value (map_value),own-body admitted,V,changed-functions.json.gz; parent per-function.jsonl.gz
+gained,closure_complete,search_extable,False,True,not_checked,admitted,verifier_limit: The sequence of # jumps is too complex.,own-body admitted,U,changed-functions.json.gz; parent per-function.jsonl.gz
+normalized cause,1,dependency not compiled,,12715,,,,,P/U/V/SC (callees),cause-ranks.json.gz
+normalized cause,2,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2189,,,,,SC,cause-ranks.json.gz
+normalized cause,3,assembly: typed CPU/context storage binding required,,347,,,,,U,cause-ranks.json.gz
+normalized cause,4,pointer_provenance: # invalid mem access 'mem_or_null',,339,,,,,V,cause-ranks.json.gz
+normalized cause,5,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,306,,,,,P,cause-ranks.json.gz
+normalized cause,6,verifier_limit: The sequence of # jumps is too complex.,,214,,,,,U,cause-ranks.json.gz
+normalized cause,7,loop_bound: infinite loop detected at insn #,,193,,,,,U,cause-ranks.json.gz
+normalized cause,8,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,150,,,,,P,cause-ranks.json.gz
+normalized cause,9,pointer_provenance: # invalid mem access 'scalar',,128,,,,,V,cause-ranks.json.gz
+normalized cause,10,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,113,,,,,V,cause-ranks.json.gz
+normalized cause,11,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",,97,,,,,P,cause-ranks.json.gz
+normalized cause,12,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",,97,,,,,V,cause-ranks.json.gz
+normalized cause,13,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,86,,,,,P,cause-ranks.json.gz
+normalized cause,14,other: pointer store: destination is not writable,,85,,,,,V,cause-ranks.json.gz
+normalized cause,15,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,70,,,,,V,cause-ranks.json.gz
+normalized cause,16,verifier_limit: BPF program is too large. Processed # insn,,70,,,,,U,cause-ranks.json.gz
+normalized cause,17,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",,62,,,,,P,cause-ranks.json.gz
+normalized cause,18,return_abi: At subprogram exit the register # is not a scalar value (map_value),,54,,,,,V,cause-ranks.json.gz
+normalized cause,19,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,52,,,,,V,cause-ranks.json.gz
+normalized cause,20,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,,48,,,,,V,cause-ranks.json.gz
+normalized cause,21,codegen: unsupported argument ABI,,44,,,,,V,cause-ranks.json.gz
+normalized cause,22,assembly: opcode=STI; effect instruction requires its lowering: STI,,43,,,,,P,cause-ranks.json.gz
+normalized cause,23,codegen: BPF stack limit exceeded,,34,,,,,U,cause-ranks.json.gz
+normalized cause,24,pointer_provenance: # invalid mem access '<symbol>',,31,,,,,V,cause-ranks.json.gz
+normalized cause,25,call_structure: recursive call,,26,,,,,SC,cause-ranks.json.gz
+normalized cause,26,memory_bounds: access beyond BTF type bounds,,23,,,,,V,cause-ranks.json.gz
+normalized cause,27,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,,22,,,,,P,cause-ranks.json.gz
+normalized cause,28,no_diagnostic,,21,,,,,V,cause-ranks.json.gz
+normalized cause,29,other: # type=scalar expected=fp,,21,,,,,V,cause-ranks.json.gz
+normalized cause,30,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,,17,,,,,V,cause-ranks.json.gz
+normalized cause,31,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",,15,,,,,V,cause-ranks.json.gz
+normalized cause,32,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,,13,,,,,V,cause-ranks.json.gz
+normalized cause,33,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,,12,,,,,P,cause-ranks.json.gz
+normalized cause,34,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",,12,,,,,V,cause-ranks.json.gz
+normalized cause,35,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",,12,,,,,V,cause-ranks.json.gz
+normalized cause,36,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,11,,,,,V,cause-ranks.json.gz
+normalized cause,37,assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,,9,,,,,P,cause-ranks.json.gz
+normalized cause,38,other: # cannot write into rdonly_untrusted_mem,,9,,,,,V,cause-ranks.json.gz
+normalized cause,39,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,,7,,,,,P,cause-ranks.json.gz
+normalized cause,40,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,7,,,,,V,cause-ranks.json.gz
+normalized cause,41,codegen: unsupported LLVM opcode,,7,,,,,U,cause-ranks.json.gz
+normalized cause,42,field_authority: pointer store: field authority missing for func## type=# off=# size=#,,7,,,,,U,cause-ranks.json.gz
+normalized cause,43,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,,6,,,,,P,cause-ranks.json.gz
+normalized cause,44,"memory_bounds: invalid access to map value, value_size=# off=# size=-#",,6,,,,,V,cause-ranks.json.gz
+normalized cause,45,pointer_provenance: # #-bit pointer arithmetic prohibited,,6,,,,,V,cause-ranks.json.gz
+normalized cause,46,assembly: opcode=LIDT64m; effect instruction requires its lowering: LIDT64m,,5,,,,,P,cause-ranks.json.gz
+normalized cause,47,offset_bounds: value -# makes map_value pointer be out of bounds,,5,,,,,V,cause-ranks.json.gz
+normalized cause,48,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,,4,,,,,P,cause-ranks.json.gz
+normalized cause,49,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,,4,,,,,P,cause-ranks.json.gz
+normalized cause,50,codegen: aggregate returns are not supported,,4,,,,,V,cause-ranks.json.gz
+normalized cause,51,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,,4,,,,,V,cause-ranks.json.gz
+normalized cause,52,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,,4,,,,,V,cause-ranks.json.gz
+normalized cause,53,assembly: opcode=LGDT64m; effect instruction requires its lowering: LGDT64m,,3,,,,,P,cause-ranks.json.gz
+normalized cause,54,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",,3,,,,,P,cause-ranks.json.gz
+normalized cause,55,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,,3,,,,,P,cause-ranks.json.gz
+normalized cause,56,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,,2,,,,,P,cause-ranks.json.gz
+normalized cause,57,assembly: opcode=SGDT64m; effect instruction requires its lowering: SGDT64m,,2,,,,,P,cause-ranks.json.gz
+normalized cause,58,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,,2,,,,,P,cause-ranks.json.gz
+normalized cause,59,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",,2,,,,,P,cause-ranks.json.gz
+normalized cause,60,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",,2,,,,,P,cause-ranks.json.gz
+normalized cause,61,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,,2,,,,,P,cause-ranks.json.gz
+normalized cause,62,btf_prototype: arg## has invalid combination of tags,,2,,,,,V,cause-ranks.json.gz
+normalized cause,63,memory_alignment: misaligned access off (#; #)+# size #,,2,,,,,V,cause-ranks.json.gz
+normalized cause,64,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,,2,,,,,V,cause-ranks.json.gz
+normalized cause,65,"other: # is ptr_range invalid variable offset: off=#, var_off=(#; #)",,2,,,,,V,cause-ranks.json.gz
+normalized cause,66,"other: # is ptr_ucounts invalid variable offset: off=#, var_off=(#; #)",,2,,,,,V,cause-ranks.json.gz
+normalized cause,67,other: XZ_UNSUPPORTED_CHECK val=#,,2,,,,,V,cause-ranks.json.gz
+normalized cause,68,other: [#] FWD hid_device struct,,2,,,,,V,cause-ranks.json.gz
+normalized cause,69,other: type_id=# offset=# size=# Invalid size,,2,,,,,V,cause-ranks.json.gz
+normalized cause,70,pointer_provenance: # bitwise operator |= on pointer prohibited,,2,,,,,V,cause-ranks.json.gz
+normalized cause,71,return_abi: At subprogram exit the register # is not a scalar value (mem),,2,,,,,V,cause-ranks.json.gz
+normalized cause,72,return_abi: At subprogram exit the register # is not a scalar value (mem_or_null),,2,,,,,V,cause-ranks.json.gz
+normalized cause,73,stack: invalid write to stack # off=# size=#,,2,,,,,U,cause-ranks.json.gz
+normalized cause,74,assembly: function reads incoming state not bound by its caller ABI: unbound.register.8,,1,,,,,V,cause-ranks.json.gz
+normalized cause,75,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,,1,,,,,P,cause-ranks.json.gz
+normalized cause,76,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,,1,,,,,P,cause-ranks.json.gz
+normalized cause,77,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,,1,,,,,P,cause-ranks.json.gz
+normalized cause,78,assembly: opcode=HLT; effect instruction requires its lowering: HLT,,1,,,,,P,cause-ranks.json.gz
+normalized cause,79,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,,1,,,,,P,cause-ranks.json.gz
+normalized cause,80,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,,1,,,,,P,cause-ranks.json.gz
+normalized cause,81,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,,1,,,,,P,cause-ranks.json.gz
+normalized cause,82,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",,1,,,,,P,cause-ranks.json.gz
+normalized cause,83,assembly: opcode=MUL32r; unsupported opcode (semantics or KOperation required): MUL32r,,1,,,,,P,cause-ranks.json.gz
+normalized cause,84,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,,1,,,,,V,cause-ranks.json.gz
+normalized cause,85,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,,1,,,,,P,cause-ranks.json.gz
+normalized cause,86,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",,1,,,,,P,cause-ranks.json.gz
+normalized cause,87,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",,1,,,,,P,cause-ranks.json.gz
+normalized cause,88,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",,1,,,,,P,cause-ranks.json.gz
+normalized cause,89,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,,1,,,,,P,cause-ranks.json.gz
+normalized cause,90,btf_metadata: pointer store: stored value is not a BTF pointer,,1,,,,,V,cause-ranks.json.gz
+normalized cause,91,dependency binding unresolved,,1,,,,,SC,cause-ranks.json.gz
+normalized cause,92,memory_bounds: access beyond the end of member envp_idx (mend:#) in struct kobj_uevent_env with off # siz,,1,,,,,V,cause-ranks.json.gz
+normalized cause,93,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",,1,,,,,V,cause-ranks.json.gz
+normalized cause,94,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,,1,,,,,V,cause-ranks.json.gz
+normalized cause,95,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,,1,,,,,V,cause-ranks.json.gz
+normalized cause,96,offset_bounds: value -# makes mem pointer be out of bounds,,1,,,,,V,cause-ranks.json.gz
+normalized cause,97,offset_bounds: value -# makes ptr_ pointer be out of bounds,,1,,,,,V,cause-ranks.json.gz
+normalized cause,98,"other: # is ptr___percpu_layout invalid variable offset: off=#, var_off=(#; #)",,1,,,,,V,cause-ranks.json.gz
+normalized cause,99,"other: # is ptr_bpf_lru_list invalid variable offset: off=#, var_off=(#; #)",,1,,,,,V,cause-ranks.json.gz
+normalized cause,100,"other: # is ptr_btf_field_info invalid variable offset: off=#, var_off=(#; #)",,1,,,,,V,cause-ranks.json.gz
+normalized cause,101,"other: # is ptr_cpupri invalid variable offset: off=#, var_off=(#; #)",,1,,,,,V,cause-ranks.json.gz
+normalized cause,102,other: # is ptr_device invalid negative access: off=-#,,1,,,,,V,cause-ranks.json.gz
+normalized cause,103,other: # is ptr_device_driver invalid negative access: off=-#,,1,,,,,V,cause-ranks.json.gz
+normalized cause,104,"other: # is ptr_insn invalid variable offset: off=#, var_off=(#; #)",,1,,,,,V,cause-ranks.json.gz
+normalized cause,105,other: # is ptr_rb_node invalid negative access: off=-#,,1,,,,,V,cause-ranks.json.gz
+normalized cause,106,"other: # is ptr_topo_scan invalid variable offset: off=#, var_off=(#; #)",,1,,,,,V,cause-ranks.json.gz
+normalized cause,107,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",,1,,,,,V,cause-ranks.json.gz
+normalized cause,108,other: [#] FUNC __wk_btf_5f5f776b5f6c6f61645f74657374 type_id=#,,1,,,,,V,cause-ranks.json.gz
+normalized cause,109,other: [#] FWD btf_type struct,,1,,,,,V,cause-ranks.json.gz
+normalized cause,110,other: cannot access ptr member events with moff # in struct cpu_hw_events with off # size #,,1,,,,,V,cause-ranks.json.gz
+normalized cause,111,pointer_provenance: # pointer arithmetic with >>= operator prohibited,,1,,,,,V,cause-ranks.json.gz
+normalized cause,112,return_abi: At subprogram exit the register # is not a scalar value (ptr_),,1,,,,,V,cause-ranks.json.gz
+normalized cause,113,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),,1,,,,,V,cause-ranks.json.gz
+normalized cause,114,stack: invalid variable-offset read from stack # var_off=(#; #) off=# size=#,,1,,,,,U,cause-ranks.json.gz
+normalized cause,115,stack: invalid variable-offset write to stack # var_off=(#; #) off=# size=#,,1,,,,,U,cause-ranks.json.gz
+normalized cause,116,codegen: unimplemented opcode,,0,,,,,U,cause-ranks.json.gz
+blocking callee (overlapping),1,_copy_from_user,,12656,,,not compiled,,P,blocking-callees.json.gz
+blocking callee (overlapping),2,copy_from_kernel_nofault,,12631,,,not compiled,,V,blocking-callees.json.gz
+blocking callee (overlapping),3,__ebpfos_bound_apic_call_read,,12629,,,unavailable body or binding,,SC,blocking-callees.json.gz
+blocking callee (overlapping),4,__ebpfos_bound_apic_call_write,,12628,,,unavailable body or binding,,SC,blocking-callees.json.gz
+blocking callee (overlapping),5,__mod_zone_page_state,,12625,,,not compiled,,U,blocking-callees.json.gz
+blocking callee (overlapping),6,fwnode_property_read_int_array,,12624,,,not compiled,,SC,blocking-callees.json.gz
+blocking callee (overlapping),7,ktime_get_with_offset,,12624,,,not compiled,,SC,blocking-callees.json.gz
+blocking callee (overlapping),8,strncpy_from_user,,12623,,,not compiled,,P,blocking-callees.json.gz
+blocking callee (overlapping),9,mod_node_page_state,,12622,,,not compiled,,U,blocking-callees.json.gz
+blocking callee (overlapping),10,native_write_cr4,,12622,,,not compiled,,P,blocking-callees.json.gz
+blocking callee (overlapping),11,ktime_get_real_ts64,,12620,,,not compiled,,SC,blocking-callees.json.gz
+blocking callee (overlapping),12,simple_read_from_buffer,,12620,,,not compiled,,P,blocking-callees.json.gz
+blocking callee (overlapping),13,emulate_push_stack,,12619,,,not compiled,,P,blocking-callees.json.gz
+blocking callee (overlapping),14,fwnode_get_next_child_node,,12619,,,not compiled,,SC,blocking-callees.json.gz
+blocking callee (overlapping),15,ktime_get,,12619,,,not compiled,,SC,blocking-callees.json.gz
+blocking callee (overlapping),16,strnlen_user,,12619,,,not compiled,,P,blocking-callees.json.gz
+blocking callee (overlapping),17,__next_mem_range,,12618,,,not compiled,,V,blocking-callees.json.gz
+blocking callee (overlapping),18,__ns_ref_active_get,,12618,,,not compiled,,SC,blocking-callees.json.gz
+blocking callee (overlapping),19,__ns_ref_active_put,,12618,,,not compiled,,SC,blocking-callees.json.gz
+blocking callee (overlapping),20,__wake_up_common,,12618,,,not compiled,,SC,blocking-callees.json.gz
+blocking callee (overlapping),21,check_zeroed_user,,12618,,,not compiled,,P,blocking-callees.json.gz
+blocking callee (overlapping),22,return_to_handler,,12618,,,unavailable body or binding,,SC,blocking-callees.json.gz
+blocking callee (overlapping),23,__apply_microcode,,12617,,,not compiled,,P,blocking-callees.json.gz
+blocking callee (overlapping),24,__irq_disable,,12617,,,not compiled,,SC,blocking-callees.json.gz
+blocking callee (overlapping),25,__irq_domain_activate_irq,,12617,,,not compiled,,SC,blocking-callees.json.gz
+readback,distinct_changed_names,,,46,,,,,,readback.json.gz
+readback,canonical_source_inputs_same,,,True,,,,,,readback.json.gz
+readback,compiler_artifacts_changed,,,"['bindings.so', 'driver', 'field-tool', 'kop-bindings.so', 'linker', 'loader', 'loop-counts.so', 'types.so', 'units']",,,,,,readback.json.gz
+readback,image_changed,,,True,,,,,,readback.json.gz
+readback,descriptor_btf_changed,,,True,,,,,,readback.json.gz
+readback,observer_seconds,,,10.19693935289979,,,,,,readback.json.gz
+readback,observer_compiler_calls,,,0,,,,,,readback.json.gz
+readback,observer_kvm_calls,,,0,,,,,,readback.json.gz

@@ -4,6 +4,18 @@ A direct call in source, a small timestamp difference or more observed calls doe
 
 ## What happened
 
+The [completed `175901Z` WK named delta/CSV](../history/wk-runs/wk-20261011T175901Z-completed-name-delta.md)
+retains an observer that expected `completed-clock.json.gz` immediately after
+full publication. That compact retention file was absent, while the actual
+`cache-metrics.json.gz` already held a completed 10,912.735860-second snapshot.
+The failed host recipe/output remain as `verify-control.py.before-clock-fix.gz`
+and `verify-clock-initial.log.gz` in the named-delta raw child. Reading that
+actual completed snapshot and retaining a small phase-labelled clock extract
+fixes the observer without inventing a timing or rerunning compilation/KVM.
+Its 181.88-minute scope includes first reporting/publication and payload
+retention, before cache pruning; the 176.09-minute pre-report clock is a
+different interval, and neither measures source execution or an isolated pass.
+
 [5eb00ad5](https://github.com/eunomia-bpf/ebpfos/commit/5eb00ad5), 2026-07-27, records that `tsc=reliable` did not select TSC over kvm-clock; the failed clocksource preflight supplied no measurements. The [execution study](../history/before-end-state/execution-model.md) explicitly studies call shape rather than latency. October [runtime history](../history/runtime-before-end-state/README.md) retains overlapping timing ranges without claiming speedups. [Native cohort rounds](../history/runtime-before-end-state/NATIVE-COHORT.md) report scheduling/window differences rather than causal execution gains. Current [PX2 tail-call lesson](px2-native-tailcall-comparison.md) records different native/BPF call optimization.
 
 The 2026-10-10 [cold-error outlining control](../../experiments/proto/cold-error-outlining/README.md)

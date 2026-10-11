@@ -19,6 +19,18 @@ zero row. The final CSV retains it explicitly; the preceding table and expected
 failure remain compressed. A display-only zero row changes no verdict or
 partition count.
 
+The [completed `175901Z` named delta/CSV](../history/wk-runs/wk-20261011T175901Z-completed-name-delta.md)
+retains another display/record distinction: saved normalized keys start with
+`assembly:`, while the one-page renderer displays `inline assembly:`. An
+extract check mistakenly required the displayed prefix in the raw table and
+failed after the full KVM audit had passed. The actual failed host recipe and
+output remain as `verify-control.py.initial.gz` and `verify-initial.log.gz`
+under `results/wk-20261011T175901Z/completed-name-delta/`. Correcting only that
+check preserves the cause-only 17,953-function partition and all verdicts;
+the passing check also retains the mandatory separate zero-opcode row.
+Compare raw normalized keys with the raw schema, and displayed labels with
+the page; a reporting spelling cannot establish a compiler or verifier gain.
+
 [45aaf968](https://github.com/eunomia-bpf/ebpfos/commit/45aaf968) fixes cause-first ranking; the starting lessons records roughly 4,800 unlifted-inline-assembly functions obscured by crossed sets. The [WK archive](../history/2026-10-10-wk-whole-kernel-rounds.md) preserves normalized causes, raw diagnostic breakdowns and candidate idioms separately. [Idiom census history](../history/m2-busybox-native-route-measurements.md) documents candidate/first-failure disagreements.
 
 The distinct October 10 [raw-row enrichment failure](report-enrichment-after-load.md) stopped checkpoint reporting after guest loads; recovery retained those load verdicts without repeating KVM.

@@ -2,11 +2,11 @@
 
 Last completed run: compiled **17638/20,965**; own-body admitted **3012/20,965**; closure-complete **2784/20,965**. All-eBPF boot/BusyBox untested.
 
-Compiler/image-context delta versus `wk-20261011T145603Z`: compiled +13 (13 gained/0 lost); own-body admitted +34 (34 gained/0 lost); closure-complete +31 (31 gained/0 lost). Canonical IR/source BTF match; verifier context changed. No isolated compiler-rule or kernel-effect attribution.
+Compiler/image-context delta versus `wk-20261011T145603Z`: compiled +13 (13 gained/0 lost); own-body admitted +34 (34 gained/0 lost); closure-complete +31 (31 gained/0 lost). Canonical IR/source BTF match; verifier context changed. No isolated compiler-rule or kernel-effect attribution. [Named delta/CSV](../../docs/history/wk-runs/wk-20261011T175901Z-completed-name-delta.md): only `amd_fill_cpuid4_info` admits/closes among the 13 new emissions. Other own gains recover 23 rejected and ten previously unchecked bodies; `ct_kernel_enter`, `ct_nmi_enter`, `ct_nmi_exit` remain admitted without closure.
 
 Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `2cb639d4f871` KVM, limits unchanged. Own-body admission is this verifier’s named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
-Initial compile-cache population: 10565.5s before reporting/audit; 8 reused stock loads, 17822 new KVM loads. Cached raw logs undergo the same named-body/closure audit.
+Cold context population: 176.09 minutes before reporting/audit; **181.88 minutes** through first publication/retention, before cache pruning. **17822 fresh KVM loads / eight exact reused receipts / 398 archives**. All logs pass the named-body/closure audit; 259 missing records recovered individually with unchanged limits. [Completed analysis/CSV](../../docs/history/wk-runs/wk-20261011T175901Z.md).
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|
@@ -35,4 +35,4 @@ Blocking callees and extern bindings ranked by compiled functions blocked (overl
 
 U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261011T175901Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained.
 
-Rerun: `python3 experiments/wk-whole-kernel/run.py --watch --kernel-build /workspaces/repository/.build/wk-typed-store-3fde97bea/image` (all cores).
+Sole watcher PID 4042110 continues with queued compiler changes at the audited boundary: 16 jobs, batch 128, six preparation workers, matching L1 image/library, four CPUs/4 GiB and unchanged limits. P9 reuses exact reached lowering and full-ELF verdict contexts; [CPU/RAM cache repair/CSV](../../docs/history/wk-runs/wk-20261011T175901Z-guest-cache-context.md) applies next snapshot. [Paired stock/L1 run/CSV](../../docs/history/wk-runs/wk-l1-delta-20261011T003008Z.md) remains published. No canonical copies; compressed raw only.
