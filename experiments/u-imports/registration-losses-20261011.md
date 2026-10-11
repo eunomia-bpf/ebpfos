@@ -2,7 +2,16 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| Register exact-width locked operations once in the common hook, retaining the original context filter | **4/4 recovered in focused KVM**: `native_calibrate_tsc`, `speculation_ctrl_update_tif`, `rfds_apply_mitigation`, `tsa_apply_mitigation`. Full-run recovery belongs to WK. | **1,024/1,024** fresh LOCK AND/OR8/16 source-family records match separate native Linux: all 64 bytes and return values. |
+| Register exact-width locked operations once in the common hook, retaining the original context filter | **4/4 recovered in WK `115921Z`**, own-body and closure: `native_calibrate_tsc`, `speculation_ctrl_update_tif`, `rfds_apply_mitigation`, `tsa_apply_mitigation`. | **1,024/1,024** fresh LOCK AND/OR8/16 source-family records match separate native Linux: all 64 bytes and return values. |
+
+[WK's completed comparison](../../docs/history/wk-runs/wk-20261011T115921Z-completed-name-delta.md)
+reports **+18 own admissions / 0 new losses**. [Four-case extract](registration-losses-20261011-wk.csv)
+matches its named delta and raw global-subprogram verdicts under
+`results/wk-20261011T115921Z/`. This is measured regression recovery in a
+mixed compiler/image context, not isolated rule attribution. That image has
+known qualified-global safety counterexamples; the containing WK run for the
+subsequent strict L1 repair is pending. The older `init_cea_offsets` and
+`nr_processes` scalar-delta regressions remain rejected.
 
 WK `081925Z` lost these four at `locked_or8` registration before body checks.
 The already-pushed kernel **743b4ca42** repairs duplicate hook registration;

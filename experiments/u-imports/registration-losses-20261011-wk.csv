@@ -1,0 +1,5 @@
+function,previous_own,current_own,previous_closure,current_closure,load_id,subprogram,raw_function,verifier_verdict,run,raw,differential
+native_calibrate_tsc,not_checked,admitted,False,True,1256,1,__wk_btf_6e61746976655f63616c6962726174655f747363,admitted,wk-20261011T115921Z,results/wk-20261011T115921Z/subprogram-verdicts.jsonl.gz,registration-losses-20261011-differential.csv
+rfds_apply_mitigation,not_checked,admitted,False,True,1606,1,__wk_btf_726664735f6170706c795f6d697469676174696f6e,admitted,wk-20261011T115921Z,results/wk-20261011T115921Z/subprogram-verdicts.jsonl.gz,registration-losses-20261011-differential.csv
+speculation_ctrl_update_tif,not_checked,admitted,False,True,1309,1,__wk_btf_73706563756c6174696f6e5f6374726c5f7570646174655f746966,admitted,wk-20261011T115921Z,results/wk-20261011T115921Z/subprogram-verdicts.jsonl.gz,registration-losses-20261011-differential.csv
+tsa_apply_mitigation,not_checked,admitted,False,True,1611,1,__wk_btf_7473615f6170706c795f6d697469676174696f6e,admitted,wk-20261011T115921Z,results/wk-20261011T115921Z/subprogram-verdicts.jsonl.gz,registration-losses-20261011-differential.csv
