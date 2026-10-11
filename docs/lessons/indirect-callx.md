@@ -199,3 +199,13 @@ its prototype check refused it, and the corrected replay passes. Both actual
 caller arms still fail GS INC/DEC storage lowering, so the candidate is withheld.
 Raw `results/sc-constant-callback-screen-20261011.tar.gz` preserves both source
 pairs, unchanged public helper, failing harness and corrected controls.
+
+### Exact scalar destinations do not require a closed writer set, 2026-10-11
+
+The [scalar callback analysis/CSV](../../experiments/sc-static-calls/SCALAR-CALLBACKS-20261011.md)
+retains four core stores previously reported as writes to every callback field.
+An exact complete global slot identifies the destination even when its address
+escapes. Keep that global's known typed producers and atomic writer functions,
+but retain its unresolved writers; positive targets alone cannot close it.
+Partial writes and overruns remain wider effects. Paired JSON and publication
+controls are in `results/sc-scalar-callbacks-20261011.tar.gz`; no KVM gain.

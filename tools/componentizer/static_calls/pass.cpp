@@ -138,6 +138,8 @@ struct Analysis {
     Flow values;
     bool readonly=true;
     std::vector<StoreInst *> stores;
+    bool closedStorage=true;
+    std::vector<Instruction *> writers;
   };
   std::map<GlobalVariable *,CallbackTable> callbackTables;
   json::Array unassociated,registrationEffects;
@@ -198,9 +200,15 @@ struct Analysis {
       // A private global whose address never escapes has exactly these IR
       // writers. Unknown memory effects cannot acquire its storage address.
       // Escaped/external mutable tables still need their source effect ledger.
-      if(!g.isConstant() && (!g.hasLocalLinkage() || GlobalStatus::analyzeGlobal(&g,status)))continue;
+      bool closedStorage=g.isConstant() || (g.hasLocalLinkage() && !GlobalStatus::analyzeGlobal(&g,status));
+      // An escaped scalar still has an exact source slot. Retain its known
+      // producers without treating them as the complete writer set. Arrays
+      // require their separate index/escape proof.
+      if(!closedStorage && !g.getValueType()->isPointerTy())continue;
       CallbackTable table{var,btf.strip(pointer->type),{},true,{}};
-      table.readonly=g.isConstant() || status.StoredType==GlobalStatus::NotStored;
+      table.closedStorage=closedStorage;
+      table.readonly=g.isConstant() || (closedStorage && status.StoredType==GlobalStatus::NotStored);
+      if(!closedStorage)table.values.unknown.insert("unclosed_callback_storage");
       std::function<void(Constant *)> visit=[&](Constant *value) {
         if(auto *array=dyn_cast<ArrayType>(value->getType())) {
           // Zero arrays contribute NULL without enumerating identical leaves.
@@ -228,10 +236,17 @@ struct Analysis {
                load->getType()->getPointerAddressSpace()!=0)
               table.values.unknown.insert("partial_callback_table_load");
           } else if(auto *store=dyn_cast<StoreInst>(user)) {
+            if(store->getPointerOperand()==address)table.writers.push_back(store);
             if(store->getPointerOperand()!=address || !store->getValueOperand()->getType()->isPointerTy() ||
                store->getValueOperand()->getType()->getPointerAddressSpace()!=0)
               table.values.unknown.insert("partial_callback_table_store");
             else table.stores.push_back(store);
+          } else if(auto *atomic=dyn_cast<AtomicRMWInst>(user)) {
+            if(callbackTable(atomic->getPointerOperand())==g)table.writers.push_back(atomic);
+            table.values.unknown.insert("atomic_callback_storage");
+          } else if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(user)) {
+            if(callbackTable(atomic->getPointerOperand())==g)table.writers.push_back(atomic);
+            table.values.unknown.insert("atomic_callback_storage");
           } else table.values.unknown.insert("unsupported_callback_storage_user");
         }
       }
@@ -241,9 +256,13 @@ struct Analysis {
       LoadEffect loads=[](LoadInst *,Flow &r,const CallContext *) {
         r.unknown.insert("callback_store_memory_source");return true;
       };
-      for(auto *store:table.stores) {
+      for(auto *writer:table.writers) {
+        Value *stored=nullptr;
+        if(auto *store=dyn_cast<StoreInst>(writer))stored=store->getValueOperand();
+        if(auto *atomic=dyn_cast<AtomicRMWInst>(writer))stored=atomic->getValOperand();
+        if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(writer))stored=atomic->getNewValOperand();
         Flow values;std::set<Value *> active;
-        flow(store->getValueOperand(),values,active,0,nullptr,&loads);
+        flow(stored,values,active,0,nullptr,&loads);
         table.values.targets.insert(values.targets.begin(),values.targets.end());
         table.values.unknown.insert(values.unknown.begin(),values.unknown.end());table.values.null|=values.null;
         for(auto *target:values.targets) {
@@ -295,10 +314,18 @@ struct Analysis {
   GlobalVariable *callbackTable(Value *address) {
     // Pointer-array strides preserve slots. Byte arithmetic, records and
     // merged pointers need a separate span/value-flow analysis.
+    int64_t offset=0;
+    auto *base=GetPointerBaseWithConstantOffset(address,offset,m.getDataLayout());
+    if(auto *global=dyn_cast<GlobalVariable>(base->stripPointerCastsAndAliases()))
+      if(auto found=callbackTables.find(global);found!=callbackTables.end() && !found->second.closedStorage)
+        return offset==0 ? global : nullptr;
     std::set<Value *> active;
     while(active.insert(address).second) {
       address=address->stripPointerCastsAndAliases();
-      if(auto *g=dyn_cast<GlobalVariable>(address))return callbackTables.count(g) ? g : nullptr;
+      if(auto *g=dyn_cast<GlobalVariable>(address)) {
+        auto found=callbackTables.find(g);
+        return found!=callbackTables.end() && found->second.closedStorage ? g : nullptr;
+      }
       auto *gep=dyn_cast<GEPOperator>(address);if(!gep)return nullptr;
       Type *type=gep->getSourceElementType();
       while(auto *array=dyn_cast<ArrayType>(type))type=array->getElementType();
@@ -310,7 +337,8 @@ struct Analysis {
   bool callbackTableFlow(LoadInst *load,Flow &out) {
     auto *g=callbackTable(load->getPointerOperand());if(!g)return false;
     auto &table=callbackTables.at(g);
-    auto origin=site(load);origin["kind"]=table.readonly ? "readonly_callback_table" : "private_callback_storage";
+    auto origin=site(load);origin["kind"]=!table.closedStorage ? "unclosed_callback_storage" :
+      table.readonly ? "readonly_callback_table" : "private_callback_storage";
     origin["object"]=g->getName();origin["btf_variable"]=table.variable;
     origin["btf_prototype"]=table.prototype;if(recordFlows)out.origins.push_back(std::move(origin));
     if(!load->getType()->isPointerTy() || load->getType()->getPointerAddressSpace()!=0 ||

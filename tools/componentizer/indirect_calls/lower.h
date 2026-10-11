@@ -557,7 +557,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       for(auto *f:readerFunctions) {
         readerValues.push_back(f);readerMetadata.push_back(ValueAsMetadata::get(f));readerNames.insert(f->getName().str());
       }
-      for(auto *store:source.stores)writerFunctions.insert(store->getFunction());
+      for(auto *writer:source.writers)writerFunctions.insert(writer->getFunction());
       for(auto *f:writerFunctions) {
         writerValues.push_back(f);writerMetadata.push_back(ValueAsMetadata::get(f));writerNames.insert(f->getName().str());
       }
@@ -669,6 +669,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         {"mc_assembly_data_owners",std::move(assemblyDataOwners)},
         {"assembly_body_calls",analysis.assemblyBodyCallRows()},
         {"scoped_unknown_writes",std::move(analysis.scopedWrites)},
+        {"global_callback_writes",std::move(analysis.globalWrites)},
         {"unattributed_writes",analysis.unattributedWrites.size()},
         {"unattributed_by_reason",std::move(counts)},
         {"unattributed_write_sites",std::move(analysis.unattributedWrites)}};

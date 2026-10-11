@@ -37,7 +37,7 @@ struct IndirectAnalysis {
   std::vector<Site> sites;
   std::map<MemTransferInst *,std::vector<std::pair<Field,Field>>> transfers;
   std::map<MemSetInst *,std::set<Field>> clears;
-  json::Array unattributedWrites,scopedWrites,registrations;
+  json::Array unattributedWrites,scopedWrites,globalWrites,registrations;
   bool opaqueWrites=false,opaqueReads=false;
   std::map<Value *,bool> privateData;
   unsigned privateDataWrites=0,privateDataReads=0;
@@ -2303,9 +2303,18 @@ struct IndirectAnalysis {
         auto field=residence(address,&i);
         if(field.first){auto &r=info(field);r.sources.push_back({value,&i,nullptr,0});r.writers.insert(&f);
           if(a.m.getDataLayout().getTypeStoreSize(value->getType())!=8)r.unknown.insert("partial_callback_store");}
-        else if(a.callbackTable(address)) {
-          // This exact private pointer storage has its own writer summary;
-          // its nonescaping address cannot alias a nominal record field.
+        else if(auto *global=a.callbackTable(address);global &&
+                (a.callbackTables.at(global).closedStorage ||
+                 a.m.getDataLayout().getTypeStoreSize(value->getType())==8)) {
+          // Complete writes to an exact scalar global have that destination,
+          // even when other writers of the global are unresolved. Its own
+          // producer summary stays open; do not poison unrelated fields.
+          if(!a.callbackTables.at(global).closedStorage) {
+            auto row=a.site(&i);row["global"]=global->getName();row["bytes"]=8;
+            row["prototype"]=a.callbackTables.at(global).prototype;
+            row["value"]=a.operand(value);row["closed"]=false;
+            globalWrites.push_back(std::move(row));
+          }
         } else if(privateDataAccess(address,value->getType())) {
           ++privateDataWrites;
         } else {
@@ -2499,6 +2508,7 @@ struct IndirectAnalysis {
       {"calls",std::move(callRows)},{"callback_arguments",std::move(registrations)},
       {"assembly_body_calls",assemblyBodyCallRows()},
       {"scoped_unknown_writes",std::move(scopedWrites)},
+      {"global_callback_writes",std::move(globalWrites)},
       {"unattributed_writes",std::move(unattributedWrites)}};
   }
 };

@@ -313,6 +313,7 @@ int main(int argc,char **argv) {
   mismatched->addIncoming(changing,entry);mismatched->addIncoming(changed,loop);
   auto *firstCallback=module->getFunction("target_add"),*secondCallback=module->getFunction("target_xor");
   if(!firstCallback || !secondCallback)return 2;
+
   // A variable record stride must not hide whole-object code transport.
   // The unaligned transport has no complete native field, so its source
   // object is marked; all derived addresses must retain that refusal.
@@ -449,6 +450,89 @@ int main(int argc,char **argv) {
   keys->addIncoming(firstKey,entry);
   keys->addIncoming(builder.CreateSelect(condition,keys,secondKey),loop);
   builder.CreateCondBr(condition,loop,exit);builder.SetInsertPoint(exit);builder.CreateRetVoid();
+  {
+    int pointer=btf__add_ptr(source.btf.data,source.prototype(firstCallback));
+    if(pointer<0)return 2;
+    auto slot=[&](StringRef name,GlobalValue::LinkageTypes linkage=GlobalValue::ExternalLinkage) {
+      if(btf__add_var(source.btf.data,name.str().c_str(),BTF_VAR_GLOBAL_ALLOCATED,pointer)<0)return static_cast<GlobalVariable *>(nullptr);
+      auto *global=new GlobalVariable(*module,firstCallback->getType(),false,linkage,
+        ConstantPointerNull::get(cast<PointerType>(firstCallback->getType())),name);
+      global->setDSOLocal(true);return global;
+    };
+    auto *full=slot("scalar_callback_full"),*partial=slot("scalar_callback_partial");
+    auto *atomic=slot("scalar_callback_atomic"),*weak=slot("scalar_callback_weak",GlobalValue::WeakAnyLinkage);
+    if(!full || !partial || !atomic || !weak)return 2;
+    auto *writer=Function::Create(FunctionType::get(builder.getVoidTy(),{builder.getInt64Ty()},false),
+      GlobalValue::ExternalLinkage,"scalar_callback_writer",*module);
+    IRBuilder<> stores(BasicBlock::Create(context,"entry",writer));
+    auto *written=stores.CreateStore(secondCallback,full);
+    auto *loaded=stores.CreateLoad(firstCallback->getType(),full);
+    auto *shortWrite=stores.CreateStore(stores.getInt32(0),partial);
+    auto *exchange=stores.CreateAtomicRMW(AtomicRMWInst::Xchg,atomic,firstCallback,MaybeAlign(8),AtomicOrdering::Monotonic);
+    stores.CreateLoad(firstCallback->getType(),atomic);
+    auto *outside=stores.CreateGEP(stores.getInt8Ty(),full,stores.getInt64(8));
+    auto *overrun=stores.CreateStore(firstCallback,outside);stores.CreateRetVoid();
+    std::string path=std::string(argv[2])+".scalar-callback-controls.btf";unsigned size=0;
+    auto *raw=btf__raw_data(source.btf.data,&size);std::error_code error;
+    raw_fd_ostream output(path,error);if(error || !raw)return 2;
+    output.write(static_cast<const char *>(raw),size);output.close();
+    Analysis slots(*module,path.c_str(),false);
+    for(auto *global:{full,partial,atomic}) {
+      if(!slots.callbackTables.count(global) || slots.callbackTables.at(global).closedStorage ||
+         slots.callbackTables.at(global).readonly ||
+         !slots.callbackTables.at(global).values.unknown.count("unclosed_callback_storage")) {
+        errs()<<"exact escaped scalar callback producers were lost or closed\n";return 1;
+      }
+    }
+    if(slots.callbackTable(outside) || slots.callbackTables.count(weak) ||
+       !slots.callbackTables.at(full).values.targets.count(secondCallback) ||
+       !llvm::is_contained(slots.callbackTables.at(full).writers,written) ||
+       !llvm::is_contained(slots.callbackTables.at(partial).writers,shortWrite) ||
+       !llvm::is_contained(slots.callbackTables.at(atomic).writers,exchange) ||
+       !slots.callbackTables.at(atomic).values.targets.count(firstCallback) ||
+       !slots.callbackTables.at(atomic).values.unknown.count("atomic_callback_storage"))return 1;
+    IndirectAnalysis effects(slots);effects.discover();
+    auto unknownSite=[&](Instruction *write) {
+      return llvm::any_of(effects.unattributedWrites,[&](const json::Value &row) {
+        auto *object=row.getAsObject();
+        return object && object->getString("function")==writer->getName() &&
+          object->getInteger("instruction")==slots.positions[write];
+      });
+    };
+    if(effects.globalWrites.size()!=2 || unknownSite(written) || unknownSite(exchange) ||
+       !unknownSite(shortWrite) || !unknownSite(overrun))return 1;
+    Flow values;
+    if(!slots.callbackTableFlow(loaded,values) || !values.targets.count(secondCallback) ||
+       !values.unknown.count("unclosed_callback_storage") || verifyModule(*module,&errs()))return 1;
+    ValueToValueMapTy mapping;
+    auto lowered=CloneModule(*module,mapping,[](const GlobalValue *value) {
+      return value->getName().starts_with("scalar_callback_") ||
+        value->getName()=="target_add" || value->getName()=="target_xor";
+    });
+    auto *previous=std::getenv("EBPFOS_STATIC_CALL_BTF");
+    std::optional<std::string> saved=previous ? std::optional<std::string>(previous) : std::nullopt;
+    setenv("EBPFOS_STATIC_CALL_BTF",path.c_str(),1);
+    auto restore=make_scope_exit([&] {
+      if(saved)setenv("EBPFOS_STATIC_CALL_BTF",saved->c_str(),1);else unsetenv("EBPFOS_STATIC_CALL_BTF");
+    });
+    ModuleAnalysisManager analyses;IndirectLower lowering;lowering.run(*lowered,analyses);
+    auto *bindings=lowered->getNamedMetadata("ebpfos.global.bindings");
+    std::set<std::string> published;
+    if(!bindings)return 1;
+    for(auto *binding:bindings->operands()) {
+      auto *object=cast<GlobalVariable>(cast<ValueAsMetadata>(binding->getOperand(1))->getValue());
+      if(!object->getName().starts_with("scalar_callback_"))continue;
+      if(ebpfos::bindingComplete(*cast<MDNode>(binding->getOperand(0))))return 1;
+      auto *writers=cast<MDNode>(binding->getOperand(3));
+      if(writers->getNumOperands()!=1 ||
+         cast<ValueAsMetadata>(writers->getOperand(0))->getValue()->getName()!=writer->getName())return 1;
+      published.insert(object->getName().str());
+    }
+    if(published!=std::set<std::string>{full->getName().str(),atomic->getName().str()} ||
+       verifyModule(*lowered,&errs()))return 1;
+    outs()<<"Exact escaped scalar callbacks retain typed stores and atomic writers; partial writes, overruns, weak definitions and unresolved producers stay open: pass\n";
+    writer->eraseFromParent();for(auto *global:{full,partial,atomic,weak})global->eraseFromParent();
+  }
   // Native varargs descriptors have a source ABI extent, not a blanket
   // unknown callback effect. Overruns and actual code overlays stay open.
   Module vaModule("native_varargs_effects",context);

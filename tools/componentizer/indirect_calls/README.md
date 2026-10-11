@@ -154,6 +154,12 @@ against that prototype. Encoding requires every reader to use a supported
 call, private callback parameter or equality comparison; an address observer
 keeps the source representation. The typed global binding registry retains
 the initializer owner, target code and readers for republication together.
+Scalar callback globals with a definitive initializer and native BTF prototype
+also retain known producers when their address escapes. Their writer set stays
+open. Complete eight-byte writes at the exact slot belong to that global;
+partial writes and unknown addresses keep their wider effects. The global
+binding registry includes ordinary and atomic writer functions. Known targets
+on an open global do not permit dispatch or pointer encoding.
 The source arguments, return value, calling convention and call attributes
 are preserved. Dispatch helpers have real debug/BTF parameters; they are
 ordinary compiled subprograms whose entire target closure needs stock

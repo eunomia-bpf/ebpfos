@@ -1,0 +1,18 @@
+kind,name,before,after,detail,raw_source
+unattributed_write,start_kernel:138,1,0,late_time_init;prototype=823;value=@x86_late_time_init;complete_word=true;closed_storage=false,baseline-final-effects.json;candidate-effects.json
+unattributed_write,time_init:1,1,0,late_time_init;prototype=823;value=@x86_late_time_init;complete_word=true;closed_storage=false,baseline-final-effects.json;candidate-effects.json
+unattributed_write,retbleed_apply_mitigation:36,1,0,x86_return_thunk;prototype=823;value=@retbleed_return_thunk;complete_word=true;closed_storage=false,baseline-final-effects.json;candidate-effects.json
+unattributed_write,retbleed_apply_mitigation:111,1,0,x86_return_thunk;prototype=823;value=@call_depth_return_thunk;complete_word=true;closed_storage=false,baseline-final-effects.json;candidate-effects.json
+global_producers,x86_return_thunk,0,3,prototype=823;targets=__x86_return_thunk|call_depth_return_thunk|retbleed_return_thunk;writers=retbleed_apply_mitigation;unknown=unclosed_callback_storage;closed=false,candidate-effects.json
+global_producers,late_time_init,0,1,prototype=823;targets=x86_late_time_init;writers=start_kernel|time_init;unknown=unclosed_callback_storage;closed=false,candidate-effects.json
+compiler_control_groups,controls-final,,46,pass;host only;groups overlap,controls-final.log
+compiler_control_groups,static-controls,,11,pass;host only;groups overlap,static-controls.log
+compiler_control_groups,indirect-controls,,50,pass;host only;groups overlap,indirect-controls.log
+scoped_bodies,canonical LLVM verification,3,3,same three bodies;exit=0,baseline-final-effects.log;candidate-effects.log
+rule_acceptance,own-body and closure gain,,pending WK,no new KVM execution,
+latest_complete_WK,own_body_admitted,,2948,combined compiler/loader/guest cohort;not this rule,../wk-20261011T052645Z/summary.json.gz
+latest_complete_WK,closure_complete,,2729,denominator=20965;no isolated rule credit,../wk-20261011T052645Z/summary.json.gz
+latest_complete_WK,losses,,0,all three metrics;no SC regression,../../docs/history/wk-runs/wk-20261011T052645Z-descriptor-delta.csv
+compiled_closure_priority,__ebpfos_bound_apic_call_read,,10918,overlapping roots;SC owner;still open,../wk-20261011T052645Z/summary.json.gz
+compiled_closure_priority,__ebpfos_bound_apic_call_write,,10917,overlapping roots;SC owner;still open,../wk-20261011T052645Z/summary.json.gz
+compiled_closure_priority,ktime_get_with_offset,,10913,overlapping roots;SC owner;still open,../wk-20261011T052645Z/summary.json.gz

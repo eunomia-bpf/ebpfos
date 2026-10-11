@@ -1,15 +1,16 @@
 # SC: whole-image call target sets
 
-Latest completed WK `020934`: **15,578 compiled / 2,545 own-body / 2,398
+Latest completed WK `052645`: **16,029 compiled / 2,948 own-body / 2,729
 closure-complete** out of 20,965. No per-rule attribution; the published loss
 partition names no SC-owned regression. APIC read/write and clock remain open,
-blocking **10,601 / 10,600 / 10,597** overlapping compiled closures.
-[Source prerequisites and corrected failure owners](CORE-FIELD-PREREQUISITES-20261011.md).
+blocking **10,918 / 10,917 / 10,913** overlapping compiled closures.
+[Complete WK delta](../../docs/history/wk-runs/wk-20261011T052645Z-descriptor-delta.md).
 
 Rule ledger (rule → functions newly admitted → differential test):
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Attribute complete writes to exact scalar callback globals; retain typed targets and all writer forms without closing escaped storage | Pending WK; [four core stores leave unrelated field effects](SCALAR-CALLBACKS-20261011.md), APIC/clock stay open | Three actual bodies LLVM-verified; existing compiler controls and both suites pass; no KVM |
 | Retain actual stored function values through SSA and integer encoding | Pending WK; [erased-storage correctness repair](STORED-CODE-20261011.md), 218 scoped CORE stores unchanged | Six new store forms, 45 native-record groups and both compiler suites pass; no KVM |
 | Repeat validated source-view discovery after the initial type walk | 0; [candidate withheld](SCHEDULER-SPANS-20261011.md): all 116 prepared store rows unchanged; enclosing tree and CPU-selection spans remain unknown | Eight actual bodies queried in place and LLVM-verified; no KVM |
 | Partially evaluate literal callbacks with constant source bodies and dominating NULL guards | 0; [candidate withheld](CONSTANT-CALLBACK-SCREEN-20261011.md): one scheduler edge removed, both arms retain GS INC/DEC failures | Eighteen compiler controls and callback replay pass; no KVM |

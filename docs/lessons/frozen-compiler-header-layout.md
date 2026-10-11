@@ -256,3 +256,14 @@ suite stopped because its existing `masked_store.ll` input was omitted.
 Adding the repository's LLVM IR/JSON controls completes the source snapshot;
 `indirect-controls-retry.log` records the passing retry. No canonical input
 was copied, and the failed attempt is not a completed compiler-suite result.
+
+## Paired source normalization and clone control, 2026-10-11
+
+SC's [scalar callback analysis/CSV](../../experiments/sc-static-calls/SCALAR-CALLBACKS-20261011.md)
+found concurrent varargs/unit-reader edits between snapshots. Preserve their
+first versions, normalize both to the same unrelated source, then rebuild the
+baseline before comparing; the final pair differs only in four SC paths.
+The publication control also first called LLVM 18's filtered `CloneModule`
+without its required `ValueToValueMapTy` argument. The failed build stopped
+before execution; the corrected three-argument overload passes. Snapshot data,
+`control-final-build.log` and passing retries remain in the cited raw archive.
