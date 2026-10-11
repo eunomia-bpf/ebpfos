@@ -9,7 +9,7 @@ qualified-global admissions; these are WK's named admission counts, with its
 [contract boundary limitations](../../docs/history/wk-runs/wk-20261011T115921Z-contract-boundary-readback.md).
 [WK analysis and CSV](../../docs/history/wk-runs/wk-20261011T115921Z.md).
 
-The selected-area and selected-container source-effect changes postdate that compiler snapshot.
+The selected-area, selected-container and source-merge effect changes postdate that compiler snapshot.
 Its own-body and closure delta, and separate KVM differential, remain pending.
 The latest completed table has no SC-owned admission regression.
 
@@ -17,6 +17,7 @@ Rule ledger (rule → functions newly admitted → differential test):
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Retain exact source containers and incoming declarations on erased pointer merges for write effects | Pending WK; [27 unresolved stores recovered in two CORE scheduler bodies](SOURCE-MERGE-EFFECTS-20261011.md), APIC/clock remain open | Two actual bodies LLVM-verified with identical instructions; compiler boundary suites; no KVM |
 | Retain validated source containers for the selected write while checking every incoming native span | Pending WK; [one scoped store span recovered in a CORE scheduler body](SELECTED-CONTAINERS-20261011.md), APIC/clock remain open | Two actual bodies LLVM-verified with unchanged instructions; both compiler suites and boundary controls pass; no KVM |
 | Recover bounded source-variable spans through selected per-CPU areas while retaining callback overlays and encoded code storage | Pending WK; [three false writers removed in three CORE bodies](SELECTED-AREA-EFFECTS-20261011.md), APIC/clock remain open | Six actual bodies LLVM-verified with unchanged IR; compiler controls; no KVM |
 | Distinguish translation-state changes from callback-storage writes; retain complete INVPCID descriptor reads and opaque CPU observers | Pending WK; [five false writers removed in three bodies, two in CORE](TRANSLATION-EFFECTS-20261011.md); APIC/clock remain open | Six actual bodies LLVM-verified with unchanged IR and 18 unchanged assembly summaries; existing compiler controls; no KVM |

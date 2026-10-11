@@ -1712,14 +1712,31 @@ struct IndirectAnalysis {
     if(__builtin_add_overflow(offset,displacement,&offset))return false;
     if(erasedCodeObjects.count(base))return false;
     auto ordinaryViews=a.sourceViews[base];
+    unsigned selectedChild=0;
     if(selected && !selected->views.empty()) {
       // The current merge selects this exact incoming address. An enclosing
       // source declaration on that selection is usable only for this span;
       // it is not a declaration of every other use of the incoming pointer.
       int64_t inputOffset=0;
       auto *inputBase=GetPointerBaseWithConstantOffset(address,inputOffset,a.m.getDataLayout());
-      if(!inputOffset && a.objectType(inputBase)==selected->child)
-        ordinaryViews.insert(ordinaryViews.end(),selected->views.begin(),selected->views.end());
+      if(!inputOffset) {
+        selectedChild=a.objectType(inputBase);bool erasedChild=!selectedChild;
+        if(!selectedChild)for(auto &view:ordinaryViews)
+          if(!view.offset && view.record==selected->child && spanViewApplies(view,use))
+            selectedChild=selected->child;
+        if(selectedChild==selected->child) {
+          // An erased leaf keeps every additional source view. The selected
+          // child extent is a subobject; no unrelated declaration may be
+          // hidden behind this effect-only child anchor.
+          if(erasedChild)for(auto &view:ordinaryViews)if(spanViewApplies(view,use)) {
+            if(!view.offset && view.record==selectedChild)continue;
+            int64_t at;
+            if(__builtin_sub_overflow(offset,view.offset,&at) || at<0 ||
+               !dataSpan(view.record,at,bytes))return false;
+          }
+          ordinaryViews.insert(ordinaryViews.end(),selected->views.begin(),selected->views.end());
+        } else selectedChild=0;
+      }
     }
     if(auto area=cpuAreaSpan(address,bytes,displacement,use,[&](unsigned type,int64_t at,uint64_t width) {
       return at>=0 && dataSpan(type,at,width);
@@ -1765,9 +1782,15 @@ struct IndirectAnalysis {
       if(seeded)a.objectAssumptions[base]=seed;
       std::set<Value *> leaves,merges;bool data=spanInputs(base,leaves,merges);
       SelectedSpanViews incoming;incoming.child=seed;
-      if(seed)for(auto &view:ordinaryViews)
-        if(view.offset<0 && view.offset!=INT64_MIN && spanViewApplies(view,use) &&
-           a.embeddedRecord(view.record,seed,-view.offset))incoming.views.push_back(view);
+      if(!incoming.child)for(auto &view:ordinaryViews)
+        if(!view.offset && spanViewApplies(view,use)) {
+          if(incoming.child && incoming.child!=view.record){incoming.child=0;break;}
+          incoming.child=view.record;
+        }
+      if(incoming.child)for(auto *views:{&ordinaryViews,&a.effectSourceViews[base]})
+        for(auto &view:*views)
+          if(view.offset<0 && view.offset!=INT64_MIN && spanViewApplies(view,use) &&
+             a.embeddedRecord(view.record,incoming.child,-view.offset))incoming.views.push_back(view);
       if(data)data=visitSpanInputs(base,leaves,merges,[&](auto *input) {
         return nonCodeSpan(input,bytes,offset,use,&incoming);
       },[&](auto *merge) {
@@ -1779,7 +1802,7 @@ struct IndirectAnalysis {
           // The native child is a subobject, not the complete allocation.
           // A source container on this selection may cover bytes beyond it,
           // but every selected parent must cover the complete data span.
-          if(seed && view.record==seed && !view.offset && a.objectType(merge)==seed &&
+          if(incoming.child && view.record==incoming.child && !view.offset &&
              !incoming.views.empty() && llvm::all_of(incoming.views,[&](auto &parent) {
                int64_t at;
                return !__builtin_sub_overflow(offset,parent.offset,&at) && at>=0 &&
@@ -1801,7 +1824,7 @@ struct IndirectAnalysis {
       std::set<Field> affected;
       return argumentSpanFields(argument,bytes,offset,use,affected) && affected.empty();
     }
-    unsigned root=a.objectType(base);
+    unsigned root=a.objectType(base);if(!root)root=selectedChild;
     auto record=[&](unsigned type) {
       for(unsigned depth=0;depth<=24;++depth) {
         auto *t=a.btf.type(a.btf.strip(type));if(!t)return false;

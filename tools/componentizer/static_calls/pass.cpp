@@ -1107,6 +1107,7 @@ struct Analysis {
     // A preceding debug cast must not suppress a later conflicting cast by
     // supplying the nominal type used to validate that later description.
     decltype(sourceViews) pending,effectPending;
+    std::vector<SourceView> deferredContainers;
     std::map<unsigned,SmallVector<unsigned,2>> effectAlternatives;
     for(auto &f:m)for(auto &instruction:instructions(f)) {
       auto *description=dyn_cast<DbgValueInst>(&instruction);
@@ -1126,7 +1127,8 @@ struct Analysis {
          offset>0 || offset==INT64_MIN)continue;
       unsigned child=objectType(root);
       if(offset<0) {
-        if(!child || !embeddedRecord(parent,child,-offset))continue;
+        if(!child) {deferredContainers.push_back({root,offset,parent,{description}});continue;}
+        if(!embeddedRecord(parent,child,-offset))continue;
       } else {
         // A retained source record at the same SSA address can describe an
         // erased pointer or its exact native first-member container. As for
@@ -1170,6 +1172,28 @@ struct Analysis {
       auto view=llvm::find_if(views,[&](auto &view){return view.offset==offset && view.record==parent;});
       if(view==views.end())views.push_back({root,offset,parent,{description}});
       else view->definitions.push_back(description);
+    }
+    // A source child declaration can constrain effects of an erased pointer,
+    // but cannot supply a nominal pointer or call-field identity. Retain its
+    // exact container only after independent child validation, and only when
+    // that declaration dominates the container description.
+    for(auto &container:deferredContainers) {
+      auto found=pending.find(container.root);if(found==pending.end())continue;
+      unsigned child=0;bool valid=true;
+      for(auto &view:found->second)if(!view.offset &&
+          viewApplies(view,container.definitions.front())) {
+        if(child && child!=view.record){valid=false;break;}
+        child=view.record;
+      }
+      if(valid && child && embeddedRecord(container.record,child,-container.offset)) {
+        auto &views=effectPending[container.root];
+        auto view=llvm::find_if(views,[&](auto &entry) {
+          return entry.record==container.record && entry.offset==container.offset;
+        });
+        if(view==views.end())views.push_back(std::move(container));
+        else for(auto *definition:container.definitions)
+          if(!llvm::is_contained(view->definitions,definition))view->definitions.push_back(definition);
+      }
     }
     sourceViews=std::move(pending);
     effectSourceViews=std::move(effectPending);

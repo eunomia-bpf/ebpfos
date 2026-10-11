@@ -53,3 +53,20 @@ its host refusal and the corrected matching/different-width comparisons.
 [loaded pointer is scalar](loaded-pointer-is-scalar.md), [bpf call abi](bpf-call-abi.md), [btf storage extent](btf-storage-extent.md).
 
 The [optimized local-storage record](../history/data/sc-optimized-local-storage-20261009.tar.gz.md) preserves a related source-description omission: the previous analysis failed its optimized-storage positive control, while the repaired host controls passed. Its [comparison/source CSV](../history/data/sc-optimized-local-storage-20261009.tar.gz.inspection.csv) records whole-address assignment tracking and `dbg.value` with an exact dereference expression. Ordinary pointer values, fragments and adjusted addresses do not declare a complete pointee allocation; native layout, allocation extent and conflicting views remain checked. The saved CORE effect descriptions improve without admission credit, and APIC/clock-source effects remain open. These host diagnostics do not establish stock admission or native/BPF execution.
+
+## October 11: integer reconstruction retained source containers
+
+The [SC source-merge rule/CSV](../../experiments/sc-static-calls/SOURCE-MERGE-EFFECTS-20261011.md)
+recovers 27 data write spans in two actual CORE scheduler bodies, with the same
+canonical/prepared pair and unchanged LLVM instructions. Integer-decoded
+parent links lose their nominal pointer type, while native child and exact
+container declarations survive. A dominating child declaration can anchor
+that container for effects; every incoming edge, callback overlay and extent
+still constrains the write. The rule installs no pointer or call-field type.
+The first compiler boundary control omitted native BTF pointer records:
+`ImageTypes::enclosingRecord` indexes records through actual BTF pointer types,
+so its source views correctly remained absent despite complete record fields.
+Adding the missing native pointers corrects the control, without relaxing the
+matcher. Missing/late anchors, unknown inputs, erased code, callback overlays
+and overruns refuse. Raw `results/sc-source-merge-effects-20261011.tar.gz`
+retains the failed and corrected controls; no KVM or admission gain is claimed.

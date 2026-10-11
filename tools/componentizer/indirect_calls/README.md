@@ -398,10 +398,19 @@ source addresses, allocation bounds and generated instructions are unchanged.
 [Scoped core evidence](../../../experiments/sc-static-calls/RECORD-DOMAIN-EFFECTS-20261011.md).
 
 A validated enclosing record on a pointer merge constrains the selected write.
-Carry that view only while checking its exact, nominally matching inputs;
+Carry that view only while checking its exact native inputs;
 it does not describe other uses of those pointers. Every incoming overlay,
 smaller parent and complete byte span still constrains the effect. The native
 child's extent is a subobject extent when all selected source parents cover
 the access. Unknown inputs and erased code remain unresolved; this changes
 neither pointer types nor call identities.
 [Scoped scheduler evidence](../../../experiments/sc-static-calls/SELECTED-CONTAINERS-20261011.md).
+
+Integer reconstruction can erase a nominal pointer type while retaining its
+native source declarations. A preceding, independently validated child view
+can anchor an exact container for effects only. The selected write checks
+every incoming child declaration at its actual PHI edge, every additional
+source view and every callback overlay; absent/late anchors and incomplete
+spans refuse. Neither the container nor the child becomes a pointer type or
+call-field identity.
+[Scoped source-merge evidence](../../../experiments/sc-static-calls/SOURCE-MERGE-EFFECTS-20261011.md).

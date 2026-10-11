@@ -1,0 +1,181 @@
+kind,input,function,instruction,before,after,detail
+unresolved_store_spans,canonical,__dequeue_entity,,18,0,35 actual stores
+unresolved_store_spans,canonical,dequeue_entities,,11,2,35 actual stores
+store_span,canonical,__dequeue_entity,41,1,1,offset=72;width=8;native_type=35579
+store_span,canonical,__dequeue_entity,81,1,1,offset=0;width=8;native_type=0
+store_span,canonical,__dequeue_entity,84,1,1,offset=0;width=8;native_type=50719
+store_span,canonical,__dequeue_entity,96,1,1,offset=0;width=8;native_type=50719
+store_span,canonical,__dequeue_entity,113,1,1,offset=0;width=8;native_type=0
+store_span,canonical,__dequeue_entity,135,1,1,offset=32;width=8;native_type=50719
+store_span,canonical,__dequeue_entity,154,1,1,offset=16;width=8;native_type=50719
+store_span,canonical,__dequeue_entity,155,1,1,offset=8;width=8;native_type=50719
+store_span,canonical,__dequeue_entity,162,1,1,offset=0;width=8;native_type=50719
+store_span,canonical,__dequeue_entity,170,1,1,offset=32;width=8;native_type=50719
+store_span,canonical,__dequeue_entity,195,0,1,offset=32;width=8;native_type=0
+store_span,canonical,__dequeue_entity,210,0,1,offset=32;width=8;native_type=0
+store_span,canonical,__dequeue_entity,227,0,1,offset=32;width=8;native_type=0
+store_span,canonical,__dequeue_entity,232,0,1,offset=40;width=8;native_type=0
+store_span,canonical,__dequeue_entity,241,0,1,offset=40;width=8;native_type=0
+store_span,canonical,__dequeue_entity,252,0,1,offset=40;width=8;native_type=0
+store_span,canonical,__dequeue_entity,255,0,1,offset=48;width=8;native_type=0
+store_span,canonical,__dequeue_entity,264,0,1,offset=48;width=8;native_type=0
+store_span,canonical,__dequeue_entity,275,0,1,offset=48;width=8;native_type=0
+store_span,canonical,__dequeue_entity,300,1,1,offset=16;width=8;native_type=50719
+store_span,canonical,__dequeue_entity,306,1,1,offset=0;width=8;native_type=50719
+store_span,canonical,__dequeue_entity,327,1,1,offset=0;width=8;native_type=0
+store_span,canonical,__dequeue_entity,335,1,1,offset=0;width=8;native_type=50719
+store_span,canonical,__dequeue_entity,346,1,1,offset=0;width=8;native_type=50719
+store_span,canonical,__dequeue_entity,377,0,1,offset=32;width=8;native_type=0
+store_span,canonical,__dequeue_entity,392,0,1,offset=32;width=8;native_type=0
+store_span,canonical,__dequeue_entity,409,0,1,offset=32;width=8;native_type=0
+store_span,canonical,__dequeue_entity,414,0,1,offset=40;width=8;native_type=0
+store_span,canonical,__dequeue_entity,423,0,1,offset=40;width=8;native_type=0
+store_span,canonical,__dequeue_entity,434,0,1,offset=40;width=8;native_type=0
+store_span,canonical,__dequeue_entity,437,0,1,offset=48;width=8;native_type=0
+store_span,canonical,__dequeue_entity,446,0,1,offset=48;width=8;native_type=0
+store_span,canonical,__dequeue_entity,457,0,1,offset=48;width=8;native_type=0
+store_span,canonical,__dequeue_entity,507,1,1,offset=32;width=8;native_type=35579
+store_span,canonical,__dequeue_entity,511,1,1,offset=40;width=8;native_type=35579
+store_span,canonical,dequeue_entities,113,1,1,offset=216;width=8;native_type=0
+store_span,canonical,dequeue_entities,233,1,1,offset=248;width=4;native_type=52052
+store_span,canonical,dequeue_entities,282,1,1,offset=128;width=8;native_type=52052
+store_span,canonical,dequeue_entities,284,1,1,offset=89;width=1;native_type=52052
+store_span,canonical,dequeue_entities,294,0,0,offset=152;width=4;native_type=0
+store_span,canonical,dequeue_entities,344,1,1,offset=128;width=8;native_type=52052
+store_span,canonical,dequeue_entities,354,1,1,offset=40;width=8;native_type=52052
+store_span,canonical,dequeue_entities,356,1,1,offset=90;width=1;native_type=52052
+store_span,canonical,dequeue_entities,364,1,1,offset=88;width=1;native_type=52052
+store_span,canonical,dequeue_entities,372,1,1,offset=128;width=8;native_type=0
+store_span,canonical,dequeue_entities,374,1,1,offset=136;width=4;native_type=0
+store_span,canonical,dequeue_entities,384,1,1,offset=8;width=8;native_type=45461
+store_span,canonical,dequeue_entities,385,1,1,offset=0;width=8;native_type=45461
+store_span,canonical,dequeue_entities,387,1,1,offset=72;width=8;native_type=52052
+store_span,canonical,dequeue_entities,388,1,1,offset=80;width=8;native_type=52052
+store_span,canonical,dequeue_entities,392,1,1,offset=144;width=4;native_type=0
+store_span,canonical,dequeue_entities,395,1,1,offset=89;width=1;native_type=52052
+store_span,canonical,dequeue_entities,405,0,0,offset=152;width=4;native_type=0
+store_span,canonical,dequeue_entities,512,1,1,offset=144;width=8;native_type=52052
+store_span,canonical,dequeue_entities,542,0,1,offset=32;width=8;native_type=0
+store_span,canonical,dequeue_entities,557,0,1,offset=32;width=8;native_type=0
+store_span,canonical,dequeue_entities,574,0,1,offset=32;width=8;native_type=0
+store_span,canonical,dequeue_entities,579,0,1,offset=40;width=8;native_type=0
+store_span,canonical,dequeue_entities,588,0,1,offset=40;width=8;native_type=0
+store_span,canonical,dequeue_entities,599,0,1,offset=40;width=8;native_type=0
+store_span,canonical,dequeue_entities,602,0,1,offset=48;width=8;native_type=0
+store_span,canonical,dequeue_entities,611,0,1,offset=48;width=8;native_type=0
+store_span,canonical,dequeue_entities,622,0,1,offset=48;width=8;native_type=0
+store_span,canonical,dequeue_entities,641,1,1,offset=152;width=4;native_type=0
+store_span,canonical,dequeue_entities,645,1,1,offset=148;width=4;native_type=0
+store_span,canonical,dequeue_entities,649,1,1,offset=156;width=4;native_type=0
+store_span,canonical,dequeue_entities,656,1,1,offset=0;width=4;native_type=51782
+store_span,canonical,dequeue_entities,685,1,1,offset=2456;width=8;native_type=51782
+store_span,canonical,dequeue_entities,700,1,1,offset=2424;width=8;native_type=51782
+store_span,canonical,dequeue_entities,715,1,1,offset=-24;width=4;native_type=52052
+LLVM_verify_and_printed_IR,canonical,baseline,,2,2,two actual bodies; no instruction changes
+LLVM_verify_and_printed_IR,canonical,final,,2,2,two actual bodies; no instruction changes
+unresolved_store_spans,prepared,__dequeue_entity,,18,0,35 actual stores
+unresolved_store_spans,prepared,dequeue_entities,,11,2,35 actual stores
+store_span,prepared,__dequeue_entity,41,1,1,offset=72;width=8;native_type=35579
+store_span,prepared,__dequeue_entity,81,1,1,offset=0;width=8;native_type=0
+store_span,prepared,__dequeue_entity,84,1,1,offset=0;width=8;native_type=50719
+store_span,prepared,__dequeue_entity,96,1,1,offset=0;width=8;native_type=50719
+store_span,prepared,__dequeue_entity,113,1,1,offset=0;width=8;native_type=0
+store_span,prepared,__dequeue_entity,135,1,1,offset=32;width=8;native_type=50719
+store_span,prepared,__dequeue_entity,154,1,1,offset=16;width=8;native_type=50719
+store_span,prepared,__dequeue_entity,155,1,1,offset=8;width=8;native_type=50719
+store_span,prepared,__dequeue_entity,162,1,1,offset=0;width=8;native_type=50719
+store_span,prepared,__dequeue_entity,170,1,1,offset=32;width=8;native_type=50719
+store_span,prepared,__dequeue_entity,195,0,1,offset=32;width=8;native_type=0
+store_span,prepared,__dequeue_entity,210,0,1,offset=32;width=8;native_type=0
+store_span,prepared,__dequeue_entity,227,0,1,offset=32;width=8;native_type=0
+store_span,prepared,__dequeue_entity,232,0,1,offset=40;width=8;native_type=0
+store_span,prepared,__dequeue_entity,241,0,1,offset=40;width=8;native_type=0
+store_span,prepared,__dequeue_entity,252,0,1,offset=40;width=8;native_type=0
+store_span,prepared,__dequeue_entity,255,0,1,offset=48;width=8;native_type=0
+store_span,prepared,__dequeue_entity,264,0,1,offset=48;width=8;native_type=0
+store_span,prepared,__dequeue_entity,275,0,1,offset=48;width=8;native_type=0
+store_span,prepared,__dequeue_entity,300,1,1,offset=16;width=8;native_type=50719
+store_span,prepared,__dequeue_entity,306,1,1,offset=0;width=8;native_type=50719
+store_span,prepared,__dequeue_entity,327,1,1,offset=0;width=8;native_type=0
+store_span,prepared,__dequeue_entity,335,1,1,offset=0;width=8;native_type=50719
+store_span,prepared,__dequeue_entity,346,1,1,offset=0;width=8;native_type=50719
+store_span,prepared,__dequeue_entity,377,0,1,offset=32;width=8;native_type=0
+store_span,prepared,__dequeue_entity,392,0,1,offset=32;width=8;native_type=0
+store_span,prepared,__dequeue_entity,409,0,1,offset=32;width=8;native_type=0
+store_span,prepared,__dequeue_entity,414,0,1,offset=40;width=8;native_type=0
+store_span,prepared,__dequeue_entity,423,0,1,offset=40;width=8;native_type=0
+store_span,prepared,__dequeue_entity,434,0,1,offset=40;width=8;native_type=0
+store_span,prepared,__dequeue_entity,437,0,1,offset=48;width=8;native_type=0
+store_span,prepared,__dequeue_entity,446,0,1,offset=48;width=8;native_type=0
+store_span,prepared,__dequeue_entity,457,0,1,offset=48;width=8;native_type=0
+store_span,prepared,__dequeue_entity,507,1,1,offset=32;width=8;native_type=35579
+store_span,prepared,__dequeue_entity,511,1,1,offset=40;width=8;native_type=35579
+store_span,prepared,dequeue_entities,113,1,1,offset=216;width=8;native_type=0
+store_span,prepared,dequeue_entities,233,1,1,offset=248;width=4;native_type=52052
+store_span,prepared,dequeue_entities,282,1,1,offset=128;width=8;native_type=52052
+store_span,prepared,dequeue_entities,284,1,1,offset=89;width=1;native_type=52052
+store_span,prepared,dequeue_entities,294,0,0,offset=152;width=4;native_type=0
+store_span,prepared,dequeue_entities,344,1,1,offset=128;width=8;native_type=52052
+store_span,prepared,dequeue_entities,354,1,1,offset=40;width=8;native_type=52052
+store_span,prepared,dequeue_entities,356,1,1,offset=90;width=1;native_type=52052
+store_span,prepared,dequeue_entities,364,1,1,offset=88;width=1;native_type=52052
+store_span,prepared,dequeue_entities,372,1,1,offset=128;width=8;native_type=0
+store_span,prepared,dequeue_entities,374,1,1,offset=136;width=4;native_type=0
+store_span,prepared,dequeue_entities,384,1,1,offset=8;width=8;native_type=45461
+store_span,prepared,dequeue_entities,385,1,1,offset=0;width=8;native_type=45461
+store_span,prepared,dequeue_entities,387,1,1,offset=72;width=8;native_type=52052
+store_span,prepared,dequeue_entities,388,1,1,offset=80;width=8;native_type=52052
+store_span,prepared,dequeue_entities,392,1,1,offset=144;width=4;native_type=0
+store_span,prepared,dequeue_entities,395,1,1,offset=89;width=1;native_type=52052
+store_span,prepared,dequeue_entities,405,0,0,offset=152;width=4;native_type=0
+store_span,prepared,dequeue_entities,512,1,1,offset=144;width=8;native_type=52052
+store_span,prepared,dequeue_entities,542,0,1,offset=32;width=8;native_type=0
+store_span,prepared,dequeue_entities,557,0,1,offset=32;width=8;native_type=0
+store_span,prepared,dequeue_entities,574,0,1,offset=32;width=8;native_type=0
+store_span,prepared,dequeue_entities,579,0,1,offset=40;width=8;native_type=0
+store_span,prepared,dequeue_entities,588,0,1,offset=40;width=8;native_type=0
+store_span,prepared,dequeue_entities,599,0,1,offset=40;width=8;native_type=0
+store_span,prepared,dequeue_entities,602,0,1,offset=48;width=8;native_type=0
+store_span,prepared,dequeue_entities,611,0,1,offset=48;width=8;native_type=0
+store_span,prepared,dequeue_entities,622,0,1,offset=48;width=8;native_type=0
+store_span,prepared,dequeue_entities,641,1,1,offset=152;width=4;native_type=0
+store_span,prepared,dequeue_entities,645,1,1,offset=148;width=4;native_type=0
+store_span,prepared,dequeue_entities,649,1,1,offset=156;width=4;native_type=0
+store_span,prepared,dequeue_entities,656,1,1,offset=0;width=4;native_type=51782
+store_span,prepared,dequeue_entities,685,1,1,offset=2456;width=8;native_type=51782
+store_span,prepared,dequeue_entities,700,1,1,offset=2424;width=8;native_type=51782
+store_span,prepared,dequeue_entities,715,1,1,offset=-24;width=4;native_type=52052
+LLVM_verify_and_printed_IR,prepared,baseline,,2,2,two actual bodies; no instruction changes
+LLVM_verify_and_printed_IR,prepared,final,,2,2,two actual bodies; no instruction changes
+compiler_control_suite,static-controls,,,0,0,successful process exit; 11 named pass groups
+compiler_control_suite,indirect-controls,,,0,0,successful process exit; 60 named pass groups
+compiler_control_suite,object-checked,,,0,0,successful process exit; 56 named pass groups
+new_boundary_control,host,source_container,,,pass,test_object_types.cpp: erased_selected_span_controls
+new_boundary_control,host,missing_child,,,pass,test_object_types.cpp: erased_selected_span_controls
+new_boundary_control,host,late_child,,,pass,test_object_types.cpp: erased_selected_span_controls
+new_boundary_control,host,unknown_incoming,,,pass,test_object_types.cpp: erased_selected_span_controls
+new_boundary_control,host,incoming_callback_overlay,,,pass,test_object_types.cpp: erased_selected_span_controls
+new_boundary_control,host,smaller_incoming_view,,,pass,test_object_types.cpp: erased_selected_span_controls
+new_boundary_control,host,erased_code,,,pass,test_object_types.cpp: erased_selected_span_controls
+new_boundary_control,host,selected_callback_overlay,,,pass,test_object_types.cpp: erased_selected_span_controls
+new_boundary_control,host,overrun,,,pass,test_object_types.cpp: erased_selected_span_controls
+new_boundary_control,host,no_pointer_or_call_field_identity,,,pass,test_object_types.cpp: erased_selected_span_controls
+initial_boundary_control,host,missing_native_BTF_pointers,,1,0,first/diagnostic controls failed; corrected BTF pointer records pass
+saved_CORE_image_priority,132432,clocksource.read,,1491,14389,"overlapping root counts; saved population, no admission credit"
+saved_CORE_image_priority,132432,__SCK__apic_call_read,,1485,14368,"overlapping root counts; saved population, no admission credit"
+saved_CORE_image_priority,132432,__dequeue_entity,,,14346,"overlapping root counts; saved population, no admission credit"
+saved_CORE_image_priority,132432,dequeue_entities,,,14345,"overlapping root counts; saved population, no admission credit"
+completed_WK_compiled_roots_blocked,115921,__ebpfos_bound_apic_call_read,,,12208,overlapping; no SC-owned regression
+completed_WK_compiled_roots_blocked,115921,__ebpfos_bound_apic_call_write,,,12207,overlapping; no SC-owned regression
+completed_WK_compiled_roots_blocked,115921,ktime_get_with_offset,,,12203,overlapping; no SC-owned regression
+completed_WK_headline,115921,originals,,2975,2753,"own-body admitted / closure-complete of 20965; mixed compiler/image, known unsafe qualified-global admissions"
+new_WK_admission_delta,pending,,,,unmeasured,no containing full run
+KVM_differential,not_run,,,,unmeasured,compiler analysis only
+input_sha256,IR,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,,,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,in-place reference; not copied
+input_sha256,source_BTF,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,,,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,in-place reference; not copied
+input_sha256,prepared_IR,/workspaces/repository/.build/wk-whole-kernel/20261011T145603Z/prepared/linked.bc,,,c146ce55404d05e83d2bb0a68c1ba65862ca56e5975463b31c47de855c0e7e13,in-place reference; not copied
+input_sha256,execution_BTF_ELF,/workspaces/repository/.build/wk-typed-store-5c4c21634/image/vmlinux,,,a44cfd41888bada2c96fc496422f415b7be0a21deb191ff8b4f816f6e70f75cb,in-place reference; not copied
+toolchain,compiler_baseline,,,,47965e3ef1806d7f7a20591f847c24d6709b9c4a,frozen source dependency layout
+toolchain,kernel_headers,,,,3fde97bea1f6caa057d169fe10f92594981e3775,frozen source dependency layout
+toolchain,LLVM,,,,18.1.3,frozen source dependency layout
+toolchain,clang,,,,Ubuntu clang version 18.1.3 (1ubuntu1),frozen source dependency layout

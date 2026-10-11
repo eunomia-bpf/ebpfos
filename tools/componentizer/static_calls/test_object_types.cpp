@@ -2723,6 +2723,108 @@ int main(int argc,char **argv) {
   if(!selectedEffects.nonCodeSpan(selectedTail,8,0,selectedWrite) ||
      verifyFunction(*selectedFunction,&errs()))return 1;
   outs()<<"Selected source containers cover only the selected span; incoming overlays, smaller parents, NULL/unknown, erased code, extent and dominance refusals retained: pass\n";
+  // Integer reconstruction supplies no nominal pointer type. Independent
+  // native child declarations at the actual PHI edges can still constrain
+  // the selected write, including every enclosing callback/extent view.
+  {
+    if(btf__add_ptr(types.data,mergeChild)<0 || btf__add_ptr(types.data,selectedParent)<0)return 2;
+    DIBuilder debug(*module);auto *file=reader->getSubprogram()->getFile();
+    auto *scalar=debug.createBasicType("span_word",64,dwarf::DW_ATE_signed);
+    auto *child=debug.createStructType(file,"merge_native_child",file,0,128,64,
+      DINode::FlagZero,nullptr,debug.getOrCreateArray({
+        debug.createMemberType(file,"first",file,0,64,64,0,DINode::FlagZero,scalar),
+        debug.createMemberType(file,"second",file,0,64,64,64,DINode::FlagZero,scalar)}));
+    auto *parent=debug.createStructType(file,"selected_span_parent",file,0,256,64,
+      DINode::FlagZero,nullptr,debug.getOrCreateArray({
+        debug.createMemberType(file,"prefix",file,0,64,64,0,DINode::FlagZero,scalar),
+        debug.createMemberType(file,"child",file,0,128,64,64,DINode::FlagZero,child),
+        debug.createMemberType(file,"tail",file,0,64,64,192,DINode::FlagZero,scalar)}));
+    auto *owner=Function::Create(FunctionType::get(builder.getVoidTy(),
+      {builder.getInt64Ty(),builder.getInt1Ty()},false),GlobalValue::InternalLinkage,
+      "erased_selected_span_controls",*module);
+    auto *scope=debug.createFunction(file,owner->getName(),owner->getName(),file,0,
+      debug.createSubroutineType(debug.getOrCreateTypeArray({nullptr,scalar,
+        debug.createBasicType("bool",1,dwarf::DW_ATE_boolean)})),0,
+      DINode::FlagZero,DISubprogram::SPFlagDefinition);
+    scope->replaceUnit(reader->getSubprogram()->getUnit());owner->setSubprogram(scope);
+    auto location=DILocation::get(context,0,0,scope);
+    auto *entry=BasicBlock::Create(context,"entry",owner);
+    auto *loop=BasicBlock::Create(context,"loop",owner);
+    auto *exit=BasicBlock::Create(context,"exit",owner);
+    IRBuilder<> ir(entry);auto *initial=ir.CreateIntToPtr(owner->getArg(0),builder.getPtrTy());
+    auto *entryEdge=ir.CreateBr(loop);
+    ir.SetInsertPoint(loop);auto *selection=ir.CreatePHI(builder.getPtrTy(),2);
+    auto *tail=ir.CreateConstGEP1_64(builder.getInt8Ty(),selection,16);
+    auto *write=ir.CreateStore(builder.getInt64(1),tail);
+    auto *bits=ir.CreateLoad(builder.getInt64Ty(),selection);
+    auto *next=ir.CreateIntToPtr(ir.CreateAnd(bits,ir.getInt64(-4)),builder.getPtrTy());
+    auto *backedge=ir.CreateCondBr(owner->getArg(1),loop,exit);
+    selection->addIncoming(initial,entry);selection->addIncoming(next,loop);
+    ir.SetInsertPoint(exit);ir.CreateRetVoid();
+    auto declare=[&](Value *value,DIType *record,DIExpression *expression,Instruction *before) {
+      return debug.insertDbgValueIntrinsic(value,debug.createAutoVariable(scope,"view",file,0,
+        debug.createPointerType(record,64,64)),expression,location,before);
+    };
+    auto *initialChild=declare(initial,child,debug.createExpression(),entryEdge);
+    auto *mergeChildDeclaration=declare(selection,child,debug.createExpression(),write);
+    auto *mergeParentDeclaration=declare(selection,parent,debug.createExpression({
+      dwarf::DW_OP_constu,8,dwarf::DW_OP_minus,dwarf::DW_OP_stack_value}),write);
+    auto *nextChild=declare(next,child,debug.createExpression(),backedge);
+    debug.finalize();
+    uint32_t size=0;auto *raw=btf__raw_data(types.data,&size);if(!raw)return 2;
+    auto path=std::string(argv[2])+".erased-selected.btf";
+    raw_fd_ostream output(path,error);if(error)return 2;
+    output.write(static_cast<const char *>(raw),size);output.close();
+    Analysis native(*module,path.c_str(),false);IndirectAnalysis effects(native);
+    auto positive=[&] {
+      return effects.nonCodeSpan(tail,8,0,write) && !effects.nonCodeSpan(tail,9,0,write) &&
+        !native.objectType(selection) && !native.objectType(next) &&
+        !native.addressField(tail,0,write).first &&
+        llvm::none_of(native.sourceViews[selection],[&](auto &v){return v.offset<0;}) &&
+        llvm::any_of(native.effectSourceViews[selection],[&](auto &v) {
+          return v.offset==-8 && v.record==unsigned(selectedParent);
+        });
+    };
+    errs()<<"erased selected positive="<<positive()<<" data="<<effects.nonCodeSpan(tail,8,0,write)
+      <<" over="<<effects.nonCodeSpan(tail,9,0,write)<<" object="<<native.objectType(selection)
+      <<" next="<<native.objectType(next)<<" field="<<native.addressField(tail,0,write).first
+      <<" source="<<native.sourceViews[selection].size()<<" effects="<<native.effectSourceViews[selection].size()
+      <<" initial="<<native.sourceViews[initial].size()<<" nextViews="<<native.sourceViews[next].size()<<"\n";
+    for(auto &view:native.sourceViews[selection])errs()<<" ordinary "<<view.record<<" at "<<view.offset<<"\n";
+    for(auto &view:native.effectSourceViews[selection])errs()<<" effect "<<view.record<<" at "<<view.offset<<"\n";
+    if(!positive() || verifyFunction(*owner,&errs())) {
+      errs()<<"erased selected source span failed positive/index/identity control\n";return 1;
+    }
+    native.sourceViews[next].clear();
+    if(effects.nonCodeSpan(tail,8,0,write))return 1;
+    native.sourceViews[next]={{next,0,unsigned(mergeChild),{nextChild}}};
+    native.effectSourceViews[next]={{next,-8,unsigned(selectedCodeParent),{nextChild}}};
+    if(effects.nonCodeSpan(tail,8,0,write))return 1;
+    native.effectSourceViews.erase(next);
+    native.sourceViews[next].push_back({next,0,unsigned(interior),{nextChild}});
+    if(effects.nonCodeSpan(tail,8,0,write))return 1;
+    native.sourceViews[next].pop_back();
+    effects.erasedCodeObjects.insert(next);
+    if(effects.nonCodeSpan(tail,8,0,write))return 1;
+    effects.erasedCodeObjects.erase(next);
+    native.effectSourceViews[selection][0].record=selectedCodeParent;
+    if(effects.nonCodeSpan(tail,8,0,write))return 1;
+    native.effectSourceViews[selection][0].record=selectedParent;
+    if(!positive())return 1;
+    // Without the preceding independently validated child description, a
+    // negative source conversion cannot create its own anchor.
+    mergeChildDeclaration->removeFromParent();
+    Analysis unanchored(*module,path.c_str(),false);IndirectAnalysis unknown(unanchored);
+    if(!unanchored.effectSourceViews[selection].empty() || unknown.nonCodeSpan(tail,8,0,write))return 1;
+    mergeChildDeclaration->insertBefore(write);
+    Analysis late(*module,path.c_str(),false);IndirectAnalysis undominated(late);
+    if(!late.effectSourceViews[selection].empty() || undominated.nonCodeSpan(tail,8,0,write))return 1;
+    mergeChildDeclaration->moveBefore(mergeParentDeclaration);
+    Analysis restored(*module,path.c_str(),false);IndirectAnalysis checked(restored);
+    if(!checked.nonCodeSpan(tail,8,0,write) || verifyFunction(*owner,&errs()))return 1;
+    (void)initialChild;
+    outs()<<"Erased PHI source containers constrain only effects; missing/late anchors, overlays, overruns, unknown inputs and erased code refuse: pass\n";
+  }
   json::Object mergedWrite=recovered.site(equalUse);
   bool mergedScoped=mergeEffects.scopeUnknownWrite(equalSlot,1,equalUse,mergedWrite);
   errs()<<"equal_child_write_scope="<<mergedScoped<<"\n";
