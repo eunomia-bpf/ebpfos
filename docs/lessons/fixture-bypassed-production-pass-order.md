@@ -4,6 +4,14 @@ A test of one production helper does not cover the complete compiler pass when a
 
 ## What happened
 
+The [numeric-index reader control/CSV](../../experiments/v-verifier/NUMERIC-INDEX-READERS-20261011.md)
+initially omitted production scalar-argument transport. The source's retained
+address-value profile therefore left its base as an unsized void-pointer BTF
+argument; KVM rejected before execution. Including the actual packet stage
+admits four functions. A separate target-selection correction then completes
+the 8,192-pair differential. All attempts remain raw; neither source profiles
+nor a successful isolated type pass replace the complete ABI route.
+
 The September 8 [copy execution review](https://github.com/eunomia-bpf/ebpfos/blob/4f0944fe/results/llvm-pointer-copy-execution-20260908-v69/review.md) qualified a four-vCPU KVM success: the fixture directly called lower_exact_aligned_copies, but the full pass ran the older stack-local expansion first. It demonstrated copied-pointer and integer checks with 254 JIT bytes, not full stack-copy preservation. The [v70 repair](https://github.com/eunomia-bpf/ebpfos/blob/871b83bc/results/llvm-stack-copy-preservation-20260908-v70/review.md) restored llvm.memcpy on the earlier stack-local path, shared the restoration helper and used the actual production stack lowering. Its operation.bin was byte-identical to the executed v69 fixture; the execution was reused explicitly. Raw results/llvm-pointer-copy-execution-20260908-v69/ and results/llvm-stack-copy-preservation-20260908-v70/.
 
 The September 1 implementation already put `lower_exact_stack_local_copies` before `lower_exact_aligned_copies` in the main pass. Its stack recognizer erased accepted copies and built volatile integer pairs, so a later helper could not recover the original call on that route. The complete September 1 patches establish this ordering without claiming the later fixture had already failed then. The separate [memory-contract lesson](copy-bounds-versus-memory-contract.md) records the expansion's source-semantics limits and its retained controls; this lesson concerns which path the test actually exercised. [Stack path insertion](https://github.com/eunomia-bpf/ebpfos/commit/6d768e76a797e1a91a08886b0af92a4c3eb9814b), [later helper insertion](https://github.com/eunomia-bpf/ebpfos/commit/071ca64468197325b14f2562cda647bea4bafdf8).

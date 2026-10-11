@@ -4,6 +4,13 @@ A BPF load may contain many global functions, check some successfully and then r
 
 ## What happened
 
+The [numeric-index reader control/CSV](../../experiments/v-verifier/NUMERIC-INDEX-READERS-20261011.md)
+selected the program entry as the independent global target. All four functions
+admitted, but the entry has no separate global-body success line, so the harness
+stopped before eBPF execution. Selecting the actual encoded reader success
+completes 8,192 separate-native pairs with zero differences. The missing-packet
+ABI refusal is a separate earlier attempt; both remain compressed and excluded.
+
 The [175901 ready gain/CSV](../history/wk-runs/wk-20261011T175901Z-ready-gain.md) repeats aggregate-count confusion in a saved-output audit: `amd_fill_cpuid4_info` has one named Linux-body success and a complete one-member source graph, but the successful load's BTF function-info count is two because it also includes `__wk_load_test`. The initial assertion expecting one is retained in `results/wk-20261011T175901Z/ready-gain-175901/audit.initial.{py,log}.gz`; the corrected audit compares the named check, exact 2,232-byte compiled root body/global binding, selected fixed point and raw cache triplet. The initial CSV also guessed dotted cache counters, displaying zero fresh loads while the actual ledger records `stock_load_executed: 1`; original result/CSV remain compressed and saved-ledger correction makes it one fresh KVM load, zero reuse, without another guest. The selected result is 1 compiled / 1 admitted / 1 closed, with 12 gains excluded for uncompiled dependencies. Full-image admission/closure stays pending; no entry runs. Actual fields and named checks, not guessed counter spelling or aggregate globals, define each count.
 
 The [bounded-memory candidate/CSV](../../experiments/v-verifier/BOUNDED-BTF-MEMORY-20261011.md)

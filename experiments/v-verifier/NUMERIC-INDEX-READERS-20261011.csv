@@ -1,0 +1,43 @@
+scope,function,metric,value,raw_source
+WK cluster,,functions,113,results/wk-20261011T175901Z/per-function.jsonl.gz
+WK regression,regsafe,own_body_verdict,admitted,results/wk-20261011T175901Z/per-function.jsonl.gz
+WK regression,regs_exact,own_body_verdict,admitted,results/wk-20261011T175901Z/per-function.jsonl.gz
+WK regression,init_scattered_cpuid_features,own_body_verdict,admitted,results/wk-20261011T175901Z/per-function.jsonl.gz
+WK regression,inat_get_avx_attribute,own_body_verdict,admitted,results/wk-20261011T175901Z/per-function.jsonl.gz
+WK regression,is_x86_event,own_body_verdict,rejected,results/wk-20261011T175901Z/per-function.jsonl.gz
+WK original,vmstat_show,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T175901Z/per-function.jsonl.gz
+scoped source,,functions,113,diagnostics/names.txt
+scoped source,,pointer_formals,211,diagnostics/baseline-cluster.log
+scoped source,"vmstat_show,1",scalar_read_profile,0->1,"diagnostics/{baseline,candidate}-cluster.log"
+scoped baseline,vmstat_show,source_argument_tag,absent,diagnostics/baseline/program.o
+scoped baseline,vmstat_show,root_instructions,107,diagnostics/baseline/program.o
+scoped baseline,vmstat_show,object_sha256,380592590d09678d094718d74c19fe56220229ef38ab7128243dcf3552ec3b59,diagnostics/baseline/program.o
+scoped baseline,vmstat_show,read_chain_loads,0,diagnostics/baseline/types.log
+scoped candidate,vmstat_show,source_argument_tag,arg:untrusted,diagnostics/candidate/program.o
+scoped candidate,vmstat_show,root_instructions,112,diagnostics/candidate/program.o
+scoped candidate,vmstat_show,object_sha256,ca5b050b83c8f8eac802d542df599562d71852216e2fa8bfea7c3b41e424c59f,diagnostics/candidate/program.o
+scoped candidate,vmstat_show,read_chain_loads,1,diagnostics/candidate/types.log
+host controls,,positive_profiles,"[""leaf"", ""forward"", ""result_bits"", ""indexed"", ""indexed_argument""]",diagnostics/host-controls-final/summary.json
+host controls,,excluded_profiles,"[""rebuild"", ""rebuild_result"", ""escape"", ""opaque"", ""indexed_rebuilt_base"", ""indexed_null_base""]",diagnostics/host-controls-final/summary.json
+host controls,,extracted_numeric_declaration_retained,true,diagnostics/host-controls-final/summary.json
+host controls,,scalar_call_results_rechecked,true,diagnostics/host-controls-final/summary.json
+host controls,,changed_bodies_rechecked,true,diagnostics/host-controls-final/summary.json
+host controls,,instructions_preserved,true,diagnostics/host-controls-final/summary.json
+differential,indexed_scalar_reader,status,rejected missing packet ABI,differential/bpf-kvm.log
+differential,indexed_scalar_reader,bpf_cases,0,differential/bpf-kvm.log
+differential,indexed_scalar_reader,verifier_processed_limit,99/1000000,differential/stock-verifier.log
+differential-packets,indexed_scalar_reader,status,admitted; program entry selected instead of global reader,differential-packets/bpf-kvm.log
+differential-packets,indexed_scalar_reader,bpf_cases,0,differential-packets/bpf-kvm.log
+differential-packets,indexed_scalar_reader,verifier_processed_limit,127/1000000,differential-packets/stock-verifier.log
+differential-verified,indexed_scalar_reader,status,admitted and executed,differential-verified/bpf-kvm.log
+differential-verified,indexed_scalar_reader,bpf_cases,8192,differential-verified/bpf-kvm.log
+differential-verified,indexed_scalar_reader,verifier_processed_limit,127/1000000,differential-verified/stock-verifier.log
+differential verified,,paired_cases,8192,differential-verified/comparison.json
+differential verified,,differences,0,differential-verified/comparison.json
+differential verified,,vcpus,4,differential-verified/comparison.json
+differential verified,,image_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1,differential-verified/comparison.json
+differential verified,,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential-verified/comparison.json
+acceptance,vmstat_show,newly_admitted,pending next containing WK full run,results/wk-20261011T210138Z/rows/11557.json.gz
+retention,,archive_bytes,41370554,results/v-numeric-index-readers-20261011/raw.tar.gz
+retention,,regular_members,1027,results/v-numeric-index-readers-20261011/raw.tar.gz
+retention,,sha256,ac235bbc277827ad3059675342f13b44f3b4c2edc0c649d5fda576cbb12e1cbe,results/v-numeric-index-readers-20261011/raw.tar.gz

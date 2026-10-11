@@ -13,11 +13,17 @@ __attribute__((noinline)) word leaf(word n) { return (n&255)^17; }
 __attribute__((noinline)) word forward(word n) { return leaf(n)+2; }
 __attribute__((noinline)) word result_bits(word n) { return n; }
 word length_read(const byte *p,const byte *end) { return forward((word)end-(word)p)+*p; }
+word indexed_read(const byte *p,const byte *end,word *out) {
+ *out=table[((word)end-(word)p)&31]; return *out+*p;
+}
 word rebuild(word n) { return *(const byte *)n; }
 word rebuild_result(word n) { return *(const byte *)result_bits(n); }
 word escape(word n) { saved=n;return n; }
 word opaque(word n) { return unknown(n); }
 word indexed(word n) { return table[n&31]; }
+word indexed_argument(word n,const byte *p) { return p[n&7]; }
+word indexed_rebuilt_base(word n) { return ((const byte *)n)[n&7]; }
+word indexed_null_base(word n) { return ((const byte *)0)[n&31]; }
 '''
 
 def main():
@@ -31,14 +37,14 @@ def main():
  run('source',['clang-18','-target','bpf','-mcpu=v3','-O1','-g','-fno-delete-null-pointer-checks','-emit-llvm','-c',a.out/'source.c','-o',a.out/'source.bc'])
  run('prepare',[a.units.resolve(),'--input',a.out/'source.bc','--prepare','--out',a.out/'prepared'])
  text=run('prepared-ir',['llvm-dis-18',a.out/'prepared/linked.bc','-o','-'])
- positive=('leaf','forward','result_bits');excluded=('rebuild','rebuild_result','escape','opaque','indexed')
+ positive=('leaf','forward','result_bits','indexed','indexed_argument');excluded=('rebuild','rebuild_result','escape','opaque','indexed_rebuilt_base','indexed_null_base')
  for name in (*positive,*excluded):
   header=next(l for l in text.splitlines() if l.startswith('define ') and '@'+name+'(' in l)
   assert ('"ebpfos.numeric.graph"="numeric"' in header)==(name in positive),header
  run('instructions',['llvm-diff-18',a.out/'source.bc',a.out/'prepared/linked.bc'])
  run('extract',[a.units.resolve(),'--input',a.out/'prepared/linked.bc','--out',a.out/'units'])
  rows=list(csv.DictReader((a.out/'units/functions-0.tsv').open(),delimiter='\t'))
- root=next(x for x in rows if x['function']=='length_read');unit=a.out/'units'/(root['id']+'.bc')
+ root=next(x for x in rows if x['function']=='indexed_read');unit=a.out/'units'/(root['id']+'.bc')
  # The unrelated image exercises source debug descriptions without an image prototype.
  (a.out/'image.c').write_text('unsigned long unrelated(unsigned long n){return n;}\n')
  run('image',['clang-18','-target','bpf','-g','-c',a.out/'image.c','-o',a.out/'image.o'])
@@ -47,9 +53,19 @@ def main():
   for label,plugin in [('baseline',a.baseline_plugin),('repaired',a.plugin)]:
    run(label,['opt-18','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-btf-types,verify',unit,'-o',a.out/(label+'.bc')])
    result=run(label+'-ir',['llvm-dis-18',a.out/(label+'.bc'),'-o','-'])
-   body=re.search(r'^define[^\n]*@length_read\(.*?^}',result,re.M|re.S).group()
+   body=re.search(r'^define[^\n]*@indexed_read\(.*?^}',result,re.M|re.S).group()
    assert ('call i64 @__ebpfos_read_8_a1' in body)==(label=='repaired'),label
   run('repeat',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/'repaired.bc','-o',a.out/'twice.bc'])
+  # Retain the earlier closed numeric-call reader alongside the new direct
+  # index case. Both current compilers must still lower its scalar source read.
+  old_root=next(x for x in rows if x['function']=='length_read')
+  old_unit=a.out/'units'/(old_root['id']+'.bc')
+  for label,plugin in [('baseline',a.baseline_plugin),('repaired',a.plugin)]:
+   target=a.out/(label+'-forwarded.bc')
+   run(label+'-forwarded',['opt-18','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-btf-types,verify',old_unit,'-o',target])
+   result=run(label+'-forwarded-ir',['llvm-dis-18',target,'-o','-'])
+   body=re.search(r'^define[^\n]*@length_read\(.*?^}',result,re.M|re.S).group()
+   assert 'call i64 @__ebpfos_read_8_a1' in body,label
  finally:
   if old_env is None:os.environ.pop('EBPFOS_TYPE_BTF',None)
   else:os.environ['EBPFOS_TYPE_BTF']=old_env

@@ -78,8 +78,11 @@ inline bool numericAddressUses(llvm::Value &root,Terminal terminal) {
       User *user=use.getUser();
       if (isa<DbgVariableIntrinsic>(user))continue;
       // Each accepted output consumes only bits. A caller may prove further
-      // numeric observations, while the default requires a typed scalar slot.
-      if(terminal(*user,*value,use) || scalarAddressObservationStore(*user,*value,use))continue;
+      // numeric observations. An index supplies only a displacement to an
+      // independently supplied base; ordinary checking still owns that base,
+      // the resulting access and its bounds. Rebuilt/null bases remain excluded.
+      if(terminal(*user,*value,use) || scalarAddressObservationStore(*user,*value,use) ||
+          numericAddressIndex(*user,*value,use))continue;
       // A discriminator controls an address choice without carrying its bits
       // into that address. Inspect value operands separately, even when the
       // same SSA value is both the condition and a selected Boolean value.
