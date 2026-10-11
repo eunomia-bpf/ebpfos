@@ -91,9 +91,9 @@ inline bool lowerGsLocalArithmetic(CallBase &call) {
   std::string width = std::to_string(bits);
   bool inc = name == "INC" + width + "m", dec = name == "DEC" + width + "m";
   bool add = name == "ADD" + width + "mr" || name == "ADD" + width + "mi8" ||
-      name == (bits == 32 ? "ADD32mi" : "ADD64mi32");
+      name == "ADD" + width + (bits == 64 ? "mi32" : "mi");
   bool sub = name == "SUB" + width + "mr" || name == "SUB" + width + "mi8" ||
-      name == (bits == 32 ? "SUB32mi" : "SUB64mi32");
+      name == "SUB" + width + (bits == 64 ? "mi32" : "mi");
   auto logical = [&](StringRef opcode) {
     return name == opcode.str() + width + "mr" || name == opcode.str() + width + "mi8" ||
         name == opcode.str() + width + (bits == 64 ? "mi32" : "mi");
@@ -101,7 +101,6 @@ inline bool lowerGsLocalArithmetic(CallBase &call) {
   bool bitAnd = logical("AND"), bitOr = logical("OR"), bitXor = logical("XOR");
   bool binary = add || sub || bitAnd || bitOr || bitXor;
   if (instruction.getFlags() || !(inc || dec || binary) ||
-      (bits < 32 && !(bitAnd || bitOr || bitXor)) ||
       (amount && !binary) ||
       instruction.getNumOperands() != (binary ? 6u : 5u)) return false;
   auto reg = [&](unsigned index, StringRef expected) {

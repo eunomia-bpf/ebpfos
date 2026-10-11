@@ -60,3 +60,11 @@ make four tracing originals emit, with zero canonical admission credit;
 2,048 separate-native effects match, seven negative controls reject, and
 lowered pointer/NULL writers now enter conservative nullability tables.
 Annotations +0, total 1. The zone's dynamic byte index remains the next proof.
+
+[Core CPU counters/CSV](core-cpu-counters-20261011.md): kernel **172e759b3**
+is pushed; byte/halfword GS arithmetic passes 50 host controls, 2 valid / 7
+refused KVM loads and 2,048 separate-native effects. **Zero canonical gain**
+yet; matching fixture-free image / containing WK run pending. The zone still
+stops at its dynamic byte index. Actual compiled `_prb_read_valid` preparation
+with real callees now emits and reaches a nullable descriptor rejection
+before its GS read, with no body execution. Annotations +0, total 1.

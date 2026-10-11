@@ -118,8 +118,16 @@ int main(int argc,char **argv) {
 #endif
       unsigned char expected[32]={};memcpy(expected,&seed,8);expected[8]=255;expected[9]=seed>>8;
       uint16_t half=seed;uint32_t word=~seed;uint64_t full=seed^0x55,after=0xffffffff80000000ULL;
+#ifdef NARROW_ARITHMETIC_CONTROL
+      expected[8]=seed;
+      half+=uint16_t(seed>>16)+1;
+#endif
       memcpy(expected+10,&half,2);memcpy(expected+12,&word,4);memcpy(expected+16,&full,8);memcpy(expected+24,&after,8);
-      failures+=memcmp(bytes,expected,32)!=0;failures+=answer!=(unsigned(seed)^unsigned(seed>>32));
+      unsigned expectedAnswer=unsigned(seed)^unsigned(seed>>32);
+#ifdef NARROW_ARITHMETIC_CONTROL
+      expectedAnswer^=(expected[8]==0)^(unsigned(half>>15)<<1);
+#endif
+      failures+=memcmp(bytes,expected,32)!=0;failures+=answer!=expectedAnswer;
       effects<<cpu<<','<<n<<','<<contract<<','<<answer<<','<<failures<<',';
       for(auto byte:bytes) {char hex[3];snprintf(hex,sizeof(hex),"%02x",byte);effects<<hex;}effects<<'\n';
     }

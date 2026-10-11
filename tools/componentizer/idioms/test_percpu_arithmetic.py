@@ -6,13 +6,11 @@ from pathlib import Path
 def main():
  p=argparse.ArgumentParser();p.add_argument('--plugin',type=Path,required=True);p.add_argument('--btf',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  cases=[]
- for width in (32,64):
+ for width in (8,16,32,64):
   for op in ('inc','dec','add','sub','and','or','xor'):
-   cases.append((f'{op}{width}',width,op,'',None,'r',1))
- for width in (8,16):
-  for op in ('and','or','xor'):
    cases.append((f'{op}{width}',width,op,'',None,'q' if width==8 else 'r',1))
- cases += [('zero',32,'dec','z',None,'r',1),('sign',64,'dec','s',None,'r',1),
+ cases += [('byte_zero',8,'dec','z',None,'q',1),('half_sign',16,'dec','s',None,'r',1),
+           ('zero',32,'dec','z',None,'r',1),('sign',64,'dec','s',None,'r',1),
            ('wide_re',64,'add','',None,'re',1),('wide_e',64,'add','',None,'e',0),
            ('lock',64,'add','',None,'r',0),('fs',64,'inc','',None,'r',0),
            ('two_instructions',64,'inc','',None,'r',0),('carry',64,'dec','c',None,'r',0),

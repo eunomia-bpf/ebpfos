@@ -42,3 +42,11 @@ actual layout. Ordinary area reloads still remain nullable. An unsafe NULL-store
 then helper control admitted before repair and was never executed; it now
 rejects before the helper. [Counterexample and messages](memory-model.md#per-cpu-helper-counterexample-and-correction-2026-10-11).
 [Earlier controls](../history/2026-10-10-memory-model-strict-control-history.md#intermediate-cpu-bindings-and-effects-2026-10-11).
+
+[Byte and halfword arithmetic](../../experiments/u-imports/core-cpu-counters-20261011.md)
+uses the same original-area field checks and one unlocked GS ADD/SUB/INC/DEC
+as the wider forms. Narrow proof arithmetic is masked to the source width
+before the field store and ZF/SF result; native byte INC/DEC uses FE. Field
+permission, nullability and modeled lifetime are unchanged. A dynamic zone
+index still requires a source bound and a valid producer; width support does
+not supply either fact. No annotation is added.
