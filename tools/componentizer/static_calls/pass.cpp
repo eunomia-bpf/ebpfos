@@ -577,7 +577,8 @@ struct Analysis {
         auto summary=assemblyReadSources.find(*text);
         if(summary==assemblyReadSources.end())summary=assemblyReadSources.emplace(
           *text,ebpfos::assemblyMemoryEffectsFromSource(*text)).first;
-        if(summary->second)address=ebpfos::assemblyPointerReadAddress(*call,*summary->second);
+        if(summary->second)address=ebpfos::assemblyPointerReadAddress(*call,*summary->second,
+          [&](Value *address){return perCpuAddress(address,depth+1);});
       }
       found=assemblyReadAddresses.emplace(call,address).first;
     }
@@ -1181,7 +1182,8 @@ struct Analysis {
       else {
         bool qualified=false;
         if(auto *global=dyn_cast<GlobalVariable>(value))
-          qualified=global->getSection().starts_with(".data..percpu");
+          qualified=global->getSection().starts_with(".data..percpu") ||
+            (ebpfos::cpuSelectionInitializer(*global) && cpuTemplateType(global));
         else if(auto *load=dyn_cast<LoadInst>(value))
           qualified=perCpuPointerType(addressType(load->getPointerOperand(),depth+1,load));
         else if(auto *arg=dyn_cast<Argument>(value)) {

@@ -9,6 +9,7 @@
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Analysis/ValueTracking.h"
+#include "llvm/ADT/STLFunctionalExtras.h"
 #include "llvm/MC/MCAsmInfo.h"
 #include "llvm/MC/MCDisassembler/MCDisassembler.h"
 #include "llvm/MC/MCParser/MCAsmParser.h"
@@ -399,7 +400,8 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffects(llvm::CallBase
   unsigned exitLabels=0;auto source=assemblyMemoryEffectsSource(call,&exitLabels);
   return source?assemblyMemoryEffectsFromSource(*source,exitLabels):std::nullopt;
 }
-inline llvm::Value *assemblyPointerReadAddress(llvm::CallBase &call,const AssemblyMemoryEffects &effects) {
+inline llvm::Value *assemblyPointerReadAddress(llvm::CallBase &call,const AssemblyMemoryEffects &effects,
+    llvm::function_ref<bool(llvm::Value *)> cpuDomain={}) {
   using namespace llvm;
   bool pointer=call.getType()->isPointerTy() && !call.getType()->getPointerAddressSpace();
   if((!pointer && !call.getType()->isIntegerTy(64)) ||
@@ -418,10 +420,16 @@ inline llvm::Value *assemblyPointerReadAddress(llvm::CallBase &call,const Assemb
     }
   if(!address || !address->getType()->isPointerTy() || address->getType()->getPointerAddressSpace())return nullptr;
   if(access.perCpu) {
-    int64_t offset=0;
-    auto *base=GetPointerBaseWithConstantOffset(address,offset,call.getModule()->getDataLayout());
-    auto *global=dyn_cast<GlobalVariable>(base);
-    if(!global || !global->getSection().starts_with(".data..percpu"))return nullptr;
+    if(cpuDomain) {
+      // The consumer verifies the original source VAR/layout after symbol
+      // exposure. The descriptor-image marker alone supplies no source type.
+      if(!cpuDomain(address))return nullptr;
+    } else {
+      int64_t offset=0;
+      auto *base=GetPointerBaseWithConstantOffset(address,offset,call.getModule()->getDataLayout());
+      auto *global=dyn_cast<GlobalVariable>(base);
+      if(!global || !global->getSection().starts_with(".data..percpu"))return nullptr;
+    }
   }
   return address;
 }

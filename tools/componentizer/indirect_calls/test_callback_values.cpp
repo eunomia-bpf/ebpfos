@@ -475,6 +475,82 @@ static void checkCpuSelectionControls(const char *path,const char *btf) {
       {"unknown_writer",writer},{"pass",true}})<<'\n';
   }
 }
+static void checkCpuAssemblyDomainControls(const char *path,const char *btf) {
+  for(StringRef mode:{"original","data","scalar","callback","overlap","overrun","load","scalar-load",
+      "narrow-load","no-source-init","erased","wrong-layout","missing-tag","not-percpu",
+      "metadata-only","unknown-address","mixed-domain","wrong-segment"}) {
+    LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(path,diagnostic,context);assert(module);
+    auto *symbol=module->getNamedGlobal(mode=="scalar" ? "cpu_scalar" :
+      mode=="not-percpu" ? "cpu_methods_known" : "cpu_methods");assert(symbol);
+    if(mode=="wrong-layout" || mode=="metadata-only") {
+      if(mode=="wrong-layout")symbol->setName("original_cpu_methods");
+      symbol=new GlobalVariable(*module,Type::getInt64Ty(context),false,GlobalValue::InternalLinkage,
+        ConstantInt::get(Type::getInt64Ty(context),0),mode=="wrong-layout" ? "cpu_methods" : "unmapped_cpu_storage");
+      symbol->setSection(".data..percpu");
+    }
+    if(mode=="erased") {
+      auto *record=cast<StructType>(symbol->getValueType());auto *old=symbol->getInitializer();
+      SmallVector<Constant *,4> values;
+      for(unsigned index=0;index<record->getNumElements();++index)values.push_back(old->getAggregateElement(index));
+      values[0]=ConstantExpr::getPtrToInt(module->getFunction("target_add"),record->getElementType(0));
+      symbol->setInitializer(ConstantStruct::get(record,values));
+    }
+    if(mode!="original") {
+      ebpfos::retainCpuInitializer(*symbol);symbol->setInitializer(nullptr);
+      symbol->setLinkage(GlobalValue::ExternalLinkage);symbol->setSection(".ksyms");
+      if(mode!="missing-tag")symbol->setMetadata("ebpfos.percpu.symbol",MDNode::get(context,{
+        ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),123)),
+        ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),456))}));
+      if(mode=="no-source-init")symbol->setMetadata("ebpfos.percpu.initializer",nullptr);
+    }
+    auto *owner=Function::Create(FunctionType::get(Type::getVoidTy(context),
+      {Type::getInt1Ty(context),PointerType::getUnqual(context)},false),GlobalValue::ExternalLinkage,
+      "cpu_assembly_domain_control",*module);
+    IRBuilder<> builder(BasicBlock::Create(context,"entry",owner));
+    int64_t offset=mode=="callback" ? 8 : mode=="overlap" ? 7 : mode=="overrun" ? 28 :
+      (mode=="load" || mode=="narrow-load") ? 16 : 0;
+    Value *address=builder.CreateGEP(builder.getInt8Ty(),symbol,builder.getInt64(offset));
+    if(mode=="unknown-address")address=owner->getArg(1);
+    if(mode=="mixed-domain")address=builder.CreateSelect(owner->getArg(0),address,owner->getArg(1));
+    bool load=mode=="load" || mode=="scalar-load" || mode=="narrow-load";
+    auto *word=builder.getIntNTy(mode=="narrow-load" ? 32 : 64);
+    auto *signature=FunctionType::get(load ? word : builder.getVoidTy(),
+      load ? ArrayRef<Type *>{builder.getPtrTy()} : ArrayRef<Type *>{builder.getPtrTy(),word},false);
+    std::string assembly=(Twine(mode=="narrow-load" ? "movl " : "movq ")+
+      (load ? "%gs:$1, $0" : mode=="wrong-segment" ? "$1, %fs:$0" : "$1, %gs:$0")).str();
+    auto *operation=InlineAsm::get(signature,assembly,
+      load ? "=r,*m,~{dirflag},~{fpsr},~{flags}" : "=*m,r,~{dirflag},~{fpsr},~{flags}",true);
+    SmallVector<Value *,2> inputs{address};if(!load)inputs.push_back(builder.getInt64(1));
+    auto *call=builder.CreateCall(operation,inputs);
+    call->addParamAttr(0,Attribute::get(context,Attribute::ElementType,word));
+    Value *result=call;
+    if(load && mode!="narrow-load")result=builder.CreateIntToPtr(call,builder.getPtrTy());
+    builder.CreateRetVoid();assert(!verifyModule(*module,&errs()));
+    Analysis source(*module,btf,false);IndirectAnalysis effects(source);effects.discover();
+    auto original=call->getCalledOperand();auto attributes=call->getAttributes();auto memory=effects.callEffects(call);
+    bool domain=mode!="wrong-layout" && mode!="missing-tag" && mode!="not-percpu" && mode!="no-source-init" &&
+      mode!="metadata-only" && mode!="unknown-address" && mode!="mixed-domain";
+    assert(source.perCpuAddress(address)==domain);
+    bool data=mode=="original" || mode=="data" || mode=="scalar" || mode=="load" ||
+      mode=="scalar-load" || mode=="narrow-load";
+    assert(memory.reads==(load && !data) && memory.writes==(!load && !data));
+    auto *pointer=source.btf.type(source.btf.strip(source.addressType(address)));
+    unsigned expected=mode=="load" && pointer && btf_is_ptr(pointer) ? source.btf.strip(pointer->type) : 0;
+    assert(source.objectType(result)==expected);
+    bool writer=false,scoped=false;
+    for(auto &row:effects.unattributedWrites)if(auto *object=row.getAsObject())
+      writer |= object->getString("function")==owner->getName();
+    for(auto &row:effects.scopedWrites)if(auto *object=row.getAsObject())
+      scoped |= object->getString("function")==owner->getName();
+    bool narrowed=mode=="callback" || mode=="overlap" || mode=="erased";
+    assert(writer==(memory.writes && !narrowed));
+    assert(scoped==narrowed);
+    assert(call->getCalledOperand()==original && call->getAttributes()==attributes && !verifyModule(*module,&errs()));
+    outs()<<json::Value(json::Object{{"kind","cpu_assembly_domain_control"},{"mode",mode},{"domain",domain},
+      {"callback_reads",memory.reads},{"callback_writes",memory.writes},{"source_type",source.objectType(result)},
+      {"unknown_writer",writer},{"scoped_writer",scoped},{"pass",true}})<<'\n';
+  }
+}
 static void checkCpuInitializerControls(const char *path,const char *btf) {
   for(StringRef mode:{"retained","stored","mixed","erased","missing","wrong-type","extra-operand","external"}) {
     LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(path,diagnostic,context);
@@ -589,6 +665,7 @@ int main(int argc,char **argv) {
   checkKoperationLookupControls();
   checkCpuSelectionControls(argv[6],argv[7]);
   checkCpuInitializerControls(argv[6],argv[7]);
+  checkCpuAssemblyDomainControls(argv[6],argv[7]);
   auto *flow=source->getFunction("singleton_flow");if(!flow)return 2;
   unsigned sourceLoads=0;
   for(auto &instruction:instructions(flow))if(auto *call=dyn_cast<CallBase>(&instruction))

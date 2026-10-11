@@ -162,3 +162,13 @@ The first control added an initializer to an existing nominal callback type;
 its existing target-set assertion correctly detected the additional stored
 function. A separate nominal control type preserves those earlier inputs and
 their assertions. The failed suite and both fixture versions are retained.
+
+The [GS-domain continuation](../../experiments/sc-static-calls/CPU-DOMAINS-20261011.md)
+finds that exposure also removed the section marker used by decoded GS effects.
+`queued_spin_lock_slowpath`'s four-byte `qnodes` update became an unknown
+callback writer. Recovering the retained source template through canonical
+BTF and full layout checks removes that false writer; the three scoped CORE
+bodies keep their instruction/call counts. Callback overlaps, erased code,
+missing source values and overruns retain their effects. Other writers keep
+APIC/clock open; no admission or execution gain is inferred. Paired JSON and
+compiler controls: `results/sc-cpu-domains-20261011.tar.gz`, adjacent CSV.

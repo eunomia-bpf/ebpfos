@@ -335,3 +335,10 @@ liveness through `llvm.compiler.used`; erased code bits remain code storage.
 Discovery checks the source layout and consumes those original values.
 Unavailable initializers retain unknown records. A storage declaration cannot
 be encoded as an initialized object; singleton calls can still bind directly.
+
+Decoded GS accesses also keep that original storage domain after exposure.
+The retained initializer, canonical per-CPU VAR and complete layout must agree;
+the whole accessed byte span still excludes callback and erased-code overlays.
+A full-width pointer load follows its actual BTF slot through the same domain
+check. Scalar loads, missing source facts, overruns and mixed domains supply no
+pointer type or closed target set. The original instructions stay unchanged.

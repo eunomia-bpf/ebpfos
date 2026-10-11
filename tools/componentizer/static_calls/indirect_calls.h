@@ -1507,10 +1507,14 @@ struct IndirectAnalysis {
       }
       return enclosing && dataSpan(enclosing->first,enclosing->second,bytes);
     }
-    // An actual global definition supplies a complete native object even
-    // when its source type is scalar. An arbitrary scalar pointer does not.
+    // An actual definition, or its retained per-CPU source template, supplies
+    // the complete native object even for scalar/array storage. Exposure is
+    // not an initializer or memory capability in generated code; missing
+    // source values and erased callback overlays still refuse this span.
     if(auto *global=dyn_cast<GlobalVariable>(base))
-      if(global->hasDefinitiveInitializer() && !global->isExternallyInitialized() &&
+      if((global->hasDefinitiveInitializer() ||
+          (ebpfos::cpuSelectionInitializer(*global) && a.cpuTemplateType(global))) &&
+         !global->isExternallyInitialized() &&
          !global->getAddressSpace() && global->getValueType()->isSized()) {
         auto native=a.m.getDataLayout().getTypeAllocSize(global->getValueType());
         auto size=root ? btf__resolve_size(a.btf.data,root) : -1;

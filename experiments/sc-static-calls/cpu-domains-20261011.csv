@@ -1,0 +1,141 @@
+kind,name,metric,before,after,verdict,scope
+effects,three CORE bodies,unknown writers,11,10,pass,focused host check
+effects,three CORE bodies,opaque writes,True,True,retained,focused host check
+effects,queued_spin_lock_slowpath,removed false writers,0,1,pass,focused host check
+body,queued_spin_lock_slowpath,instructions,329,329,unchanged,focused host check
+body,queued_spin_lock_slowpath,indirect,0,0,unchanged,focused host check
+body,queued_spin_lock_slowpath,assembly,20,20,unchanged,focused host check
+body,switch_mm_irqs_off,instructions,436,436,unchanged,focused host check
+body,switch_mm_irqs_off,indirect,0,0,unchanged,focused host check
+body,switch_mm_irqs_off,assembly,33,33,unchanged,focused host check
+body,console_lock_spinning_disable_and_check,instructions,35,35,unchanged,focused host check
+body,console_lock_spinning_disable_and_check,indirect,0,0,unchanged,focused host check
+body,console_lock_spinning_disable_and_check,assembly,2,2,unchanged,focused host check
+access,queued_spin_lock_slowpath:327:qnodes,domain,False,True,pass,focused host check
+access,queued_spin_lock_slowpath:327:qnodes,resolved,False,True,pass,focused host check
+access,queued_spin_lock_slowpath:327:qnodes,callback_reads,True,False,pass,focused host check
+access,queued_spin_lock_slowpath:327:qnodes,callback_writes,True,False,pass,focused host check
+compiler control,original,domain,,True,pass,focused host check
+compiler control,original,callback_reads,,False,pass,focused host check
+compiler control,original,callback_writes,,False,pass,focused host check
+compiler control,original,source_type,,0,pass,focused host check
+compiler control,original,unknown_writer,,False,pass,focused host check
+compiler control,original,scoped_writer,,False,pass,focused host check
+compiler control,data,domain,,True,pass,focused host check
+compiler control,data,callback_reads,,False,pass,focused host check
+compiler control,data,callback_writes,,False,pass,focused host check
+compiler control,data,source_type,,0,pass,focused host check
+compiler control,data,unknown_writer,,False,pass,focused host check
+compiler control,data,scoped_writer,,False,pass,focused host check
+compiler control,scalar,domain,,True,pass,focused host check
+compiler control,scalar,callback_reads,,False,pass,focused host check
+compiler control,scalar,callback_writes,,False,pass,focused host check
+compiler control,scalar,source_type,,0,pass,focused host check
+compiler control,scalar,unknown_writer,,False,pass,focused host check
+compiler control,scalar,scoped_writer,,False,pass,focused host check
+compiler control,callback,domain,,True,pass,focused host check
+compiler control,callback,callback_reads,,False,pass,focused host check
+compiler control,callback,callback_writes,,True,pass,focused host check
+compiler control,callback,source_type,,0,pass,focused host check
+compiler control,callback,unknown_writer,,False,pass,focused host check
+compiler control,callback,scoped_writer,,True,pass,focused host check
+compiler control,overlap,domain,,True,pass,focused host check
+compiler control,overlap,callback_reads,,False,pass,focused host check
+compiler control,overlap,callback_writes,,True,pass,focused host check
+compiler control,overlap,source_type,,0,pass,focused host check
+compiler control,overlap,unknown_writer,,False,pass,focused host check
+compiler control,overlap,scoped_writer,,True,pass,focused host check
+compiler control,overrun,domain,,True,pass,focused host check
+compiler control,overrun,callback_reads,,False,pass,focused host check
+compiler control,overrun,callback_writes,,True,pass,focused host check
+compiler control,overrun,source_type,,0,pass,focused host check
+compiler control,overrun,unknown_writer,,True,pass,focused host check
+compiler control,overrun,scoped_writer,,False,pass,focused host check
+compiler control,load,domain,,True,pass,focused host check
+compiler control,load,callback_reads,,False,pass,focused host check
+compiler control,load,callback_writes,,False,pass,focused host check
+compiler control,load,source_type,,88,pass,focused host check
+compiler control,load,unknown_writer,,False,pass,focused host check
+compiler control,load,scoped_writer,,False,pass,focused host check
+compiler control,scalar-load,domain,,True,pass,focused host check
+compiler control,scalar-load,callback_reads,,False,pass,focused host check
+compiler control,scalar-load,callback_writes,,False,pass,focused host check
+compiler control,scalar-load,source_type,,0,pass,focused host check
+compiler control,scalar-load,unknown_writer,,False,pass,focused host check
+compiler control,scalar-load,scoped_writer,,False,pass,focused host check
+compiler control,narrow-load,domain,,True,pass,focused host check
+compiler control,narrow-load,callback_reads,,False,pass,focused host check
+compiler control,narrow-load,callback_writes,,False,pass,focused host check
+compiler control,narrow-load,source_type,,0,pass,focused host check
+compiler control,narrow-load,unknown_writer,,False,pass,focused host check
+compiler control,narrow-load,scoped_writer,,False,pass,focused host check
+compiler control,no-source-init,domain,,False,pass,focused host check
+compiler control,no-source-init,callback_reads,,False,pass,focused host check
+compiler control,no-source-init,callback_writes,,True,pass,focused host check
+compiler control,no-source-init,source_type,,0,pass,focused host check
+compiler control,no-source-init,unknown_writer,,True,pass,focused host check
+compiler control,no-source-init,scoped_writer,,False,pass,focused host check
+compiler control,erased,domain,,True,pass,focused host check
+compiler control,erased,callback_reads,,False,pass,focused host check
+compiler control,erased,callback_writes,,True,pass,focused host check
+compiler control,erased,source_type,,0,pass,focused host check
+compiler control,erased,unknown_writer,,False,pass,focused host check
+compiler control,erased,scoped_writer,,True,pass,focused host check
+compiler control,wrong-layout,domain,,False,pass,focused host check
+compiler control,wrong-layout,callback_reads,,False,pass,focused host check
+compiler control,wrong-layout,callback_writes,,True,pass,focused host check
+compiler control,wrong-layout,source_type,,0,pass,focused host check
+compiler control,wrong-layout,unknown_writer,,True,pass,focused host check
+compiler control,wrong-layout,scoped_writer,,False,pass,focused host check
+compiler control,missing-tag,domain,,False,pass,focused host check
+compiler control,missing-tag,callback_reads,,False,pass,focused host check
+compiler control,missing-tag,callback_writes,,True,pass,focused host check
+compiler control,missing-tag,source_type,,0,pass,focused host check
+compiler control,missing-tag,unknown_writer,,True,pass,focused host check
+compiler control,missing-tag,scoped_writer,,False,pass,focused host check
+compiler control,not-percpu,domain,,False,pass,focused host check
+compiler control,not-percpu,callback_reads,,False,pass,focused host check
+compiler control,not-percpu,callback_writes,,True,pass,focused host check
+compiler control,not-percpu,source_type,,0,pass,focused host check
+compiler control,not-percpu,unknown_writer,,True,pass,focused host check
+compiler control,not-percpu,scoped_writer,,False,pass,focused host check
+compiler control,metadata-only,domain,,False,pass,focused host check
+compiler control,metadata-only,callback_reads,,False,pass,focused host check
+compiler control,metadata-only,callback_writes,,True,pass,focused host check
+compiler control,metadata-only,source_type,,0,pass,focused host check
+compiler control,metadata-only,unknown_writer,,True,pass,focused host check
+compiler control,metadata-only,scoped_writer,,False,pass,focused host check
+compiler control,unknown-address,domain,,False,pass,focused host check
+compiler control,unknown-address,callback_reads,,False,pass,focused host check
+compiler control,unknown-address,callback_writes,,True,pass,focused host check
+compiler control,unknown-address,source_type,,0,pass,focused host check
+compiler control,unknown-address,unknown_writer,,True,pass,focused host check
+compiler control,unknown-address,scoped_writer,,False,pass,focused host check
+compiler control,mixed-domain,domain,,False,pass,focused host check
+compiler control,mixed-domain,callback_reads,,False,pass,focused host check
+compiler control,mixed-domain,callback_writes,,True,pass,focused host check
+compiler control,mixed-domain,source_type,,0,pass,focused host check
+compiler control,mixed-domain,unknown_writer,,True,pass,focused host check
+compiler control,mixed-domain,scoped_writer,,False,pass,focused host check
+compiler control,wrong-segment,domain,,True,pass,focused host check
+compiler control,wrong-segment,callback_reads,,False,pass,focused host check
+compiler control,wrong-segment,callback_writes,,True,pass,focused host check
+compiler control,wrong-segment,source_type,,0,pass,focused host check
+compiler control,wrong-segment,unknown_writer,,True,pass,focused host check
+compiler control,wrong-segment,scoped_writer,,False,pass,focused host check
+compiler suite,static calls,suite,,,pass,focused host check
+compiler suite,indirect calls,suite,,,pass,focused host check
+compiler controls,all existing and new,controls,84,102,pass,focused host check
+historical reach,console_lock_spinning_disable_and_check,image roots,14345,14345,overlapping rank,CORE-132432.csv; 21462 roots; not admission
+historical reach,queued_spin_lock_slowpath,image roots,14345,14345,overlapping rank,CORE-132432.csv; 21462 roots; not admission
+historical reach,switch_mm_irqs_off,image roots,14345,14345,overlapping rank,CORE-132432.csv; 21462 roots; not admission
+WK first barrier,switch_mm_irqs_off,assembly: typed CPU/context storage binding required,False,,pending,WK 222602; U CPU/context failure; no new load
+WK first barrier,queued_spin_lock_slowpath,assembly: typed CPU/context storage binding required,False,,pending,WK 222602; U CPU/context failure; no new load
+WK first barrier,console_lock_spinning_disable_and_check,assembly: typed CPU/context storage binding required,False,,pending,WK 222602; U CPU/context failure; no new load
+WK priority,APIC read,blocked compiled roots,9314,9314,open,WK 222602; overlapping
+WK priority,APIC write,blocked compiled roots,9313,9313,open,WK 222602; overlapping
+WK priority,clock read,blocked compiled roots,9310,9310,open,WK 222602; overlapping
+WK completed,002309,own-body admitted,2958,2958,unchanged,completed full run; 20965 roots; no SC attribution
+WK completed,002309,closure-complete,2737,2737,unchanged,completed full run; 20965 roots; no SC attribution
+acceptance,new rule,full-run delta,,,pending,WK only
+acceptance,new rule,differential test,,,not run,native Linux and eBPF separately in KVM
