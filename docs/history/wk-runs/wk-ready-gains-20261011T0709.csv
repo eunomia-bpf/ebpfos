@@ -1,0 +1,613 @@
+scope,function_or_metric,before_or_prior_cause,after_or_value,unit_or_verdict,raw_source
+selected KVM,all_named_subprogram_records,,30,value,result.json.gz
+selected KVM,baseline,,"""results/wk-20261011T020934Z""",value,result.json.gz
+selected KVM,compiled,,27,value,result.json.gz
+selected KVM,control_seconds,,51.667353354394436,seconds,result.json.gz
+selected KVM,entries_executed,,false,value,result.json.gz
+selected KVM,guest_memory_mib,,4096,value,result.json.gz
+selected KVM,guest_vcpus,,4,value,result.json.gz
+selected KVM,independent_compile_calls,,0,value,result.json.gz
+selected KVM,operations,,"{""stock_load_executed"": 27}",value,result.json.gz
+selected KVM,own_body_admitted,,7,value,result.json.gz
+selected KVM,own_body_statuses,,"{""admitted"": 7, ""rejected"": 20}",value,result.json.gz
+selected KVM,parent,,"""results/wk-20261011T052645Z""",value,result.json.gz
+selected KVM,parent_rows_modified,,false,value,result.json.gz
+selected KVM,preparation_calls,,0,value,result.json.gz
+selected KVM,recovered_by_prior_cause,,"{""assembly: typed CPU/context storage binding required"": 7}",value,result.json.gz
+selected KVM,scope,,"""ready complete-source-graph compilation gains only; bounded selected KVM feedback, not full-image counts or isolated rule credit""",value,result.json.gz
+selected KVM,selected,,27,value,result.json.gz
+selected KVM,stock_phase_seconds,,7.984863802790642,seconds,result.json.gz
+independent raw audit,all_gain_partition_records,,451,value,audit.json.gz
+independent raw audit,compared_fields,,"[""admitted"", ""own_body_verdict"", ""global_root_verified"", ""verification"", ""verifier_class"", ""verifier_message"", ""verifier_instruction"", ""failed_subprogram"", ""subprogram_verdicts"", ""load_verification""]",value,audit.json.gz
+independent raw audit,complete_loaded_object_keys_matched,,true,value,audit.json.gz
+independent raw audit,complete_raw_records,,27,value,audit.json.gz
+independent raw audit,elapsed_seconds,,34.77425862289965,seconds,audit.json.gz
+independent raw audit,excluded_dependency_ranking_matched,,true,value,audit.json.gz
+independent raw audit,named_subprogram_records,,30,value,audit.json.gz
+independent raw audit,new_KVM_calls,,0,value,audit.json.gz
+independent raw audit,new_compiler_calls,,0,value,audit.json.gz
+independent raw audit,parent_objects_and_fields_unchanged,,true,value,audit.json.gz
+independent raw audit,partial_closure_lower_bound_matched,,true,value,audit.json.gz
+independent raw audit,scope,,"""independent complete raw-triplet, named-subprogram, whole-object/protocol and partial fixed-point readback; no new compiler/KVM calls""",value,audit.json.gz
+independent raw audit,selected,,27,value,audit.json.gz
+actual load protocol,verifier_log_level,,2,value,verdict-cache-inputs.json.gz
+actual load protocol,section_layout,,"""ordinary BPF sections""",value,verdict-cache-inputs.json.gz
+actual load protocol,guest_sysfs,,"""mounted before loading""",value,verdict-cache-inputs.json.gz
+actual load protocol,field_authority_sha256,,"""dc60f6d9223c0756c338d78992a643415aca3fe494d89286ad92443fcfd0531f""",value,verdict-cache-inputs.json.gz
+actual verifier,image,,02f0344391264e5dd7de3d15a8ed600074cfe9f6887c734bbeaa8481accb4e89,sha256,verdict-cache-inputs.json.gz
+actual verifier,btf,,e2bce75af19bc3c3f5614db6e28880e7da0c72183748aef5f455a2a3537abea3,sha256,verdict-cache-inputs.json.gz
+actual verifier,loader,,a0c3a1241da90f396f2a8dcc2fe281286b0823d511422cc6d6a29d46aa191680,sha256,verdict-cache-inputs.json.gz
+partial fixed-point lower bound,selected_closed,,7,functions,result.json.gz
+all 451 compilation gains,not yet prepared,,182,functions,selection.json.gz
+all 451 compilation gains,dependency not compiled,,241,functions,selection.json.gz
+all 451 compilation gains,selected real compiled closure,,27,functions,selection.json.gz
+all 451 compilation gains,unavailable body or binding,,1,functions,selection.json.gz
+gain selection partition,ZSTD_decodeSeqHeaders,codegen: unsupported argument ABI,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,__alloc_pages_slowpath,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,__amd_pmu_enable_all,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,__bts_event_start,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,__cancel_work_sync,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,__clockevents_unbind,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,__cond_resched_lock,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,__cond_resched_rwlock_read,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,__cond_resched_rwlock_write,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,__cpa_flush_all,assembly: opcode=WBINVD; missing KOperation descriptor: WBINVD,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,__flush_tlb_all,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,__flush_workqueue,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,__fput_deferred,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,__free_percpu_irq,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,__get_current_cr3_fast,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,__hrtimer_setup,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,__initstub__kmod_core__1269_8858_migration_initearly,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,__intel_pmu_pebs_disable,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,__intel_pmu_pebs_enable,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,__mod_timer,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,__nbcon_atomic_flush_pending_con,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,__note_gp_changes,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,__perf_event_enable,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,__perf_event_exit_context,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,__perf_event_read_cpu,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,__perf_install_in_context,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,__perf_remove_from_context,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,__pmu_ctx_sched_in,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,__power_supply_register,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,__printk_cpu_sync_try_get,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,__queue_delayed_work,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,__sched_clock_gtod_offset,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,__schedule_bug,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,__srcu_check_read_flavor,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,__sysvec_error_interrupt,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,__trace_set_need_resched,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,__update_prog_stats,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,__wbinvd,assembly: opcode=WBINVD; missing KOperation descriptor: WBINVD,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,__wbnoinvd,assembly: opcode=WBNOINVD; missing KOperation descriptor: WBNOINVD,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,_prb_read_valid,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,account_idle_ticks,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,account_idle_time,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,account_steal_time,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,acpi_handle_path,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,acpi_idle_enter,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,acpi_idle_enter_s2idle,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,acpi_idle_lpi_enter,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,acpi_processor_ffh_cstate_probe,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,acpi_processor_ffh_play_dead,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,add_input_randomness,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,add_interrupt_randomness,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,alloc_buffer,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,alloc_utask,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,allocate_fake_cpuc,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,alps_disconnect,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,alps_set_protocol,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,alternative_instructions,codegen: unsupported argument ABI,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,amd_core_pmu_init,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,amd_pmu_check_overflow,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,amd_pmu_disable_virt,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,amd_pmu_enable_event,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,amd_pmu_enable_virt,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,amd_pmu_handle_irq,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,amd_pmu_lbr_add,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,amd_pmu_lbr_del,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,amd_pmu_lbr_sched_task,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,amd_set_dr_addr_mask,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,ap_calibrate_delay,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,ap_starting,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,apic_ack_edge,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,apic_force_complete_move,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,apply_microcode_late,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,arch_cpu_finalize_init,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,arch_cpu_idle_enter,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,arch_ftrace_trampoline_free,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,arch_ftrace_update_trampoline,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,arch_scale_freq_tick,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,array_map_update_elem,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,atkbd_connect,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,bad_inode_rename2,codegen: unsupported argument ABI,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,bdi_init,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,boot_cpu_hotplug_init,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,boot_cpu_init,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_async_cancel_and_free,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_async_schedule_op,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_cpumask_create,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_cpumask_release,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_get_raw_cpu_id,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_get_smp_processor_id,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_jit_free_exec,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_map_alloc_pages,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_mem_alloc,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_mem_cache_alloc,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_mem_cache_alloc_flags,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_mem_cache_free,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_mem_cache_free_rcu,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_mem_free,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_mem_free_rcu,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_perf_event_read,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_perf_event_read_value,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_perf_link_show_fdinfo,codegen: unsupported argument ABI,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_probe_write_user,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_prog_inc_misses_counter,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_prog_put,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_send_signal_common,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_stream_stage_dump_stack,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_this_cpu_ptr,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_timer_cancel,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_timer_cancel_async,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_timer_start,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bpf_wq_start,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bts_event_add,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bts_event_start,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bts_event_stop,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,bts_update,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,byd_init,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,cache_ap_register,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,cache_rendezvous_handler,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,calibrate_delay,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,calibrate_delay_is_known,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,call_function_init,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,call_rcu,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,check_cpufeature_deps,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,check_deadlock_AA,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,check_deadlock_ABBA,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,check_flush_dependency,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,check_tsc_sync_source,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,cleanup_srcu_struct,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,clockevent_i8253_init,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,clockevents_register_device,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,clocksource_select_watchdog,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,con_flush_chars,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,cond_tick_broadcast_enter,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,cond_tick_broadcast_exit,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,console_lock,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,console_trylock,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,core_pmu_enable_all,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,core_pmu_enable_event,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,cpu_disable_common,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,cpu_emergency_stop_pt,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,cpu_parse_topology,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,cpufreq_this_cpu_can_update,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,cpuhp_ap_report_dead,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,cpuhp_ap_sync_alive,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,cpuhp_online_idle,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,cpuhp_should_run,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,cpumask_any_and_distribute,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,cpumask_any_distribute,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,cr4_init,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,cr4_read_shadow,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,cr4_update_irqsoff,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,cr4_update_pce,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,crng_make_state,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,ct_kernel_enter,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,ct_kernel_enter_state,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,ct_kernel_exit,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,ct_kernel_exit_state,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,ct_nmi_enter,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,ct_nmi_exit,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,ctx_event_to_rotate,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,ctx_sched_in,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,ctx_sched_out,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,current_is_async,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,current_is_workqueue_rescuer,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,current_work,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,cyc2ns_init_boot_cpu,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,cyc2ns_init_secondary_cpus,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,default_init_apic_ldr,assembly: typed CPU/context storage binding required,unavailable body or binding,source-graph/preparation status,selection.json.gz
+gain selection partition,default_send_IPI_mask_allbutself_phys,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,drain_local_pages,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,dump_cpu_task,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,dump_stack_print_info,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,enable_lass,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,execmem_free,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,flush_smp_call_function_queue,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,flush_tlb_local,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,fn_show_ptregs,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,folio_end_dropbehind,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,fpu__init_disable_system_xstate,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,free_percpu,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,ftrace_dump_one,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,ftrace_init,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,function_trace_init,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,get_callchain_entry,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,get_perf_callchain,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,get_random_u16,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,get_random_u32,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,get_random_u64,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,get_random_u8,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,get_stack_info_noinstr,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,get_trace_buf,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,gfp_pfmemalloc_allowed,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,gp_try_fixup_and_notify,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,graph_trace_open,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,group_sched_out,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,housekeeping_any_cpu,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,housekeeping_setup,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,hrtimer_reprogram,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,hrtimer_run_softirq,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,hrtimer_start_range_ns,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,hrtimer_try_to_cancel,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,hrtimers_cpu_starting,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,hrtimers_init,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,htab_elem_free,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,htab_lru_percpu_map_lookup_elem,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,htab_percpu_map_lookup_elem,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,idle_thread_set_boot_cpu,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,idle_threads_init,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,in_entry_stack,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,init_srcu_struct_fields,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,init_worker_pool,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,input_allocate_device,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,input_dev_poller_queue_work,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,input_setup_polling,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,intel_bts_disable_local,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,intel_bts_enable_local,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,intel_bts_interrupt,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,intel_ds_pebs_init,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,intel_get_arch_pebs_data_config,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,intel_guest_get_msrs,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,intel_perf_event_update_pmc,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,intel_pmu_add_event,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,intel_pmu_arch_lbr_init,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,intel_pmu_del_event,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,intel_pmu_drain_pebs_core,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,intel_pmu_drain_pebs_nhm,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,intel_pmu_enable_event,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,intel_pmu_late_setup,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,intel_pmu_lbr_init_hsw,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,intel_pmu_lbr_init_skl,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,intel_pmu_pebs_add,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,intel_pmu_pebs_del,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,intel_pmu_pebs_sched_task,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,intel_pstate_hwp_enable,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,intel_pt_interrupt,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,intel_set_masks,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,intel_tfa_pmu_enable_all,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,invoke_rcu_core,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,io_check_error,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,ioapic_ack_level,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,irq_affinity_setup,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,irq_can_handle_pm,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,irq_complete_move,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,irq_fpu_usable,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,irq_matrix_allocated,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,irq_matrix_assign,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,irq_matrix_available,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,irq_matrix_offline,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,irq_work_needs_cpu,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,irq_work_run,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,irq_work_tick,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,irqhandler_duration_check,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,is_printk_cpu_sync_owner,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,is_printk_legacy_deferred,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,kd_mksound,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,kernel_fpu_end,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,ksoftirqd_should_run,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,kthread_cancel_delayed_work_timer,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,ktimerd_should_run,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,ladder_select_state,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,lapic_can_unplug_cpu,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,lapic_offline,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,leave_mm,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,load_ucode_amd_ap,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,load_ucode_ap,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,local_clock_noinstr,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,local_touch_nmi,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,lru_add_drain_cpu,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,misrouted_irq,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,native_send_call_func_ipi,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,native_smp_prepare_boot_cpu,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,nbcon_allow_unsafe_takeover,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,nbcon_context_can_proceed,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,nbcon_context_release,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,nbcon_context_try_acquire,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,nbcon_context_try_acquire_requested,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,nbcon_get_cpu_emergency_nesting,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,nbcon_get_default_prio,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,nmi_cpu_backtrace,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,nmi_panic,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,nmi_uaccess_okay,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,notify_hwp_interrupt,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,objpool_fini,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,osq_lock,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,p4_pmu_disable_all,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,p4_pmu_enable_all,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,p4_pmu_enable_event,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,p4_pmu_schedule_events,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,panic_on_other_cpu,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,panic_on_this_cpu,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,panic_try_start,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,pci_serr_error,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,pcpu_copy_value,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,pcpu_init_value,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,percpu_array_map_lookup_elem,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,perf_arch_instruction_pointer,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,perf_cpu_task_ctx,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,perf_event_disable_local,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,perf_event_exit_task_context,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,perf_event_init,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,perf_event_nmi_handler,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,perf_ftrace_event_register,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,perf_get_regs_user,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,perf_ibs_add,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,perf_ibs_del,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,perf_pending_disable,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,perf_pmu_resched,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,perf_prepare_sample,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,perf_remove_from_context,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,perf_sample_event_took,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,perf_swevent_add,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,perf_swevent_get_recursion_context,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,perf_trace_buf_alloc,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,preempt_schedule,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,prepare_uprobe_buffer,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,printk_get_console_flush_type,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,printk_get_console_flush_type.5635,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,probe_page_size_mask,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,proc_do_large_bitmap,codegen: unsupported argument ABI,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,proc_doulongvec_minmax_conv,codegen: unsupported argument ABI,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,proc_sched_show_task,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,pt_buffer_setup_aux,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,pt_event_add,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,pt_event_snapshot_aux,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,pt_event_stop,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,put_callchain_entry,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,put_unbound_pool,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,queue_oom_reaper,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,queue_work_node,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,queued_read_lock_slowpath,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,quiet_vmstat,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,raw_irqentry_exit_cond_resched,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,rb_irq_work_queue,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,rcu_barrier_handler,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,rcu_boot_init_percpu_data,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,rcu_cpu_kthread_should_run,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,rcu_force_quiescent_state,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,rcu_gp_cleanup,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,rcu_gp_kthread_wake,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,rcu_init,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,rcu_is_cpu_rrupt_from_idle,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,rcu_momentary_eqs,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,rcu_needs_cpu,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,rcu_note_context_switch,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,rcu_preempt_deferred_qs,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,rcu_qs,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,rcu_read_unlock_strict,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,rcu_report_qs_rdp,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,rcu_spawn_gp_kthread,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,rcu_tasks_kthread,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,rcu_tasks_postscan,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,rcutree_report_cpu_dead,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,read_hpet,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,remove_hrtimer,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,restricted_pointer,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,retrigger_next_event,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,ring_buffer_empty,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,ring_buffer_empty_cpu,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,ring_buffer_event_time_stamp,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,ring_buffer_peek,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,round_jiffies,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,round_jiffies_relative,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,round_jiffies_up,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,round_jiffies_up_relative,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,rto_next_cpu,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,sched_clock_idle_sleep_event,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,sched_clock_tick,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,sched_idle_set_state,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,schedule_timeout,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,select_task_rq_fair,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,serial8250_setup_port,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,set_cyc2ns_scale,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,set_worker_desc,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,setup_APIC_eilvt,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,setup_arch_pebs_sample_data,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,setup_pebs_adaptive_sample_data,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,setup_pebs_fixed_sample_data,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,single_task_running,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,smp_stop_nmi_callback,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,smpcfd_dying_cpu,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,spec_ctrl_current,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,speculative_store_bypass_ht_init,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,stack_map_get_build_id_offset,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,start_dirtytime_writeback,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,start_poll_synchronize_rcu_expedited,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,start_shepherd_timer,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,start_sync_check_timer,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,sugov_should_update_freq,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,switch_hrtimer_base,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,sync_regs,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,synchronize_rcu,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,synchronize_rcu_expedited,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,tasklet_action,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,tasklet_hi_action,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,tasklet_kill,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,therm_throt_process,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,thermal_pm_complete,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,thermal_throttle_online,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,thermal_zone_device_init,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,thermal_zone_device_set_polling,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,throttle_active_work,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,tick_assert_timekeeping_handover,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,tick_broadcast_enter,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,tick_broadcast_exit,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,tick_broadcast_oneshot_control,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,tick_check_new_device,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,tick_check_replacement,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,tick_handle_periodic,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,tick_install_replacement,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,tick_is_oneshot_available,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,tick_nohz_user_enter_prepare,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,tick_nohz_user_enter_prepare.6673,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,tick_nohz_user_enter_prepare.841,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,tick_periodic,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,tick_resume_check_broadcast,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,tick_shutdown,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,tick_suspend,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,tick_suspend_local,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,timer_delete_sync,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,timer_init_key,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,timer_shutdown_sync,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,trace_clock_global,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,tracing_gen_ctx_irq_test,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,tracing_record_cmdline,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,tracing_record_taskinfo,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,tracing_record_taskinfo_sched_switch,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,tsc_restore_sched_clock_state,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,tsc_sync_check_timer_fn,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,ttwu_queue_wakelist,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,univ8250_release_irq,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,unregister_nmi_handler,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,unuse_temporary_mm,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,unwind_deferred_request,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,update_saved_topdown_regs,assembly: typed CPU/context storage binding required,selected real compiled closure,source-graph/preparation status,selection.json.gz
+gain selection partition,update_tfa_sched,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,uprobe_free_utask,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,va_alloc,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,vmstat_update,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,warn_alloc,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,watchdog_check_skew_remote,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,wb_domain_init,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,worker_thread,assembly: typed CPU/context storage binding required,not yet prepared,source-graph/preparation status,selection.json.gz
+gain selection partition,workqueue_softirq_action,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,x86_pmu_add,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,x86_pmu_del,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,x86_pmu_disable,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,x86_pmu_enable_all,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,x86_pmu_enable_event,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,x86_pmu_start,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,x86_pmu_stop,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+gain selection partition,zenbleed_check_cpu,assembly: typed CPU/context storage binding required,dependency not compiled,source-graph/preparation status,selection.json.gz
+selected named root,__hrtimer_setup,assembly: typed CPU/context storage binding required,,rejected,per-function.jsonl.gz
+selected closure lower bound,__hrtimer_setup,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,__hrtimer_setup,,88e949b8a5dfe5d59bbcffa52faa61aa363270031b72801c6484ac4964ace13e,sha256,selection.json.gz
+selected named root,__intel_pmu_pebs_enable,assembly: typed CPU/context storage binding required,,rejected,per-function.jsonl.gz
+selected closure lower bound,__intel_pmu_pebs_enable,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,__intel_pmu_pebs_enable,,e5a522701d4da97cee31f13f0ca413b4a9b20996d36c17709fe4c0c3f1702166,sha256,selection.json.gz
+selected named root,account_steal_time,assembly: typed CPU/context storage binding required,,rejected,per-function.jsonl.gz
+selected closure lower bound,account_steal_time,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,account_steal_time,,a2c4a6f03efb28c4bc56c5555c74fd8ad0ad523a4d1e23330a8f9be9abab5129,sha256,selection.json.gz
+selected named root,check_deadlock_AA,assembly: typed CPU/context storage binding required,access beyond struct rqspinlock_held at off 256 size 8,rejected,per-function.jsonl.gz
+selected closure lower bound,check_deadlock_AA,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,check_deadlock_AA,,971a9d71e399ca23e6ab2ee47f6c37c2cba1c403a8e000660fe77292c2b36198,sha256,selection.json.gz
+selected named root,cpuhp_ap_report_dead,assembly: typed CPU/context storage binding required,,rejected,per-function.jsonl.gz
+selected closure lower bound,cpuhp_ap_report_dead,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,cpuhp_ap_report_dead,,c04874a0376da5db682bf03f9c35a2444221ea02807eede3a9aa8773f6d7f3dd,sha256,selection.json.gz
+selected named root,cpuhp_ap_sync_alive,assembly: typed CPU/context storage binding required,,rejected,per-function.jsonl.gz
+selected closure lower bound,cpuhp_ap_sync_alive,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,cpuhp_ap_sync_alive,,6a2e4a7c18f7cb8e64ef12e596fea8e5d0ca9a1e78a6fb159ac9781ce5f06451,sha256,selection.json.gz
+selected named root,cpuhp_should_run,assembly: typed CPU/context storage binding required,,admitted,per-function.jsonl.gz
+selected closure lower bound,cpuhp_should_run,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,cpuhp_should_run,,c657b7cd3d7d04e3faecbf88d565b52c7dcbc284eb0c4869071e0019a01e3879,sha256,selection.json.gz
+selected named root,ct_kernel_enter,assembly: typed CPU/context storage binding required,,rejected,per-function.jsonl.gz
+selected closure lower bound,ct_kernel_enter,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,ct_kernel_enter,,9052fe8bc2147f036df28d3580431ea7895eecd74b1f8cd5c7fbede9dd149865,sha256,selection.json.gz
+selected named root,ct_kernel_enter_state,assembly: typed CPU/context storage binding required,,rejected,per-function.jsonl.gz
+selected closure lower bound,ct_kernel_enter_state,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,ct_kernel_enter_state,,fc578f5da64addf38ccc315e2dc9a571b72804a29e7f650148853a5d15969c6f,sha256,selection.json.gz
+selected named root,ct_kernel_exit_state,assembly: typed CPU/context storage binding required,,rejected,per-function.jsonl.gz
+selected closure lower bound,ct_kernel_exit_state,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,ct_kernel_exit_state,,627254a0dec08811eb8d92db969a06bbf5c012f45e91a138afeec54a4b038d10,sha256,selection.json.gz
+selected named root,hrtimer_reprogram,assembly: typed CPU/context storage binding required,R6 invalid mem access 'mem_or_null',rejected,per-function.jsonl.gz
+selected closure lower bound,hrtimer_reprogram,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,hrtimer_reprogram,,4218d431f7c295291ab910679e6facfbb71b62dfccfb31b1000462ad61bf833a,sha256,selection.json.gz
+selected named root,hrtimers_cpu_starting,assembly: typed CPU/context storage binding required,,rejected,per-function.jsonl.gz
+selected closure lower bound,hrtimers_cpu_starting,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,hrtimers_cpu_starting,,b61d93460a36b64f965d5218b6738fed6231adbf460bfdd6f3699e9ddb25ba98,sha256,selection.json.gz
+selected named root,intel_get_arch_pebs_data_config,assembly: typed CPU/context storage binding required,,admitted,per-function.jsonl.gz
+selected closure lower bound,intel_get_arch_pebs_data_config,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,intel_get_arch_pebs_data_config,,a47c187f3c70c40fca53772b930d6f09ce70b30c9229ba1c725f1b79755044ff,sha256,selection.json.gz
+selected named root,intel_guest_get_msrs,assembly: typed CPU/context storage binding required,access beyond struct pmu at off 352 size 8,rejected,per-function.jsonl.gz
+selected closure lower bound,intel_guest_get_msrs,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,intel_guest_get_msrs,,a9b1839ce40a2e195e80173449b710b91d25be4b3d9a29348d838085b136abef,sha256,selection.json.gz
+selected named root,intel_perf_event_update_pmc,assembly: typed CPU/context storage binding required,,admitted,per-function.jsonl.gz
+selected closure lower bound,intel_perf_event_update_pmc,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,intel_perf_event_update_pmc,,c5c085252713711df7e9b725c9516102734211bb0ffb9cca716167f149110bb9,sha256,selection.json.gz
+selected named root,intel_pmu_late_setup,assembly: typed CPU/context storage binding required,cannot access ptr member events with moff 0 in struct cpu_hw_events with off 0 size 6736,rejected,per-function.jsonl.gz
+selected closure lower bound,intel_pmu_late_setup,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,intel_pmu_late_setup,,a4b44d07b6e131fb9d87bb0459bd2306c007cbf7756b16d7bc21c0a4f5bb865e,sha256,selection.json.gz
+selected named root,intel_set_masks,assembly: typed CPU/context storage binding required,,rejected,per-function.jsonl.gz
+selected closure lower bound,intel_set_masks,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,intel_set_masks,,e7d3754142d7789a54882d3102337d74624fd541b29063c7aa550039c371d7ce,sha256,selection.json.gz
+selected named root,nbcon_get_cpu_emergency_nesting,assembly: typed CPU/context storage binding required,At subprogram exit the register R0 is not a scalar value (rdonly_mem),rejected,per-function.jsonl.gz
+selected closure lower bound,nbcon_get_cpu_emergency_nesting,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,nbcon_get_cpu_emergency_nesting,,90ddb9df85791081b3e822a0d6db01e7c08006bc9514d73fa915672a6535d98c,sha256,selection.json.gz
+selected named root,perf_cpu_task_ctx,assembly: typed CPU/context storage binding required,At subprogram exit the register R0 is not a scalar value (ptr_or_null_),rejected,per-function.jsonl.gz
+selected closure lower bound,perf_cpu_task_ctx,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,perf_cpu_task_ctx,,073055c6331402a712477b2e1425897c4ae5fdd4438fc1613b95697452952a89,sha256,selection.json.gz
+selected named root,put_callchain_entry,assembly: typed CPU/context storage binding required,"invalid access to memory, mem_size=4 off=255 size=1",rejected,per-function.jsonl.gz
+selected closure lower bound,put_callchain_entry,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,put_callchain_entry,,b94922d7881696fc1b4a7c71a43af0cc02b78e37bae450d34135c2ffafaa34a3,sha256,selection.json.gz
+selected named root,rcu_cpu_kthread_should_run,assembly: typed CPU/context storage binding required,,admitted,per-function.jsonl.gz
+selected closure lower bound,rcu_cpu_kthread_should_run,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,rcu_cpu_kthread_should_run,,43869ad51e6b202b44752a3127e673ee8b135f87bd7ae571e7b39dfdf12a6648,sha256,selection.json.gz
+selected named root,rcu_is_cpu_rrupt_from_idle,assembly: typed CPU/context storage binding required,,admitted,per-function.jsonl.gz
+selected closure lower bound,rcu_is_cpu_rrupt_from_idle,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,rcu_is_cpu_rrupt_from_idle,,8a752a23325e5cf1f2fe62b79ebac40f2b92b329ed82e00acf68d909113c13f0,sha256,selection.json.gz
+selected named root,sched_idle_set_state,assembly: typed CPU/context storage binding required,,rejected,per-function.jsonl.gz
+selected closure lower bound,sched_idle_set_state,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,sched_idle_set_state,,0b12ebea176d1f741a0ab9a64aaa2d7b9943d94170a6071e408071f226bf6fbe,sha256,selection.json.gz
+selected named root,single_task_running,assembly: typed CPU/context storage binding required,,admitted,per-function.jsonl.gz
+selected closure lower bound,single_task_running,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,single_task_running,,09dd84610093061c9effab284d95f21f51892e846a0ab82e212cad56ad4c9210,sha256,selection.json.gz
+selected named root,tick_broadcast_oneshot_control,assembly: typed CPU/context storage binding required,R1 invalid mem access 'ptr_or_null_',rejected,per-function.jsonl.gz
+selected closure lower bound,tick_broadcast_oneshot_control,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,tick_broadcast_oneshot_control,,91abc05999fa318b9c4be0e187c77e12431e91b361f0f78cf87a3185d672147c,sha256,selection.json.gz
+selected named root,tick_is_oneshot_available,assembly: typed CPU/context storage binding required,,admitted,per-function.jsonl.gz
+selected closure lower bound,tick_is_oneshot_available,,True,boolean,per-function.jsonl.gz
+complete loaded ELF,tick_is_oneshot_available,,2330f6418c3d0a7dc182b9e3e34b8edf40359d1070040fc5d980f356921da8fe,sha256,selection.json.gz
+selected named root,update_saved_topdown_regs,assembly: typed CPU/context storage binding required,value -17179869184 makes ptr_ pointer be out of bounds,rejected,per-function.jsonl.gz
+selected closure lower bound,update_saved_topdown_regs,,False,boolean,per-function.jsonl.gz
+complete loaded ELF,update_saved_topdown_regs,,72631688503ddf3f61940f9f75f076312e29bbfe5eed3502e46347b29a91b187,sha256,selection.json.gz
+normalized cause only,no_diagnostic_store,,11,functions,result.json.gz
+normalized cause only,memory_bounds: access beyond BTF type bounds,,2,functions,result.json.gz
+normalized cause only,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",,1,functions,result.json.gz
+normalized cause only,offset_bounds: value -# makes ptr_ pointer be out of bounds,,1,functions,result.json.gz
+normalized cause only,other: cannot access ptr member events with moff # in struct cpu_hw_events with off # size #,,1,functions,result.json.gz
+normalized cause only,pointer_provenance: # invalid mem access '<symbol>',,1,functions,result.json.gz
+normalized cause only,pointer_provenance: # invalid mem access 'mem_or_null',,1,functions,result.json.gz
+normalized cause only,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),,1,functions,result.json.gz
+normalized cause only,return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem),,1,functions,result.json.gz
+mandatory selected cause display,inline assembly (explicit total),,0,functions,result.json.gz
+mandatory selected cause display,codegen: unimplemented opcode,,0,functions,result.json.gz
+mandatory selected cause display,dependency not compiled,,0,functions,result.json.gz
+"excluded prepared gain blockers, overlapping",clockevents_shutdown,not compiled,234,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",__ebpfos_bound_apic_call_read,unavailable body or binding,233,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",__ebpfos_bound_apic_call_write,unavailable body or binding,233,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",clockevents_exchange_device,not compiled,233,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",event_sched_out,not compiled,233,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",native_sched_clock,not compiled,233,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",native_write_cr4,not compiled,233,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",__WARN_trap,unavailable body or binding,232,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",___d_drop,not compiled,232,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",___perf_sw_event,not compiled,232,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",___ratelimit,not compiled,232,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",___slab_alloc,not compiled,232,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",___task_rq_lock,not compiled,232,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",__access_remote_vm,not compiled,232,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",__apply_microcode,not compiled,232,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",__apply_microcode_amd,not compiled,232,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",__apply_relocation,not compiled,232,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",__balance_push_cpu_stop,not compiled,232,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",__bpf_free_used_maps,not compiled,232,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",__bpf_trace_sys_enter,not compiled,232,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",__bpf_trace_sys_exit,not compiled,232,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",__cancel_work,not compiled,232,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",__change_page_attr_set_clr,not compiled,232,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",__clocksource_unstable,not compiled,232,functions blocked,selection.json.gz
+"excluded prepared gain blockers, overlapping",__console_rewind_all,not compiled,232,functions blocked,selection.json.gz

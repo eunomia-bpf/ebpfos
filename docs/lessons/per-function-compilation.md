@@ -4,6 +4,18 @@ Extracting and compiling every root’s whole call closure repeatedly makes one 
 
 ## What happened
 
+The [October 11 ready-gain cohort/CSV](../history/wk-runs/wk-ready-gains-20261011T0709.md)
+partitions all 451 newly compiled originals before observing verdicts:
+182 unprepared, 241 prepared with uncompiled callees, one unavailable binding,
+and 27 ready complete source graphs. Fresh KVM loads of those 27 yield seven
+named admissions/selected closed roots and 20 named rejections, including
+11 memory-store stops without a diagnostic. All object/log keys, 30 named
+checks, the selected fixed point and 451-row partition pass readback. This
+repeats the separation of compilation, body admission and complete closure;
+large overlapping blocker ranks do not predict admission. Raw:
+`results/wk-ready-gains-20261011T0709/`. No entries execute or full count follows.
+
+
 [8e61b2bb](https://github.com/eunomia-bpf/ebpfos/commit/8e61b2bb) changed the design to per-function units on 2026-10-04. The [999-cohort record](../history/m2-busybox-set-999-cohort.md) counts 671 assembly-blocked roots, only 53 blocked in their own bodies. The [U CLOSURE-CUT archive](../history/2026-10-10-u-imports-rounds.md) records the native-cut intermediate; [ce08e6a5](https://github.com/eunomia-bpf/ebpfos/commit/ce08e6a5) replaced that working loop with independent whole-image compilation and stock admission on 2026-10-07. [WK history](../history/2026-10-10-wk-whole-kernel-rounds.md) requires real callee bodies for loading.
 
 The distinct October 10 [scoped-selection mistake](scoped-unit-selection.md) started whole-image extraction because stdin did not select a function. Its retained partial and corrected selected runs concern invocation scope rather than a return to whole-closure compilation.
