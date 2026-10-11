@@ -1,0 +1,5 @@
+artifact,baseline_raw,final_raw,bytes,byte_equal
+0.o,results/proto-bitmap-search-verified-steps-20261011-04,results/proto-bitmap-search-verified-steps-20261011-05,8064,1
+1.o,results/proto-bitmap-search-verified-steps-20261011-04,results/proto-bitmap-search-verified-steps-20261011-05,9240,1
+16.o,results/proto-bitmap-search-verified-steps-20261011-04,results/proto-bitmap-search-verified-steps-20261011-05,11144,1
+native/cases.csv,results/proto-bitmap-search-verified-steps-20261011-04,results/proto-bitmap-search-verified-steps-20261011-05,175442,1

@@ -59,3 +59,19 @@ Test a stack-object address moved into a non-R10 callee register separately from
 [dropped out parameter effects](dropped-out-parameter-effects.md), [pointer roundtrip origin](pointer-roundtrip-origin.md), [bpf call abi](bpf-call-abi.md).
 
 For a missing call-argument fact, include both an all-pointer spill/reload and a join where one predecessor stores NULL. Inspect each predecessor and the callee's guard before changing a must-analysis. Count added facts separately from the named blocker's removal; 39 extra bindings did not close this one. These are suggested controls, not executions by this lane. [Dated correction](https://github.com/eunomia-bpf/ebpfos/blob/8a2e562e6893c3d96964231e68d0980db0cac17b/docs/implementation.md).
+
+## A returning-step record pointer became a scalar, 2026-10-11
+
+The [bitmap search cut](../../experiments/proto/bitmap-search-verified-steps/analysis.md)
+retains a current LLVM-level instance in
+`results/proto-bitmap-search-verified-steps-20261011-03/`: its adapter derives
+an interior pointer from the verified record argument, then the generic cut
+spills it into an integer field. Its reload cannot be dereferenced; the stock
+verifier refuses `R2 invalid mem access 'scalar'` after 21 instructions.
+Using the record argument directly for the encoded-address tail avoids that
+spill in the fixture. The final `-05` primitive/group verify independently
+and match 2,456 native results and read sequences with a 168-byte record.
+This adapter repair implements no arbitrary typed pointer storage or lifetime
+rule. Pure record-relative addresses can be reconstructed from a retained
+typed argument; genuine source pointers still need their actual type, bounds
+and lifetime. No compensating cast or verifier analysis change is used.

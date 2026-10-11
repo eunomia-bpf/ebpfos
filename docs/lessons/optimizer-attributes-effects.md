@@ -71,3 +71,16 @@ the use graph, including a store in a constant-dead path. Revalidate copied
 summaries against each new body's actual uses, rather than copying the old
 proof or dropping unrelated annotations. The repaired host suite is
 idempotent; the executed control's prepared IR is unchanged.
+
+## Native read observers invalidate more than readonly, 2026-10-11
+
+The [bitmap search prototype](../../experiments/proto/bitmap-search-verified-steps/analysis.md)
+reviews its passing `results/proto-bitmap-search-verified-steps-20261011-04/`:
+the native observation clone drops its original memory-effect promise but
+still inherits `nofree`. Recording reads in a vector can reallocate and free
+its old global buffer, so that promise is invalid too. The `-05` retry clears
+the diagnostic clone's old attributes and keeps the uninstrumented source's
+genuine facts. Both fresh KVM guests pass; all three BPF objects and every
+native output are byte-identical to `-04`. No observed wrong result or new
+admission gain is attributed to the correction. Instrumentation has effects
+of its own; dropping only readonly does not validate the remaining promises.

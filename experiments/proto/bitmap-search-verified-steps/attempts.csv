@@ -1,0 +1,6 @@
+attempt,host_shape_rc,native_rc,compiled_rc,reported,diagnostic,raw
+1,-6,,,0,LLVM ERROR: Unexpected remaining word reader use,results/proto-bitmap-search-verified-steps-20261011-01
+2,0,0,4,0,R2 invalid mem access 'scalar',results/proto-bitmap-search-verified-steps-20261011-02
+3,0,0,4,0,R2 invalid mem access 'scalar',results/proto-bitmap-search-verified-steps-20261011-03
+4,0,0,0,0,native observation clone still inherited source nofree; corrected in final attempt,results/proto-bitmap-search-verified-steps-20261011-04
+5,0,0,0,1,,results/proto-bitmap-search-verified-steps-20261011-05

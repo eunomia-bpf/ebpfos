@@ -225,6 +225,15 @@ is retained and corrected. U's existing 1,024-pair typed per-CPU arithmetic
 measurement is reused and rechecked rather than rerun; source-context and
 concurrent CPU-exclusion obligations remain open.
 
+The next-ranked [bitmap search steps](../experiments/proto/bitmap-search-verified-steps/README.md)
+complete `_find_next_bit` without a caller bit-count cap: 2,456 separate-native
+KVM/JIT comparisons preserve results and all 73,880 word reads. Primitive and
+sixteen-call group verify independently at 288/351 processed instructions;
+the record is 168 bytes. Earlier interior-pointer type loss and native observer
+attributes are retained and repaired. No WK gain or compiled-runtime proof.
+Next unmeasured ranked blocker: `prb_next_reserve_seq` (12,273 overlapping
+compiled callers in the recorded priority table).
+
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed
 LEA does not select the object. Eight landed-rule load controls admit two and
