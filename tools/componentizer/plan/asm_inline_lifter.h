@@ -4,6 +4,7 @@
 #include "asm_indirect_outputs.h"
 #include "asm_object_assembler.h"
 #include "asm_register_results.h"
+#include "asm_successor_results.h"
 
 namespace asm_lifter {
 // Bind the source's LLVM constraints, assemble with MC, and reuse the same
@@ -99,6 +100,24 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
   if (exitsBegin) *exitsBegin-=cantFail(symbol->getAddress());
   auto decoded=decodeObjectFunction(object,*symbol,decoder,features,refusal);
   if (!decoded) return fail(toString(decoded.takeError()));
+  if (branch && !call->getType()->isVoidTy())
+    for (auto candidate:object.symbols()) {
+      StringRef name=cantFail(candidate.getName());
+      if (!name.consume_front("__inline_mc_exit_")) continue;
+      unsigned successor;
+      if (name.getAsInteger(10,successor) || successor>binding.labels) continue;
+      auto *destination=successor?branch->getIndirectDest(successor-1):branch->getDefaultDest();
+      if (resultObservedFrom(*branch,destination)) continue;
+      uint64_t begin=cantFail(candidate.getAddress())-cantFail(symbol->getAddress());
+      // The appended MOV and RET are decoded, just like source instructions.
+      // Omit source outputs only at that exit's RET; keep its selector live.
+      auto exit=llvm::find_if(*decoded,[&](const auto &item){return item.offset==begin;});
+      if (exit==decoded->end() || exit+1==decoded->end() ||
+          (exit+1)->offset!=exit->offset+exit->size ||
+          decoder.opcodes->getName((exit+1)->inst.getOpcode())!="RET64") continue;
+      for (unsigned output=0;output<binding.abi.outputs.size();++output)
+        binding.abi.unusedExitOutputs[(exit+1)->offset].insert(output);
+    }
   bool writesStack=false;
   InstructionRefusal checkedInstruction;
   auto refuseInstruction=[&](Twine why) {

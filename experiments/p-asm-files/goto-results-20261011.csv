@@ -1,0 +1,16 @@
+scope,metric,value
+KVM,native cases,1024
+KVM,eBPF cases,1024
+KVM,differences,0
+KVM,canonical stock representative admitted,1
+scoped original,new originals admitted measured,0
+host,related methods passed,6
+host,additional store observation method passed,1
+assembly,selected,120
+assembly,lifted,35
+assembly,aliases,47
+assembly,unavailable,38
+assembly,caller variants,5
+assembly,lost definitions,0
+KVM,successor 22,574
+KVM,successor 99,450

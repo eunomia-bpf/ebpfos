@@ -18,6 +18,16 @@ static __attribute__((always_inline)) inline unsigned name(type value,type index
 BRANCH(unsigned,"l",choose32)
 BRANCH(unsigned long,"q",choose64)
 struct branch_output {unsigned long value,carry,successor;};
+#ifdef UNUSED_GOTO_RESULTS
+#define VALUED_BRANCH(type,suffix,name) \
+static __attribute__((always_inline)) inline struct branch_output name(type value,type delta) { \
+ type output; unsigned char carry; \
+ asm goto volatile("test" suffix " $1,%2; jz %l[skipped]; mov" suffix " %2,%0; setc %1" \
+     : "=r"(output),"=q"(carry) : "r"(value) : "memory","cc" : skipped); \
+ return (struct branch_output){output,carry,99}; \
+ skipped: return (struct branch_output){42,0,22}; \
+}
+#else
 #define VALUED_BRANCH(type,suffix,name) \
 static __attribute__((always_inline)) inline struct branch_output name(type value,type delta) { \
  unsigned char carry; \
@@ -27,6 +37,7 @@ static __attribute__((always_inline)) inline struct branch_output name(type valu
  carried: return (struct branch_output){value,carry,33}; \
  zero: return (struct branch_output){value,carry,22}; \
 }
+#endif
 VALUED_BRANCH(unsigned,"l",valued32)
 VALUED_BRANCH(unsigned long,"q",valued64)
 SEC("syscall") int write_closure_driver(const struct request *request) {

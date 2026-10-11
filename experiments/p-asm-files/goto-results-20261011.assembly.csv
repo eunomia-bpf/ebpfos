@@ -1,0 +1,121 @@
+function,previous,current,detail
+copy_mc_enhanced_fast_string,unavailable,unavailable,function reads incoming state not bound by its caller ABI: unbound.register.2
+__switch_to_asm,unavailable,unavailable,function reads incoming state not bound by its caller ABI: unbound.register.4
+blake2s_compress_avx512,lifted,lifted,
+blake2s_compress_ssse3,lifted,lifted,
+asm_load_gs_index,unavailable,unavailable,"exception recovery required at offset 3: type/data 1, fixup section .entry.text offset 5196"
+ibt_selftest,unavailable,unavailable,symbolic data relocation requires typed data binding
+int3_selftest_asm,unavailable,unavailable,unsupported opcode (semantics or KOperation required): INT3
+copy_to_nontemporal,lifted,lifted,
+csum_partial_copy_generic,lifted,lifted,
+asm_acpi_mp_play_dead,unavailable,unavailable,unresolved external/indirect branch: 
+rdmsr_safe_regs,lifted,lifted,
+wrmsr_safe_regs,lifted,lifted,
+__memcpy,lifted,lifted,
+__pi_startup_64_load_idt,unavailable,unavailable,non-general-purpose memory base requires typed data binding
+copy_page,lifted,lifted,
+sha256_ni_finup2x,unavailable,unavailable,indexed local memory access lacks a proved frame bound at pc.2042
+sha256_ni_transform,lifted,lifted,
+sha256_transform_avx,lifted,lifted,
+sha256_transform_rorx,lifted,lifted,
+sha256_transform_ssse3,lifted,lifted,
+write_ibpb,unavailable,unavailable,symbolic data relocation requires typed data binding
+__WARN_trap,unavailable,unavailable,unsupported declared ABI
+__clear_pages_unrolled,lifted,lifted,
+__fentry__,lifted,lifted,
+__get_user_1,unavailable,unavailable,unsupported opcode (semantics or KOperation required): STAC
+__get_user_2,unavailable,unavailable,unsupported opcode (semantics or KOperation required): STAC
+__get_user_4,unavailable,unavailable,unsupported opcode (semantics or KOperation required): STAC
+__get_user_8,unavailable,unavailable,unsupported opcode (semantics or KOperation required): STAC
+__get_user_nocheck_1,unavailable,unavailable,unsupported opcode (semantics or KOperation required): STAC
+__get_user_nocheck_2,unavailable,unavailable,no observed caller ABI
+__get_user_nocheck_4,unavailable,unavailable,unsupported opcode (semantics or KOperation required): STAC
+__get_user_nocheck_8,unavailable,unavailable,unsupported opcode (semantics or KOperation required): STAC
+__memmove,lifted,lifted,
+__memset,lifted,lifted,
+__pi___startup_64,unavailable,unavailable,no observed caller ABI
+__pi_memcpy,lifted,lifted,
+__pi_memset,lifted,lifted,
+__pi_startup_64_setup_gdt_idt,unavailable,unavailable,no observed caller ABI
+__put_user_1,unavailable,unavailable,unsupported opcode (semantics or KOperation required): STAC
+__put_user_2,unavailable,unavailable,unsupported opcode (semantics or KOperation required): STAC
+__put_user_4,unavailable,unavailable,unsupported opcode (semantics or KOperation required): STAC
+__put_user_8,unavailable,unavailable,incompatible single-call register ABIs
+__put_user_nocheck_1,unavailable,unavailable,no observed caller ABI
+__put_user_nocheck_2,unavailable,unavailable,no observed caller ABI
+__put_user_nocheck_4,unavailable,unavailable,unsupported opcode (semantics or KOperation required): STAC
+__put_user_nocheck_8,unavailable,unavailable,incompatible single-call register ABIs
+__static_call_return,lifted,lifted,
+__sw_hweight32,lifted,lifted,
+__sw_hweight64,lifted,lifted,
+arch_bpf_timed_may_goto,unavailable,unavailable,local frame call requires stack argument and escape analysis
+clear_bhb_loop,unavailable,unavailable,call requires a linked scalar C register ABI
+compat_sys_epoll_pwait,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_epoll_pwait2,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_fadvise64_64,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_fanotify_mark,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_get_robust_list,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_getitimer,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_getsockopt,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_io_pgetevents,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_io_pgetevents_time64,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_io_setup,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_io_submit,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_ipc,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_kexec_load,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_keyctl,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_mq_getsetattr,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_mq_notify,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_mq_open,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_msgctl,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_msgrcv,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_msgsnd,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_old_msgctl,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_old_semctl,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_old_shmctl,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_open_by_handle_at,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_ppoll_time32,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_process_vm_readv,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_process_vm_writev,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_pselect6_time32,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_recv,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_recvfrom,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_recvmmsg_time32,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_recvmmsg_time64,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_recvmsg,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_rt_sigtimedwait_time32,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_s390_ipc,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_semctl,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_sendmmsg,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_sendmsg,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_set_robust_list,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_setitimer,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_setsockopt,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_shmat,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_shmctl,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_signalfd,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_signalfd4,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_socketcall,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+compat_sys_timer_create,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+copy_page_regs,lifted,lifted,
+ftrace_caller,unavailable,unavailable,symbolic data relocation requires typed data binding
+ftrace_regs_caller,unavailable,unavailable,symbolic data relocation requires typed data binding
+ftrace_stub,lifted,lifted,
+ftrace_stub_direct_tramp,unavailable,unavailable,no observed caller ABI
+ftrace_stub_graph,lifted,lifted,
+int3_selftest_callee,lifted,lifted,
+memcpy,lifted,lifted,
+memcpy_orig,lifted,lifted,
+memmove,lifted,lifted,
+memset,lifted,lifted,
+memset_orig,lifted,lifted,
+native_save_fl,unavailable,unavailable,no observed caller ABI
+nop_func,lifted,lifted,
+preempt_schedule_notrace_thunk,lifted,lifted,
+preempt_schedule_thunk,lifted,lifted,
+rep_movs_alternative,lifted,lifted,
+rep_stos_alternative,lifted,lifted,
+sev_verify_cbit,unavailable,unavailable,no observed caller ABI
+this_cpu_cmpxchg16b_emu,unavailable,unavailable,no observed caller ABI
+verify_cpu,unavailable,unavailable,no observed caller ABI
+warn_thunk_thunk,unavailable,unavailable,no observed caller ABI

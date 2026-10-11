@@ -3,30 +3,9 @@
 #include "asm_inline_constraints.h"
 #include "asm_object_assembler.h"
 #include "koperation_emitter.h"
-#include "llvm/IR/CFG.h"
+#include "asm_successor_results.h"
 
 namespace asm_lifter {
-// A source register result can be unbound when Linux recovers before its MOV
-// writes that register. Accept this only when the caller cannot observe it on
-// that recovery edge. PHI uses are observations on their incoming edges.
-inline bool resultObservedFrom(CallBrInst &source,BasicBlock *destination) {
-  SmallVector<BasicBlock *> pending{destination};SmallPtrSet<BasicBlock *,32> reachable;
-  while (!pending.empty()) {
-    auto *block=pending.pop_back_val();
-    if (block==source.getParent() || !reachable.insert(block).second) continue;
-    for (auto *next:successors(block)) pending.push_back(next);
-  }
-  for (Use &use:source.uses()) {
-    auto *instruction=dyn_cast<Instruction>(use.getUser());if (!instruction) return true;
-    if (isa<DbgInfoIntrinsic>(instruction)) continue;
-    auto *phi=dyn_cast<PHINode>(instruction);
-    if (phi && phi->getParent()==destination &&
-        phi->getIncomingBlock(use.getOperandNo())==source.getParent()) return true;
-    if (reachable.contains(phi?phi->getIncomingBlock(use.getOperandNo()):instruction->getParent())) return true;
-  }
-  return false;
-}
-
 inline bool liftFaultLoad(CallBase *source,InlineAsm *assembly) {
   auto *branch=dyn_cast<CallBrInst>(source);
   if ((!branch && !isa<CallInst>(source)) || !source->getType()->isIntegerTy() || !assembly->hasSideEffects() ||

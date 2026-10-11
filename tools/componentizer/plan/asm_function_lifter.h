@@ -1100,6 +1100,9 @@ public:
         }
         if (opcode=="RET64") {
           auto outputValue=[&](unsigned index,Type *type)->Value * {
+            auto unused=abi.unusedExitOutputs.find(item.offset);
+            if (unused!=abi.unusedExitOutputs.end() && unused->second.count(index))
+              return PoisonValue::get(type->isPointerTy()?builder.getInt64Ty():type);
             if (auto found=abi.conditionOutputs.find(index);found!=abi.conditionOutputs.end()) return condition(found->second);
             unsigned number=registerNumber(abi.outputs[index]);
             // Read only the result bits promised by the declared type. A

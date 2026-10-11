@@ -286,11 +286,18 @@ bad: ret i{bits} -42
             for control in (body.replace('i32 101','i32 0'),
                             body.replace('fault_mov'+str(bits),'load32'),
                             body.replace('.long 3\\0A','.long 20\\0A'),
-                            body.replace('bad: ret i'+str(bits)+' -42','bad: ret i'+str(bits)+' %v'),
-                            body.replace('1: mov'+suffix+' $1,$0','1: mov'+suffix+' $1,$0; mov'+suffix+' $1,$0')):
+                            body.replace('bad: ret i'+str(bits)+' -42','bad: ret i'+str(bits)+' %v')):
                 retained,_=self.lower(control)
                 self.assertIn('callbr',retained)
                 self.assertNotIn('!ebpfos.koperation.func !',retained)
+            # A second ordinary load bypasses the single-instruction fast
+            # path. The shared MC emitter still preserves the first load's
+            # fault edge without inventing a result on its unused successor.
+            sequence=body.replace('1: mov'+suffix+' $1,$0',
+                '1: mov'+suffix+' $1,$0; mov'+suffix+' $1,$0')
+            lifted,_=self.lower(sequence)
+            self.assertNotIn('callbr',lifted)
+            self.assertIn('!ebpfos.koperation.func !',lifted)
             direct=body.replace('ok: ret i'+str(bits)+' %v\nbad: ret i'+str(bits)+' -42',
                 'ok: ret i'+str(bits)+' %v\nbad: %edge=phi i'+str(bits)+' [ %v, %0 ]\nret i'+str(bits)+' %edge')
             retained,_=self.lower(direct)
@@ -2071,7 +2078,7 @@ ret i32 %result
             out=Path(temporary);(out/'lifted.ll').write_text(lifted)
             subprocess.run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',out/'lifted.ll','-o',out/'code.o'],check=True,capture_output=True)
         for text in ('je ${0:l}','retq; jmp ${0:l}',
-                     '1: jmp ${0:l}; .pushsection __ex_table,"aM",@progbits,12\n.long 1b-.,${0:l}-.,3\n.popsection'):
+                     '1: movq (%rax),%rax; jmp ${0:l}; .pushsection __ex_table,"aM",@progbits,12\n.long 1b-.,${0:l}-.,3\n.popsection'):
             escaped=text.replace('"','\\22').replace('\n','\\0A')
             retained,_=self.lower('define i32 @control() {\n'
                 f'callbr void asm sideeffect "{escaped}", "!i,~{{flags}}"() to label %no [label %yes]\n'
@@ -2249,6 +2256,59 @@ ret i64 %answer
             retained,_=self.lower(control+declarations)
             self.assertIn('call i64 @llvm.read_register',retained)
             self.assertIn('call void @llvm.write_register',retained)
+
+    def test_goto_results_are_projected_only_on_unobserved_successors(self):
+        for bits,suffix in ((8,'b'),(16,'w'),(32,'l'),(64,'q')):
+            body=f'''define i{bits} @choose(i{bits} %input) {{
+entry:
+%v=callbr i{bits} asm sideeffect "test{suffix} $$1,$1; jz ${{2:l}}; mov{suffix} $1,$0", "=r,r,!i,~{{flags}}"(i{bits} %input) to label %ok [label %skip]
+ok: ret i{bits} %v
+skip: ret i{bits} 42
+}}'''
+            lifted,_=self.lower(body)
+            self.assertNotIn('callbr',lifted)
+            for observed in (body.replace(f'skip: ret i{bits} 42',f'skip: ret i{bits} %v'),
+                    body.replace(f'skip: ret i{bits} 42',
+                        f'skip: %p=phi i{bits} [ %v, %entry ]\nret i{bits} %p'),
+                    body.replace(f'skip: ret i{bits} 42',
+                        f'skip: br label %shared\nshared: ret i{bits} %v'),
+                    body.replace(f'@choose(i{bits} %input)',f'@choose(i{bits} %input,ptr %dst)').replace(
+                        f'skip: ret i{bits} 42',
+                        f'skip: store i{bits} %v,ptr %dst\nret i{bits} 42')):
+                retained,_=self.lower(observed)
+                self.assertIn('callbr',retained)
+            # Omitting a returned value cannot omit a read inside the body.
+            internal=body.replace('test'+suffix+' $$1,$1',
+                'test'+suffix+' $0,$0').replace(f'ok: ret i{bits} %v',f'ok: ret i{bits} 0')
+            retained,_=self.lower(internal)
+            self.assertIn('callbr',retained)
+        pointer='''define ptr @choose(ptr %input) {
+entry:
+%v=callbr ptr asm sideeffect "testq $1,$1; jz ${2:l}; movq $1,$0", "=r,r,!i,~{flags}"(ptr %input) to label %ok [label %skip]
+ok: ret ptr %v
+skip: ret ptr null
+}'''
+        lifted,_=self.lower(pointer)
+        self.assertNotIn('callbr',lifted)
+        # Any observable member keeps the whole aggregate conservative.
+        aggregate='''define i64 @choose(i64 %input) {
+entry:
+%v=callbr {i64,i8} asm sideeffect "testq $2,$2; jz ${3:l}; movq $2,$0", "=r,={@ccz},r,!i,~{flags}"(i64 %input) to label %ok [label %skip]
+ok: %word=extractvalue {i64,i8} %v,0
+ret i64 %word
+skip: ret i64 42
+}'''
+        lifted,_=self.lower(aggregate)
+        self.assertNotIn('callbr',lifted)
+        observed=aggregate.replace('skip: ret i64 42',
+            'skip: %other=extractvalue {i64,i8} %v,0\nret i64 %other')
+        retained,_=self.lower(observed)
+        self.assertIn('callbr',retained)
+        for text in ('movq $1,%rsp; jmp ${2:l}','std; jmp ${2:l}'):
+            effect=pointer.replace('testq $1,$1; jz ${2:l}; movq $1,$0',text).replace(
+                'ok: ret ptr %v','ok: ret ptr null')
+            retained,_=self.lower(effect)
+            self.assertIn('callbr',retained)
 
     def lower(self,body,features=None,legacy_table="",passes="p-x86-lower,default<O2>,verify"):
         with tempfile.TemporaryDirectory() as temporary:

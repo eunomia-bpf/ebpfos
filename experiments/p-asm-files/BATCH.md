@@ -1,5 +1,11 @@
 # Assembly batch
 
+[Asm-goto successor results](goto-results-20261011.md): the general MC path
+omits results proved unused on a successor; 1,024 separate native/eBPF KVM
+pairs match and the representative passes canonical stock admission.
+The core nofault-copy recovery stores keep their unbound-register barrier.
+All 120 extents remain 35 lifted / 47 aliases / 38 unavailable; WK gain pending.
+
 Current all-120 [handoff and key CSV](batch-handoff-20261011.md): 35 lifted
 bodies / 47 aliases / 38 unavailable, plus five caller variants; no changed
 body statuses or new admission claim. Remaining core assembly requires

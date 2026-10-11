@@ -1,0 +1,4 @@
+run,function,id,compiled,detail
+WK081925Z,_prb_read_valid,5308,True,
+WK081925Z,copy_from_kernel_nofault,11062,False,error: unlowered x86 assembly: function reads incoming state not bound by its caller ABI: unbound.register.8 in copy_from_kernel_nofault
+WK081925Z,sized_strscpy,20781,True,

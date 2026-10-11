@@ -64,6 +64,9 @@ struct FunctionRegisterABI {
   // Entry facts for variants rebound only to their proved direct C calls.
   std::map<unsigned, ConstantRange> inputRanges;
   std::map<unsigned,unsigned> conditionOutputs; // LLVM flag-output constraint -> x86 condition code
+  // Synthetic inline exits only: results proved unobserved by the source CFG.
+  // Whole-function ABIs retain every output on every return.
+  std::map<uint64_t,std::set<unsigned>> unusedExitOutputs;
   bool directionFlagClear=false; // System V C ABI; raw register callers must bind it.
 };
 

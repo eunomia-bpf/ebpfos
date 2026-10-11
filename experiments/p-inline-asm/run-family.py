@@ -32,6 +32,7 @@ parser.add_argument('--local-bit-carry',action='store_true',help='local-bits fam
 parser.add_argument('--inline-call-alternatives',action='store_true',help='caller-registers: configured inline arithmetic replaces the original calls and keeps native-proved upper bits')
 parser.add_argument('--native-integer-definitions',action='store_true',help='caller-registers: prove upper halves after unconditional 32-bit integer writes')
 parser.add_argument('--register-widths',action='store_true',help='arithmetic: constraint widths, decoded 32-bit definitions and subsequent full-register reads')
+parser.add_argument('--unused-goto-results',action='store_true',help='branches: outputs defined only on successors that observe them')
 parser.add_argument('--nonvolatile-cmov',action='store_true',help='conditional-moves: test non-sideeffect assembly and its unconditional memory source')
 parser.add_argument('--baseline-plugin',type=Path,help='nonvolatile-cmov: compare admission of the false-predicate scalar source control')
 parser.add_argument('--retired-source-objects',action='store_true',help='configured-cfg: recover missing census objects from exact linked image extents')
@@ -168,6 +169,9 @@ try:
         if args.family!='memory-logical' or not args.kop_bindings_plugin:raise ValueError('--locked-xor requires memory-logical and instruction bindings')
         source=HERE/'locked_xor_driver.c'
     defines=['-DPOPULATION_DRIVER'] if args.family=='population' else ['-DLOCAL_ARITHMETIC_DRIVER'] if args.family=='local-arithmetic' else ['-DLOCAL_EXCHANGE_DRIVER'] if args.family=='local-exchanges' else []
+    if args.unused_goto_results:
+        if args.family!='branches':raise ValueError('--unused-goto-results requires branches')
+        defines.append('-DUNUSED_GOTO_RESULTS')
     if args.nonvolatile_cmov:
         if args.family!='conditional-moves':raise ValueError('--nonvolatile-cmov requires conditional-moves')
         defines.append('-DCMOV_NONVOLATILE_DRIVER')
@@ -445,6 +449,12 @@ try:
         summary['instructions']=['MOV64rr','MOV32rr','ADD32rr','SHR32ri','NOT64r']
         summary['observables']='full 64-bit outputs after MOV32/ADD32/masked-zero SHR32, with nonzero incoming high halves; narrow input widened only after its decoded MOV32; native/BPF run separately'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    if args.unused_goto_results:
+        summary=json.loads((out/'summary.json').read_text())
+        summary['unused_goto_results']=True
+        summary['instructions']=['TEST32rr','TEST64rr','TEST32ri','TEST64ri32',
+            'BT32rr','BT64rr','MOV32rr','MOV64rr','SETCCr','JCC_1','JCC_4','MOVSB']
+        (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='selector-read':
         summary=json.loads((out/'summary.json').read_text())
         summary['native_oracle']='source family compiled into native Linux, enabled only by p_selector_native in its separate KVM guest'
@@ -545,7 +555,8 @@ try:
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='branches':
         summary=json.loads((out/'summary.json').read_text())
-        summary['observables']='void and valued asm-goto successors, tied fixed-RAX 32/64-bit register results, explicit SETC byte results written before each branch, compiler memory clobbers, clear direction flag and subsequent string-transfer bytes/pointers'
+        summary['observables']=('32/64-bit asm-goto results written only on the default successor, explicit SETC, constant skipped-successor observations, compiler memory clobbers and subsequent REP transfer bytes/pointers; no exception is provoked' if args.unused_goto_results else
+            'void and valued asm-goto successors, tied fixed-RAX 32/64-bit register results, explicit SETC byte results written before each branch, compiler memory clobbers, clear direction flag and subsequent string-transfer bytes/pointers')
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='fences':
         summary=json.loads((out/'summary.json').read_text())
