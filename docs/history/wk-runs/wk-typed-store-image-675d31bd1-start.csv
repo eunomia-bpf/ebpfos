@@ -1,0 +1,16 @@
+scope,metric,value,unit,raw_source
+live host build startup,scope,"""observed live detached host image build; no build completion, image switch or KVM verdict""",value,startup-observation.json.gz
+live host build startup,observed_unix,1791686281.366118,value,startup-observation.json.gz
+live host build startup,builder_pid,2717239,value,startup-observation.json.gz
+live host build startup,builder_ppid,1,value,startup-observation.json.gz
+live host build startup,watcher_pid,2549854,value,startup-observation.json.gz
+live host build startup,watcher_alive,true,value,startup-observation.json.gz
+live host build startup,state,"""building""",value,startup-observation.json.gz
+live host build startup,configuration_delta,{},value,startup-observation.json.gz
+live host build startup,queued,false,value,startup-observation.json.gz
+live host build startup,kernel_pin,"""675d31bd142f281315f74a6dde133548b4b98e2c""",value,startup-observation.json.gz
+live host build startup,jobs,4,value,startup-observation.json.gz
+live host build startup,refresh,true,value,startup-observation.json.gz
+live host build startup,canonical_assets_copied,false,value,startup-observation.json.gz
+live host build startup,pending_single_plugin_before_refresh,true,value,startup-observation.json.gz
+live host build startup,kernel_upstream_ancestor,true,value,startup-observation.json.gz
