@@ -1,0 +1,5 @@
+run,mode,policy,trials,outer_calls,helper_calls,second_attach_ebusy,mixed_calls,rollback_restores_bindings,rollback_retains_new_a,rollback_retains_new_b,successful_new_calls,final_new_a,final_new_b,errors
+proto-two-helper-publication-20261011-01,native,call_during_partial,16,80,160,,16,16,16,0,16,32,16,0
+proto-two-helper-publication-20261011-01,native,hold_entries,16,64,128,,0,16,0,0,16,16,16,0
+proto-two-helper-publication-20261011-01,compiled,call_during_partial,16,80,160,16,16,16,16,0,16,32,16,0
+proto-two-helper-publication-20261011-01,compiled,hold_entries,16,64,128,16,0,16,0,0,16,16,16,0

@@ -1,0 +1,3 @@
+run,mode,insmod_rc,controller_rc,outer_calls,helper_calls,errors,base_recursion_misses
+proto-two-helper-publication-20261011-01,native,0,0,144,288,0,
+proto-two-helper-publication-20261011-01,compiled,0,0,144,288,0,0
