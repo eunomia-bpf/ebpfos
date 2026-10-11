@@ -47,6 +47,21 @@ actual registration and lifetime contracts under
 measures no actively rearming cycle, runtime speedup or verifier gain.
 [Protocol comparison and source contracts](../../experiments/proto/rcu-work-timer-shutdown/analysis.md).
 
+The [actual timer-requeue control](../../experiments/proto/timer-queued-work-drain/analysis.md),
+published on 2026-10-10 in [6dbaf7bc](https://github.com/eunomia-bpf/ebpfos/commit/6dbaf7bc7867770f0514a705b6eef8e30ccfcfb0),
+makes another trade-off explicit. Inference: cancellation removes a pending
+successor and may finish a finite drain sooner, but drops that successor's
+source effects; flushing preserves them and executes more work. Both wait
+for the already running invocation here, and their true return values
+describe different source conditions. No latency ranking follows from the
+deliberate holds, tick expiry, instrumentation and clock instability. The
+runtime must use the source-required completion/cancellation or a faithful
+handover of queued effects, rather than select a drain solely because it
+leaves an object idle. Discovering those effects and closing their producers
+costs compiler/runtime work under [Design Safety](../design.md#safety).
+The measured finite two-invocation setup retires no code and proves no
+unbounded producer termination; approved store checks do not discharge it.
+
 ## Decision and rule location
 
 [Design Safety effect ledger and quiescence](../design.md) owns retirement; [switching obligations](../idioms/component-switching.md) states contexts and liveness requirements.
@@ -75,6 +90,11 @@ freed while it is inspected.
 [analysis and key CSV](../../experiments/proto/rcu-work-timer-shutdown/analysis.md).
 
 ## Related lessons
+
+[Thread join and later kernel exit](px1-user-thread-join-kernel-exit.md)
+keeps the returned drain function separate from code used during task exit;
+[exact serial recovery](interleaved-serial-records.md) preserves the notices
+that split source keys in this run.
 
 [switching rollback state](switching-rollback-state.md), [static call bindings](static-call-bindings.md), [execution context](execution-context.md).
 
