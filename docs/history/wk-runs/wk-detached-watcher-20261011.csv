@@ -29,3 +29,10 @@ subsequent process readback,successor_pgid,2549853,observation,results/wk-cache/
 subsequent process readback,successor_stdin,/dev/null,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
 subsequent process readback,sequential_request_pending,True,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
 subsequent process readback,old_attempt_abandoned,True,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
+later detached baseline readback,canonical_inputs_equal_to_last_audited,True,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
+later detached baseline readback,observed_unix,1791684720.4709167,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
+later detached baseline readback,replacement_differs_from_live_baseline,True,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
+later detached baseline readback,request_pending,True,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
+later detached baseline readback,stage_order_confirmed,True,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
+later detached baseline readback,successor_alive,True,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
+later detached baseline readback,successor_ppid,1,observation,results/wk-cache/detached-watcher-readback-20261011.json.gz
