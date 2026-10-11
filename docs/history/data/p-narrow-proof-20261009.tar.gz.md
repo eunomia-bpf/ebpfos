@@ -1,34 +1,21 @@
-# p-narrow-proof-20261009.tar.gz
+# NARROW PROOF archived control
 
-Recorded 2026-10-10 from `results/p-narrow-proof-20261009.tar.gz`. Run date 2026-10-09 (name); lane P; stored allocation 6,021,120 bytes.
+Raw: `results/p-narrow-proof-20261009.tar.gz`. [Original 1](p-narrow-proof-20261009.tar.gz.001.csv), [Original 2](p-narrow-proof-20261009.tar.gz.002.csv) retain selected commands, summary fields, original diagnostics and verdicts. [Prior technical narrative](p-narrow-proof-20261009.tar.gz.analysis-history.csv) preserves the former report verbatim, including its historical observations and scope.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p narrow proof 20261009. The commands, tables and diagnostics below define the recoverable scope.
+| Rule / record | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| Archived narrow proof archived control | None newly measured by this maintenance | Saved control/diagnostic observations in the original CSV; no rerun |
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+## Current result and open problems
 
-Observed results (source statements, including failed attempts):
+The saved narrow-bit family summary reports paired native/BPF cases with zero differences and an atomic witness. Late-memory and following-alignment coverage are explicitly false; the instruction list and failure/refusal controls remain in CSV. No general aliasing or Linux admission proof follows.
 
-- `p-narrow-proof-20261009/assembly-report.json`: failure_clusters.call requires a linked scalar C register ABI=1
-- `p-narrow-proof-20261009/assembly-report.json`: failure_clusters.exception recovery required at offset 34: type/data 1, fixup section .text offset 150=1
-- `p-narrow-proof-20261009/affected.json`: [0].admitted=false
-- `p-narrow-proof-20261009/affected.json`: [1].admitted=false
-- `p-narrow-proof-20261009/affected.json`: [2].admitted=false
-- `p-narrow-proof-20261009.tar.gz:artifact-counts`: regular_files=3055
-- `p-narrow-proof-20261009.tar.gz:artifact-counts`: member_bytes=7640089
-- `p-narrow-proof-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=2
+The original report and CSV refer to the archived inputs and compiler/image identities actually recorded there. Missing identities and invocations remain unknown; no current source state is substituted. Source inventories, object headers, host compilation and verifier processing lines do not by themselves establish executed native/BPF equivalence. Repeated diagnostics do not count as independent experiments. The original bounded control does not establish arbitrary interleavings, whole-kernel admission, all-eBPF boot or BusyBox.
 
-The extract contains 9,979 observation/field/table rows from 17 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+ Current per-function admission belongs to WK, separately from these archived observations.
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+This maintenance changes documentation/storage only. It ran no compiler, verifier, KVM, whole-image round or fixture and copied no canonical IR/BTF/image.
 
-Inspection listed 3,055 regular files and read 75 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+## Retention
 
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Reader inspection version: 9.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [p-narrow-proof-20261009.tar.gz.001.csv](p-narrow-proof-20261009.tar.gz.001.csv), [p-narrow-proof-20261009.tar.gz.002.csv](p-narrow-proof-20261009.tar.gz.002.csv).
+No documented extraction hold or current executable consumer was found. Raw remains until this analysis and every linked CSV are pushed/indexed; retirement checks actual age and open readers.

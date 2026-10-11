@@ -1,34 +1,21 @@
-# p-shared-recovery-20261009.tar.gz
+# SHARED RECOVERY archived control
 
-Recorded 2026-10-10 from `results/p-shared-recovery-20261009.tar.gz`. Run date 2026-10-09 (name); lane P; stored allocation 323,584 bytes.
+Raw: `results/p-shared-recovery-20261009.tar.gz`. [Original 1](p-shared-recovery-20261009.tar.gz.001.csv) retain selected commands, summary fields, original diagnostics and verdicts. [Prior technical narrative](p-shared-recovery-20261009.tar.gz.analysis-history.csv) preserves the former report verbatim, including its historical observations and scope.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p shared recovery 20261009. The commands, tables and diagnostics below define the recoverable scope.
+| Rule / record | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| Archived shared recovery archived control | None newly measured by this maintenance | Saved control/diagnostic observations in the original CSV; no rerun |
 
-Recorded command/input/tool observations:
+## Current result and open problems
 
-- `p-shared-recovery-20261009/identities.txt`: Ubuntu clang version 18.1.3 (1ubuntu1)
+Original assembly/compiler observations retain shared-fixup recovery diagnostics and remaining barriers. The separately recorded family guest control does not close every original Linux function or prove arbitrary fault-path behavior; no new admission is measured here.
 
-Observed results (source statements, including failed attempts):
+The original report and CSV refer to the archived inputs and compiler/image identities actually recorded there. Missing identities and invocations remain unknown; no current source state is substituted. Source inventories, object headers, host compilation and verifier processing lines do not by themselves establish executed native/BPF equivalence. Repeated diagnostics do not count as independent experiments. The original bounded control does not establish arbitrary interleavings, whole-kernel admission, all-eBPF boot or BusyBox.
 
-- `p-shared-recovery-20261009/assembly-report.json`: failure_clusters.call requires a linked scalar C register ABI=1
-- `p-shared-recovery-20261009/assembly-report.json`: failure_clusters.exception recovery required at offset 111: type/data 1, fixup section .text offset 118=1
-- `p-shared-recovery-20261009/assembly-report.json`: failure_clusters.exception recovery required at offset 20: type/data 3, fixup section .text offset 192=2
-- `p-shared-recovery-20261009/previous-shared-report.json`: functions[3].status=unavailable
-- `p-shared-recovery-20261009.tar.gz:artifact-counts`: regular_files=63
-- `p-shared-recovery-20261009.tar.gz:artifact-counts`: member_bytes=1312709
+ Current per-function admission belongs to WK, separately from these archived observations.
 
-The extract contains 5,472 observation/field/table rows from 5 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+This maintenance changes documentation/storage only. It ran no compiler, verifier, KVM, whole-image round or fixture and copied no canonical IR/BTF/image.
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+## Retention
 
-Inspection listed 63 regular files and read 18 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Reader inspection version: 9.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [p-shared-recovery-20261009.tar.gz.001.csv](p-shared-recovery-20261009.tar.gz.001.csv).
+No documented extraction hold or current executable consumer was found. Raw remains until this analysis and every linked CSV are pushed/indexed; retirement checks actual age and open readers.
