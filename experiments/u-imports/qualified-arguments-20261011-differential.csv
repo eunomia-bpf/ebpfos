@@ -1,0 +1,2 @@
+arm,function,sequential_pairs,concurrent_rounds,concurrent_calls_per_arm,differences,raw
+differential,__acpi_release_global_lock,4096,32,8192,0,results/u-qualified-arguments-20261011

@@ -52,6 +52,18 @@ On 2026-10-10 [84d7786f](https://github.com/eunomia-bpf/ebpfos/commit/84d7786fcd
 
 ## Root cause
 
+The [October 11 qualified-global control and CSVs](../../experiments/u-imports/qualified-arguments-20261011.md)
+find the same qualifier loss at the independent global boundary: correct
+program TYPE_TAGs on struct, int and void formals still admit 24 ordinary-pointer
+calls in both canonical-config Clang and GCC diagnostic guests. None executes.
+Walking qualified fields safely did not repair formal decoding or entry-state
+initialization. L1 `9613b4be0` retains address-space restrictions in both and
+checks every pointer call; an RCU formal rejects until independent lifetime is
+modeled. The same-config GCC pair has nine admits/25 rejects, including a
+matching actual per-CPU pass and rejected direct read. The ordinary canonical
+atomic differential matches separately; qualified/invalid execution and
+whole-image gain remain unclaimed. No annotation or read promotion is added.
+
 The [October 11 `is_x86_event` regression diagnosis/CSV](../../experiments/v-verifier/X86-EVENT-REGRESSION-20261011.md)
 reads WK's saved `0326` KVM checkpoint. An unchanged source unit moves from
 scalar-address reader calls to an untrusted typed argument and `pmu` reload;
