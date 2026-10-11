@@ -1,0 +1,5 @@
+phase,table,source_line,status,retained_cells
+first,sites,141,incomplete partial row,"[""rb_erase"", ""459"", ""rb_node"", ""rb_left""]"
+first,claims,325,incomplete partial row,"[""rb_allocate_cpu_buffer"", ""319"", ""%10"", ""cpu_buffer"", ""rb_allocate_cpu_buffer"", ""*struct:ring_buffer_per_cpu""]"
+second,sites,105,incomplete partial row,"[""pcpu_get_vm_areas"", ""1356"", ""list_head"", ""next"", ""ir_layout_only"", ""recovered_candidate"", ""list_head"", ""next"", ""*struct:list_head"", ""list_head.next"", ""entry@list_del_init;list@INIT_LIST_HEAD;va@__merge_or_add_vmap_area;va@__unlink_va|expressions=0;other_frames=1;not_dominating=1;no_field=0""]"
+second,claims,177,incomplete partial row,"[""pcpu_get_vm_areas"", ""832"", ""%256"", ""va"", ""unlink_va_augment"", ""*struct:vmap_area""]"
