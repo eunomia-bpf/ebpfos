@@ -297,3 +297,13 @@ are removed in a parsing copy; the 24-record CSV retains their full bytes
 as JSON and all 203 original fields per case. Raw
 `results/px1-timer-queued-work-drain-20261010a/` stays unchanged. No broad
 filter or guest rerun was used for extraction.
+
+The [consumed-prefix control](../../experiments/proto/work-prefix-cancel/analysis.md)
+retains four inserted CRLF messages in
+`results/px1-work-prefix-cancel-20261011b/`. The first host extractor rejected
+239 of 240 fields in case 0 because a mouse-registration notice split
+`observe_begin_ns` inside its number. Three known clock notices also split
+case 1's work-call/return fields. The corrected parsing copy removes only
+these exact fragments at checked case/neighbor positions. Its 35-record CSV
+retains all fragments, the summarized failed extraction and all 240 source
+fields per case. No guest rerun, broad filter or invented timing was used.

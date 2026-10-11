@@ -140,3 +140,14 @@ retirement boundary for every component in later kernel exit. Raw
 [24-record CSV](../../experiments/proto/timer-queued-work-drain/measurements.csv)
 preserve all observations alongside successful timer/work shutdown. Code
 is native and resident; no retired callback or general exit proof is claimed.
+
+The [2026-10-11 consumed-prefix control](../../experiments/proto/work-prefix-cancel/analysis.md)
+adds 24 referenced native drain-thread observations. Immediately after
+`kthread_stop`, separate state/CPU samples are `(0,1)` in fourteen cases,
+`(128,0)` in eight and `(128,1)` in two. After a 3/20 ms window, all are
+`(128,0)`. Its 35-record CSV retains each sample and the distinct passing
+pipe-history/work-join result. Raw
+`results/px1-work-prefix-cancel-20261011b/` remains compressed. As in the
+preceding kthread control, the source join settles the thread function, not
+every later exit frame; these samples are not atomic snapshots or proof
+that a returned component body still runs. No code was retired.

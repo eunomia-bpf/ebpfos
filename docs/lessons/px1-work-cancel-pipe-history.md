@@ -83,3 +83,26 @@ final result does not establish that the request executed only once.
 [partial-effect entry replay](px1-entry-restart-partial-effects.md),
 [running body and pending successor](px1-running-work-pending-successor.md),
 [serial row interleaving](interleaved-serial-records.md).
+
+## Running prefix and timer-created successor, 2026-10-11
+
+The [consumed-prefix control](../../experiments/proto/work-prefix-cancel/README.md)
+adds 24 native KVM cases with a still-running invocation. A real pipe holds
+A/B/C/D chunks of 1/7/64 bytes. Work reads A, sleeps, and a timer queues
+its successor. Cancelling that successor removes twelve pending invocations
+but waits for the entered body to read B. The client still reads exact C/D
+through EOF. Flush executes twelve successors and consumes C/D instead.
+Both drain APIs return true; neither restores the consumed A. All 2,304 input
+bytes are accounted for by 1,728 native-consumed and 576 residual bytes.
+
+The [analysis](../../experiments/proto/work-prefix-cancel/analysis.md) and
+[35-record CSV](../../experiments/proto/work-prefix-cancel/measurements.csv)
+cover `results/px1-work-prefix-cancel-20261010a/` (interrupted host attempt)
+and `results/px1-work-prefix-cancel-20261011b/` (successful KVM and parsing
+repair). Native drain intervals 3.285–20.749 ms include deliberate holds.
+The first call's completed prefix and remaining source operation survive
+cancellation independently of its pending successor. Preserving this history
+costs retained progress; flushing also preserves the successor's effects,
+while cancellation skips them only under the source shutdown contract.
+This recurs within design P4/P5, without a general rollback/replay policy,
+compiled execution, code retirement or verifier admission.
