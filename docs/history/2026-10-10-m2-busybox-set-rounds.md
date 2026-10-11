@@ -12722,3 +12722,38 @@ Main normalized barriers: dependency not compiled 9490; typed CPU/context storag
 [CORE](../../experiments/m2-busybox-set/CORE.md) joins WK's saved original/auxiliary per-function rows to its frozen `132432` membership; no reranking. Current row closure flags are WK's full-graph result; missing/open bodies add no admission. [Frozen CORE verdict CSV](../../experiments/m2-busybox-set/CORE-162136-verdicts.csv). Raw: `results/wk-20261010T162136Z/`. [Previous reports/history](2026-10-10-m2-busybox-set-rounds.md#core-and-status-before-completed-wk-162136-join).
 
 [IDIOMS](../../experiments/m2-busybox-set/IDIOMS.md) and [switching obligations](../idioms/component-switching.md) remain frozen; P10/VIEWS/model extensions deferred. M2 read saved records only, with no compiler, verifier or guest run.
+
+## M2 publication and DO handoff — 2026-10-11 00:41 UTC
+
+The [implementation plan](../implementation.md#lanes) merges M2 into DA and
+moves documentation/data work to DO on local contributor. This closes M2's pending
+publications; future newly aged runs and retained extraction holds belong to DO.
+
+| Rule / maintenance | Functions newly admitted | Differential test / evidence |
+| --- | --- | --- |
+| Frozen CORE/STATUS join to completed L1 WK `222602` | M2 0; combined WK +11 admissions / +9 closures, all outside CORE | [STATUS and adjacent CSVs](../../experiments/m2-busybox-set/STATUS.md), [CORE verdicts](../../experiments/m2-busybox-set/CORE-222602-verdicts.csv); saved-row agreement only, no M2 execution |
+| Publish compact P reports, then retire their aged raw | 0 | Stream, fault observation, constant calls, frame ranges, logical memory, MOVZX, prefetch and shared fixups: reports preserve original prose in linked history CSVs; [data index](data/INDEX.md) records publication and actual retirement |
+| Reconcile raw retired by another lane | 0 | MSR/alignment and SC source/dependency records: every report/CSV blob was published before the recorded retirement; companion links added without changing the other lane's deletion status or freed allocation |
+| Complete WK timing readback | 0 | [WK analysis/CSV](wk-runs/wk-l1-delta-20261011T003008Z.md) supplies the completed controller clock; no single-rule attribution |
+
+M2 actually retired the first two P batches. It did not delete the later MSR,
+alignment or SC batches; their closing analyses say so. All closing reports and
+CSV companions are pushed, indexed and checked against absent raw. Original
+technical content remains in the linked extracts.
+
+At 00:39 UTC, the saved inventory check found no uncovered aged or unrecorded
+Oct 7+ run and no eligible unheld raw. Documented extraction and executable
+consumer holds remain; active WK inputs are untouched. DO should check actual
+age again: packed-table and documentation-cleanup archives age next, followed
+by caller-configured P and the M2 core/WK join archive. Retire published eligible
+raw before improving held extracts. SC returned-write and array-member raw was
+also retired by another lane; its original analyses remain published, and M2
+made no new condensation or extraction for that batch.
+
+Switching and CORE membership remain frozen. The current CORE admits 73 and
+closes 59. No M2 compiler, verifier, KVM, whole-image round, fixture, new results
+directory or canonical copy; all-eBPF boot/BusyBox remains untested.
+
+### Superseded timing statement, preserved before completed-clock update
+
+The saved 5729.7-second cache clock excludes report/audit/publication; no complete single-rule timing is recorded, and the few-minute target remains unmet. [CORE](../../experiments/m2-busybox-set/CORE.md) joins the frozen `132432` membership to current per-function rows and full-graph closure flags without reranking. [Frozen CORE verdicts](../../experiments/m2-busybox-set/CORE-222602-verdicts.csv). Raw: `results/wk-20261010T222602Z/`.
