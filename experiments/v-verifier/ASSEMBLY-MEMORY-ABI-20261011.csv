@@ -1,0 +1,61 @@
+scope,name,metric,value,detail
+scoped,update_iter,baseline_stage,codegen,1
+scoped,update_iter,candidate_stage,codegen,0
+scoped,update_iter,candidate_object_bytes,21272,6eeeba8c96abed9accee662c10b47bf1791b461cfd660dbc0da1c2e859923d83
+scoped,bpf_perf_link_fill_link_info,baseline_stage,codegen,1
+scoped,bpf_perf_link_fill_link_info,candidate_stage,assembly-requirements,1
+host,memory_inputs,controls,20,all pass; unknown assembly rejected by normal MC requirement
+host,normal,inlined,1,original interface retained
+host,weak,inlined,0,original interface retained
+host,preemptable,inlined,0,original interface retained
+host,escaped,inlined,1,original interface retained
+host,optnone,inlined,0,original interface retained
+host,binding,inlined,0,original interface retained
+host,mixed-binding,inlined,1,original interface retained
+host,musttail,inlined,0,original interface retained
+host,large,inlined,1,original interface retained
+host,large-shared,inlined,0,original interface retained
+host,large-addressed,inlined,0,original interface retained
+host,many-blocks,inlined,1,original interface retained
+host,assembly,inlined,1,original interface retained
+host,assembly-memory,inlined,1,original interface retained
+host,assembly-unknown,inlined,1,original interface retained
+host,four-capabilities,inlined,0,original interface retained
+host,no-norecurse,inlined,1,original interface retained
+host,open-leaf,inlined,1,original interface retained
+host,self-recursive,inlined,0,original interface retained
+host,mutual-recursive,inlined,0,original interface retained
+retention,update_iter,baseline_asm_calls,0,
+retention,update_iter,baseline_helper_calls,1,
+retention,ftrace_mod_get_kallsym,baseline_asm_calls,4,
+retention,ftrace_mod_get_kallsym,baseline_helper_calls,0,
+retention,update_iter,candidate_asm_calls,4,
+retention,update_iter,candidate_helper_calls,0,
+retention,ftrace_mod_get_kallsym,candidate_asm_calls,4,
+retention,ftrace_mod_get_kallsym,candidate_helper_calls,0,
+KVM,memory_step,paired_cases,8192,six outputs per case
+KVM,memory_step,differences,0,
+KVM,memory_step,distinct_returns,8000,
+KVM,memory_step,globals_safe,3,
+KVM,memory_step,processed_instructions,158,limit 1000000 unchanged
+identity,differential,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,
+identity,differential,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,
+identity,differential,vcpus,4,
+identity,tools/units,sha256,7e9be669c42e6fac0b73d59b32deb6608cd905990ab3f21843890216d22b3f0e,
+identity,tools/baseline-units,sha256,8e6197d0174b876d6494927c3e26ab49398757390134108f46c4012b43a6cc05,
+identity,control-selected.bc,sha256,adbc03ea44b0173f5e9b1a5e9c0c2ed32974f586c0b5c166097b488af428452e,
+identity,kallsyms.bc,sha256,2eb98ed412157640fe1bf2fba68b7b202b939882844e02e8fec6ee93e729761b,
+identity,perf.bc,sha256,77a4e5f496915cc4255500efb082d407d57bf465b9babae0b0f67c41b2a01590,
+WK,052645Z,admitted,2948,no rule credit; sole full run
+WK,052645Z,unknown_size_notes,121,unresolved
+WK,init_scattered_cpuid_features,own_body_admitted,1,compiled
+WK,update_iter,own_body_admitted,0,codegen
+WK,bpf_perf_link_fill_link_info,own_body_admitted,0,codegen
+WK,regsafe,own_body_admitted,1,compiled
+WK,regs_exact,own_body_admitted,1,compiled
+WK,inat_get_avx_attribute,own_body_admitted,1,compiled
+WK,assembly_memory_ABI,new_admissions,pending,not present in running frozen compiler
+diagnostic,missing_BTF_environment,KVM_executed,0,binding pass failed before guests; retry supplies BTF
+diagnostic,unknown_assembly,check_returncode,1,MC reports assembly failure at caller rather than echoing unsupported_opcode
+raw,results/v-memory-asm-abi-20261011.tar.gz,bytes,38383924,compressed; expanded raw retained until publication
+raw,results/v-memory-asm-abi-20261011.tar.gz,sha256,afacd419c5675095dcda546021ed6c4edf0bcef894bd17b9780c5461755ecf78,matching snapshots and executed artifacts retained

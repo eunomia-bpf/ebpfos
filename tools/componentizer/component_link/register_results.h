@@ -38,14 +38,16 @@ inline bool inlineRegisterBodies(llvm::Module &module, bool memoryInputs) {
       ++pointers;
     }
     if (pointers<5)return false;
+    // Ordinary LLVM inlining retains inline assembly and its operands,
+    // effects and debug scopes. The normal MC lowering and incoming-state
+    // checks must still resolve it before BPF emission; assembly spelling
+    // alone is not an argument-ABI restriction.
     for (Instruction &instruction:instructions(function)) {
       if (isa<DbgInfoIntrinsic>(instruction))continue;
       // A body with one use has no repeated call-site expansion. Keep the
       // size cutoff for shared helpers; the full single-call body is still
       // checked against the ordinary verifier instruction and stack limits.
       if (++operations>128 && !function.hasOneUse())return false;
-      auto *call=dyn_cast<CallBase>(&instruction);
-      if (call && call->isInlineAsm())return false;
     }
     return true;
   };

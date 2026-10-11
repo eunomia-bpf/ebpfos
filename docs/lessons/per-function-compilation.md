@@ -38,6 +38,17 @@ The [October 11 single-call ABI repair/CSVs](../../experiments/v-verifier/SINGLE
 
 ## Root cause
 
+The [October 11 assembly-bearing memory ABI repair/CSVs](../../experiments/v-verifier/ASSEMBLY-MEMORY-ABI-20261011.md)
+shows that LLVM inlining preserves inline assembly rather than resolving or
+discarding it. Kallsyms' `update_iter` fails at a wide helper call while the
+helper is excluded merely for containing assembly. Allowing ordinary inlining
+retains all four assembly calls and passes the existing MC and incoming-state
+checks. The perf caller instead exposes a still-unresolved linked C register
+ABI and remains uncompiled. Twenty host controls and 8,192 matching separate
+native/eBPF KVM pairs support the compiler rule; WK admission remains pending.
+Raw: `results/v-memory-asm-abi-20261011.tar.gz`. A retained instruction is still
+an obligation of the normal lowering, not permission to emit unbound state.
+
 Inference: duplicated closure extraction coupled local failure diagnosis to shared dependencies and inflated work. Replacing callees with native services exposed bodies but did not close the product graph.
 
 The [early paired report](https://github.com/eunomia-bpf/ebpfos/blob/7e13a4cc/experiments/f-per-function/README.md) identifies unresolved imports as the main pre-verifier stops. Inference: an earlier pipeline failure censored the objects needed to test the proposed size explanation. Comparing emitted lengths without reached verifier outcomes could assign a cause the experiment never exercised.

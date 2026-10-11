@@ -8,6 +8,7 @@ def main():
     p=argparse.ArgumentParser(__doc__)
     p.add_argument('--units',type=Path,required=True)
     p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--assembly-plugin',type=Path)
     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[];verdicts={}
     def run(label,argv):
         argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,text=True)
@@ -18,7 +19,7 @@ def main():
     signature='ptr %a,ptr %b,ptr %c,ptr %d,ptr %e,i64 %seed,i64 %flags'
     actual='ptr @a,ptr @b,ptr @c,ptr @d,ptr @e,i64 %seed,i64 7'
     for name in ('normal','weak','preemptable','escaped','optnone','binding','mixed-binding',
-                 'musttail','large','large-shared','large-addressed','many-blocks','assembly','four-capabilities','no-norecurse','open-leaf',
+                 'musttail','large','large-shared','large-addressed','many-blocks','assembly','assembly-memory','assembly-unknown','four-capabilities','no-norecurse','open-leaf',
                  'self-recursive','mutual-recursive'):
         linkage='weak dso_local' if name=='weak' else '' if name=='preemptable' else 'dso_local'
         attrs='noinline' + ('' if name in ('no-norecurse','self-recursive','mutual-recursive') else ' norecurse') + (' optnone' if name=='optnone' else '')
@@ -29,6 +30,8 @@ def main():
         body+='%sum0=add i64 %v,%readb\n%sum1=add i64 %sum0,%readc\n%sum2=add i64 %sum1,%readd\n%sum3=add i64 %sum2,%reade\n%next=add i64 %sum3,%seed\nstore volatile i64 %next,ptr %a\n'
         if name.startswith('large'):body+=''.join(f'%extra{i}=load volatile i64,ptr %a\nstore volatile i64 %extra{i},ptr %b\n' for i in range(140))
         if name=='assembly':body+='call void asm sideeffect "nop", ""()\n'
+        if name=='assembly-memory':body+='call void asm sideeffect "", "~{memory}"()\n'
+        if name=='assembly-unknown':body+='call void asm sideeffect "unsupported_opcode", ""()\n'
         if name=='open-leaf':body+='%leaf=call i64 @open_leaf(i64 %seed)\n'
         if name in ('self-recursive','mutual-recursive'):
             target='apply' if name=='self-recursive' else 'other'
@@ -56,7 +59,8 @@ def main():
         prepared=a.out/(name+'-prepared');run(name+'-prepare',[a.units.resolve(),'--prepare','--input',source,'--out',prepared])
         text=run(name+'-ir',['llvm-dis-18',prepared/'linked.bc','-o','-'])
         entry=re.search(r'(?ms)^define[^\n]*@entry\([^\n]*\n(.*?)^}',text)[1]
-        wanted=name in ('normal','open-leaf','no-norecurse','escaped','mixed-binding','many-blocks','large')
+        wanted=name in ('normal','open-leaf','no-norecurse','escaped','mixed-binding','many-blocks','large',
+                        'assembly','assembly-memory','assembly-unknown')
         assert ('call i64 @apply(' not in entry)==wanted,(name,entry)
         assert re.search(r'^define[^\n]*@apply\(',text,re.M),name
         if name in ('escaped','large-addressed'):assert '@escape = global ptr @apply' in text
@@ -71,6 +75,18 @@ def main():
             assert entry.count('load volatile i64')==145
             assert entry.count('store volatile i64')==141
         if name=='open-leaf':assert 'call i64 @open_leaf' in entry
+        if name.startswith('assembly'):
+            spelling={'assembly':'nop','assembly-memory':'','assembly-unknown':'unsupported_opcode'}[name]
+            assert 'asm sideeffect "'+spelling+'"' in entry
+            if name=='assembly-memory':assert '"~{memory}"' in entry
+            if name=='assembly-unknown' and a.assembly_plugin:
+                argv=['opt-18','-load-pass-plugin='+str(a.assembly_plugin.resolve()),
+                      '-passes=p-x86-require-lowered,verify',str(prepared/'linked.bc'),'-disable-output']
+                result=subprocess.run(argv,capture_output=True,text=True)
+                (a.out/'unknown-assembly-check.log').write_text(result.stdout+result.stderr)
+                commands.append(dict(label='unknown-assembly-check',argv=argv,rc=result.returncode))
+                (a.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
+                assert result.returncode and 'caller template did not assemble in entry' in result.stderr
         if name=='normal':
             again=a.out/'repeat-prepared';run('repeat-prepare',[a.units.resolve(),'--prepare','--input',prepared/'linked.bc','--out',again])
             repeated=run('repeat-ir',['llvm-dis-18',again/'linked.bc','-o','-'])
