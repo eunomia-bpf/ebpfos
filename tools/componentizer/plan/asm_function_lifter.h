@@ -1385,6 +1385,27 @@ public:
           for (unsigned n:{1U,2U,3U,4U}) flag(n,builder.getFalse());
           continue;
         }
+        if (opcode=="MOV32rs") {
+          if (inst.getFlags() || inst.getNumOperands()!=2 ||
+              !inst.getOperand(0).isReg() || !inst.getOperand(1).isReg())
+            return fail("invalid segment-selector read operands");
+          auto destination=machineRegister(decoder.registers->getName(inst.getOperand(0).getReg()));
+          StringRef segment=decoder.registers->getName(inst.getOperand(1).getReg());
+          if (!destination || destination->bits!=32 ||
+              (segment!="CS" && segment!="SS" && segment!="DS" &&
+               segment!="ES" && segment!="FS" && segment!="GS"))
+            return fail("invalid segment-selector read register");
+          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
+              "read_selector_"+segment.lower());
+          if (!descriptor) return fail(Twine("missing KOperation descriptor: ")+opcode);
+          Value *value=koperation_data::emitKoperation(builder,descriptor,descriptor,{},64);
+          if (!write(inst.getOperand(0).getReg(),builder.CreateTrunc(value,builder.getInt32Ty())))
+            return fail(error);
+          // MOV r32,Sreg zero-extends the visible selector, clearing the
+          // destination's high half. It preserves flags and changes neither
+          // the selector nor its hidden base. The result is a scalar.
+          continue;
+        }
         if (opcode=="RDFSBASE" || opcode=="RDFSBASE64") {
           unsigned bits=opcode=="RDFSBASE"?32:64;
           if (inst.getFlags() || inst.getNumOperands()!=1 || !inst.getOperand(0).isReg())

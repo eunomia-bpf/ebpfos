@@ -55,6 +55,17 @@ The final new-compilation gain, `show_stat`, became prepared and was measured at
 
 The October 11 [32-entry early WK checkpoint and CSV](../history/wk-runs/wk-early-ready-20261011T0326.md) retains 10 admissions, two named rejections and 20 unchecked bodies; 17 selected dependency stops remain their own cause. `is_x86_event` has a checked old named success and current named rejection, while the prior-admitted `in_gate_area` is unmeasured at a map-ownership stop. The full snapshot's counts remain pending. Its corrected 8.940431-second load phase is selected feedback, not a whole-image incremental clock. A voluntarily stopped initial reader left a partial guest serial; a preservation assertion failed and the restart nevertheless proceeded, overwriting that unpublished partial. The initial guest count/verdict is therefore unestablished and is not reconstructed. The aborted source and explicit evidence gap remain. A failed preservation operation must stop its dependent restart; a later complete guest supplies its own evidence, not recovery of the lost attempt.
 
+## Selected-load reporting recurrence, 2026-10-11
+
+The [selector-read check and CSV](../../experiments/p-asm-files/BATCH.md)
+loaded only `get_segment_selector`. WK's aggregate progress print then raised
+`KeyError: admitted` on unmeasured graph rows in the scoped controller.
+The complete guest triplet already recorded load success and the named
+global-body success. Applying WK's existing verdict reader to that saved
+triplet recovered the result without another load. Raw initial controller,
+serial, triplet and recovery: `results/p-segment-read-20261011.tar.gz`.
+The host reporting error was neither a body rejection nor whole-image credit.
+
 ## Root cause
 
 The active `110731Z` [ready-stock checkpoint and CSV](../history/wk-runs/wk-20261010T110731Z-early-ready-stock.md)

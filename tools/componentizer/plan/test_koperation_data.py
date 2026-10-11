@@ -121,7 +121,6 @@ class DataTest(unittest.TestCase):
                 self.assertEqual(unrelated.read_text(), 'keep other run output\n')
 
     def test_encoding_binds_control_register_and_scope(self):
-        self.assertEqual(len(self.opcodes), 20)
         expected = {'MOV64rc': '0f20d8', 'READ_CR0': '0f20c0',
                     'READ_CR2': '0f20d0', 'READ_CR4': '0f20e0'}
         for name, encoding in expected.items():

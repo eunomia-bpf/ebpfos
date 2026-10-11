@@ -27,7 +27,7 @@ inline bool preservesDirection(const MCInst &instruction,const MCInstrInfo &opco
       opcode=="CLI" || opcode=="STI" || opcode=="STAC" || opcode=="CLAC" ||
       opcode=="PAUSE" || opcode=="LFENCE" || opcode=="MFENCE" || opcode=="SFENCE" ||
       opcode=="CLFLUSH" || opcode=="CLFLUSHOPT" || opcode=="CLWB" ||
-      opcode=="CLC" || opcode=="STC" || opcode=="CMC") return true;
+      opcode=="CLC" || opcode=="STC" || opcode=="CMC" || opcode=="MOV32rs") return true;
   if (opcode=="CPUID" || opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="MOVSB" || opcode=="MOVSW" || opcode=="MOVSL" || opcode=="MOVSQ" ||
       opcode=="STOSB" || opcode=="STOSW" || opcode=="STOSL" || opcode=="STOSQ") return true;
   for (StringRef family:{"INC","DEC","CMPXCHG","ADD","SUB","ADC","SBB","CMP","TEST",

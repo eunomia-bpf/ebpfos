@@ -6,6 +6,32 @@ IR-body denominator; full-run changes have no per-rule attribution.
 Execution rows compare native/BPF separately in KVM. Retired CPU arrays violate design;
 U owns routing.
 
+[Selector-read CSV](selector-read-20261011.csv) cites
+[`results/p-segment-read-20261011.tar.gz`](../../results/p-segment-read-20261011.tar.gz)
+(expanded `results/p-segment-read-20261011/`). LLVM 18.1.3; final product
+kernel `7b676bf60` includes U's independent locked-bit commit, with canonical
+configuration and unchanged verifier limits. WK `020934` stages are frozen;
+only seven affected original bodies are compiled and one loaded here.
+
+| Rule | Functions newly admitted | Differential test |
+|---|---:|---|
+| MC MOV32rs reads visible CS/SS/DS/ES/FS/GS selectors through fixed-operand instruction recipes; clear the destination's high half and preserve flags | **One focused original:** `get_segment_selector`, 43 BPF instructions, named global-body success. 1/7 newly compiled; six advance to PUSH64r/frame-context requirements. Full-image credit pending WK | **1,024/1,024 separate native/eBPF KVM matches** on the final product image: all six selectors, full destinations and CF/ZF/SF/OF/PF. Family admits at 230 processed instructions; seven host methods pass |
+
+The all-120 MC pass retains **35 lifted / 47 aliases / 38 unavailable**, five
+caller variants and zero named changes. WK handoff: assembly overlay in the
+archive and matching `.build/p-segment-read-20261011/{assembly.so,kop-bindings.so,image/}`.
+The separate native image contains only the private family oracle in addition
+to its frozen `9aa2fda47` base and selector descriptors; the product excludes
+that oracle. The original body is loaded, never executed. Selector values are
+scalars: reads grant no base/address authority and do not cover segment
+writes or interrupt returns. The width rule follows
+[Intel's MOV instruction reference](https://cdrdv2-public.intel.com/835752/253667-sdm-vol-2b.pdf).
+The preceding descriptor image also matched 1,024 pairs; those preparation
+results remain separate in the CSV. Raw retains initial host failures and a
+post-load aggregate-reporting KeyError, recovered from the complete saved KVM
+triplet without repeating the original load. Existing lessons record the
+reporting and stale-count recurrences. No separate whole-image batch ran.
+
 [WK readback CSV](wk-020934-readback-20261011.csv) cites
 [`results/p-wk-readback-20261011.tar.gz`](../../results/p-wk-readback-20261011.tar.gz)
 (expanded `results/p-wk-readback-20261011/`), reading completed WK `002309`

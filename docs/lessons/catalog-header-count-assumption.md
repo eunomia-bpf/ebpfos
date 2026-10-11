@@ -24,6 +24,18 @@ Updating the literal count would fix this instance cheaply but repeat the trap o
 
 Name the property each catalog assertion protects. Exercise an actual descriptor addition and distinguish valid extra output from empty, incompatible or missing required data.
 
+## Opcode-count recurrence, 2026-10-11
+
+The selector-read family exposed a second literal count in the same test:
+`test_encoding_binds_control_register_and_scope` expected twenty recipes,
+while the complete MC catalog emitted forty-six. Remove that assertion;
+retain exact CR encodings, descriptor ABI/encoding agreement, source-scope
+requirements and rejection of extra bytes or fixups. All three scoped
+catalog methods then pass. Initial and corrected host logs are retained in
+`results/p-segment-read-20261011.tar.gz`; the [assembly report and CSV](../../experiments/p-asm-files/BATCH.md)
+keep this diagnostic repair separate from stock admission and differential
+execution. Updating the count to forty-six would repeat the same trap.
+
 ## Related lessons
 
 [Unlocked carry contract](unlocked-bit-carry-contract.md), [unnecessary admission gates](unnecessary-admission-gates.md), [unwired regression tests](unwired-regression-tests.md), [frozen compiler header layout](frozen-compiler-header-layout.md).

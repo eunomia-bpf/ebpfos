@@ -1,0 +1,37 @@
+kind,name,before,after,count,detail
+original,patch_site,error: unlowered x86 assembly: opcode=MOV32rs; effect instruction requires its lowering: MOV32rs in patch_site at line 4917137,error: unlowered x86 assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r in patch_site at line 4917137,,"{""compiled"": false, ""admitted"": false, ""own_body_verdict"": null, ""load_instructions"": null, ""global_root_verified"": null, ""stock_verifier_attempted"": null}"
+original,poison_endbr,error: unlowered x86 assembly: opcode=MOV32rs; effect instruction requires its lowering: MOV32rs in poison_endbr at line 4917137,error: unlowered x86 assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r in poison_endbr at line 4917137,,"{""compiled"": false, ""admitted"": false, ""own_body_verdict"": null, ""load_instructions"": null, ""global_root_verified"": null, ""stock_verifier_attempted"": null}"
+original,text_poke_early,error: unlowered x86 assembly: opcode=MOV32rs; effect instruction requires its lowering: MOV32rs in text_poke_early at line 4917137,error: unlowered x86 assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r in text_poke_early at line 4917137,,"{""compiled"": false, ""admitted"": false, ""own_body_verdict"": null, ""load_instructions"": null, ""global_root_verified"": null, ""stock_verifier_attempted"": null}"
+original,do_sync_core,error: unlowered x86 assembly: opcode=MOV32rs; effect instruction requires its lowering: MOV32rs in do_sync_core at line 4917137,error: unlowered x86 assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r in do_sync_core at line 4917137,,"{""compiled"": false, ""admitted"": false, ""own_body_verdict"": null, ""load_instructions"": null, ""global_root_verified"": null, ""stock_verifier_attempted"": null}"
+original,__static_call_transform,error: unlowered x86 assembly: opcode=MOV32rs; effect instruction requires its lowering: MOV32rs in __static_call_transform at line 4917137,error: unlowered x86 assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r in __static_call_transform at line 4917137,,"{""compiled"": false, ""admitted"": false, ""own_body_verdict"": null, ""load_instructions"": null, ""global_root_verified"": null, ""stock_verifier_attempted"": null}"
+original,ftrace_modify_code_direct,error: unlowered x86 assembly: opcode=MOV32rs; effect instruction requires its lowering: MOV32rs in ftrace_modify_code_direct at line 4917137,error: unlowered x86 assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r in ftrace_modify_code_direct at line 4917137,,"{""compiled"": false, ""admitted"": false, ""own_body_verdict"": null, ""load_instructions"": null, ""global_root_verified"": null, ""stock_verifier_attempted"": null}"
+original,get_segment_selector,error: unlowered x86 assembly: opcode=MOV32rs; effect instruction requires its lowering: MOV32rs in get_segment_selector,admitted,43,"{""compiled"": true, ""admitted"": true, ""own_body_verdict"": ""admitted"", ""load_instructions"": 51, ""global_root_verified"": true, ""stock_verifier_attempted"": true}"
+differential,family/0,native Linux,compiled eBPF,512,"{""differences"": 0, ""invariant_failures"": 0, ""selectors"": [[16, 24, 0]], ""flags"": [0, 1, 4, 5, 8, 13, 16, 17, 18, 20, 21, 24, 29]}"
+differential,family/1,native Linux,compiled eBPF,512,"{""differences"": 0, ""invariant_failures"": 0, ""selectors"": [[0, 0, 0]], ""flags"": [0, 1, 4, 5, 8, 13, 16, 17, 18, 20, 21, 24, 29]}"
+family-admission,family,,admitted,230,stock verifier limits unchanged
+differential,family-final/0,native Linux,compiled eBPF,512,"{""differences"": 0, ""invariant_failures"": 0, ""selectors"": [[16, 24, 0]], ""flags"": [0, 1, 4, 5, 8, 13, 16, 17, 18, 20, 21, 24, 29]}"
+differential,family-final/1,native Linux,compiled eBPF,512,"{""differences"": 0, ""invariant_failures"": 0, ""selectors"": [[0, 0, 0]], ""flags"": [0, 1, 4, 5, 8, 13, 16, 17, 18, 20, 21, 24, 29]}"
+family-admission,family-final,,admitted,230,stock verifier limits unchanged
+assembly-batch,selected,unchanged,unchanged,120,
+assembly-batch,lifted,unchanged,unchanged,35,
+assembly-batch,assembly_aliases,unchanged,unchanged,47,
+assembly-batch,unavailable,unchanged,unchanged,38,
+assembly-batch,caller_variants,unchanged,unchanged,5,
+recipe,READ_SELECTOR_CS,,MOV32rs,1,8cc8; u64()
+recipe,READ_SELECTOR_SS,,MOV32rs,1,8cd0; u64()
+recipe,READ_SELECTOR_DS,,MOV32rs,1,8cd8; u64()
+recipe,READ_SELECTOR_ES,,MOV32rs,1,8cc0; u64()
+recipe,READ_SELECTOR_FS,,MOV32rs,1,8ce0; u64()
+recipe,READ_SELECTOR_GS,,MOV32rs,1,8ce8; u64()
+host-control,selector,,pass,2,
+host-control,catalog,,pass,3,
+host-control,fsbase,,pass,2,
+preparation-diagnostic,encoded-proof-asm assertion,failed,corrected,6,"initial raw output retained; host diagnostic, not a guest rejection"
+preparation-diagnostic,stale opcode count,failed,corrected,1,"initial raw output retained; host diagnostic, not a guest rejection"
+preparation-diagnostic,wrong generation pass name,failed,corrected,1,"initial raw output retained; host diagnostic, not a guest rejection"
+preparation-diagnostic,post-load aggregate missing key,failed,corrected,1,"initial raw output retained; host diagnostic, not a guest rejection"
+handoff,.build/p-segment-read-20261011/image/arch/x86/boot/bzImage,,retained,2860032,c38c00f9e37624aa395f6334410c442f245eeb2d9b3f67e5c805f18492c5f1fd
+handoff,.build/p-segment-read-20261011/image/vmlinux,,retained,67603376,790a17c8e1a11608652ef3e2571a4b339d2d2c9dbb16753f346da879ede3c742
+handoff,.build/p-segment-read-20261011/native/bzImage,,retained,2860032,832aeeeaf4693290578d2d201377e32927ca1a841aab447b8d60ac95c8db49be
+kernel,source,545b245f4,7b676bf60,,final combined product; native oracle base 9aa2fda47 plus selector changes and private builtin
+WK,full-run credit,,pending,,"only WK runs the full image; seven original compilation checks, one original load here"
