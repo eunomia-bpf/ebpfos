@@ -1,0 +1,4 @@
+run,mode,outcome,controller_rc,trials,stage_rows,actor_reports,source_entries,successful_loads,held_parents,continuations_completed,continuations_rejected,migrations,reservations,releases,early_copy_successes,early_copy_rejections,timeouts,recursion_misses,unexpected_errors
+proto-migration-access-ready-20261011-01,compiled,archive_incomplete,unknown,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+proto-migration-access-ready-20261011-01,native,complete,0,48,576,96,480,0,48,48,48,48,96,96,32,16,0,0,0
+proto-migration-access-ready-20261011-02,compiled,complete,0,48,576,96,480,48,48,48,48,48,96,96,32,16,0,0,0

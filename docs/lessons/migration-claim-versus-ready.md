@@ -382,3 +382,34 @@ record deletion/reuse, owner death, source lock/RCU discipline, general quiescen
 and code retirement remain open. Two blocked copy attempts are observed, not an
 infinite-hang claim. No per-call product charge or compiler/verifier/kernel rule
 is added; replacement safety remains in design.md.
+
+## A continuation finished before its publisher's last access
+
+[Migration access ready](../../experiments/proto/migration-access-ready/README.md)
+measures a successful publication while the parent remains held before its
+last counter write. A continuation claims the visible record, performs its
+increment and releases transferred access. All 16 early publications per
+separate native/stock-JIT guest let copying proceed while the parent is still
+active. The parent's resumed write increments the marker at its saved counter
+address, omits its increment from the moved counter and returns the wrong value.
+All 16 publications after the last write reject early consumption/copying and
+preserve the fields; all 16 finish-before-close controls also preserve results.
+
+Native/JIT match 96 trials, 1,152 state rows and 192 reports; each guest executes
+480 source entries with 96 reservations and 96 releases. All 48 stock loads
+admit at unchanged budgets. First builds, first native run, compiled retry and
+independent extraction succeed. The first compiled archive is incomplete at the
+transport deadline; unexpected errors, hold timeouts and recursion misses in
+the completed native/JIT pair are zero.
+Compressed execution and verifier evidence remains retained.
+
+A transferred reservation must cover remaining parent accesses as well as
+continuation accesses. A visible pending record can complete before its
+publisher; balanced acquisition/release totals do not establish that the parent
+finished using its saved field address. Publishing after the last write protects
+this measured interval. Consumption between that publication and actual parent
+return, general memory ordering, source workqueues, generated continuations,
+owner-death recovery, source lock/RCU discipline, whole-call quiescence and code
+retirement remain open. This is another early-release case of the existing
+access/readiness trap, not a new product per-call charge or compiler/verifier
+rule; replacement safety remains in design.md.

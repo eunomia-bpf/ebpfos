@@ -320,3 +320,24 @@ case 1's work-call/return fields. The corrected parsing copy removes only
 these exact fragments at checked case/neighbor positions. Its 35-record CSV
 retains all fragments, the summarized failed extraction and all 240 source
 fields per case. No guest rerun, broad filter or invented timing was used.
+
+## A verbose prototype archive exceeded its transport deadline
+
+[Migration access ready](../../experiments/proto/migration-access-ready/README.md)
+retains a completed native KVM run and an incomplete first compiled export under
+`results/proto-migration-access-ready-20261011-01/`. The compiled serial contains
+2,804,977 bytes and the archive start marker, but neither the end nor completion
+marker. The 240-second runner deadline stops the guest while it emits that
+archive. No completed compiled verdict or source-entry credit is recovered from
+this partial stream. This is a transport truncation, not an observed stock
+verifier rejection or a source-result failure.
+
+The prototype runner archives the original transport source and a version with
+only the host deadline changed to 600 seconds. Its compiled-only retry under
+`results/proto-migration-access-ready-20261011-02/` exports a complete framed
+archive. BPF object, native object and controller bytes match the first attempt;
+all 48 loads admit, and the histories match the first native guest. Every full
+level-two verifier log and both serial attempts remain compressed. The changed
+transport allowance does not alter a verifier budget, hold bound, fixture body,
+acceptance rule or product runner. Completion framing, rather than an elapsed
+wait or an archive-start marker, supplies the successful execution evidence.
