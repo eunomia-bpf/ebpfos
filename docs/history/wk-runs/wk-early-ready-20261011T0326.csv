@@ -670,3 +670,7 @@ aborted diagnostic,partial_serial_not_preserved_before_corrected_guest_overwrite
 aborted diagnostic,corrected_recipe_uses_compact_selected_projection,True,,aborted-attempt.json.gz
 aborted diagnostic,oom_not_observed,True,,aborted-attempt.json.gz
 cache reference audit,actual_selected_records_retained,32,records,cache-reference-audit.json.gz
+post-publication retirement,results/wk-early-ready-20261011T0326/load-objects/files,32,files,retirement.json.gz
+post-publication retirement,results/wk-early-ready-20261011T0326/load-objects/bytes,3562067,bytes,retirement.json.gz
+post-publication retirement,.build/wk-whole-kernel/early-ready-020934/files,2,files,retirement.json.gz
+post-publication retirement,.build/wk-whole-kernel/early-ready-020934/bytes,5650592,bytes,retirement.json.gz
