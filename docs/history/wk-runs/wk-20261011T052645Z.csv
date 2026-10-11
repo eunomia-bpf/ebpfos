@@ -1,13 +1,97 @@
 scope,metric,value,unit,raw_source
-incomplete run,stock_admission_complete,False,boolean,no summary.json.gz
-new descriptor-image startup,scope,"""live source/image startup observation, not a completed compiler or KVM result""",observation,startup-observation.json.gz
-new descriptor-image startup,controller_pid,2549854,observation,startup-observation.json.gz
-new descriptor-image startup,observed_unix,1791696769.8693342,observation,startup-observation.json.gz
-new descriptor-image startup,source_key,"""31cb5ee269298e6746a46c146d8a949d3156996867dd9d4cd57aebb29dddb830""",observation,startup-observation.json.gz
-new descriptor-image startup,kernel_build,"""/workspaces/repository/.build/wk-typed-store-9aa2fda47/image""",observation,startup-observation.json.gz
-new descriptor-image startup,image_sha256,"""02f0344391264e5dd7de3d15a8ed600074cfe9f6887c734bbeaa8481accb4e89""",observation,startup-observation.json.gz
-new descriptor-image startup,btf_sha256,"""e2bce75af19bc3c3f5614db6e28880e7da0c72183748aef5f455a2a3537abea3""",observation,startup-observation.json.gz
-new descriptor-image startup,loader_sha256,"""a0c3a1241da90f396f2a8dcc2fe281286b0823d511422cc6d6a29d46aa191680""",observation,startup-observation.json.gz
-new descriptor-image startup,compiled_rows_observed,0,observation,startup-observation.json.gz
-new descriptor-image startup,guest_archives_observed,0,observation,startup-observation.json.gz
-new descriptor-image startup,entries_executed,false,observation,startup-observation.json.gz
+original functions,denominator,20965,functions,summary.json.gz
+original functions,measured,20965,functions,summary.json.gz
+original functions,compiled,16029,functions,summary.json.gz
+original functions,own_body_admitted,2948,functions,summary.json.gz
+original functions,closure_complete,2729,functions,summary.json.gz
+auxiliary functions,measured,403,functions,summary.json.gz
+auxiliary functions,compiled,276,functions,summary.json.gz
+auxiliary functions,admitted,12,functions,summary.json.gz
+normalized cause,dependency not compiled,9859,functions,summary.json.gz
+normalized cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2180,functions,summary.json.gz
+normalized cause,assembly: typed CPU/context storage binding required,1625,functions,summary.json.gz
+normalized cause,component_link: ptr @llvm.compiler.used,1309,functions,summary.json.gz
+normalized cause,pointer_provenance: # invalid mem access 'mem_or_null',298,functions,summary.json.gz
+normalized cause,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,292,functions,summary.json.gz
+normalized cause,verifier_limit: The sequence of # jumps is too complex.,220,functions,summary.json.gz
+normalized cause,loop_bound: infinite loop detected at insn #,190,functions,summary.json.gz
+normalized cause,linked_assembly-requirements: error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding,144,functions,summary.json.gz
+normalized cause,assembly: opcode=STAC; effect instruction requires its lowering: STAC,143,functions,summary.json.gz
+normalized cause,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,121,functions,summary.json.gz
+normalized cause,pointer_provenance: # invalid mem access 'scalar',120,functions,summary.json.gz
+normalized cause,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",94,functions,summary.json.gz
+normalized cause,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",89,functions,summary.json.gz
+normalized cause,no_diagnostic_store,82,functions,summary.json.gz
+normalized cause,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,79,functions,summary.json.gz
+normalized cause,btf_metadata: libbpf: Error loading vmlinux BTF: -ESRCH,79,functions,summary.json.gz
+normalized cause,linked_assembly-requirements: error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding,79,functions,summary.json.gz
+normalized cause,codegen: unsupported argument ABI,77,functions,summary.json.gz
+normalized cause,codegen: unimplemented opcode,0,functions,summary.json.gz
+blocking callee (overlapping sets),_copy_from_user,10945,functions,summary.json.gz
+blocking callee (overlapping sets),copy_from_kernel_nofault,10920,functions,summary.json.gz
+blocking callee (overlapping sets),__ebpfos_bound_apic_call_read,10918,functions,summary.json.gz
+blocking callee (overlapping sets),__ebpfos_bound_apic_call_write,10917,functions,summary.json.gz
+blocking callee (overlapping sets),__mod_zone_page_state,10914,functions,summary.json.gz
+blocking callee (overlapping sets),fwnode_property_read_int_array,10913,functions,summary.json.gz
+blocking callee (overlapping sets),ktime_get_with_offset,10913,functions,summary.json.gz
+blocking callee (overlapping sets),mod_node_page_state,10911,functions,summary.json.gz
+blocking callee (overlapping sets),native_write_cr4,10911,functions,summary.json.gz
+blocking callee (overlapping sets),strncpy_from_user,10911,functions,summary.json.gz
+cache operation,build/induction.so_executed,1,operations,summary.json.gz
+cache operation,build/sections.so_executed,1,operations,summary.json.gz
+cache operation,build/subprograms.so_executed,1,operations,summary.json.gz
+cache operation,build/abi.so_executed,1,operations,summary.json.gz
+cache operation,build/cttz.so_executed,1,operations,summary.json.gz
+cache operation,build/bounds.so_executed,1,operations,summary.json.gz
+cache operation,build/returns.so_executed,1,operations,summary.json.gz
+cache operation,build/memory.so_executed,1,operations,summary.json.gz
+cache operation,build/arg-packets.so_executed,1,operations,summary.json.gz
+cache operation,build/types.so_executed,1,operations,summary.json.gz
+cache operation,build/clamp.so_executed,1,operations,summary.json.gz
+cache operation,build/loop-counts.so_executed,1,operations,summary.json.gz
+cache operation,build/fences.so_executed,1,operations,summary.json.gz
+cache operation,build/kop-bindings.so_executed,1,operations,summary.json.gz
+cache operation,build/assembly.so_executed,1,operations,summary.json.gz
+cache operation,build/bindings.so_executed,1,operations,summary.json.gz
+cache operation,build/offsets.so_executed,1,operations,summary.json.gz
+cache operation,build/scaled.so_executed,1,operations,summary.json.gz
+cache operation,build/rounded.so_executed,1,operations,summary.json.gz
+cache operation,build/identities.so_executed,1,operations,summary.json.gz
+cache operation,build/roundtrips.so_executed,1,operations,summary.json.gz
+cache operation,build/tables.so_executed,1,operations,summary.json.gz
+cache operation,build/scalar-switches.so_executed,1,operations,summary.json.gz
+cache operation,build/wide-integers.so_executed,1,operations,summary.json.gz
+cache operation,build/asm-files.so_executed,1,operations,summary.json.gz
+cache operation,build/units_executed,1,operations,summary.json.gz
+cache operation,build/driver_executed,1,operations,summary.json.gz
+cache operation,build/field_authority_executed,1,operations,summary.json.gz
+cache operation,build/field_authority_load_executed,1,operations,summary.json.gz
+cache operation,build/field-tool_executed,1,operations,summary.json.gz
+cache operation,build/loader_executed,1,operations,summary.json.gz
+cache operation,build/result-codec_executed,1,operations,summary.json.gz
+cache operation,build/linker_executed,1,operations,summary.json.gz
+cache operation,image/source-names_executed,1,operations,summary.json.gz
+cache operation,image/original-inventory_executed,1,operations,summary.json.gz
+cache operation,image/assembly_executed,1,operations,summary.json.gz
+cache operation,image/bindings_executed,1,operations,summary.json.gz
+cache operation,image/prepare_executed,1,operations,summary.json.gz
+cache operation,image/prepared-inventory_executed,1,operations,summary.json.gz
+cache operation,function_result_executed,21368,operations,summary.json.gz
+cache operation,lower/idioms_executed,22785,operations,summary.json.gz
+cache operation,lower/assembly_executed,22785,operations,summary.json.gz
+cache operation,lower/optimize_executed,22785,operations,summary.json.gz
+cache operation,lower/memory-lowering_executed,22785,operations,summary.json.gz
+cache operation,lower/refine_executed,22785,operations,summary.json.gz
+cache operation,lower/types_executed,22785,operations,summary.json.gz
+cache operation,lower/assembly-requirements_executed,20473,operations,summary.json.gz
+cache operation,lower/codegen_executed,17527,operations,summary.json.gz
+cache operation,extraction_executed,1,operations,summary.json.gz
+cache operation,image/field-authority_executed,1,operations,summary.json.gz
+cache operation,preparation_result_executed,16305,operations,summary.json.gz
+cache operation,link/driver_executed,16305,operations,summary.json.gz
+cache operation,link/source_executed,1417,operations,summary.json.gz
+cache operation,link/codegen_executed,13567,operations,summary.json.gz
+cache operation,stock_load_reused,214,operations,summary.json.gz
+cache operation,stock_load_executed,14456,operations,summary.json.gz
+cache operation,stock_load_limited_reused,4,operations,summary.json.gz
+before report/audit,elapsed,9850.467812375166,seconds,summary.json.gz
