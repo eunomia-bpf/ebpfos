@@ -218,3 +218,6 @@ archive,,,archive,results/v-stored-address-abi-20261011.tar.gz,verified every ra
 archive,,,bytes,44217609,verified every raw member against raw-manifest.json
 archive,,,files,3351,verified every raw member against raw-manifest.json
 archive,,,sha256,2c2fc63c638b8743933115c590962efb77f9df60d27a3a8960ca9b8e111df2ef,verified every raw member against raw-manifest.json
+publication,,,verified_product_and_analysis_commit,e92b14b6a1e43677abb7fb5ef9983bd7224e7a3b,git show e92b14b6a1e43677abb7fb5ef9983bd7224e7a3b; exact nine V files preserved by concurrent U commit
+publication,,,explicit_path_commit_exit,1,git show e92b14b6a1e43677abb7fb5ef9983bd7224e7a3b; exact nine V files preserved by concurrent U commit
+publication,,,captured_V_paths,9,git show e92b14b6a1e43677abb7fb5ef9983bd7224e7a3b; exact nine V files preserved by concurrent U commit

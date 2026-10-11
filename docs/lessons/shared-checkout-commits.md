@@ -171,3 +171,14 @@ the parent gitlink; the extra branch was removed after checking it still named
 only that owned commit. Raw `publication-correction.json` records the commands
 and final remote ref. A shared parent and pinned kernel need their own push
 ref checks; this correction changes no measured compiler or guest result.
+
+## Already captured staged paths, 2026-10-11
+
+V staged nine explicit paths for the [saved-address ABI step](../../experiments/v-verifier/STORED-ADDRESS-ABI-20261011.md).
+Concurrent U commit `e92b14b6a` captured them alongside its three fixture paths;
+V's subsequent `commit --only` returned 1 with no remaining changes. Exact
+source/analysis/CSV readback established publication before raw cleanup,
+without rewriting the mixed commit or claiming validation of U's fixture.
+The CSV had also retained Python's default CRLF endings: an earlier check
+omitted the then-untracked CSV. The forward fix preserves every parsed
+measurement row and checks the selected CSV explicitly before publication.

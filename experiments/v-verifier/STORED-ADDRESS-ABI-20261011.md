@@ -23,3 +23,7 @@ Raw `results/v-stored-address-abi-20261011/` is retained compressed as
 the initial 14-instruction rejection and the old/new plugin-order controls.
 Rebuilding both helper consumers fixes the mixed snapshot. The rule adds no
 pointer, ownership or write contract; canonical inputs remain in place.
+
+Publication: the exact nine verified V paths landed in concurrent shared-index
+commit `e92b14b6a`; its U-only title does not describe this additional scope.
+This readback normalizes CSV line endings without changing any result.
