@@ -253,3 +253,7 @@ WK081925-dependency,misc_register:kobject_put,published,compiled,False,results/v
 WK081925-dependency,misc_register:kobject_put,published,compiler_cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,results/v-varargs-order-20261011/remaining-callees.json
 WK081925-dependency,misc_register:kobject_set_name_vargs,published,compiled,True,results/v-varargs-order-20261011/remaining-callees.json
 WK081925-dependency,misc_register:misc_minor_alloc,published,compiled,True,results/v-varargs-order-20261011/remaining-callees.json
+publication,V status row,initial,commit_patch_rc,1,results/v-varargs-order-20261011/status-publication-initial-observation.txt
+publication,V status row,split,commit_patch_rc,0,results/v-varargs-order-20261011/status-publication.log
+publication,V status row,split,foreign_working_row_preserved,True,results/v-varargs-order-20261011/status-publication.log
+publication,V status row,split,commit,8d5e8288c8df3a68b4c761c4bc88d73a4bed25fd,results/v-varargs-order-20261011/status-publication.log
