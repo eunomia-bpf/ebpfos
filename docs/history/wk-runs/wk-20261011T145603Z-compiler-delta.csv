@@ -560,3 +560,457 @@ uncompiled cause migration previous,do_task_dead,assembly: typed CPU/context sto
 uncompiled cause migration current,do_task_dead,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,compiler-delta/remaining-migrations.json.gz
 uncompiled cause migration previous,msr_update_perf,assembly: typed CPU/context storage binding required,compiler-delta/remaining-migrations.json.gz
 uncompiled cause migration current,msr_update_perf,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",compiler-delta/remaining-migrations.json.gz
+gain source partition,dependency not compiled,374,compiler-delta/gain-dependencies.json.gz
+gain source partition,complete source graph,3,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__bpf_prog_enter_sleepable,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__bpf_prog_exit_recur,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__bpf_prog_exit_recur_rcu,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__bpf_prog_exit_sleepable,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__bpf_prog_exit_sleepable_recur,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_alarmtimer_cancel,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_alarmtimer_fired,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_alarmtimer_start,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_alloc_vmap_area,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_amd_pstate_cppc_req2,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_balance_dirty_pages,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_bdi_dirty_ratelimit,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_bpf_trace_printk,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_call_function_entry,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_call_function_exit,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_call_function_single_entry,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_call_function_single_exit,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_cap_capable,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_cdev_update,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_console,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_contention_begin,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_contention_begin.10967,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_contention_begin.5427,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_contention_begin.5440,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_contention_begin.5457,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_contention_begin.5500,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_contention_begin.5507,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_contention_begin.5522,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_contention_end,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_contention_end.10968,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_contention_end.5428,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_contention_end.5441,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_contention_end.5458,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_contention_end.5501,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_contention_end.5508,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_contention_end.5523,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_cpu_frequency,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_cpu_frequency.24353,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_cpu_frequency_limits,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_cpu_idle,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_cpu_idle.24438,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_cpu_idle_miss,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_cpuhp_enter,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_cpuhp_exit,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_cpuhp_multi_enter,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_csd_function_entry,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_csd_function_exit,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_csd_queue_cpu,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_ctime_ns_xchg,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_ctime_xchg_skip,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_dma_alloc,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_dma_alloc_pages,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_dma_alloc_sgt,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_dma_alloc_sgt_err,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_dma_free,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_dma_free_pages,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_dma_free_sgt,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_dma_map_phys,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_dma_map_sg,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_dma_map_sg_err,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_dma_sync_sg_for_cpu,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_dma_sync_sg_for_device,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_dma_sync_single_for_cpu,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_dma_sync_single_for_device,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_dma_unmap_phys,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_dma_unmap_sg,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_emulate_vsyscall,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_error_apic_entry,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_error_apic_exit,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_error_report_end,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_exit_mmap,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_file_check_and_advance_wb_err,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_filemap_set_wb_err,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_fill_mg_cmtime,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_folio_wait_writeback,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_free_vmap_area_noflush,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_global_dirty_state,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_hrtimer_cancel,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_hrtimer_setup,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_hrtimer_start,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_initcall_finish,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_initcall_finish.5612,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_initcall_level,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_initcall_level.5610,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_initcall_start,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_initcall_start.5611,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_inode_set_ctime_to_ts,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_ipi_send_cpu,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_ipi_send_cpu.7212,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_ipi_send_cpumask,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_irq_handler_entry,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_irq_handler_entry.5838,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_irq_handler_exit,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_irq_handler_exit.5839,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_irq_matrix_alloc,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_irq_matrix_alloc_managed,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_irq_matrix_assign,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_irq_matrix_assign_system,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_irq_matrix_free,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_irq_matrix_offline,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_irq_matrix_online,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_irq_matrix_remove_managed,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_irq_matrix_remove_reserved,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_irq_matrix_reserve,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_irq_matrix_reserve_managed,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_irq_work_entry,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_irq_work_exit,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_kfree,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_kmalloc,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_kmem_cache_alloc,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_kmem_cache_free,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_local_timer_entry,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_local_timer_exit,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_ma_op,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_ma_read,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_ma_write,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mark_victim,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_calculate_totalreserve_pages,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_filemap_add_to_page_cache,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_filemap_delete_from_page_cache,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_filemap_fault,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_filemap_get_pages,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_filemap_map_pages,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_lru_activate,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_lru_insertion,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_page_alloc,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_page_alloc_extfrag,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_page_alloc_zone_locked,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_page_free,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_page_free_batched,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_setup_per_zone_wmarks,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_shrink_slab_end,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_shrink_slab_start,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_vmscan_direct_reclaim_begin,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_vmscan_direct_reclaim_end,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_vmscan_kswapd_clear_hopeless,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_vmscan_kswapd_reclaim_fail,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_vmscan_lru_isolate,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_vmscan_reclaim_pages,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_vmscan_throttled,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_vmscan_wakeup_kswapd,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mm_vmscan_write_folio,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mmap_lock_acquire_returned,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mmap_lock_released,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_mmap_lock_start_locking,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_nmi_handler,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_notifier_register,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_notifier_run,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_notifier_unregister,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_oom_score_adj_update,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_page_cache_async_ra,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_page_cache_ra_order,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_page_cache_ra_unbounded,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_page_cache_sync_ra,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_page_fault_kernel,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_page_fault_user,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_pelt_cfs_tp,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_pelt_cfs_tp.4967,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_pelt_dl_tp,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_pelt_rt_tp,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_pelt_se_tp,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_percpu_alloc_percpu,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_percpu_alloc_percpu_fail,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_percpu_create_chunk,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_percpu_destroy_chunk,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_percpu_free_percpu,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_pm_qos_add_request,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_pm_qos_remove_request,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_pm_qos_update_flags,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_pm_qos_update_request,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_pm_qos_update_target,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_pstate_sample,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_purge_vmap_area_lazy,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_rcu_stall_warning,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_rcu_utilization,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_rdpmc,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_read_msr,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_reclaim_retry_zone,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_reschedule_entry,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_reschedule_exit,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_rss_stat,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sb_clear_inode_writeback,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sb_mark_inode_writeback,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_cpu_capacity_tp,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_dl_replenish_tp,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_dl_server_start_tp,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_dl_server_stop_tp,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_dl_throttle_tp,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_dl_update_tp,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_entry_tp,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_exit_tp,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_kthread_stop,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_kthread_stop_ret,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_kthread_work_execute_end,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_kthread_work_execute_start,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_kthread_work_queue_work,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_migrate_task,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_pi_setprio,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_prepare_exec,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_process_exec,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_process_exit,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_process_fork,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_process_free,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_process_wait,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_set_need_resched_tp,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_set_state_tp,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_stat_runtime,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_switch,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_update_nr_running_tp,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_util_est_cfs_tp,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_util_est_se_tp,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_wait_task,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_wake_idle_without_ipi,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_wakeup,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_wakeup_new,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sched_waking,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_set_migration_pte,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_signal_deliver,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_signal_generate,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_softirq_raise,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_spurious_apic_entry,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_spurious_apic_exit,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_swiotlb_bounced,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sys_enter,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_sys_exit,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_task_newtask,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_task_prctl_unknown,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_task_rename,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_tasklet_entry,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_tasklet_exit,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_thermal_apic_entry,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_thermal_apic_exit,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_thermal_temperature,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_thermal_zone_trip,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_thermal_zone_trip.24068,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_timer_cancel,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_timer_expire_entry,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_timer_expire_exit,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_timer_init,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_timer_start,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_tlb_flush,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_vector_activate,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_vector_alloc,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_vector_alloc_managed,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_vector_clear,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_vector_config,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_vector_deactivate,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_vector_free_moved,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_vector_reserve,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_vector_reserve_managed,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_vector_setup,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_vector_teardown,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_vector_update,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_vm_unmapped_area,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_wake_reaper,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_wbc_writepage,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_workqueue_activate_work,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_workqueue_execute_end,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_workqueue_execute_start,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_workqueue_queue_work,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_write_msr,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_writeback_bdi_register,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_writeback_dirty_folio,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_writeback_dirty_inode,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_writeback_dirty_inode_enqueue,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_writeback_dirty_inode_start,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_writeback_lazytime,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_writeback_mark_inode_dirty,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_writeback_pages_written,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_writeback_queue,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_writeback_queue_io,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_writeback_sb_inodes_requeue,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_writeback_single_inode,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_writeback_single_inode_start,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_writeback_start,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_writeback_wait,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_writeback_wake_background,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_writeback_write_inode,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_writeback_write_inode_start,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_writeback_written,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_x86_fpu_after_save,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_x86_fpu_before_save,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_x86_fpu_copy_dst,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_x86_fpu_dropped,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_x86_fpu_regs_activated,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_x86_fpu_regs_activated.1377,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_x86_fpu_regs_activated.1438,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_x86_fpu_regs_deactivated,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_x86_fpu_regs_deactivated.1364,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_x86_fpu_xstate_check_failed,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_x86_platform_ipi_entry,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__do_trace_x86_platform_ipi_exit,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__irq_work_queue_local,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__legitimize_mnt,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__percpu_counter_limited_add,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__percpu_down_read_trylock,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__show_mem,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__srcu_read_lock,complete source graph,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__trace_array_vprintk,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__trace_trigger_soft_disabled,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__x64_sys_file_setattr,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__x64_sys_fsmount,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__x64_sys_move_mount,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,__zap_vma_range,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,alloc_file_pseudo,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,alloc_file_pseudo_noaccount,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,alloc_htab_elem,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,alloc_vfsmnt,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,bp_constraints_lock,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,bp_constraints_unlock,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,console_srcu_read_lock,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,copy_page_range,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,cpus_read_lock,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,cpus_read_trylock,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,cpus_read_unlock,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,current_chrooted,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,dec_elem_count,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,device_links_read_lock,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,devpts_acquire,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,devpts_mntget,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,do_ftruncate,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,do_lock_mount,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,eventfs_remount_lock,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,fifo_pipe_write,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,file_end_write,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,file_start_write,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,filemap_page_mkwrite,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,follow_up,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,free_pcppages_bulk,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,futex_hash_allocate,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,futex_private_hash_get,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,futex_private_hash_put,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,futex_ref_rcu,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,grab_requested_root,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,handle_bad_irq,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,handle_simple_irq,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,handle_syscall_uprobe,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,kernel_read_file_from_path_initns,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,kernel_write,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,kstat_incr_irq_this_cpu,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,kswapd,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,mnt_drop_write,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,mnt_drop_write_file,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,mnt_get_write_access,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,mnt_put_write_access,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,mnt_want_write,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,mnt_want_write_file,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,mntget,complete source graph,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,mntput_no_expire,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,mntput_no_expire_slowpath,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,mounts_open_common,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,msr_set_epp,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,oom_reaper,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,path_get,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,path_pivot_root,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,percpu_counter_sync,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,perf_event_fork,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,run_timer_softirq,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,setup_per_zone_lowmem_reserve,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,shmem_set_epp,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,shmem_update_perf,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,shrink_node,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,simple_pin_fs,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,synchronize_srcu,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,timers_dead_cpu,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,trace_event_buffer_reserve,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,trace_event_ignore_this_pid,complete source graph,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,trace_vbprintk,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,uprobe_apply,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,uprobe_dispatcher,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,uprobe_end_dup_mmap,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,uprobe_notify_resume,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,uprobe_start_dup_mmap,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,vfs_iter_write,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,vfs_open_tree,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,vfs_writev,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+compiled gain source state,wb_workfn,dependency not compiled,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,_copy_from_user,12290,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,_copy_from_user,assembly-requirements,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,_copy_from_user,assembly: opcode=STAC; effect instruction requires its lowering: STAC,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,copy_from_kernel_nofault,12265,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,copy_from_kernel_nofault,assembly-requirements,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,copy_from_kernel_nofault,assembly: function reads incoming state not bound by its caller ABI: unbound.register.8,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,__ebpfos_bound_apic_call_read,12263,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,__ebpfos_bound_apic_call_read,,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,__ebpfos_bound_apic_call_read,,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,__ebpfos_bound_apic_call_write,12262,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,__ebpfos_bound_apic_call_write,,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,__ebpfos_bound_apic_call_write,,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,__mod_zone_page_state,12259,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,__mod_zone_page_state,assembly-requirements,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,__mod_zone_page_state,assembly: typed CPU/context storage binding required,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,fwnode_property_read_int_array,12258,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,fwnode_property_read_int_array,types,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,fwnode_property_read_int_array,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,ktime_get_with_offset,12258,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,ktime_get_with_offset,types,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,ktime_get_with_offset,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,strncpy_from_user,12257,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,strncpy_from_user,assembly-requirements,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,strncpy_from_user,assembly: opcode=STAC; effect instruction requires its lowering: STAC,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,mod_node_page_state,12256,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,mod_node_page_state,assembly-requirements,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,mod_node_page_state,assembly: typed CPU/context storage binding required,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,native_write_cr4,12256,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,native_write_cr4,assembly-requirements,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,native_write_cr4,assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,ktime_get_real_ts64,12254,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,ktime_get_real_ts64,types,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,ktime_get_real_ts64,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,simple_read_from_buffer,12254,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,simple_read_from_buffer,assembly-requirements,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,simple_read_from_buffer,assembly: opcode=STAC; effect instruction requires its lowering: STAC,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,emulate_push_stack,12253,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,emulate_push_stack,assembly-requirements,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,emulate_push_stack,assembly: opcode=STAC; effect instruction requires its lowering: STAC,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,fwnode_get_next_child_node,12253,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,fwnode_get_next_child_node,types,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,fwnode_get_next_child_node,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,ktime_get,12253,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,ktime_get,types,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,ktime_get,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,strnlen_user,12253,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,strnlen_user,assembly-requirements,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,strnlen_user,assembly: opcode=STAC; effect instruction requires its lowering: STAC,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,__next_mem_range,12252,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,__next_mem_range,codegen,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,__next_mem_range,codegen: unsupported argument ABI,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,__ns_ref_active_get,12252,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,__ns_ref_active_get,types,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,__ns_ref_active_get,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,__ns_ref_active_put,12252,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,__ns_ref_active_put,types,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,__ns_ref_active_put,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,__wake_up_common,12252,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,__wake_up_common,types,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,__wake_up_common,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,check_zeroed_user,12252,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,check_zeroed_user,assembly-requirements,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,check_zeroed_user,assembly: opcode=STAC; effect instruction requires its lowering: STAC,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,return_to_handler,12252,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,return_to_handler,,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,return_to_handler,,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,__apply_microcode,12251,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,__apply_microcode,assembly-requirements,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,__apply_microcode,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,__irq_disable,12251,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,__irq_disable,types,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,__irq_disable,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,compiler-delta/gain-dependencies.json.gz
+independent blocked source roots,__irq_domain_activate_irq,12251,compiler-delta/gain-dependencies.json.gz
+blocking callee own compiler stage,__irq_domain_activate_irq,types,compiler-delta/gain-dependencies.json.gz
+blocking callee own normalized cause,__irq_domain_activate_irq,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,compiler-delta/gain-dependencies.json.gz
