@@ -1,0 +1,2 @@
+cases,bad,min_bits,max_bits,distinct_bits,patterns,unmasked_tail_wrong,raw
+8192,0,0,4096,4097,16,7266,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/native/0.csv.gz

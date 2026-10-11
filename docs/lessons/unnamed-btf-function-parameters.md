@@ -36,3 +36,26 @@ The recovered [October 4 import-ABI archive](../history/data/i-import-abi-202610
 The [parameter-debug control](../history/data/lk-parameter-debug-20261005.tar.gz.md) supplies another before-load fallback: stale private `lk_scope_use` reports `Invalid arg#2`, optional BTF is discarded, both ordinary programs load, and the harness then fails function-info allocation. The corrected callable descriptions retain a named result pointer and accurate private arity; positive canonical admission and separate development-image execution keep valid inventory. This fixes the description, without claiming that the earlier fallback established independent-global admission or that correct BTF itself grants preemption/RCU authority.
 
 The [refresh collection](../history/data/lk-refresh-20261005.tar.gz.md) retains this fallback for both `mm_free_global_asid` and `special_mapping_close`: Linux #15 rejects the unnamed fault-result parameter as `Invalid arg#2`, libbpf discards optional BTF, and the ordinary program load succeeds before the component loader refuses the missing member description. The named failure extract preserves complete-object refusal separately from the successful individual-provider loads. A zero load return alone does not establish global-member admission.
+
+## Generated scalar popcount helper recurrence (2026-10-11)
+
+The [bitmap prototype](../../experiments/proto/bitmap-popcount-boundary/analysis.md)
+hit the same missing-parameter prerequisite. Its generated `word_popcount`
+helper initially had a correct LLVM scalar prototype but no retained named
+parameter. All five outlined stock program-load controls discarded optional
+BTF, then the unchanged read helper failed a scalar memory access after
+23 or 24 processed instructions. Those are earlier caller-context failures,
+not reduced loop work or successful independent checks.
+
+Adding the argument name `word` and a retained LLVM parameter debug variable
+fixed the description. BPF root and helper instruction bytes were unchanged
+in all five corrected objects. Direct BTF loads in stock Linux 7.1.8 #10 KVM
+confirmed old parameter-name offset 0 with `Invalid arg#1` / rc -22 and corrected
+name `word` at offset 533 with rc 0. The corrected bounded global helpers then
+had named independent successes, while unrestricted roots still exhausted
+the unchanged instruction-work limit. Raw:
+`results/proto-bitmap-popcount-boundary-20261011/`; adjacent initial-loads,
+BTF-metadata and metadata-code CSVs retain the failed mode, exact correction
+and unchanged executable bodies. Naming metadata restored the intended
+verification mode; it did not add pointer authority or make the unrestricted
+loop admissible.

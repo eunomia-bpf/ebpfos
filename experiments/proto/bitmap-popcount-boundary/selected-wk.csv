@@ -1,0 +1,2 @@
+function,id,instructions,load_instructions,rc,errno,own_body_verdict,verifier_message,compilation_cache_key
+__bitmap_weight,15145,92,101,-28,28,not_checked,BPF program is too large. Processed 1000001 insn,22ceb5255ed2e714b4e65396baf6dcb948e167ce72dc3df088ba938a1f9964aa

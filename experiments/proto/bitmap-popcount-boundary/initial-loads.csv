@@ -1,0 +1,9 @@
+object,rc,errno,stage,load_instructions,global_functions,processed,total_states,peak_states,btf_dropped,scalar_memory_failure,raw
+0,-7,7,load,101,0,1000001,8626,8626,0,0,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/initial-loads/0.verifier.gz
+1,-13,13,load,81,0,23,2,2,1,1,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/initial-loads/1.verifier.gz
+2,-13,13,load,81,0,23,2,2,1,1,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/initial-loads/2.verifier.gz
+3,0,22,load,99,2,1936,23,23,0,0,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/initial-loads/3.verifier.gz
+4,-13,13,load,82,0,24,2,2,1,1,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/initial-loads/4.verifier.gz
+5,-13,13,load,82,0,24,2,2,1,1,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/initial-loads/5.verifier.gz
+6,0,22,load,99,2,96,4,4,0,0,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/initial-loads/6.verifier.gz
+7,-13,13,load,82,0,24,2,2,1,1,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/initial-loads/7.verifier.gz

@@ -1,0 +1,3 @@
+attempt,step,rc,detail,raw
+1,btf-check-build,1,size_t needed an explicit conversion to the u32 log_size field,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/btf-host-failed-btf-check-build.log.gz
+2,btf-check-build,0,Same fixed 1 MiB diagnostic buffer with explicit u32 conversion,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/btf-check-build.log.gz

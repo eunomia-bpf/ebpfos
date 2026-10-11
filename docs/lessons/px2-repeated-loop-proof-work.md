@@ -78,3 +78,27 @@ counts separately from wall time, JIT bytes and execution cycles.
 [global verification attribution](global-verification-attribution.md),
 [proof-driver work before the root](verifier-driver-budget-before-root.md),
 [small-loop proof cost](px2-loop-proof-work.md).
+
+## Real Linux bitmap arithmetic boundary (2026-10-11)
+
+The [bitmap popcount prototype](../../experiments/proto/bitmap-popcount-boundary/analysis.md)
+outlined the two `llvm.ctpop.i64` sites in the saved `__bitmap_weight` body
+into one noinline scalar helper. Stock Linux 7.1.8 #10, LLVM 18.1.3/BPF v3
+and real four-vCPU KVM admitted all three static-root controls with a diagnostic
+0–4,096-bit caller range. Inline/global-helper/static-helper work was
+1,936/907/2,203 processed instructions, with 23/20/32 total and peak states.
+Both outlined helpers had the same 24-slot body, and the bounded global had
+a named independent success. Root plus helper shrank from 92 to 72 slots;
+root stack fell from 24 to 16 bytes. Smaller code alone did not mean less
+verification work. The range is diagnostic, not an actual-caller proof.
+
+All three unrestricted global roots still reached 1,000,001 instructions;
+none completed the root or reached a named independent helper check. A
+scalar arithmetic boundary can reduce work once a loop extent is known,
+but does not bound that extent. Separate native KVM execution of the original
+and outlined saved bodies matched an independent bit oracle on 8,192 inputs;
+no BPF entry executed, no cycle cost or WK admission gain was measured.
+Raw: `results/proto-bitmap-popcount-boundary-20261011/`; the adjacent admission,
+shape, named-check and native CSVs preserve counts. Initial unnamed-parameter
+loads discarded BTF and failed at a scalar read before the loop; the
+[parameter lesson](unnamed-btf-function-parameters.md) records that correction.

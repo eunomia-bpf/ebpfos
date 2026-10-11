@@ -1,0 +1,9 @@
+object,shape,root_popcount_calls,root_helper_calls,natural_loops,helper_identical_bytes,raw
+0,inline,2,0,1,not present,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/0.ll.gz
+1,global_helper,0,2,1,1,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/1.ll.gz
+2,static_helper,0,2,1,1,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/2.ll.gz
+3,inline,2,0,1,not present,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/3.ll.gz
+4,global_helper,0,2,1,1,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/4.ll.gz
+5,static_helper,0,2,1,1,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/5.ll.gz
+6,inline,2,0,1,not present,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/6.ll.gz
+7,global_helper,0,2,1,1,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/7.ll.gz
