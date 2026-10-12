@@ -1,0 +1,279 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#ifndef EBPFOS_IMAGE_NONNULL_ARGUMENTS_H
+#define EBPFOS_IMAGE_NONNULL_ARGUMENTS_H
+
+#include "llvm/ADT/SmallPtrSet.h"
+#include "llvm/ADT/SmallVector.h"
+#include "llvm/Analysis/ValueTracking.h"
+#include "llvm/IR/Constants.h"
+#include "llvm/IR/DebugInfoMetadata.h"
+#include "llvm/IR/Dominators.h"
+#include "llvm/IR/GlobalAlias.h"
+#include "llvm/IR/Instructions.h"
+#include "llvm/IR/InstIterator.h"
+#include "llvm/IR/Module.h"
+#include "llvm/IR/Operator.h"
+#include <functional>
+#include <memory>
+#include <string>
+#include <vector>
+
+namespace ebpfos {
+inline constexpr llvm::StringLiteral InferredNonnullAttribute = "ebpfos.inferred.nonnull";
+
+struct ImageNonnullOptions {
+  // Only the complete linked image may close otherwise externally linked
+  // definitions. Address-taking and interposable definitions still refuse.
+  bool completeImage = false;
+  std::function<bool(const llvm::Argument &)> checkedNonnull;
+  // Literal assembler symbol references are not LLVM Value uses. The image
+  // preparation supplies their open targets and unresolved call scope here.
+  std::function<bool(const llvm::Function &)> openCallers;
+};
+struct ImageNonnullArgument {
+  llvm::Function *function = nullptr;
+  unsigned argument = 0;
+  unsigned callers = 0;
+  bool inferred = false;
+  std::string reason;
+};
+struct ImageNonnullResult {
+  std::vector<ImageNonnullArgument> arguments;
+  unsigned inferred = 0;
+  unsigned rounds = 0;
+};
+
+// Existing source contracts are checked later at every BPF call. LLVM's
+// optimization-only nonnull attribute and dereferenceable are not contracts.
+inline bool checkedNonnullArgument(const llvm::Argument &argument) {
+  using namespace llvm;
+  auto *scope = argument.getParent()->getSubprogram();
+  if (!scope) return false;
+  for (DINode *node : scope->getRetainedNodes()) {
+    auto *variable = dyn_cast<DILocalVariable>(node);
+    if (!variable || variable->getScope() != scope ||
+        variable->getArg() != argument.getArgNo() + 1) continue;
+    auto *annotations = variable->getAnnotations().get();
+    if (!annotations) continue;
+    for (const MDOperand &metadata : annotations->operands()) {
+      auto *tuple = dyn_cast_or_null<MDNode>(metadata.get());
+      if (!tuple || tuple->getNumOperands() != 2) continue;
+      auto *kind = dyn_cast_or_null<MDString>(tuple->getOperand(0));
+      auto *value = dyn_cast_or_null<MDString>(tuple->getOperand(1));
+      if (kind && value && kind->getString() == "btf_decl_tag" &&
+          value->getString() == "arg:nonnull") return true;
+    }
+  }
+  return false;
+}
+
+namespace image_nonnull_detail {
+inline bool closedCalls(llvm::Value &value, llvm::Function &function,
+    llvm::SmallPtrSetImpl<llvm::Value *> &seen,
+    llvm::SmallVectorImpl<llvm::CallBase *> &calls) {
+  using namespace llvm;
+  if (!seen.insert(&value).second) return true;
+  for (Use &use : value.uses()) {
+    User *user = use.getUser();
+    if (auto *call = dyn_cast<CallBase>(user)) {
+      if (!call->isCallee(&use) || call->getCalledOperand()->stripPointerCastsAndAliases() != &function ||
+          call->getFunctionType() != function.getFunctionType() ||
+          call->getCallingConv() != function.getCallingConv()) return false;
+      if (llvm::find(calls, call) == calls.end()) calls.push_back(call);
+    } else if (auto *alias = dyn_cast<GlobalAlias>(user)) {
+      if (!alias->hasLocalLinkage() || alias->isInterposable() ||
+          !closedCalls(*alias, function, seen, calls)) return false;
+    } else if (auto *operation = dyn_cast<Operator>(user)) {
+      if (operation->getOpcode() != Instruction::BitCast ||
+          !closedCalls(*cast<Value>(user), function, seen, calls)) return false;
+    } else return false;
+  }
+  return true;
+}
+
+// A candidate is an original pointer expression, including pointer-typed
+// loads and ordinary direct-call returns when the source checks NULL. Such a
+// check establishes address bits only, not a modeled pointee. The declared
+// contract must also pass every actual verifier call check for pointer type,
+// bounds, address space and lifetime. Integer-to-pointer conversions, poison
+// and opaque assembly are excluded even if the source compares them to NULL.
+inline bool sourceOrigin(llvm::Value *value,
+                        llvm::SmallPtrSetImpl<llvm::Value *> &active) {
+  using namespace llvm;
+  if (!value->getType()->isPointerTy() || !active.insert(value).second) return false;
+  bool result = false;
+  if (isa<Argument>(value) || isa<AllocaInst>(value) || isa<GlobalVariable>(value) ||
+      isa<LoadInst>(value)) result = true;
+  else if (auto *call = dyn_cast<CallBase>(value)) {
+    auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
+    result = callee && !callee->isIntrinsic();
+  } else if (auto *cast = dyn_cast<BitCastOperator>(value))
+    result = sourceOrigin(cast->getOperand(0), active);
+  else if (auto *gep = dyn_cast<GEPOperator>(value))
+    result = sourceOrigin(gep->getPointerOperand(), active);
+  else if (auto *select = dyn_cast<SelectInst>(value))
+    result = sourceOrigin(select->getTrueValue(), active) && sourceOrigin(select->getFalseValue(), active);
+  else if (auto *phi = dyn_cast<PHINode>(value)) {
+    result = phi->getNumIncomingValues() != 0;
+    for (Value *incoming : phi->incoming_values()) result &= sourceOrigin(incoming, active);
+  }
+  active.erase(value);
+  return result;
+}
+
+inline bool nonzeroIncomingEdge(llvm::Value *value, llvm::BasicBlock &from,
+                                llvm::BasicBlock &to) {
+  using namespace llvm;
+  auto *branch = dyn_cast<BranchInst>(from.getTerminator());
+  if (!branch || !branch->isConditional() || branch->getSuccessor(0) == branch->getSuccessor(1)) return false;
+  auto *comparison = dyn_cast<ICmpInst>(branch->getCondition());
+  if (!comparison || (comparison->getPredicate() != CmpInst::ICMP_EQ &&
+                      comparison->getPredicate() != CmpInst::ICMP_NE)) return false;
+  Value *left = comparison->getOperand(0), *right = comparison->getOperand(1);
+  if (isa<ConstantPointerNull>(left)) std::swap(left, right);
+  if (left != value || !isa<ConstantPointerNull>(right)) return false;
+  unsigned nonzeroSuccessor = comparison->getPredicate() == CmpInst::ICMP_NE ? 0 : 1;
+  return branch->getSuccessor(nonzeroSuccessor) == &to;
+}
+
+inline bool objectAddress(llvm::Value *value, const llvm::DataLayout &layout,
+                          llvm::SmallPtrSetImpl<llvm::Value *> &active,
+                          uint64_t &bytes, uint64_t &offset) {
+  using namespace llvm;
+  if (!active.insert(value).second) return false;
+  bool result = false;
+  offset = 0;
+  if (auto *global = dyn_cast<GlobalVariable>(value)) {
+    if (!global->hasExternalWeakLinkage() && global->getValueType()->isSized()) {
+      TypeSize size = layout.getTypeAllocSize(global->getValueType());
+      if (!size.isScalable() && size.getFixedValue()) { bytes = size.getFixedValue(); result = true; }
+    }
+  } else if (auto *allocation = dyn_cast<AllocaInst>(value)) {
+    auto size = allocation->getAllocationSize(layout);
+    if (size && !size->isScalable() && size->getFixedValue()) { bytes = size->getFixedValue(); result = true; }
+  } else if (auto *cast = dyn_cast<BitCastOperator>(value))
+    result = objectAddress(cast->getOperand(0), layout, active, bytes, offset);
+  else if (auto *gep = dyn_cast<GEPOperator>(value)) {
+    APInt delta(layout.getIndexTypeSizeInBits(gep->getType()), 0);
+    uint64_t base = 0;
+    if (gep->accumulateConstantOffset(layout, delta) && !delta.isNegative() &&
+        delta.getActiveBits() <= 64 && objectAddress(gep->getPointerOperand(), layout, active, bytes, base)) {
+      uint64_t addition = delta.getZExtValue();
+      if (base < bytes && addition < bytes - base) { offset = base + addition; result = true; }
+    }
+  }
+  active.erase(value);
+  return result;
+}
+} // namespace image_nonnull_detail
+
+// Reusable nullability evidence at the original source call/store. A source
+// NULL edge or an established formal can justify declaring a nonnull contract;
+// each actual call must still pass L1 pointer/type/bounds/lifetime checks.
+// LLVM nonnull attributes, dereferences and assumptions do not seed inference.
+inline bool sourceNonnullAt(llvm::Value *value, llvm::Instruction &site,
+    llvm::DominatorTree &dominance,
+    const llvm::SmallPtrSetImpl<const llvm::Argument *> &inferred,
+    const ImageNonnullOptions &options = {}) {
+  using namespace llvm;
+  const DataLayout &layout = site.getModule()->getDataLayout();
+  SmallPtrSet<Value *, 16> active;
+  if (!image_nonnull_detail::sourceOrigin(value, active)) return false;
+  auto implied = isImpliedByDomCondition(CmpInst::ICMP_NE, value,
+      ConstantPointerNull::get(cast<PointerType>(value->getType())), &site, layout);
+  if (implied && *implied) return true;
+  std::function<bool(Value *)> prove = [&](Value *candidate) {
+    if (!active.insert(candidate).second) return false;
+    bool result = false;
+    if (auto *argument = dyn_cast<Argument>(candidate))
+      result = inferred.count(argument) || checkedNonnullArgument(*argument) ||
+          (options.checkedNonnull && options.checkedNonnull(*argument));
+    else if (auto *cast = dyn_cast<BitCastOperator>(candidate)) result = prove(cast->getOperand(0));
+    else if (auto *select = dyn_cast<SelectInst>(candidate))
+      result = prove(select->getTrueValue()) && prove(select->getFalseValue());
+    else if (auto *phi = dyn_cast<PHINode>(candidate)) {
+      result = phi->getNumIncomingValues() != 0;
+      for (unsigned i = 0; i < phi->getNumIncomingValues(); ++i) {
+        Value *input = phi->getIncomingValue(i);
+        // Each predecessor may itself contain the source NULL branch.
+        Instruction &edge = *phi->getIncomingBlock(i)->getTerminator();
+        if (input == candidate ||
+            (!image_nonnull_detail::nonzeroIncomingEdge(input, *phi->getIncomingBlock(i), *phi->getParent()) &&
+             !sourceNonnullAt(input, edge, dominance, inferred, options))) {result = false; break;}
+      }
+    } else {
+      SmallPtrSet<Value *,16> path;
+      uint64_t bytes = 0, offset = 0;
+      result = image_nonnull_detail::objectAddress(candidate, layout, path, bytes, offset);
+    }
+    active.erase(candidate);
+    return result;
+  };
+  return prove(value);
+}
+
+inline ImageNonnullResult inferImageNonnullArguments(llvm::Module &module,
+                                                      const ImageNonnullOptions &options = {}) {
+  using namespace llvm;
+  ImageNonnullResult result;
+  struct Definition { Function *function; SmallVector<CallBase *,8> calls; bool closed; bool physical; };
+  std::vector<Definition> definitions;
+  SmallPtrSet<const Argument *,32> facts;
+  DenseMap<Function *, std::unique_ptr<DominatorTree>> dominators;
+  DenseMap<Function *, SmallVector<CallBase *,8>> directCalls;
+  for (Function &caller : module) for (Instruction &instruction : instructions(caller))
+    if (auto *call = dyn_cast<CallBase>(&instruction))
+      if (auto *target = dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases()))
+        directCalls[target].push_back(call);
+  for (Function &function : module) {
+    // Old inference is never an input seed: rerunning after a new NULL caller
+    // must remove the old contract. Genuine checked source contracts remain.
+    for (Argument &argument : function.args()) function.removeParamAttr(argument.getArgNo(), InferredNonnullAttribute);
+    if (function.isDeclaration()) continue;
+    Definition definition{&function, {}, false, options.openCallers && options.openCallers(function)};
+    SmallPtrSet<Value *,16> seen;
+    SmallVector<CallBase *,8> observed;
+    bool closedUses = image_nonnull_detail::closedCalls(function, function, seen, observed);
+    definition.calls = std::move(directCalls[&function]);
+    definition.closed = !definition.physical && !function.isVarArg() && !function.isInterposable() &&
+        (function.hasLocalLinkage() || options.completeImage) && closedUses && !definition.calls.empty();
+    definitions.push_back(std::move(definition));
+  }
+  // One iteration consumes only previously grounded facts, never a proposed
+  // result from its own caller cycle. Finite pointer formals bound termination.
+  bool changed;
+  do {
+    changed = false;
+    SmallVector<const Argument *,32> next;
+    for (Definition &definition : definitions) {
+      if (!definition.closed) continue;
+      for (Argument &argument : definition.function->args()) {
+        if (!argument.getType()->isPointerTy() || facts.count(&argument)) continue;
+        bool all = true;
+        for (CallBase *call : definition.calls) {
+          auto &tree = dominators[call->getFunction()];
+          if (!tree) tree = std::make_unique<DominatorTree>(*call->getFunction());
+          if (argument.getArgNo() >= call->arg_size() ||
+              !sourceNonnullAt(call->getArgOperand(argument.getArgNo()), *call, *tree, facts, options)) { all = false; break; }
+        }
+        if (all) next.push_back(&argument);
+      }
+    }
+    for (const Argument *argument : next) changed |= facts.insert(argument).second;
+    ++result.rounds;
+  } while (changed);
+  for (Definition &definition : definitions) {
+    for (Argument &argument : definition.function->args()) {
+      if (!argument.getType()->isPointerTy()) continue;
+      bool inferred = facts.count(&argument);
+      result.arguments.push_back({definition.function, argument.getArgNo(),
+          unsigned(definition.calls.size()), inferred,
+          inferred ? "all-callers-nonnull" : definition.physical ? "open-physical-callers" : definition.closed ? "unproved-caller" : "open-call-uses"});
+      if (inferred) { definition.function->addParamAttr(argument.getArgNo(),
+          Attribute::get(module.getContext(), InferredNonnullAttribute)); ++result.inferred; }
+    }
+  }
+  return result;
+}
+} // namespace ebpfos
+#endif

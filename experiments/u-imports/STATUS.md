@@ -1,5 +1,13 @@
 # U — generic effect compiler rules
 
+[Generic image nullability/CSV](image-nonnull-20261012.md): argument facts now
+cross extraction into checked BTF contracts; physical assembler callers stay
+accounted. Linked source has 813 candidates; zone/copy interfaces and ring
+fields remain unresolved. 47 argument / 29 MC / 13 emitter controls, 31 real KVM
+loads and 2,048 separate-native source records pass. Kernel `c51102437`, fixture-free
+image `537ff7025036`; zero original gains, annotations +0 / total 1. WK acceptance
+pending; construction, linked/deleted phase and caller proofs remain open.
+
 Latest completed WK `082200Z`: **17,932 compiled / 3,176 own-body admitted /
 2,866 closure-complete**; +101/+0/+0 versus `032234Z`, with zero named admission or closure losses on the same IR/BTF/guest image. The following selected-body readback retains the earlier `032234Z` context.
 [Named U readback/CSV](wk-032234-readback-20261012.md) retains 23 selected

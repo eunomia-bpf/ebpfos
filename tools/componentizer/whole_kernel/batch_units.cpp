@@ -8,6 +8,8 @@
 #include "../component_link/register_results.h"
 #include "../static_calls/binding.h"
 #include "../idioms/percpu_sources.h"
+#include "../idioms/image_nonnull_arguments.h"
+#include "../idioms/image_nonnull_assembly.h"
 #include "../idioms/percpu_selection.h"
 #include "../idioms/address_value_arguments.h"
 #include "../idioms/scalar_index_arguments.h"
@@ -259,6 +261,19 @@ int main(int argc, char **argv) {
   if (Prepare)
     errs() << "CALLSITE_CONTRACTS nonnull_arguments="
            << component_link::inferCallsiteContracts(*source) << '\n';
+  // Close source pointer contracts only while every actual caller is present.
+  // A custom parameter fact survives extraction without feeding LLVM's
+  // undefined-behaviour optimizations. BTF call checking enforces it later.
+  if (Prepare) {
+    ebpfos::ImageNonnullOptions options;
+    options.completeImage = true;
+    auto assembly = ebpfos::collectImageNonnullAssembly(*source);
+    options.openCallers = [&](const Function &function) { return assembly.opens(function); };
+    auto nonnull = ebpfos::inferImageNonnullArguments(*source, options);
+    errs() << "IMAGE_NONNULL_ARGUMENTS arguments=" << nonnull.inferred
+           << " rounds=" << nonnull.rounds
+           << " assembly_open_exports=" << assembly.openExportedScope << '\n';
+  }
   // Callee bodies are available here and become declarations in each unit.
   // Retain the compiler's required scalar-object ABI across that boundary.
   // This adds no LLVM nonnull fact and does not replace callee verification.

@@ -1,0 +1,59 @@
+scope,item,value,detail
+diagnostic,source_only_initial,1381,not the final assembly-aware image fact set
+diagnostic,source_only_guarded,1557,not the final assembly-aware image fact set
+host,contracts,13,instructions and existing parameter contracts preserved
+kvm_load,primitive-null,0,expected=0;message=1;executed=0
+kvm_load,primitive-scalar,0,expected=0;message=1;executed=0
+kvm_load,typed-null,0,expected=0;message=1;executed=0
+kvm_load,typed-scalar,0,expected=0;message=1;executed=0
+kvm_load,typed-task,1,expected=1;message=1;executed=0
+kvm_load,primitive-task,1,expected=1;message=1;executed=0
+kvm_load,primitive-stack,1,expected=1;message=1;executed=0
+kvm_load,typed-stack,0,expected=0;message=1;executed=0
+kvm_load,typed-field-nullable,0,expected=0;message=1;executed=0
+kvm_load,typed-field-guarded,1,expected=1;message=1;executed=0
+kvm_load,typed-wrong-pointee,0,expected=0;message=1;executed=0
+kvm_load,typed-wrong-pointee-root,0,expected=0;message=1;executed=0
+kvm_load,typed-interior,0,expected=0;message=1;executed=0
+kvm_load,typed-wrong-space-user,0,expected=0;message=1;executed=0
+kvm_load,typed-wrong-space-percpu,0,expected=0;message=1;executed=0
+kvm_load,typed-write,0,expected=0;message=1;executed=0
+kvm_load,primitive-write,0,expected=0;message=1;executed=0
+kvm_load,typed-nullable-reload,0,expected=0;message=1;executed=0
+kvm_load,typed-guarded-reload,1,expected=1;message=1;executed=0
+kvm_load,typed-untrusted-task,0,expected=0;message=1;executed=0
+kvm_load,typed-null-cast,0,expected=0;message=1;executed=0
+kvm_load,old-probe-null-forward,0,expected=0;message=1;executed=0
+kvm_load,old-probe-scalar-forward,0,expected=0;message=1;executed=0
+kvm_load,compat-primitive-null,1,expected=1;message=1;executed=0
+kvm_load,compat-primitive-scalar,1,expected=1;message=1;executed=0
+kvm_load,compat-typed-null,1,expected=1;message=1;executed=0
+kvm_load,compat-typed-scalar,1,expected=1;message=1;executed=0
+kvm_load,typed-contradictory-nullable,0,expected=0;message=1;executed=0
+kvm_load,callback-null-context,0,expected=0;message=1;executed=0
+kvm_load,freplace-target,1,expected=1;message=1;executed=0
+kvm_load,freplace-nonnull,0,expected=0;message=1;executed=0
+kvm_execution,generated_reader_processed,18,independent global uses the inferred non-null contract
+differential,records,2048,same source on separate native Linux; exact outputs
+originals,admission_gains,0,WK containing measurement pending
+annotations,added,0,U total 1
+identity,candidate_image,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,SHA-256
+identity,candidate_vmlinux,78e3ae73e635875fb05740638c742a99926146b76f4e6425d21fc6b2c9c5302d,SHA-256
+identity,native_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,SHA-256
+identity,fixture,a6b938352b52f9d14aab3d027f01420e78260f18f67455036b6dcf0ee3aaa542,SHA-256
+host,argument_analysis,47,no optimizer nonnull; instructions preserved; stale facts recomputed
+host,assembly_caller_analysis,29,hidden calls/addresses/aliases/LTO names/raw bytes accounted
+source_analysis,final_inferred_arguments,813,29820 pointer formals; physical-call-closed raw
+source_analysis,pointer_formals,29820,unmodified linked IR analyzed in place
+source_analysis,rounds,11,least fixed point
+source_analysis,assembly_templates,537,0 failed
+source_analysis,symbol_references,11206,structural LLVM MC
+source_analysis,unresolved_transfers,1,exported interfaces open
+source_analysis,raw_executable_templates,8,unresolved caller scope
+original_source,_prb_read_valid:argument0,0,direct_callers=31;unproved-caller
+original_source,_prb_read_valid:argument1,1,direct_callers=31;all-callers-nonnull
+original_source,_prb_read_valid:argument2,0,direct_callers=31;unproved-caller
+original_source,_prb_read_valid:argument3,0,direct_callers=31;unproved-caller
+original_source,__mod_zone_page_state:argument0,0,direct_callers=60;open-physical-callers
+original_source,_copy_from_user:argument0,0,direct_callers=184;open-physical-callers
+original_source,_copy_from_user:argument1,0,direct_callers=184;open-physical-callers

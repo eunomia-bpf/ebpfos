@@ -266,7 +266,22 @@ construction/publication proof. It reports exact instances, source values and
 possible clobbers; it grants no field read fact or pointer lifetime. The real
 ring constructor's descriptor/info/data postconditions remain unresolved,
 while the zone's boot initializer supplies two nonzero source-address results.
-Dynamic setup/reset, checked callers and publication remain open. Twenty-three
+Dynamic setup/reset, checked callers and publication remain open. Twenty-five
 host controls, 31 compatibility controls and 2,048 separate-native private
 constructor observations pass; all existing tables remain exact. Annotations
 added 0, total 1; no original admission gain, WK containing check pending.
+
+[Image argument nullability/CSV](../../experiments/u-imports/image-nonnull-20261012.md)
+computes grounded caller facts before extraction and emits checked global
+`arg:nonnull` contracts while preserving source NULL branches and other argument
+roles. LLVM MC accounts for physical calls and symbol/address uses, including
+raw executable bytes; unresolved exported interfaces remain open. The linked
+source reports 813 candidates, not 813 admissions. The generic kernel contract
+accepts `arg:untrusted` with `arg:nonnull` only after checking an actual non-null
+pointer, address space and matching pointee. Probe-only NULL casts and old
+untrusted arguments cannot establish that precondition; no trust, lifetime,
+field read promotion or write permission follows. Forty-seven argument,
+29 assembler and 13 emitter controls, 31 KVM load controls and 2,048
+separate-native source observations pass. Ring construction and zone/copy
+caller closure remain open; annotations added 0, total 1. WK containing
+acceptance remains pending.

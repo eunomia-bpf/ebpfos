@@ -19,6 +19,7 @@
 #include "idioms/writable_scalar_arguments.h"
 #include "idioms/inlined_scalar_outputs.h"
 #include "idioms/buffer_size_arguments.h"
+#include "idioms/image_nonnull_contracts.h"
 #include "idioms/writable_byte_arguments.h"
 #include "idioms/fixed_memory_equality.h"
 #include "idioms/pointer_exchange_values.h"
@@ -1623,6 +1624,8 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
           if (found!=replacements.end())value->setVariable(found->second);
         }
     }
+    tagged += ebpfos::describeImageNonnullArguments(module,
+        ebpfos::hasUntrustedNonnullArguments(types.image));
     return tagged;
 }
 struct CallTypes : PassInfoMixin<CallTypes> {

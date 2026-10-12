@@ -435,3 +435,7 @@ the caller's user domain qualifier while preserving pointee, wrappers and
 physical signature. Other domain/lifetime tags refuse. It grants no user-memory
 access, extent or runtime limit; twenty host expectations pass and WK measures
 the actual containing call.
+
+## Probe-only pointers do not establish non-null caller facts, 2026-10-12
+
+The [shared nullability contract/CSV](../../experiments/u-imports/image-nonnull-20261012.md) found that `bpf_rdonly_cast(NULL, type)` and old untrusted global formals can lack `PTR_MAYBE_NULL` while still representing NULL. Fault-safe reads explain that historic abstract state; it cannot satisfy the new explicit non-null caller obligation. The final generic contract refuses these probe-only origins without granting trust or changing old probe behavior. Real KVM controls reject both the cast and NULL/scalar forwarding through an old global. A NULL guard on a native typed field passes, while an unchecked field rejects. The field's construction, lifetime and publication remain separate obligations governed by [the memory model](../idioms/memory-model.md).
