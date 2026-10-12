@@ -137,7 +137,8 @@ def audit(run):
     rounds = 0
     while True:
         following = {name for name in complete if name in graph and not int(graph[name]['indirect'])
-            and all(callee in complete for callee in graph[name]['callees'].split(',') if callee)}
+            and all(callee in complete or callee in set(filter(None, graph[name].get('native_callees', '').split(',')))
+                    for callee in graph[name]['callees'].split(',') if callee)}
         rounds += 1
         if following == complete:
             break
@@ -151,6 +152,10 @@ def audit(run):
     compiler_failures = 0
     with RawDirectory(run / 'compile') as raw:
         for row in allrows:
+            if row.get('native_entry'):
+                assert not row['compiled'] and not row['admitted']
+                assert graph[row['function']]['native_entry'] == row['native_entry']
+                continue
             if row['compiled']:
                 continue
             data = raw.read(f"{row['id']}/{row['compiler_stage']}.gz")

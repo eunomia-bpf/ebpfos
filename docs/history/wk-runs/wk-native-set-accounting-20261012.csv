@@ -1,0 +1,62 @@
+kind,function,rank,compiled_functions_blocked,cause,owner,own_body_verdict,value
+entry,__const_udelay,2,13230,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,ktime_get_with_offset,4,13206,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,fwnode_property_read_int_array,5,13205,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,strncpy_from_user,6,13204,assembly: opcode=STAC; effect instruction requires its lowering: STAC,P,not_compiled,
+entry,native_write_cr4,8,13203,assembly: opcode=MOV64cr; control-register transfer requires its image descriptor,P,not_compiled,
+entry,ktime_get_real_ts64,10,13201,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,fwnode_get_next_child_node,11,13200,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,ktime_get,12,13200,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,strnlen_user,13,13200,assembly: opcode=STAC; effect instruction requires its lowering: STAC,P,not_compiled,
+entry,__next_mem_range,15,13199,codegen: unsupported argument ABI,V,not_compiled,
+entry,__ns_ref_active_get,16,13199,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,__ns_ref_active_put,17,13199,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,__wake_up_common,18,13199,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,check_zeroed_user,19,13199,assembly: opcode=STAC; effect instruction requires its lowering: STAC,P,not_compiled,
+entry,__irq_disable,22,13198,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,__irq_domain_activate_irq,23,13198,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,__next_mem_range_rev,24,13198,codegen: unsupported argument ABI,V,not_compiled,
+entry,__vfs_getxattr,25,13198,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,_prb_commit,26,13198,assembly: opcode=STI; effect instruction requires its lowering: STI,P,not_compiled,
+entry,clockevents_shutdown,27,13198,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,filter_match_preds,28,13198,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,folio_mark_dirty,29,13198,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,kallsyms_lookup_names,30,13198,codegen: BPF stack limit exceeded,U,not_compiled,
+entry,native_io_delay,31,13198,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,V,not_compiled,
+entry,__d_lookup_rcu_op_compare,32,13197,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,__perf_event_stop,42,13197,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,__rdgsbase_inactive,43,13197,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,P,not_compiled,
+entry,__vfs_removexattr,44,13197,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,bpf_selem_unlink_storage_nolock_misc,47,13197,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,clockevents_exchange_device,48,13197,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,cpuidle_play_dead,49,13197,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,default_idle,50,13197,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,P,not_compiled,
+entry,event_sched_out,51,13197,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,event_triggers_call,52,13197,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,fwnode_property_present,53,13197,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,hlt_play_dead,54,13197,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,P,not_compiled,
+entry,irq_chip_compose_msi_msg,55,13197,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,ktime_get_real_ts64_mg,56,13197,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,mwait_idle,57,13197,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,P,not_compiled,
+entry,play_dead_common,58,13197,assembly: opcode=CLI; effect instruction requires its lowering: CLI,P,not_compiled,
+entry,special_mapping_close,59,13197,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,special_mapping_fault,60,13197,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,special_mapping_mremap,61,13197,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+entry,trace_init_iter,62,13197,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,
+initial,__ebpfos_bound_apic_call_write,,,,,,operator-selected first six
+initial,_copy_from_user,,,,,,operator-selected first six
+initial,__ebpfos_bound_apic_call_read,,,,,,operator-selected first six
+initial,copy_from_kernel_nofault,,,,,,operator-selected first six
+initial,_prb_read_valid,,,,,,operator-selected first six
+initial,__mod_zone_page_state,,,,,,operator-selected first six
+completed_headline,,,,,,,compiled=18287
+completed_headline,,,,,,,admitted=3179
+completed_headline,,,,,,,closure_complete=2873
+host_control,python_tests,,,,,,97
+host_control,python_tests_failed,,,,,,0
+host_control,native_inventory_controls,,,,,,7
+host_control,lazy_extraction_control_groups,,,,,,8
+host_control,kvm_calls,,,,,,0
+host_control,native_set_admission_effect,,,,,,pending SC registered kfunc calls and matching-image WK measurement
+host_control,reader_sha256,,,,,,23a70d7beefa43aeca31704e5c9ebf6545c87a447cbde539df93d846a4d2321c
+host_control,guest_transition_tests,,,,,,8

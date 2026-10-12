@@ -268,3 +268,7 @@ rejects selection/range/shard/inventory flags in that mode before input parsing;
 apply them during extraction. Eight rejected option combinations and existing
 selection controls pass. Corrected extraction retains only the two priority
 bodies; preparation output supplies neither compilation nor admission counts.
+
+## Declared native boundaries, 2026-10-12
+
+The operator’s current-stage [native-set plan](../native-set.md) is measured by the [WK accounting controls and ranked readback/CSV](../history/wk-runs/wk-native-set-accounting-20261012.md). A name-only allowlist would incorrectly close the unlowered caller in the host counterexample. Record actual direct `.ksyms` imports carrying the compiler’s native-entry metadata per caller; unmarked and mixed calls remain ordinary dependencies. Retain deleted native source names as declaration-only inventory rows, emitting no placeholder unit and claiming neither eBPF compilation nor own-body admission. Only the caller’s real named verifier success can contribute admission, and rejected/indirect/ordinary unadmitted dependencies still block closure. These controls add no KVM result; SC registration and the matching-image admission effect remain pending.

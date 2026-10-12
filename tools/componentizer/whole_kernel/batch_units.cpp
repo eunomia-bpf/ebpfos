@@ -309,7 +309,7 @@ int main(int argc, char **argv) {
   }
   raw_fd_ostream manifest(Out + "/functions-" + std::to_string(Shard) + ".tsv", ec);
   if (ec) { errs() << ec.message(); return 1; }
-  manifest << "id\tfunction\tcallees\tindirect\tassembly\n";
+  manifest << "id\tfunction\tcallees\tindirect\tassembly\tnative_callees\tnative_entry\n";
   component_link::CodeDependencies dependencies;
   whole_kernel::AssemblyDeclarations assemblyDeclarations;
   std::set<std::string> selectedFunctions(SelectFunctions.begin(), SelectFunctions.end());
@@ -321,22 +321,34 @@ int main(int argc, char **argv) {
     if (!Select.empty() && !llvm::is_contained(Select,index)) continue;
     if (!selectedFunctions.empty() && !selectedFunctions.count(root.getName().str())) continue;
     materializeBody(root);
-    std::set<std::string> calls; unsigned indirect = 0, assembly = 0;
+    std::set<std::string> calls, nativeCalls, ordinaryCalls; unsigned indirect = 0, assembly = 0;
     for (auto *target : dependencies.forFunction(root)) calls.insert(target->getName().str());
     for (Instruction &i : instructions(root)) if (auto *c = dyn_cast<CallBase>(&i)) {
       if (c->isInlineAsm()) { ++assembly; continue; }
       auto *f = dyn_cast<Function>(c->getCalledOperand()->stripPointerCastsAndAliases());
       if (f && !f->isIntrinsic()) calls.insert(f->getName().str());
       else if (!f && !ebpfos::cpuSelectionSource(*c)) ++indirect;
+      // Only an actual direct .ksyms import marked by NativeSet closes this
+      // caller's native edge. Other references to the same name stay open.
+      bool nativeCall=false;
+      if (f && f->isDeclaration() && f->getSection()==".ksyms")
+        if (auto *entry=c->getMetadata("ebpfos.native.entry"); entry && entry->getNumOperands()==4)
+          if (auto *name=dyn_cast<MDString>(entry->getOperand(1)); name && name->getString()==f->getName())
+            nativeCall=true;
+      if(f && !f->isIntrinsic())(nativeCall ? nativeCalls : ordinaryCalls).insert(f->getName().str());
       if (auto *binding = c->getMetadata("ebpfos.binding")) {
         for (auto *target : ebpfos::bindingTargets(*binding)) calls.insert(target->getName().str());
         if (!ebpfos::bindingComplete(*binding)) ++indirect;
       }
     }
+    for(auto &name:ordinaryCalls)nativeCalls.erase(name);
     manifest << index << '\t' << root.getName() << '\t';
     bool first = true;
     for (auto &name : calls) { if (!first) manifest << ','; manifest << name; first = false; }
-    manifest << '\t' << indirect << '\t' << assembly << '\n'; manifest.flush();
+    manifest << '\t' << indirect << '\t' << assembly << '\t';
+    first=true;
+    for (auto &name:nativeCalls) {if(!first)manifest << ',';manifest << name;first=false;}
+    manifest << '\t' << '\n'; manifest.flush();
     if (Inventory) continue;
     auto unit = std::make_unique<Module>(source->getModuleIdentifier(), context);
     unit->setDataLayout(source->getDataLayout()); unit->setTargetTriple(source->getTargetTriple());
@@ -398,6 +410,27 @@ int main(int argc, char **argv) {
     if (!writeUnit(*unit, stream)) return 1;
     stream.close();
     outs() << index << '\n'; outs().flush();
+  }
+  // Deleted native source bodies still have original names in NativeSet's
+  // inventory. Retain declaration-only rows, including aliases removed by
+  // GlobalDCE, so WK keeps its original source denominator without inventing
+  // a compiled unit or an admitted native body.
+  if (auto *native=source->getNamedMetadata("ebpfos.native.entries")) {
+    std::set<std::string> recorded;
+    for (auto *entry:native->operands()) {
+      if(entry->getNumOperands()!=4)continue;
+      auto *name=dyn_cast<MDString>(entry->getOperand(0));
+      auto *symbol=dyn_cast<MDString>(entry->getOperand(1));
+      if(!name || !symbol || !recorded.insert(name->getString().str()).second)continue;
+      if(auto *function=source->getFunction(name->getString());function && !function->isDeclaration()) {
+        errs()<<"native inventory still has a definition: "<<name->getString()<<'\n';return 1;
+      }
+      unsigned index=id++;
+      if ((Limit && index >= Limit) || index < Start || (Count && index - Start >= Count) || index % Shards != Shard) continue;
+      if (!Select.empty() && !llvm::is_contained(Select,index)) continue;
+      if (!selectedFunctions.empty() && !selectedFunctions.count(name->getString().str())) continue;
+      manifest<<index<<'\t'<<name->getString()<<"\t\t0\t0\t\t"<<symbol->getString()<<'\n';
+    }
   }
   rusage usage{};
   if (!getrusage(RUSAGE_SELF, &usage)) errs() << "WK_EXTRACT_PEAK_KIB " << usage.ru_maxrss << '\n';

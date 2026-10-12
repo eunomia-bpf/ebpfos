@@ -29,7 +29,8 @@ def record(run, original_names, inventory, rows, metrics):
         before = previous_gradients(baseline, original_names)['compiled']
         delta = dict(net=len(compiled)-len(before), gained=sorted(compiled-before),
                      lost=sorted(before-compiled))
-    causes = Counter(row['compiler_cause'] for row in originals if not row['compiled'])
+    causes = Counter(row['compiler_cause'] for row in originals
+                     if not row['compiled'] and not row.get('native_entry'))
     reach = Reachability({row['function']: row for row in inventory})
     blocked = Counter()
     missing_roots = 0
@@ -42,6 +43,7 @@ def record(run, original_names, inventory, rows, metrics):
         original_denominator=len(original_names), inventory=len(saved),
         compiled_originals=len(compiled), compiled_total=sum(row['compiled'] for row in saved),
         compiled_auxiliary=sum(row['compiled'] for row in saved if row['function'] not in original_names),
+        native_entries=sorted({row['native_entry'] for row in saved if row.get('native_entry')}),
         auxiliary_total=len(saved)-len(original_names),
         baseline=str(baseline) if baseline else None, delta=delta,
         cache_elapsed_seconds=metrics['elapsed_seconds'], operations=metrics['operations'],

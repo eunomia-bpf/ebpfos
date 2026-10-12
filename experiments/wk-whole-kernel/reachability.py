@@ -1,10 +1,11 @@
 """Reuse source-graph closures across mutually recursive functions."""
+from native_dependencies import ebpf_callees
 
 
 class Reachability:
     def __init__(self, graph):
         self.graph = graph
-        self.edges = {name: tuple(filter(None, row['callees'].split(',')))
+        self.edges = {name: ebpf_callees(row)
                       for name, row in graph.items()}
         reverse = {name: [] for name in graph}
         for name, edges in self.edges.items():

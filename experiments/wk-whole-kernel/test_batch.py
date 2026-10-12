@@ -880,7 +880,8 @@ processed 12 insns (limit 1000000)
             self.assertEqual(previous_gradients(previous),expected_names)
             prune(root,publisher=lambda *args:None)
             import shutil
-            shutil.rmtree(previous)
+            if previous.exists():
+                shutil.rmtree(previous)
             self.assertEqual(gradient_delta(iter(after),previous),expected)
             self.assertEqual(previous_gradients(previous),expected_names)
 

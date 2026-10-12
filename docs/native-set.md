@@ -62,8 +62,54 @@ as a satisfied dependency.
 | `__mod_zone_page_state` | maybe-NULL memory access | U |
 | `_prb_read_valid` | maybe-NULL pointer arithmetic | U |
 | APIC read/write binding targets | target set not closed | SC |
+| `__const_udelay` | 13,230 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `ktime_get_with_offset` | 13,206 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `fwnode_property_read_int_array` | 13,205 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `strncpy_from_user` | 13,204 compiled roots blocked: assembly: opcode=STAC; effect instruction requires its lowering: STAC | P |
+| `native_write_cr4` | 13,203 compiled roots blocked: assembly: opcode=MOV64cr; control-register transfer requires its image descriptor | P |
+| `ktime_get_real_ts64` | 13,201 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `fwnode_get_next_child_node` | 13,200 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `ktime_get` | 13,200 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `strnlen_user` | 13,200 compiled roots blocked: assembly: opcode=STAC; effect instruction requires its lowering: STAC | P |
+| `__next_mem_range` | 13,199 compiled roots blocked: codegen: unsupported argument ABI | V |
+| `__ns_ref_active_get` | 13,199 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `__ns_ref_active_put` | 13,199 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `__wake_up_common` | 13,199 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `check_zeroed_user` | 13,199 compiled roots blocked: assembly: opcode=STAC; effect instruction requires its lowering: STAC | P |
+| `__irq_disable` | 13,198 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `__irq_domain_activate_irq` | 13,198 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `__next_mem_range_rev` | 13,198 compiled roots blocked: codegen: unsupported argument ABI | V |
+| `__vfs_getxattr` | 13,198 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `_prb_commit` | 13,198 compiled roots blocked: assembly: opcode=STI; effect instruction requires its lowering: STI | P |
+| `clockevents_shutdown` | 13,198 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `filter_match_preds` | 13,198 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `folio_mark_dirty` | 13,198 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `kallsyms_lookup_names` | 13,198 compiled roots blocked: codegen: BPF stack limit exceeded | U |
+| `native_io_delay` | 13,198 compiled roots blocked: assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0 | V |
+| `__d_lookup_rcu_op_compare` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `__perf_event_stop` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `__rdgsbase_inactive` | 13,197 compiled roots blocked: assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS | P |
+| `__vfs_removexattr` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `bpf_selem_unlink_storage_nolock_misc` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `clockevents_exchange_device` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `cpuidle_play_dead` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `default_idle` | 13,197 compiled roots blocked: assembly: opcode=VERWm; memory instruction requires its lowering: VERWm | P |
+| `event_sched_out` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `event_triggers_call` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `fwnode_property_present` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `hlt_play_dead` | 13,197 compiled roots blocked: assembly: opcode=VERWm; memory instruction requires its lowering: VERWm | P |
+| `irq_chip_compose_msi_msg` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `ktime_get_real_ts64_mg` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `mwait_idle` | 13,197 compiled roots blocked: assembly: opcode=VERWm; memory instruction requires its lowering: VERWm | P |
+| `play_dead_common` | 13,197 compiled roots blocked: assembly: opcode=CLI; effect instruction requires its lowering: CLI | P |
+| `special_mapping_close` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `special_mapping_fault` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `special_mapping_mremap` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `trace_init_iter` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
 
 WK extends this table from its ranking, staying within the 200-function target.
+
+The ranked extension contains 44 additional original-source functions: **50 functions total**, including the first six. Counts are overlapping compiled roots blocked in completed `wk-20261012T115821Z`; every added entry has no admitted eBPF form in that cohort. [Ranking/CSV and accounting evidence](history/wk-runs/wk-native-set-accounting-20261012.md). Native registration and admission gains remain pending; these counts are not projected gains.
 
 APIC calls use the original `__SCT__apic_call_read` and
 `__SCT__apic_call_write` dispatch entries, with BTF prototypes preserved from

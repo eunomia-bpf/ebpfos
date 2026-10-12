@@ -8,6 +8,7 @@ import re
 import shlex
 import tarfile
 from retention import RawDirectory, load_records
+from native_dependencies import ebpf_callees
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -61,7 +62,8 @@ def refresh_failure_diagnostics(run, rows):
     else: configure_names([])
     for row in rows:
         row['admitted'] = False
-        row['own_body_verdict'] = 'not_checked' if row.get('compiled',True) else 'not_compiled'
+        row['own_body_verdict'] = ('native' if row.get('native_entry') else
+                                  'not_checked' if row.get('compiled',True) else 'not_compiled')
         if row.get('verification') == 'admitted':
             row.update(verification=row.get('load_verification','not_checked'),
                        verifier_class=row.get('load_verifier_class') or 'btf_name_ambiguous',
@@ -121,7 +123,7 @@ def complete_functions(rows, graph):
     reverse = defaultdict(set); bad = set(graph) - admitted
     for name, record in graph.items():
         if int(record['indirect']): bad.add(name)
-        for callee in filter(None, record['callees'].split(',')):
+        for callee in ebpf_callees(record):
             if callee not in graph: bad.add(name)
             else: reverse[callee].add(name)
     queue = deque(bad)
@@ -132,6 +134,7 @@ def complete_functions(rows, graph):
 
 
 def cause(row):
+    if row.get('native_entry'): return 'native_entry: original native body; kfunc call boundary'
     if not row['compiled'] and row.get('compiler_cause'): return row['compiler_cause']
     if row.get('dependency_status') == 'dependency not compiled': return 'dependency not compiled'
     if row.get('dependency_status') == 'dependency binding unresolved': return 'dependency binding unresolved'
@@ -253,7 +256,7 @@ def enrich_compiler_failures(run, rows):
     from run import message
     with RawDirectory(run/'compile') as raw:
         for row in rows:
-            if row['compiled']: continue
+            if row['compiled'] or row.get('native_entry'): continue
             data = raw.read(f'{row["id"]}/{row["compiler_stage"]}.gz')
             text = row.get('compiler_message', '')
             if data is not None: text = gzip.decompress(data).decode().split('\n', 1)[-1]
@@ -303,6 +306,7 @@ def dependency_rank(rows, graph, root_names=None, assembly=()):
                             if r.get('status') == 'unavailable' and not r.get('lifted')}
     groups = defaultdict(set)
     reach = None
+    native_edges = any(record.get('native_callees') for record in graph.values())
     for row in rows:
         if root_names is not None and row['function'] not in root_names: continue
         row.pop('dependency_status', None)
@@ -314,6 +318,10 @@ def dependency_rank(rows, graph, root_names=None, assembly=()):
                              row.get('load_verifier_message', row.get('verifier_message', '')))
         row['unresolved_load_symbols'] = list(dict.fromkeys(symbols))
         blockers = row.get('blocking_callees')
+        if native_edges:
+            # Recompute old saved blocker lists against this run's actual
+            # lowered edges. A declared name alone never changes the graph.
+            blockers = None
         if blockers is None:
             # Older batches recorded the graph but not the missing closure.
             if reach is None:
@@ -594,6 +602,11 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         statuses=dict(Counter(r['verification'] for r in rows)), clusters=clusters, blocking_callees=dependencies,
         raw=str(run.relative_to(ROOT)), diagnostic=bool(limit))
     summary['own_body_admitted'] = summary['admitted']
+    summary['native_dependencies'] = dict(
+        entries=sorted({r['native_entry'] for r in inventory if r.get('native_entry')}),
+        caller_edges=sum(len(set(filter(None, r.get('native_callees', '').split(','))))
+                         for r in inventory),
+        accounting='compiler-marked kfunc calls satisfy dependencies; native bodies are not eBPF admissions')
     cache_identity={}
     if (run/'identity.json.gz').exists():
         with gzip.open(run/'identity.json.gz','rt') as stream: cache_identity=json.load(stream)
@@ -657,6 +670,9 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     header += (f'Last completed run: compiled **{summary["compiled"]}/20,965**; own-body admitted **{summary["admitted"]}/20,965**; '
         f'closure-complete **{summary["closure_complete"]}/20,965**. '
         'All-eBPF boot/BusyBox untested.\n\n')
+    if summary['native_dependencies']['caller_edges']:
+        header += ('Declared native kfunc calls satisfy dependencies in these totals. '
+                   'Native bodies retain `native_entry` status and contribute no eBPF own-body admissions.\n\n')
     if 'delta' in summary:
         labels = dict(compiled='compiled', admitted='own-body admitted', closure_complete='closure-complete')
         header += 'Delta from previous full run on the same IR/BTF/guest image: '+ '; '.join(

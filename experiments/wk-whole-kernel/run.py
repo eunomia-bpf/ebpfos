@@ -454,6 +454,10 @@ def instruction_count(obj, function):
 
 def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
     rows = dict(completed or {}); lock = threading.Lock()
+    from native_dependencies import native_rows
+    for index, row in native_rows(inventory).items():
+        rows.setdefault(index, row)
+        packed(run/'rows'/f'{index}.json.gz', json.dumps(rows[index]).encode())
     cached = frozenset(rows)
     work = build/'source-units'; work.mkdir(exist_ok=True)
     names = {int(r['id']): r['function'] for r in inventory}
@@ -568,19 +572,23 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
 
 
 def reachable(root, graph):
+    from native_dependencies import ebpf_callees
     pending = [root]; seen = set(); external = set(); indirect = False
     while pending:
         name = pending.pop()
         if name in seen: continue
         if name not in graph: external.add(name); continue
         seen.add(name); row = graph[name]; indirect |= bool(int(row['indirect']))
-        pending.extend(filter(None, row['callees'].split(',')))
+        pending.extend(ebpf_callees(row))
     return seen, external, indirect
 
 
 def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retry_resources=True):
     graph = {r['function']: r for r in inventory}; ids = {r['function']: int(r['id']) for r in inventory}
     from reachability import Reachability
+    # The watcher keeps imported modules across compiler/image boundaries.
+    import importlib
+    Reachability = importlib.reload(importlib.import_module('reachability')).Reachability
     reach = Reachability(graph)
     out = build/'loads'; out.mkdir(exist_ok=True)
     outcomes = None
@@ -595,7 +603,7 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
     def assemble(index):
         row = rows[index]
         if not row['compiled']:
-            row['verification'] = 'not_compiled'; return
+            row['verification'] = 'native_entry' if row.get('native_entry') else 'not_compiled'; return
         members, externals, indirect = reach(row['function'])
         missing = sorted(n for n in members if not rows[ids[n]]['compiled'])
         row['blocking_callees'] = missing + sorted(externals)

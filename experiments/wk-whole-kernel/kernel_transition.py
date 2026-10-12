@@ -61,6 +61,10 @@ def refresh(args, runner):
     # numeric KOperation bindings or the old image's permission table.
     argv = [sys.executable, str(runner.HERE / 'run.py'), '--jobs', str(args.jobs),
             '--batch-size', str(args.batch_size), '--watch', '--kernel-build', str(build)]
+    # Native preparation belongs to the explicitly queued registered image,
+    # never an inherited list from the preceding verifier guest.
+    if request.get('native_set'):
+        argv.extend(['--native-set', str(Path(request['native_set']).resolve())])
     if args.load_jobs is not None:
         argv.extend(['--load-jobs', str(args.load_jobs)])
     if args.publish:

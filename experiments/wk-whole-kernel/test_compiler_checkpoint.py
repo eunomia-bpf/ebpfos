@@ -31,6 +31,22 @@ class Checkpoint(unittest.TestCase):
     def record(self):
         return checkpoint.record(self.run, {'root', 'callee'}, self.inventory, self.rows, self.metrics)
 
+    def test_native_declaration_keeps_denominator_without_compiler_failure(self):
+        from native_dependencies import native_rows
+        self.inventory[1]['native_callees'] = 'callee'
+        self.inventory[1]['callees'] = 'callee'
+        self.inventory[2]['native_entry'] = 'callee'
+        self.rows.update(native_rows(self.inventory))
+        data, saved = self.record()
+        self.assertEqual(data['original_denominator'], 2)
+        self.assertEqual(data['compiled_originals'], 1)
+        self.assertEqual(data['native_entries'], ['callee'])
+        self.assertEqual(data['compiler_failure_causes'], [])
+        self.assertEqual(data['blocking_callees'], [])
+        row = next(r for r in saved if r['function']=='callee')
+        self.assertFalse(row['compiled'])
+        self.assertFalse(row['admitted'])
+
     def baseline(self, inputs=None):
         self.before.mkdir()
         packed(self.before/'summary.json.gz', json.dumps(dict(raw='results/'+self.before.name,

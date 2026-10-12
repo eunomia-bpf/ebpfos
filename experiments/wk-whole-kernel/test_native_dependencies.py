@@ -1,0 +1,64 @@
+import unittest
+
+from native_dependencies import native_rows
+from reachability import Reachability
+from report import complete_functions, dependency_rank, cause
+from run import reachable
+
+
+class NativeDependencies(unittest.TestCase):
+    def test_only_the_lowered_call_edge_is_satisfied(self):
+        graph = {
+            'lowered': dict(callees='native', native_callees='native', indirect='0'),
+            'ordinary': dict(callees='native', indirect='0'),
+            'native': dict(callees='unavailable', indirect='0', native_entry='native')}
+        rows = [dict(function=n, compiled=n!='native', admitted=n!='native') for n in graph]
+        self.assertEqual(complete_functions(rows, graph), {'lowered'})
+        reach = Reachability(graph)
+        self.assertEqual(reach('lowered'), (frozenset({'lowered'}), frozenset(), False))
+        self.assertIn('native', reach('ordinary')[0])
+        for name in graph:
+            self.assertEqual(reach(name), reachable(name, graph))
+        self.assertFalse(next(r for r in rows if r['function']=='native')['admitted'])
+
+    def test_rejected_caller_indirect_and_ordinary_callee_still_block(self):
+        graph = {'good': dict(callees='native', native_callees='native', indirect='0'),
+                 'bad': dict(callees='native', native_callees='native', indirect='0'),
+                 'indirect': dict(callees='native', native_callees='native', indirect='1'),
+                 'parent': dict(callees='bad', indirect='0')}
+        rows = [dict(function=n, admitted=n!='bad') for n in graph]
+        self.assertEqual(complete_functions(rows, graph), {'good'})
+
+    def test_recursive_component_with_native_boundary(self):
+        graph = {'a': dict(callees='b,native', native_callees='native', indirect='0'),
+                 'b': dict(callees='a', indirect='0')}
+        rows = [dict(function=n, admitted=True) for n in graph]
+        self.assertEqual(complete_functions(rows, graph), {'a','b'})
+        reach = Reachability(graph)
+        self.assertIs(reach('a'), reach('b'))
+        rows[1]['admitted'] = False
+        self.assertEqual(complete_functions(rows, graph), set())
+
+    def test_saved_uncompiled_native_blocker_does_not_survive_real_lowering(self):
+        graph = {'caller': dict(callees='native,missing', native_callees='native', indirect='0')}
+        row = dict(function='caller', compiled=True, admitted=False,
+                   blocking_callees=['native','missing'], own_body_verdict='not_checked',
+                   verifier_class='unresolved_symbol')
+        ranked = dependency_rank([row], graph)
+        self.assertEqual([r['callee'] for r in ranked], ['missing'])
+        self.assertFalse(row['admitted'])
+
+    def test_native_source_rows_never_claim_compilation_or_admission(self):
+        inventory = [dict(id='7', function='source_alias', native_entry='actual_native'),
+                     dict(id='8', function='ebpf', native_entry='')]
+        rows = native_rows(inventory)
+        self.assertEqual(set(rows), {7})
+        row = rows[7]
+        self.assertFalse(row['compiled'])
+        self.assertFalse(row['admitted'])
+        self.assertEqual(row['own_body_verdict'], 'native')
+        self.assertEqual(cause(row), 'native_entry: original native body; kfunc call boundary')
+
+
+if __name__ == '__main__':
+    unittest.main()

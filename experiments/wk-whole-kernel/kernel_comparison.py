@@ -8,7 +8,7 @@ import re
 METRICS = ('compiled', 'admitted', 'closure_complete')
 VERDICT_FIELDS = (*METRICS, 'own_body_verdict', 'dependency_status',
                   'verification', 'verifier_class', 'verifier_message',
-                  'compiler_cause', 'compiler_stage')
+                  'compiler_cause', 'compiler_stage', 'native_entry')
 
 
 def configuration_delta(stock, l1):

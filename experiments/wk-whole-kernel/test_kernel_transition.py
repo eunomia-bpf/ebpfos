@@ -98,6 +98,20 @@ class Transition(unittest.TestCase):
             self.assertFalse(marker.exists())
             self.assertTrue(marker.with_suffix('.running.json').exists())
 
+    def test_native_list_is_adopted_only_with_its_queued_guest(self):
+        with tempfile.TemporaryDirectory() as directory:
+            runner, args, baseline, image, marker = self.setup(directory, alternate=True)
+            marker = self.refresh_request(runner, marker)
+            native = runner.ROOT/'native-set.def'; native.write_text('NATIVE_FUNCTION(f, f, 0)\n')
+            marker.write_text(json.dumps(dict(kernel_build=str(image), native_set=str(native))))
+            args.native_set = runner.ROOT/'old-native-set.def'
+            with patch.object(kernel_transition.os, 'execv') as execute:
+                kernel_transition.refresh(args, runner)
+            argv = execute.call_args.args[1]
+            self.assertEqual(argv[argv.index('--native-set')+1], str(native))
+            self.assertNotIn(str(args.native_set), argv)
+            self.assertNotIn('--compare-stock', argv)
+
     def test_descriptor_refresh_requires_completed_audit_and_unchanged_config(self):
         with tempfile.TemporaryDirectory() as directory:
             runner, args, baseline, image, marker = self.setup(directory, alternate=True)
