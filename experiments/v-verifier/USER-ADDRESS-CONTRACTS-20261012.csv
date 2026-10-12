@@ -1,0 +1,46 @@
+scope,function,metric,value,detail,raw_source
+WK 115821,,cluster size,126,unsized reference arguments; native lowering effect pending,results/wk-20261012T115821Z/per-function.jsonl.gz
+actual WK unit,syscall_user_dispatch_get_config,address arguments added,1,source user qualifier; no byte extent or instruction change,wk-6174-candidate.bc.gz
+WK 115821,syscall_user_dispatch_get_config,own body,not_checked,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261012T115821Z/per-function.jsonl.gz
+actual WK unit,syscall_user_dispatch_set_config,address arguments added,1,source user qualifier; no byte extent or instruction change,wk-6175-candidate.bc.gz
+WK 115821,syscall_user_dispatch_set_config,own body,not_checked,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261012T115821Z/per-function.jsonl.gz
+actual WK unit,put_old_timespec32,address arguments added,1,source user qualifier; no byte extent or instruction change,wk-6200-candidate.bc.gz
+WK 115821,put_old_timespec32,own body,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261012T115821Z/per-function.jsonl.gz
+actual WK unit,get_old_timespec32,address arguments added,1,source user qualifier; no byte extent or instruction change,wk-6214-candidate.bc.gz
+WK 115821,get_old_timespec32,own body,not_checked,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261012T115821Z/per-function.jsonl.gz
+actual WK unit,simple_write_to_buffer,address arguments added,1,source user qualifier; no byte extent or instruction change,wk-13873-candidate.bc.gz
+WK 115821,simple_write_to_buffer,own body,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261012T115821Z/per-function.jsonl.gz
+actual WK unit,simple_read_from_buffer,address arguments added,1,source user qualifier; no byte extent or instruction change,wk-13880-candidate.bc.gz
+WK 115821,simple_read_from_buffer,own body,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261012T115821Z/per-function.jsonl.gz
+host controls,,positive_functions,4,source span/address descriptions; legacy image retained,host-verified/summary.json.gz
+host controls,,excluded_functions,12,source span/address descriptions; legacy image retained,host-verified/summary.json.gz
+host controls,,independent_user_address_functions,2,source span/address descriptions; legacy image retained,host-verified/summary.json.gz
+host controls,,excluded_address_functions,5,source span/address descriptions; legacy image retained,host-verified/summary.json.gz
+host controls,,instructions_identical,True,source span/address descriptions; legacy image retained,host-verified/summary.json.gz
+host controls,,idempotent,True,source span/address descriptions; legacy image retained,host-verified/summary.json.gz
+host controls,,existing_user_storage_lowering_preserved,True,source span/address descriptions; legacy image retained,host-verified/summary.json.gz
+host controls,,retained_nonnull_promise_refused,True,source span/address descriptions; legacy image retained,host-verified/summary.json.gz
+host controls,,user_address_nondereferenceable_contract,True,source span/address descriptions; legacy image retained,host-verified/summary.json.gz
+existing user storage controls,,lowered,2,existing logical and physical word ABI preserved,user-storage-host/summary.json.gz
+existing user storage controls,,excluded,12,existing logical and physical word ABI preserved,user-storage-host/summary.json.gz
+existing user storage controls,,volatile_retained,True,existing logical and physical word ABI preserved,user-storage-host/summary.json.gz
+existing user storage controls,,idempotent,True,existing logical and physical word ABI preserved,user-storage-host/summary.json.gz
+existing user storage controls,,logical_source_abi_retained,True,existing logical and physical word ABI preserved,user-storage-host/summary.json.gz
+existing user storage controls,,stock_admission_claim,False,existing logical and physical word ABI preserved,user-storage-host/summary.json.gz
+existing user storage controls,,kvm_execution_claim,False,existing logical and physical word ABI preserved,user-storage-host/summary.json.gz
+register controls,,passed,29,every result column is 1,roles-final.csv.gz
+baseline KVM,user_value,load,rejected,arg#0 reference size cannot be determined; no BPF execution,previous-differential/stock-verifier.log.gz
+negative KVM,user_value,direct load,rejected,R1 invalid mem access scalar; no BPF execution,negative-read/stock-verifier.log.gz
+negative KVM,user_value,kernel pointer call,rejected,arg#0 expects a user address value; no BPF execution,negative-kernel/stock-verifier.log.gz
+candidate KVM,__wk_btf_636f70795f66697865645f7769647468,own body,admitted,independently checked global,differential/stock-verifier.log.gz
+candidate KVM,__wk_btf_757365725f76616c7565,own body,admitted,independently checked global,differential/stock-verifier.log.gz
+candidate KVM,,processed instructions,1659,unchanged limit 1000000,differential/stock-verifier.log.gz
+differential,user_value,paired_cases,2048,separate native Linux,differential/comparison.json.gz
+differential,user_value,differences,0,separate native Linux,differential/comparison.json.gz
+differential,user_value,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,separate native Linux,differential/comparison.json.gz
+differential,user_value,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,separate native Linux,differential/comparison.json.gz
+differential,user_value,vcpus,4,separate native Linux,differential/comparison.json.gz
+differential,user_value,distinct complete observations,1817,scalar result and complete destination hash,differential/comparison.json.gz
+compiler,,old/new instructions identical,True,coherent early/late compiler consumers,old-new-instructions.log.gz
+host diagnostic,promised_user,C nonnull erased by flag,True,clang18 -fno-delete-null-pointer-checks; explicit LLVM promise tested separately,host-final/source.bc.gz
+WK full,,original admission gains,pending,no new full run or original load loop,experiments/wk-whole-kernel/STATUS.md

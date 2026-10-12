@@ -23,6 +23,16 @@ typedef unsigned char byte;
 #ifndef BUFFER_PACKED_SPAN
 #define BUFFER_PACKED_SPAN 0
 #endif
+#ifndef BUFFER_USER_VALUE
+#define BUFFER_USER_VALUE 0
+#endif
+#if BUFFER_USER_VALUE
+__attribute__((noinline)) word user_value(
+    const void __attribute__((btf_type_tag("user"))) *address, word count, word bound)
+{
+ return (word)address ^ (count > bound ? bound : count);
+}
+#endif
 #if BUFFER_PACKED_SPAN
 word copy_fixed_width(void *, const void *, word);
 // The late pointers move ahead of the count in the physical five-slot ABI.
@@ -124,6 +134,12 @@ __attribute__((section("syscall"))) int __v_scalar_driver(struct request *r)
  // NULL operands; the non-null set uses the same private object addresses.
  word empty = BUFFER_NONNULL_CALLERS ? copy_fixed_width(destination, source, 0) :
      copy_fixed_width((void *)0, (const void *)0, 0);
+#if BUFFER_USER_VALUE
+ word user = user_value((const void __attribute__((btf_type_tag("user"))) *)
+     r->argument[1], r->argument[2], r->argument[3]);
+ user ^= user_value((const void __attribute__((btf_type_tag("user"))) *)0, size, 0);
+ result ^= user;
+#endif
 #if BUFFER_PACKED_SPAN
  word span = packed_span((unsigned)r->argument[1], size & 7,
      (unsigned)r->argument[2], (unsigned)r->argument[3], destination + 3, source + 1);

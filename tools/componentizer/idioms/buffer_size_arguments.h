@@ -167,6 +167,65 @@ inline bool bufferByteCountLoop(llvm::Function &function, llvm::Argument &count,
   }
   return false;
 }
+// A source user address carries no kernel extent, independently of how many
+// buffers or counts the function has. The existing verifier address contract
+// preserves that domain while refusing ordinary memory access in the body.
+inline unsigned describeUserAddressArguments(llvm::Module &module) {
+  using namespace llvm;
+  unsigned changed=0;
+  for(Function &function:module) {
+    auto *scope=function.getSubprogram();
+    if(function.isDeclaration() || function.isVarArg() || !scope || !scope->getType() ||
+        !scope->getAnnotations().empty() ||
+        scope->getType()->getTypeArray().size()!=function.arg_size()+1)continue;
+    SmallPtrSet<DILocalVariable *,8> candidates;
+    for(Argument &argument:function.args()) {
+      auto *source=scalarArgumentSource(argument);
+      if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
+          argument.hasByValAttr() || argument.hasStructRetAttr() || argument.hasInAllocaAttr() ||
+          argument.hasPreallocatedAttr() || argument.hasNonNullAttr() ||
+          argument.getDereferenceableBytes() || argument.getDereferenceableOrNullBytes() ||
+          !userAddressType(source) ||
+          // Closed user-address storage already has a logical/physical word
+          // ABI. Do not pin it before that existing representation lowering.
+          userAddressArgument(argument))continue;
+      auto collect=[&](DILocalVariable *variable) {
+        if(variable->getScope()==scope && variable->getArg()==argument.getArgNo()+1 &&
+            variable->getType()==source && variable->getAnnotations().empty())candidates.insert(variable);
+      };
+      for(DINode *node:scope->getRetainedNodes())
+        if(auto *variable=dyn_cast<DILocalVariable>(node))collect(variable);
+      for(Instruction &instruction:instructions(function)) {
+        if(auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))collect(value->getVariable());
+        for(DPValue &value:instruction.getDbgValueRange())collect(value.getVariable());
+      }
+    }
+    if(candidates.empty())continue;
+    auto &context=module.getContext();
+    auto *tags=MDTuple::get(context,{MDTuple::get(context,{
+        MDString::get(context,"btf_decl_tag"),MDString::get(context,"arg:address")})});
+    DenseMap<DILocalVariable *,DILocalVariable *> replacements;
+    auto replace=[&](DILocalVariable *variable) {
+      if(!candidates.contains(variable))return variable;
+      auto [found,inserted]=replacements.try_emplace(variable);
+      if(inserted)found->second=DILocalVariable::get(context,scope,variable->getName(),
+          variable->getFile(),variable->getLine(),variable->getType(),variable->getArg(),
+          variable->getFlags(),variable->getAlignInBits(),tags);
+      return found->second;
+    };
+    SmallVector<Metadata *,8> retained;
+    for(DINode *node:scope->getRetainedNodes())
+      retained.push_back(isa<DILocalVariable>(node)?replace(cast<DILocalVariable>(node)):node);
+    for(Instruction &instruction:instructions(function)) {
+      if(auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))value->setVariable(replace(value->getVariable()));
+      for(DPValue &value:instruction.getDbgValueRange())value.setVariable(replace(value.getVariable()));
+    }
+    scope->replaceRetainedNodes(MDTuple::get(context,retained));
+    changed+=replacements.size();
+    errs()<<"USER_ADDRESS_ARGUMENTS "<<function.getName()<<" arguments="<<replacements.size()<<'\n';
+  }
+  return changed;
+}
 inline unsigned describeBufferSizeArguments(llvm::Module &module) {
   using namespace llvm;
   if(module.getDataLayout().getPointerSizeInBits(0)!=64)return 0;
@@ -350,6 +409,6 @@ inline unsigned describeBufferSizeArguments(llvm::Module &module) {
       errs()<<"BUFFER_SIZE_ARGUMENTS "<<function.getName()<<" arguments="<<replacements.size()<<'\n';
     }
   }
-  return changed;
+  return changed+describeUserAddressArguments(module);
 }
 } // namespace ebpfos
