@@ -1,0 +1,3161 @@
+member,line_in_preview,record,key,value
+p-guest-consumers-20261012/kvm-controller.log.gz,1,observation,text,"{""mode"": ""poweroff"", ""rc"": 0, ""seconds"": 7.159, ""argv"": [""qemu-system-x86_64"", ""-enable-kvm"", ""-cpu"", ""host"", ""-m"", ""512"", ""-smp"", ""1"", ""-kernel"", ""/workspaces/canonical/20261006-2d3e88d9f/image.bzImage"", ""-initrd"", ""/workspaces/repository/.build/p-guest-consumers-20261012/kvm/poweroff.gz"", ""-append"", ""console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init"", ""-nographic"", ""-no-reboot""], ""ready"": true, ""guest_memory_mb"": 512, ""host_reclaimed"": true}"
+p-guest-consumers-20261012/kvm-controller.log.gz,1,json_log_field,mode,poweroff
+p-guest-consumers-20261012/kvm-controller.log.gz,1,json_log_field,rc,0
+p-guest-consumers-20261012/kvm-controller.log.gz,1,json_log_field,seconds,7.159
+p-guest-consumers-20261012/kvm-controller.log.gz,1,json_log_field,ready,true
+p-guest-consumers-20261012/kvm-controller.log.gz,1,json_log_field,guest_memory_mb,512
+p-guest-consumers-20261012/kvm-controller.log.gz,1,json_log_field,host_reclaimed,true
+p-guest-consumers-20261012/kvm-controller.log.gz,1,field,console,ttyS0
+p-guest-consumers-20261012/kvm-controller.log.gz,1,field,loglevel,3
+p-guest-consumers-20261012/kvm-controller.log.gz,1,field,panic,-1
+p-guest-consumers-20261012/kvm-controller.log.gz,1,field,kunit.enable,0
+p-guest-consumers-20261012/kvm-controller.log.gz,1,field,init,"/init"","
+p-guest-consumers-20261012/kvm-controller.log.gz,2,observation,text,"{""mode"": ""timeout"", ""rc"": 124, ""seconds"": 20.061, ""argv"": [""qemu-system-x86_64"", ""-enable-kvm"", ""-cpu"", ""host"", ""-m"", ""512"", ""-smp"", ""1"", ""-kernel"", ""/workspaces/canonical/20261006-2d3e88d9f/image.bzImage"", ""-initrd"", ""/workspaces/repository/.build/p-guest-consumers-20261012/kvm/timeout.gz"", ""-append"", ""console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init"", ""-nographic"", ""-no-reboot""], ""ready"": true, ""guest_memory_mb"": 512, ""host_reclaimed"": false}"
+p-guest-consumers-20261012/kvm-controller.log.gz,2,json_log_field,mode,timeout
+p-guest-consumers-20261012/kvm-controller.log.gz,2,json_log_field,rc,124
+p-guest-consumers-20261012/kvm-controller.log.gz,2,json_log_field,seconds,20.061
+p-guest-consumers-20261012/kvm-controller.log.gz,2,json_log_field,ready,true
+p-guest-consumers-20261012/kvm-controller.log.gz,2,json_log_field,guest_memory_mb,512
+p-guest-consumers-20261012/kvm-controller.log.gz,2,json_log_field,host_reclaimed,false
+p-guest-consumers-20261012/kvm-controller.log.gz,2,field,console,ttyS0
+p-guest-consumers-20261012/kvm-controller.log.gz,2,field,loglevel,3
+p-guest-consumers-20261012/kvm-controller.log.gz,2,field,panic,-1
+p-guest-consumers-20261012/kvm-controller.log.gz,2,field,kunit.enable,0
+p-guest-consumers-20261012/kvm-controller.log.gz,2,field,init,"/init"","
+p-guest-consumers-20261012/kvm-controller.log.gz,3,observation,text,"{""mode"": ""controller-death"", ""rc"": -9, ""seconds"": 1.054, ""argv"": [""qemu-system-x86_64"", ""-enable-kvm"", ""-cpu"", ""host"", ""-m"", ""512"", ""-smp"", ""1"", ""-kernel"", ""/workspaces/canonical/20261006-2d3e88d9f/image.bzImage"", ""-initrd"", ""/workspaces/repository/.build/p-guest-consumers-20261012/kvm/controller-death.gz"", ""-append"", ""console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init"", ""-nographic"", ""-no-reboot""], ""ready"": true, ""guest_memory_mb"": 512, ""host_reclaimed"": false, ""guest_pid"": 3157937, ""timeout_pid"": 3157936, ""controller_pid"": 3157935, ""survivors"": 0}"
+p-guest-consumers-20261012/kvm-controller.log.gz,3,json_log_field,mode,controller-death
+p-guest-consumers-20261012/kvm-controller.log.gz,3,json_log_field,rc,-9
+p-guest-consumers-20261012/kvm-controller.log.gz,3,json_log_field,seconds,1.054
+p-guest-consumers-20261012/kvm-controller.log.gz,3,json_log_field,ready,true
+p-guest-consumers-20261012/kvm-controller.log.gz,3,json_log_field,guest_memory_mb,512
+p-guest-consumers-20261012/kvm-controller.log.gz,3,json_log_field,host_reclaimed,false
+p-guest-consumers-20261012/kvm-controller.log.gz,3,json_log_field,guest_pid,3157937
+p-guest-consumers-20261012/kvm-controller.log.gz,3,json_log_field,timeout_pid,3157936
+p-guest-consumers-20261012/kvm-controller.log.gz,3,json_log_field,controller_pid,3157935
+p-guest-consumers-20261012/kvm-controller.log.gz,3,json_log_field,survivors,0
+p-guest-consumers-20261012/kvm-controller.log.gz,3,field,console,ttyS0
+p-guest-consumers-20261012/kvm-controller.log.gz,3,field,loglevel,3
+p-guest-consumers-20261012/kvm-controller.log.gz,3,field,panic,-1
+p-guest-consumers-20261012/kvm-controller.log.gz,3,field,kunit.enable,0
+p-guest-consumers-20261012/kvm-controller.log.gz,3,field,init,"/init"","
+p-guest-consumers-20261012/host-lifecycle.log.gz,10,observation,text,Ran 7 tests in 6.410s
+p-guest-consumers-20261012/host-lifecycle.log.gz,12,observation,text,OK
+p-guest-consumers-20261012/final-import-checks.json.gz,0,json,consumers,10
+p-guest-consumers-20261012/final-import-checks.json.gz,0,json,syntax,true
+p-guest-consumers-20261012/final-import-checks.json.gz,0,json,imports,true
+p-guest-consumers-20261012/scoped-sources-before-completion.json.gz,0,json,experiments/v-verifier/run-assembly-calls.py,"#!/usr/bin/env python3
+""""""KVM compiler-fixture comparison; adds no Linux source coverage.""""""
+import argparse
+import base64
+import gzip
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
+HERE = Path(__file__).resolve().parent
+PLAN = ROOT / 'tools/componentizer/plan'
+
+
+def main():
+    parser = argparse.ArgumentParser(__doc__)
+    for name in ('canonical', 'image', 'lifter', 'abi-plugin', 'closure-tool', 'out', 'build'):
+        parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--source-df-caller', action='store_true')
+    args = parser.parse_args()
+    canonical, image, lifter, abi, selector, out, build = (
+        getattr(args, name).resolve() for name in
+        ('canonical', 'image', 'lifter', 'abi_plugin', 'closure_tool', 'out', 'build'))
+    out.mkdir(parents=True, exist_ok=True)
+    build.mkdir(parents=True, exist_ok=True)
+    commands = []
+
+    def record():
+        (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
+
+    def command(label, argv):
+        argv = list(map(str, argv))
+        entry = {'label': label, 'argv': argv}
+        commands.append(entry)
+        record()
+        with (out / (label + '.log')).open('w') as log:
+            result = subprocess.run(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
+        entry['returncode'] = result.returncode
+        record()
+        if result.returncode:
+            raise subprocess.CalledProcessError(result.returncode, argv)
+
+    command('assemble', ['llvm-mc-18', '-triple=x86_64-pc-linux-gnu', '-filetype=obj',
+        PLAN / 'fixtures/asm_calls.S', '-o', build / 'calls.o'])
+    command('effect-ir', ['clang-18', '-O2', '-g', '-fPIC', '-emit-llvm', '-c',
+        PLAN / 'fixtures/asm_call_effect.c', '-o', build / 'effect.bc'])
+    caller_flags = ['-DASM_DIRECTION_CALLER', '-fno-omit-frame-pointer', '-mno-red-zone'] if args.source_df_caller else []
+    command('driver-ir', ['clang-18', '-O2', '-g', '-fPIC', *caller_flags, '-emit-llvm', '-c',
+        HERE / 'assembly_call_driver.c', '-o', build / 'driver.bc'])
+    command('source-link', ['llvm-link-18', build / 'effect.bc', build / 'driver.bc',
+        '-o', build / 'source.bc'])
+    (out / 'symbols.txt').write_text('saved_call\nsaved_stack_call\n')
+    command('lift-calls', [lifter, build / 'source.bc', build / 'calls.o', out / 'symbols.txt',
+        build / 'lifted.bc', out / 'lifting.json', '--no-inline'])
+    command('optimize', ['opt-18', '-load-pass-plugin', abi,
+        '-passes=default<O2>,ebpfos-abi-debug,verify', build / 'lifted.bc', '-o', build / 'final.bc'])
+    command('audit-closure', [selector, '--input', build / 'final.bc', '--root',
+        'assembly_call_driver', '--out', build / 'audit.bc', '--graph', out / 'closure.tsv'])
+    command('emit-bpf', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+        build / 'final.bc', '-o', build / 'closure.o'])
+    command('bpf-disassembly', ['llvm-objdump-18', '-dr', build / 'closure.o'])
+    command('native', ['clang-18', '-O2', '-static', '-DNATIVE_ORACLE', *caller_flags,
+        HERE / 'assembly_call_driver.c', PLAN / 'fixtures/asm_call_effect.c',
+        build / 'calls.o', '-o', build / 'oracle'])
+    library = canonical / 'libbpf-current-cc0b.a'
+    command('loader', ['cc', '-O2', '-static', '-I', ROOT / 'kernel/tools/lib',
+        '-I', ROOT / 'kernel/tools/include', HERE / 'list_closure_runner.c', library,
+        '-lelf', '-lz', '-lzstd', '-o', build / 'runner'])
+    command('compiler', ['clang-18', '--version'])
+    command('repository-revision', ['git', 'rev-parse', 'HEAD'])
+    for name in ('calls.o', 'effect.bc', 'source.bc', 'lifted.bc', 'final.bc', 'closure.o', 'oracle', 'runner'):
+        shutil.copy2(build / name, out / name)
+    for path in (Path(__file__), HERE / 'assembly_call_driver.c', HERE / 'list_closure_runner.c',
+                 PLAN / 'asm_file_lift.cpp', PLAN / 'asm_function_lifter.h', PLAN / 'asm_vector_state.h',
+                 *([PLAN / 'asm_direction_flag.h'] if args.source_df_caller else []),
+                 PLAN / 'fixtures/asm_calls.S', PLAN / 'fixtures/asm_call_effect.c'):
+        shutil.copy2(path, out / path.name)
+    (out / 'identities.json').write_text(json.dumps({str(path): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in (image, lifter, abi, selector, library, build / 'closure.o',
+                     ROOT / 'kernel/kernel/bpf/verifier.c')}, indent=2) + '\n')
+
+    def guest(mode):
+        fs = build / ('rootfs-' + mode)
+        for directory in ('bin', 'dev', 'proc', 'sys'):
+            (fs / directory).mkdir(parents=True, exist_ok=True)
+        shutil.copy2('/bin/busybox', fs / 'bin/busybox')
+        shutil.copy2(build / ('oracle' if mode == 'native' else 'runner'), fs / 'run')
+        if mode == 'bpf':
+            shutil.copy2(build / 'closure.o', fs / 'closure.o')
+        invocation = '/run' if mode == 'native' else '/run assembly_call_driver 1024 1024 --state'
+        (fs / 'init').write_text('''#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox uname -a
+echo V_CPUS=$(/bin/busybox nproc)
+''' + invocation + '''
+status=$?
+if [ -f /verifier.log ]; then
+  echo VERIFIER_GZIP_BASE64_BEGIN
+  /bin/busybox gzip -c /verifier.log | /bin/busybox base64
+  echo VERIFIER_GZIP_BASE64_END
+fi
+echo V_CLOSURE_RC=$status
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
+''')
+        (fs / 'init').chmod(0o755)
+        with (build / (mode + '-initramfs.gz')).open('wb') as archive:
+            listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
+            packed = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'],
+                cwd=fs, input=listing, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
+            subprocess.run(['gzip', '-1'], input=packed.stdout, stdout=archive, check=True)
+        argv = list(map(str, ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', '4', '-m', '1024',
+            '-kernel', image, '-initrd', build / (mode + '-initramfs.gz'),
+            '-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init', '-nographic', '-no-reboot']))
+        entry = {'label': mode + '-kvm', 'argv': argv}
+        commands.append(entry)
+        record()
+        log_path = out / (mode + '-kvm.log')
+        completed = False
+        with log_path.open('w') as log:
+            process = GuestProcess(argv, timeout=180, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
+            deadline = time.monotonic() + 180
+            try:
+                while process.poll() is None and time.monotonic() < deadline:
+                    if 'V_CLOSURE_RC=' in log_path.read_text():
+                        completed = True
+                        break
+                    time.sleep(0.2)
+            finally:
+                process.shutdown()
+        entry.update({'returncode': process.returncode, 'host_stopped_after_marker': completed})
+        record()
+        output = log_path.read_text()
+        if mode == 'bpf' and 'VERIFIER_GZIP_BASE64_BEGIN' in output:
+            encoded = output.split('VERIFIER_GZIP_BASE64_BEGIN', 1)[1].split('VERIFIER_GZIP_BASE64_END', 1)[0]
+            (out / 'stock-verifier.log').write_bytes(gzip.decompress(base64.b64decode(encoded)))
+        if not completed or 'V_CPUS=4' not in output or 'V_CLOSURE_RC=0' not in output:
+            raise RuntimeError(mode + ' guest did not complete successfully')
+        return [line.strip() for line in output.splitlines() if line.startswith(('CASE ', 'STATE '))]
+
+    native, bpf = guest('native'), guest('bpf')
+    spec = importlib.util.spec_from_file_location('closure_runs', HERE / 'run-list-closures.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    _, summary = module.compare_runs(native, bpf, ['saved_call', 'saved_stack_call'],
+        [1024, 1024], require_state=True, case_groups=[0, 1])
+    summary.update({'compiler_fixture_only': True, 'new_linux_admitted_functions': 0,
+                    'rcu_read_side_completed': False, 'user_transfer_completed': False,
+                    'source_direction_flag_caller': args.source_df_caller})
+    (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
+    print(json.dumps(summary, indent=2))
+
+
+if __name__ == '__main__':
+    main()
+"
+p-guest-consumers-20261012/scoped-sources-before-completion.json.gz,0,json,experiments/sc-static-calls/run-closure.py,"#!/usr/bin/env python3
+""""""Compile two binding selections and run separate native/eBPF KVM guests.""""""
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
+HERE = Path(__file__).resolve().parent
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--canonical', type=Path, default=Path('/workspaces/canonical/20261006-2d3e88d9f'))
+    parser.add_argument('--image', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    args = parser.parse_args()
+    run = args.out.resolve()
+    run.mkdir(parents=True, exist_ok=True)
+    build = run/'build'
+    build.mkdir(exist_ok=True)
+    commands = []
+    def command(label, argv, **kwargs):
+        argv = list(map(str, argv))
+        commands.append({'label': label, 'argv': argv})
+        (run/'commands.json').write_text(json.dumps(commands, indent=2)+'\n')
+        with (run/(label+'.log')).open('w') as log:
+            subprocess.run(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True, **kwargs)
+    command('clang-version', ['clang', '--version'])
+    command('clangxx-version', ['clang++', '--version'])
+    command('opt-version', ['opt', '--version'])
+    command('llc-version', ['llc', '--version'])
+    source = ROOT/'tools/componentizer/static_calls/fixture.c'
+    plugin = build/'static_calls.so'
+    command('plugin', ['sh', ROOT/'tools/componentizer/static_calls/build.sh', plugin])
+    command('source-ir', ['clang', '-O1', '-g', '-emit-llvm', '-c', source, '-o', build/'source.bc'])
+    command('source-btf', ['clang', '-target', 'bpf', '-O1', '-g', '-c', source, '-o', build/'types.o'])
+    env = {**os.environ, 'EBPFOS_STATIC_CALL_BTF': str(build/'types.o')}
+    command('lower', ['opt', '-load-pass-plugin='+str(plugin), '-passes=ebpfos-static-call-lower,verify',
+                      build/'source.bc', '-o', build/'lowered.bc'], env=env)
+    command('driver', ['clang', '-target', 'bpf', '-mcpu=v3', '-O2', '-g', '-emit-llvm', '-c',
+                       HERE/'closure_driver.c', '-o', build/'driver.bc'])
+    command('splitter', ['sh', ROOT/'tools/componentizer/whole_kernel/build.sh', build/'split'])
+    for index, target in enumerate(('target_add', 'target_xor')):
+        selection = build/f'selection-{index}.json'
+        selection.write_text(json.dumps({'__SCK__sample': target})+'\n')
+        command(f'bind-{index}', ['opt', '-load-pass-plugin='+str(plugin),
+            '-passes=ebpfos-static-call-bind,verify', build/'lowered.bc', '-o', build/f'bound-{index}.bc'],
+            env={**env, 'EBPFOS_STATIC_CALL_SELECTION': str(selection)})
+        command(f'split-{index}', [build/'split', '--input', build/f'bound-{index}.bc',
+            '--closure', '--out', build/f'units-{index}'])
+        import csv
+        with (build/f'units-{index}/functions.tsv').open() as stream:
+            unit = next(row['unit'] for row in csv.DictReader(stream, delimiter='\t') if row['function'] == 'caller')
+        # LLVM removes unrelated data/compiler-used metadata from the product
+        # closure unit. Both targets must already be retained by split's
+        # binding traversal; extraction cannot invent a missing definition.
+        command(f'extract-{index}', ['llvm-extract', '--recursive', '--func=caller', '--func=target_add',
+            '--func=target_xor', unit, '-o', build/f'closure-{index}.bc'])
+        command(f'link-{index}', ['llvm-link', build/f'closure-{index}.bc', build/'driver.bc',
+            '-o', build/f'linked-{index}.bc'])
+        command(f'verify-{index}', ['opt', '-passes=verify', build/f'linked-{index}.bc',
+            '-o', build/f'verified-{index}.bc'])
+        command(f'bpf-{index}', ['llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+            build/f'verified-{index}.bc', '-o', build/f'closure-{index}.o'])
+    command('native', ['clang', '-O2', '-g', '-static', '-DNATIVE_ORACLE', source,
+        HERE/'closure_driver.c', HERE/'native_support.c', '-o', build/'oracle'])
+    command('runner', ['clang++', '-O2', '-static', '-I', ROOT/'kernel/tools/lib',
+        '-I', ROOT/'kernel/tools/include', HERE/'runner.cpp', args.canonical/'libbpf-current-cc0b.a',
+        '-lelf', '-lz', '-lzstd', '-o', build/'runner'])
+    images = {'execution_image': {'path': str(args.image.resolve()),
+              'sha256': hashlib.sha256(args.image.read_bytes()).hexdigest()},
+              'canonical_admission_image': {'path': str(args.canonical/'image.bzImage'),
+              'sha256': hashlib.sha256((args.canonical/'image.bzImage').read_bytes()).hexdigest()}}
+    (run/'images.json').write_text(json.dumps(images, indent=2)+'\n')
+    def guest(mode, image):
+        fs = build/f'rootfs-{mode}'
+        if fs.exists():
+            shutil.rmtree(fs)
+        for directory in ('bin', 'dev', 'proc', 'sys'):
+            (fs/directory).mkdir(parents=True, exist_ok=True)
+        shutil.copy2('/bin/busybox', fs/'bin/busybox')
+        shutil.copy2(build/('oracle' if mode == 'native' else 'runner'), fs/'run')
+        if mode != 'native':
+            for index in range(2):
+                shutil.copy2(build/f'closure-{index}.o', fs/f'closure-{index}.o')
+        (fs/'init').write_text('''#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox uname -a
+/run RUN_ARGUMENT
+status=$?
+for selection in 0 1; do
+  if [ -f /verifier-$selection.log ]; then
+    echo SC_VERIFIER_BEGIN_$selection
+    /bin/busybox gzip -c /verifier-$selection.log | /bin/busybox base64
+    echo SC_VERIFIER_END_$selection
+  fi
+done
+echo SC_RC=$status
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
+'''.replace('RUN_ARGUMENT', '--load-only' if mode == 'canonical-admission' else ''))
+        (fs/'init').chmod(0o755)
+        listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
+        archive = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'], cwd=fs,
+                                 input=listing, capture_output=True, check=True).stdout
+        initramfs = build/f'{mode}.cpio.gz'
+        initramfs.write_bytes(gzip.compress(archive, compresslevel=1))
+        argv = list(map(str, ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', '4',
+            '-m', '1024', '-kernel', image, '-initrd', initramfs, '-append',
+            'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init', '-nographic', '-no-reboot']))
+        commands.append({'label': mode+'-kvm', 'argv': argv})
+        (run/'commands.json').write_text(json.dumps(commands, indent=2)+'\n')
+        path = run/(mode+'-kvm.log')
+        with path.open('w') as log:
+            process = GuestProcess(argv, timeout=180, stdout=log, stderr=subprocess.STDOUT)
+            deadline = time.monotonic()+180
+            try:
+                while process.poll() is None and time.monotonic()<deadline:
+                    if 'SC_RC=' in path.read_text():
+                        break
+                    time.sleep(.2)
+            finally:
+                process.shutdown()
+        text = path.read_text()
+        for index in range(2):
+            start, end = f'SC_VERIFIER_BEGIN_{index}', f'SC_VERIFIER_END_{index}'
+            if start in text:
+                encoded = text.split(start, 1)[1].split(end, 1)[0]
+                (run/f'{mode}-verifier-{index}.log').write_bytes(gzip.decompress(base64.b64decode(encoded)))
+        if 'SC_RC=0' not in text:
+            raise RuntimeError(f'{mode} failed: {path}')
+        return [line.strip() for line in text.splitlines() if line.startswith('CASE ')]
+    native = guest('native', args.image.resolve())
+    bpf = guest('bpf', args.image.resolve())
+    if len(native) != 1024 or bpf != native:
+        raise RuntimeError('native/BPF cases differ or are missing')
+    # Check simple arithmetic independently of the two compiler executions.
+    for line in bpf:
+        _, selected, seed, x, result, add, xor_value = line.split()
+        selected, seed, x, result, add, xor_value = map(int, (selected, seed, x, result, add, xor_value))
+        assert x == seed-256 and add == x+7 and xor_value == x^0x55
+        assert result == 3*(add if selected == 0 else xor_value)
+    guest('canonical-admission', args.canonical/'image.bzImage')
+    summary = {'fixture': 'synthetic static-call compiler closure', 'cases': len(bpf),
+               'target_selections': ['target_add', 'target_xor'], 'differences': 0,
+               'source_bodies_in_each_program': ['caller', 'target_add', 'target_xor'],
+               'canonical_stock_admission': True, 'live_runtime_rebinding_tested': False,
+               'configured_source_credit_added': 0,
+               'runtime_blocker': 'compiled drain/publication/rollback runtime is not implemented'}
+    (run/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+    print(json.dumps(summary, indent=2))
+
+if __name__ == '__main__':
+    main()
+"
+p-guest-consumers-20261012/scoped-sources-before-completion.json.gz,0,json,experiments/sc-static-calls/run-ops.py,"#!/usr/bin/env python3
+""""""Build an ops dispatch closure and compare separate native/eBPF KVM runs.""""""
+import argparse
+import base64
+import csv
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
+HERE = Path(__file__).resolve().parent
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--image', type=Path, required=True)
+    p.add_argument('--canonical', type=Path, default=Path('/workspaces/canonical/20261006-2d3e88d9f'))
+    args = p.parse_args()
+    run = args.out.resolve()
+    build = run/'build'
+    build.mkdir(parents=True, exist_ok=True)
+    commands = []
+    def command(label, argv, **kwargs):
+        argv = list(map(str,argv))
+        commands.append({'label': label, 'argv': argv})
+        (run/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
+        with (run/(label+'.log')).open('w') as log:
+            subprocess.run(argv,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,check=True,**kwargs)
+    for compiler in ('clang','clang++','opt','llc'):
+        command(compiler+'-version',[compiler,'--version'])
+    fixture = ROOT/'tools/componentizer/indirect_calls/fixture.c'
+    plugin = build/'indirect.so'
+    command('plugin',['sh',ROOT/'tools/componentizer/static_calls/build.sh',plugin])
+    command('source-ir',['clang','-O1','-g','-emit-llvm','-c',fixture,'-o',build/'source.bc'])
+    command('source-btf',['clang','-target','bpf','-O1','-g','-c',fixture,'-o',build/'types.o'])
+    env = {**os.environ,'EBPFOS_STATIC_CALL_BTF':str(build/'types.o'),
+           'EBPFOS_FIELD_BINDINGS_OUT':str(run/'bindings.json')}
+    command('lower',['opt','-load-pass-plugin='+str(plugin),'-passes=ebpfos-indirect-lower,verify',
+                     build/'source.bc','-o',build/'lowered.bc'],env=env)
+    command('driver',['clang','-target','bpf','-mcpu=v3','-O2','-g','-emit-llvm','-c',HERE/'ops_driver.c',
+                      '-o',build/'driver.bc'])
+    command('link',['llvm-link',build/'lowered.bc',build/'driver.bc','-o',build/'joined.bc'])
+    command('splitter',['sh',ROOT/'tools/componentizer/whole_kernel/build.sh',build/'split'])
+    command('split',[build/'split','--input',build/'joined.bc','--closure','--out',build/'units'])
+    with (build/'units/functions.tsv').open() as stream:
+        row = next(r for r in csv.DictReader(stream,delimiter='\t') if r['function']=='ops_driver')
+    # The product unit retains source data. Internalize and eliminate unrelated
+    # objects with LLVM; function-only extraction would drop mutable ops data.
+    command('private',['opt','-passes=internalize,globaldce,verify','-internalize-public-api-list=ops_driver',
+                       row['unit'],'-o',build/'private.bc'])
+    flags = subprocess.check_output(['llvm-config','--cxxflags','--ldflags','--libs','core','passes'],text=True).split()
+    command('subprograms',['clang++','-shared','-fPIC',ROOT/'tools/componentizer/component_link/subprograms.cpp',
+                           '-o',build/'subprograms.so',*flags,'-Wl,-z,defs'])
+    command('caller-context',['opt','-load-pass-plugin='+str(build/'subprograms.so'),
+                              '-passes=ebpfos-component-subprograms,verify',build/'private.bc','-o',build/'ready.bc'])
+    command('bpf',['llc','-mtriple=bpf','-mcpu=v3','-filetype=obj',build/'ready.bc','-o',build/'closure.o'])
+    command('native',['clang','-O2','-static','-DNATIVE_ORACLE',fixture,HERE/'ops_driver.c','-o',build/'oracle'])
+    command('runner',['clang++','-O2','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',
+                      HERE/'ops_runner.cpp',args.canonical/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',build/'runner'])
+    images = {'execution': args.image.resolve(), 'canonical_admission': args.canonical/'image.bzImage'}
+    (run/'images.json').write_text(json.dumps({k:{'path':str(v),'sha256':hashlib.sha256(v.read_bytes()).hexdigest()}
+                                             for k,v in images.items()},indent=2)+'\n')
+    def guest(mode,image):
+        fs = build/('rootfs-'+mode)
+        for directory in ('bin','dev','proc','sys'):
+            (fs/directory).mkdir(parents=True,exist_ok=True)
+        shutil.copy2('/bin/busybox',fs/'bin/busybox')
+        shutil.copy2(build/('oracle' if mode=='native' else 'runner'),fs/'run')
+        if mode!='native': shutil.copy2(build/'closure.o',fs/'closure.o')
+        (fs/'init').write_text('''#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox uname -a
+/run RUN_ARGUMENT
+status=$?
+if [ -f /verifier.log ]; then
+  echo OPS_VERIFIER_BEGIN
+  /bin/busybox gzip -c /verifier.log | /bin/busybox base64
+  echo OPS_VERIFIER_END
+fi
+echo OPS_RC=$status
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
+'''.replace('RUN_ARGUMENT','--load-only' if mode=='canonical' else ''))
+        (fs/'init').chmod(0o755)
+        listing = subprocess.check_output(['find','.','-print0'],cwd=fs)
+        archive = subprocess.run(['cpio','--null','-o','-H','newc','--quiet'],cwd=fs,
+                                 input=listing,capture_output=True,check=True).stdout
+        initramfs = build/(mode+'.cpio.gz')
+        initramfs.write_bytes(gzip.compress(archive,compresslevel=1))
+        argv = list(map(str,['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp','4','-m','1024',
+                            '-kernel',image,'-initrd',initramfs,'-append',
+                            'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init','-nographic','-no-reboot']))
+        commands.append({'label':mode+'-kvm','argv':argv})
+        (run/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
+        path = run/(mode+'-kvm.log')
+        with path.open('w') as log:
+            process = GuestProcess(argv,timeout=180,stdout=log,stderr=subprocess.STDOUT)
+            deadline = time.monotonic()+180
+            try:
+                while process.poll() is None and time.monotonic()<deadline:
+                    if 'OPS_RC=' in path.read_text(): break
+                    time.sleep(.2)
+            finally:
+                process.shutdown()
+        text = path.read_text()
+        if 'OPS_VERIFIER_BEGIN' in text:
+            encoded = text.split('OPS_VERIFIER_BEGIN',1)[1].split('OPS_VERIFIER_END',1)[0]
+            (run/(mode+'-verifier.log')).write_bytes(gzip.decompress(base64.b64decode(encoded)))
+        if 'OPS_RC=0' not in text: raise RuntimeError(f'{mode} failed: {path}')
+        return [line.strip() for line in text.splitlines() if line.startswith('CASE ')]
+    native = guest('native',images['execution'])
+    bpf = guest('bpf',images['execution'])
+    if len(native)!=7168 or native!=bpf: raise RuntimeError('ops observations differ or are missing')
+    for line in bpf:
+        _,function,seed,x,result,add,xor = line.split()
+        function,seed,x,result,add,xor = map(int,(function,seed,x,result,add,xor))
+        assert x==seed-256 and add==x+7 and xor==x^85
+        choice=0 if function==13 else function-10 if function>=10 else function-7 if function>=7 else function%3
+        assert result==(3*xor if function==6 else -99 if choice==2 else 3*(xor if choice else add))
+    guest('canonical',images['canonical_admission'])
+    summary = {'fixture':'synthetic source ops-table closure','paired_cases':len(bpf),'differences':0,
+               'choices':['immutable add','immutable xor','immutable NULL guard',
+                          'stored add','stored xor','stored NULL guard','stack-initialized xor',
+                          'callback argument add','callback argument xor','callback argument NULL guard',
+                          'copied field add','copied field xor','copied field NULL guard',
+                          'copy from known add object'],
+               'canonical_stock_admission':True,'configured_source_credit_added':0,
+               'live_component_republication_tested':False}
+    (run/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    print(json.dumps(summary,indent=2))
+
+
+if __name__=='__main__': main()
+"
+p-guest-consumers-20261012/scoped-sources-before-completion.json.gz,0,json,experiments/v-verifier/closure_fixture_kvm.py,"""""""Separate native/BPF KVM guests for compiler fixtures; no Linux credit.""""""
+import base64
+import gzip
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from kvm_guest import GuestProcess
+
+
+def run_guest(root, out, build, image, mode, program, counts, commands):
+    fs = build / ('rootfs-' + mode)
+    for directory in ('bin', 'dev', 'proc', 'sys'):
+        (fs / directory).mkdir(parents=True, exist_ok=True)
+    shutil.copy2('/bin/busybox', fs / 'bin/busybox')
+    shutil.copy2(build / ('oracle' if mode == 'native' else 'runner'), fs / 'run')
+    if mode == 'bpf':
+        shutil.copy2(build / 'closure.o', fs / 'closure.o')
+    invocation = '/run' if mode == 'native' else '/run ' + program + ' ' + ' '.join(map(str, counts)) + ' --state'
+    (fs / 'init').write_text('''#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox uname -a
+echo V_CPUS=$(/bin/busybox nproc)
+''' + invocation + '''
+status=$?
+if [ -f /verifier.log ]; then
+  echo VERIFIER_GZIP_BASE64_BEGIN
+  /bin/busybox gzip -c /verifier.log | /bin/busybox base64
+  echo VERIFIER_GZIP_BASE64_END
+fi
+echo V_CLOSURE_RC=$status
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
+''')
+    (fs / 'init').chmod(0o755)
+    with (build / (mode + '-initramfs.gz')).open('wb') as archive:
+        listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
+        packed = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'],
+            cwd=fs, input=listing, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
+        subprocess.run(['gzip', '-1'], input=packed.stdout, stdout=archive, check=True)
+    argv = list(map(str, ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', '4', '-m', '1024',
+        '-kernel', image, '-initrd', build / (mode + '-initramfs.gz'),
+        '-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init', '-nographic', '-no-reboot']))
+    entry = {'label': mode + '-kvm', 'argv': argv}
+    commands.append(entry)
+    (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
+    log_path = out / (mode + '-kvm.log')
+    completed = False
+    with log_path.open('w') as log:
+        process = GuestProcess(argv, timeout=180, cwd=root, stdout=log, stderr=subprocess.STDOUT)
+        deadline = time.monotonic() + 180
+        try:
+            while process.poll() is None and time.monotonic() < deadline:
+                if 'V_CLOSURE_RC=' in log_path.read_text():
+                    completed = True
+                    break
+                time.sleep(0.2)
+        finally:
+            process.shutdown()
+    entry.update({'returncode': process.returncode, 'host_stopped_after_marker': completed})
+    (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
+    output = log_path.read_text()
+    if mode == 'bpf' and 'VERIFIER_GZIP_BASE64_BEGIN' in output:
+        encoded = output.split('VERIFIER_GZIP_BASE64_BEGIN', 1)[1].split('VERIFIER_GZIP_BASE64_END', 1)[0]
+        (out / 'stock-verifier.log').write_bytes(gzip.decompress(base64.b64decode(encoded)))
+    if not completed or 'V_CPUS=4' not in output or 'V_CLOSURE_RC=0' not in output:
+        raise RuntimeError(mode + ' guest did not complete successfully')
+    return [line.strip() for line in output.splitlines() if line.startswith(('CASE ', 'STATE '))]
+"
+p-guest-consumers-20261012/scoped-sources-before-completion.json.gz,0,json,tests/typed-kernel-memory/run.py,"#!/usr/bin/env python3
+""""""One typed-memory KVM control; never a whole-image batch.""""""
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
+
+
+def main():
+    p = argparse.ArgumentParser(__doc__)
+    p.add_argument('--canonical', type=Path, required=True)
+    p.add_argument('--image', type=Path, required=True)
+    p.add_argument('--btf', type=Path, required=True)
+    p.add_argument('--types-plugin', type=Path, required=True)
+    p.add_argument('--build', type=Path, required=True)
+    p.add_argument('--out', type=Path, required=True)
+    a = p.parse_args()
+    for key in vars(a):
+        setattr(a, key, getattr(a, key).resolve())
+    a.build.mkdir(parents=True, exist_ok=True)
+    (a.build / 'libbpf').mkdir(exist_ok=True)
+    a.out.mkdir(parents=True, exist_ok=True)
+    commands = []
+
+    def command(label, argv, env=None):
+        row = {'label': label, 'argv': list(map(str, argv))}
+        commands.append(row)
+        with (a.out / (label + '.log')).open('wb') as log:
+            rc = subprocess.run(row['argv'], cwd=ROOT, env=env,
+                                stdout=log, stderr=subprocess.STDOUT).returncode
+        row['rc'] = rc
+        (a.out / 'commands.json').write_text(json.dumps(commands, indent=2))
+        if rc:
+            raise RuntimeError(f'{label} failed: {rc}')
+
+    flags = subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags',
+                                     '--system-libs', '--libs', 'core', 'irreader',
+                                     'bitwriter', 'transformutils'], text=True).split()
+    command('libbpf-build', ['make', '-C', ROOT / 'kernel/tools/lib/bpf',
+                            f'OUTPUT={a.build / ""libbpf""}', '-j4'])
+    command('prepare-build', ['clang++-18', *flags, '-O1', '-Ikernel/tools/lib',
+                             ROOT / 'tests/typed-kernel-memory/prepare.cpp',
+                             a.build / 'libbpf/libbpf.a', '-lelf', '-lz', '-lzstd',
+                             '-o', a.build / 'prepare'])
+    command('control-build', ['clang++-18', '-std=c++17', '-O2', '-static',
+                              '-Ikernel/tools/lib', '-Ikernel/tools/include', '-Ikernel/include/uapi',
+                              ROOT / 'tests/typed-kernel-memory/control.cpp',
+                              a.build / 'libbpf/libbpf.a', '-lelf', '-lz', '-lzstd',
+                              '-o', a.build / 'control'])
+    cases = [
+        ('chain-trusted', 'device_is_bound', 'trusted'),
+        ('chain-untrusted', 'device_is_bound', 'untrusted'),
+        ('current-task', 'task_prio', 'current'),
+        ('global-trusted', 'task_prio', 'walk-global'),
+        ('global-untrusted', 'task_prio', 'walk-untrusted'),
+        ('list-write', '__bpf_lru_node_move_to_free', 'inline'),
+        ('percpu-write', 'sched_idle_set_state', 'percpu'),
+        ('percpu-read', 'rcu_is_cpu_rrupt_from_idle', 'percpu'),
+    ]
+    import os
+    env = dict(os.environ, EBPFOS_TYPE_BTF=str(a.btf))
+    source = a.build / 'selected.source.bc'
+    command('source-extract', ['llvm-extract-18',
+                              *['--func=' + n for n in sorted({n for _, n, _ in cases})],
+                              a.canonical / 'linked-ir.bc', '-o', source])
+    typed = a.build / 'selected.described.bc'
+    command('source-describe', ['opt-18', '-load-pass-plugin', a.types_plugin,
+                               '-passes=ebpfos-btf-types', source, '-o', typed], env)
+    compilation_failures = []
+    compiled_cases = []
+    for label, name, mode in cases:
+        command(label + '-fields', [a.build / 'prepare', typed, name, 'fields', a.build / (label + '.fields')], env)
+        # Candidate typed-pointer model: preserve source pointer loads. The
+        # normal scalar-memory read outlining is deliberately not this model.
+        command(label + '-prepare', [a.build / 'prepare', source, name, mode, a.build / (label + '.bc')])
+        command(label + '-opt', ['opt-18', '-passes=default<O2>,globaldce,verify',
+                                a.build / (label + '.bc'), '-o', a.build / (label + '.opt.bc')])
+        try:
+            command(label + '-llc', ['llc-18', '-march=bpf', '-filetype=obj',
+                                    a.build / (label + '.opt.bc'), '-o', a.build / (label + '.o')])
+        except RuntimeError:
+            compilation_failures.append({'case': label, 'stage': 'llc',
+                                         'log': label + '-llc.log'})
+            continue
+        compiled_cases.append((label, name, mode))
+    command('native-prepare', [a.build / 'prepare', source, 'device_is_bound',
+                               'native', a.build / 'native.bc'])
+    command('native-build', ['clang-18', '-O2', '-static', a.build / 'native.bc', '-o', a.build / 'native'])
+
+    def guest(label, image, native=False):
+        fs = a.build / ('fs-' + label)
+        for folder in ('bin', 'dev', 'proc', 'sys'):
+            (fs / folder).mkdir(parents=True, exist_ok=True)
+        shutil.copy2('/bin/busybox', fs / 'bin/busybox')
+        shutil.copy2(a.build / ('native' if native else 'control'), fs / ('native' if native else 'control'))
+        lines = ['#!/bin/busybox sh', '/bin/busybox mount -t devtmpfs devtmpfs /dev',
+                 '/bin/busybox mount -t proc proc /proc', '/bin/busybox uname -a',
+                 '/bin/busybox mount -t sysfs sysfs /sys',
+                 'echo CONTROL_CPUS=$(/bin/busybox nproc)', 'cd /']
+        if native:
+            lines += ['/native', 'echo NATIVE_RC=$?']
+        else:
+            for name, _, _ in compiled_cases:
+                for suffix in ('.o', '.fields'):
+                    shutil.copy2(a.build / (name + suffix), fs / (name + suffix))
+                lines += [f'/control {name}.o {name}.fields ' + ('run' if name == 'chain-untrusted' else 'load')]
+            shutil.copy2(a.build / 'list-write.o', fs / 'list-write-missing.o')
+            lines += ['/control list-write-missing.o empty.fields load', '/control calibrate',
+                      'echo VERIFIER_LOGS_BEGIN',
+                      '/bin/busybox tar -cf - *.verifier *.jit | /bin/busybox gzip -c | /bin/busybox base64',
+                      'echo VERIFIER_LOGS_END']
+        lines += ['echo CONTROL_COMPLETE', '/bin/busybox sync',
+                  '/bin/busybox sleep 1', '/bin/busybox poweroff -f']
+        (fs / 'init').write_text('\n'.join(lines) + '\n')
+        (fs / 'init').chmod(0o755)
+        listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
+        archive = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'],
+                                  cwd=fs, input=listing, capture_output=True, check=True).stdout
+        initrd = a.build / (label + '.initramfs.gz')
+        initrd.write_bytes(gzip.compress(archive, compresslevel=1))
+        argv = list(map(str, ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', '4',
+                             '-m', '1024', '-kernel', image, '-initrd', initrd,
+                             '-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init',
+                             '-nographic', '-no-reboot']))
+        serial = a.out / (label + '.serial.log')
+        with serial.open('w') as log:
+            process = GuestProcess(argv, timeout=180, stdout=log, stderr=subprocess.STDOUT)
+            try:
+                deadline = time.monotonic() + 180
+                while process.poll() is None and time.monotonic() < deadline:
+                    if 'CONTROL_COMPLETE' in serial.read_text():
+                        break
+                    time.sleep(.5)
+            finally:
+                process.shutdown()
+        commands.append({'label': label, 'argv': argv, 'rc': process.returncode})
+        text = serial.read_text()
+        if 'CONTROL_COMPLETE' not in text or 'CONTROL_CPUS=4' not in text:
+            raise RuntimeError(f'Incomplete {label} guest')
+        if not native:
+            encoded = text.split('VERIFIER_LOGS_BEGIN\n', 1)[1].split('VERIFIER_LOGS_END', 1)[0]
+            (a.out / 'verifier-logs.tar.gz').write_bytes(base64.b64decode(encoded))
+        return text
+
+    native = guest('native', a.canonical / 'image.bzImage', True)
+    bpf = guest('candidate', a.image)
+    nrows = [s.replace('NATIVE ', '') for s in native.splitlines() if s.startswith('NATIVE input=')]
+    brows = [s.replace('BPF ', '').replace(' rc=0', '') for s in bpf.splitlines() if s.startswith('BPF input=')]
+    summary = {'cases': [s for s in bpf.splitlines() if s.startswith(('CASE ', 'CALIBRATION '))],
+               'native_cases': len(nrows), 'bpf_cases': len(brows),
+               'differential_match': len(nrows) == 64 and nrows == brows,
+               'compilation_failures': compilation_failures,
+               'canonical': str(a.canonical), 'candidate_image': str(a.image),
+               'candidate_sha256': hashlib.sha256(a.image.read_bytes()).hexdigest(),
+               'native_image_sha256': hashlib.sha256((a.canonical / 'image.bzImage').read_bytes()).hexdigest(),
+               'vcpus': 4, 'verifier_rules_changed': False, 'limits_changed': False,
+               'scope': 'typed-memory candidate, canonical leaf reads executed on private diagnostic kernel objects'}
+    (a.out / 'commands.json').write_text(json.dumps(commands, indent=2))
+    (a.out / 'summary.json').write_text(json.dumps(summary, indent=2))
+    print(json.dumps(summary))
+
+
+if __name__ == '__main__':
+    main()
+"
+p-guest-consumers-20261012/scoped-sources-before-completion.json.gz,0,json,tests/typed-kernel-memory/run_current_task.py,"#!/usr/bin/env python3
+""""""Two read-only four-vCPU canonical KVM guests; never a whole-image run.""""""
+import base64
+import argparse
+import gzip
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tarfile
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
+BUILD = ROOT / '.build/u-current-task-control'
+OUT = ROOT / 'results/u-current-task-control-20261010'
+IMAGE = Path('/workspaces/canonical/20261006-2d3e88d9f/image.bzImage')
+BPF_IMAGE = IMAGE
+
+
+def prepare(btf):
+    canonical=IMAGE.parent
+    commands=[]
+    def run(label,argv,env=None):
+        commands.append({'label':label,'argv':list(map(str,argv))})
+        with (OUT/(label+'.log')).open('wb') as log:
+            subprocess.run(commands[-1]['argv'],stdout=log,stderr=subprocess.STDOUT,
+                           cwd=ROOT,env=env,check=True)
+        (OUT/'build-commands.json').write_text(json.dumps(commands,indent=2)+'\n')
+    def flags(*libs):
+        return subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags',
+          '--system-libs','--libs',*libs],text=True).split()
+    BUILD.mkdir(parents=True,exist_ok=True)
+    (BUILD/'libbpf').mkdir(exist_ok=True)
+    run('libbpf',['make','-C',ROOT/'kernel/tools/lib/bpf',
+                 'OUTPUT='+str(BUILD/'libbpf')+'/', 'EXTRA_CFLAGS=-fPIC'])
+    library=BUILD/'libbpf/libbpf.a'
+    link=[library,'-lelf','-lz','-lzstd']
+    run('prepare-build',['clang++-18',*flags('core','irreader','bitwriter','transformutils'),
+        '-O1','-Ikernel/tools/lib',ROOT/'tests/typed-kernel-memory/prepare.cpp',*link,'-o',BUILD/'prepare'])
+    run('loader-build',['clang++-18','-std=c++17','-O2','-static','-Ikernel/tools/lib',
+        '-Ikernel/tools/include','-Ikernel/include/uapi',ROOT/'tests/typed-kernel-memory/current_task.cpp',
+        *link,'-o',BUILD/'control'])
+    run('source-extract',['llvm-extract-18','--func=task_prio',
+        canonical/'linked-ir.bc','-o',BUILD/'paired.source.bc'])
+    run('native-prepare',[BUILD/'prepare',BUILD/'paired.source.bc','task_prio','native-task',BUILD/'native.bc'])
+    run('native-opt',['opt-18','-passes=default<O2>,globaldce,verify',BUILD/'native.bc','-o',BUILD/'native.opt.bc'])
+    run('native-build',['clang-18','-O2','-static',BUILD/'native.opt.bc','-o',BUILD/'native'])
+    run('source-prepare',[BUILD/'prepare',BUILD/'paired.source.bc','task_prio','current-kop-inline',BUILD/'source-control.bc'],
+        dict(os.environ,EBPFOS_TYPE_BTF=str(btf)))
+    run('source-opt',['opt-18','-passes=default<O2>,globaldce,verify',
+        BUILD/'source-control.bc','-o',BUILD/'kop.opt.bc'])
+    run('source-codegen',['llc-18','-march=bpf','-mcpu=v3','-filetype=obj',BUILD/'kop.opt.bc','-o',BUILD/'kop.o'])
+
+
+def guest(label):
+    fs = BUILD / ('fs-' + label)
+    for directory in ('bin', 'dev', 'proc', 'sys'):
+        (fs / directory).mkdir(parents=True, exist_ok=True)
+    shutil.copy2('/bin/busybox', fs / 'bin/busybox')
+    binary = 'native' if label == 'native' else 'control'
+    shutil.copy2(BUILD / binary, fs / binary)
+    lines = ['#!/bin/busybox sh', '/bin/busybox mount -t devtmpfs devtmpfs /dev',
+             '/bin/busybox mount -t proc proc /proc', '/bin/busybox mount -t sysfs sysfs /sys',
+             '/bin/busybox uname -a', 'echo CPUS=$(/bin/busybox nproc)', 'cd /']
+    if label == 'native':
+        lines += ['/native', 'echo TEST_RC=$?']
+    else:
+        shutil.copy2(BUILD / 'kop.o', fs / 'kop.o')
+        lines += ['/control kop.o', 'echo TEST_RC=$?', 'echo LOGS_BEGIN',
+                  '/bin/busybox tar -cf - current-task.* | /bin/busybox gzip -c | /bin/busybox base64',
+                  'echo LOGS_END']
+    lines += ['echo CONTROL_COMPLETE', '/bin/busybox sync',
+              '/bin/busybox sleep 1', '/bin/busybox poweroff -f']
+    (fs / 'init').write_text('\n'.join(lines) + '\n')
+    (fs / 'init').chmod(0o755)
+    listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
+    archive = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'],
+                             cwd=fs, input=listing, capture_output=True, check=True).stdout
+    initrd = BUILD / (label + '.initramfs.gz')
+    initrd.write_bytes(gzip.compress(archive, compresslevel=1))
+    argv = list(map(str, ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', '4',
+                          '-m', '1024', '-kernel', IMAGE if label=='native' else BPF_IMAGE, '-initrd', initrd,
+                          '-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init',
+                          '-nographic', '-no-reboot']))
+    (OUT / (label + '-command.json')).write_text(json.dumps(argv))
+    serial = OUT / (label + '.serial')
+    with serial.open('wb') as stream:
+        process = GuestProcess(argv, timeout=180, stdout=stream, stderr=subprocess.STDOUT)
+        deadline = time.monotonic() + 180
+        try:
+            while time.monotonic() < deadline:
+                raw = serial.read_text(errors='replace')
+                if 'CONTROL_COMPLETE' in raw:
+                    return raw
+                if process.poll() is not None:
+                    raise RuntimeError(f'{label}: exited before completion')
+                time.sleep(1)
+            raise RuntimeError(f'{label}: incomplete KVM control')
+        finally:
+            process.shutdown()
+
+
+def main():
+    global OUT,BPF_IMAGE
+    parser=argparse.ArgumentParser(__doc__)
+    parser.add_argument('--bpf-image',type=Path,default=IMAGE)
+    parser.add_argument('--out',type=Path,default=OUT)
+    parser.add_argument('--btf',type=Path,help='Prepare objects against this matching image BTF')
+    args=parser.parse_args()
+    BPF_IMAGE=args.bpf_image.resolve();OUT=args.out.resolve()
+    OUT.mkdir(parents=True, exist_ok=True)
+    if args.btf:
+        prepare(args.btf.resolve())
+    native = guest('native')
+    bpf = guest('bpf')
+    encoded = bpf.split('LOGS_BEGIN\n', 1)[1].split('LOGS_END', 1)[0]
+    with tarfile.open(fileobj=io.BytesIO(base64.b64decode(encoded)), mode='r:gz') as archive:
+        for name in ('current-task.verifier', 'current-task.jit'):
+            if name in archive.getnames():
+                (OUT / name).write_bytes(archive.extractfile(name).read())
+    def values(raw, prefix):
+        rows = []
+        for line in raw.splitlines():
+            if line.startswith(prefix + ' nice='):
+                row = dict(word.split('=') for word in line.split()[1:])
+                rows.append({key: int(value) for key, value in row.items()})
+        return rows
+    n, b = values(native, 'NATIVE'), values(bpf, 'BPF')
+    result = {'native_image': str(IMAGE), 'native_sha256': hashlib.sha256(IMAGE.read_bytes()).hexdigest(),
+              'bpf_image': str(BPF_IMAGE), 'bpf_sha256': hashlib.sha256(BPF_IMAGE.read_bytes()).hexdigest(),
+              'cpus': 4, 'native': n, 'bpf': b, 'admitted': 'LOAD rc=0 ' in bpf,
+              'matches': len(b) == len(n) == 5 and all(
+                  x['nice'] == y['nice'] and x['result'] == y['result'] and
+                  x['rc'] == y['rc'] == 0 and y['set'] == 0 for x, y in zip(n, b)),
+              'wk_gain': None,
+              'scope': 'Existing current-task KOperation plus original inlined task_prio; no compiler binding.',
+              'native_scope': 'Original canonical IR on a private source-layout task; priority from getpriority.',
+              'bpf_scope': 'Original canonical task_prio IR reads the live calling task.',
+              'verifier_rules_changed': False, 'limits_changed': False}
+    (OUT / 'summary.json').write_text(json.dumps(result, indent=2) + '\n')
+    print(json.dumps(result))
+    return 0 if result['matches'] else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
+"
+p-guest-consumers-20261012/scoped-sources-before-completion.json.gz,0,json,tests/typed-pointer-stores/run.py,"#!/usr/bin/env python3
+""""""One typed-memory KVM control; never a whole-image batch.""""""
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
+
+
+def main():
+    p = argparse.ArgumentParser(__doc__)
+    p.add_argument('--canonical', type=Path, required=True)
+    p.add_argument('--image', type=Path, required=True)
+    p.add_argument('--btf', type=Path, required=True)
+    p.add_argument('--types-plugin', type=Path, required=True)
+    p.add_argument('--field-tool', type=Path, help='product source-write tool; emits the combined loading table')
+    p.add_argument('--build', type=Path, required=True)
+    p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--prepare-only', action='store_true')
+    p.add_argument('--prepared', action='store_true')
+    p.add_argument('--nullability-only', action='store_true')
+    a = p.parse_args()
+    for key in ('canonical','image','btf','types_plugin','build','out'):
+        setattr(a, key, getattr(a, key).resolve())
+    a.build.mkdir(parents=True, exist_ok=True)
+    (a.build / 'libbpf').mkdir(exist_ok=True)
+    a.out.mkdir(parents=True, exist_ok=True)
+    commands = []
+
+    def command(label, argv, env=None):
+        row = {'label': label, 'argv': list(map(str, argv))}
+        commands.append(row)
+        with (a.out / (label + '.log')).open('wb') as log:
+            rc = subprocess.run(row['argv'], cwd=ROOT, env=env,
+                                stdout=log, stderr=subprocess.STDOUT).returncode
+        row['rc'] = rc
+        (a.out / 'commands.json').write_text(json.dumps(commands, indent=2))
+        if rc:
+            raise RuntimeError(f'{label} failed: {rc}')
+
+    flags = subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags',
+                                     '--system-libs', '--libs', 'core', 'irreader',
+                                     'bitwriter', 'transformutils'], text=True).split()
+    if not a.prepared:
+      command('libbpf-build', ['make', '-C', ROOT / 'kernel/tools/lib/bpf',
+                            f'OUTPUT={a.build / ""libbpf""}/', '-j4'])
+      command('prepare-build', ['clang++-18', *flags, '-O1', '-Ikernel/tools/lib',
+                             ROOT / 'tests/typed-kernel-memory/prepare.cpp',
+                             a.build / 'libbpf/libbpf.a', '-lelf', '-lz', '-lzstd',
+                             '-o', a.build / 'prepare'])
+      command('field-authority-build', ['clang-18', '-std=c11', '-O2',
+                              '-Ikernel/tools/lib', '-Ikernel/tools/include', '-Ikernel/tools/include/uapi',
+                              '-c', ROOT / 'tools/componentizer/idioms/field_authority.c',
+                              '-o', a.build / 'field-authority.o'])
+      command('field-authority-load-build', ['clang-18', '-std=c11', '-O2',
+                              '-Ikernel/tools/lib', '-Ikernel/tools/include', '-Ikernel/tools/include/uapi',
+                              '-c', ROOT / 'tools/componentizer/idioms/field_authority_load.c',
+                              '-o', a.build / 'field-authority-load.o'])
+      command('control-build', ['clang++-18', '-std=c++17', '-O2', '-static',
+                              '-Ikernel/tools/lib', '-Ikernel/tools/include', '-Ikernel/include/uapi',
+                              ROOT / 'tests/typed-pointer-stores/control.cpp',
+                              a.build / 'field-authority.o',
+                              a.build / 'field-authority-load.o',
+                              a.build / 'libbpf/libbpf.a', '-lelf', '-lz', '-lzstd',
+                              '-o', a.build / 'control'])
+    cases = [
+        ('chain-trusted', 'device_is_bound', 'trusted'),
+        ('chain-untrusted', 'device_is_bound', 'untrusted'),
+        ('current-task', 'task_prio', 'current'),
+        ('global-trusted', 'task_prio', 'walk-global'),
+        ('global-untrusted', 'task_prio', 'walk-untrusted'),
+        ('invalid-global-typed-arg', 'task_prio', 'invalid-global'),
+        ('list-write', '__bpf_lru_node_move_to_free', 'trusted'),
+        ('list-untrusted', '__bpf_lru_node_move_to_free', 'untrusted'),
+        ('core-hlist-add', '__add_hash_entry', 'core-load'),
+        ('core-hlist-del', 'free_hash_entry', 'core-load'),
+        ('core-rbtree-insert', 'rb_insert_color', 'core-load'),
+        ('core-rbtree-erase', 'rb_erase', 'core-load'),
+    ]
+    import os
+    env = dict(os.environ, EBPFOS_TYPE_BTF=str(a.btf))
+    source = a.build / 'selected.source.bc'
+    if not source.exists():
+        command('source-extract', ['llvm-extract-18',
+                              *['--func=' + n for n in sorted({n for _, n, _ in cases})],
+                              a.canonical / 'linked-ir.bc', '-o', source])
+    typed = a.build / 'selected.described.bc'
+    command('source-describe', ['opt-18', '-load-pass-plugin', a.types_plugin,
+                               '-passes=ebpfos-btf-types', source, '-o', typed], env)
+    compilation_failures = []
+    compiled_cases = []
+    for label, name, mode in cases:
+        field_source = typed
+        if label == 'list-write' and not a.field_tool:
+            # Authority describes all source elements of the same fixed array,
+            # including stores reached through a dynamic source array index.
+            # This analysis does not insert a destination NULL check.
+            array_source = a.build / 'field-source-array.bc'
+            field_source = a.build / 'field-source-described.bc'
+            command('field-array-describe', [a.build / 'prepare', typed, name,
+                                           'array-fields', array_source])
+            command('field-array-types', ['opt-18', '-load-pass-plugin', a.types_plugin,
+                                         '-passes=ebpfos-btf-types', array_source,
+                                         '-o', field_source], env)
+        if a.field_tool:
+            command(label + '-fields', [a.field_tool.resolve(), '--input', source, '--btf', a.btf,
+                    '--table', a.out / (label + '.scalars.tsv'), '--report', a.out / (label + '.sites.tsv'),
+                    '--load-table', a.build / (label + '.fields')], env)
+            shutil.copy2(a.build / (label + '.fields'), a.out / (label + '.fields'))
+        else:
+            command(label + '-fields', [a.build / 'prepare', field_source, name, 'fields-named', a.build / (label + '.fields')], env)
+        if a.prepared:
+            compiled_cases.append((label,name,mode))
+            continue
+        # Candidate typed-pointer model: preserve source pointer loads. The
+        # normal scalar-memory read outlining is deliberately not this model.
+        command(label + '-prepare', [a.build / 'prepare', source, name, mode, a.build / (label + '.bc')])
+        command(label + '-opt', ['opt-18', '-passes=default<O2>,globaldce,verify',
+                                a.build / (label + '.bc'), '-o', a.build / (label + '.opt.bc')])
+        try:
+            command(label + '-llc', ['llc-18', '-march=bpf', '-filetype=obj',
+                                    a.build / (label + '.opt.bc'), '-o', a.build / (label + '.o')])
+        except RuntimeError:
+            compilation_failures.append({'case': label, 'stage': 'llc',
+                                         'log': label + '-llc.log'})
+            continue
+        compiled_cases.append((label, name, mode))
+    if not a.prepared:
+      command('native-prepare', [a.build / 'prepare', source, 'device_is_bound',
+                               'native', a.build / 'native.bc'])
+      command('native-build', ['clang-18', '-O2', '-static', a.build / 'native.bc', '-o', a.build / 'native'])
+      command('native-lru-prepare', [a.build / 'prepare', source, '__bpf_lru_node_move_to_free',
+                                   'native-export', a.build / 'native-lru.bc'])
+      command('native-lru-build', ['clang-18', '-O2', '-static', a.build / 'native-lru.bc',
+                                  ROOT / 'tests/typed-pointer-stores/native_lists.c', '-o', a.build / 'native-lists'])
+
+    # Rebuild the native driver on a prepared retry: the source initializer
+    # may have changed even though the selected canonical IR has not.
+    if a.prepared:
+      command('native-lru-build', ['clang-18', '-O2', '-static', a.build / 'native-lru.bc',
+                                  ROOT / 'tests/typed-pointer-stores/native_lists.c', '-o', a.build / 'native-lists'])
+
+    if a.prepare_only:
+        print('Prepared selected functions; no KVM guest started.')
+        return
+
+    def guest(label, image, native=False):
+        fs = a.build / ('fs-' + label)
+        for folder in ('bin', 'dev', 'proc', 'sys'):
+            (fs / folder).mkdir(parents=True, exist_ok=True)
+        shutil.copy2('/bin/busybox', fs / 'bin/busybox')
+        shutil.copy2(a.build / ('native' if native else 'control'), fs / ('native' if native else 'control'))
+        lines = ['#!/bin/busybox sh', '/bin/busybox mount -t devtmpfs devtmpfs /dev',
+                 '/bin/busybox mount -t proc proc /proc', '/bin/busybox uname -a',
+                 '/bin/busybox mount -t sysfs sysfs /sys',
+                 'echo CONTROL_CPUS=$(/bin/busybox nproc)', 'cd /']
+        if native:
+            shutil.copy2(a.build / 'native-lists', fs / 'native-lists')
+            lines += ['/native', 'echo NATIVE_RC=$?', '/native-lists', 'echo NATIVE_LISTS_RC=$?']
+        else:
+            (fs / 'empty.fields').write_text('')
+            for name, _, _ in ([] if a.nullability_only else compiled_cases):
+                for suffix in ('.o', '.fields'):
+                    shutil.copy2(a.build / (name + suffix), fs / (name + suffix))
+                lines += [f'/control {name}.o {name}.fields ' + ('run' if name == 'chain-untrusted' else 'load')]
+            if not a.nullability_only:
+                shutil.copy2(a.build / 'list-write.o', fs / 'list-write-missing.o')
+            lines += (['/control nullability'] if a.nullability_only else ['/control list-write-missing.o empty.fields load', 'if /control matrix; then /control calibrate; /control list-write.o list-write.fields effects; /control insertion; /control insertion-checked; else echo UNSAFE_ADMISSION_STOP; fi']) + [
+                      'echo VERIFIER_LOGS_BEGIN',
+                      '/bin/busybox tar -cf - *.verifier | /bin/busybox gzip -c | /bin/busybox base64',
+                      'echo VERIFIER_LOGS_END']
+        lines += ['echo CONTROL_COMPLETE', '/bin/busybox sync',
+                  '/bin/busybox sleep 1', '/bin/busybox poweroff -f']
+        (fs / 'init').write_text('\n'.join(lines) + '\n')
+        (fs / 'init').chmod(0o755)
+        listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
+        archive = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'],
+                                  cwd=fs, input=listing, capture_output=True, check=True).stdout
+        initrd = a.build / (label + '.initramfs.gz')
+        initrd.write_bytes(gzip.compress(archive, compresslevel=1))
+        argv = list(map(str, ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', '4',
+                             '-m', '1024', '-kernel', image, '-initrd', initrd,
+                             '-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init',
+                             '-nographic', '-no-reboot']))
+        serial = a.out / (label + '.serial.log')
+        with serial.open('w') as log:
+            process = GuestProcess(argv, timeout=180, stdout=log, stderr=subprocess.STDOUT)
+            try:
+                deadline = time.monotonic() + 180
+                while process.poll() is None and time.monotonic() < deadline:
+                    if 'CONTROL_COMPLETE' in serial.read_text():
+                        break
+                    time.sleep(.5)
+            finally:
+                process.shutdown()
+        commands.append({'label': label, 'argv': argv, 'rc': process.returncode})
+        text = serial.read_text()
+        if 'CONTROL_COMPLETE' not in text or 'CONTROL_CPUS=4' not in text:
+            raise RuntimeError(f'Incomplete {label} guest')
+        if not native:
+            encoded = text.split('VERIFIER_LOGS_BEGIN\n', 1)[1].split('VERIFIER_LOGS_END', 1)[0]
+            (a.out / 'verifier-logs.tar.gz').write_bytes(base64.b64decode(encoded))
+        return text
+
+    native = '' if a.nullability_only else guest('native', a.canonical / 'image.bzImage', True)
+    bpf = guest('candidate', a.image)
+    nrows = [s.replace('NATIVE ', '') for s in native.splitlines() if s.startswith('NATIVE input=')]
+    brows = [s.replace('BPF ', '').replace(' rc=0', '') for s in bpf.splitlines() if s.startswith('BPF input=')]
+    summary = {'cases': [s for s in bpf.splitlines() if s.startswith(('CASE ', 'CALIBRATION ', 'MATRIX '))],
+               'function_btf': [s for s in bpf.splitlines() if s.startswith('FUNCTION ')],
+               'native_cases': len(nrows), 'bpf_cases': len(brows),
+               'differential_match': len(nrows) == 64 and nrows == brows,
+               'compilation_failures': compilation_failures,
+               'canonical': str(a.canonical), 'candidate_image': str(a.image),
+               'candidate_sha256': hashlib.sha256(a.image.read_bytes()).hexdigest(),
+               'native_image_sha256': hashlib.sha256((a.canonical / 'image.bzImage').read_bytes()).hexdigest(),
+               'vcpus': 4, 'verifier_rules_changed': True, 'limits_changed': False,
+               'scope': 'generic typed-store diagnostic; independent source globals; execution only for admitted valid controls; individual verdicts determine writer coverage'}
+    (a.out / 'commands.json').write_text(json.dumps(commands, indent=2))
+    summary['writer_native'] = [s for s in native.splitlines() if s.startswith('NATIVE_EFFECT ')]
+    summary['writer_bpf'] = [s for s in bpf.splitlines() if s.startswith('BPF_EFFECT ')]
+    summary['writer_cases'] = {}
+    for name in ('lru','insertion'):
+      n = [s.replace('NATIVE_EFFECT ', '') for s in summary['writer_native'] if 'case='+name+' ' in s]
+      b = [s.replace('BPF_EFFECT ', '').replace(' rc=0', '') for s in summary['writer_bpf'] if 'case='+name+' ' in s]
+      summary['writer_cases'][name] = {'native':len(n), 'bpf':len(b), 'match':len(b)==64 and n==b}
+    summary['writer_match'] = all(x['match'] for x in summary['writer_cases'].values())
+    (a.out / 'summary.json').write_text(json.dumps(summary, indent=2))
+    print(json.dumps(summary))
+
+
+if __name__ == '__main__':
+    main()
+"
+p-guest-consumers-20261012/scoped-sources-before-completion.json.gz,0,json,tools/kvm_guest.py,"#!/usr/bin/env python3
+""""""Bound a Linux test guest independently of its Python controller.
+
+Both GNU timeout and the guest set PR_SET_PDEATHSIG before exec. No Python
+preexec_fn runs in a forked, possibly threaded controller. A private session
+lets ordinary controller cleanup signal the whole timeout/guest group.
+""""""
+import ctypes
+import math
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+
+
+def owned_exec(parent, argv):
+    original = os.getppid()
+    if original == 1 or (parent and original != parent):
+        raise RuntimeError('guest controller exited before launcher startup')
+    libc = ctypes.CDLL(None, use_errno=True)
+    if libc.prctl(1, signal.SIGKILL, 0, 0, 0) != 0:  # PR_SET_PDEATHSIG
+        raise OSError(ctypes.get_errno(), 'PR_SET_PDEATHSIG')
+    if os.getppid() != original:
+        raise RuntimeError('guest controller exited while establishing ownership')
+    os.execvp(argv[0], argv)
+
+
+class GuestProcess(subprocess.Popen):
+    """"""Popen-compatible guest with a required, independent wall timeout.""""""
+
+    def __init__(self, argv, *, timeout, **kwargs):
+        if not math.isfinite(timeout) or timeout <= 0:
+            raise ValueError('guest timeout must be positive and finite')
+        launcher = [sys.executable, str(Path(__file__).resolve()), '--owned-exec']
+        command = [*launcher, str(os.getpid()), 'timeout', '--signal=TERM',
+                   '--kill-after=5s', f'{timeout}s', *launcher, '0',
+                   *map(str, argv)]
+        self.host_reclaimed = False
+        super().__init__(command, start_new_session=True, **kwargs)
+
+    def _signal_group(self, sig):
+        if self.poll() is None:
+            try:
+                os.killpg(self.pid, sig)
+            except ProcessLookupError:
+                pass
+
+    def terminate(self):
+        self._signal_group(signal.SIGTERM)
+
+    def kill(self):
+        self._signal_group(signal.SIGKILL)
+
+    def shutdown(self, grace=5):
+        """"""Allow guest power-off, then reclaim images that only halt.""""""
+        try:
+            return self.wait(timeout=grace)
+        except subprocess.TimeoutExpired:
+            self.host_reclaimed = True
+            self.terminate()
+            try:
+                return self.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                self.kill()
+                return self.wait()
+
+
+if __name__ == '__main__':
+    if len(sys.argv) >= 4 and sys.argv[1] == '--timeout':
+        seconds = float(sys.argv[2])
+        if not math.isfinite(seconds) or seconds <= 0:
+            raise SystemExit('guest timeout must be positive and finite')
+        owned_exec(os.getppid(), ['timeout', '--signal=TERM', '--kill-after=5s',
+            f'{seconds}s', sys.executable, str(Path(__file__).resolve()),
+            '--owned-exec', '0', *sys.argv[3:]])
+    elif len(sys.argv) >= 4 and sys.argv[1] == '--owned-exec':
+        owned_exec(int(sys.argv[2]), sys.argv[3:])
+    else:
+        raise SystemExit('usage: kvm_guest.py --timeout SECONDS COMMAND [ARG ...]')
+"
+p-guest-consumers-20261012/scoped-sources-before-completion.json.gz,0,json,tools/test_kvm_guest.py,"#!/usr/bin/env python3
+""""""Host diagnostics for guest timeout, parent death and group cleanup.""""""
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+
+from kvm_guest import GuestProcess
+
+
+def alive(pid):
+    try:
+        return Path(f'/proc/{pid}/stat').read_text().split(') ', 1)[1][0] != 'Z'
+    except FileNotFoundError:
+        return False
+
+
+def until(predicate, seconds=10):
+    deadline = time.monotonic() + seconds
+    while not predicate():
+        if time.monotonic() > deadline:
+            raise AssertionError('lifecycle condition timed out')
+        time.sleep(.02)
+
+
+class GuestLifecycle(unittest.TestCase):
+    def test_normal_exit(self):
+        with GuestProcess([sys.executable, '-c', 'print(""done"")'], timeout=2,
+                          stdout=subprocess.PIPE) as child:
+            output, _ = child.communicate(timeout=5)
+        self.assertEqual((child.returncode, output), (0, b'done\n'))
+
+    def test_independent_timeout(self):
+        started = time.monotonic()
+        child = GuestProcess(['sleep', '60'], timeout=.2)
+        self.assertEqual(child.wait(timeout=5), 124)
+        self.assertLess(time.monotonic() - started, 5)
+
+    def test_shell_launcher_timeout(self):
+        child = subprocess.run([sys.executable, str(Path(__file__).with_name('kvm_guest.py')),
+                                '--timeout', '.2', 'sleep', '60'], timeout=5)
+        self.assertEqual(child.returncode, 124)
+
+    def test_dead_parent_startup(self):
+        child = subprocess.run([sys.executable, str(Path(__file__).with_name('kvm_guest.py')),
+                                '--owned-exec', str(os.getpid()+1), 'sleep', '60'],
+                               capture_output=True, timeout=5)
+        self.assertNotEqual(child.returncode, 0)
+        self.assertIn(b'controller exited before launcher startup', child.stderr)
+
+    def test_timeout_kills_term_ignoring_guest(self):
+        child = GuestProcess([sys.executable, '-c',
+            'import signal,time; signal.signal(signal.SIGTERM,signal.SIG_IGN); time.sleep(60)'],
+            timeout=.5)
+        self.assertEqual(child.wait(timeout=8), -signal.SIGKILL)
+
+    def test_controller_sigkill(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pidfile = Path(tmp) / 'pid'
+            controller_code = (
+                'import sys,time; from pathlib import Path; '
+                f'sys.path.insert(0,{str(Path(__file__).parent.resolve())!r}); '
+                'from kvm_guest import GuestProcess; '
+                f'p=GuestProcess([sys.executable,""-c"",'
+                f'""import os,time; from pathlib import Path; Path({str(pidfile)!r}).write_text(str(os.getpid())); time.sleep(60)""],timeout=60); '
+                'p.wait()')
+            controller = subprocess.Popen([sys.executable, '-c', controller_code])
+            try:
+                until(pidfile.exists)
+                guest_pid = int(pidfile.read_text())
+                # timeout is the direct parent of the guest.
+                timeout_pid = int(Path(f'/proc/{guest_pid}/status').read_text().split('PPid:')[1].split()[0])
+                controller.kill(); controller.wait(timeout=5)
+                until(lambda: not alive(guest_pid) and not alive(timeout_pid))
+            finally:
+                if controller.poll() is None:
+                    controller.kill(); controller.wait()
+
+    def test_cleanup_signals_guest_group(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pidfile = Path(tmp) / 'pid'
+            child = GuestProcess(['sh', '-c', f'sleep 60 & echo $! > {pidfile}; wait'], timeout=60)
+            try:
+                until(pidfile.exists)
+                descendant = int(pidfile.read_text())
+                child.terminate(); child.wait(timeout=5)
+                until(lambda: not alive(descendant))
+            finally:
+                if child.poll() is None:
+                    child.kill(); child.wait()
+
+
+if __name__ == '__main__':
+    unittest.main()
+"
+p-guest-consumers-20261012/scoped-sources-before-completion.json.gz,0,json,tools/test_kvm_guest_kvm.py,"#!/usr/bin/env python3
+""""""Scoped KVM lifecycle controls; reads an existing image in place.""""""
+import argparse
+import gzip
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+from kvm_guest import GuestProcess
+from test_kvm_guest import alive, until
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--image', type=Path, required=True)
+    parser.add_argument('--build', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--modes', nargs='+', choices=('poweroff', 'timeout', 'controller-death'), default=('poweroff', 'timeout', 'controller-death'))
+    args = parser.parse_args()
+    args.build.mkdir(parents=True, exist_ok=True)
+    args.out.mkdir(parents=True, exist_ok=True)
+    observations_path = args.out / 'observations.json'
+    observations = json.loads(observations_path.read_text()) if observations_path.exists() else []
+    for mode in args.modes:
+        fs = args.build / mode
+        for directory in ('bin', 'dev', 'proc', 'sys'):
+            (fs / directory).mkdir(parents=True, exist_ok=True)
+        shutil.copy2('/bin/busybox', fs / 'bin/busybox')
+        script = '''#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox uname -a
+echo LIFECYCLE_READY
+'''
+        script += ('/bin/busybox sync\n/bin/busybox sleep 1\n/bin/busybox poweroff -f\n'
+                   if mode == 'poweroff' else 'while :; do /bin/busybox sleep 1; done\n')
+        (fs / 'init').write_text(script); (fs / 'init').chmod(0o755)
+        listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
+        cpio = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'],
+                              input=listing, cwd=fs, capture_output=True, check=True).stdout
+        initrd = args.build / (mode + '.gz')
+        initrd.write_bytes(gzip.compress(cpio, compresslevel=1))
+        argv = list(map(str, ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host',
+            '-m', '512', '-smp', '1', '-kernel', args.image.resolve(), '-initrd', initrd.resolve(),
+            '-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init',
+            '-nographic', '-no-reboot']))
+        path = args.out / (mode + '.serial.log')
+        pidfile = args.build / 'controller.pid'
+        launched = argv
+        if mode == 'controller-death':
+            code = ('import sys,os; from pathlib import Path; '
+                f'sys.path.insert(0,{str(Path(__file__).parent.resolve())!r}); '
+                'from kvm_guest import GuestProcess; '
+                f'Path({str(pidfile.resolve())!r}).write_text(str(os.getpid())); '
+                f'p=GuestProcess({argv!r},timeout=60); p.wait()')
+            launched = [sys.executable, '-c', code]
+        with path.open('w') as log:
+            started = time.monotonic()
+            process = GuestProcess(launched, timeout=20 if mode == 'timeout' else 60,
+                                   stdout=log, stderr=subprocess.STDOUT)
+            try:
+                until(lambda: 'LIFECYCLE_READY' in path.read_text(), seconds=18)
+                if mode == 'controller-death':
+                    controller_pid = int(pidfile.read_text())
+                    timeout_pid = int(Path(f'/proc/{controller_pid}/task/{controller_pid}/children').read_text().split()[0])
+                    until(lambda: bool(Path(f'/proc/{timeout_pid}/task/{timeout_pid}/children').read_text().strip()))
+                    guest_pid = int(Path(f'/proc/{timeout_pid}/task/{timeout_pid}/children').read_text().split()[0])
+                    os.kill(controller_pid, 9)
+                    until(lambda: not alive(guest_pid) and not alive(timeout_pid))
+                rc = process.shutdown() if mode == 'poweroff' else process.wait(timeout=65)
+                expected = (0, 143) if mode == 'poweroff' else (124,) if mode == 'timeout' else (137, -9,)
+                if mode == 'poweroff' and 'reboot: Power' not in path.read_text():
+                    raise RuntimeError('guest did not reach its power-off request')
+                if rc not in expected:
+                    raise RuntimeError(f'{mode}: exit {rc}, expected {expected}')
+                observations.append(dict(mode=mode, rc=rc,
+                    seconds=round(time.monotonic()-started, 3), argv=argv,
+                    ready=True, guest_memory_mb=512, host_reclaimed=process.host_reclaimed,
+                    **(dict(guest_pid=guest_pid, timeout_pid=timeout_pid,
+                            controller_pid=controller_pid, survivors=0)
+                       if mode == 'controller-death' else {})))
+                print(json.dumps(observations[-1]), flush=True)
+            finally:
+                process.terminate()
+                try:
+                    process.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    process.kill(); process.wait()
+            (args.out / 'observations.json').write_text(json.dumps(observations, indent=2)+'\n')
+
+
+if __name__ == '__main__':
+    main()
+"
+p-guest-consumers-20261012/image-readback.json.gz,0,json,path,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+p-guest-consumers-20261012/image-readback.json.gz,0,json,sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+p-guest-consumers-20261012/image-readback.json.gz,0,json,bytes,2978816
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,17,repeated_observation,occurrences,2
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,17,repeated_observation,last_source_line,29
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,2,observation,text,test_completed_output_survives_early_guest_exit (__main__.ConsumerCompletion.test_completed_output_survives_early_guest_exit) (consumer='experiments/v-verifier/closure_fixture_kvm.py') ... ERROR
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,2,field,consumer,'experiments/v-verifier/closure_fixture_kvm.py')
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,3,observation,text,test_completed_output_survives_early_guest_exit (__main__.ConsumerCompletion.test_completed_output_survives_early_guest_exit) (consumer='experiments/v-verifier/run-assembly-calls.py') ... ERROR
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,3,field,consumer,'experiments/v-verifier/run-assembly-calls.py')
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,4,observation,text,test_completed_output_survives_early_guest_exit (__main__.ConsumerCompletion.test_completed_output_survives_early_guest_exit) (consumer='experiments/v-verifier/run-scalar-differential.py') ... ERROR
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,4,field,consumer,'experiments/v-verifier/run-scalar-differential.py')
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,5,observation,text,test_completed_output_survives_early_guest_exit (__main__.ConsumerCompletion.test_completed_output_survives_early_guest_exit) (consumer='experiments/v-verifier/run-list-closures.py') ... FAIL
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,5,field,consumer,'experiments/v-verifier/run-list-closures.py')
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,8,observation,text,ERROR: test_completed_output_survives_early_guest_exit (__main__.ConsumerCompletion.test_completed_output_survives_early_guest_exit) (consumer='experiments/v-verifier/closure_fixture_kvm.py')
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,8,field,consumer,'experiments/v-verifier/closure_fixture_kvm.py')
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,17,observation,text,UnboundLocalError: cannot access local variable 'completed' where it is not associated with a value
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,20,observation,text,ERROR: test_completed_output_survives_early_guest_exit (__main__.ConsumerCompletion.test_completed_output_survives_early_guest_exit) (consumer='experiments/v-verifier/run-assembly-calls.py')
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,20,field,consumer,'experiments/v-verifier/run-assembly-calls.py')
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,32,observation,text,ERROR: test_completed_output_survives_early_guest_exit (__main__.ConsumerCompletion.test_completed_output_survives_early_guest_exit) (consumer='experiments/v-verifier/run-scalar-differential.py')
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,32,field,consumer,'experiments/v-verifier/run-scalar-differential.py')
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,41,observation,text,UnboundLocalError: cannot access local variable 'complete' where it is not associated with a value
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,44,observation,text,FAIL: test_completed_output_survives_early_guest_exit (__main__.ConsumerCompletion.test_completed_output_survives_early_guest_exit) (consumer='experiments/v-verifier/run-list-closures.py')
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,44,field,consumer,'experiments/v-verifier/run-list-closures.py')
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,49,observation,text,AssertionError: False is not true
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,52,observation,text,Ran 1 test in 0.025s
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,54,observation,text,"FAILED (failures=1, errors=3)"
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,54,field,failures,"1,"
+p-guest-consumers-20261012/early-exit-extractor-initial.log.gz,54,field,errors,3)
+p-guest-consumers-20261012/timeout.serial.log.gz,11,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3157776 (timeout)
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,.length,10
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[0].path,experiments/u-imports/run-write-closures.py
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[0].syntax,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[0].imports,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[0].independent_timeout,180
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[0].poweroff,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[0].finally_group_cleanup,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[1].path,experiments/v-verifier/run-list-closures.py
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[1].syntax,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[1].imports,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[1].independent_timeout,180
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[1].poweroff,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[1].finally_group_cleanup,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[2].path,experiments/v-verifier/run-assembly-calls.py
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[2].syntax,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[2].imports,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[2].independent_timeout,180
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[2].poweroff,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[2].finally_group_cleanup,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[3].path,experiments/v-verifier/run-scalar-differential.py
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[3].syntax,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[3].imports,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[3].independent_timeout,180
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[3].poweroff,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[3].finally_group_cleanup,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[4].path,experiments/sc-static-calls/run-closure.py
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[4].syntax,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[4].imports,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[4].independent_timeout,180
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[4].poweroff,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[4].finally_group_cleanup,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[5].path,experiments/sc-static-calls/run-ops.py
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[5].syntax,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[5].imports,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[5].independent_timeout,180
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[5].poweroff,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[5].finally_group_cleanup,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[6].path,experiments/v-verifier/closure_fixture_kvm.py
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[6].syntax,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[6].imports,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[6].independent_timeout,180
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[6].poweroff,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[6].finally_group_cleanup,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[7].path,tests/typed-kernel-memory/run.py
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[7].syntax,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[7].imports,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[7].independent_timeout,180
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[7].poweroff,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[7].finally_group_cleanup,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[8].path,tests/typed-kernel-memory/run_current_task.py
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[8].syntax,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[8].imports,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[8].independent_timeout,180
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[8].poweroff,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[8].finally_group_cleanup,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[9].path,tests/typed-pointer-stores/run.py
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[9].syntax,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[9].imports,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[9].independent_timeout,180
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[9].poweroff,true
+p-guest-consumers-20261012/consumer-checks.json.gz,0,json,[9].finally_group_cleanup,true
+p-guest-consumers-20261012/after-processes.json.gz,0,json,.length,0
+p-guest-consumers-20261012/observations.json.gz,0,json,.length,3
+p-guest-consumers-20261012/observations.json.gz,0,json,[0].mode,poweroff
+p-guest-consumers-20261012/observations.json.gz,0,json,[0].rc,0
+p-guest-consumers-20261012/observations.json.gz,0,json,[0].seconds,7.159
+p-guest-consumers-20261012/observations.json.gz,0,json,[0].argv.length,16
+p-guest-consumers-20261012/observations.json.gz,0,json,[0].argv[0],qemu-system-x86_64
+p-guest-consumers-20261012/observations.json.gz,0,json,[0].argv[1],-enable-kvm
+p-guest-consumers-20261012/observations.json.gz,0,json,[0].argv[2],-cpu
+p-guest-consumers-20261012/observations.json.gz,0,json,[0].argv[3],host
+p-guest-consumers-20261012/observations.json.gz,0,json,[0].argv[4],-m
+p-guest-consumers-20261012/observations.json.gz,0,json,[0].argv[5],512
+p-guest-consumers-20261012/observations.json.gz,0,json,[0].argv[6],-smp
+p-guest-consumers-20261012/observations.json.gz,0,json,[0].argv[7],1
+p-guest-consumers-20261012/observations.json.gz,0,json,[0].argv[8],-kernel
+p-guest-consumers-20261012/observations.json.gz,0,json,[0].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+p-guest-consumers-20261012/observations.json.gz,0,json,[0].argv[10],-initrd
+p-guest-consumers-20261012/observations.json.gz,0,json,[0].argv[11],/workspaces/repository/.build/p-guest-consumers-20261012/kvm/poweroff.gz
+p-guest-consumers-20261012/observations.json.gz,0,json,[0].argv[12],-append
+p-guest-consumers-20261012/observations.json.gz,0,json,[0].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-guest-consumers-20261012/observations.json.gz,0,json,[0].argv[14],-nographic
+p-guest-consumers-20261012/observations.json.gz,0,json,[0].argv[15],-no-reboot
+p-guest-consumers-20261012/observations.json.gz,0,json,[0].ready,true
+p-guest-consumers-20261012/observations.json.gz,0,json,[0].guest_memory_mb,512
+p-guest-consumers-20261012/observations.json.gz,0,json,[0].host_reclaimed,true
+p-guest-consumers-20261012/observations.json.gz,0,json,[1].mode,timeout
+p-guest-consumers-20261012/observations.json.gz,0,json,[1].rc,124
+p-guest-consumers-20261012/observations.json.gz,0,json,[1].seconds,20.061
+p-guest-consumers-20261012/observations.json.gz,0,json,[1].argv.length,16
+p-guest-consumers-20261012/observations.json.gz,0,json,[1].argv[0],qemu-system-x86_64
+p-guest-consumers-20261012/observations.json.gz,0,json,[1].argv[1],-enable-kvm
+p-guest-consumers-20261012/observations.json.gz,0,json,[1].argv[2],-cpu
+p-guest-consumers-20261012/observations.json.gz,0,json,[1].argv[3],host
+p-guest-consumers-20261012/observations.json.gz,0,json,[1].argv[4],-m
+p-guest-consumers-20261012/observations.json.gz,0,json,[1].argv[5],512
+p-guest-consumers-20261012/observations.json.gz,0,json,[1].argv[6],-smp
+p-guest-consumers-20261012/observations.json.gz,0,json,[1].argv[7],1
+p-guest-consumers-20261012/observations.json.gz,0,json,[1].argv[8],-kernel
+p-guest-consumers-20261012/observations.json.gz,0,json,[1].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+p-guest-consumers-20261012/observations.json.gz,0,json,[1].argv[10],-initrd
+p-guest-consumers-20261012/observations.json.gz,0,json,[1].argv[11],/workspaces/repository/.build/p-guest-consumers-20261012/kvm/timeout.gz
+p-guest-consumers-20261012/observations.json.gz,0,json,[1].argv[12],-append
+p-guest-consumers-20261012/observations.json.gz,0,json,[1].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-guest-consumers-20261012/observations.json.gz,0,json,[1].argv[14],-nographic
+p-guest-consumers-20261012/observations.json.gz,0,json,[1].argv[15],-no-reboot
+p-guest-consumers-20261012/observations.json.gz,0,json,[1].ready,true
+p-guest-consumers-20261012/observations.json.gz,0,json,[1].guest_memory_mb,512
+p-guest-consumers-20261012/observations.json.gz,0,json,[1].host_reclaimed,false
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].mode,controller-death
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].rc,-9
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].seconds,1.054
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].argv.length,16
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].argv[0],qemu-system-x86_64
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].argv[1],-enable-kvm
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].argv[2],-cpu
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].argv[3],host
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].argv[4],-m
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].argv[5],512
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].argv[6],-smp
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].argv[7],1
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].argv[8],-kernel
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].argv[10],-initrd
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].argv[11],/workspaces/repository/.build/p-guest-consumers-20261012/kvm/controller-death.gz
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].argv[12],-append
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].argv[14],-nographic
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].argv[15],-no-reboot
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].ready,true
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].guest_memory_mb,512
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].host_reclaimed,false
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].guest_pid,3157937
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].timeout_pid,3157936
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].controller_pid,3157935
+p-guest-consumers-20261012/observations.json.gz,0,json,[2].survivors,0
+p-guest-consumers-20261012/kvm-command.json.gz,0,json,.length,13
+p-guest-consumers-20261012/kvm-command.json.gz,0,json,[0],/usr/bin/python3
+p-guest-consumers-20261012/kvm-command.json.gz,0,json,[1],-B
+p-guest-consumers-20261012/kvm-command.json.gz,0,json,[2],tools/test_kvm_guest_kvm.py
+p-guest-consumers-20261012/kvm-command.json.gz,0,json,[3],--image
+p-guest-consumers-20261012/kvm-command.json.gz,0,json,[4],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+p-guest-consumers-20261012/kvm-command.json.gz,0,json,[5],--build
+p-guest-consumers-20261012/kvm-command.json.gz,0,json,[6],.build/p-guest-consumers-20261012/kvm
+p-guest-consumers-20261012/kvm-command.json.gz,0,json,[7],--out
+p-guest-consumers-20261012/kvm-command.json.gz,0,json,[8],results/p-guest-consumers-20261012
+p-guest-consumers-20261012/kvm-command.json.gz,0,json,[9],--modes
+p-guest-consumers-20261012/kvm-command.json.gz,0,json,[10],poweroff
+p-guest-consumers-20261012/kvm-command.json.gz,0,json,[11],timeout
+p-guest-consumers-20261012/kvm-command.json.gz,0,json,[12],controller-death
+p-guest-consumers-20261012/scoped-sources.json.gz,0,json,experiments/v-verifier/run-assembly-calls.py,"#!/usr/bin/env python3
+""""""KVM compiler-fixture comparison; adds no Linux source coverage.""""""
+import argparse
+import base64
+import gzip
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
+HERE = Path(__file__).resolve().parent
+PLAN = ROOT / 'tools/componentizer/plan'
+
+
+def main():
+    parser = argparse.ArgumentParser(__doc__)
+    for name in ('canonical', 'image', 'lifter', 'abi-plugin', 'closure-tool', 'out', 'build'):
+        parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--source-df-caller', action='store_true')
+    args = parser.parse_args()
+    canonical, image, lifter, abi, selector, out, build = (
+        getattr(args, name).resolve() for name in
+        ('canonical', 'image', 'lifter', 'abi_plugin', 'closure_tool', 'out', 'build'))
+    out.mkdir(parents=True, exist_ok=True)
+    build.mkdir(parents=True, exist_ok=True)
+    commands = []
+
+    def record():
+        (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
+
+    def command(label, argv):
+        argv = list(map(str, argv))
+        entry = {'label': label, 'argv': argv}
+        commands.append(entry)
+        record()
+        with (out / (label + '.log')).open('w') as log:
+            result = subprocess.run(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
+        entry['returncode'] = result.returncode
+        record()
+        if result.returncode:
+            raise subprocess.CalledProcessError(result.returncode, argv)
+
+    command('assemble', ['llvm-mc-18', '-triple=x86_64-pc-linux-gnu', '-filetype=obj',
+        PLAN / 'fixtures/asm_calls.S', '-o', build / 'calls.o'])
+    command('effect-ir', ['clang-18', '-O2', '-g', '-fPIC', '-emit-llvm', '-c',
+        PLAN / 'fixtures/asm_call_effect.c', '-o', build / 'effect.bc'])
+    caller_flags = ['-DASM_DIRECTION_CALLER', '-fno-omit-frame-pointer', '-mno-red-zone'] if args.source_df_caller else []
+    command('driver-ir', ['clang-18', '-O2', '-g', '-fPIC', *caller_flags, '-emit-llvm', '-c',
+        HERE / 'assembly_call_driver.c', '-o', build / 'driver.bc'])
+    command('source-link', ['llvm-link-18', build / 'effect.bc', build / 'driver.bc',
+        '-o', build / 'source.bc'])
+    (out / 'symbols.txt').write_text('saved_call\nsaved_stack_call\n')
+    command('lift-calls', [lifter, build / 'source.bc', build / 'calls.o', out / 'symbols.txt',
+        build / 'lifted.bc', out / 'lifting.json', '--no-inline'])
+    command('optimize', ['opt-18', '-load-pass-plugin', abi,
+        '-passes=default<O2>,ebpfos-abi-debug,verify', build / 'lifted.bc', '-o', build / 'final.bc'])
+    command('audit-closure', [selector, '--input', build / 'final.bc', '--root',
+        'assembly_call_driver', '--out', build / 'audit.bc', '--graph', out / 'closure.tsv'])
+    command('emit-bpf', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+        build / 'final.bc', '-o', build / 'closure.o'])
+    command('bpf-disassembly', ['llvm-objdump-18', '-dr', build / 'closure.o'])
+    command('native', ['clang-18', '-O2', '-static', '-DNATIVE_ORACLE', *caller_flags,
+        HERE / 'assembly_call_driver.c', PLAN / 'fixtures/asm_call_effect.c',
+        build / 'calls.o', '-o', build / 'oracle'])
+    library = canonical / 'libbpf-current-cc0b.a'
+    command('loader', ['cc', '-O2', '-static', '-I', ROOT / 'kernel/tools/lib',
+        '-I', ROOT / 'kernel/tools/include', HERE / 'list_closure_runner.c', library,
+        '-lelf', '-lz', '-lzstd', '-o', build / 'runner'])
+    command('compiler', ['clang-18', '--version'])
+    command('repository-revision', ['git', 'rev-parse', 'HEAD'])
+    for name in ('calls.o', 'effect.bc', 'source.bc', 'lifted.bc', 'final.bc', 'closure.o', 'oracle', 'runner'):
+        shutil.copy2(build / name, out / name)
+    for path in (Path(__file__), HERE / 'assembly_call_driver.c', HERE / 'list_closure_runner.c',
+                 PLAN / 'asm_file_lift.cpp', PLAN / 'asm_function_lifter.h', PLAN / 'asm_vector_state.h',
+                 *([PLAN / 'asm_direction_flag.h'] if args.source_df_caller else []),
+                 PLAN / 'fixtures/asm_calls.S', PLAN / 'fixtures/asm_call_effect.c'):
+        shutil.copy2(path, out / path.name)
+    (out / 'identities.json').write_text(json.dumps({str(path): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in (image, lifter, abi, selector, library, build / 'closure.o',
+                     ROOT / 'kernel/kernel/bpf/verifier.c')}, indent=2) + '\n')
+
+    def guest(mode):
+        fs = build / ('rootfs-' + mode)
+        for directory in ('bin', 'dev', 'proc', 'sys'):
+            (fs / directory).mkdir(parents=True, exist_ok=True)
+        shutil.copy2('/bin/busybox', fs / 'bin/busybox')
+        shutil.copy2(build / ('oracle' if mode == 'native' else 'runner'), fs / 'run')
+        if mode == 'bpf':
+            shutil.copy2(build / 'closure.o', fs / 'closure.o')
+        invocation = '/run' if mode == 'native' else '/run assembly_call_driver 1024 1024 --state'
+        (fs / 'init').write_text('''#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox uname -a
+echo V_CPUS=$(/bin/busybox nproc)
+''' + invocation + '''
+status=$?
+if [ -f /verifier.log ]; then
+  echo VERIFIER_GZIP_BASE64_BEGIN
+  /bin/busybox gzip -c /verifier.log | /bin/busybox base64
+  echo VERIFIER_GZIP_BASE64_END
+fi
+echo V_CLOSURE_RC=$status
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
+''')
+        (fs / 'init').chmod(0o755)
+        with (build / (mode + '-initramfs.gz')).open('wb') as archive:
+            listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
+            packed = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'],
+                cwd=fs, input=listing, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
+            subprocess.run(['gzip', '-1'], input=packed.stdout, stdout=archive, check=True)
+        argv = list(map(str, ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', '4', '-m', '1024',
+            '-kernel', image, '-initrd', build / (mode + '-initramfs.gz'),
+            '-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init', '-nographic', '-no-reboot']))
+        entry = {'label': mode + '-kvm', 'argv': argv}
+        commands.append(entry)
+        record()
+        log_path = out / (mode + '-kvm.log')
+        completed = False
+        with log_path.open('w') as log:
+            process = GuestProcess(argv, timeout=180, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
+            deadline = time.monotonic() + 180
+            try:
+                while process.poll() is None and time.monotonic() < deadline:
+                    if 'V_CLOSURE_RC=' in log_path.read_text():
+                        completed = True
+                        break
+                    time.sleep(0.2)
+            finally:
+                process.shutdown()
+        output = log_path.read_text()
+        completed = 'V_CLOSURE_RC=' in output
+        entry.update({'returncode': process.returncode,
+                      'host_stopped_after_marker': completed and process.host_reclaimed,
+                      'host_reclaimed': process.host_reclaimed})
+        record()
+        if mode == 'bpf' and 'VERIFIER_GZIP_BASE64_BEGIN' in output:
+            encoded = output.split('VERIFIER_GZIP_BASE64_BEGIN', 1)[1].split('VERIFIER_GZIP_BASE64_END', 1)[0]
+            (out / 'stock-verifier.log').write_bytes(gzip.decompress(base64.b64decode(encoded)))
+        if not completed or 'V_CPUS=4' not in output or 'V_CLOSURE_RC=0' not in output:
+            raise RuntimeError(mode + ' guest did not complete successfully')
+        return [line.strip() for line in output.splitlines() if line.startswith(('CASE ', 'STATE '))]
+
+    native, bpf = guest('native'), guest('bpf')
+    spec = importlib.util.spec_from_file_location('closure_runs', HERE / 'run-list-closures.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    _, summary = module.compare_runs(native, bpf, ['saved_call', 'saved_stack_call'],
+        [1024, 1024], require_state=True, case_groups=[0, 1])
+    summary.update({'compiler_fixture_only': True, 'new_linux_admitted_functions': 0,
+                    'rcu_read_side_completed': False, 'user_transfer_completed': False,
+                    'source_direction_flag_caller': args.source_df_caller})
+    (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
+    print(json.dumps(summary, indent=2))
+
+
+if __name__ == '__main__':
+    main()
+"
+p-guest-consumers-20261012/scoped-sources.json.gz,0,json,experiments/sc-static-calls/run-closure.py,"#!/usr/bin/env python3
+""""""Compile two binding selections and run separate native/eBPF KVM guests.""""""
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
+HERE = Path(__file__).resolve().parent
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--canonical', type=Path, default=Path('/workspaces/canonical/20261006-2d3e88d9f'))
+    parser.add_argument('--image', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    args = parser.parse_args()
+    run = args.out.resolve()
+    run.mkdir(parents=True, exist_ok=True)
+    build = run/'build'
+    build.mkdir(exist_ok=True)
+    commands = []
+    def command(label, argv, **kwargs):
+        argv = list(map(str, argv))
+        commands.append({'label': label, 'argv': argv})
+        (run/'commands.json').write_text(json.dumps(commands, indent=2)+'\n')
+        with (run/(label+'.log')).open('w') as log:
+            subprocess.run(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True, **kwargs)
+    command('clang-version', ['clang', '--version'])
+    command('clangxx-version', ['clang++', '--version'])
+    command('opt-version', ['opt', '--version'])
+    command('llc-version', ['llc', '--version'])
+    source = ROOT/'tools/componentizer/static_calls/fixture.c'
+    plugin = build/'static_calls.so'
+    command('plugin', ['sh', ROOT/'tools/componentizer/static_calls/build.sh', plugin])
+    command('source-ir', ['clang', '-O1', '-g', '-emit-llvm', '-c', source, '-o', build/'source.bc'])
+    command('source-btf', ['clang', '-target', 'bpf', '-O1', '-g', '-c', source, '-o', build/'types.o'])
+    env = {**os.environ, 'EBPFOS_STATIC_CALL_BTF': str(build/'types.o')}
+    command('lower', ['opt', '-load-pass-plugin='+str(plugin), '-passes=ebpfos-static-call-lower,verify',
+                      build/'source.bc', '-o', build/'lowered.bc'], env=env)
+    command('driver', ['clang', '-target', 'bpf', '-mcpu=v3', '-O2', '-g', '-emit-llvm', '-c',
+                       HERE/'closure_driver.c', '-o', build/'driver.bc'])
+    command('splitter', ['sh', ROOT/'tools/componentizer/whole_kernel/build.sh', build/'split'])
+    for index, target in enumerate(('target_add', 'target_xor')):
+        selection = build/f'selection-{index}.json'
+        selection.write_text(json.dumps({'__SCK__sample': target})+'\n')
+        command(f'bind-{index}', ['opt', '-load-pass-plugin='+str(plugin),
+            '-passes=ebpfos-static-call-bind,verify', build/'lowered.bc', '-o', build/f'bound-{index}.bc'],
+            env={**env, 'EBPFOS_STATIC_CALL_SELECTION': str(selection)})
+        command(f'split-{index}', [build/'split', '--input', build/f'bound-{index}.bc',
+            '--closure', '--out', build/f'units-{index}'])
+        import csv
+        with (build/f'units-{index}/functions.tsv').open() as stream:
+            unit = next(row['unit'] for row in csv.DictReader(stream, delimiter='\t') if row['function'] == 'caller')
+        # LLVM removes unrelated data/compiler-used metadata from the product
+        # closure unit. Both targets must already be retained by split's
+        # binding traversal; extraction cannot invent a missing definition.
+        command(f'extract-{index}', ['llvm-extract', '--recursive', '--func=caller', '--func=target_add',
+            '--func=target_xor', unit, '-o', build/f'closure-{index}.bc'])
+        command(f'link-{index}', ['llvm-link', build/f'closure-{index}.bc', build/'driver.bc',
+            '-o', build/f'linked-{index}.bc'])
+        command(f'verify-{index}', ['opt', '-passes=verify', build/f'linked-{index}.bc',
+            '-o', build/f'verified-{index}.bc'])
+        command(f'bpf-{index}', ['llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+            build/f'verified-{index}.bc', '-o', build/f'closure-{index}.o'])
+    command('native', ['clang', '-O2', '-g', '-static', '-DNATIVE_ORACLE', source,
+        HERE/'closure_driver.c', HERE/'native_support.c', '-o', build/'oracle'])
+    command('runner', ['clang++', '-O2', '-static', '-I', ROOT/'kernel/tools/lib',
+        '-I', ROOT/'kernel/tools/include', HERE/'runner.cpp', args.canonical/'libbpf-current-cc0b.a',
+        '-lelf', '-lz', '-lzstd', '-o', build/'runner'])
+    images = {'execution_image': {'path': str(args.image.resolve()),
+              'sha256': hashlib.sha256(args.image.read_bytes()).hexdigest()},
+              'canonical_admission_image': {'path': str(args.canonical/'image.bzImage'),
+              'sha256': hashlib.sha256((args.canonical/'image.bzImage').read_bytes()).hexdigest()}}
+    (run/'images.json').write_text(json.dumps(images, indent=2)+'\n')
+    def guest(mode, image):
+        fs = build/f'rootfs-{mode}'
+        if fs.exists():
+            shutil.rmtree(fs)
+        for directory in ('bin', 'dev', 'proc', 'sys'):
+            (fs/directory).mkdir(parents=True, exist_ok=True)
+        shutil.copy2('/bin/busybox', fs/'bin/busybox')
+        shutil.copy2(build/('oracle' if mode == 'native' else 'runner'), fs/'run')
+        if mode != 'native':
+            for index in range(2):
+                shutil.copy2(build/f'closure-{index}.o', fs/f'closure-{index}.o')
+        (fs/'init').write_text('''#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox uname -a
+/run RUN_ARGUMENT
+status=$?
+for selection in 0 1; do
+  if [ -f /verifier-$selection.log ]; then
+    echo SC_VERIFIER_BEGIN_$selection
+    /bin/busybox gzip -c /verifier-$selection.log | /bin/busybox base64
+    echo SC_VERIFIER_END_$selection
+  fi
+done
+echo SC_RC=$status
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
+'''.replace('RUN_ARGUMENT', '--load-only' if mode == 'canonical-admission' else ''))
+        (fs/'init').chmod(0o755)
+        listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
+        archive = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'], cwd=fs,
+                                 input=listing, capture_output=True, check=True).stdout
+        initramfs = build/f'{mode}.cpio.gz'
+        initramfs.write_bytes(gzip.compress(archive, compresslevel=1))
+        argv = list(map(str, ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', '4',
+            '-m', '1024', '-kernel', image, '-initrd', initramfs, '-append',
+            'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init', '-nographic', '-no-reboot']))
+        commands.append({'label': mode+'-kvm', 'argv': argv})
+        (run/'commands.json').write_text(json.dumps(commands, indent=2)+'\n')
+        path = run/(mode+'-kvm.log')
+        with path.open('w') as log:
+            process = GuestProcess(argv, timeout=180, stdout=log, stderr=subprocess.STDOUT)
+            deadline = time.monotonic()+180
+            try:
+                while process.poll() is None and time.monotonic()<deadline:
+                    if 'SC_RC=' in path.read_text():
+                        break
+                    time.sleep(.2)
+            finally:
+                process.shutdown()
+        text = path.read_text()
+        for index in range(2):
+            start, end = f'SC_VERIFIER_BEGIN_{index}', f'SC_VERIFIER_END_{index}'
+            if start in text:
+                encoded = text.split(start, 1)[1].split(end, 1)[0]
+                (run/f'{mode}-verifier-{index}.log').write_bytes(gzip.decompress(base64.b64decode(encoded)))
+        if 'SC_RC=0' not in text:
+            raise RuntimeError(f'{mode} failed: {path}')
+        return [line.strip() for line in text.splitlines() if line.startswith('CASE ')]
+    native = guest('native', args.image.resolve())
+    bpf = guest('bpf', args.image.resolve())
+    if len(native) != 1024 or bpf != native:
+        raise RuntimeError('native/BPF cases differ or are missing')
+    # Check simple arithmetic independently of the two compiler executions.
+    for line in bpf:
+        _, selected, seed, x, result, add, xor_value = line.split()
+        selected, seed, x, result, add, xor_value = map(int, (selected, seed, x, result, add, xor_value))
+        assert x == seed-256 and add == x+7 and xor_value == x^0x55
+        assert result == 3*(add if selected == 0 else xor_value)
+    guest('canonical-admission', args.canonical/'image.bzImage')
+    summary = {'fixture': 'synthetic static-call compiler closure', 'cases': len(bpf),
+               'target_selections': ['target_add', 'target_xor'], 'differences': 0,
+               'source_bodies_in_each_program': ['caller', 'target_add', 'target_xor'],
+               'canonical_stock_admission': True, 'live_runtime_rebinding_tested': False,
+               'configured_source_credit_added': 0,
+               'runtime_blocker': 'compiled drain/publication/rollback runtime is not implemented'}
+    (run/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+    print(json.dumps(summary, indent=2))
+
+if __name__ == '__main__':
+    main()
+"
+p-guest-consumers-20261012/scoped-sources.json.gz,0,json,experiments/sc-static-calls/run-ops.py,"#!/usr/bin/env python3
+""""""Build an ops dispatch closure and compare separate native/eBPF KVM runs.""""""
+import argparse
+import base64
+import csv
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
+HERE = Path(__file__).resolve().parent
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--image', type=Path, required=True)
+    p.add_argument('--canonical', type=Path, default=Path('/workspaces/canonical/20261006-2d3e88d9f'))
+    args = p.parse_args()
+    run = args.out.resolve()
+    build = run/'build'
+    build.mkdir(parents=True, exist_ok=True)
+    commands = []
+    def command(label, argv, **kwargs):
+        argv = list(map(str,argv))
+        commands.append({'label': label, 'argv': argv})
+        (run/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
+        with (run/(label+'.log')).open('w') as log:
+            subprocess.run(argv,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,check=True,**kwargs)
+    for compiler in ('clang','clang++','opt','llc'):
+        command(compiler+'-version',[compiler,'--version'])
+    fixture = ROOT/'tools/componentizer/indirect_calls/fixture.c'
+    plugin = build/'indirect.so'
+    command('plugin',['sh',ROOT/'tools/componentizer/static_calls/build.sh',plugin])
+    command('source-ir',['clang','-O1','-g','-emit-llvm','-c',fixture,'-o',build/'source.bc'])
+    command('source-btf',['clang','-target','bpf','-O1','-g','-c',fixture,'-o',build/'types.o'])
+    env = {**os.environ,'EBPFOS_STATIC_CALL_BTF':str(build/'types.o'),
+           'EBPFOS_FIELD_BINDINGS_OUT':str(run/'bindings.json')}
+    command('lower',['opt','-load-pass-plugin='+str(plugin),'-passes=ebpfos-indirect-lower,verify',
+                     build/'source.bc','-o',build/'lowered.bc'],env=env)
+    command('driver',['clang','-target','bpf','-mcpu=v3','-O2','-g','-emit-llvm','-c',HERE/'ops_driver.c',
+                      '-o',build/'driver.bc'])
+    command('link',['llvm-link',build/'lowered.bc',build/'driver.bc','-o',build/'joined.bc'])
+    command('splitter',['sh',ROOT/'tools/componentizer/whole_kernel/build.sh',build/'split'])
+    command('split',[build/'split','--input',build/'joined.bc','--closure','--out',build/'units'])
+    with (build/'units/functions.tsv').open() as stream:
+        row = next(r for r in csv.DictReader(stream,delimiter='\t') if r['function']=='ops_driver')
+    # The product unit retains source data. Internalize and eliminate unrelated
+    # objects with LLVM; function-only extraction would drop mutable ops data.
+    command('private',['opt','-passes=internalize,globaldce,verify','-internalize-public-api-list=ops_driver',
+                       row['unit'],'-o',build/'private.bc'])
+    flags = subprocess.check_output(['llvm-config','--cxxflags','--ldflags','--libs','core','passes'],text=True).split()
+    command('subprograms',['clang++','-shared','-fPIC',ROOT/'tools/componentizer/component_link/subprograms.cpp',
+                           '-o',build/'subprograms.so',*flags,'-Wl,-z,defs'])
+    command('caller-context',['opt','-load-pass-plugin='+str(build/'subprograms.so'),
+                              '-passes=ebpfos-component-subprograms,verify',build/'private.bc','-o',build/'ready.bc'])
+    command('bpf',['llc','-mtriple=bpf','-mcpu=v3','-filetype=obj',build/'ready.bc','-o',build/'closure.o'])
+    command('native',['clang','-O2','-static','-DNATIVE_ORACLE',fixture,HERE/'ops_driver.c','-o',build/'oracle'])
+    command('runner',['clang++','-O2','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',
+                      HERE/'ops_runner.cpp',args.canonical/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',build/'runner'])
+    images = {'execution': args.image.resolve(), 'canonical_admission': args.canonical/'image.bzImage'}
+    (run/'images.json').write_text(json.dumps({k:{'path':str(v),'sha256':hashlib.sha256(v.read_bytes()).hexdigest()}
+                                             for k,v in images.items()},indent=2)+'\n')
+    def guest(mode,image):
+        fs = build/('rootfs-'+mode)
+        for directory in ('bin','dev','proc','sys'):
+            (fs/directory).mkdir(parents=True,exist_ok=True)
+        shutil.copy2('/bin/busybox',fs/'bin/busybox')
+        shutil.copy2(build/('oracle' if mode=='native' else 'runner'),fs/'run')
+        if mode!='native': shutil.copy2(build/'closure.o',fs/'closure.o')
+        (fs/'init').write_text('''#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox uname -a
+/run RUN_ARGUMENT
+status=$?
+if [ -f /verifier.log ]; then
+  echo OPS_VERIFIER_BEGIN
+  /bin/busybox gzip -c /verifier.log | /bin/busybox base64
+  echo OPS_VERIFIER_END
+fi
+echo OPS_RC=$status
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
+'''.replace('RUN_ARGUMENT','--load-only' if mode=='canonical' else ''))
+        (fs/'init').chmod(0o755)
+        listing = subprocess.check_output(['find','.','-print0'],cwd=fs)
+        archive = subprocess.run(['cpio','--null','-o','-H','newc','--quiet'],cwd=fs,
+                                 input=listing,capture_output=True,check=True).stdout
+        initramfs = build/(mode+'.cpio.gz')
+        initramfs.write_bytes(gzip.compress(archive,compresslevel=1))
+        argv = list(map(str,['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp','4','-m','1024',
+                            '-kernel',image,'-initrd',initramfs,'-append',
+                            'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init','-nographic','-no-reboot']))
+        commands.append({'label':mode+'-kvm','argv':argv})
+        (run/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
+        path = run/(mode+'-kvm.log')
+        with path.open('w') as log:
+            process = GuestProcess(argv,timeout=180,stdout=log,stderr=subprocess.STDOUT)
+            deadline = time.monotonic()+180
+            try:
+                while process.poll() is None and time.monotonic()<deadline:
+                    if 'OPS_RC=' in path.read_text(): break
+                    time.sleep(.2)
+            finally:
+                process.shutdown()
+        text = path.read_text()
+        if 'OPS_VERIFIER_BEGIN' in text:
+            encoded = text.split('OPS_VERIFIER_BEGIN',1)[1].split('OPS_VERIFIER_END',1)[0]
+            (run/(mode+'-verifier.log')).write_bytes(gzip.decompress(base64.b64decode(encoded)))
+        if 'OPS_RC=0' not in text: raise RuntimeError(f'{mode} failed: {path}')
+        return [line.strip() for line in text.splitlines() if line.startswith('CASE ')]
+    native = guest('native',images['execution'])
+    bpf = guest('bpf',images['execution'])
+    if len(native)!=7168 or native!=bpf: raise RuntimeError('ops observations differ or are missing')
+    for line in bpf:
+        _,function,seed,x,result,add,xor = line.split()
+        function,seed,x,result,add,xor = map(int,(function,seed,x,result,add,xor))
+        assert x==seed-256 and add==x+7 and xor==x^85
+        choice=0 if function==13 else function-10 if function>=10 else function-7 if function>=7 else function%3
+        assert result==(3*xor if function==6 else -99 if choice==2 else 3*(xor if choice else add))
+    guest('canonical',images['canonical_admission'])
+    summary = {'fixture':'synthetic source ops-table closure','paired_cases':len(bpf),'differences':0,
+               'choices':['immutable add','immutable xor','immutable NULL guard',
+                          'stored add','stored xor','stored NULL guard','stack-initialized xor',
+                          'callback argument add','callback argument xor','callback argument NULL guard',
+                          'copied field add','copied field xor','copied field NULL guard',
+                          'copy from known add object'],
+               'canonical_stock_admission':True,'configured_source_credit_added':0,
+               'live_component_republication_tested':False}
+    (run/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    print(json.dumps(summary,indent=2))
+
+
+if __name__=='__main__': main()
+"
+p-guest-consumers-20261012/scoped-sources.json.gz,0,json,experiments/v-verifier/closure_fixture_kvm.py,"""""""Separate native/BPF KVM guests for compiler fixtures; no Linux credit.""""""
+import base64
+import gzip
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from kvm_guest import GuestProcess
+
+
+def run_guest(root, out, build, image, mode, program, counts, commands):
+    fs = build / ('rootfs-' + mode)
+    for directory in ('bin', 'dev', 'proc', 'sys'):
+        (fs / directory).mkdir(parents=True, exist_ok=True)
+    shutil.copy2('/bin/busybox', fs / 'bin/busybox')
+    shutil.copy2(build / ('oracle' if mode == 'native' else 'runner'), fs / 'run')
+    if mode == 'bpf':
+        shutil.copy2(build / 'closure.o', fs / 'closure.o')
+    invocation = '/run' if mode == 'native' else '/run ' + program + ' ' + ' '.join(map(str, counts)) + ' --state'
+    (fs / 'init').write_text('''#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox uname -a
+echo V_CPUS=$(/bin/busybox nproc)
+''' + invocation + '''
+status=$?
+if [ -f /verifier.log ]; then
+  echo VERIFIER_GZIP_BASE64_BEGIN
+  /bin/busybox gzip -c /verifier.log | /bin/busybox base64
+  echo VERIFIER_GZIP_BASE64_END
+fi
+echo V_CLOSURE_RC=$status
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
+''')
+    (fs / 'init').chmod(0o755)
+    with (build / (mode + '-initramfs.gz')).open('wb') as archive:
+        listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
+        packed = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'],
+            cwd=fs, input=listing, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
+        subprocess.run(['gzip', '-1'], input=packed.stdout, stdout=archive, check=True)
+    argv = list(map(str, ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', '4', '-m', '1024',
+        '-kernel', image, '-initrd', build / (mode + '-initramfs.gz'),
+        '-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init', '-nographic', '-no-reboot']))
+    entry = {'label': mode + '-kvm', 'argv': argv}
+    commands.append(entry)
+    (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
+    log_path = out / (mode + '-kvm.log')
+    completed = False
+    with log_path.open('w') as log:
+        process = GuestProcess(argv, timeout=180, cwd=root, stdout=log, stderr=subprocess.STDOUT)
+        deadline = time.monotonic() + 180
+        try:
+            while process.poll() is None and time.monotonic() < deadline:
+                if 'V_CLOSURE_RC=' in log_path.read_text():
+                    completed = True
+                    break
+                time.sleep(0.2)
+        finally:
+            process.shutdown()
+    output = log_path.read_text()
+    completed = 'V_CLOSURE_RC=' in output
+    entry.update({'returncode': process.returncode,
+                  'host_stopped_after_marker': completed and process.host_reclaimed,
+                  'host_reclaimed': process.host_reclaimed})
+    (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
+    if mode == 'bpf' and 'VERIFIER_GZIP_BASE64_BEGIN' in output:
+        encoded = output.split('VERIFIER_GZIP_BASE64_BEGIN', 1)[1].split('VERIFIER_GZIP_BASE64_END', 1)[0]
+        (out / 'stock-verifier.log').write_bytes(gzip.decompress(base64.b64decode(encoded)))
+    if not completed or 'V_CPUS=4' not in output or 'V_CLOSURE_RC=0' not in output:
+        raise RuntimeError(mode + ' guest did not complete successfully')
+    return [line.strip() for line in output.splitlines() if line.startswith(('CASE ', 'STATE '))]
+"
+p-guest-consumers-20261012/scoped-sources.json.gz,0,json,tests/typed-kernel-memory/run.py,"#!/usr/bin/env python3
+""""""One typed-memory KVM control; never a whole-image batch.""""""
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
+
+
+def main():
+    p = argparse.ArgumentParser(__doc__)
+    p.add_argument('--canonical', type=Path, required=True)
+    p.add_argument('--image', type=Path, required=True)
+    p.add_argument('--btf', type=Path, required=True)
+    p.add_argument('--types-plugin', type=Path, required=True)
+    p.add_argument('--build', type=Path, required=True)
+    p.add_argument('--out', type=Path, required=True)
+    a = p.parse_args()
+    for key in vars(a):
+        setattr(a, key, getattr(a, key).resolve())
+    a.build.mkdir(parents=True, exist_ok=True)
+    (a.build / 'libbpf').mkdir(exist_ok=True)
+    a.out.mkdir(parents=True, exist_ok=True)
+    commands = []
+
+    def command(label, argv, env=None):
+        row = {'label': label, 'argv': list(map(str, argv))}
+        commands.append(row)
+        with (a.out / (label + '.log')).open('wb') as log:
+            rc = subprocess.run(row['argv'], cwd=ROOT, env=env,
+                                stdout=log, stderr=subprocess.STDOUT).returncode
+        row['rc'] = rc
+        (a.out / 'commands.json').write_text(json.dumps(commands, indent=2))
+        if rc:
+            raise RuntimeError(f'{label} failed: {rc}')
+
+    flags = subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags',
+                                     '--system-libs', '--libs', 'core', 'irreader',
+                                     'bitwriter', 'transformutils'], text=True).split()
+    command('libbpf-build', ['make', '-C', ROOT / 'kernel/tools/lib/bpf',
+                            f'OUTPUT={a.build / ""libbpf""}', '-j4'])
+    command('prepare-build', ['clang++-18', *flags, '-O1', '-Ikernel/tools/lib',
+                             ROOT / 'tests/typed-kernel-memory/prepare.cpp',
+                             a.build / 'libbpf/libbpf.a', '-lelf', '-lz', '-lzstd',
+                             '-o', a.build / 'prepare'])
+    command('control-build', ['clang++-18', '-std=c++17', '-O2', '-static',
+                              '-Ikernel/tools/lib', '-Ikernel/tools/include', '-Ikernel/include/uapi',
+                              ROOT / 'tests/typed-kernel-memory/control.cpp',
+                              a.build / 'libbpf/libbpf.a', '-lelf', '-lz', '-lzstd',
+                              '-o', a.build / 'control'])
+    cases = [
+        ('chain-trusted', 'device_is_bound', 'trusted'),
+        ('chain-untrusted', 'device_is_bound', 'untrusted'),
+        ('current-task', 'task_prio', 'current'),
+        ('global-trusted', 'task_prio', 'walk-global'),
+        ('global-untrusted', 'task_prio', 'walk-untrusted'),
+        ('list-write', '__bpf_lru_node_move_to_free', 'inline'),
+        ('percpu-write', 'sched_idle_set_state', 'percpu'),
+        ('percpu-read', 'rcu_is_cpu_rrupt_from_idle', 'percpu'),
+    ]
+    import os
+    env = dict(os.environ, EBPFOS_TYPE_BTF=str(a.btf))
+    source = a.build / 'selected.source.bc'
+    command('source-extract', ['llvm-extract-18',
+                              *['--func=' + n for n in sorted({n for _, n, _ in cases})],
+                              a.canonical / 'linked-ir.bc', '-o', source])
+    typed = a.build / 'selected.described.bc'
+    command('source-describe', ['opt-18', '-load-pass-plugin', a.types_plugin,
+                               '-passes=ebpfos-btf-types', source, '-o', typed], env)
+    compilation_failures = []
+    compiled_cases = []
+    for label, name, mode in cases:
+        command(label + '-fields', [a.build / 'prepare', typed, name, 'fields', a.build / (label + '.fields')], env)
+        # Candidate typed-pointer model: preserve source pointer loads. The
+        # normal scalar-memory read outlining is deliberately not this model.
+        command(label + '-prepare', [a.build / 'prepare', source, name, mode, a.build / (label + '.bc')])
+        command(label + '-opt', ['opt-18', '-passes=default<O2>,globaldce,verify',
+                                a.build / (label + '.bc'), '-o', a.build / (label + '.opt.bc')])
+        try:
+            command(label + '-llc', ['llc-18', '-march=bpf', '-filetype=obj',
+                                    a.build / (label + '.opt.bc'), '-o', a.build / (label + '.o')])
+        except RuntimeError:
+            compilation_failures.append({'case': label, 'stage': 'llc',
+                                         'log': label + '-llc.log'})
+            continue
+        compiled_cases.append((label, name, mode))
+    command('native-prepare', [a.build / 'prepare', source, 'device_is_bound',
+                               'native', a.build / 'native.bc'])
+    command('native-build', ['clang-18', '-O2', '-static', a.build / 'native.bc', '-o', a.build / 'native'])
+
+    def guest(label, image, native=False):
+        fs = a.build / ('fs-' + label)
+        for folder in ('bin', 'dev', 'proc', 'sys'):
+            (fs / folder).mkdir(parents=True, exist_ok=True)
+        shutil.copy2('/bin/busybox', fs / 'bin/busybox')
+        shutil.copy2(a.build / ('native' if native else 'control'), fs / ('native' if native else 'control'))
+        lines = ['#!/bin/busybox sh', '/bin/busybox mount -t devtmpfs devtmpfs /dev',
+                 '/bin/busybox mount -t proc proc /proc', '/bin/busybox uname -a',
+                 '/bin/busybox mount -t sysfs sysfs /sys',
+                 'echo CONTROL_CPUS=$(/bin/busybox nproc)', 'cd /']
+        if native:
+            lines += ['/native', 'echo NATIVE_RC=$?']
+        else:
+            for name, _, _ in compiled_cases:
+                for suffix in ('.o', '.fields'):
+                    shutil.copy2(a.build / (name + suffix), fs / (name + suffix))
+                lines += [f'/control {name}.o {name}.fields ' + ('run' if name == 'chain-untrusted' else 'load')]
+            shutil.copy2(a.build / 'list-write.o', fs / 'list-write-missing.o')
+            lines += ['/control list-write-missing.o empty.fields load', '/control calibrate',
+                      'echo VERIFIER_LOGS_BEGIN',
+                      '/bin/busybox tar -cf - *.verifier *.jit | /bin/busybox gzip -c | /bin/busybox base64',
+                      'echo VERIFIER_LOGS_END']
+        lines += ['echo CONTROL_COMPLETE', '/bin/busybox sync',
+                  '/bin/busybox sleep 1', '/bin/busybox poweroff -f']
+        (fs / 'init').write_text('\n'.join(lines) + '\n')
+        (fs / 'init').chmod(0o755)
+        listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
+        archive = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'],
+                                  cwd=fs, input=listing, capture_output=True, check=True).stdout
+        initrd = a.build / (label + '.initramfs.gz')
+        initrd.write_bytes(gzip.compress(archive, compresslevel=1))
+        argv = list(map(str, ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', '4',
+                             '-m', '1024', '-kernel', image, '-initrd', initrd,
+                             '-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init',
+                             '-nographic', '-no-reboot']))
+        serial = a.out / (label + '.serial.log')
+        with serial.open('w') as log:
+            process = GuestProcess(argv, timeout=180, stdout=log, stderr=subprocess.STDOUT)
+            try:
+                deadline = time.monotonic() + 180
+                while process.poll() is None and time.monotonic() < deadline:
+                    if 'CONTROL_COMPLETE' in serial.read_text():
+                        break
+                    time.sleep(.5)
+            finally:
+                process.shutdown()
+        commands.append({'label': label, 'argv': argv, 'rc': process.returncode})
+        text = serial.read_text()
+        if 'CONTROL_COMPLETE' not in text or 'CONTROL_CPUS=4' not in text:
+            raise RuntimeError(f'Incomplete {label} guest')
+        if not native:
+            encoded = text.split('VERIFIER_LOGS_BEGIN\n', 1)[1].split('VERIFIER_LOGS_END', 1)[0]
+            (a.out / 'verifier-logs.tar.gz').write_bytes(base64.b64decode(encoded))
+        return text
+
+    native = guest('native', a.canonical / 'image.bzImage', True)
+    bpf = guest('candidate', a.image)
+    nrows = [s.replace('NATIVE ', '') for s in native.splitlines() if s.startswith('NATIVE input=')]
+    brows = [s.replace('BPF ', '').replace(' rc=0', '') for s in bpf.splitlines() if s.startswith('BPF input=')]
+    summary = {'cases': [s for s in bpf.splitlines() if s.startswith(('CASE ', 'CALIBRATION '))],
+               'native_cases': len(nrows), 'bpf_cases': len(brows),
+               'differential_match': len(nrows) == 64 and nrows == brows,
+               'compilation_failures': compilation_failures,
+               'canonical': str(a.canonical), 'candidate_image': str(a.image),
+               'candidate_sha256': hashlib.sha256(a.image.read_bytes()).hexdigest(),
+               'native_image_sha256': hashlib.sha256((a.canonical / 'image.bzImage').read_bytes()).hexdigest(),
+               'vcpus': 4, 'verifier_rules_changed': False, 'limits_changed': False,
+               'scope': 'typed-memory candidate, canonical leaf reads executed on private diagnostic kernel objects'}
+    (a.out / 'commands.json').write_text(json.dumps(commands, indent=2))
+    (a.out / 'summary.json').write_text(json.dumps(summary, indent=2))
+    print(json.dumps(summary))
+
+
+if __name__ == '__main__':
+    main()
+"
+p-guest-consumers-20261012/scoped-sources.json.gz,0,json,tests/typed-kernel-memory/run_current_task.py,"#!/usr/bin/env python3
+""""""Two read-only four-vCPU canonical KVM guests; never a whole-image run.""""""
+import base64
+import argparse
+import gzip
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tarfile
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
+BUILD = ROOT / '.build/u-current-task-control'
+OUT = ROOT / 'results/u-current-task-control-20261010'
+IMAGE = Path('/workspaces/canonical/20261006-2d3e88d9f/image.bzImage')
+BPF_IMAGE = IMAGE
+
+
+def prepare(btf):
+    canonical=IMAGE.parent
+    commands=[]
+    def run(label,argv,env=None):
+        commands.append({'label':label,'argv':list(map(str,argv))})
+        with (OUT/(label+'.log')).open('wb') as log:
+            subprocess.run(commands[-1]['argv'],stdout=log,stderr=subprocess.STDOUT,
+                           cwd=ROOT,env=env,check=True)
+        (OUT/'build-commands.json').write_text(json.dumps(commands,indent=2)+'\n')
+    def flags(*libs):
+        return subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags',
+          '--system-libs','--libs',*libs],text=True).split()
+    BUILD.mkdir(parents=True,exist_ok=True)
+    (BUILD/'libbpf').mkdir(exist_ok=True)
+    run('libbpf',['make','-C',ROOT/'kernel/tools/lib/bpf',
+                 'OUTPUT='+str(BUILD/'libbpf')+'/', 'EXTRA_CFLAGS=-fPIC'])
+    library=BUILD/'libbpf/libbpf.a'
+    link=[library,'-lelf','-lz','-lzstd']
+    run('prepare-build',['clang++-18',*flags('core','irreader','bitwriter','transformutils'),
+        '-O1','-Ikernel/tools/lib',ROOT/'tests/typed-kernel-memory/prepare.cpp',*link,'-o',BUILD/'prepare'])
+    run('loader-build',['clang++-18','-std=c++17','-O2','-static','-Ikernel/tools/lib',
+        '-Ikernel/tools/include','-Ikernel/include/uapi',ROOT/'tests/typed-kernel-memory/current_task.cpp',
+        *link,'-o',BUILD/'control'])
+    run('source-extract',['llvm-extract-18','--func=task_prio',
+        canonical/'linked-ir.bc','-o',BUILD/'paired.source.bc'])
+    run('native-prepare',[BUILD/'prepare',BUILD/'paired.source.bc','task_prio','native-task',BUILD/'native.bc'])
+    run('native-opt',['opt-18','-passes=default<O2>,globaldce,verify',BUILD/'native.bc','-o',BUILD/'native.opt.bc'])
+    run('native-build',['clang-18','-O2','-static',BUILD/'native.opt.bc','-o',BUILD/'native'])
+    run('source-prepare',[BUILD/'prepare',BUILD/'paired.source.bc','task_prio','current-kop-inline',BUILD/'source-control.bc'],
+        dict(os.environ,EBPFOS_TYPE_BTF=str(btf)))
+    run('source-opt',['opt-18','-passes=default<O2>,globaldce,verify',
+        BUILD/'source-control.bc','-o',BUILD/'kop.opt.bc'])
+    run('source-codegen',['llc-18','-march=bpf','-mcpu=v3','-filetype=obj',BUILD/'kop.opt.bc','-o',BUILD/'kop.o'])
+
+
+def guest(label):
+    fs = BUILD / ('fs-' + label)
+    for directory in ('bin', 'dev', 'proc', 'sys'):
+        (fs / directory).mkdir(parents=True, exist_ok=True)
+    shutil.copy2('/bin/busybox', fs / 'bin/busybox')
+    binary = 'native' if label == 'native' else 'control'
+    shutil.copy2(BUILD / binary, fs / binary)
+    lines = ['#!/bin/busybox sh', '/bin/busybox mount -t devtmpfs devtmpfs /dev',
+             '/bin/busybox mount -t proc proc /proc', '/bin/busybox mount -t sysfs sysfs /sys',
+             '/bin/busybox uname -a', 'echo CPUS=$(/bin/busybox nproc)', 'cd /']
+    if label == 'native':
+        lines += ['/native', 'echo TEST_RC=$?']
+    else:
+        shutil.copy2(BUILD / 'kop.o', fs / 'kop.o')
+        lines += ['/control kop.o', 'echo TEST_RC=$?', 'echo LOGS_BEGIN',
+                  '/bin/busybox tar -cf - current-task.* | /bin/busybox gzip -c | /bin/busybox base64',
+                  'echo LOGS_END']
+    lines += ['echo CONTROL_COMPLETE', '/bin/busybox sync',
+              '/bin/busybox sleep 1', '/bin/busybox poweroff -f']
+    (fs / 'init').write_text('\n'.join(lines) + '\n')
+    (fs / 'init').chmod(0o755)
+    listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
+    archive = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'],
+                             cwd=fs, input=listing, capture_output=True, check=True).stdout
+    initrd = BUILD / (label + '.initramfs.gz')
+    initrd.write_bytes(gzip.compress(archive, compresslevel=1))
+    argv = list(map(str, ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', '4',
+                          '-m', '1024', '-kernel', IMAGE if label=='native' else BPF_IMAGE, '-initrd', initrd,
+                          '-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init',
+                          '-nographic', '-no-reboot']))
+    (OUT / (label + '-command.json')).write_text(json.dumps(argv))
+    serial = OUT / (label + '.serial')
+    with serial.open('wb') as stream:
+        process = GuestProcess(argv, timeout=180, stdout=stream, stderr=subprocess.STDOUT)
+        deadline = time.monotonic() + 180
+        try:
+            while time.monotonic() < deadline:
+                raw = serial.read_text(errors='replace')
+                if 'CONTROL_COMPLETE' in raw:
+                    return raw
+                if process.poll() is not None:
+                    raise RuntimeError(f'{label}: exited before completion')
+                time.sleep(1)
+            raise RuntimeError(f'{label}: incomplete KVM control')
+        finally:
+            process.shutdown()
+
+
+def main():
+    global OUT,BPF_IMAGE
+    parser=argparse.ArgumentParser(__doc__)
+    parser.add_argument('--bpf-image',type=Path,default=IMAGE)
+    parser.add_argument('--out',type=Path,default=OUT)
+    parser.add_argument('--btf',type=Path,help='Prepare objects against this matching image BTF')
+    args=parser.parse_args()
+    BPF_IMAGE=args.bpf_image.resolve();OUT=args.out.resolve()
+    OUT.mkdir(parents=True, exist_ok=True)
+    if args.btf:
+        prepare(args.btf.resolve())
+    native = guest('native')
+    bpf = guest('bpf')
+    encoded = bpf.split('LOGS_BEGIN\n', 1)[1].split('LOGS_END', 1)[0]
+    with tarfile.open(fileobj=io.BytesIO(base64.b64decode(encoded)), mode='r:gz') as archive:
+        for name in ('current-task.verifier', 'current-task.jit'):
+            if name in archive.getnames():
+                (OUT / name).write_bytes(archive.extractfile(name).read())
+    def values(raw, prefix):
+        rows = []
+        for line in raw.splitlines():
+            if line.startswith(prefix + ' nice='):
+                row = dict(word.split('=') for word in line.split()[1:])
+                rows.append({key: int(value) for key, value in row.items()})
+        return rows
+    n, b = values(native, 'NATIVE'), values(bpf, 'BPF')
+    result = {'native_image': str(IMAGE), 'native_sha256': hashlib.sha256(IMAGE.read_bytes()).hexdigest(),
+              'bpf_image': str(BPF_IMAGE), 'bpf_sha256': hashlib.sha256(BPF_IMAGE.read_bytes()).hexdigest(),
+              'cpus': 4, 'native': n, 'bpf': b, 'admitted': 'LOAD rc=0 ' in bpf,
+              'matches': len(b) == len(n) == 5 and all(
+                  x['nice'] == y['nice'] and x['result'] == y['result'] and
+                  x['rc'] == y['rc'] == 0 and y['set'] == 0 for x, y in zip(n, b)),
+              'wk_gain': None,
+              'scope': 'Existing current-task KOperation plus original inlined task_prio; no compiler binding.',
+              'native_scope': 'Original canonical IR on a private source-layout task; priority from getpriority.',
+              'bpf_scope': 'Original canonical task_prio IR reads the live calling task.',
+              'verifier_rules_changed': False, 'limits_changed': False}
+    (OUT / 'summary.json').write_text(json.dumps(result, indent=2) + '\n')
+    print(json.dumps(result))
+    return 0 if result['matches'] else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
+"
+p-guest-consumers-20261012/scoped-sources.json.gz,0,json,tests/typed-pointer-stores/run.py,"#!/usr/bin/env python3
+""""""One typed-memory KVM control; never a whole-image batch.""""""
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
+
+
+def main():
+    p = argparse.ArgumentParser(__doc__)
+    p.add_argument('--canonical', type=Path, required=True)
+    p.add_argument('--image', type=Path, required=True)
+    p.add_argument('--btf', type=Path, required=True)
+    p.add_argument('--types-plugin', type=Path, required=True)
+    p.add_argument('--field-tool', type=Path, help='product source-write tool; emits the combined loading table')
+    p.add_argument('--build', type=Path, required=True)
+    p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--prepare-only', action='store_true')
+    p.add_argument('--prepared', action='store_true')
+    p.add_argument('--nullability-only', action='store_true')
+    a = p.parse_args()
+    for key in ('canonical','image','btf','types_plugin','build','out'):
+        setattr(a, key, getattr(a, key).resolve())
+    a.build.mkdir(parents=True, exist_ok=True)
+    (a.build / 'libbpf').mkdir(exist_ok=True)
+    a.out.mkdir(parents=True, exist_ok=True)
+    commands = []
+
+    def command(label, argv, env=None):
+        row = {'label': label, 'argv': list(map(str, argv))}
+        commands.append(row)
+        with (a.out / (label + '.log')).open('wb') as log:
+            rc = subprocess.run(row['argv'], cwd=ROOT, env=env,
+                                stdout=log, stderr=subprocess.STDOUT).returncode
+        row['rc'] = rc
+        (a.out / 'commands.json').write_text(json.dumps(commands, indent=2))
+        if rc:
+            raise RuntimeError(f'{label} failed: {rc}')
+
+    flags = subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags',
+                                     '--system-libs', '--libs', 'core', 'irreader',
+                                     'bitwriter', 'transformutils'], text=True).split()
+    if not a.prepared:
+      command('libbpf-build', ['make', '-C', ROOT / 'kernel/tools/lib/bpf',
+                            f'OUTPUT={a.build / ""libbpf""}/', '-j4'])
+      command('prepare-build', ['clang++-18', *flags, '-O1', '-Ikernel/tools/lib',
+                             ROOT / 'tests/typed-kernel-memory/prepare.cpp',
+                             a.build / 'libbpf/libbpf.a', '-lelf', '-lz', '-lzstd',
+                             '-o', a.build / 'prepare'])
+      command('field-authority-build', ['clang-18', '-std=c11', '-O2',
+                              '-Ikernel/tools/lib', '-Ikernel/tools/include', '-Ikernel/tools/include/uapi',
+                              '-c', ROOT / 'tools/componentizer/idioms/field_authority.c',
+                              '-o', a.build / 'field-authority.o'])
+      command('field-authority-load-build', ['clang-18', '-std=c11', '-O2',
+                              '-Ikernel/tools/lib', '-Ikernel/tools/include', '-Ikernel/tools/include/uapi',
+                              '-c', ROOT / 'tools/componentizer/idioms/field_authority_load.c',
+                              '-o', a.build / 'field-authority-load.o'])
+      command('control-build', ['clang++-18', '-std=c++17', '-O2', '-static',
+                              '-Ikernel/tools/lib', '-Ikernel/tools/include', '-Ikernel/include/uapi',
+                              ROOT / 'tests/typed-pointer-stores/control.cpp',
+                              a.build / 'field-authority.o',
+                              a.build / 'field-authority-load.o',
+                              a.build / 'libbpf/libbpf.a', '-lelf', '-lz', '-lzstd',
+                              '-o', a.build / 'control'])
+    cases = [
+        ('chain-trusted', 'device_is_bound', 'trusted'),
+        ('chain-untrusted', 'device_is_bound', 'untrusted'),
+        ('current-task', 'task_prio', 'current'),
+        ('global-trusted', 'task_prio', 'walk-global'),
+        ('global-untrusted', 'task_prio', 'walk-untrusted'),
+        ('invalid-global-typed-arg', 'task_prio', 'invalid-global'),
+        ('list-write', '__bpf_lru_node_move_to_free', 'trusted'),
+        ('list-untrusted', '__bpf_lru_node_move_to_free', 'untrusted'),
+        ('core-hlist-add', '__add_hash_entry', 'core-load'),
+        ('core-hlist-del', 'free_hash_entry', 'core-load'),
+        ('core-rbtree-insert', 'rb_insert_color', 'core-load'),
+        ('core-rbtree-erase', 'rb_erase', 'core-load'),
+    ]
+    import os
+    env = dict(os.environ, EBPFOS_TYPE_BTF=str(a.btf))
+    source = a.build / 'selected.source.bc'
+    if not source.exists():
+        command('source-extract', ['llvm-extract-18',
+                              *['--func=' + n for n in sorted({n for _, n, _ in cases})],
+                              a.canonical / 'linked-ir.bc', '-o', source])
+    typed = a.build / 'selected.described.bc'
+    command('source-describe', ['opt-18', '-load-pass-plugin', a.types_plugin,
+                               '-passes=ebpfos-btf-types', source, '-o', typed], env)
+    compilation_failures = []
+    compiled_cases = []
+    for label, name, mode in cases:
+        field_source = typed
+        if label == 'list-write' and not a.field_tool:
+            # Authority describes all source elements of the same fixed array,
+            # including stores reached through a dynamic source array index.
+            # This analysis does not insert a destination NULL check.
+            array_source = a.build / 'field-source-array.bc'
+            field_source = a.build / 'field-source-described.bc'
+            command('field-array-describe', [a.build / 'prepare', typed, name,
+                                           'array-fields', array_source])
+            command('field-array-types', ['opt-18', '-load-pass-plugin', a.types_plugin,
+                                         '-passes=ebpfos-btf-types', array_source,
+                                         '-o', field_source], env)
+        if a.field_tool:
+            command(label + '-fields', [a.field_tool.resolve(), '--input', source, '--btf', a.btf,
+                    '--table', a.out / (label + '.scalars.tsv'), '--report', a.out / (label + '.sites.tsv'),
+                    '--load-table', a.build / (label + '.fields')], env)
+            shutil.copy2(a.build / (label + '.fields'), a.out / (label + '.fields'))
+        else:
+            command(label + '-fields', [a.build / 'prepare', field_source, name, 'fields-named', a.build / (label + '.fields')], env)
+        if a.prepared:
+            compiled_cases.append((label,name,mode))
+            continue
+        # Candidate typed-pointer model: preserve source pointer loads. The
+        # normal scalar-memory read outlining is deliberately not this model.
+        command(label + '-prepare', [a.build / 'prepare', source, name, mode, a.build / (label + '.bc')])
+        command(label + '-opt', ['opt-18', '-passes=default<O2>,globaldce,verify',
+                                a.build / (label + '.bc'), '-o', a.build / (label + '.opt.bc')])
+        try:
+            command(label + '-llc', ['llc-18', '-march=bpf', '-filetype=obj',
+                                    a.build / (label + '.opt.bc'), '-o', a.build / (label + '.o')])
+        except RuntimeError:
+            compilation_failures.append({'case': label, 'stage': 'llc',
+                                         'log': label + '-llc.log'})
+            continue
+        compiled_cases.append((label, name, mode))
+    if not a.prepared:
+      command('native-prepare', [a.build / 'prepare', source, 'device_is_bound',
+                               'native', a.build / 'native.bc'])
+      command('native-build', ['clang-18', '-O2', '-static', a.build / 'native.bc', '-o', a.build / 'native'])
+      command('native-lru-prepare', [a.build / 'prepare', source, '__bpf_lru_node_move_to_free',
+                                   'native-export', a.build / 'native-lru.bc'])
+      command('native-lru-build', ['clang-18', '-O2', '-static', a.build / 'native-lru.bc',
+                                  ROOT / 'tests/typed-pointer-stores/native_lists.c', '-o', a.build / 'native-lists'])
+
+    # Rebuild the native driver on a prepared retry: the source initializer
+    # may have changed even though the selected canonical IR has not.
+    if a.prepared:
+      command('native-lru-build', ['clang-18', '-O2', '-static', a.build / 'native-lru.bc',
+                                  ROOT / 'tests/typed-pointer-stores/native_lists.c', '-o', a.build / 'native-lists'])
+
+    if a.prepare_only:
+        print('Prepared selected functions; no KVM guest started.')
+        return
+
+    def guest(label, image, native=False):
+        fs = a.build / ('fs-' + label)
+        for folder in ('bin', 'dev', 'proc', 'sys'):
+            (fs / folder).mkdir(parents=True, exist_ok=True)
+        shutil.copy2('/bin/busybox', fs / 'bin/busybox')
+        shutil.copy2(a.build / ('native' if native else 'control'), fs / ('native' if native else 'control'))
+        lines = ['#!/bin/busybox sh', '/bin/busybox mount -t devtmpfs devtmpfs /dev',
+                 '/bin/busybox mount -t proc proc /proc', '/bin/busybox uname -a',
+                 '/bin/busybox mount -t sysfs sysfs /sys',
+                 'echo CONTROL_CPUS=$(/bin/busybox nproc)', 'cd /']
+        if native:
+            shutil.copy2(a.build / 'native-lists', fs / 'native-lists')
+            lines += ['/native', 'echo NATIVE_RC=$?', '/native-lists', 'echo NATIVE_LISTS_RC=$?']
+        else:
+            (fs / 'empty.fields').write_text('')
+            for name, _, _ in ([] if a.nullability_only else compiled_cases):
+                for suffix in ('.o', '.fields'):
+                    shutil.copy2(a.build / (name + suffix), fs / (name + suffix))
+                lines += [f'/control {name}.o {name}.fields ' + ('run' if name == 'chain-untrusted' else 'load')]
+            if not a.nullability_only:
+                shutil.copy2(a.build / 'list-write.o', fs / 'list-write-missing.o')
+            lines += (['/control nullability'] if a.nullability_only else ['/control list-write-missing.o empty.fields load', 'if /control matrix; then /control calibrate; /control list-write.o list-write.fields effects; /control insertion; /control insertion-checked; else echo UNSAFE_ADMISSION_STOP; fi']) + [
+                      'echo VERIFIER_LOGS_BEGIN',
+                      '/bin/busybox tar -cf - *.verifier | /bin/busybox gzip -c | /bin/busybox base64',
+                      'echo VERIFIER_LOGS_END']
+        lines += ['echo CONTROL_COMPLETE', '/bin/busybox sync',
+                  '/bin/busybox sleep 1', '/bin/busybox poweroff -f']
+        (fs / 'init').write_text('\n'.join(lines) + '\n')
+        (fs / 'init').chmod(0o755)
+        listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
+        archive = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'],
+                                  cwd=fs, input=listing, capture_output=True, check=True).stdout
+        initrd = a.build / (label + '.initramfs.gz')
+        initrd.write_bytes(gzip.compress(archive, compresslevel=1))
+        argv = list(map(str, ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', '4',
+                             '-m', '1024', '-kernel', image, '-initrd', initrd,
+                             '-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init',
+                             '-nographic', '-no-reboot']))
+        serial = a.out / (label + '.serial.log')
+        with serial.open('w') as log:
+            process = GuestProcess(argv, timeout=180, stdout=log, stderr=subprocess.STDOUT)
+            try:
+                deadline = time.monotonic() + 180
+                while process.poll() is None and time.monotonic() < deadline:
+                    if 'CONTROL_COMPLETE' in serial.read_text():
+                        break
+                    time.sleep(.5)
+            finally:
+                process.shutdown()
+        commands.append({'label': label, 'argv': argv, 'rc': process.returncode})
+        text = serial.read_text()
+        if 'CONTROL_COMPLETE' not in text or 'CONTROL_CPUS=4' not in text:
+            raise RuntimeError(f'Incomplete {label} guest')
+        if not native:
+            encoded = text.split('VERIFIER_LOGS_BEGIN\n', 1)[1].split('VERIFIER_LOGS_END', 1)[0]
+            (a.out / 'verifier-logs.tar.gz').write_bytes(base64.b64decode(encoded))
+        return text
+
+    native = '' if a.nullability_only else guest('native', a.canonical / 'image.bzImage', True)
+    bpf = guest('candidate', a.image)
+    nrows = [s.replace('NATIVE ', '') for s in native.splitlines() if s.startswith('NATIVE input=')]
+    brows = [s.replace('BPF ', '').replace(' rc=0', '') for s in bpf.splitlines() if s.startswith('BPF input=')]
+    summary = {'cases': [s for s in bpf.splitlines() if s.startswith(('CASE ', 'CALIBRATION ', 'MATRIX '))],
+               'function_btf': [s for s in bpf.splitlines() if s.startswith('FUNCTION ')],
+               'native_cases': len(nrows), 'bpf_cases': len(brows),
+               'differential_match': len(nrows) == 64 and nrows == brows,
+               'compilation_failures': compilation_failures,
+               'canonical': str(a.canonical), 'candidate_image': str(a.image),
+               'candidate_sha256': hashlib.sha256(a.image.read_bytes()).hexdigest(),
+               'native_image_sha256': hashlib.sha256((a.canonical / 'image.bzImage').read_bytes()).hexdigest(),
+               'vcpus': 4, 'verifier_rules_changed': True, 'limits_changed': False,
+               'scope': 'generic typed-store diagnostic; independent source globals; execution only for admitted valid controls; individual verdicts determine writer coverage'}
+    (a.out / 'commands.json').write_text(json.dumps(commands, indent=2))
+    summary['writer_native'] = [s for s in native.splitlines() if s.startswith('NATIVE_EFFECT ')]
+    summary['writer_bpf'] = [s for s in bpf.splitlines() if s.startswith('BPF_EFFECT ')]
+    summary['writer_cases'] = {}
+    for name in ('lru','insertion'):
+      n = [s.replace('NATIVE_EFFECT ', '') for s in summary['writer_native'] if 'case='+name+' ' in s]
+      b = [s.replace('BPF_EFFECT ', '').replace(' rc=0', '') for s in summary['writer_bpf'] if 'case='+name+' ' in s]
+      summary['writer_cases'][name] = {'native':len(n), 'bpf':len(b), 'match':len(b)==64 and n==b}
+    summary['writer_match'] = all(x['match'] for x in summary['writer_cases'].values())
+    (a.out / 'summary.json').write_text(json.dumps(summary, indent=2))
+    print(json.dumps(summary))
+
+
+if __name__ == '__main__':
+    main()
+"
+p-guest-consumers-20261012/scoped-sources.json.gz,0,json,tools/kvm_guest.py,"#!/usr/bin/env python3
+""""""Bound a Linux test guest independently of its Python controller.
+
+Both GNU timeout and the guest set PR_SET_PDEATHSIG before exec. No Python
+preexec_fn runs in a forked, possibly threaded controller. A private session
+lets ordinary controller cleanup signal the whole timeout/guest group.
+""""""
+import ctypes
+import math
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+
+
+def owned_exec(parent, argv):
+    original = os.getppid()
+    if original == 1 or (parent and original != parent):
+        raise RuntimeError('guest controller exited before launcher startup')
+    libc = ctypes.CDLL(None, use_errno=True)
+    if libc.prctl(1, signal.SIGKILL, 0, 0, 0) != 0:  # PR_SET_PDEATHSIG
+        raise OSError(ctypes.get_errno(), 'PR_SET_PDEATHSIG')
+    if os.getppid() != original:
+        raise RuntimeError('guest controller exited while establishing ownership')
+    os.execvp(argv[0], argv)
+
+
+class GuestProcess(subprocess.Popen):
+    """"""Popen-compatible guest with a required, independent wall timeout.""""""
+
+    def __init__(self, argv, *, timeout, **kwargs):
+        if not math.isfinite(timeout) or timeout <= 0:
+            raise ValueError('guest timeout must be positive and finite')
+        launcher = [sys.executable, str(Path(__file__).resolve()), '--owned-exec']
+        command = [*launcher, str(os.getpid()), 'timeout', '--signal=TERM',
+                   '--kill-after=5s', f'{timeout}s', *launcher, '0',
+                   *map(str, argv)]
+        self.host_reclaimed = False
+        super().__init__(command, start_new_session=True, **kwargs)
+
+    def _signal_group(self, sig):
+        if self.poll() is None:
+            try:
+                os.killpg(self.pid, sig)
+            except ProcessLookupError:
+                pass
+
+    def terminate(self):
+        self._signal_group(signal.SIGTERM)
+
+    def kill(self):
+        self._signal_group(signal.SIGKILL)
+
+    def shutdown(self, grace=5):
+        """"""Allow guest power-off, then reclaim images that only halt.""""""
+        try:
+            return self.wait(timeout=grace)
+        except subprocess.TimeoutExpired:
+            self.host_reclaimed = True
+            self.terminate()
+            try:
+                return self.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                self.kill()
+                return self.wait()
+
+
+if __name__ == '__main__':
+    if len(sys.argv) >= 4 and sys.argv[1] == '--timeout':
+        seconds = float(sys.argv[2])
+        if not math.isfinite(seconds) or seconds <= 0:
+            raise SystemExit('guest timeout must be positive and finite')
+        owned_exec(os.getppid(), ['timeout', '--signal=TERM', '--kill-after=5s',
+            f'{seconds}s', sys.executable, str(Path(__file__).resolve()),
+            '--owned-exec', '0', *sys.argv[3:]])
+    elif len(sys.argv) >= 4 and sys.argv[1] == '--owned-exec':
+        owned_exec(int(sys.argv[2]), sys.argv[3:])
+    else:
+        raise SystemExit('usage: kvm_guest.py --timeout SECONDS COMMAND [ARG ...]')
+"
+p-guest-consumers-20261012/scoped-sources.json.gz,0,json,tools/test_kvm_guest.py,"#!/usr/bin/env python3
+""""""Host diagnostics for guest timeout, parent death and group cleanup.""""""
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+
+from kvm_guest import GuestProcess
+
+
+def alive(pid):
+    try:
+        return Path(f'/proc/{pid}/stat').read_text().split(') ', 1)[1][0] != 'Z'
+    except FileNotFoundError:
+        return False
+
+
+def until(predicate, seconds=10):
+    deadline = time.monotonic() + seconds
+    while not predicate():
+        if time.monotonic() > deadline:
+            raise AssertionError('lifecycle condition timed out')
+        time.sleep(.02)
+
+
+class GuestLifecycle(unittest.TestCase):
+    def test_normal_exit(self):
+        with GuestProcess([sys.executable, '-c', 'print(""done"")'], timeout=2,
+                          stdout=subprocess.PIPE) as child:
+            output, _ = child.communicate(timeout=5)
+        self.assertEqual((child.returncode, output), (0, b'done\n'))
+
+    def test_independent_timeout(self):
+        started = time.monotonic()
+        child = GuestProcess(['sleep', '60'], timeout=.2)
+        self.assertEqual(child.wait(timeout=5), 124)
+        self.assertLess(time.monotonic() - started, 5)
+
+    def test_shell_launcher_timeout(self):
+        child = subprocess.run([sys.executable, str(Path(__file__).with_name('kvm_guest.py')),
+                                '--timeout', '.2', 'sleep', '60'], timeout=5)
+        self.assertEqual(child.returncode, 124)
+
+    def test_dead_parent_startup(self):
+        child = subprocess.run([sys.executable, str(Path(__file__).with_name('kvm_guest.py')),
+                                '--owned-exec', str(os.getpid()+1), 'sleep', '60'],
+                               capture_output=True, timeout=5)
+        self.assertNotEqual(child.returncode, 0)
+        self.assertIn(b'controller exited before launcher startup', child.stderr)
+
+    def test_timeout_kills_term_ignoring_guest(self):
+        child = GuestProcess([sys.executable, '-c',
+            'import signal,time; signal.signal(signal.SIGTERM,signal.SIG_IGN); time.sleep(60)'],
+            timeout=.5)
+        self.assertEqual(child.wait(timeout=8), -signal.SIGKILL)
+
+    def test_controller_sigkill(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pidfile = Path(tmp) / 'pid'
+            controller_code = (
+                'import sys,time; from pathlib import Path; '
+                f'sys.path.insert(0,{str(Path(__file__).parent.resolve())!r}); '
+                'from kvm_guest import GuestProcess; '
+                f'p=GuestProcess([sys.executable,""-c"",'
+                f'""import os,time; from pathlib import Path; Path({str(pidfile)!r}).write_text(str(os.getpid())); time.sleep(60)""],timeout=60); '
+                'p.wait()')
+            controller = subprocess.Popen([sys.executable, '-c', controller_code])
+            try:
+                until(pidfile.exists)
+                guest_pid = int(pidfile.read_text())
+                # timeout is the direct parent of the guest.
+                timeout_pid = int(Path(f'/proc/{guest_pid}/status').read_text().split('PPid:')[1].split()[0])
+                controller.kill(); controller.wait(timeout=5)
+                until(lambda: not alive(guest_pid) and not alive(timeout_pid))
+            finally:
+                if controller.poll() is None:
+                    controller.kill(); controller.wait()
+
+    def test_cleanup_signals_guest_group(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pidfile = Path(tmp) / 'pid'
+            child = GuestProcess(['sh', '-c', f'sleep 60 & echo $! > {pidfile}; wait'], timeout=60)
+            try:
+                until(pidfile.exists)
+                descendant = int(pidfile.read_text())
+                child.terminate(); child.wait(timeout=5)
+                until(lambda: not alive(descendant))
+            finally:
+                if child.poll() is None:
+                    child.kill(); child.wait()
+
+
+if __name__ == '__main__':
+    unittest.main()
+"
+p-guest-consumers-20261012/scoped-sources.json.gz,0,json,tools/test_kvm_guest_kvm.py,"#!/usr/bin/env python3
+""""""Scoped KVM lifecycle controls; reads an existing image in place.""""""
+import argparse
+import gzip
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+from kvm_guest import GuestProcess
+from test_kvm_guest import alive, until
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--image', type=Path, required=True)
+    parser.add_argument('--build', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--modes', nargs='+', choices=('poweroff', 'timeout', 'controller-death'), default=('poweroff', 'timeout', 'controller-death'))
+    args = parser.parse_args()
+    args.build.mkdir(parents=True, exist_ok=True)
+    args.out.mkdir(parents=True, exist_ok=True)
+    observations_path = args.out / 'observations.json'
+    observations = json.loads(observations_path.read_text()) if observations_path.exists() else []
+    for mode in args.modes:
+        fs = args.build / mode
+        for directory in ('bin', 'dev', 'proc', 'sys'):
+            (fs / directory).mkdir(parents=True, exist_ok=True)
+        shutil.copy2('/bin/busybox', fs / 'bin/busybox')
+        script = '''#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox uname -a
+echo LIFECYCLE_READY
+'''
+        script += ('/bin/busybox sync\n/bin/busybox sleep 1\n/bin/busybox poweroff -f\n'
+                   if mode == 'poweroff' else 'while :; do /bin/busybox sleep 1; done\n')
+        (fs / 'init').write_text(script); (fs / 'init').chmod(0o755)
+        listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
+        cpio = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'],
+                              input=listing, cwd=fs, capture_output=True, check=True).stdout
+        initrd = args.build / (mode + '.gz')
+        initrd.write_bytes(gzip.compress(cpio, compresslevel=1))
+        argv = list(map(str, ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host',
+            '-m', '512', '-smp', '1', '-kernel', args.image.resolve(), '-initrd', initrd.resolve(),
+            '-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init',
+            '-nographic', '-no-reboot']))
+        path = args.out / (mode + '.serial.log')
+        pidfile = args.build / 'controller.pid'
+        launched = argv
+        if mode == 'controller-death':
+            code = ('import sys,os; from pathlib import Path; '
+                f'sys.path.insert(0,{str(Path(__file__).parent.resolve())!r}); '
+                'from kvm_guest import GuestProcess; '
+                f'Path({str(pidfile.resolve())!r}).write_text(str(os.getpid())); '
+                f'p=GuestProcess({argv!r},timeout=60); p.wait()')
+            launched = [sys.executable, '-c', code]
+        with path.open('w') as log:
+            started = time.monotonic()
+            process = GuestProcess(launched, timeout=20 if mode == 'timeout' else 60,
+                                   stdout=log, stderr=subprocess.STDOUT)
+            try:
+                until(lambda: 'LIFECYCLE_READY' in path.read_text(), seconds=18)
+                if mode == 'controller-death':
+                    controller_pid = int(pidfile.read_text())
+                    timeout_pid = int(Path(f'/proc/{controller_pid}/task/{controller_pid}/children').read_text().split()[0])
+                    until(lambda: bool(Path(f'/proc/{timeout_pid}/task/{timeout_pid}/children').read_text().strip()))
+                    guest_pid = int(Path(f'/proc/{timeout_pid}/task/{timeout_pid}/children').read_text().split()[0])
+                    os.kill(controller_pid, 9)
+                    until(lambda: not alive(guest_pid) and not alive(timeout_pid))
+                rc = process.shutdown() if mode == 'poweroff' else process.wait(timeout=65)
+                expected = (0, 143) if mode == 'poweroff' else (124,) if mode == 'timeout' else (137, -9,)
+                if mode == 'poweroff' and 'reboot: Power' not in path.read_text():
+                    raise RuntimeError('guest did not reach its power-off request')
+                if rc not in expected:
+                    raise RuntimeError(f'{mode}: exit {rc}, expected {expected}')
+                observations.append(dict(mode=mode, rc=rc,
+                    seconds=round(time.monotonic()-started, 3), argv=argv,
+                    ready=True, guest_memory_mb=512, host_reclaimed=process.host_reclaimed,
+                    **(dict(guest_pid=guest_pid, timeout_pid=timeout_pid,
+                            controller_pid=controller_pid, survivors=0)
+                       if mode == 'controller-death' else {})))
+                print(json.dumps(observations[-1]), flush=True)
+            finally:
+                process.terminate()
+                try:
+                    process.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    process.kill(); process.wait()
+            (args.out / 'observations.json').write_text(json.dumps(observations, indent=2)+'\n')
+
+
+if __name__ == '__main__':
+    main()
+"
+p-guest-consumers-20261012/scoped-sources.json.gz,0,json,tools/test_guest_consumers.py,"#!/usr/bin/env python3
+""""""Exercise consumer completion after a guest exits before the first poll.""""""
+import ast
+import json
+from pathlib import Path
+import tempfile
+import time
+from types import SimpleNamespace
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+CONSUMERS = (
+    'experiments/v-verifier/closure_fixture_kvm.py',
+    'experiments/v-verifier/run-assembly-calls.py',
+    'experiments/v-verifier/run-scalar-differential.py',
+    'experiments/v-verifier/run-list-closures.py',
+)
+
+
+class FinishedGuest:
+    """"""Host diagnostic only: completed serial output, already exited.""""""
+    returncode = 0
+    host_reclaimed = False
+
+    def __init__(self, argv, *, timeout, stdout, **kwargs):
+        stdout.write('V_CPUS=4\nCASE 0 0 1\nV_CLOSURE_RC=0\nV_SCALAR_RC=0\n')
+        stdout.flush()
+
+    def poll(self):
+        return self.returncode
+
+    def shutdown(self):
+        return self.returncode
+
+
+class ConsumerCompletion(unittest.TestCase):
+    def test_completed_output_survives_early_guest_exit(self):
+        for consumer in CONSUMERS:
+            with self.subTest(consumer=consumer), tempfile.TemporaryDirectory() as directory:
+                # Run the actual launch/collection tail without its compiler
+                # setup or QEMU. This is not a compiler or KVM execution claim.
+                tree = ast.parse((ROOT / consumer).read_text(), filename=consumer)
+                guest = next(node for node in ast.walk(tree)
+                             if isinstance(node, ast.FunctionDef)
+                             and node.name in ('guest', 'run_guest'))
+                launch = next(index for index, node in enumerate(guest.body)
+                              if isinstance(node, ast.With) and any(
+                                  isinstance(call, ast.Call)
+                                  and isinstance(call.func, ast.Name)
+                                  and call.func.id == 'GuestProcess'
+                                  for call in ast.walk(node)))
+                function = ast.FunctionDef(
+                    name='collect',
+                    args=ast.arguments(posonlyargs=[], args=[], kwonlyargs=[],
+                                       kw_defaults=[], defaults=[]),
+                    body=[node for node in guest.body[:launch]
+                          if isinstance(node, ast.Assign) and any(
+                              isinstance(target, ast.Name)
+                              and target.id in ('completed', 'complete')
+                              for target in node.targets)] + guest.body[launch:],
+                    decorator_list=[])
+                module = ast.fix_missing_locations(ast.Module(body=[function], type_ignores=[]))
+                out = Path(directory)
+                namespace = dict(GuestProcess=FinishedGuest, argv=['host-diagnostic'],
+                                 ROOT=ROOT, root=ROOT, time=time,
+                                 subprocess=SimpleNamespace(STDOUT=-2), json=json,
+                                 mode='native', out=out, run=out,
+                                 path=out / 'serial', log_path=out / 'serial',
+                                 entry={}, row={}, commands=[], record=lambda: None,
+                                 completed=False, complete=False,
+                                 a=SimpleNamespace(out=out, cases=1))
+                exec(compile(module, consumer, 'exec'), namespace)
+                self.assertEqual(namespace['collect'](), ['CASE 0 0 1'])
+                status = out / 'native-guest-status.json'
+                if status.exists():
+                    data = json.loads(status.read_text())
+                    self.assertTrue(data['completed_marker'])
+                    self.assertFalse(data['host_stopped_after_marker'])
+                    self.assertFalse(data['host_reclaimed'])
+                for data in (namespace['entry'], namespace['row']):
+                    if data:
+                        self.assertFalse(data.get('host_stopped_after_marker',
+                                                  data.get('stopped_after_marker')))
+                        self.assertFalse(data['host_reclaimed'])
+
+
+if __name__ == '__main__':
+    unittest.main()
+"
+p-guest-consumers-20261012/poweroff.serial.log.gz,12,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3157633 (timeout)
+p-guest-consumers-20261012/early-exit-before.log.gz,16,repeated_observation,occurrences,2
+p-guest-consumers-20261012/early-exit-before.log.gz,16,repeated_observation,last_source_line,27
+p-guest-consumers-20261012/early-exit-before.log.gz,2,observation,text,test_completed_output_survives_early_guest_exit (__main__.ConsumerCompletion.test_completed_output_survives_early_guest_exit) (consumer='experiments/v-verifier/closure_fixture_kvm.py') ... ERROR
+p-guest-consumers-20261012/early-exit-before.log.gz,2,field,consumer,'experiments/v-verifier/closure_fixture_kvm.py')
+p-guest-consumers-20261012/early-exit-before.log.gz,3,observation,text,test_completed_output_survives_early_guest_exit (__main__.ConsumerCompletion.test_completed_output_survives_early_guest_exit) (consumer='experiments/v-verifier/run-assembly-calls.py') ... ERROR
+p-guest-consumers-20261012/early-exit-before.log.gz,3,field,consumer,'experiments/v-verifier/run-assembly-calls.py')
+p-guest-consumers-20261012/early-exit-before.log.gz,4,observation,text,test_completed_output_survives_early_guest_exit (__main__.ConsumerCompletion.test_completed_output_survives_early_guest_exit) (consumer='experiments/v-verifier/run-scalar-differential.py') ... ERROR
+p-guest-consumers-20261012/early-exit-before.log.gz,4,field,consumer,'experiments/v-verifier/run-scalar-differential.py')
+p-guest-consumers-20261012/early-exit-before.log.gz,5,observation,text,test_completed_output_survives_early_guest_exit (__main__.ConsumerCompletion.test_completed_output_survives_early_guest_exit) (consumer='experiments/v-verifier/run-list-closures.py') ... FAIL
+p-guest-consumers-20261012/early-exit-before.log.gz,5,field,consumer,'experiments/v-verifier/run-list-closures.py')
+p-guest-consumers-20261012/early-exit-before.log.gz,8,observation,text,ERROR: test_completed_output_survives_early_guest_exit (__main__.ConsumerCompletion.test_completed_output_survives_early_guest_exit) (consumer='experiments/v-verifier/closure_fixture_kvm.py')
+p-guest-consumers-20261012/early-exit-before.log.gz,8,field,consumer,'experiments/v-verifier/closure_fixture_kvm.py')
+p-guest-consumers-20261012/early-exit-before.log.gz,16,observation,text,RuntimeError: native guest did not complete successfully
+p-guest-consumers-20261012/early-exit-before.log.gz,19,observation,text,ERROR: test_completed_output_survives_early_guest_exit (__main__.ConsumerCompletion.test_completed_output_survives_early_guest_exit) (consumer='experiments/v-verifier/run-assembly-calls.py')
+p-guest-consumers-20261012/early-exit-before.log.gz,19,field,consumer,'experiments/v-verifier/run-assembly-calls.py')
+p-guest-consumers-20261012/early-exit-before.log.gz,30,observation,text,ERROR: test_completed_output_survives_early_guest_exit (__main__.ConsumerCompletion.test_completed_output_survives_early_guest_exit) (consumer='experiments/v-verifier/run-scalar-differential.py')
+p-guest-consumers-20261012/early-exit-before.log.gz,30,field,consumer,'experiments/v-verifier/run-scalar-differential.py')
+p-guest-consumers-20261012/early-exit-before.log.gz,38,observation,text,RuntimeError: native KVM did not complete; see raw serial
+p-guest-consumers-20261012/early-exit-before.log.gz,41,observation,text,FAIL: test_completed_output_survives_early_guest_exit (__main__.ConsumerCompletion.test_completed_output_survives_early_guest_exit) (consumer='experiments/v-verifier/run-list-closures.py')
+p-guest-consumers-20261012/early-exit-before.log.gz,41,field,consumer,'experiments/v-verifier/run-list-closures.py')
+p-guest-consumers-20261012/early-exit-before.log.gz,46,observation,text,AssertionError: False is not true
+p-guest-consumers-20261012/early-exit-before.log.gz,49,observation,text,Ran 1 test in 0.022s
+p-guest-consumers-20261012/early-exit-before.log.gz,51,observation,text,"FAILED (failures=1, errors=3)"
+p-guest-consumers-20261012/early-exit-before.log.gz,51,field,failures,"1,"
+p-guest-consumers-20261012/early-exit-before.log.gz,51,field,errors,3)
+p-guest-consumers-20261012/early-exit-after.log.gz,4,observation,text,Ran 1 test in 0.023s
+p-guest-consumers-20261012/early-exit-after.log.gz,6,observation,text,OK
+p-guest-consumers-20261012:artifact-counts,0,json,regular_files,18
+p-guest-consumers-20261012:artifact-counts,0,json,member_bytes,84091
+p-guest-consumers-20261012:artifact-counts,0,json,extensions..gz,18
