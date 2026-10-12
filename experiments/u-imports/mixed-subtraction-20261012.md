@@ -34,7 +34,7 @@ Verifier limits and checking are unchanged.
 
 A test-only caller checks D!=0 and gives the unchanged corrected math body
 static linkage. This diagnostic admits at **34 processed instructions**, two
-states and 34 translated slots; it is **not independent global admission** or
+states; it is **not independent global admission** or
 a source guard added by the compiler. Four-vCPU KVM executes it, while a
 separate native Linux guest executes the original selected source IR. All
 **1,026 records** match quotient, remainder, input words and guard words, with
@@ -86,3 +86,9 @@ Latest completed WK `082200Z`: **17,932 compiled / 3,176 own admitted /
 2,866 closed**, +101/+0/+0 with no admission/closure losses versus `032234Z`.
 This repair postdates that frozen run. The preceding narrow-atomic body also
 awaits an affected-body WK measurement; later six-hub 0/0/0 checks do not measure it.
+
+[WK containing check `f4cc0ca299b0`](../../docs/history/wk-runs/wk-hubs-20261012T130923081084Z.md)
+uses fixture-free image `5685a9928bbe`: fixed six-hub delta **0/0/0**, zero
+diagnostic changes. Zone and ring retain their nullable-memory/descriptor
+rejections. Its 13 real units do not include `iter_div_u64_rem`; this readback
+checks the core set but does not accept or measure the affected arithmetic body.

@@ -17,3 +17,7 @@ KVM native wrap,UINT64_MAX/UINT32_MAX,1,match,,actual source counter wraps to qu
 original admission gains,this step,0,none,,possible zero still rejects
 annotations,this step,0,added,,U total 1
 WK containing,this new rule,0,pending,,no whole-image run by U
+WK containing core hubs,f4cc0ca299b0,6,unchanged,,fixed compiled/admitted/closed delta 0/0/0; image 5685a9928bbe
+WK containing zone,__mod_zone_page_state,1,reject,,nullable formal memory; body compiled
+WK containing ring,_prb_read_valid,1,reject,,nullable untrusted descriptor arithmetic; body compiled
+WK affected arithmetic,iter_div_u64_rem,0,unmeasured,,not in the 13 units of the containing hub check

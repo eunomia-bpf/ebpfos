@@ -40,7 +40,7 @@ was relaxed.
 [WK's containing hub check](../../docs/history/wk-runs/wk-hubs-20261012T115225993660Z.md)
 continues to compile both cores and reject nullable zone formal memory and
 nullable ring descriptor arithmetic, with six-hub 0/0/0. This source review
-has no new compiler admission or KVM execution claim. It does not rerun the
+has no new compiler admission or KVM execution claim. The later [containing `f4cc0ca299b0` check](../../docs/history/wk-runs/wk-hubs-20261012T130923081084Z.md) uses fixture-free image `5685a9928bbe` and confirms the same fixed six-hub delta 0/0/0 and the same two core refusals. It does not rerun the
 whole image or change canonical inputs. Annotations added **0**, U total **1**.
 
 Raw: `results/u-required-native-arguments-20261012/`, compressed diagnostic
