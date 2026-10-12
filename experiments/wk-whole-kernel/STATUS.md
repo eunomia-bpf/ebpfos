@@ -3,13 +3,13 @@
 <!-- WK HUB BOARD -->
 | Hub | Compiled | Own body | Current blocking reason | Owner |
 |---|---|---|---|---|
-| `_copy_from_user` | yes | not checked | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | P |
-| `copy_from_kernel_nofault` | yes | not checked | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | V (U storage) |
+| `_copy_from_user` | yes | rejected | pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first | P |
+| `copy_from_kernel_nofault` | yes | rejected | field_authority: pointer store: field authority missing for func## type=# off=# size=# | V (U storage) |
 | `__ebpfos_bound_apic_call_read` | no | not compiled | binding unavailable: unassociated_update_sites, unattributed_memory_writes | SC |
 | `__ebpfos_bound_apic_call_write` | no | not compiled | binding unavailable: unassociated_update_sites, unattributed_memory_writes | SC |
 | `__mod_zone_page_state` | yes | rejected | pointer_provenance: # invalid mem access 'mem_or_null' | U |
 | `_prb_read_valid` | yes | rejected | pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first | U |
-Pushed rules `91ba63951bd7`; verifier image `2038aa1b6991`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T090023097167Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits.
+Pushed rules `8134b89f68f6`; verifier image `5685a9928bbe`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T092131448942Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 2 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits.
 <!-- END WK HUB BOARD -->
 
 Last completed run: compiled **17831/20,965**; own-body admitted **3176/20,965**; closure-complete **2866/20,965**. All-eBPF boot/BusyBox untested.

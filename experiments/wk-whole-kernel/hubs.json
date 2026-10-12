@@ -9,48 +9,60 @@
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
-        "errno": 22,
-        "failed_subprogram": null,
+        "errno": 13,
+        "failed_subprogram": "_copy_from_user",
         "function": "_copy_from_user",
         "global_functions": 0,
         "global_root_verified": false,
         "id": 15345,
-        "input_ir_hash": "9f146a6cff5795c817fd59e0674658452d6adcdb1ca44e8b744a91d284d6c171",
+        "input_ir_hash": "649487c7340994496fb43b1a9ad46b475a951a9e66efb4b462337ac3c9eae291",
         "instructions": 37,
-        "load_instructions": 206,
+        "load_instructions": 208,
         "load_verification": "verifier_failure",
-        "load_verifier_class": "btf_prototype",
-        "load_verifier_instruction": 7,
-        "load_verifier_message": "arg#0 reference type('UNKNOWN ') size cannot be determined: -22",
+        "load_verifier_class": "pointer_provenance",
+        "load_verifier_instruction": 33,
+        "load_verifier_message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first",
         "loaded_global_bodies_not_admitted": [
           "_copy_from_user",
           "rep_movs_alternative"
         ],
-        "normalized_cause": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#",
-        "own_body_verdict": "not_checked",
-        "rc": -22,
+        "normalized_cause": "pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",
+        "own_body_evidence": {
+          "function": "_copy_from_user",
+          "instruction": 33,
+          "load_id": 15345,
+          "message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first",
+          "raw_function": "__wk_btf_5f636f70795f66726f6d5f75736572",
+          "subprogram": 1,
+          "verdict": "rejected"
+        },
+        "own_body_verdict": "rejected",
+        "rc": -13,
         "shared_state_external": true,
         "stage": "load",
         "stock_verifier_attempted": true,
-        "subprogram_verdicts": [],
-        "verdict_cache_key": "b680418344d01bda7c4c2ebefd96e351333635438ee7243d45c31139fc03a6e7",
-        "verdict_cache_origin": {
-          "archive": "0.tar.gz",
-          "load_id": 15345,
-          "run": "/workspaces/repository/results/wk-hubs-20261012T034214844337Z"
-        },
-        "verdict_cached": true,
-        "verification": "not_checked",
-        "verifier_class": "load_entry",
-        "verifier_instruction": null,
-        "verifier_log_bytes": 21465,
+        "subprogram_verdicts": [
+          {
+            "function": "_copy_from_user",
+            "instruction": 33,
+            "message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first",
+            "raw_function": "__wk_btf_5f636f70795f66726f6d5f75736572",
+            "subprogram": 1,
+            "verdict": "rejected"
+          }
+        ],
+        "verdict_cache_key": "3f6b495fb3d69a71c139d10ec1417dd976fe6465bcc0666d08d4ff5c57b8abe5",
+        "verification": "verifier_failure",
+        "verifier_class": "pointer_provenance",
+        "verifier_instruction": 33,
+        "verifier_log_bytes": 28692,
         "verifier_log_capacity": 8388608,
         "verifier_log_full": false,
-        "verifier_message": "arg#0 reference type('UNKNOWN ') size cannot be determined: -22"
+        "verifier_message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first"
       },
-      "own_body_verdict": "not checked",
+      "own_body_verdict": "rejected",
       "owner": "P",
-      "reason": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#"
+      "reason": "pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first"
     },
     {
       "compiled": true,
@@ -61,49 +73,61 @@
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
-        "errno": 22,
-        "failed_subprogram": null,
+        "errno": 13,
+        "failed_subprogram": "copy_from_kernel_nofault",
         "function": "copy_from_kernel_nofault",
         "global_functions": 0,
         "global_root_verified": false,
         "id": 11038,
-        "input_ir_hash": "25aed0f46811a1c8942cf865bcfd820ca7a4643fccdd11abcef5d57813783bf8",
+        "input_ir_hash": "48b0d6268dc4aa0b9992a4f806c8b58048d5ff54fbe1bfcf9194989beef25d39",
         "instructions": 91,
-        "load_instructions": 125,
+        "load_instructions": 126,
         "load_verification": "verifier_failure",
-        "load_verifier_class": "btf_prototype",
-        "load_verifier_instruction": 7,
-        "load_verifier_message": "arg#0 reference type('UNKNOWN ') size cannot be determined: -22",
+        "load_verifier_class": "field_authority",
+        "load_verifier_instruction": 25,
+        "load_verifier_message": "pointer store: field authority missing for func#1 type=45217 off=2028 size=4",
         "loaded_global_bodies_not_admitted": [
           "copy_from_kernel_nofault",
           "copy_from_kernel_nofault_allowed",
           "do_no_restart_syscall"
         ],
-        "normalized_cause": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#",
-        "own_body_verdict": "not_checked",
-        "rc": -22,
+        "normalized_cause": "field_authority: pointer store: field authority missing for func## type=# off=# size=#",
+        "own_body_evidence": {
+          "function": "copy_from_kernel_nofault",
+          "instruction": 25,
+          "load_id": 11038,
+          "message": "pointer store: field authority missing for func#1 type=45217 off=2028 size=4",
+          "raw_function": "__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c74",
+          "subprogram": 1,
+          "verdict": "rejected"
+        },
+        "own_body_verdict": "rejected",
+        "rc": -13,
         "shared_state_external": true,
         "stage": "load",
         "stock_verifier_attempted": true,
-        "subprogram_verdicts": [],
-        "verdict_cache_key": "f84b42fdad0005c977e0d3f9c19c0f035ca162d5f14178c7195bb2b33c55cb0c",
-        "verdict_cache_origin": {
-          "archive": "0.tar.gz",
-          "load_id": 11038,
-          "run": "/workspaces/repository/results/wk-hubs-20261012T034214844337Z"
-        },
-        "verdict_cached": true,
-        "verification": "not_checked",
-        "verifier_class": "load_entry",
-        "verifier_instruction": null,
-        "verifier_log_bytes": 16044,
+        "subprogram_verdicts": [
+          {
+            "function": "copy_from_kernel_nofault",
+            "instruction": 25,
+            "message": "pointer store: field authority missing for func#1 type=45217 off=2028 size=4",
+            "raw_function": "__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c74",
+            "subprogram": 1,
+            "verdict": "rejected"
+          }
+        ],
+        "verdict_cache_key": "71a5029f7097695fff72abe659b4968c6056bfd44e2dafd9348ea45319067de6",
+        "verification": "verifier_failure",
+        "verifier_class": "field_authority",
+        "verifier_instruction": 25,
+        "verifier_log_bytes": 19223,
         "verifier_log_capacity": 8388608,
         "verifier_log_full": false,
-        "verifier_message": "arg#0 reference type('UNKNOWN ') size cannot be determined: -22"
+        "verifier_message": "pointer store: field authority missing for func#1 type=45217 off=2028 size=4"
       },
-      "own_body_verdict": "not checked",
+      "own_body_verdict": "rejected",
       "owner": "V (U storage)",
-      "reason": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#"
+      "reason": "field_authority: pointer store: field authority missing for func## type=# off=# size=#"
     },
     {
       "binding": {
@@ -190,8 +214,6 @@
           "verdict": "rejected"
         },
         "own_body_verdict": "rejected",
-        "preparation_cache_key": "8e5ff2f1c04b59dbd43e28fa6f178d6b80a141098a252074ee24dafb32761cd6",
-        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -206,13 +228,7 @@
             "verdict": "rejected"
           }
         ],
-        "verdict_cache_key": "34158b6730f8e6cfcb877b11b9fccebddf4a848a2e4c973bf9216c8c10027be3",
-        "verdict_cache_origin": {
-          "archive": "0.tar.gz",
-          "load_id": 11514,
-          "run": "/workspaces/repository/results/wk-hubs-20261012T052253071530Z"
-        },
-        "verdict_cached": true,
+        "verdict_cache_key": "3cc18104a34050c638267a11eaf529aa9677f62e0c596c672a0cc543a2bd9cb2",
         "verification": "verifier_failure",
         "verifier_class": "pointer_provenance",
         "verifier_instruction": 14,
@@ -240,7 +256,7 @@
         "global_functions": 0,
         "global_root_verified": false,
         "id": 5300,
-        "input_ir_hash": "30db4cd256d83e13db7e3e2bfd45167aefa7df04b0887083c53fd69bc3469dec",
+        "input_ir_hash": "9d7bff0a33bedc63f07b55ae3c9705f59fae0262b1161a429113dac88fd7e668",
         "instructions": 205,
         "load_instructions": 799,
         "load_verification": "verifier_failure",
@@ -287,13 +303,7 @@
             "verdict": "rejected"
           }
         ],
-        "verdict_cache_key": "e1c5d91f5cf4dcb30503e9fb44f5722bdebf49f7c4f2efa1d5c203ac1fd5229a",
-        "verdict_cache_origin": {
-          "archive": "0.tar.gz",
-          "load_id": 5300,
-          "run": "/workspaces/repository/results/wk-hubs-20261012T034214844337Z"
-        },
-        "verdict_cached": true,
+        "verdict_cache_key": "cced3697d6029ee22b05262e20d2be66af4377d97f123b7eee3402ef2c656089",
         "verification": "verifier_failure",
         "verifier_class": "pointer_provenance",
         "verifier_instruction": 35,
@@ -307,6 +317,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T090023097167Z",
-  "note": "Pushed rules `91ba63951bd7`; verifier image `2038aa1b6991`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T090023097167Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T092131448942Z",
+  "note": "Pushed rules `8134b89f68f6`; verifier image `5685a9928bbe`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T092131448942Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 2 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
