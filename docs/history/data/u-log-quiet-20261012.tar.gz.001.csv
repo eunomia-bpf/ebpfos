@@ -1,0 +1,160 @@
+member,line_in_preview,record,key,value
+u-log-quiet-20261012/core-after.log-33554432.json.gz,0,json,rc,-28
+u-log-quiet-20261012/core-after.log-33554432.json.gz,0,json,errno,28
+u-log-quiet-20261012/core-after.log-33554432.json.gz,0,json,stage,load
+u-log-quiet-20261012/core-after.log-33554432.json.gz,0,json,load_instructions,390
+u-log-quiet-20261012/core-after.log-33554432.json.gz,0,json,global_functions,0
+u-log-quiet-20261012/core-after.log-33554432.json.gz,0,json,verifier_log_capacity,33554432
+u-log-quiet-20261012/core-after.log-33554432.json.gz,0,json,verifier_log_bytes,33554431
+u-log-quiet-20261012/core-after.log-33554432.json.gz,0,json,verifier_log_full,true
+u-log-quiet-20261012/core-after.log-33554432.json.gz,0,json,verifier_log_level,2
+u-log-quiet-20261012/core-before.json.gz,0,json,rc,-22
+u-log-quiet-20261012/core-before.json.gz,0,json,errno,22
+u-log-quiet-20261012/core-before.json.gz,0,json,stage,load
+u-log-quiet-20261012/core-before.json.gz,0,json,load_instructions,349
+u-log-quiet-20261012/core-before.json.gz,0,json,global_functions,0
+u-log-quiet-20261012/core-before.json.gz,0,json,verifier_log_capacity,8388608
+u-log-quiet-20261012/core-before.json.gz,0,json,verifier_log_bytes,142807
+u-log-quiet-20261012/core-before.json.gz,0,json,verifier_log_full,false
+u-log-quiet-20261012/core-before.json.gz,0,json,verifier_log_level,2
+u-log-quiet-20261012/quiet-record-controls.log.gz,1,observation,text,"{""argv"": [""python3"", ""experiments/wk-whole-kernel/test_loader_quiet_diagnostics.py""], ""rc"": 0}"
+u-log-quiet-20261012/quiet-record-controls.log.gz,1,json_log_field,rc,0
+u-log-quiet-20261012/quiet-record-controls.log.gz,4,observation,text,Ran 4 tests in 0.005s
+u-log-quiet-20261012/quiet-record-controls.log.gz,6,observation,text,OK
+u-log-quiet-20261012/core-after.json.gz,0,json,rc,0
+u-log-quiet-20261012/core-after.json.gz,0,json,errno,0
+u-log-quiet-20261012/core-after.json.gz,0,json,stage,load
+u-log-quiet-20261012/core-after.json.gz,0,json,load_instructions,354
+u-log-quiet-20261012/core-after.json.gz,0,json,global_functions,2
+u-log-quiet-20261012/core-after.json.gz,0,json,verifier_log_capacity,8388608
+u-log-quiet-20261012/core-after.json.gz,0,json,verifier_log_bytes,215
+u-log-quiet-20261012/core-after.json.gz,0,json,verifier_log_full,false
+u-log-quiet-20261012/core-after.json.gz,0,json,verifier_log_level,1
+u-log-quiet-20261012/log-quiet-final-command.json.gz,0,json,argv.length,16
+u-log-quiet-20261012/log-quiet-final-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-log-quiet-20261012/log-quiet-final-command.json.gz,0,json,argv[1],-enable-kvm
+u-log-quiet-20261012/log-quiet-final-command.json.gz,0,json,argv[2],-cpu
+u-log-quiet-20261012/log-quiet-final-command.json.gz,0,json,argv[3],host
+u-log-quiet-20261012/log-quiet-final-command.json.gz,0,json,argv[4],-smp
+u-log-quiet-20261012/log-quiet-final-command.json.gz,0,json,argv[5],4
+u-log-quiet-20261012/log-quiet-final-command.json.gz,0,json,argv[6],-m
+u-log-quiet-20261012/log-quiet-final-command.json.gz,0,json,argv[7],1024
+u-log-quiet-20261012/log-quiet-final-command.json.gz,0,json,argv[8],-kernel
+u-log-quiet-20261012/log-quiet-final-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+u-log-quiet-20261012/log-quiet-final-command.json.gz,0,json,argv[10],-initrd
+u-log-quiet-20261012/log-quiet-final-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-log-quiet/guests/log-quiet-final-initramfs.gz
+u-log-quiet-20261012/log-quiet-final-command.json.gz,0,json,argv[12],-append
+u-log-quiet-20261012/log-quiet-final-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-log-quiet-20261012/log-quiet-final-command.json.gz,0,json,argv[14],-nographic
+u-log-quiet-20261012/log-quiet-final-command.json.gz,0,json,argv[15],-no-reboot
+u-log-quiet-20261012/log-quiet-final-command.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,.length,2
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].function,xfeature_get_offset
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].compiled,true
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].admitted,false
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].rc,-22
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].errno,22
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].stage,load
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].load_instructions,349
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].global_functions,0
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].verifier_log_capacity,8388608
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].verifier_log_bytes,142807
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].verifier_log_full,false
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].verifier_log_level,2
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].global_root_verified,false
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].stock_verifier_attempted,false
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].verification,verifier_failure
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].verifier_message,infinite loop detected at insn 18
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].verifier_instruction,17
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].verifier_class,loop_bound
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].load_verification,btf_failure
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].load_verifier_message,infinite loop detected at insn 18
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].load_verifier_instruction,17
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].load_verifier_class,loop_bound
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].subprogram_verdicts.length,1
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].subprogram_verdicts[0].function,xfeature_get_offset
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].subprogram_verdicts[0].raw_function,__wk_btf_78666561747572655f6765745f6f6666736574
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].subprogram_verdicts[0].subprogram,1
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].subprogram_verdicts[0].verdict,rejected
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].subprogram_verdicts[0].message,infinite loop detected at insn 18
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].subprogram_verdicts[0].instruction,17
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].failed_subprogram,xfeature_get_offset
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[0].own_body_verdict,rejected
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].function,xfeature_get_offset
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].compiled,true
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].admitted,true
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].rc,0
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].errno,0
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].stage,load
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].load_instructions,354
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].global_functions,2
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].verifier_log_capacity,8388608
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].verifier_log_bytes,215
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].verifier_log_full,false
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].verifier_log_level,1
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].global_root_verified,true
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].stock_verifier_attempted,true
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].verification,admitted
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].verifier_class,null
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].verifier_message,
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].verifier_instruction,null
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].load_verification,admitted
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].load_verifier_message,
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].load_verifier_instruction,null
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].load_verifier_class,null
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].subprogram_verdicts.length,1
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].subprogram_verdicts[0].function,xfeature_get_offset
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].subprogram_verdicts[0].raw_function,__wk_btf_78666561747572655f6765745f6f6666736574
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].subprogram_verdicts[0].subprogram,1
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].subprogram_verdicts[0].verdict,admitted
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].failed_subprogram,null
+u-log-quiet-20261012/actual-parser-readback.json.gz,0,json,[1].own_body_verdict,admitted
+u-log-quiet-20261012/core-after.log.gz,3,repeated_observation,occurrences,4
+u-log-quiet-20261012/core-after.log.gz,3,repeated_observation,last_source_line,18
+u-log-quiet-20261012/core-after.log.gz,4,repeated_observation,occurrences,4
+u-log-quiet-20261012/core-after.log.gz,4,repeated_observation,last_source_line,19
+u-log-quiet-20261012/core-after.log.gz,5,repeated_observation,occurrences,4
+u-log-quiet-20261012/core-after.log.gz,5,repeated_observation,last_source_line,20
+u-log-quiet-20261012/core-after.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+u-log-quiet-20261012/core-after.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+u-log-quiet-20261012/core-after.log.gz,5,observation,text,libbpf: failed to load object '/after.o'
+u-log-quiet-20261012/core-after.log-67108864.json.gz,0,json,rc,-28
+u-log-quiet-20261012/core-after.log-67108864.json.gz,0,json,errno,28
+u-log-quiet-20261012/core-after.log-67108864.json.gz,0,json,stage,load
+u-log-quiet-20261012/core-after.log-67108864.json.gz,0,json,load_instructions,390
+u-log-quiet-20261012/core-after.log-67108864.json.gz,0,json,global_functions,0
+u-log-quiet-20261012/core-after.log-67108864.json.gz,0,json,verifier_log_capacity,67108864
+u-log-quiet-20261012/core-after.log-67108864.json.gz,0,json,verifier_log_bytes,67108863
+u-log-quiet-20261012/core-after.log-67108864.json.gz,0,json,verifier_log_full,true
+u-log-quiet-20261012/core-after.log-67108864.json.gz,0,json,verifier_log_level,2
+u-log-quiet-20261012/core-after.log-16777216.json.gz,0,json,rc,-28
+u-log-quiet-20261012/core-after.log-16777216.json.gz,0,json,errno,28
+u-log-quiet-20261012/core-after.log-16777216.json.gz,0,json,stage,load
+u-log-quiet-20261012/core-after.log-16777216.json.gz,0,json,load_instructions,390
+u-log-quiet-20261012/core-after.log-16777216.json.gz,0,json,global_functions,0
+u-log-quiet-20261012/core-after.log-16777216.json.gz,0,json,verifier_log_capacity,16777216
+u-log-quiet-20261012/core-after.log-16777216.json.gz,0,json,verifier_log_bytes,16777215
+u-log-quiet-20261012/core-after.log-16777216.json.gz,0,json,verifier_log_full,true
+u-log-quiet-20261012/core-after.log-16777216.json.gz,0,json,verifier_log_level,2
+u-log-quiet-20261012/core-after.log-8388608.json.gz,0,json,rc,-28
+u-log-quiet-20261012/core-after.log-8388608.json.gz,0,json,errno,28
+u-log-quiet-20261012/core-after.log-8388608.json.gz,0,json,stage,load
+u-log-quiet-20261012/core-after.log-8388608.json.gz,0,json,load_instructions,390
+u-log-quiet-20261012/core-after.log-8388608.json.gz,0,json,global_functions,0
+u-log-quiet-20261012/core-after.log-8388608.json.gz,0,json,verifier_log_capacity,8388608
+u-log-quiet-20261012/core-after.log-8388608.json.gz,0,json,verifier_log_bytes,8388607
+u-log-quiet-20261012/core-after.log-8388608.json.gz,0,json,verifier_log_full,true
+u-log-quiet-20261012/core-after.log-8388608.json.gz,0,json,verifier_log_level,2
+u-log-quiet-20261012/resume-controls.log.gz,1,observation,text,"{""argv"": [""python3"", ""experiments/wk-whole-kernel/test_resume_verification.py""], ""rc"": 0}"
+u-log-quiet-20261012/resume-controls.log.gz,1,json_log_field,rc,0
+u-log-quiet-20261012/resume-controls.log.gz,9,observation,text,Ran 1 test in 0.020s
+u-log-quiet-20261012/resume-controls.log.gz,11,observation,text,OK
+u-log-quiet-20261012/core-before.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-log-quiet-20261012/core-before.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-log-quiet-20261012/core-before.log.gz,5,observation,text,libbpf: failed to load object '/before.o'
+u-log-quiet-20261012/loader-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", ""-I"", ""kernel/tools/include/uapi"", ""tools/componentizer/whole_kernel/batch_load.cpp"", "".build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", "".build/u-system-index-regression/products/field_authority.o"", "".build/u-system-index-regression/products/field_authority_load.o"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", "".build/u-log-quiet/loader""], ""rc"": 0}"
+u-log-quiet-20261012/loader-build.log.gz,1,json_log_field,rc,0
+u-log-quiet-20261012/loader-build.log.gz,1,field,std,"c++17"","
+u-log-quiet-20261012.tar.gz:artifact-counts,0,json,regular_files,24
+u-log-quiet-20261012.tar.gz:artifact-counts,0,json,member_bytes,14867595
+u-log-quiet-20261012.tar.gz:artifact-counts,0,json,extensions..gz,24

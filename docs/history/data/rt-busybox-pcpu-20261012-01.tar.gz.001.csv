@@ -1,0 +1,31 @@
+member,line_in_preview,record,key,value
+rt-busybox-pcpu-20261012-01/build-select.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-fexceptions"", ""-Ikernel/tools/lib"", ""-Ikernel/tools/include"", ""tools/componentizer/component_link/link.cpp"", ""tools/ownership/btf_model.cpp"", "".build/u-cpu-image-172/source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""results/rt-busybox-pcpu-20261012-01/work/select""], ""rc"": 0}"
+rt-busybox-pcpu-20261012-01/build-select.log.gz,1,json_log_field,rc,0
+rt-busybox-pcpu-20261012-01/build-select.log.gz,1,field,std,"c++17"","
+rt-busybox-pcpu-20261012-01/build-select.log.gz,1,field,std,"c++17"","
+rt-busybox-pcpu-20261012-01/source-calls.tsv.gz,0,json,rows,2
+rt-busybox-pcpu-20261012-01/source-calls.tsv.gz,0,json,columns.length,3
+rt-busybox-pcpu-20261012-01/source-calls.tsv.gz,0,json,columns[0],caller
+rt-busybox-pcpu-20261012-01/source-calls.tsv.gz,0,json,columns[1],callee
+rt-busybox-pcpu-20261012-01/source-calls.tsv.gz,0,json,columns[2],kind
+rt-busybox-pcpu-20261012-01/source-calls.tsv.gz,0,json,malformed_rows,0
+rt-busybox-pcpu-20261012-01/source-calls.tsv.gz,0,json,header_recognized,true
+rt-busybox-pcpu-20261012-01/source-calls.tsv.gz,0,json,preface.length,0
+rt-busybox-pcpu-20261012-01/source-calls.tsv.gz,0,json,schema_known,true
+rt-busybox-pcpu-20261012-01/source-calls.tsv.gz,0,json,schema_source,named header
+rt-busybox-pcpu-20261012-01/source-calls.tsv.gz,0,json,counts.kind.indirect_or_machine,2
+rt-busybox-pcpu-20261012-01/source-calls.tsv.gz,0,json,outcomes.length,0
+rt-busybox-pcpu-20261012-01/source-calls.tsv.gz,0,json,small_rows.length,2
+rt-busybox-pcpu-20261012-01/source-calls.tsv.gz,0,json,small_rows[0].length,3
+rt-busybox-pcpu-20261012-01/source-calls.tsv.gz,0,json,small_rows[0][0],pcpu_block_update
+rt-busybox-pcpu-20261012-01/source-calls.tsv.gz,0,json,small_rows[0][1],?
+rt-busybox-pcpu-20261012-01/source-calls.tsv.gz,0,json,small_rows[0][2],indirect_or_machine
+rt-busybox-pcpu-20261012-01/source-calls.tsv.gz,0,json,small_rows[1].length,3
+rt-busybox-pcpu-20261012-01/source-calls.tsv.gz,0,json,small_rows[1][0],pcpu_block_update
+rt-busybox-pcpu-20261012-01/source-calls.tsv.gz,0,json,small_rows[1][1],?
+rt-busybox-pcpu-20261012-01/source-calls.tsv.gz,0,json,small_rows[1][2],indirect_or_machine
+rt-busybox-pcpu-20261012-01/select.log.gz,1,observation,text,"{""argv"": [""results/rt-busybox-pcpu-20261012-01/work/select"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", ""results/rt-busybox-pcpu-20261012-01/work/members"", ""--entry"", ""pcpu_block_update"", ""--out"", ""results/rt-busybox-pcpu-20261012-01/work/selected.bc"", ""--graph"", ""results/rt-busybox-pcpu-20261012-01/work/source-calls.tsv""], ""rc"": 0}"
+rt-busybox-pcpu-20261012-01/select.log.gz,1,json_log_field,rc,0
+rt-busybox-pcpu-20261012-01.tar.gz:artifact-counts,0,json,regular_files,7
+rt-busybox-pcpu-20261012-01.tar.gz:artifact-counts,0,json,member_bytes,21480772
+rt-busybox-pcpu-20261012-01.tar.gz:artifact-counts,0,json,extensions..gz,7

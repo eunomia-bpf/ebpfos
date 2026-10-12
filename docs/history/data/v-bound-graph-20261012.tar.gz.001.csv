@@ -1,0 +1,312 @@
+member,line_in_preview,record,key,value
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,entry,constant_first
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,paired_cases,2048
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,differences,0
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,writer_address_input_mask,null
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,scalar_input_limit,null
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,scalar_argument_masks.length,0
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,percpu_scalar_storage,false
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,observation_start,null
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,observation_selector,false
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,writer_view,null
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,pinned_guest_cpu,null
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,verifier_entry,__wk_btf_636f6e7374616e745f6669727374
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,distinct_results.length,2033
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,first_argument_range.length,2
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,first_argument_range[0],0
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,first_argument_range[1],64
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,vcpus,4
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,input_seed_stride,1
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,scalar_global_words.length,0
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,linker_map,null
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,linker_map_sha256,null
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,native_source,/workspaces/repository/tools/componentizer/idioms/fixtures/constant_pointer_inputs.c
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,native_control_bitcode,/workspaces/repository/.build/v-bound-graph-20261012/control.source.bc
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,native_scalar_global_inputs.length,0
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,bpf_unit,null
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-bound-graph-20261012/control.typed.bc
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,image,/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-bound-graph-20261012/differential-final/comparison.json.gz,0,json,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,.length,8
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[0].label,native-source
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[0].argv.length,4
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[0].argv[0],opt-18
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-bound-graph-20261012/differential-final/native.bc
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[0].returncode,0
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[1].label,bpf-source
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[1].argv.length,4
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[1].argv[0],opt-18
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-bound-graph-20261012/differential-final/bpf.bc
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[1].returncode,0
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[2].argv.length,8
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[2].argv[0],opt-18
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-bound-graph-20261012/differential-final/bpf.bc
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[2].argv[6],-o
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-bound-graph-20261012/differential-final/fixed.bc
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[2].returncode,0
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[3].label,bpf-object
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[3].argv.length,7
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[3].argv[0],llc-18
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-bound-graph-20261012/differential-final/fixed.bc
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[3].argv[5],-o
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-bound-graph-20261012/differential-final/program.o
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[3].returncode,0
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[4].label,native-runner
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[4].argv.length,8
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[4].argv[0],clang-18
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[4].argv[1],-O2
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[4].argv[2],-static
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-bound-graph-20261012/differential-final/native.bc
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[4].argv[6],-o
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-bound-graph-20261012/differential-final/native
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[4].returncode,0
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[5].label,bpf-runner
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[5].argv.length,14
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[5].argv[0],clang-18
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[5].argv[1],-O2
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[5].argv[2],-static
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[5].argv[4],-I
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[5].argv[6],-I
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[5].argv[9],-lelf
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[5].argv[10],-lz
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[5].argv[12],-o
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-bound-graph-20261012/differential-final/bpf
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[5].returncode,0
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[6].label,native-kvm
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[6].argv.length,16
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[6].argv[2],-cpu
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[6].argv[3],host
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[6].argv[4],-smp
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[6].argv[5],4
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[6].argv[6],-m
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[6].argv[7],1024
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[6].argv[8],-kernel
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[6].argv[10],-initrd
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-bound-graph-20261012/differential-final/native-initramfs.gz
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[6].argv[12],-append
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[6].argv[14],-nographic
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[6].returncode,0
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[6].host_reclaimed,true
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[7].label,bpf-kvm
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[7].argv.length,16
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[7].argv[2],-cpu
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[7].argv[3],host
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[7].argv[4],-smp
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[7].argv[5],4
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[7].argv[6],-m
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[7].argv[7],1024
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[7].argv[8],-kernel
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[7].argv[10],-initrd
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-bound-graph-20261012/differential-final/bpf-initramfs.gz
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[7].argv[12],-append
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[7].argv[14],-nographic
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[7].returncode,0
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-bound-graph-20261012/differential-final/commands.json.gz,0,json,[7].host_reclaimed,true
+v-bound-graph-20261012/differential-final/native-kvm.log.gz,2061,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3243414 (timeout)
+v-bound-graph-20261012/differential-final/stock-verifier.log.gz,1311,observation,text,processed 314 insns (limit 1000000) max_states_per_insn 1 total_states 16 peak_states 16 mark_read 0
+v-bound-graph-20261012/differential-final/bpf-kvm.log.gz,12,observation,text,ADMITTED btf=13 functions=11 globals=11 instructions=269
+v-bound-graph-20261012/differential-final/bpf-kvm.log.gz,12,field,btf,13
+v-bound-graph-20261012/differential-final/bpf-kvm.log.gz,12,field,functions,11
+v-bound-graph-20261012/differential-final/bpf-kvm.log.gz,12,field,globals,11
+v-bound-graph-20261012/differential-final/bpf-kvm.log.gz,12,field,instructions,269
+v-bound-graph-20261012/differential/commands.json.gz,0,json,.length,8
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[0].label,native-source
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[0].argv.length,4
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[0].argv[0],opt-18
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-bound-graph-20261012/differential/native.bc
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[0].returncode,0
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[1].label,bpf-source
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[1].argv.length,4
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[1].argv[0],opt-18
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-bound-graph-20261012/differential/bpf.bc
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[1].returncode,0
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[2].argv.length,8
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[2].argv[0],opt-18
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-bound-graph-20261012/differential/bpf.bc
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[2].argv[6],-o
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-bound-graph-20261012/differential/fixed.bc
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[2].returncode,0
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[3].label,bpf-object
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[3].argv.length,7
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[3].argv[0],llc-18
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-bound-graph-20261012/differential/fixed.bc
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[3].argv[5],-o
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-bound-graph-20261012/differential/program.o
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[3].returncode,0
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[4].label,native-runner
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[4].argv.length,8
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[4].argv[0],clang-18
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[4].argv[1],-O2
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[4].argv[2],-static
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-bound-graph-20261012/differential/native.bc
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[4].argv[6],-o
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-bound-graph-20261012/differential/native
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[4].returncode,0
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[5].label,bpf-runner
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[5].argv.length,14
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[5].argv[0],clang-18
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[5].argv[1],-O2
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[5].argv[2],-static
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[5].argv[4],-I
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[5].argv[6],-I
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[5].argv[9],-lelf
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[5].argv[10],-lz
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[5].argv[12],-o
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-bound-graph-20261012/differential/bpf
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[5].returncode,0
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[6].label,native-kvm
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[6].argv.length,16
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[6].argv[2],-cpu
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[6].argv[3],host
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[6].argv[4],-smp
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[6].argv[5],4
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[6].argv[6],-m
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[6].argv[7],1024
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[6].argv[8],-kernel
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[6].argv[10],-initrd
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-bound-graph-20261012/differential/native-initramfs.gz
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[6].argv[12],-append
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[6].argv[14],-nographic
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[6].returncode,0
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[6].host_reclaimed,true
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[7].label,bpf-kvm
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[7].argv.length,16
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[7].argv[2],-cpu
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[7].argv[3],host
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[7].argv[4],-smp
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[7].argv[5],4
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[7].argv[6],-m
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[7].argv[7],1024
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[7].argv[8],-kernel
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[7].argv[10],-initrd
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-bound-graph-20261012/differential/bpf-initramfs.gz
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[7].argv[12],-append
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[7].argv[14],-nographic
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[7].returncode,0
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-bound-graph-20261012/differential/commands.json.gz,0,json,[7].host_reclaimed,true
+v-bound-graph-20261012/differential/stock-verifier.log.gz,1311,observation,text,processed 314 insns (limit 1000000) max_states_per_insn 1 total_states 16 peak_states 16 mark_read 0
+v-bound-graph-20261012/differential/bpf-kvm.log.gz,12,observation,text,ADMITTED btf=13 functions=11 globals=11 instructions=269
+v-bound-graph-20261012/differential/bpf-kvm.log.gz,12,field,btf,13
+v-bound-graph-20261012/differential/bpf-kvm.log.gz,12,field,functions,11
+v-bound-graph-20261012/differential/bpf-kvm.log.gz,12,field,globals,11
+v-bound-graph-20261012/differential/bpf-kvm.log.gz,12,field,instructions,269
+v-bound-graph-20261012/differential/bpf-kvm.log.gz,141,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3242776 (timeout)
+v-bound-graph-20261012.tar.gz:artifact-counts,0,json,regular_files,22
+v-bound-graph-20261012.tar.gz:artifact-counts,0,json,member_bytes,16041595
+v-bound-graph-20261012.tar.gz:artifact-counts,0,json,extensions..gz,22
