@@ -1,0 +1,605 @@
+member,line_in_preview,record,key,value
+p-wrmsr-unchecked-20261012/default-host-controls.log,3,observation,text,Ran 3 tests in 0.234s
+p-wrmsr-unchecked-20261012/default-host-controls.log,5,observation,text,OK
+p-wrmsr-unchecked-20261012/family/bpf-kernel.log,144,repeated_observation,occurrences,3
+p-wrmsr-unchecked-20261012/family/bpf-kernel.log,144,repeated_observation,last_source_line,148
+p-wrmsr-unchecked-20261012/family/bpf-kernel.log,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Mon Oct 12 00:08:11 UTC 2026"
+p-wrmsr-unchecked-20261012/family/bpf-kernel.log,144,observation,text,calibrate_delay_direct() failed to get a good estimate for loops_per_jiffy.
+p-wrmsr-unchecked-20261012/family/bpf-kernel.log,162,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-wrmsr-unchecked-20261012/family/bpf-kernel.log,164,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-wrmsr-unchecked-20261012/family/bpf-kernel.log,193,observation,text,unchecked MSR access error: WRMSR to 0xdeadbeef (tried to write 0xabc00001feed0001) at rIP: 0xffffffffa0000220 (bpf_prog_35d46f17d28e14d3_write_closure_driver+0xd8/0x1b1)
+p-wrmsr-unchecked-20261012/family/bpf-verifier.log,1,observation,text,processed 103 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 6 mark_read 0
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,.length,6
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[0].label,driver
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[0].argv.length,10
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[0].argv[0],clang-18
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[0].argv[1],-target
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[0].argv[2],x86_64-linux-gnu
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[0].argv[3],-O2
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[0].argv[4],-g
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[0].argv[5],-emit-llvm
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[0].argv[6],-c
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[0].argv[7],/workspaces/repository/experiments/p-inline-asm/wrmsr_unchecked_driver.c
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[0].argv[8],-o
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[0].argv[9],/workspaces/repository/.build/p-user-window-20261011/family-wrmsr/driver.bc
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[1].label,lift
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[1].argv.length,7
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[1].argv[0],opt-18
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/bindings-wrmsr.so
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[1].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-wrmsr.so
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[1].argv[4],/workspaces/repository/.build/p-user-window-20261011/family-wrmsr/driver.bc
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[1].argv[5],-o
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[1].argv[6],/workspaces/repository/.build/p-user-window-20261011/family-wrmsr/lifted.bc
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[2].label,codegen
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[2].argv.length,7
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[2].argv[0],llc-18
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[2].argv[1],-mtriple=bpf
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[2].argv[2],-mcpu=v3
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[2].argv[3],-filetype=obj
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/p-user-window-20261011/family-wrmsr/lifted.bc
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[2].argv[5],-o
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/p-user-window-20261011/family-wrmsr/closure.o
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[3].label,runner
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[3].argv.length,14
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[3].argv[0],clang-18
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[3].argv[1],-O2
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[3].argv[2],-static
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[3].argv[3],-I
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[3].argv[4],/workspaces/repository/kernel/tools/lib
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[3].argv[5],-I
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[3].argv[6],/workspaces/repository/kernel/tools/include
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[3].argv[7],/workspaces/repository/experiments/u-imports/write_closure_runner.c
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[3].argv[8],.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[3].argv[9],-lelf
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[3].argv[10],-lz
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[3].argv[11],-lzstd
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[3].argv[12],-o
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[3].argv[13],/workspaces/repository/.build/p-user-window-20261011/family-wrmsr/runner
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[4].label,native-kvm
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[4].argv.length,16
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[4].argv[0],qemu-system-x86_64
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[4].argv[1],-enable-kvm
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[4].argv[2],-cpu
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[4].argv[3],host
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[4].argv[4],-smp
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[4].argv[5],4
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[4].argv[6],-m
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[4].argv[7],2048
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[4].argv[8],-kernel
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[4].argv[9],.build/p-user-window-20261011/image/arch/x86/boot/bzImage
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[4].argv[10],-initrd
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[4].argv[11],/workspaces/repository/.build/p-user-window-20261011/family-wrmsr/native-initramfs.gz
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[4].argv[12],-append
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[4].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init p_wrmsr_unchecked_native
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[4].argv[14],-nographic
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[4].argv[15],-no-reboot
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[5].label,bpf-kvm
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[5].argv.length,16
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[5].argv[0],qemu-system-x86_64
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[5].argv[1],-enable-kvm
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[5].argv[2],-cpu
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[5].argv[3],host
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[5].argv[4],-smp
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[5].argv[5],4
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[5].argv[6],-m
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[5].argv[7],2048
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[5].argv[8],-kernel
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[5].argv[9],.build/p-user-window-20261011/image/arch/x86/boot/bzImage
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[5].argv[10],-initrd
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[5].argv[11],/workspaces/repository/.build/p-user-window-20261011/family-wrmsr/bpf-initramfs.gz
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[5].argv[12],-append
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[5].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[5].argv[14],-nographic
+p-wrmsr-unchecked-20261012/family/commands.json,0,json,[5].argv[15],-no-reboot
+p-wrmsr-unchecked-20261012/family/native-kernel.log,145,repeated_observation,occurrences,3
+p-wrmsr-unchecked-20261012/family/native-kernel.log,145,repeated_observation,last_source_line,149
+p-wrmsr-unchecked-20261012/family/native-kernel.log,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Mon Oct 12 00:08:11 UTC 2026"
+p-wrmsr-unchecked-20261012/family/native-kernel.log,18,observation,text,tsc: Fast TSC calibration failed
+p-wrmsr-unchecked-20261012/family/native-kernel.log,145,observation,text,calibrate_delay_direct() failed to get a good estimate for loops_per_jiffy.
+p-wrmsr-unchecked-20261012/family/native-kernel.log,163,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-wrmsr-unchecked-20261012/family/native-kernel.log,165,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-wrmsr-unchecked-20261012/family/native-kernel.log,184,observation,text,unchecked MSR access error: WRMSR to 0xdeadbeef (tried to write 0xabc00001feed0001) at rIP: 0xffffffff813ad709 (wrmsr_unchecked_write_closure_driver+0xc9/0x160)
+p-wrmsr-unchecked-20261012/family/summary.json,0,json,paired_cases,1024
+p-wrmsr-unchecked-20261012/family/summary.json,0,json,differences,0
+p-wrmsr-unchecked-20261012/family/summary.json,0,json,family,wrmsr-unchecked
+p-wrmsr-unchecked-20261012/family/summary.json,0,json,comparison,paired output values
+p-wrmsr-unchecked-20261012/family/summary.json,0,json,inline_call_alternatives,false
+p-wrmsr-unchecked-20261012/family/summary.json,0,json,late_memory,false
+p-wrmsr-unchecked-20261012/family/summary.json,0,json,following_alignment,false
+p-wrmsr-unchecked-20261012/family/summary.json,0,json,atomic_witness,false
+p-wrmsr-unchecked-20261012/family/summary.json,0,json,plain_offsets,false
+p-wrmsr-unchecked-20261012/family/summary.json,0,json,instructions.length,4
+p-wrmsr-unchecked-20261012/family/summary.json,0,json,instructions[0],WRMSR
+p-wrmsr-unchecked-20261012/family/summary.json,0,json,instructions[1],RDMSR
+p-wrmsr-unchecked-20261012/family/summary.json,0,json,instructions[2],CMP32ri8
+p-wrmsr-unchecked-20261012/family/summary.json,0,json,instructions[3],STC
+p-wrmsr-unchecked-20261012/family/summary.json,0,json,canonical_stock_load,false
+p-wrmsr-unchecked-20261012/family/summary.json,0,json,stock_load,true
+p-wrmsr-unchecked-20261012/family/summary.json,0,json,admission_btf,/workspaces/repository/.build/p-user-window-20261011/image/vmlinux
+p-wrmsr-unchecked-20261012/family/summary.json,0,json,admission_image,/workspaces/repository/.build/p-user-window-20261011/image/arch/x86/boot/bzImage
+p-wrmsr-unchecked-20261012/family/summary.json,0,json,execution_image,/workspaces/repository/.build/p-user-window-20261011/image/arch/x86/boot/bzImage
+p-wrmsr-unchecked-20261012/family/summary.json,0,json,verifier,Linux L1
+p-wrmsr-unchecked-20261012/family/summary.json,0,json,native_oracle,"source WRMSR type-8 family built into native Linux, enabled only in its separate KVM guest"
+p-wrmsr-unchecked-20261012/family/summary.json,0,json,observables,"full AX/DX, unchanged error sentinel, virtual source CF/ZF, unchanged EFER readback; 512 invalid-index cases across two source sites and 512 unchanged-value successful EFER writes; one shared Linux warning/stack per guest; native/JIT addresses differ"
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,.length,5
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[0].control,type8
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[0].data,8
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[0].descriptor,101
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[0].lowered,true
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[0].argv.length,7
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[0].argv[0],opt-18
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-wrmsr.so
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[0].argv[2],"-passes=p-x86-lower,default<O2>,verify"
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[0].argv[3],-S
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[0].argv[4],results/p-wrmsr-unchecked-20261012/host-controls/type8.ll
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[0].argv[5],-o
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[0].argv[6],results/p-wrmsr-unchecked-20261012/host-controls/type8.out.ll
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[1].control,absent_binding
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[1].data,8
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[1].descriptor,0
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[1].lowered,false
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[1].argv.length,7
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[1].argv[0],opt-18
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-wrmsr.so
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[1].argv[2],"-passes=p-x86-lower,default<O2>,verify"
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[1].argv[3],-S
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[1].argv[4],results/p-wrmsr-unchecked-20261012/host-controls/absent_binding.ll
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[1].argv[5],-o
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[1].argv[6],results/p-wrmsr-unchecked-20261012/host-controls/absent_binding.out.ll
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[2].control,extra_data
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[2].data,264
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[2].descriptor,101
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[2].lowered,false
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[2].argv.length,7
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[2].argv[0],opt-18
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-wrmsr.so
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[2].argv[2],"-passes=p-x86-lower,default<O2>,verify"
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[2].argv[3],-S
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[2].argv[4],results/p-wrmsr-unchecked-20261012/host-controls/extra_data.ll
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[2].argv[5],-o
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[2].argv[6],results/p-wrmsr-unchecked-20261012/host-controls/extra_data.out.ll
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[3].control,wrong_type
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[3].data,12
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[3].descriptor,101
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[3].lowered,false
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[3].argv.length,7
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[3].argv[0],opt-18
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-wrmsr.so
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[3].argv[2],"-passes=p-x86-lower,default<O2>,verify"
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[3].argv[3],-S
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[3].argv[4],results/p-wrmsr-unchecked-20261012/host-controls/wrong_type.ll
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[3].argv[5],-o
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[3].argv[6],results/p-wrmsr-unchecked-20261012/host-controls/wrong_type.out.ll
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[4].control,safe_not_unchecked
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[4].data,10
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[4].descriptor,101
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[4].lowered,false
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[4].argv.length,7
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[4].argv[0],opt-18
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[4].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-wrmsr.so
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[4].argv[2],"-passes=p-x86-lower,default<O2>,verify"
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[4].argv[3],-S
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[4].argv[4],results/p-wrmsr-unchecked-20261012/host-controls/safe_not_unchecked.ll
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[4].argv[5],-o
+p-wrmsr-unchecked-20261012/host-controls/controls.json.gz,0,json,[4].argv[6],results/p-wrmsr-unchecked-20261012/host-controls/safe_not_unchecked.out.ll
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,.length,5
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[0].control,type8
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[0].data,8
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[0].descriptor,101
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[0].lowered,true
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[0].argv.length,7
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[0].argv[0],opt-18
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-wrmsr.so
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[0].argv[2],"-passes=p-x86-lower,default<O2>,verify"
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[0].argv[3],-S
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[0].argv[4],results/p-wrmsr-unchecked-20261012/host-controls-recheck/type8.ll
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[0].argv[5],-o
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[0].argv[6],results/p-wrmsr-unchecked-20261012/host-controls-recheck/type8.out.ll
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[1].control,absent_binding
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[1].data,8
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[1].descriptor,0
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[1].lowered,false
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[1].argv.length,7
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[1].argv[0],opt-18
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-wrmsr.so
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[1].argv[2],"-passes=p-x86-lower,default<O2>,verify"
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[1].argv[3],-S
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[1].argv[4],results/p-wrmsr-unchecked-20261012/host-controls-recheck/absent_binding.ll
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[1].argv[5],-o
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[1].argv[6],results/p-wrmsr-unchecked-20261012/host-controls-recheck/absent_binding.out.ll
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[2].control,extra_data
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[2].data,264
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[2].descriptor,101
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[2].lowered,false
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[2].argv.length,7
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[2].argv[0],opt-18
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-wrmsr.so
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[2].argv[2],"-passes=p-x86-lower,default<O2>,verify"
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[2].argv[3],-S
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[2].argv[4],results/p-wrmsr-unchecked-20261012/host-controls-recheck/extra_data.ll
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[2].argv[5],-o
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[2].argv[6],results/p-wrmsr-unchecked-20261012/host-controls-recheck/extra_data.out.ll
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[3].control,wrong_type
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[3].data,12
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[3].descriptor,101
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[3].lowered,false
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[3].argv.length,7
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[3].argv[0],opt-18
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-wrmsr.so
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[3].argv[2],"-passes=p-x86-lower,default<O2>,verify"
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[3].argv[3],-S
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[3].argv[4],results/p-wrmsr-unchecked-20261012/host-controls-recheck/wrong_type.ll
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[3].argv[5],-o
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[3].argv[6],results/p-wrmsr-unchecked-20261012/host-controls-recheck/wrong_type.out.ll
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[4].control,safe_not_unchecked
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[4].data,10
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[4].descriptor,101
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[4].lowered,false
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[4].argv.length,7
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[4].argv[0],opt-18
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[4].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-wrmsr.so
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[4].argv[2],"-passes=p-x86-lower,default<O2>,verify"
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[4].argv[3],-S
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[4].argv[4],results/p-wrmsr-unchecked-20261012/host-controls-recheck/safe_not_unchecked.ll
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[4].argv[5],-o
+p-wrmsr-unchecked-20261012/host-controls-recheck/controls.json.gz,0,json,[4].argv[6],results/p-wrmsr-unchecked-20261012/host-controls-recheck/safe_not_unchecked.out.ll
+p-wrmsr-unchecked-20261012/host-controls-recheck.log,1,observation,text,5 type-8 host controls passed; placeholder IDs were never loaded.
+p-wrmsr-unchecked-20261012/host-controls.log,1,observation,text,5 type-8 host controls passed; placeholder IDs were never loaded.
+p-wrmsr-unchecked-20261012/kernel-build-final.log,3869,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#5)
+p-wrmsr-unchecked-20261012/kernel-build.log,1627,observation,text,/workspaces/repository/.build/p-user-window-20261011/source/kernel/ebpfos/wrmsr_unchecked_native_oracle.c:67:3: error: call to undeclared function 'migrate_disable'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+p-wrmsr-unchecked-20261012/kernel-build.log,1630,observation,text,/workspaces/repository/.build/p-user-window-20261011/source/kernel/ebpfos/wrmsr_unchecked_native_oracle.c:67:52: error: call to undeclared function 'migrate_enable'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+p-wrmsr-unchecked-20261012/kernel-build.log,1634,observation,text,make[5]: *** [/workspaces/repository/.build/p-user-window-20261011/source/scripts/Makefile.build:289: kernel/ebpfos/wrmsr_unchecked_native_oracle.o] Error 1
+p-wrmsr-unchecked-20261012/kernel-build.log,1668,observation,text,make[4]: *** [/workspaces/repository/.build/p-user-window-20261011/source/scripts/Makefile.build:548: kernel/ebpfos] Error 2
+p-wrmsr-unchecked-20261012/kernel-build.log,1669,observation,text,make[3]: *** [/workspaces/repository/.build/p-user-window-20261011/source/scripts/Makefile.build:548: kernel] Error 2
+p-wrmsr-unchecked-20261012/kernel-build.log,1670,observation,text,make[2]: *** [/workspaces/repository/.build/p-user-window-20261011/source/Makefile:2165: .] Error 2
+p-wrmsr-unchecked-20261012/kernel-build.log,1671,observation,text,make[1]: *** [/workspaces/repository/.build/p-user-window-20261011/source/Makefile:248: __sub-make] Error 2
+p-wrmsr-unchecked-20261012/kernel-build.log,1673,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+p-wrmsr-unchecked-20261012/publication-equality.json,0,json,equal,true
+p-wrmsr-unchecked-20261012/publication-equality.json,0,json,object_sha256,6b9749480a5d06e6815acc14eb4695f347c333b018dc61b43f7991334658d4a8
+p-wrmsr-unchecked-20261012/publication.json,0,json,parent_commit,f386a3a0650efb0e7d6040030e183f735ac9bc79
+p-wrmsr-unchecked-20261012/publication.json,0,json,kernel_commit,774c6c13acbaca7a2b8cd022d5f935be9de3214c
+p-wrmsr-unchecked-20261012/publication.json,0,json,selected_paths.length,12
+p-wrmsr-unchecked-20261012/publication.json,0,json,selected_paths[0],docs/implementation.md
+p-wrmsr-unchecked-20261012/publication.json,0,json,selected_paths[1],docs/lessons/exception-table-types.md
+p-wrmsr-unchecked-20261012/publication.json,0,json,selected_paths[2],docs/lessons/msr-safe-helper-name.md
+p-wrmsr-unchecked-20261012/publication.json,0,json,selected_paths[3],experiments/p-asm-files/wrmsr-unchecked-20261012.md
+p-wrmsr-unchecked-20261012/publication.json,0,json,selected_paths[4],experiments/p-asm-files/wrmsr-unchecked-20261012.csv
+p-wrmsr-unchecked-20261012/publication.json,0,json,selected_paths[5],experiments/p-inline-asm/run-family.py
+p-wrmsr-unchecked-20261012/publication.json,0,json,selected_paths[6],experiments/p-inline-asm/wrmsr_unchecked_driver.c
+p-wrmsr-unchecked-20261012/publication.json,0,json,selected_paths[7],tools/componentizer/idioms/koperation_bindings.cpp
+p-wrmsr-unchecked-20261012/publication.json,0,json,selected_paths[8],tools/componentizer/plan/asm_function_lifter.h
+p-wrmsr-unchecked-20261012/publication.json,0,json,selected_paths[9],tools/componentizer/plan/wrmsr_data.h
+p-wrmsr-unchecked-20261012/publication.json,0,json,selected_paths[10],tools/componentizer/plan/test_asm_wrmsr_unchecked.py
+p-wrmsr-unchecked-20261012/publication.json,0,json,selected_paths[11],kernel
+p-wrmsr-unchecked-20261012/safe-host-controls.log,3,observation,text,Ran 3 tests in 0.242s
+p-wrmsr-unchecked-20261012/safe-host-controls.log,5,observation,text,OK
+p-wrmsr-unchecked-20261012/saved-warning-check-initial.log,5,observation,text,IndentationError: unexpected indent
+p-wrmsr-unchecked-20261012/saved-warning-check.json,0,json,native_warning_full_value,true
+p-wrmsr-unchecked-20261012/saved-warning-check.json,0,json,bpf_warning_full_value,true
+p-wrmsr-unchecked-20261012/saved-warning-check.json,0,json,actual_assertion_replayed,true
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,.length,2
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[0].function,x86_gsbase_write_cpu_inactive
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[0].input_id,738
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[0].lower_rc,0
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[0].argv.length,7
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[0].argv[0],opt-18
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/bindings-wrmsr.so
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[0].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-wrmsr.so
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[0].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[0].argv[4],/workspaces/repository/results/p-wrmsr-unchecked-20261012/source/738.bc
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[0].argv[5],-o
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[0].argv[6],/workspaces/repository/results/p-wrmsr-unchecked-20261012/738.bc
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[0].retained_inline_asm,3
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[0].wrmsr_binding,1
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[0].codegen_rc,0
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[1].function,wrmsrq
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[1].input_id,796
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[1].lower_rc,0
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[1].argv.length,7
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[1].argv[0],opt-18
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/bindings-wrmsr.so
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[1].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-wrmsr.so
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[1].argv[4],/workspaces/repository/results/p-wrmsr-unchecked-20261012/source/796.bc
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[1].argv[5],-o
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[1].argv[6],/workspaces/repository/results/p-wrmsr-unchecked-20261012/796.bc
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[1].retained_inline_asm,3
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[1].wrmsr_binding,1
+p-wrmsr-unchecked-20261012/scoped-source.json.gz,0,json,[1].codegen_rc,0
+p-wrmsr-unchecked-20261012/source-base.json,0,json,parent_step_base,9551945797253181aa2c4e30b30f8996c772ec34
+p-wrmsr-unchecked-20261012/source-base.json,0,json,kernel_step_base,8f5837a4821a383974753b489f8afaf35ab520ab
+p-wrmsr-unchecked-20261012/source-base.json,0,json,private_kernel_archive_base,3fde97bea
+p-wrmsr-unchecked-20261012/source-base.json,0,json,private_source_note,"existing P user-window source plus typed window registry, RDMSR type9, WRMSR type8 and prefixed native oracles; concurrent U kernel additions absent"
+p-wrmsr-unchecked-20261012/source-base.json,0,json,compiler_note,coherent saved P user-window compiler snapshot with owned RDMSR/WRMSR headers and ABI rows; compiler-source.tar.gz is actual complete compiler input
+p-wrmsr-unchecked-20261012/source-base.json,0,json,canonical_inputs,/workspaces/canonical/20261006-2d3e88d9f
+p-wrmsr-unchecked-20261012/source-base.json,0,json,WK_checkpoint,wk-20261011T210138Z
+p-wrmsr-unchecked-20261012/source-base.json,0,json,WK_first_WRMSR_type8_failures,62
+p-wrmsr-unchecked-20261012/source-base.json,0,json,image_sha256,b92905d739a5a503e183a46607aef018c89d5fa67de3aff4021e2c86d327ff3b
+p-wrmsr-unchecked-20261012/source-base.json,0,json,image_bytes,2872320
+p-wrmsr-unchecked-20261012/source-base.json,0,json,actual_kernel_version,Linux 7.1.8 #5 SMP PREEMPT Mon Oct 12 00:08:11 UTC 2026
+p-wrmsr-unchecked-20261012/source-base.json,0,json,native_and_bpf_guests,"QEMU KVM host, four vCPUs, 2GiB each"
+p-wrmsr-unchecked-20261012/source-base.json,0,json,compiler,Ubuntu clang version 18.1.3 (1ubuntu1)
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,.length,16
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[0].function,llc_count_cores
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[0].own_body_verdict,rejected
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[0].verifier_cause,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[0].verifier_diagnostic,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[0].verification,verifier_failure
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[1].function,percpu_is_read_locked
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[1].own_body_verdict,not_checked
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[1].verifier_cause,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[1].verifier_diagnostic,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[1].verification,not_checked
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[2].function,srcu_readers_active
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[2].own_body_verdict,rejected
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[2].verifier_cause,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[2].verifier_diagnostic,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[2].verification,verifier_failure
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[3].function,dma_get_required_mask
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[3].own_body_verdict,not_checked
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[3].verifier_cause,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[3].verifier_diagnostic,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[3].verification,not_checked
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[4].function,ring_buffer_overruns
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[4].own_body_verdict,rejected
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[4].verifier_cause,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[4].verifier_diagnostic,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[4].verification,verifier_failure
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[5].function,ring_buffer_entries
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[5].own_body_verdict,rejected
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[5].verifier_cause,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[5].verifier_diagnostic,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[5].verification,verifier_failure
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[6].function,get_total_entries
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[6].own_body_verdict,rejected
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[6].verifier_cause,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[6].verifier_diagnostic,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[6].verification,verifier_failure
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[7].function,bpf_prog_get_stats
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[7].own_body_verdict,not_checked
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[7].verifier_cause,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[7].verifier_diagnostic,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[7].verification,not_checked
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[8].function,bpf_map_sum_elem_count
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[8].own_body_verdict,rejected
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[8].verifier_cause,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[8].verifier_diagnostic,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[8].verification,verifier_failure
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[9].function,bp_constraints_is_locked
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[9].own_body_verdict,not_checked
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[9].verifier_cause,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[9].verifier_diagnostic,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[9].verification,not_checked
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[10].function,zone_reclaimable_pages
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[10].own_body_verdict,rejected
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[10].verifier_cause,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[10].verifier_diagnostic,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[10].verification,verifier_failure
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[11].function,mnt_get_count
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[11].own_body_verdict,not_checked
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[11].verifier_cause,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[11].verifier_diagnostic,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[11].verification,not_checked
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[12].function,mnt_get_writers
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[12].own_body_verdict,not_checked
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[12].verifier_cause,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[12].verifier_diagnostic,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[12].verification,not_checked
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[13].function,lcm
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[13].own_body_verdict,not_checked
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[13].verifier_cause,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[13].verifier_diagnostic,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[13].verification,not_checked
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[14].function,cppc_perf_ctrs_in_pcc
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[14].own_body_verdict,rejected
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[14].verifier_cause,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[14].verifier_diagnostic,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[14].verification,verifier_failure
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[15].function,hybrid_set_capacity_of_cpus
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[15].own_body_verdict,rejected
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[15].verifier_cause,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[15].verifier_diagnostic,null
+p-wrmsr-unchecked-20261012/wk-existing-losses.json.gz,0,json,[15].verification,verifier_failure
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,.length,62
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[0].id,241
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[0].function,amd_pmu_v2_enable_all
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[0].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[1].id,242
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[1].function,amd_pmu_v2_disable_all
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[1].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[2].id,244
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[2].function,amd_pmu_v2_handle_irq
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[2].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[3].id,249
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[3].function,amd_pmu_v2_snapshot_branch_stack
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[3].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[4].id,275
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[4].function,amd_pmu_cpu_starting
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[4].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[5].id,287
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[5].function,amd_pmu_lbr_reset
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[5].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[6].id,291
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[6].function,amd_pmu_lbr_enable_all
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[6].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[7].id,306
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[7].function,perf_ibs_start
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[7].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[8].id,348
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[8].function,intel_pmu_save_and_restart
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[8].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[9].id,354
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[9].function,intel_pmu_nhm_enable_all
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[9].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[10].id,374
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[10].function,icl_set_topdown_event_period
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[10].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[11].id,388
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[11].function,check_msr
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[11].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[12].id,389
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[12].function,intel_pmu_disable_all
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[12].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[13].id,396
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[13].function,__intel_pmu_enable_all
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[13].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[14].id,447
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[14].function,intel_set_tfa
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[14].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[15].id,467
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[15].function,intel_pmu_read_event
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[15].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[16].id,544
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[16].function,intel_pmu_pebs_enable
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[16].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[17].id,546
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[17].function,intel_pmu_pebs_disable
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[17].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[18].id,548
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[18].function,intel_pmu_pebs_enable_all
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[18].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[19].id,549
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[19].function,intel_pmu_pebs_disable_all
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[19].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[20].id,566
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[20].function,perf_restore_debug_store
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[20].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[21].id,579
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[21].function,intel_pmu_lbr_reset_32
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[21].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[22].id,580
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[22].function,intel_pmu_lbr_reset_64
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[22].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[23].id,583
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[23].function,intel_pmu_lbr_restore
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[23].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[24].id,591
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[24].function,intel_pmu_lbr_enable_all
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[24].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[25].id,611
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[25].function,intel_pmu_arch_lbr_reset
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[25].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[26].id,616
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[26].function,intel_pmu_arch_lbr_restore
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[26].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[27].id,663
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[27].function,pt_config_stop
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[27].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[28].id,666
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[28].function,pt_config_start
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[28].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[29].id,670
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[29].function,pt_config_buffer
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[29].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[30].id,692
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[30].function,intel_pt_handle_vmx
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[30].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[31].id,698
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[31].function,zhaoxin_pmu_disable_all
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[31].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[32].id,699
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[32].function,zhaoxin_pmu_enable_all
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[32].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[33].id,738
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[33].function,x86_gsbase_write_cpu_inactive
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[33].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[34].id,797
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[34].function,wrmsrq
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[34].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[35].id,1304
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[35].function,wrmsrq.1308
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[35].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[36].id,1305
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[36].function,set_cpuid_faulting
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[36].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[37].id,1351
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[37].function,restore_fpregs_from_fpstate
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[37].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[38].id,1396
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[38].function,get_xsave_compacted_size
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[38].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[39].id,1416
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[39].function,__xfd_enable_feature
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[39].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[40].id,1526
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[40].function,syscall_init
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[40].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[41].id,1527
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[41].function,cpu_init_exception_handling
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[41].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[42].id,1557
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[42].function,update_spec_ctrl_cond
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[42].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[43].id,1568
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[43].function,update_spec_ctrl
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[43].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[44].id,1569
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[44].function,x86_amd_ssb_disable
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[44].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[45].id,1668
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[45].function,umwait_cpu_offline
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[45].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[46].id,1671
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[46].function,umwait_update_control_msr
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[46].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[47].id,1694
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[47].function,init_ia32_feat_ctl
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[47].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[48].id,1696
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[48].function,early_init_intel
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[48].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[49].id,1747
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[49].function,intel_collect_cpu_info
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[49].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[50].id,1756
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[50].function,__apply_microcode
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[50].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[51].id,1779
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[51].function,__apply_microcode_amd
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[51].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[52].id,1957
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[52].function,check_tsc_sync_target
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[52].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[53].id,2014
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[53].function,lapic_timer_shutdown
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[53].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[54].id,2015
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[54].function,lapic_next_deadline
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[54].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[55].id,2514
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[55].function,l1d_flush_evaluate
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[55].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[56].id,2621
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[56].function,pat_cpu_init
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[56].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[57].id,15773
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[57].function,__wrmsr_on_cpu
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[57].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[58].id,19845
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[58].function,thermal_clear_package_intr_status
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[58].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[59].id,19983
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[59].function,msr_update_perf
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[59].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[60].id,20106
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[60].function,intel_cpufreq_hwp_update
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[60].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[61].id,20118
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[61].function,intel_pstate_update_util_hwp
+p-wrmsr-unchecked-20261012/wk-family-candidates.json.gz,0,json,[61].compiler_cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+p-wrmsr-unchecked-20261012.tar.gz:artifact-counts,0,json,regular_files,92
+p-wrmsr-unchecked-20261012.tar.gz:artifact-counts,0,json,member_bytes,3874321
+p-wrmsr-unchecked-20261012.tar.gz:artifact-counts,0,json,extensions..log,29
+p-wrmsr-unchecked-20261012.tar.gz:artifact-counts,0,json,extensions..bc,7
+p-wrmsr-unchecked-20261012.tar.gz:artifact-counts,0,json,extensions..o,4
+p-wrmsr-unchecked-20261012.tar.gz:artifact-counts,0,json,extensions..gz,18
+p-wrmsr-unchecked-20261012.tar.gz:artifact-counts,0,json,extensions..c,3
+p-wrmsr-unchecked-20261012.tar.gz:artifact-counts,0,json,extensions..json,6
+p-wrmsr-unchecked-20261012.tar.gz:artifact-counts,0,json,extensions..ll,20
+p-wrmsr-unchecked-20261012.tar.gz:artifact-counts,0,json,extensions..config,1
+p-wrmsr-unchecked-20261012.tar.gz:artifact-counts,0,json,extensions..h,1
+p-wrmsr-unchecked-20261012.tar.gz:artifact-counts,0,json,extensions..cpp,1
+p-wrmsr-unchecked-20261012.tar.gz:artifact-counts,0,json,extensions..py,1
+p-wrmsr-unchecked-20261012.tar.gz:artifact-counts,0,json,extensions..tsv,1
+p-wrmsr-unchecked-20261012.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,4
