@@ -1,0 +1,10 @@
+kind,source_symbol,native_boundary,action,source_evidence,prototype_source,contract,metric,value
+source alias,__memcpy,memcpy,map source alias to one public native import,kernel/arch/x86/lib/memcpy_64.S:43,kernel/arch/x86/include/asm/string_64.h:18,destination/source byte spans; return destination identity; FSRM dispatcher,,
+source alias,__memmove,memmove,map source alias to one public native import,kernel/arch/x86/lib/memmove_64.S:216,kernel/arch/x86/include/asm/string_64.h:72,destination/source byte spans; overlapping regions; return destination identity,,
+source alias,__memset,memset,map source alias to one public native import,kernel/arch/x86/lib/memset_64.S:44,kernel/arch/x86/include/asm/string_64.h:22,destination byte span; signed int value; return destination identity; FSRS dispatcher,,
+local fallback,memcpy_orig,memcpy,retain local fallback inside native dispatcher; no direct C import,kernel/arch/x86/lib/memcpy_64.S:34;47,kernel/arch/x86/include/asm/string_64.h:18,original ALTERNATIVE chooses local implementation; no independent source C declaration,,
+local fallback,memset_orig,memset,retain local fallback inside native dispatcher; no direct C import,kernel/arch/x86/lib/memset_64.S:33;48,kernel/arch/x86/include/asm/string_64.h:22,original ALTERNATIVE chooses local implementation; no independent source C declaration,,
+count,,,,,,,previous declared functions,174
+count,,,,,,,current declared functions,169
+count,,,,,,,registered functions unchanged,6
+count,,,,,,,new original admissions claimed,0

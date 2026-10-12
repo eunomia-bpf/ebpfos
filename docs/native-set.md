@@ -156,7 +156,6 @@ as a satisfied dependency.
 | `blake2s_compress` | BLAKE2 SIMD compression: original C SIMD envelope; source boundary/registration pending | P (SC prototype/dispatch) |
 | `copy_to_nontemporal` | Non-temporal copy: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
 | `csum_partial_copy_generic` | Checksum copy: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
-| `__memcpy` | Memory copy/move/set: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
 | `copy_page` | Page copy/clear: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
 | `sha256_finup_2x_arch` | SHA256 SIMD compression: original C SIMD envelope; source boundary/registration pending | P (SC prototype/dispatch) |
 | `sha256_blocks_ni` | SHA256 SIMD compression: original C SIMD envelope; source boundary/registration pending | P (SC prototype/dispatch) |
@@ -164,14 +163,10 @@ as a satisfied dependency.
 | `sha256_blocks_avx2` | SHA256 SIMD compression: original C SIMD envelope; source boundary/registration pending | P (SC prototype/dispatch) |
 | `sha256_blocks_ssse3` | SHA256 SIMD compression: original C SIMD envelope; source boundary/registration pending | P (SC prototype/dispatch) |
 | `write_ibpb` | Branch prediction barriers: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
-| `__memmove` | Memory copy/move/set: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
-| `__memset` | Memory copy/move/set: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
 | `clear_bhb_loop` | Branch prediction barriers: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
 | `memcpy` | Memory copy/move/set: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
-| `memcpy_orig` | Memory copy/move/set: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
 | `memmove` | Memory copy/move/set: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
 | `memset` | Memory copy/move/set: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
-| `memset_orig` | Memory copy/move/set: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
 | `nop_func` | Native no-op leaf: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
 | `save_fpregs_to_fpstate` | XSAVES64 exception recovery; 843 historical BusyBox roots blocked; configured extent and fpregs ownership required | P (SC prototype/dispatch) |
 | `restore_fpregs_from_fpstate` | XRSTORS64 exception recovery; 841 historical BusyBox roots blocked; configured extent, XFD and CPU ownership required | P (SC prototype/dispatch) |
@@ -257,3 +252,12 @@ register the executable list in `kernel/include/linux/ebpfos_native_set.def`.
 Four original callers load in scoped KVM checks; the zone and ringbuffer
 boundaries retain their trusted-pointer obligations. WK's full-run admission
 and closure-complete counts remain pending.
+
+The [memory boundary correction/CSV](../experiments/p-asm-files/native-memory-selection-20261012.md)
+consolidates five entries under the original public `memcpy`, `memmove` and
+`memset` boundaries, giving **169 functions currently declared**. Their
+`__memcpy`, `__memmove` and `__memset` source aliases map to those same native
+entries; they are not additional bodies. Local `memcpy_orig`/`memset_orig`
+stay inside the original CPU-alternative dispatchers and are not imported
+as independent C APIs. Historical selection counts above remain snapshots;
+the executable list still registers six functions, with WK measurement pending.

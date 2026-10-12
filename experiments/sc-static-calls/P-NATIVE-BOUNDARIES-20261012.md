@@ -1,5 +1,13 @@
 # P to SC/WK: native assembly boundaries
 
+[Live memory selection/CSV](../p-asm-files/native-memory-selection-20261012.md)
+removes five duplicate/fallback entries from the declared table (174 → 169).
+Use `NATIVE_ALIAS(__memcpy, memcpy)`, `NATIVE_ALIAS(__memmove, memmove)` and
+`NATIVE_ALIAS(__memset, memset)` with the three public native entries after
+their prototypes and return contracts are resolved. Do not map local
+`memcpy_orig`/`memset_orig` labels as source C imports; they remain inside the
+original alternative dispatcher. The registered first-six list is unchanged.
+
 [All 172 selected names: ELF/BTF and source declarations](../p-asm-files/native-symbols-20261012.md)
 separate 19 existing bodies needing prototypes from 91 source-emission gaps
 in both retained images. The CSV cites every body-only source interface.

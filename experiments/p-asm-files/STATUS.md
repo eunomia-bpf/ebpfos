@@ -4,6 +4,12 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Memory selection correction/CSV](native-memory-selection-20261012.md) applies
+the source-proved aliases and local fallback finding to the live list:
+174 → 169 declared functions; the three public dispatchers retain their
+original bodies and CPU alternatives. SC has landed the first six imports;
+memory prototypes/return contracts and WK measurement remain pending.
+
 [Selected-symbol readback/CSV](native-symbols-20261012.md) checks all 172
 declared names: each retained image has 62 bodies/prototypes, 19 prototype
 gaps and 91 source-emission gaps. Memory aliases and local fallback boundaries

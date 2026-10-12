@@ -219,6 +219,15 @@ local `memcpy_orig/memset_orig` instead belong behind the public CPU-alternative
 dispatchers. Keep the original prototype and destination-return identity;
 equal addresses alone do not prove either. No registration or KVM result.
 
+The [live memory selection correction/CSV](../../experiments/p-asm-files/native-memory-selection-20261012.md)
+applies that finding to the declared set, reducing 174 entries to 169 while
+retaining the three public dispatchers. The old selection counted source
+aliases and local fallbacks separately despite the corrected inventory;
+their source declarations and `SYM_FUNC_ALIAS_MEMFUNC`/`SYM_FUNC_START_LOCAL`
+sites, rather than equal addresses alone, justify the change. The first six
+registered imports are unchanged; matching prototypes and return identity
+still need SC/WK validation.
+
 The [BusyBox accounting publication/CSVs](../../experiments/rt-component-runtime/vm-analysis.md)
 exposes the same source/physical distinction at compiled imports. The original
 `vm_stat_account` body uses a checked byte-extent argument while its separate
