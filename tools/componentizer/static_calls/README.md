@@ -60,6 +60,12 @@ argument evaluation remain unchanged. Non-void NULL/RET0 bindings remain open
 until their source return rules are represented. In particular, an int-returning
 tracepoint iterator and a void-returning probe are not silently conflated.
 
+Compiler-recorded protected CALLs retain their real callee and actual inputs.
+Their target operand is a direct-call encoding, not formal zero or a data
+escape; genuine address uses keep inputs open. Updates and registrations use
+the same normalized arguments. Callee body writes stay in the ledger, while
+missing bodies or malformed records keep the CALL opaque.
+
 Private key-pointer slots retain their initializer and every ordinary store.
 Module assembly or a writing inline assembly call keeps their destinations
 open: a symbolic writer need not appear in the slot's LLVM use graph. The

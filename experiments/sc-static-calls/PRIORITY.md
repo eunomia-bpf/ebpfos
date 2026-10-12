@@ -53,6 +53,7 @@ their new target-set refusals still require repair.
 | --- | --- | --- |
 | Refresh saved call/writer ranking with M2's existing tool | 0; reporter only | Four forward checks and nine independent reverse-writer checks pass; no new guest |
 | Descriptor NULL-edge candidate, withdrawn | None measured; actual stores unchanged | Eleven-body paired host analysis agrees; no KVM |
+| Retain protected CALL inputs and callee effects | WK pending; no admission claimed | Three actual bodies: six inputs recovered, two duplicate writers removed, six callee stores unchanged; [analysis/CSV](PROTECTED-CALL-EFFECTS-20261012.md) |
 
 The 2,205 call groups (3,529 unresolved sites / 374 incomplete static bindings)
 are byte-identical to the prior call-ranking extract. No SC-owned admission

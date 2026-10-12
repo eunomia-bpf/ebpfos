@@ -1,0 +1,56 @@
+kind,function,site,before,after,scope
+call_writer,_copy_from_user,25,True,False,protected CALL; body effects retained
+actual_input,_copy_from_user,0,unindexed,_copy_from_user:argument:2,callee rep_movs_alternative; expected _copy_from_user:argument:2
+actual_input,_copy_from_user,1,unindexed,_copy_from_user:argument:0,callee rep_movs_alternative; expected _copy_from_user:argument:0
+actual_input,_copy_from_user,2,unindexed,_copy_from_user:instruction:14,callee rep_movs_alternative; expected _copy_from_user:instruction:14
+call_writer,_copy_to_user,28,True,False,protected CALL; body effects retained
+actual_input,_copy_to_user,0,unindexed,_copy_to_user:argument:2,callee rep_movs_alternative; expected _copy_to_user:argument:2
+actual_input,_copy_to_user,1,unindexed,_copy_to_user:argument:0,callee rep_movs_alternative; expected _copy_to_user:argument:0
+actual_input,_copy_to_user,2,unindexed,_copy_to_user:argument:1,callee rep_movs_alternative; expected _copy_to_user:argument:1
+body_store_data,rep_movs_alternative,23,False,False,LLVM-verified source body; unresolved span retained
+body_store_data,rep_movs_alternative,30,False,False,LLVM-verified source body; unresolved span retained
+body_store_data,rep_movs_alternative,48,False,False,LLVM-verified source body; unresolved span retained
+body_store_data,rep_movs_alternative,55,False,False,LLVM-verified source body; unresolved span retained
+body_store_data,rep_movs_alternative,71,False,False,LLVM-verified source body; unresolved span retained
+body_store_data,rep_movs_alternative,77,False,False,LLVM-verified source body; unresolved span retained
+source_scope,assembly_writes,,True,True,three named bodies; other bodies unread
+source_scope,unindexed_assembly_callers,,True,True,three named bodies; other bodies unread
+source_scope,verified_bodies,,3,3,three named bodies; other bodies unread
+identity,repository,,2b6f2efaed263594c831d2d898f1f60f07b7990e,2b6f2efaed263594c831d2d898f1f60f07b7990e,frozen relative headers; candidate owns four files
+identity,input_content_sha256,,3fba83f51a52d2a6c26c6f0a955f962ba538f7c0574a572a31d146b47e41a4c9,3fba83f51a52d2a6c26c6f0a955f962ba538f7c0574a572a31d146b47e41a4c9,leased WK prepared cache blob read into stdin; no IR copy
+admission,newly_admitted,,unmeasured,WK pending,no KVM or whole-image compilation run
+command_exit,after-controls-build-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,after-controls-checked-verdict.json,,1,1,failed registration assertion; reporting disabled in control
+command_exit,after-controls-corrected-build-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,after-controls-corrected-verdict.json,,2,2,"wrong input filename native.bc; parse failure, not compiler rejection"
+command_exit,after-controls-final-build-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,after-controls-final-verdict.json,,1,1,failed registration assertion; reporting disabled in control
+command_exit,after-controls-v2-build-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,after-controls-v2-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,after-controls-v3-build-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,after-controls-v3-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,after-controls-v4-build-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,after-controls-v4-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,after-query-build-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,after-query-v1-build-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,after-query-v3-build-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,after-v1-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,after-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,before-controls-v2-build-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,before-controls-v2-verdict.json,,1,1,expected baseline control rejection
+command_exit,before-query-build-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,before-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,controls-debug-verdict.json,,1,1,line 152: registration assertion; reporting disabled in control
+command_exit,controls-v1-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,controls-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,corrected-debug-build-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,corrected-debug-verdict.json,,1,1,registration rows zero with recordFlows=false; diagnostic confirms control setup bug
+command_exit,final-test-source-build-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,plugin-build-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,plugin-final-build-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,reporting-build-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,reporting-verdict.json,,0,0,final scoped controls pass with reporting enabled; protected update/registration/escape/body effects
+command_exit,test-source-build-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,test-source-corrected-build-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,test-source-final-build-verdict.json,,0,0,host diagnostic; no KVM execution
+command_exit,test-source-reporting-build-verdict.json,,0,0,final complete test source syntax; host diagnostic

@@ -160,8 +160,9 @@ struct Analysis {
     }
     for(auto &f:m) { unsigned index=0;
       for(auto &i:instructions(f)) {positions[&i]=++index;
-        if(auto *c=dyn_cast<CallBase>(&i))if(auto *f=function(c->getCalledOperand())) {
-          callers[f].push_back(c);indexSourceInputs(c,f);
+        if(auto *c=dyn_cast<CallBase>(&i)) {
+          auto *target=sourceCallee(c);
+          if(target){callers[target].push_back(c);indexSourceInputs(c,target);}
         }
       }
     }
@@ -1387,8 +1388,20 @@ struct Analysis {
     int64_t sourceOffset=0;
   };
   using LoadEffect=std::function<bool(LoadInst *,Flow &,const CallContext *)>;
+  Function *sourceCallee(CallBase *call) {
+    auto *target=function(call->getCalledOperand());
+    return target ? target : ebpfos::protectedCallTarget(*call);
+  }
+  unsigned sourceCallSize(CallBase *call) {
+    return call->arg_size()-(ebpfos::protectedCallTarget(*call) ? 1 : 0);
+  }
+  Value *sourceCallInput(CallBase *call,unsigned index) {
+    return call->getArgOperand(index+(ebpfos::protectedCallTarget(*call) ? 1 : 0));
+  }
   void indexSourceInputs(CallBase *call,Function *callee) {
     SmallVector<Value *> actuals(call->args());std::set<Function *> seen;
+    // Operand zero encodes this compiled CALL's target, not formal zero.
+    if(ebpfos::protectedCallTarget(*call)==callee)actuals.erase(actuals.begin());
     while(seen.insert(callee).second) {
       effectCallers[callee].push_back(call);sourceInputs[{call,callee}]=actuals;
       auto *inputs=sourceInputsKind==~0U ? nullptr : callee->getMetadata(sourceInputsKind);if(!inputs)break;
@@ -1473,9 +1486,22 @@ struct Analysis {
       }
     return nullptr;
   }
+  bool directCallerUses(Function *f) {
+    if(!f->hasAddressTaken(nullptr,false,false,false,false,false))return true;
+    // A compiled protected CALL carries its callee as operand zero. That
+    // encoding is a direct call, not exposure of the function as data.
+    for(auto &use:f->uses()) {
+      auto *call=dyn_cast<CallBase>(use.getUser());
+      if(!call)return false;
+      if(call->isCallee(&use))continue;
+      if(ebpfos::protectedCallTarget(*call)==f && &use==&call->getArgOperandUse(0))continue;
+      return false;
+    }
+    return true;
+  }
   bool closedInputs(Function *f) {
     return !registeredObjects.unindexedAssemblyCallers &&
-      f->hasLocalLinkage() && !f->hasAddressTaken(nullptr,false,false,false,false,false) && !effectCallers[f].empty();
+      f->hasLocalLinkage() && directCallerUses(f) && !effectCallers[f].empty();
   }
   struct ObjectAddresses {
     std::set<std::pair<GlobalVariable *,int64_t>> objects;
@@ -1976,13 +2002,13 @@ struct Analysis {
   }
   std::vector<UpdateValue> updateValues(CallBase *call,const KeySet &destination,
                                        const CallContext *context,const LoadEffect *loads) {
-    auto value=effectFlow(call->getArgOperand(2),context,loads);
+    auto value=effectFlow(sourceCallInput(call,2),context,loads);
     auto ordinary=[&] {
       std::vector<UpdateValue> out;
       for(auto *key:destination.keys)out.push_back({key,value});
       return out;
     };
-    auto *keyLoad=dyn_cast<LoadInst>(call->getArgOperand(0)->stripPointerCastsAndAliases());
+    auto *keyLoad=dyn_cast<LoadInst>(sourceCallInput(call,0)->stripPointerCastsAndAliases());
     if(!keyLoad || !keyLoad->getType()->isPointerTy() || keyLoad->isAtomic() ||
        keyLoad->isVolatile() || constantAddress(keyLoad->getPointerOperand(),context).first)
       return ordinary();
@@ -1999,7 +2025,7 @@ struct Analysis {
     for(auto [object,at]:objects) {
       projectRead(root,object,at-offset,context,[&](const CallContext *frame) {
         std::set<Value *> active;KeySet keys;keyFlow(keyLoad,keys,active,0,frame);
-        auto stored=effectFlow(call->getArgOperand(2),frame,loads);
+        auto stored=effectFlow(sourceCallInput(call,2),frame,loads);
         for(auto *key:keys.keys){out.push_back({key,stored});covered.insert(key);}
       });
     }
@@ -2030,12 +2056,12 @@ struct Analysis {
   std::vector<RegistrationValue> registrationValues(CallBase *call,const CallContext *context,
                                                    const LoadEffect *loads) {
     auto ordinary=[&] {
-      auto *literalDestination=literal(call->getArgOperand(0),context);
+      auto *literalDestination=literal(sourceCallInput(call,0),context);
       auto *tp=literalDestination ? dyn_cast<GlobalVariable>(literalDestination->stripPointerCastsAndAliases()) : nullptr;
-      return std::vector<RegistrationValue>{{tp,effectFlow(call->getArgOperand(1),context,loads),bool(tp),
-        effectFlow(call->getArgOperand(0),context)}};
+      return std::vector<RegistrationValue>{{tp,effectFlow(sourceCallInput(call,1),context,loads),bool(tp),
+        effectFlow(sourceCallInput(call,0),context)}};
     };
-    auto *load=dyn_cast<LoadInst>(call->getArgOperand(0)->stripPointerCastsAndAliases());
+    auto *load=dyn_cast<LoadInst>(sourceCallInput(call,0)->stripPointerCastsAndAliases());
     if(!load || !load->getType()->isPointerTy() || load->isAtomic() || load->isVolatile() ||
        constantAddress(load->getPointerOperand(),context).first)return ordinary();
     int64_t offset=0;
@@ -2052,9 +2078,9 @@ struct Analysis {
     for(auto &address:objects) {
       auto *object=address.first;int64_t at=address.second;
       projectRead(root,object,at-offset,context,[&](const CallContext *frame) {
-        auto destinations=objectAddresses(call->getArgOperand(0),frame);
-        auto value=effectFlow(call->getArgOperand(0),frame);
-        auto probe=effectFlow(call->getArgOperand(1),frame,loads);
+        auto destinations=objectAddresses(sourceCallInput(call,0),frame);
+        auto value=effectFlow(sourceCallInput(call,0),frame);
+        auto probe=effectFlow(sourceCallInput(call,1),frame,loads);
         uncertain |= !destinations.unknown.empty() || destinations.objects.empty();
         for(auto [tp,tpOffset]:destinations.objects) {
           bool known=!tpOffset && knownTracepoint(tp);
@@ -2065,7 +2091,7 @@ struct Analysis {
     }
     // Explicit destination stores can select an instance outside initialized
     // partitions. They retain the complete ordinary callback value domain.
-    auto probe=effectFlow(call->getArgOperand(1),context,loads);
+    auto probe=effectFlow(sourceCallInput(call,1),context,loads);
     for(auto stored:producerStores(field)) {
       std::set<Function *> path;unsigned count=0;
       contexts(stored.instruction->getFunction(),path,count,[&](const CallContext *frame) {
@@ -2084,7 +2110,7 @@ struct Analysis {
       // residual object is unknown, not another Cartesian product of them.
       Flow residual;residual.unknown=probe.unknown;
       residual.unknown.insert("unresolved_registration_object");
-      out.push_back({nullptr,std::move(residual),false,effectFlow(call->getArgOperand(0),context)});
+      out.push_back({nullptr,std::move(residual),false,effectFlow(sourceCallInput(call,0),context)});
     }
     return out;
   }
@@ -2111,15 +2137,15 @@ struct Analysis {
       if(binding){binding->tracepoint=&g;binding->iterator=iter;}
     }
     for(auto &f:m)for(auto &i:instructions(f)) {
-      if(auto *c=dyn_cast<CallBase>(&i))if(auto *target=function(c->getCalledOperand())) {
-        if(trampolines.count(target))trampolines[target]->calls.push_back(c);
-        if(target->getName()=="__static_call_update" && c->arg_size()==3) {
+      if(auto *c=dyn_cast<CallBase>(&i))if(auto *target=sourceCallee(c)) {
+        if(!c->isInlineAsm() && trampolines.count(target))trampolines[target]->calls.push_back(c);
+        if(target->getName()=="__static_call_update" && sourceCallSize(c)==3) {
           updateSites.push_back(c);std::set<Function *> path;unsigned count=0;
           contexts(&f,path,count,[&](const CallContext *context) {
-            std::set<Value *> active;KeySet destination;keyFlow(c->getArgOperand(0),destination,active,0,context);
-            auto value=effectFlow(c->getArgOperand(2),context,loads);
+            std::set<Value *> active;KeySet destination;keyFlow(sourceCallInput(c,0),destination,active,0,context);
+            auto value=effectFlow(sourceCallInput(c,2),context,loads);
             if(destination.keys.empty() || !destination.unknown.empty()) {
-              auto r=site(c);r["key"]=flowJSON(c->getArgOperand(0));r["value"]=flowJSON(c->getArgOperand(2),value);
+              auto r=site(c);r["key"]=flowJSON(sourceCallInput(c,0));r["value"]=flowJSON(sourceCallInput(c,2),value);
               std::set<std::string> names;for(auto *key:destination.keys)names.insert(key->getName().str());
               r["destination"]=json::Object{{"known_keys",strings(names)},{"closed",false},{"unknown",strings(destination.unknown)}};
               unassociated.push_back(std::move(r));
@@ -2133,7 +2159,7 @@ struct Analysis {
         }
         if((target->getName()=="tracepoint_probe_register" || target->getName()=="tracepoint_probe_register_prio" ||
             target->getName()=="tracepoint_probe_register_prio_may_exist" ||
-            target->getName()=="tracepoint_probe_unregister") && c->arg_size()>=2) {
+            target->getName()=="tracepoint_probe_unregister") && sourceCallSize(c)>=2) {
           std::set<Function *> path;unsigned count=0;
           contexts(&f,path,count,[&](const CallContext *context) {
             for(auto &registration:registrationValues(c,context,loads)) {
@@ -2142,12 +2168,12 @@ struct Analysis {
             unsigned effectIndex=registrationEffects.size();
             if(recordFlows) {
             auto effect=site(c);effect["interface"]=target->getName();
-            effect["tracepoint_value"]=flowJSON(c->getArgOperand(0),registration.destination);
+            effect["tracepoint_value"]=flowJSON(sourceCallInput(c,0),registration.destination);
             if(registration.sourceObject) {
               effect["source_object"]=registration.sourceObject->getName();
               effect["source_byte_offset"]=registration.sourceOffset;
             }
-            effect["probe"]=flowJSON(c->getArgOperand(1),probe);
+            effect["probe"]=flowJSON(sourceCallInput(c,1),probe);
             effect["tracepoint"]=tp ? json::Value(tp->getName()) : json::Value(nullptr);
             effect["destination_closed"]=registration.destinationClosed;effect["effect_ledger_closed"]=false;
             effect["registers"]=target->getName()!="tracepoint_probe_unregister";
@@ -2174,7 +2200,7 @@ struct Analysis {
       if(b.proto)b.protoSource="trampoline_definition";
       if(!b.proto && b.initial)if(auto *f=function(b.initial))if(b.tramp && f->getFunctionType()==b.tramp->getFunctionType()) {b.proto=prototype(f);b.protoSource=f->getName().str();}
       // NULL definitions may derive typeof(func) from a typed ops-table field.
-      for(auto *c:b.updates)if(!b.proto) {auto r=effectFlow(c->getArgOperand(2),nullptr,loads);
+      for(auto *c:b.updates)if(!b.proto) {auto r=effectFlow(sourceCallInput(c,2),nullptr,loads);
         for(auto id:r.storageTypes) {
           auto *t=btf.type(btf.strip(id));if(t && btf_is_ptr(t)){auto type=btf.strip(t->type);auto *p=btf.type(type);
             if(p && btf_is_func_proto(p)){b.proto=type;b.protoSource="update_operand_field";break;}}}
@@ -2211,15 +2237,15 @@ struct Analysis {
           {"directory",variable->getDirectory()},{"line",variable->getLine()}});
       }
       for(auto *c:b.calls)calls.push_back(site(c));
-      for(auto *c:b.updates){auto s=site(c);s["value"]=flowJSON(c->getArgOperand(2));s["key"]=flowJSON(c->getArgOperand(0));updates.push_back(std::move(s));}
-      for(auto &[c,r]:b.updateEffects){auto s=site(c);s["value"]=flowJSON(c->getArgOperand(2),r);effects.push_back(std::move(s));}
+      for(auto *c:b.updates){auto s=site(c);s["value"]=flowJSON(sourceCallInput(c,2));s["key"]=flowJSON(sourceCallInput(c,0));updates.push_back(std::move(s));}
+      for(auto &[c,r]:b.updateEffects){auto s=site(c);s["value"]=flowJSON(sourceCallInput(c,2),r);effects.push_back(std::move(s));}
       for(auto *s:b.stores){auto r=site(s);r["value"]=flowJSON(s->getValueOperand());stores.push_back(std::move(r));}
       for(auto &[c,index]:b.registrations) {
         auto s=site(c);auto *probe=registrationEffects[index].getAsObject()->getObject("probe");
         json::Object summary;
         for(auto field:{"operand","constant","known_functions","allows_null","unknown"})summary[field]=*probe->get(field);
-        s["interface"]=function(c->getCalledOperand())->getName();s["probe"]=std::move(summary);
-        s["registration_effect"]=index;s["tracepoint_operand"]=operand(c->getArgOperand(0));regs.push_back(std::move(s));
+        s["interface"]=sourceCallee(c)->getName();s["probe"]=std::move(summary);
+        s["registration_effect"]=index;s["tracepoint_operand"]=operand(sourceCallInput(c,0));regs.push_back(std::move(s));
       }
       for(auto *f:b.targets) {
         std::set<std::pair<unsigned,unsigned>> seen;unsigned targetProto=prototype(f);

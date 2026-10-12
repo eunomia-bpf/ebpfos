@@ -24,6 +24,13 @@ Counts are compact but cannot locate a writer. Reanalyzing older IR costs work a
 
 Compare discovery rows with the published report, including unassociated stores, unknown reasons and possible NULL. Check that reporting preserves emitted IR. Before proposing a target-set repair, locate the actual writers behind the aggregate count and keep later unresolved barriers visible.
 
+The [protected-CALL control/CSV](../../experiments/sc-static-calls/PROTECTED-CALL-EFFECTS-20261012.md)
+initially requested registration rows with `recordFlows=false`, so the rows
+were absent by construction. The corrected control enables reporting and
+reads `probe_registration_sites`; its failed check and correction remain in
+`results/sc-protected-call-effects-20261012T052111Z.tar.gz`. Reporting mode is
+separate from effect discovery and must be enabled when checking published rows.
+
 ## Related lessons
 
 [Cached binding reports](cached-source-binding-reports.md), [static-call bindings](static-call-bindings.md), [cause-first clustering](failure-cause-clustering.md), [source census authority](source-census-authority.md).

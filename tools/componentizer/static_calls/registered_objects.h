@@ -84,10 +84,11 @@ struct RegisteredObjectTables {
     std::map<std::pair<std::string,unsigned>,std::optional<AssemblyMemoryEffects>> memoryEffects;
     for(auto &owner:m)for(auto &block:owner)for(auto &instruction:block)
       if(auto *call=dyn_cast<CallBase>(&instruction);call && call->isInlineAsm()) {
-        // A compiler-recorded single-instruction KOperation is a BPF call,
-        // not an unindexed native caller of an IR helper. Its descriptor's
-        // memory and pointer obligations are still checked by source effects.
-        bool recordedOperation=ebpfos::koperationFunction(instruction);
+        // Compiler-recorded KOperations and protected CALLs are BPF calls,
+        // not unindexed native entries. Their memory and pointer obligations
+        // remain in source effects and the actual compiled callee.
+        bool recordedOperation=ebpfos::koperationFunction(instruction) ||
+          ebpfos::protectedCallTarget(*call);
         // An empty compiler barrier emits no source instruction. Ordinary
         // stores of its outputs still have their own LLVM destination uses.
         auto *assembly=cast<InlineAsm>(call->getCalledOperand());

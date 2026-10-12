@@ -3598,21 +3598,123 @@ int main(int argc,char **argv) {
   auto *wrongContractCall=makeBodyCall("call assembly_wrong_contract");
   auto *fastBody=defineBody("assembly_fast_body");fastBody->setCallingConv(CallingConv::Fast);
   auto *fastCall=makeBodyCall("call assembly_fast_body");
-  Analysis bodySource(bodyModule,argv[2],false);
+  auto *protectedValue=defineBody("assembly_callback_protected_input");
+  auto *protectedType=FunctionType::get(builder.getVoidTy(),{builder.getPtrTy()},false);
+  auto *protectedBody=Function::Create(protectedType,GlobalValue::InternalLinkage,
+    "assembly_protected_writer",bodyModule);
+  IRBuilder<> protectedWriter(BasicBlock::Create(context,"entry",protectedBody));
+  auto *protectedStore=protectedWriter.CreateStore(protectedBody->getArg(0),bodySlot);
+  protectedWriter.CreateRetVoid();
+  auto *protectedDeclaration=Function::Create(protectedType,GlobalValue::ExternalLinkage,
+    "assembly_protected_missing",bodyModule);
+  auto makeProtectedCall=[&](Function *target,StringRef name,Function *metadataTarget=nullptr,
+                            ArrayRef<Value *> supplied={}) {
+    auto *owner=Function::Create(noArguments,GlobalValue::InternalLinkage,name,bodyModule);
+    auto *entry=BasicBlock::Create(context,"entry",owner),
+         *normal=BasicBlock::Create(context,"normal",owner),
+         *fault=BasicBlock::Create(context,"fault",owner);
+    SmallVector<Value *> operands{target},inputs(supplied);
+    if(inputs.empty())inputs.push_back(protectedValue);
+    SmallVector<Type *> types{target->getType()};std::string constraints="i";
+    for(auto *input:inputs) {
+      constraints+=",{r"+std::to_string(operands.size())+"}";
+      types.push_back(input->getType());operands.push_back(input);
+    }
+    auto *type=FunctionType::get(builder.getVoidTy(),types,false);
+    auto *assembly=InlineAsm::get(type,
+      ".8byte 229 | (2 << 16)\ncall $0\n.8byte 5 | (1 << 16)\n"
+      ".8byte 5 | ((((${"+std::to_string(operands.size())+":l} - . - 8) / 8) & 65535) << 16)",
+      constraints+",!i,~{r0},~{r1},~{r2},~{r3},~{r4},~{r5},~{memory}",true);
+    auto *call=IRBuilder<>(entry).CreateCallBr(type,assembly,normal,{fault},operands);
+    call->setMetadata("ebpfos.asm.protected-call",MDNode::get(context,{
+      ValueAsMetadata::get(metadataTarget ? metadataTarget : target),
+      ConstantAsMetadata::get(builder.getInt32(1))}));
+    IRBuilder<>(normal).CreateRetVoid();IRBuilder<>(fault).CreateRetVoid();return call;
+  };
+  auto *protectedCall=makeProtectedCall(protectedBody,"assembly_protected_caller");
+  auto *protectedMissing=makeProtectedCall(protectedDeclaration,"assembly_protected_missing_caller");
+  auto *protectedMalformed=makeProtectedCall(protectedBody,"assembly_protected_bad_caller",protectedDeclaration);
+  auto *protectedKeyType=StructType::get(context,{builder.getPtrTy(),builder.getInt64Ty()});
+  auto *protectedKey=new GlobalVariable(bodyModule,protectedKeyType,false,GlobalValue::ExternalLinkage,
+    ConstantStruct::get(protectedKeyType,{initialBody,builder.getInt64(1)}),"__SCK__sample");
+  auto *protectedTrampoline=Function::Create(noArguments,GlobalValue::ExternalLinkage,"__SCT__sample",bodyModule);
+  auto *protectedUpdate=Function::Create(FunctionType::get(builder.getVoidTy(),
+    {builder.getPtrTy(),builder.getPtrTy(),builder.getPtrTy()},false),
+    GlobalValue::ExternalLinkage,"__static_call_update",bodyModule);
+  IRBuilder<> protectedUpdateBody(BasicBlock::Create(context,"entry",protectedUpdate));
+  protectedUpdateBody.CreateStore(protectedUpdate->getArg(2),protectedUpdate->getArg(0));
+  protectedUpdateBody.CreateRetVoid();
+  auto *protectedUpdateCall=makeProtectedCall(protectedUpdate,"assembly_protected_update",nullptr,
+    {protectedKey,protectedTrampoline,protectedValue});
+  auto *protectedRegister=Function::Create(FunctionType::get(builder.getVoidTy(),
+    {builder.getPtrTy(),builder.getPtrTy()},false),GlobalValue::ExternalLinkage,
+    "tracepoint_probe_register",bodyModule);
+  IRBuilder<> protectedRegisterBody(BasicBlock::Create(context,"entry",protectedRegister));
+  protectedRegisterBody.CreateStore(protectedRegister->getArg(1),bodySlot);
+  protectedRegisterBody.CreateRetVoid();
+  auto *protectedRegistration=makeProtectedCall(protectedRegister,"assembly_protected_registration",nullptr,
+    {ConstantPointerNull::get(builder.getPtrTy()),protectedValue});
+  auto isolatedProtected=[&](Function *owner) {
+    ValueToValueMapTy mapping;
+    return CloneModule(bodyModule,mapping,[&](const GlobalValue *value) {
+      return value==owner || value==protectedBody || value==protectedValue || value==bodySlot;
+    });
+  };
+  auto protectedOnly=isolatedProtected(protectedCall->getFunction());
+  auto malformedOnly=isolatedProtected(protectedMalformed->getFunction());
+  ebpfos::RegisteredObjectTables protectedEntries(*protectedOnly,nullptr),
+    malformedEntries(*malformedOnly,nullptr);
+  if(protectedEntries.unindexedAssemblyCallers || !protectedEntries.assemblyWrites ||
+     !malformedEntries.unindexedAssemblyCallers ||
+     verifyModule(*protectedOnly,&errs()) || verifyModule(*malformedOnly,&errs()))return 1;
+  Analysis protectedInputs(*protectedOnly,argv[2],false);
+  auto *isolatedBody=protectedOnly->getFunction(protectedBody->getName());
+  auto *isolatedValue=protectedOnly->getFunction(protectedValue->getName());
+  if(!protectedInputs.closedInputs(isolatedBody))return 1;
+  auto isolatedFlow=protectedInputs.effectFlow(isolatedBody->getArg(0),nullptr);
+  if(isolatedFlow.targets!=std::set<Function *>{isolatedValue} || !isolatedFlow.unknown.empty())return 1;
+  auto *escapedProtected=new GlobalVariable(*protectedOnly,isolatedBody->getType(),true,
+    GlobalValue::ExternalLinkage,isolatedBody,"protected_body_escape");
+  if(protectedInputs.closedInputs(isolatedBody))return 1;
+  escapedProtected->eraseFromParent();
+  Analysis bodySource(bodyModule,argv[2]);
   int bodyPrototype=btf__add_func_proto(bodySource.btf.data,0);
   if(bodyPrototype<0)return 2;
-  for(auto *target:{initialBody,writtenBody,calledBody,externalBody,argumentBody,fastBody})
+  for(auto *target:{initialBody,writtenBody,calledBody,externalBody,argumentBody,fastBody,protectedValue})
     bodySource.prototypes[target]=bodyPrototype;
   int argumentInteger=btf__add_int(bodySource.btf.data,"assembly_argument_integer",8,BTF_INT_SIGNED);
   int argumentPrototype=btf__add_func_proto(bodySource.btf.data,0);
   if(argumentPrototype<0 || argumentInteger<0 ||
      btf__add_func_param(bodySource.btf.data,"argument",argumentInteger)<0)return 2;
   bodySource.prototypes[wrongContractBody]=argumentPrototype;
+  bodySource.prototypes[protectedTrampoline]=bodyPrototype;
   int bodyPointer=btf__add_ptr(bodySource.btf.data,bodyPrototype);
   int bodyRecord=btf__add_struct(bodySource.btf.data,"assembly_effect_operations",8);
   if(bodyPointer<0 || bodyRecord<0 || btf__add_field(bodySource.btf.data,"run",bodyPointer,0,0)<0)return 2;
   bodySource.sourceStorage[bodySlot]={unsigned(bodyRecord),0};
+  bodySource.discover();
+  if(bodySource.updateSites!=std::vector<CallBase *>{protectedUpdateCall} ||
+     bodySource.bindings.at(protectedKey).updates!=std::vector<CallBase *>{protectedUpdateCall} ||
+     !bodySource.bindings.at(protectedKey).targets.count(protectedValue) ||
+     bodySource.registrationEffects.size()!=1 ||
+     *bodySource.registrationEffects[0].getAsObject()->getString("interface")!="tracepoint_probe_register")return 1;
+  // Exercise the per-binding rendering with an already-associated effect.
+  bodySource.bindings.at(protectedKey).registrations.emplace_back(protectedRegistration,0);
+  auto protectedReport=bodySource.report();
+  auto *protectedRows=protectedReport.getArray("bindings");
+  auto *protectedRegistrations=protectedRows && protectedRows->size()==1 ?
+    protectedRows->front().getAsObject()->getArray("probe_registration_sites") : nullptr;
+  if(!protectedRows || protectedRows->size()!=1 ||
+     !protectedRegistrations || protectedRegistrations->size()!=1)return 1;
   IndirectAnalysis bodyEffects(bodySource);
+  auto protectedInput=bodySource.effectFlow(protectedBody->getArg(0),nullptr);
+  if(bodySource.actualArgument(protectedCall,protectedBody->getArg(0))!=protectedValue ||
+     bodySource.effectCallers[protectedBody]!=std::vector<CallBase *>{protectedCall} ||
+     protectedInput.targets!=std::set<Function *>{protectedValue} ||
+     !protectedInput.unknown.count("parameter_flow") ||
+     bodyEffects.callEffects(protectedCall).writes ||
+     !bodyEffects.callEffects(protectedMissing).writes ||
+     !bodyEffects.callEffects(protectedMalformed).writes)return 1;
   auto delegatedEffects=bodyEffects.callEffects(delegated);
   errs()<<"assembly_body_call reads="<<delegatedEffects.reads<<" writes="<<delegatedEffects.writes<<"\n";
   if(!delegatedEffects.reads || delegatedEffects.writes || !retainedOpaque->mayWriteToMemory() ||
@@ -3627,11 +3729,13 @@ int main(int argc,char **argv) {
   bodyCaller->removeFnAttr(Attribute::Naked);
   bodyEffects.discover();
   auto &bodyField=bodyEffects.fields.at({unsigned(bodyRecord),0});
-  if(bodyField.targets!=std::set<Function *>{initialBody,writtenBody} ||
+  if(bodyField.targets!=std::set<Function *>{initialBody,writtenBody,protectedValue} ||
      !bodyField.writers.count(calledBody) || !bodyEffects.opaqueWrites ||
+     !bodyField.writers.count(protectedBody) ||
      !bodyField.unknown.count("unattributed_memory_writes") ||
      bodyEffects.assemblyBodyCalls.at(delegated)!=calledBody ||
      bodyEffects.assemblyBodyCalls.at(missingBody) || verifyModule(bodyModule,&errs()))return 1;
+  outs()<<"Protected compiled CALLs retain actual input producers and body writers; missing/malformed calls remain opaque: pass\n";
   // A native field can hold code bits without declaring a function-pointer
   // prototype. A bounded unknown write has a storage identity nonetheless.
   // Retain that producer separately, and poison every real callback overlay.

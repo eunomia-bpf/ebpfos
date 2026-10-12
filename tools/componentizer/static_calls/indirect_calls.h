@@ -849,6 +849,11 @@ struct IndirectAnalysis {
       }
     }
     if(call->isInlineAsm()) {
+      // A protected CALL carries its real compiled callee and operands.
+      // Its body remains in the source ledger; do not invent another writer
+      // for the CALL/exception descriptor. Missing bodies stay opaque.
+      if(auto *callee=ebpfos::protectedCallTarget(*call);callee && !callee->isDeclaration())
+        return {true,false,{}};
       auto summary=resolvedAssembly(call);
       // The full-image scan already records every effect of a known body.
       // Do not add a second, unknown writer for the CALL instruction itself.

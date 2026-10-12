@@ -63,4 +63,16 @@ differential is claimed. Failures and final checks:
 
 ## Related lessons
 
+The [protected-CALL repair/CSV](../../experiments/sc-static-calls/PROTECTED-CALL-EFFECTS-20261012.md)
+finds the reverse error at the compiler's own call representation: both core
+copy calls appeared as opaque writers despite their real callee bodies, and
+their six actual inputs were absent. Operand zero is the compiled callee;
+formal inputs start at one. Normalization must also reach key updates and
+registrations, and that callee operand is not a data-address escape. Genuine
+escapes, missing bodies and malformed records retain uncertainty. All six
+actual callee store classifications remain unresolved and unchanged; removing
+the duplicate CALL writer grants no memory authority or admission. Frozen
+queries and failing/passing controls are retained in
+`results/sc-protected-call-effects-20261012T052111Z.tar.gz`.
+
 [Scalar port effects](scalar-port-callback-effects.md), [invalid fixture constraints](invalid-inline-assembly-fixture.md), [field write-site reporting](field-binding-write-site-publication.md), [function/type safety](function-type-safety-units.md).
