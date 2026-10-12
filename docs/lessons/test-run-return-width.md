@@ -37,3 +37,25 @@ Write down each output channel’s width before choosing sentinels, and test val
 ## Related lessons
 
 [test run not execution](test-run-not-execution.md), [arena probe address origin](arena-probe-address-origin.md), [workload oracle boundaries](workload-oracle-boundaries.md).
+
+## Low words agreed after a wrong signed widening, 2026-10-12
+
+The [signed-callee prototype](../../experiments/proto/continuation-signed-result/README.md)
+provides a concrete compiler control with equal low words and unequal full
+results. Real Linux `bpf_strncmp` sign-extends its real `strncmp` callee's i32
+return. Suspending the callee saves its low bits in a u64 record. Correct
+reconstruction restores i32 before the source's signed widening; bypassing
+that widening returns `0x00000000ffffffff` in place of
+`0xffffffffffffffff`. All four forms independently verify with unchanged
+limits, and all 10,316 low-word/read-stream/call-tuple comparisons agree.
+Full-width map results expose 2,558 expected wrong negative-control results.
+All 5,158 correct-form comparisons preserve full values, 707,504 reads and
+5,158 call tuples through up to 255 child pending returns.
+
+The test-run retval carries only resume status; source results are observed
+as complete 64-bit map words. The actual Linux callee returns only -1/0/1,
+so this does not establish arbitrary signed results, typed string lifetime or
+compiled re-entry. Raw `results/proto-continuation-signed-result-20261012-02/`;
+`-01/` retains the separate native reference mistake, where no BPF guest ran.
+A smaller admitted object with matching low bits did not preserve the source
+return.

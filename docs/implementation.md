@@ -522,8 +522,17 @@ child record and source observations unchanged; zero unexpected errors.
 Stock work is 633/704 correct versus 638/709 negative, with unchanged limits.
 The controller build warning and successful KVM run remain compressed.
 Typed strings, actual source faults and compiled re-entry remain open.
-Next compiler question: reconstruct a signed 32-bit callee result across caller
-suspension, comparing the full value rather than only an equality test.
+The [signed-result prototype](../experiments/proto/continuation-signed-result/README.md)
+uses the real `bpf_strncmp` caller and `strncmp` callee. All 5,158 correct
+comparisons preserve full results, 707,504 reads and 5,158 call tuples across
+suspension. Negative forms also verify and preserve low words, but produce
+2,558 wrong full-width results. Stock work is 382/445 correct versus 380/443
+negative, with unchanged limits; records use 80 caller plus 192 child bytes.
+The failed byte-difference fixture reference and corrected native/BPF KVM runs
+remain compressed. This callee returns only -1/0/1; arbitrary signed values,
+typed strings, source faults and compiled re-entry remain open.
+Next compiler question: preserve a real callee's output-parameter store exactly
+once across suspended caller/callee steps.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

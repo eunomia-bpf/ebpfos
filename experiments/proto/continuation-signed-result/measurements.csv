@@ -1,0 +1,5 @@
+variant,reconstruct_i32,parent_calls_per_entry,rc,instructions,jit_bytes,processed,limit,total_states,peak_states,max_states_per_insn,parent_own_bytes,parent_total_bytes,child_bytes,map_bytes,independent_parent,independent_child,raw
+101,1,1,0,284,1582,382,1000000,27,27,1,80,272,192,21576,1,1,results/proto-continuation-signed-result-20261012-02
+116,1,16,0,347,1867,445,1000000,35,35,1,80,272,192,21576,1,1,results/proto-continuation-signed-result-20261012-02
+201,0,1,0,282,1574,380,1000000,27,27,1,80,272,192,21576,1,1,results/proto-continuation-signed-result-20261012-02
+216,0,16,0,345,1859,443,1000000,35,35,1,80,272,192,21576,1,1,results/proto-continuation-signed-result-20261012-02

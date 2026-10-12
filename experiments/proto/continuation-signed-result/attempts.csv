@@ -1,0 +1,3 @@
+attempt,native_rc,compiled_rc,native_cases,native_observation_mismatches,reference_mismatches,diagnostic,raw
+1,3,not_run,2579,0,2548,fixture expected byte difference; original Linux returns only -1/0/1; no BPF guest ran,results/proto-continuation-signed-result-20261012-01
+2,0,0,2579,0,0,corrected source reference; identical native streams and BPF function bodies; full-width controls pass,results/proto-continuation-signed-result-20261012-02

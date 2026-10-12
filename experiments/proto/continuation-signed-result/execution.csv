@@ -1,0 +1,5 @@
+variant,cases,full_matches,low_matches,expected_full_mismatches,reads,callee_calls,entries,pending,child_steps,child_pending,maximum_pending,errors,raw
+101,2579,2579,2579,0,353752,2579,182038,174301,176880,174301,255,0,results/proto-continuation-signed-result-20261012-02
+116,2579,2579,2579,0,353752,2579,17626,9889,176880,174301,15,0,results/proto-continuation-signed-result-20261012-02
+201,2579,1300,2579,1279,353752,2579,182038,174301,176880,174301,255,0,results/proto-continuation-signed-result-20261012-02
+216,2579,1300,2579,1279,353752,2579,17626,9889,176880,174301,15,0,results/proto-continuation-signed-result-20261012-02

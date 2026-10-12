@@ -33,3 +33,22 @@ Check that each side executed the intended body and all observations are present
 ## Related lessons
 
 [multivariate input sampling](multivariate-input-sampling.md), [guest output attribution](interleaved-serial-records.md), [source less admissions](source-less-admissions.md), [performance attribution](performance-attribution.md).
+
+## A byte-difference reference disagreed with Linux strncmp, 2026-10-12
+
+The first [signed-callee run](../../experiments/proto/continuation-signed-result/README.md)
+expected unsigned byte subtraction as the complete `strncmp` result. The
+inspected Linux source and canonical IR instead choose only -1/0/1. Original
+and observed native code agree on all 2,579 inputs, while the fixture reference
+fails 2,548; the runner stops before any BPF guest. This is a measured reference
+error, not a compiler failure. Correcting the independent reference to the
+source's comparison and rerunning fresh native/BPF guests preserves every
+native result, ordered read and call tuple; every BPF function body is unchanged.
+
+Both attempts and the failed reference rows remain compressed/extracted:
+`results/proto-continuation-signed-result-20261012-{01,02}/`. The original
+native function remains the full-value baseline; a string comparison's sign
+convention does not specify a byte-difference magnitude. Final negative
+compiler controls separately expose 2,558 wrong signed widenings through
+full-width observations. The source returns only -1/0/1 here; these finite
+inputs are not evidence for every libc or kernel implementation.
