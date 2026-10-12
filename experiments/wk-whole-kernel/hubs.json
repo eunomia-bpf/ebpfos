@@ -155,27 +155,67 @@
       "reason": "binding unavailable: unassociated_update_sites, unattributed_memory_writes"
     },
     {
-      "compiled": false,
+      "compiled": true,
       "function": "__mod_zone_page_state",
       "measurement": {
         "admitted": false,
-        "compiled": false,
-        "compiler_cause": "assembly: typed CPU/context storage binding required",
-        "compiler_diagnostic": "assembly: typed CPU/context storage binding required",
-        "compiler_message": "error: unlowered x86 assembly: segmented opcode=MOV8rm; typed CPU/context storage binding required in __mod_zone_page_state",
-        "compiler_stage": "assembly-requirements",
+        "blocking_callees": [],
+        "compiled": true,
+        "compiler_message": "",
+        "compiler_stage": "compiled",
+        "errno": 13,
+        "failed_subprogram": "__mod_zone_page_state",
         "function": "__mod_zone_page_state",
+        "global_functions": 0,
+        "global_root_verified": false,
         "id": 11514,
         "input_ir_hash": "0b8166ae2b5988df6fe4c738446155bbc1a169ebf0134b45b151a1d55a4abeba",
-        "instructions": null,
-        "normalized_cause": "assembly: typed CPU/context storage binding required",
-        "own_body_verdict": "not_compiled",
+        "instructions": 45,
+        "load_instructions": 56,
+        "load_verification": "verifier_failure",
+        "load_verifier_class": "pointer_provenance",
+        "load_verifier_instruction": 14,
+        "load_verifier_message": "R1 invalid mem access 'mem_or_null'",
+        "loaded_global_bodies_not_admitted": [
+          "__mod_zone_page_state"
+        ],
+        "normalized_cause": "pointer_provenance: # invalid mem access 'mem_or_null'",
+        "own_body_evidence": {
+          "function": "__mod_zone_page_state",
+          "instruction": 14,
+          "load_id": 11514,
+          "message": "R1 invalid mem access 'mem_or_null'",
+          "raw_function": "__wk_btf_5f5f6d6f645f7a6f6e655f706167655f7374617465",
+          "subprogram": 1,
+          "verdict": "rejected"
+        },
+        "own_body_verdict": "rejected",
+        "rc": -13,
         "shared_state_external": true,
-        "verification": "not_compiled"
+        "stage": "load",
+        "stock_verifier_attempted": true,
+        "subprogram_verdicts": [
+          {
+            "function": "__mod_zone_page_state",
+            "instruction": 14,
+            "message": "R1 invalid mem access 'mem_or_null'",
+            "raw_function": "__wk_btf_5f5f6d6f645f7a6f6e655f706167655f7374617465",
+            "subprogram": 1,
+            "verdict": "rejected"
+          }
+        ],
+        "verdict_cache_key": "34158b6730f8e6cfcb877b11b9fccebddf4a848a2e4c973bf9216c8c10027be3",
+        "verification": "verifier_failure",
+        "verifier_class": "pointer_provenance",
+        "verifier_instruction": 14,
+        "verifier_log_bytes": 6926,
+        "verifier_log_capacity": 8388608,
+        "verifier_log_full": false,
+        "verifier_message": "R1 invalid mem access 'mem_or_null'"
       },
-      "own_body_verdict": "not compiled",
+      "own_body_verdict": "rejected",
       "owner": "U",
-      "reason": "assembly: typed CPU/context storage binding required"
+      "reason": "pointer_provenance: # invalid mem access 'mem_or_null'"
     },
     {
       "compiled": true,
@@ -259,6 +299,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T050258018668Z",
-  "note": "Pushed rules `d2b8f7004e3f`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T050258018668Z.md). Fixed six-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T052253071530Z",
+  "note": "Pushed rules `d9c3b9318125`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T052253071530Z.md). Fixed six-hub compiled/own-body/closure delta +1/+0/+0; 1 diagnostic changes. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
