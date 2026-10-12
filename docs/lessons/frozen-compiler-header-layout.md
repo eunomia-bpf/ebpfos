@@ -429,3 +429,14 @@ The [hub retry controls/CSV](../history/wk-runs/wk-20261012T115821Z-hub-retry-co
 The [copy-nullability scoped retry/CSV](../../experiments/v-verifier/COPY-NULLABILITY-20261012.md) repeats the absent companion libbpf path on U’s retained image. Its build-tool archive already contains the L1 field-access API; seven source/header files match the committed image source. Pass that archive through the existing `EBPFOS_LIBBPF_ARCHIVE` override instead of rebuilding the SDK or copying canonical inputs. The missing-path attempt has no completed measurement; the actual archive remains in WK’s hashed loader recipe.
 
 The [copy-nullability recipe readback/CSV](../../experiments/v-verifier/COPY-NULLABILITY-20261012.md) finds a live scoped controller requesting `ebpfos-image-nonnull-source` from an older committed plugin. The exact historical scope fails before measurement with `unknown pass name`; current code cannot define an archived tool’s pass recipe. Consume the frozen runner’s recipe hook, or its exact literal command for older revisions. Eleven host tests and real old/transition commit readbacks retain the correct two pass lists; the initial ambiguity control also remains compressed. No historical plugin is replaced or borrowed from a newer revision.
+
+[RT's reactivation handover](../../experiments/rt-component-runtime/reactivation-analysis.md)
+first stops before building when its retained RT input directory is compacted.
+The outer archive contains `compiler-record.json.gz` and a nested `work.tar.gz`,
+while the old fallback recognizes only WK's `identity.json.gz` and individual
+compressed plugins. The restore helper now reads the retained RT metadata,
+streams that nested work archive and extracts only the required compiler tools;
+it reads the selected source as a small retained member. The retry completes
+separate native/eBPF KVM with the same recorded compiler and pinned image.
+The failed host attempt remains distinct from execution. No canonical input
+or whole work tree is restored.
