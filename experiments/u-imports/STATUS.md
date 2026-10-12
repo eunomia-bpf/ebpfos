@@ -1,5 +1,12 @@
 # U — generic effect compiler rules
 
+[CPU initializer accounting/CSV](cpu-initializers-20261012.md) includes retained
+template constants under the same original field as GS stores. **51 host
+controls pass**; authority tables and input IR stay unchanged, all fields
+remain effectively nullable. Real nofault-copy also clears the GS stop but
+KVM open fails on `init_stack`'s missing BTF binding; no verifier verdict or
+admission gain. Annotations +0 / total 1; publication proof remains open.
+
 [CPU linked-source repair/CSV](cpu-link-preparation-20261012.md) preserves the
 native per-CPU section that the load driver erased before GS lowering.
 Real `_prb_read_valid` and all six real callees now prepare; KVM reaches its

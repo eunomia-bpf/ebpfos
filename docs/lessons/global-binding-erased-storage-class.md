@@ -12,6 +12,17 @@ The read-only GS control matches 1,024 separate-native records on four CPUs.
 Raw `results/u-cpu-link-repair-20261012/` retains both compiler arms and complete
 failure; no original-body admission, phase proof or new annotation follows.
 
+The [initializer accounting follow-up/CSV](../../experiments/u-imports/cpu-initializers-20261012.md)
+finds another consumer of the same lost representation: the field tool skipped
+the initializer retained as source metadata after a template became external.
+It now combines that constant with GS writers at the original CPU-area field.
+Eight new host cases and 43 compatibility cases pass without changing input IR
+or authority tables; all effective fields stay nullable. The real nofault-copy
+source clears its GS stop, but KVM cannot open its object because retained
+`init_task` state references an `init_stack` extern without BTF. Raw
+`results/u-cpu-initializers-20261012/` retains that new storage failure;
+no admission or general initializer/publication proof follows.
+
 A compiler transformation can preserve a global's name and C type while discarding the storage-class fact needed by a later machine operation. Renaming the object into an import section does not erase the source's per-CPU semantics.
 
 ## What happened

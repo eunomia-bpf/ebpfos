@@ -2,6 +2,7 @@
 // Whole-image source write declarations. No instruction or BTF is rewritten.
 #include "../btf_image.h"
 #include "percpu_symbol_types.h"
+#include "percpu_selection.h"
 #include "percpu_store_footprint.h"
 #include "locked_bits_footprint.h"
 #include "llvm/Analysis/ValueTracking.h"
@@ -124,8 +125,9 @@ static DenseMap<GlobalVariable *,ebpfos::Address> OriginalStorageRoots;
 // pointees/tags) and physical layout. This identifies storage only: no
 // authority is inferred from an unverified pointer metadata attachment.
 static unsigned originalGlobalType(GlobalVariable &global,const ebpfos::BTF &image,
-                                   const DataLayout &layout) {
-  if (!global.hasInitializer() || global.isThreadLocal() ||
+                                   const DataLayout &layout,bool retained=false) {
+  if ((!global.hasInitializer() &&
+       !(retained && ebpfos::cpuSelectionInitializer(global))) || global.isThreadLocal() ||
       global.isExternallyInitialized() || global.getAddressSpace())return 0;
   auto ids=image.find(BTF_KIND_VAR,global.getName());
   if (ids.size()==1)
@@ -501,13 +503,29 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
   // zeros. Fresh allocations need separate construction/publication proof;
   // an initializer is not such a proof and never promotes a field.
   for (GlobalVariable &global:module.globals()) {
-    if (!global.hasInitializer()) {
+    Constant *initial=global.hasInitializer()?global.getInitializer():
+        ebpfos::cpuSelectionInitializer(global);
+    if (!initial) {
       if (!global.isConstant()) ++unknown;
       continue;
     }
-    unsigned root=originalGlobalType(global,image,layout);
+    unsigned root=originalGlobalType(global,image,layout,true);
     if (!root) {
       if (!global.isConstant()) ++unknown;continue;
+    }
+    // GS stores name the original section root and member offset. Account
+    // template initializers under that same field, including initializers
+    // retained when exposing the symbol; neither form promotes a read.
+    uint64_t base=0;
+    if (global.getSection().starts_with(".data..percpu") ||
+        ebpfos::cpuSelectionSymbol(global)) {
+      auto area=ebpfos::cpuAreaView(image);
+      auto vars=image.find(BTF_KIND_VAR,global.getName());
+      if (area && vars.size()==1) {
+        auto offset=ebpfos::cpuAreaOffset(image,*area,global.getName(),
+            image.type(vars[0])->type);
+        if (offset) { root=area->type;base=*offset; }
+      }
     }
     auto visit=[&](auto &&self,Constant *value,Type *type,uint64_t offset) -> void {
       if (type->isPointerTy()) {
@@ -535,7 +553,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
             self(self,element,array->getElementType(),offset+i*bytes.getFixedValue());
       }
     };
-    visit(visit,global.getInitializer(),global.getValueType(),0);
+    visit(visit,initial,global.getValueType(),base);
   }
   facts<<"btf_id\ttype\tfield\toffset\twrites\tnulls\tmaybe\tnonnull_candidates\tinitializers\tunknown_writers\tcandidate_nonnull\teffective_nullable\tproof_obligation\tinteger_addresses\n";
   for (const auto &[key,fact]:fields) {

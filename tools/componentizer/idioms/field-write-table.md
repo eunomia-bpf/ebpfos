@@ -63,6 +63,10 @@ Both normal and atomic writers are included. Initializers (including implicit
 aggregate zero), partial writes, unknown aliases, bulk operations and unresolved
 assembly/external writers affect the nullability candidates. A poison integer
 address is not a non-null pointee proof.
+Per-CPU initializers include the source constants retained when templates become
+external symbols. Both original and exposed templates contribute at the matching
+native CPU-area field offset, as GS stores do; this source accounting allocates
+no storage and supplies no publication or non-null proof.
 Nullability is keyed by the BTF struct that declares the pointer member, not
 by a writer's enclosing object view. Embedded structs and arrays of those
 structs contribute to that same member; all elements of a pointer array
