@@ -4,12 +4,12 @@
 | Hub | Compiled | Own body | Current blocking reason | Owner |
 |---|---|---|---|---|
 | `_copy_from_user` | no | not compiled | assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX | P |
-| `copy_from_kernel_nofault` | yes | not checked | verifier_limit: The sequence of # jumps is too complex. | V (U storage) |
+| `copy_from_kernel_nofault` | yes | rejected | no_diagnostic | V (U storage) |
 | `__ebpfos_bound_apic_call_read` | no | not compiled | binding unavailable: unassociated_update_sites, unattributed_memory_writes | SC |
 | `__ebpfos_bound_apic_call_write` | no | not compiled | binding unavailable: unassociated_update_sites, unattributed_memory_writes | SC |
 | `__mod_zone_page_state` | yes | rejected | pointer_provenance: # invalid mem access 'mem_or_null' | U |
 | `_prb_read_valid` | yes | rejected | pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first | U |
-Pushed rules `57a8cdd98891`; verifier image `b50432c09d3a`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T150454988596Z.md). Fixed selected-hub compiled/own-body/closure delta -1/-1/+0 (same image/BTF and hub population); 1 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits.
+Pushed rules `2c5dca0c4b13`; verifier image `5685a9928bbe`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T151902434017Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0 (same image/BTF and hub population); 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits.
 <!-- END WK HUB BOARD -->
 
 Last completed run: compiled **17932/20,965**; own-body admitted **3176/20,965**; closure-complete **2866/20,965**. All-eBPF boot/BusyBox untested. Delta from previous full run on the same IR/BTF/guest image: compiled +101 (101 gained/0 lost); own-body admitted +0 (0 gained/0 lost); closure-complete +0 (0 gained/0 lost). Compile gains: 95 own bodies unchecked / six rejected, all unclosed; [named delta and causes/CSVs](../../docs/history/wk-runs/wk-20261012T082200Z-completed-name-delta.md). No per-rule attribution. Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `2038aa1b6991` KVM, limits unchanged. Own-body admission is this verifier’s named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
