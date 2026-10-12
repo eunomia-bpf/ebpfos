@@ -28,6 +28,15 @@ The intermediate report retained source-scope labels as measurement, and the fin
 
 ## Notice it early
 
+The [void static-call NULL controls/CSV](../../experiments/sc-static-calls/STATIC-NULL-STATES-20261012.md)
+initially expected four bindings, but the unused `__SCT__nonnull_void` C
+declaration had no LLVM declaration. Three emitted rows caused the control
+to stop. Adding its actual caller retains the declaration and checks the
+non-nullable case. The failed control and final source are kept in
+`results/sc-static-null-20261011.tar.gz`; this repair adds no kernel producer
+or admission. Inspect emitted declarations before assuming C declarations
+form a compiler test's inventory.
+
 The [APIC registration comparison/CSV](../../experiments/sc-static-calls/APIC-REGISTRATIONS-20261011.md)
 first requests `disable_apic` by its C spelling. Neither frozen query finds
 that inlined routine as an IR body, so both stop before producing results.

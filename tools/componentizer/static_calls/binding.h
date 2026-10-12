@@ -36,6 +36,25 @@ inline void replaceBindingReferences(llvm::Function &trampoline,
                                      llvm::Function &entry) {
   trampoline.replaceAllUsesWith(&entry);
 }
+// HAVE_STATIC_CALL's NULL state is RET/NOP for a void prototype. Preserve
+// source key NULL values and argument evaluation; this is compiled code for
+// that state, not a replacement value for an ordinary function pointer.
+inline void defineNullBindingTarget(llvm::Function &target,
+                                    const llvm::Function &signatureSource) {
+  auto &context=target.getContext();
+  llvm::DIBuilder debug(*target.getParent());
+  auto *file=debug.createFile("static_calls", "compiler");
+  debug.createCompileUnit(llvm::dwarf::DW_LANG_C,file,
+    "eBPFOS static-call NULL state",true,"",0);
+  auto *signature=signatureSource.getSubprogram() ? signatureSource.getSubprogram()->getType() : nullptr;
+  if(signature)target.setSubprogram(debug.createFunction(file,target.getName(),target.getName(),file,0,
+    signature,0,llvm::DINode::FlagPrototyped,llvm::DISubprogram::SPFlagDefinition));
+  llvm::IRBuilder<> builder(llvm::BasicBlock::Create(context,"entry",&target));
+  if(auto *scope=target.getSubprogram())
+    builder.SetCurrentDebugLocation(llvm::DILocation::get(context,0,0,scope));
+  builder.CreateRetVoid();
+  debug.finalize();
+}
 // Function values retain the binding's identity rather than the selected
 // target's identity. Give that entry a compiled direct-call body; distinct
 // bindings selecting the same target must still have distinct addresses.

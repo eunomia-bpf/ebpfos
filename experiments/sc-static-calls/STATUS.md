@@ -3,11 +3,14 @@
 [APIC registration effects and CSV](APIC-REGISTRATIONS-20261011.md) recover
 the selected driver at four boot probe/installer loads using exact linker
 sections and source initializers. APIC read/write are the current priority;
-their known two-member sets remain open for writer/key and NULL-phase work.
+their two known non-NULL targets each still leave writer/key and NULL-phase work.
 WK admission and separate differential remain pending; clock read follows.
+[Compiled void NULL states/CSV](STATIC-NULL-STATES-20261012.md) add APIC write's
+return-only target while preserving source NULL values. Read's non-void NULL
+state stays unresolved; unknown writes/updates still block both bindings.
 [Guarded-copy effects/CSV](APIC-GUARDED-COPIES-20261011.md) remove known NULL
 producers from the two guarded APIC read/write copies. Unknown writes/updates
-and the static-call initial NULL states remain; dispatch is still incomplete.
+and read's initial NULL semantics still block dispatch.
 [Selected-driver store check/CSV](APIC-POINTER-STORES-20261011.md) confirms
 the existing source index already carries both boot drivers through all 31
 `apic` reads; no additional pointer-slot rule is needed.
@@ -25,17 +28,19 @@ following private argument-plus-constant returns. All actual storage views,
 code markers and other callee writes remain; two conditional stores were
 unresolved at that step. WK admission/closure delta and KVM differential remain pending.
 
-Latest completed WK `175901`: **17,638 compiled / 3,012 own-body / 2,784
-closure-complete** out of 20,965. Its mixed compiler/image-context delta is
-+13 / +34 / +31 with zero losses; no isolated SC credit. APIC read/write
-remain open, blocking **12,629 / 12,628** overlapping compiled closures;
+Latest completed WK `210138`: **17,643 compiled / 3,002 own-body / 2,776
+closure-complete** out of 20,965. Its mixed compiler delta is
++5 / -10 / -8; no isolated SC credit. APIC read/write
+remain open, blocking **12,631 / 12,630** overlapping compiled closures;
 unresolved indirect target sets still stop **2,189** bodies.
-[WK analysis and CSV](../../docs/history/wk-runs/wk-20261011T175901Z.md).
+[WK analysis and CSV](../../docs/history/wk-runs/wk-20261011T210138Z.md).
 
 The selected-area, selected-container, source-merge, finite-field pointee and
 frozen offset/callable-value rules have no isolated admission or closure delta
 established by this mixed run. Separate KVM differentials remain pending.
-The latest completed table has no SC-owned admission regression.
+The latest loss readback has nine loop rejections, six entry jump-limit stops
+and one unchecked `lcm` body with no load diagnostic; no call-binding loss is
+named. The void NULL-state rule awaits its next containing WK run.
 
 The [refreshed priority table and CSV](PRIORITY.md) rank WK `175901` with M2's
 tool: clock read reaches 1,592 frozen CORE members / 14,927 historical image

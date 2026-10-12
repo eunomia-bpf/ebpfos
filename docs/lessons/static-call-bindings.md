@@ -56,6 +56,17 @@ WK admission or KVM execution. Raw: `results/sc-stored-code-20261011.tar.gz`.
 
 ## Root cause
 
+The [void NULL-state rule/CSV](../../experiments/sc-static-calls/STATIC-NULL-STATES-20261012.md)
+represents HAVE_STATIC_CALL's void RET/NOP state as compiled code while
+preserving the source key's NULL value and unconditional argument evaluation.
+It cannot supply a non-void result or erase unknown producers. A draft NULL
+selection used its state metadata without checking candidate membership;
+the changed-metadata control selected an outside function. The repair uses
+the same verified-set check as named selection. Both compiler suites pass;
+APIC write's helper and recovered prototype verify in the eleven-body source
+query, but both bindings remain incomplete. No admission or KVM differential
+is claimed. Raw: `results/sc-static-null-20261011.tar.gz`.
+
 The [APIC guarded-copy check/CSV](../../experiments/sc-static-calls/APIC-GUARDED-COPIES-20261011.md)
 found another distinction on October 11: a field's NULL initializer is not
 a NULL producer of a copy guarded on that exact loaded value. The old

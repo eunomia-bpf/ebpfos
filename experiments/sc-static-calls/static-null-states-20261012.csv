@@ -1,0 +1,54 @@
+scope,case,key,nullable,null_target,complete,targets,unknown,exit_code,detail
+canonical,apic_helper,__SCK__apic_call_read,1,,0,noop_apic_read;native_apic_mem_read;,unattributed_memory_writes;unmaterialized_source_effects;,0,non-void NULL remains unsupported
+canonical,apic_helper,__SCK__apic_call_write,1,__ebpfos_null_apic_call_write,0,noop_apic_write;native_apic_mem_write;,unattributed_memory_writes;unmaterialized_source_effects;,0,LLVM verified; fresh prototype 20348
+generic,before-static,__SCK__null_void,1,,0,void_target,,,
+generic,before-static,__SCK__null_open,1,,0,void_target,parameter_flow,,
+generic,before-static,__SCK__null_read,1,,0,read_target,,,
+generic,final-static,__SCK__null_void,1,__ebpfos_null_null_void,1,__ebpfos_null_null_void;void_target,,,
+generic,final-static,__SCK__null_open,1,__ebpfos_null_null_open,0,__ebpfos_null_null_open;void_target,parameter_flow,,
+generic,final-static,__SCK__null_read,1,,0,read_target,,,
+generic,final-static,__SCK__nonnull_void,0,,1,void_target,,,
+generic_publication,null-first,__SCK__null_void,1,__ebpfos_null_null_void,1,,,0,"argument evaluation, source-key NULL and entry identity retained"
+generic_publication,void-selected,__SCK__null_void,1,void_target,1,,,0,"argument evaluation, source-key NULL and entry identity retained"
+generic_publication,null-again,__SCK__null_void,1,__ebpfos_null_null_void,1,,,0,"argument evaluation, source-key NULL and entry identity retained"
+generic_refusal,NULL,__SCK__null_read,,,,,,nonzero,closed set/defined permitted target required
+generic_refusal,NULL,__SCK__null_open,,,,,,nonzero,closed set/defined permitted target required
+generic_refusal,NULL,__SCK__nonnull_void,,,,,,nonzero,closed set/defined permitted target required
+generic_refusal,changed_null_metadata,__SCK__null_void,1,unused_void,1,,,nonzero,outside candidate set refused
+compiler_check,apic-build,,,,,,,0,
+compiler_check,apic,,,,,,,0,
+compiler_check,before-build,,,,,,,0,
+compiler_check,before-static,,,,,,,1,
+compiler_check,candidate-build,,,,,,,0,
+compiler_check,candidate-static-v2,,,,,,,1,
+compiler_check,candidate-static,,,,,,,1,
+compiler_check,final-build,,,,,,,0,
+compiler_check,final-indirect,,,,,,,0,
+compiler_check,final-static,,,,,,,0,
+WK_210138_loss,rejected,llc_count_cores,,,,,,,loop_bound: infinite loop detected at insn 35
+WK_210138_loss,not_checked,percpu_is_read_locked,,,,,,,load_entry: The sequence of 8193 jumps is too complex.
+WK_210138_loss,rejected,srcu_readers_active,,,,,,,loop_bound: infinite loop detected at insn 89
+WK_210138_loss,not_checked,dma_get_required_mask,,,,,,,load_entry: The sequence of 8193 jumps is too complex.
+WK_210138_loss,rejected,ring_buffer_overruns,,,,,,,loop_bound: infinite loop detected at insn 71
+WK_210138_loss,rejected,ring_buffer_entries,,,,,,,loop_bound: infinite loop detected at insn 89
+WK_210138_loss,rejected,get_total_entries,,,,,,,loop_bound: infinite loop detected at insn 24
+WK_210138_loss,not_checked,bpf_prog_get_stats,,,,,,,load_entry: The sequence of 8193 jumps is too complex.
+WK_210138_loss,rejected,bpf_map_sum_elem_count,,,,,,,loop_bound: infinite loop detected at insn 33
+WK_210138_loss,not_checked,bp_constraints_is_locked,,,,,,,load_entry: The sequence of 8193 jumps is too complex.
+WK_210138_loss,rejected,zone_reclaimable_pages,,,,,,,loop_bound: infinite loop detected at insn 72
+WK_210138_loss,not_checked,mnt_get_count,,,,,,,load_entry: The sequence of 8193 jumps is too complex.
+WK_210138_loss,not_checked,mnt_get_writers,,,,,,,load_entry: The sequence of 8193 jumps is too complex.
+WK_210138_loss,not_checked,lcm,,,,,,,load_entry: 
+WK_210138_loss,rejected,cppc_perf_ctrs_in_pcc,,,,,,,loop_bound: infinite loop detected at insn 33
+WK_210138_loss,rejected,hybrid_set_capacity_of_cpus,,,,,,,loop_bound: infinite loop detected at insn 33
+WK_210138,compiled,,,,,,,,17643
+WK_210138,own_body_admitted,,,,,,,,3002
+WK_210138,closure_complete,,,,,,,,2776
+WK_210138,apic_read_blocked,,,,,,,,12631
+WK_210138,apic_write_blocked,,,,,,,,12630
+WK_210138,clock_read_blocked,,,,,,,,12626
+generic,old_compiler_corrected_control,__SCK__null_void,1,,0,void_target,,,
+generic,old_compiler_corrected_control,__SCK__null_open,1,,0,void_target,parameter_flow,,
+generic,old_compiler_corrected_control,__SCK__null_read,1,,0,read_target,,,
+generic,old_compiler_corrected_control,__SCK__nonnull_void,0,,1,void_target,,,
+compiler_check,before-final-static,,,,,,,1,expected failure: closed void NULL unsupported

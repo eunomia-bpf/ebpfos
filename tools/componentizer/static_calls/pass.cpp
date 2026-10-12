@@ -2285,6 +2285,20 @@ void discoverBindings(Analysis &a) {
   if(effects.unmaterializedBodies)
     for(auto &[key,binding]:a.bindings)binding.unknown.insert("unmaterialized_source_effects");
 }
+Function *nullBindingTarget(Analysis &a,Binding &b,Function &entry) {
+  if(!b.null || !entry.getReturnType()->isVoidTy())return nullptr;
+  auto &m=*entry.getParent();auto &c=m.getContext();
+  auto *target=Function::Create(entry.getFunctionType(),GlobalValue::ExternalLinkage,
+    "__ebpfos_null_"+b.key->getName().drop_front(7),m);
+  target->setCallingConv(entry.getCallingConv());target->setAttributes(entry.getAttributes());
+  const Function *signature=b.tramp;
+  for(auto *candidate:b.targets)if(samePrototype(a,b,candidate) && candidate->getSubprogram())
+    {signature=candidate;break;}
+  ebpfos::defineNullBindingTarget(*target,*signature);
+  a.prototypes[target]=b.proto;
+  entry.setMetadata("ebpfos.binding.null",MDNode::get(c,ValueAsMetadata::get(target)));
+  return target;
+}
 struct Lower:PassInfoMixin<Lower> {
   PreservedAnalyses run(Module &m,ModuleAnalysisManager &) {
     const char *path=std::getenv("EBPFOS_STATIC_CALL_BTF");if(!path)report_fatal_error("static-call lowering needs source BTF");
@@ -2315,13 +2329,19 @@ struct Lower:PassInfoMixin<Lower> {
       entry->addFnAttr("ebpfos.btf.prototype",std::to_string(b.proto));
       bool complete=b.unknown.empty();SmallVector<Metadata *> targets;SmallVector<Constant *> pointers;
       for(auto *f:b.targets){targets.push_back(ValueAsMetadata::get(f));pointers.push_back(f);complete &= samePrototype(a,b,f);}
-      // NULL has source-specific void/no-op/RET0 rules. Leave it open until
-      // these rules are represented by typed compiled targets, never bytes.
-      complete &= !b.null && !targets.empty();
+      Function *nullTarget=nullBindingTarget(a,b,*entry);
+      if(nullTarget) {
+        targets.push_back(ValueAsMetadata::get(nullTarget));pointers.push_back(nullTarget);
+      }
+      // No return value is invented for a non-void NULL/RET0 call. Unknown
+      // writers, updates and incompatible targets still block publication.
+      complete &= (!b.null || nullTarget) && !targets.empty();
       std::set<std::string> targetNames;for(auto *target:b.targets)targetNames.insert(target->getName().str());
+      if(nullTarget)targetNames.insert(nullTarget->getName().str());
       bindingRows.push_back(json::Object{{"key",key->getName()},{"entry",entry->getName()},
         {"prototype",b.proto},{"complete",complete},{"targets",strings(targetNames)},
-        {"unknown",strings(b.unknown)},{"nullable",b.null},{"call_sites",b.calls.size()}});
+        {"unknown",strings(b.unknown)},{"nullable",b.null},{"call_sites",b.calls.size()},
+        {"null_target",nullTarget ? json::Value(nullTarget->getName()) : json::Value(nullptr)}});
       auto *description=MDNode::get(c,{mdInt(complete),mdInt(b.proto),MDString::get(c,key->getName()),MDNode::get(c,targets)});
       entry->setMetadata("ebpfos.binding",description);
       entries->addOperand(MDNode::get(c,{ValueAsMetadata::get(entry),description}));
@@ -2369,10 +2389,18 @@ struct Bind:PassInfoMixin<Bind> {
     auto *selection=parsed->getAsObject();if(!selection)report_fatal_error("binding selection must be a JSON object");
     std::vector<std::pair<Function *,Function *>> chosen;
     for(auto &f:m)if(auto *md=ebpfos::binding(f)) {
-      auto key=cast<MDString>(md->getOperand(2))->getString();auto target=selection->getString(key);
-      if(!target)continue;
+      auto key=cast<MDString>(md->getOperand(2))->getString();auto *value=selection->get(key);
+      if(!value)continue;
       if(!ebpfos::bindingComplete(*md))report_fatal_error("cannot publish an unresolved static-call target set");
-      Function *callee=nullptr;for(auto *candidate:ebpfos::bindingTargets(*md))if(candidate->getName()==*target)callee=candidate;
+      Function *callee=nullptr;
+      if(value->kind()==json::Value::Null) {
+        if(auto *state=f.getMetadata("ebpfos.binding.null")) {
+          auto *target=dyn_cast<Function>(cast<ValueAsMetadata>(state->getOperand(0))->getValue());
+          for(auto *candidate:ebpfos::bindingTargets(*md))if(candidate==target)callee=candidate;
+        }
+      } else if(auto target=value->getAsString()) {
+        for(auto *candidate:ebpfos::bindingTargets(*md))if(candidate->getName()==*target)callee=candidate;
+      } else report_fatal_error("binding selection must be a target name or NULL");
       if(!callee || callee->isDeclaration() || callee->getFunctionType()!=f.getFunctionType() ||
          callee->getCallingConv()!=f.getCallingConv())report_fatal_error("binding selection is not a defined permitted target");
       chosen.emplace_back(&f,callee);

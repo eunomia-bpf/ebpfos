@@ -53,8 +53,11 @@ function receives the same arguments. This is a local call-lowering argument;
 stock admission of the entire linked closure remains required.
 
 Open parameter/memory flows, unassociated updates and mismatched prototypes
-cannot be selected. NULL/RET0 bindings remain open until their source rules
-are expressed as typed compiled targets. In particular, an int-returning
+cannot be selected. A void static-call NULL state has a typed compiled
+return-only target; JSON `null` selects it only in a complete binding whose
+verified candidate set contains it. Source key NULL values and unconditional
+argument evaluation remain unchanged. Non-void NULL/RET0 bindings remain open
+until their source return rules are represented. In particular, an int-returning
 tracepoint iterator and a void-returning probe are not silently conflated.
 
 Discovery follows typed field loads to source global initializers and pointer

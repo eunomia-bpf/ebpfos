@@ -23,6 +23,63 @@ def main():
         definition=next(line for line in text.splitlines()
                         if line.startswith('define ') and '@'+name+'(' in line)
         return text.split(definition,1)[1].split('\n}',1)[0]
+    null_fixture = Path(__file__).with_name('null_fixture.c')
+    run(['clang', '-O1', '-g', '-emit-llvm', '-c', null_fixture, '-o', out/'null.bc'])
+    run(['clang', '-target', 'bpf', '-O1', '-g', '-c', null_fixture, '-o', out/'null.o'])
+    null_env = {**os.environ, 'EBPFOS_STATIC_CALL_BTF': str(out/'null.o'),
+                'EBPFOS_STATIC_BINDINGS_OUT': str(out/'null-bindings.json')}
+    run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
+         '-passes=ebpfos-static-call-lower,verify', out/'null.bc', '-o', out/'null-lowered.bc'], env=null_env)
+    null_rows = {r['key']: r for r in json.loads((out/'null-bindings.json').read_text())['bindings']}
+    assert null_rows['__SCK__null_void']['complete']
+    assert null_rows['__SCK__null_void']['nullable'] and null_rows['__SCK__null_void']['null_target']
+    assert not null_rows['__SCK__null_read']['complete'] and not null_rows['__SCK__null_read']['null_target']
+    assert not null_rows['__SCK__null_open']['complete'] and 'parameter_flow' in null_rows['__SCK__null_open']['unknown']
+    assert null_rows['__SCK__nonnull_void']['complete'] and not null_rows['__SCK__nonnull_void']['null_target']
+    source_null = '__SCK__null_void = dso_local global %struct.static_call_key { ptr null,'
+    for round_name, target in [('null-first', None), ('void-selected', 'void_target'), ('null-again', None)]:
+        (out/'null-selection.json').write_text(json.dumps({'__SCK__null_void': target}))
+        previous = out/('null-lowered.bc' if round_name=='null-first' else previous_name+'.bc')
+        run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
+             '-passes=ebpfos-static-call-bind,verify', previous, '-o', out/(round_name+'.bc')],
+            env={**null_env, 'EBPFOS_STATIC_CALL_SELECTION': str(out/'null-selection.json')})
+        run(['llvm-dis', out/(round_name+'.bc'), '-o', out/(round_name+'.ll')])
+        text = (out/(round_name+'.ll')).read_text()
+        selected = target or null_rows['__SCK__null_void']['null_target']
+        assert 'call void @'+selected+'(' in body(text,'__ebpfos_bound_null_void')
+        assert 'call i32 @argument_effect(' in body(text,'null_caller')
+        assert 'ret ptr @__ebpfos_bound_null_void' in body(text,'null_reference')
+        assert source_null in text
+        assert '@__SCK__null_void' in body(text,'source_query')
+        helper = body(text,null_rows['__SCK__null_void']['null_target'])
+        assert 'ret void' in helper and 'call ' not in helper and 'store ' not in helper
+        previous_name = round_name
+    for key in ('__SCK__null_read', '__SCK__null_open', '__SCK__nonnull_void'):
+        (out/'null-selection.json').write_text(json.dumps({key: None}))
+        refused = subprocess.run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
+            '-passes=ebpfos-static-call-bind,verify', str(out/'null-lowered.bc'), '-disable-output'],
+            env={**null_env, 'EBPFOS_STATIC_CALL_SELECTION': str(out/'null-selection.json')},
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        assert refused.returncode != 0, key
+        (out/(key+'-null-rejection.log')).write_bytes(refused.stderr)
+    # NULL publication must obey the same verified-set membership check as
+    # named selections, even if another pass changes its state metadata.
+    run(['llvm-dis', out/'null-lowered.bc', '-o', out/'null-lowered.ll'])
+    text = (out/'null-lowered.ll').read_text()
+    marker = '= !{ptr @'+null_rows['__SCK__null_void']['null_target']+'}'
+    assert marker in text
+    (out/'null-outside-set.ll').write_text(text.replace(marker, '= !{ptr @unused_void}'))
+    (out/'null-selection.json').write_text(json.dumps({'__SCK__null_void': None}))
+    refused = subprocess.run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
+        '-passes=ebpfos-static-call-bind,verify', str(out/'null-outside-set.ll'), '-disable-output'],
+        env={**null_env, 'EBPFOS_STATIC_CALL_SELECTION': str(out/'null-selection.json')},
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    (out/'null-outside-set-rejection.log').write_bytes(refused.stderr)
+    assert refused.returncode != 0, 'NULL metadata selected a target outside the verified set'
+    run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
+         '-passes=ebpfos-indirect-discovery,verify', out/'null-lowered.bc', '-disable-output'],
+        env={**null_env, 'EBPFOS_INDIRECT_OUT': str(out/'null-indirect.json')})
+    print('Void static NULL compiles as a no-op state; arguments, source NULL and binding identity survive republishing; non-void/open/non-nullable NULL selections refuse: pass')
     run(['clang', '-O1', '-g', '-emit-llvm', '-c', fixture, '-o', out/'fixture.bc'])
     run(['clang', '-target', 'bpf', '-O1', '-g', '-c', fixture, '-o', out/'fixture.o'])
     env = {**os.environ, 'EBPFOS_STATIC_CALL_BTF': str(out/'fixture.o'),
