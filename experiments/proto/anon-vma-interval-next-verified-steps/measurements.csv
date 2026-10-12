@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,pending,calls,reads,maximum_reads,outer_pending,parent_pending,descent_pending,errors,rejection,raw
+0,-22,0,0,0,48,0,3,3,0,619,1000000,25,25,2,0,0,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 43,results/proto-anon-vma-interval-next-verified-steps-20261012-01
+1,0,262,1365,656256,272,28,3,0,3,341,1000000,29,29,1,1,0,8040,19488,43608,84864,40,384,8184,10920,0,,results/proto-anon-vma-interval-next-verified-steps-20261012-01
+16,0,325,1650,656256,272,28,3,0,3,415,1000000,33,33,0,1,1,8040,0,24120,84864,40,0,0,0,0,,results/proto-anon-vma-interval-next-verified-steps-20261012-01

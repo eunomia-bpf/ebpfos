@@ -675,3 +675,15 @@ interval ends retain accurate subtree maxima. No record encoding, product,
 native registration or KOperation changes. Typed live objects and compiled
 re-entry remain open. Next candidate: `anon_vma_interval_tree_iter_next`,
 subject to WK's completed native-set ranking, which remains pending.
+
+The [anonymous-memory interval iterator prototype/CSVs](../experiments/proto/anon-vma-interval-next-verified-steps/README.md)
+completes the four VMA/anon-VMA search and iterator questions. All 16,080
+separate native/eBPF KVM comparisons preserve the next chain or NULL and
+169,728 ordered reads, zero errors. All three cuts execute: 384 outer retries,
+8,184 parent climbs and 10,920 subtree descents; the result sentinel survives
+19,488 pending returns. Unsplit rejects an infinite loop; step/group admit
+independently at 341/415 processed instructions, limits unchanged. No record
+encoding, product, native registration or KOperation changes. The 50-function
+native set's admission effect remains pending. Next distinct candidate:
+`trace_array_find`'s list walk and string comparison, to be re-ranked against
+WK's native-set results. Typed lifetime and compiled re-entry remain open.
