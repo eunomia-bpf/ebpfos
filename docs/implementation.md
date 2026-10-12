@@ -53,7 +53,10 @@ now on:
 
 Reports are short: a table of rule, functions newly admitted, differential
 test. Disk is shared (125 GB): never copy the canonical IR/BTF/images; keep
-raw outputs compressed. Keep at most the two newest kernel image build trees
+raw outputs compressed. After analysis and CSV are pushed, retain only compressed
+inputs consumed by the experiment cache, replay or historical delta readers;
+retire other completed WK raw payloads. Keep shared disk use below 85%.
+Keep at most the two newest kernel image build trees
 (`.build/wk-typed-store-*`) plus any tree in active use; retire older trees
 after a newer image is verified. They are rebuildable from the committed kernel pin.
 

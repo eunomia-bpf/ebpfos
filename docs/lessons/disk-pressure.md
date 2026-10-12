@@ -50,7 +50,7 @@ Keeping everything expanded eases inspection but consumes capacity. Per-run cano
 
 ## Decision and rule location
 
-[Implementation disk policy](../implementation.md) owns no-copy/compression; [WK retention](../history/2026-10-10-wk-whole-kernel-rounds.md) retains two complete raw runs and compact history.
+[Implementation disk policy](../implementation.md) owns no-copy/compression; The current operator instruction supersedes the historical two-raw-run window: retain consumed compressed cache/replay/comparison inputs after publication.
 
 ## Notice it early
 
@@ -113,3 +113,7 @@ The [superseded WK Kbuild inventory/CSV](../history/wk-runs/wk-20261012T032234Z-
 The first validation stopped before deletion because two inventoried roots disappeared concurrently. Its [same retention record](../history/wk-runs/wk-20261012T032234Z-kbuild-intermediate-retention.md) separates those absent roots from the three actually processed: 10,085 files and 1,493,782,528 allocated bytes removed, with retained-asset hashes unchanged. Recheck the live inventory in the shared checkout and attribute only removals actually performed.
 
 The operator's October 12 [build-tree retention instruction](../user-instruction.md#2026-10-12-wk-kernel-image-build-retention), implemented in the [disk policy](../implementation.md), makes older generated kernel images disposable once a newer image is verified. The [WK build-tree retention record/CSV](../history/wk-runs/wk-20261012T032234Z-kernel-build-retention.md) therefore goes beyond intermediate-only cleanup: it retires the inactive `abcf8e9b6` tree (2,005,397,504 allocated bytes) after pushed inventory, retains exactly two newer verified trees with unchanged asset hashes, and keeps the compressed build evidence and committed kernel pin. Check active users immediately before removal; a historical image pathname in a published result does not require retaining its entire rebuildable tree forever. Canonical inputs remain separate and are never copied.
+
+## Unconsumed historical arrays and cache records, 2026-10-12
+
+The [WK retirement inventory/CSV](../history/wk-runs/wk-20261012T082200Z-disk-retention.md) measures 1,640,717 compressed cache record files occupying 7,452,229,632 allocated workspace bytes, plus a 4,407,304,192-byte historical comparison archive. The delta reader consumes only function names and compiled/admitted/closure flags, while the old archive retains large dependency arrays. Compact historical rows to those consumed fields; raw verification logs remain in content-addressed verdict records. Legacy key migration additionally reads the compressed origin serial command for CPU/RAM settings. Current queued replay/kernel transitions still consume their compiler snapshot and audit, so preserve the controller's boundary inputs. Fourteen host controls cover publication failure, named delta survival, legacy settings, and missing scratch records becoming misses followed by real recomputation. These are retention diagnostics, with no admission gain. The inventory describes planned reclamation; its later outcome records actual removals.

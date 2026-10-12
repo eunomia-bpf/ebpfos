@@ -733,7 +733,7 @@ processed 12 insns (limit 1000000)
         self.assertEqual(classify(failure),'elf_section')
         self.assertEqual(owner('elf_section: '+failure,[]),'V')
 
-    def test_retention_keeps_two_full_raw_runs_and_active_units(self):
+    def test_retention_retires_published_raw_and_preserves_active_units(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for stamp in ['000001','000002','000003','000004']:
@@ -759,25 +759,38 @@ processed 12 insns (limit 1000000)
                 with gzip.open(archive.extractfile('whole-run-audit.json.gz'),'rt') as f:
                     self.assertEqual(json.load(f),dict(kvm_loads=17))
             for stamp in ['000002','000003']:
-                self.assertTrue((root/('wk-20261008T'+stamp+'Z')/'per-function.jsonl.gz').exists())
+                self.assertFalse((root/('wk-20261008T'+stamp+'Z')).exists())
                 self.assertFalse((root/('wk-20261008T'+stamp+'Z')/'units').exists())
                 self.assertFalse((root/('wk-20261008T'+stamp+'Z')/'interrupted-load-preparation-123456/load-objects').exists())
-                self.assertTrue((root/('wk-20261008T'+stamp+'Z')/'interrupted-load-preparation-123456/driver.gz').exists())
+                self.assertFalse((root/('wk-20261008T'+stamp+'Z')/'interrupted-load-preparation-123456/driver.gz').exists())
             self.assertTrue((root/'wk-20261008T000004Z/units').exists())
             self.assertTrue((root/'wk-20261008T000004Z/interrupted-load-preparation-123456/load-objects').exists())
             self.assertEqual([r['compiled'] for r in previous_reports(root,'wk-20261008T000002Z')],[1])
             self.assertEqual([r['compiled'] for r in previous_reports(root,'wk-20261008T000004Z')],[1,2,3])
 
-            # External raw compression must not erase the newest delta baseline.
-            latest = root/'wk-20261008T000003Z'
-            saved = (latest/'per-function.jsonl.gz').read_bytes()
-            with tarfile.open(root/(latest.name+'.tar.gz'), 'w:gz') as archive:
-                archive.add(latest, arcname=latest.name)
-            import shutil
-            shutil.rmtree(latest)
-            self.assertEqual([r['compiled'] for r in previous_reports(root,'wk-20261008T000004Z')],[1,2,3])
-            with tarfile.open(root/'wk-history/wk-20261008T000003Z.tar.gz') as archive:
-                self.assertEqual(archive.extractfile('per-function.jsonl.gz').read(), saved)
+    def test_retirement_keeps_legacy_guest_settings_and_named_gradients(self):
+        from report import previous_gradients
+        with tempfile.TemporaryDirectory() as tmp:
+            results = Path(tmp); folder = results/'wk-20261008T000001Z'
+            (folder/'kvm').mkdir(parents=True)
+            serial = gzip.compress(b'{"argv":["qemu","-smp","4","-m","4096"]}\n')
+            (folder/'kvm/0.serial.gz').write_bytes(serial)
+            (folder/'kvm/0.tar.gz').write_bytes(b'published redundant triplets')
+            (folder/'summary.json.gz').write_bytes(gzip.compress(b'{"diagnostic":false}'))
+            rows = [dict(function='root',compiled=True,admitted=True,closure_complete=False,
+                         dependency_closure=['uncompiled']*1000),
+                    dict(function='uncompiled',compiled=False,admitted=False,closure_complete=False)]
+            (folder/'per-function.jsonl.gz').write_bytes(gzip.compress(
+                ''.join(json.dumps(row)+'\n' for row in rows).encode()))
+            before = previous_gradients(folder)
+            prune(results,publisher=lambda *args:None)
+            self.assertEqual(previous_gradients(folder),before)
+            self.assertEqual((folder/'kvm/0.serial.gz').read_bytes(),serial)
+            self.assertFalse((folder/'kvm/0.tar.gz').exists())
+            self.assertFalse((folder/'per-function.jsonl.gz').exists())
+            with tarfile.open(results/'wk-history'/f'{folder.name}.tar.gz') as archive:
+                data = gzip.decompress(archive.extractfile('per-function.jsonl.gz').read())
+            self.assertNotIn(b'dependency_closure',data)
 
     def test_retention_counts_external_raw_archives_and_recovers_their_tables(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -800,9 +813,9 @@ processed 12 insns (limit 1000000)
             self.assertFalse(raw.exists())
             self.assertTrue(active.is_dir())
             for stamp in ['000002','000003']:
-                self.assertTrue((root/('wk-20261008T'+stamp+'Z')).is_dir())
+                self.assertFalse((root/('wk-20261008T'+stamp+'Z')).exists())
             with tarfile.open(root/'wk-history/wk-20261008T000001Z.tar.gz') as archive:
-                self.assertEqual(archive.extractfile('per-function.jsonl.gz').read(), saved)
+                self.assertEqual(gzip.decompress(archive.extractfile('per-function.jsonl.gz').read()), gzip.decompress(saved))
             self.assertEqual([r['compiled'] for r in previous_reports(root,'wk-20261008T000004Z')],[1,2,3])
 
     def test_positive_gradient_delta_retains_losses_after_baseline_archival(self):

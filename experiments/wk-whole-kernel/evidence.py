@@ -243,8 +243,8 @@ def render(name, data):
     if control and control.get('archive_metadata'):
         text+='A host metadata archive control now preserves the live analysis/CSV exactly; its before/after observations remain beside this batch.\n\n'
     text += ('The analysis and CSV are committed and pushed before retention removes '
-        'generated objects/units or ages out full raw logs. The newest two complete '
-        'raw runs and compact historical comparisons remain.\n')
+        'generated objects/units and published full raw logs. Compressed cache '
+        'inputs and compact historical comparisons remain.\n')
     return text, output.getvalue()
 
 

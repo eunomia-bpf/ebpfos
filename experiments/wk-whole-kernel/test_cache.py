@@ -385,6 +385,17 @@ class Caching(unittest.TestCase):
         self.addCleanup(rebuilt.close)
         self.assertEqual(rebuilt.read_blob(rebuilt.blob(b'new generated IR')),b'new generated IR')
 
+    def test_missing_record_backing_recomputes_instead_of_failing_publication(self):
+        self.cache.put(key('old'), {'kind':'verdict'}, {'verifier':b'raw'})
+        self.cache.close()
+        shutil.rmtree(self.root/'cache/records')
+        (self.root/'cache/records').symlink_to(self.root/'missing-record-scratch', target_is_directory=True)
+        rebuilt = Cache(self.root/'cache', self.root/'new-run')
+        self.addCleanup(rebuilt.close)
+        self.assertIsNone(rebuilt.read(key('old')))
+        rebuilt.put(key('fresh'), {'kind':'verdict'}, {'verifier':b'measured again'})
+        self.assertEqual(rebuilt.read(key('fresh'))[1]['verifier'], b'measured again')
+
     def test_collection_uses_completion_time_not_diagnostic_name_order(self):
         self.cache.close(True)
         for name in ['zzz-old-diagnostic','aaa-baseline','bbb-replay']:

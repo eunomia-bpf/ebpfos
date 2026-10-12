@@ -85,9 +85,10 @@ class Cache:
         # Generated blobs may use host scratch to spare the shared volume.
         # A container replacement can remove that backing; records remain
         # useful only when their referenced outputs are still available.
-        blobs = self.root/'blobs'
-        if blobs.is_symlink() and not blobs.exists():
-            blobs.unlink()
+        for category in ('blobs', 'records'):
+            backing = self.root/category
+            if backing.is_symlink() and not backing.exists():
+                backing.unlink()
 
     def file(self, path):
         path = Path(path)

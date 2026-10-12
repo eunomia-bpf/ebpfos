@@ -1,11 +1,13 @@
-"""Keep two completed raw batches and compact tables for historical deltas."""
+"""Retain consumed comparison/cache inputs after published raw retirement."""
 import fcntl
 import gzip
+import io
 import json
 from pathlib import Path
 import re
 import shutil
 import tarfile
+import sys
 from collections import defaultdict
 from zipfile import ZIP_STORED, ZipFile
 
@@ -18,6 +20,23 @@ METADATA = ('summary.json.gz', 'per-function.jsonl.gz', 'auxiliary-functions.jso
             'kernel-comparison.json.gz', 'kernel-comparison-functions.jsonl.gz',
             'prepared-image.json.gz', 'prepared-snapshot.json.gz', 'completed-clock.json.gz')
 RUN_NAME = r'wk-\d{8}T\d{6}Z'
+
+
+def comparison_table(data):
+    """Historical delta readers consume names and three verdict flags only."""
+    output = io.BytesIO()
+    with gzip.GzipFile(fileobj=output, mode='wb', mtime=0) as packed:
+        with gzip.open(io.BytesIO(data), 'rt') as source:
+            for line in source:
+                row = json.loads(line)
+                kept = {name:row[name] for name in
+                        ('function', 'compiled', 'admitted', 'closure_complete') if name in row}
+                packed.write((json.dumps(kept, separators=(',', ':'))+'\n').encode())
+    return output.getvalue()
+
+
+def retained_data(name, data):
+    return comparison_table(data) if name == 'per-function.jsonl.gz' else data
 
 
 def preserve_completed_clock(directory):
@@ -60,16 +79,20 @@ def preserve_metadata(directory, history):
     """Save current tables before an external cleanup can archive the raw run."""
     preserve_completed_clock(directory)
     target = history / (directory.name + '.tar.gz')
-    paths = [directory / name for name in METADATA if (directory / name).exists()]
+    paths = [directory / name for name in METADATA if (directory / name).exists()
+             and name != 'auxiliary-functions.jsonl.gz']
+    payload = {path.name:retained_data(path.name, path.read_bytes()) for path in paths}
     if target.exists():
         with tarfile.open(target, 'r:gz') as archive:
             if set(archive.getnames()) == {path.name for path in paths} and all(
-                    archive.extractfile(path.name).read() == path.read_bytes() for path in paths):
+                    archive.extractfile(path.name).read() == payload[path.name] for path in paths):
                 return
     temporary = target.with_name(target.name + '.tmp')
     try:
         with tarfile.open(temporary, 'w:gz', compresslevel=1) as archive:
-            for path in paths: archive.add(path, arcname=path.name)
+            for name, data in payload.items():
+                member = tarfile.TarInfo(name); member.size = len(data)
+                archive.addfile(member, io.BytesIO(data))
         temporary.replace(target)
     finally:
         temporary.unlink(missing_ok=True)
@@ -86,9 +109,11 @@ def preserve_archived_metadata(raw, history):
                  tarfile.open(temporary, 'w:gz', compresslevel=1) as output:
                 for member in source:
                     name = member.name.removeprefix(prefix)
-                    if member.isfile() and name in METADATA:
+                    if member.isfile() and name in METADATA and name != 'auxiliary-functions.jsonl.gz':
                         member.name = name
-                        output.addfile(member, source.extractfile(member))
+                        data = retained_data(name, source.extractfile(member).read())
+                        member.size = len(data)
+                        output.addfile(member, io.BytesIO(data))
             # An incomplete or diagnostic archive is not a completed full run.
             with tarfile.open(temporary, 'r:gz') as archive:
                 if not {'summary.json.gz', 'per-function.jsonl.gz'} <= set(archive.getnames()): return False
@@ -185,8 +210,6 @@ def _prune_locked(results, publisher):
     archived = [path for path in sorted(results.glob('wk-*.tar.gz'))
                 if re.fullmatch(RUN_NAME + r'\.tar\.gz', path.name)
                 and preserve_archived_metadata(path, history)]
-    latest = sorted({directory.name for directory in completed} |
-                    {path.name.removesuffix('.tar.gz') for path in archived})[-2:]
     # A completed compressed table alone is not the required committed data
     # record. Publish the analysis and extract before any payload deletion.
     publisher(results, [*completed, *archived])
@@ -200,13 +223,26 @@ def _prune_locked(results, publisher):
         for path in directory.glob('interrupted-load-preparation-*/load-objects'):
             shutil.rmtree(path); removed.append(str(path))
     for path in archived:
-        if path.name.removesuffix('.tar.gz') not in latest:
-            path.unlink(); removed.append(str(path))
+        path.unlink(); removed.append(str(path))
+    # The current controller still consumes its compressed compiler snapshot
+    # and audit at the queued single-pass/kernel transition boundary.
+    controller = sys.modules.get('__main__')
+    current = getattr(getattr(controller, 'CACHE', None), 'run', None)
     for directory in completed:
-        if directory.name in latest: continue
-        shutil.rmtree(directory); removed.append(str(directory))
-    for directory in completed:
-        if directory.name not in latest: continue
-        for name in ('compile', 'rows', 'link'):
-            bundle_raw(directory / name)
+        if current is not None and directory.resolve() == Path(current).resolve():
+            continue
+        # Only legacy verdict-key migration reads an origin raw file: the
+        # compressed QEMU serial command containing the actual CPU/RAM limits.
+        for path in list(directory.iterdir()):
+            if path.name == 'kvm' and path.is_dir():
+                for member in list(path.iterdir()):
+                    if member.name.endswith('.serial.gz'): continue
+                    if member.is_dir(): shutil.rmtree(member)
+                    else: member.unlink()
+                    removed.append(str(member))
+                continue
+            if path.is_dir(): shutil.rmtree(path)
+            else: path.unlink()
+            removed.append(str(path))
+        if not any(directory.iterdir()): directory.rmdir()
     return removed

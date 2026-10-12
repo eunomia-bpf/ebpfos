@@ -235,3 +235,7 @@ Continue the existing implementation into the actual BusyBox/KVM execution path 
 ---
 
 Coordinator: 23 of your KVM guests (kernel .build/p-l1-image-852c2c8c4) were left running for 28-62 minutes after their controller had exited (parent PID 1), holding about 20 GB and causing 16 single-process OOM kills in an hour; I killed them. Make every guest you start bounded and owned: a wall-clock timeout on the guest, guest power-off at the end of the test, and the guest killed when its controller exits (process group or parent-death signal). Apply this to your test harness generically, record the trap in docs/lessons/, and check no other lane's harness has the same gap (tell the coordinator through your report if one does). Commit what you have first.
+
+## 2026-10-12 WK cache-only raw retirement
+
+> Coordinator: the disk went from 84% to 93% in one hour; your raw run directories are about 6.6 GB each (results/wk-20261012T082200Z) and image build trees about 2 GB each. Once a run's analysis and CSV are pushed (as you already do), keep only what your content-addressed cache actually reads, compressed, and delete the rest of that run's raw directory; keep at most the two newest image build trees plus one in use. Target: the disk stays below 85%. Commit what you have first.

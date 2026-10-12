@@ -1,0 +1,4 @@
+path,files,allocated_bytes,action
+results/wk-cache/records,1640717,7452229632,move compressed generated records to host scratch
+results/wk-history.tar.gz,1,4407304192,compact consumed comparisons
+results/wk-20261012T032234Z,1348,1584586752,retire published payload; retain legacy cache serials
