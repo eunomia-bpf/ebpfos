@@ -396,6 +396,15 @@ class Caching(unittest.TestCase):
         rebuilt.put(key('fresh'), {'kind':'verdict'}, {'verifier':b'measured again'})
         self.assertEqual(rebuilt.read(key('fresh'))[1]['verifier'], b'measured again')
 
+    def test_missing_record_shard_is_a_miss_and_can_save_new_measurement(self):
+        identity = key('missing-shard')
+        shard = self.cache.path('records', identity, '.zip').parent
+        shard.parent.mkdir(exist_ok=True)
+        shard.symlink_to(self.root/'missing-shard', target_is_directory=True)
+        self.assertIsNone(self.cache.read(identity))
+        self.cache.put(identity, {'kind':'verdict'}, {'verifier':b'new real result'})
+        self.assertEqual(self.cache.read(identity)[1]['verifier'],b'new real result')
+
     def test_collection_uses_completion_time_not_diagnostic_name_order(self):
         self.cache.close(True)
         for name in ['zzz-old-diagnostic','aaa-baseline','bbb-replay']:

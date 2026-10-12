@@ -140,6 +140,10 @@ class Cache:
         return self.root/category/identity[:2]/(identity+suffix)
 
     def atomic(self, target, write):
+        # A partially migrated record backing can have a missing scratch
+        # shard. Reads miss; a new measured record must still be writable.
+        if target.parent.is_symlink() and not target.parent.exists():
+            target.parent.unlink(missing_ok=True)
         target.parent.mkdir(parents=True, exist_ok=True)
         temporary = target.with_name(target.name+'.'+uuid.uuid4().hex+'.tmp')
         try:
