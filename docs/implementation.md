@@ -495,8 +495,17 @@ reads, zero errors. All 150 invalid/high-bit ceiling controls return before
 changing source storage or either record. The initial host indentation build
 failure and successful braced retry are retained. Source observations remain
 stock probe reads; typed lifetime and compiled CPU/context retention remain open.
-Next compiler question: vary the entry ceiling between pending resumes and
-check that saved source progress is independent of the batching schedule.
+The [changing-ceiling prototype](../experiments/proto/continuation-changing-ceiling/README.md)
+checks fixed, alternating, repeating and deterministic varying schedules.
+All five instances retain 2,592 processed instructions and unchanged limits;
+executable sections equal the preceding object. All 9,805 comparisons preserve
+pointers, arrays and 2,317,850 ordered reads, zero errors. Complete entry traces
+check 44,271 source entries and 30,974 ceiling changes; every schedule completes
+the same longest 261,631-handoff call. Native re-entry, typed source lifetime
+and CPU/context retention remain open.
+Next compiler question: retain caller live values while a real callee yields
+pending and later returns, with separate verified steps instead of inlining
+the caller and callee loops together.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

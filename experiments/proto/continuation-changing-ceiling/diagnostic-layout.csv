@@ -1,0 +1,2 @@
+object,tape_offset,tape_words,ceiling_offset,store_bytes,trace_events,raw
+1000,21568,512,25664,25672,512,results/proto-continuation-changing-ceiling-20261012-01

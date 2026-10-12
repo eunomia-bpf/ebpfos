@@ -1,0 +1,16 @@
+variant,role,map_id,key_size,value_size,max_entries,map_type
+2000,record_a,2,4,80,1,2
+2000,record_b,3,4,80,1,2
+2000,source,5,4,25672,1,2
+2001,record_a,6,4,80,1,2
+2001,record_b,7,4,80,1,2
+2001,source,8,4,25672,1,2
+2002,record_a,9,4,80,1,2
+2002,record_b,10,4,80,1,2
+2002,source,11,4,25672,1,2
+2003,record_a,12,4,80,1,2
+2003,record_b,13,4,80,1,2
+2003,source,14,4,25672,1,2
+2004,record_a,15,4,80,1,2
+2004,record_b,16,4,80,1,2
+2004,source,17,4,25672,1,2
