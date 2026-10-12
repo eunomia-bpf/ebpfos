@@ -1,0 +1,267 @@
+member,line_in_preview,record,key,value
+u-null-joins-20261012/before-field-controls.log.gz,1,observation,text,"{""argv"": [""python3"", "".build/u-null-joins/snapshot/tools/componentizer/idioms/test_pointer_field_facts.py"", ""--tool"", "".build/u-null-select/field-tool"", ""--out"", "".build/u-null-joins/before-field-controls""], ""rc"": 1}"
+u-null-joins-20261012/before-field-controls.log.gz,1,json_log_field,rc,1
+u-null-joins-20261012/before-field-controls.log.gz,6,observation,text,"AssertionError: ('guarded-null-join', {'btf_id': '2', 'type': 'node', 'field': 'next', 'offset': '0', 'writes': '2', 'nulls': '0', 'maybe': '1', 'nonnull_candidates': '1', 'initializers': '0', 'unknown_writers': '0', 'candidate_nonnull': '0', 'effective_nullable': '1', 'proof_obligation': 'verify_all_writers_and_construction_publication', 'integer_addresses': '0'})"
+u-null-joins-20261012/after-fixture-facts.log.gz,1,observation,text,"{""argv"": ["".build/u-null-joins/reader"", "".build/u-null-joins/differential/ssa.bc"", ""--complete-image""], ""rc"": 0}"
+u-null-joins-20261012/after-fixture-facts.log.gz,1,json_log_field,rc,0
+u-null-joins-20261012/after-fixture-facts.log.gz,6,observation,text,ASSEMBLY	templates=0	failed_templates=0	unresolved_transfers=0	references=0	raw_code_templates=0	module_code_bytes=0	module_failed=0	module_diagnostics=0	open_exported_scope=0
+u-null-joins-20261012/after-fixture-facts.log.gz,6,field,templates,0
+u-null-joins-20261012/after-fixture-facts.log.gz,6,field,failed_templates,0
+u-null-joins-20261012/after-fixture-facts.log.gz,6,field,unresolved_transfers,0
+u-null-joins-20261012/after-fixture-facts.log.gz,6,field,references,0
+u-null-joins-20261012/after-fixture-facts.log.gz,6,field,raw_code_templates,0
+u-null-joins-20261012/after-fixture-facts.log.gz,6,field,module_code_bytes,0
+u-null-joins-20261012/after-fixture-facts.log.gz,6,field,module_failed,0
+u-null-joins-20261012/after-fixture-facts.log.gz,6,field,module_diagnostics,0
+u-null-joins-20261012/after-fixture-facts.log.gz,6,field,open_exported_scope,0
+u-null-joins-20261012/after-fixture-facts.log.gz,7,observation,text,SUMMARY	functions=6	pointer_arguments=2	inferred=1	rounds=2	complete_image=1
+u-null-joins-20261012/after-fixture-facts.log.gz,7,field,functions,6
+u-null-joins-20261012/after-fixture-facts.log.gz,7,field,pointer_arguments,2
+u-null-joins-20261012/after-fixture-facts.log.gz,7,field,inferred,1
+u-null-joins-20261012/after-fixture-facts.log.gz,7,field,rounds,2
+u-null-joins-20261012/after-fixture-facts.log.gz,7,field,complete_image,1
+u-null-joins-20261012/after-arguments.tsv.gz,0,json,rows,29820
+u-null-joins-20261012/after-arguments.tsv.gz,0,json,columns.length,5
+u-null-joins-20261012/after-arguments.tsv.gz,0,json,columns[0],function
+u-null-joins-20261012/after-arguments.tsv.gz,0,json,columns[1],argument
+u-null-joins-20261012/after-arguments.tsv.gz,0,json,columns[2],callers
+u-null-joins-20261012/after-arguments.tsv.gz,0,json,columns[3],inferred_nonnull
+u-null-joins-20261012/after-arguments.tsv.gz,0,json,columns[4],reason
+u-null-joins-20261012/after-arguments.tsv.gz,0,json,malformed_rows,0
+u-null-joins-20261012/after-arguments.tsv.gz,0,json,header_recognized,true
+u-null-joins-20261012/after-arguments.tsv.gz,0,json,preface.length,0
+u-null-joins-20261012/after-arguments.tsv.gz,0,json,schema_known,true
+u-null-joins-20261012/after-arguments.tsv.gz,0,json,schema_source,named header
+u-null-joins-20261012/after-arguments.tsv.gz,0,json,counts.reason.open-call-uses,9566
+u-null-joins-20261012/after-arguments.tsv.gz,0,json,counts.reason.open-physical-callers,14488
+u-null-joins-20261012/after-arguments.tsv.gz,0,json,counts.reason.unproved-caller,4560
+u-null-joins-20261012/after-arguments.tsv.gz,0,json,counts.reason.all-callers-nonnull,1206
+u-null-joins-20261012/after-arguments.tsv.gz,0,json,outcomes.length,29820
+u-null-joins-20261012/after-arguments.tsv.gz,0,json,outcomes.counts.reason.open-call-uses,9566
+u-null-joins-20261012/after-arguments.tsv.gz,0,json,outcomes.counts.reason.open-physical-callers,14488
+u-null-joins-20261012/after-arguments.tsv.gz,0,json,outcomes.counts.reason.unproved-caller,4560
+u-null-joins-20261012/after-arguments.tsv.gz,0,json,outcomes.counts.reason.all-callers-nonnull,1206
+u-null-joins-20261012/after-arguments.tsv.gz,0,json,small_rows.length,0
+u-null-joins-20261012/source-ssa.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=mem2reg"", ""/workspaces/repository/.build/u-null-joins/differential/source.bc"", ""-o"", ""/workspaces/repository/.build/u-null-joins/differential/ssa.bc""], ""rc"": 0}"
+u-null-joins-20261012/source-ssa.log.gz,1,json_log_field,rc,0
+u-null-joins-20261012/source-ssa.log.gz,1,field,passes,"mem2reg"","
+u-null-joins-20261012/native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-std=c++17"", ""-O2"", ""-static"", ""-DNATIVE"", ""-DRETURN_ONLY"", ""/workspaces/repository/tests/typed-kernel-memory/image_nonnull_execute.cpp"", ""/workspaces/repository/.build/u-null-joins/differential/native.o"", ""-o"", ""/workspaces/repository/.build/u-null-joins/differential/native""], ""rc"": 0}"
+u-null-joins-20261012/native-build.log.gz,1,json_log_field,rc,0
+u-null-joins-20261012/native-build.log.gz,1,field,std,"c++17"","
+u-null-joins-20261012/controls.log.gz,1,observation,text,"{""argv"": ["".build/u-null-joins/controls""], ""rc"": 0}"
+u-null-joins-20261012/controls.log.gz,1,json_log_field,rc,0
+u-null-joins-20261012/null-joins-candidate-command.json.gz,0,json,argv.length,16
+u-null-joins-20261012/null-joins-candidate-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-null-joins-20261012/null-joins-candidate-command.json.gz,0,json,argv[1],-enable-kvm
+u-null-joins-20261012/null-joins-candidate-command.json.gz,0,json,argv[2],-cpu
+u-null-joins-20261012/null-joins-candidate-command.json.gz,0,json,argv[3],host
+u-null-joins-20261012/null-joins-candidate-command.json.gz,0,json,argv[4],-smp
+u-null-joins-20261012/null-joins-candidate-command.json.gz,0,json,argv[5],4
+u-null-joins-20261012/null-joins-candidate-command.json.gz,0,json,argv[6],-m
+u-null-joins-20261012/null-joins-candidate-command.json.gz,0,json,argv[7],1024
+u-null-joins-20261012/null-joins-candidate-command.json.gz,0,json,argv[8],-kernel
+u-null-joins-20261012/null-joins-candidate-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+u-null-joins-20261012/null-joins-candidate-command.json.gz,0,json,argv[10],-initrd
+u-null-joins-20261012/null-joins-candidate-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-null-joins/differential/guests/null-joins-candidate-initramfs.gz
+u-null-joins-20261012/null-joins-candidate-command.json.gz,0,json,argv[12],-append
+u-null-joins-20261012/null-joins-candidate-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-null-joins-20261012/null-joins-candidate-command.json.gz,0,json,argv[14],-nographic
+u-null-joins-20261012/null-joins-candidate-command.json.gz,0,json,argv[15],-no-reboot
+u-null-joins-20261012/null-joins-candidate-command.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-null-joins-20261012/native-source-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/null_join_source.c"", ""-o"", ""/workspaces/repository/.build/u-null-joins/differential/native.o""], ""rc"": 0}"
+u-null-joins-20261012/native-source-build.log.gz,1,json_log_field,rc,0
+u-null-joins-20261012/field-controls.log.gz,1,observation,text,"{""argv"": [""python3"", "".build/u-null-joins/snapshot/tools/componentizer/idioms/test_pointer_field_facts.py"", ""--tool"", "".build/u-null-joins/field-tool"", ""--out"", "".build/u-null-joins/field-controls""], ""rc"": 1}"
+u-null-joins-20261012/field-controls.log.gz,1,json_log_field,rc,1
+u-null-joins-20261012/field-controls.log.gz,6,observation,text,"AssertionError: ('guarded-null-join', {'btf_id': '2', 'type': 'node', 'field': 'next', 'offset': '0', 'writes': '2', 'nulls': '0', 'maybe': '1', 'nonnull_candidates': '1', 'initializers': '0', 'unknown_writers': '0', 'candidate_nonnull': '0', 'effective_nullable': '1', 'proof_obligation': 'verify_all_writers_and_construction_publication', 'integer_addresses': '0'})"
+u-null-joins-20261012/prepare-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/image_nonnull_prepare.cpp"", ""-l:libbpf.so.1"", ""-o"", ""/workspaces/repository/.build/u-null-joins/differential/prepare""], ""rc"": 0}"
+u-null-joins-20261012/prepare-build.log.gz,1,json_log_field,rc,0
+u-null-joins-20261012/prepare-build.log.gz,1,field,std,"c++17"","
+u-null-joins-20261012/prepare-build.log.gz,1,field,std,"c++17"","
+u-null-joins-20261012/reader-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", "".build/u-null-joins/snapshot/tools/componentizer/idioms/image_nonnull_table.cpp"", ""-l:libbpf.so.1"", ""-o"", "".build/u-null-joins/reader""], ""rc"": 0}"
+u-null-joins-20261012/reader-build.log.gz,1,json_log_field,rc,0
+u-null-joins-20261012/reader-build.log.gz,1,field,std,"c++17"","
+u-null-joins-20261012/reader-build.log.gz,1,field,std,"c++17"","
+u-null-joins-20261012/controls-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", "".build/u-null-joins/snapshot/tools/componentizer/idioms/test_image_nonnull_arguments.cpp"", ""-l:libbpf.so.1"", ""-o"", "".build/u-null-joins/controls""], ""rc"": 0}"
+u-null-joins-20261012/controls-build.log.gz,1,json_log_field,rc,0
+u-null-joins-20261012/controls-build.log.gz,1,field,std,"c++17"","
+u-null-joins-20261012/controls-build.log.gz,1,field,std,"c++17"","
+u-null-joins-20261012/field-controls-final.log.gz,1,observation,text,"{""argv"": [""python3"", "".build/u-null-joins/snapshot/tools/componentizer/idioms/test_pointer_field_facts.py"", ""--tool"", "".build/u-null-joins/field-tool-final"", ""--out"", "".build/u-null-joins/field-controls-final""], ""rc"": 0}"
+u-null-joins-20261012/field-controls-final.log.gz,1,json_log_field,rc,0
+u-null-joins-20261012/field-controls-final.log.gz,2,observation,text,POINTER_FACT_CONTROLS passed=44 deterministic=1 source_unchanged=1 read_promotions=0
+u-null-joins-20261012/field-controls-final.log.gz,2,field,passed,44
+u-null-joins-20261012/field-controls-final.log.gz,2,field,deterministic,1
+u-null-joins-20261012/field-controls-final.log.gz,2,field,source_unchanged,1
+u-null-joins-20261012/field-controls-final.log.gz,2,field,read_promotions,0
+u-null-joins-20261012/differential.json.gz,0,json,matches,2048
+u-null-joins-20261012/differential.json.gz,0,json,separate_native,true
+u-null-joins-20261012/null-joins-native-command.json.gz,0,json,argv.length,16
+u-null-joins-20261012/null-joins-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-null-joins-20261012/null-joins-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-null-joins-20261012/null-joins-native-command.json.gz,0,json,argv[2],-cpu
+u-null-joins-20261012/null-joins-native-command.json.gz,0,json,argv[3],host
+u-null-joins-20261012/null-joins-native-command.json.gz,0,json,argv[4],-smp
+u-null-joins-20261012/null-joins-native-command.json.gz,0,json,argv[5],4
+u-null-joins-20261012/null-joins-native-command.json.gz,0,json,argv[6],-m
+u-null-joins-20261012/null-joins-native-command.json.gz,0,json,argv[7],1024
+u-null-joins-20261012/null-joins-native-command.json.gz,0,json,argv[8],-kernel
+u-null-joins-20261012/null-joins-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-null-joins-20261012/null-joins-native-command.json.gz,0,json,argv[10],-initrd
+u-null-joins-20261012/null-joins-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-null-joins/differential/guests/null-joins-native-initramfs.gz
+u-null-joins-20261012/null-joins-native-command.json.gz,0,json,argv[12],-append
+u-null-joins-20261012/null-joins-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-null-joins-20261012/null-joins-native-command.json.gz,0,json,argv[14],-nographic
+u-null-joins-20261012/null-joins-native-command.json.gz,0,json,argv[15],-no-reboot
+u-null-joins-20261012/null-joins-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-null-joins-20261012/image-delta.json.gz,0,json,gained.length,14
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[0].function,free_resource
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[0].argument,0
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[0].callers,3
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[0].inferred_nonnull,1
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[0].reason,all-callers-nonnull
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[1].function,call_cpuidle
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[1].argument,0
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[1].callers,3
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[1].inferred_nonnull,1
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[1].reason,all-callers-nonnull
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[2].function,irq_domain_fix_revmap
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[2].argument,0
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[2].callers,2
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[2].inferred_nonnull,1
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[2].reason,all-callers-nonnull
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[3].function,put_task_struct.8487
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[3].argument,0
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[3].callers,1
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[3].inferred_nonnull,1
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[3].reason,all-callers-nonnull
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[4].function,unit_free
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[4].argument,1
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[4].callers,6
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[4].inferred_nonnull,1
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[4].reason,all-callers-nonnull
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[5].function,unit_free_rcu
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[5].argument,1
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[5].callers,6
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[5].inferred_nonnull,1
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[5].reason,all-callers-nonnull
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[6].function,rotate_ctx
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[6].argument,1
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[6].callers,2
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[6].inferred_nonnull,1
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[6].reason,all-callers-nonnull
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[7].function,attach_task_ctx_data
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[7].argument,1
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[7].callers,4
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[7].inferred_nonnull,1
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[7].reason,all-callers-nonnull
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[8].function,prep_new_page
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[8].argument,0
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[8].callers,2
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[8].inferred_nonnull,1
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[8].reason,all-callers-nonnull
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[9].function,__prefill_sheaf_pfmemalloc
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[9].argument,1
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[9].callers,2
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[9].inferred_nonnull,1
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[9].reason,all-callers-nonnull
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[10].function,refill_sheaf
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[10].argument,1
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[10].callers,3
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[10].inferred_nonnull,1
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[10].reason,all-callers-nonnull
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[11].function,ipipe_prep
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[11].argument,0
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[11].callers,2
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[11].inferred_nonnull,1
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[11].reason,all-callers-nonnull
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[12].function,__kobject_del
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[12].argument,0
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[12].callers,4
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[12].inferred_nonnull,1
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[12].reason,all-callers-nonnull
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[13].function,kobj_kset_leave
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[13].argument,0
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[13].callers,2
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[13].inferred_nonnull,1
+u-null-joins-20261012/image-delta.json.gz,0,json,gained[13].reason,all-callers-nonnull
+u-null-joins-20261012/image-delta.json.gz,0,json,lost.length,0
+u-null-joins-20261012/image-delta.json.gz,0,json,busybox_gained.length,1
+u-null-joins-20261012/image-delta.json.gz,0,json,busybox_gained[0].function,prep_new_page
+u-null-joins-20261012/image-delta.json.gz,0,json,busybox_gained[0].argument,0
+u-null-joins-20261012/image-delta.json.gz,0,json,busybox_gained[0].callers,2
+u-null-joins-20261012/image-delta.json.gz,0,json,busybox_gained[0].inferred_nonnull,1
+u-null-joins-20261012/image-delta.json.gz,0,json,busybox_gained[0].reason,all-callers-nonnull
+u-null-joins-20261012/image-delta.json.gz,0,json,before,1192
+u-null-joins-20261012/image-delta.json.gz,0,json,after,1206
+u-null-joins-20261012/return-controls.log.gz,1,observation,text,"{""argv"": [""python3"", "".build/u-null-joins/snapshot/tools/componentizer/idioms/test_pointer_field_postconditions.py"", ""--tool"", "".build/u-null-joins/field-tool-final"", ""--out"", "".build/u-null-joins/return-controls""], ""rc"": 0}"
+u-null-joins-20261012/return-controls.log.gz,1,json_log_field,rc,0
+u-null-joins-20261012/after-image.log.gz,1,observation,text,"{""argv"": ["".build/u-null-joins/reader"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--complete-image""], ""rc"": 0}"
+u-null-joins-20261012/after-image.log.gz,1,json_log_field,rc,0
+u-null-joins-20261012/after-image.log.gz,3,observation,text,ASSEMBLY	templates=537	failed_templates=0	unresolved_transfers=1	references=11206	raw_code_templates=8	module_code_bytes=1	module_failed=0	module_diagnostics=0	open_exported_scope=1
+u-null-joins-20261012/after-image.log.gz,3,field,templates,537
+u-null-joins-20261012/after-image.log.gz,3,field,failed_templates,0
+u-null-joins-20261012/after-image.log.gz,3,field,unresolved_transfers,1
+u-null-joins-20261012/after-image.log.gz,3,field,references,11206
+u-null-joins-20261012/after-image.log.gz,3,field,raw_code_templates,8
+u-null-joins-20261012/after-image.log.gz,3,field,module_code_bytes,1
+u-null-joins-20261012/after-image.log.gz,3,field,module_failed,0
+u-null-joins-20261012/after-image.log.gz,3,field,module_diagnostics,0
+u-null-joins-20261012/after-image.log.gz,3,field,open_exported_scope,1
+u-null-joins-20261012/after-image.log.gz,26,observation,text,SUMMARY	functions=21482	pointer_arguments=29820	inferred=1206	rounds=12	complete_image=1
+u-null-joins-20261012/after-image.log.gz,26,field,functions,21482
+u-null-joins-20261012/after-image.log.gz,26,field,pointer_arguments,29820
+u-null-joins-20261012/after-image.log.gz,26,field,inferred,1206
+u-null-joins-20261012/after-image.log.gz,26,field,rounds,12
+u-null-joins-20261012/after-image.log.gz,26,field,complete_image,1
+u-null-joins-20261012/execute-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-std=c++17"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRETURN_ONLY"", ""/workspaces/repository/tests/typed-kernel-memory/image_nonnull_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-null-joins/differential/execute""], ""rc"": 0}"
+u-null-joins-20261012/execute-build.log.gz,1,json_log_field,rc,0
+u-null-joins-20261012/execute-build.log.gz,1,field,std,"c++17"","
+u-null-joins-20261012/before-fixture-facts.log.gz,1,observation,text,"{""argv"": ["".build/u-null-select/reader"", "".build/u-null-joins/differential/ssa.bc"", ""--complete-image""], ""rc"": 0}"
+u-null-joins-20261012/before-fixture-facts.log.gz,1,json_log_field,rc,0
+u-null-joins-20261012/before-fixture-facts.log.gz,6,observation,text,ASSEMBLY	templates=0	failed_templates=0	unresolved_transfers=0	references=0	raw_code_templates=0	module_code_bytes=0	module_failed=0	module_diagnostics=0	open_exported_scope=0
+u-null-joins-20261012/before-fixture-facts.log.gz,6,field,templates,0
+u-null-joins-20261012/before-fixture-facts.log.gz,6,field,failed_templates,0
+u-null-joins-20261012/before-fixture-facts.log.gz,6,field,unresolved_transfers,0
+u-null-joins-20261012/before-fixture-facts.log.gz,6,field,references,0
+u-null-joins-20261012/before-fixture-facts.log.gz,6,field,raw_code_templates,0
+u-null-joins-20261012/before-fixture-facts.log.gz,6,field,module_code_bytes,0
+u-null-joins-20261012/before-fixture-facts.log.gz,6,field,module_failed,0
+u-null-joins-20261012/before-fixture-facts.log.gz,6,field,module_diagnostics,0
+u-null-joins-20261012/before-fixture-facts.log.gz,6,field,open_exported_scope,0
+u-null-joins-20261012/before-fixture-facts.log.gz,7,observation,text,SUMMARY	functions=6	pointer_arguments=2	inferred=0	rounds=1	complete_image=1
+u-null-joins-20261012/before-fixture-facts.log.gz,7,field,functions,6
+u-null-joins-20261012/before-fixture-facts.log.gz,7,field,pointer_arguments,2
+u-null-joins-20261012/before-fixture-facts.log.gz,7,field,inferred,0
+u-null-joins-20261012/before-fixture-facts.log.gz,7,field,rounds,1
+u-null-joins-20261012/before-fixture-facts.log.gz,7,field,complete_image,1
+u-null-joins-20261012/field-tool-final-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", "".build/u-null-joins/snapshot/tools/componentizer/idioms/field_write_table.cpp"", ""-l:libbpf.so.1"", ""-o"", "".build/u-null-joins/field-tool-final""], ""rc"": 0}"
+u-null-joins-20261012/field-tool-final-build.log.gz,1,json_log_field,rc,0
+u-null-joins-20261012/field-tool-final-build.log.gz,1,field,std,"c++17"","
+u-null-joins-20261012/field-tool-final-build.log.gz,1,field,std,"c++17"","
+u-null-joins-20261012/prepare.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-null-joins/differential/prepare"", ""/workspaces/repository/.build/u-null-joins/differential/ssa.bc"", ""/workspaces/repository/.build/u-null-joins/differential/contract.bc"", ""1""], ""rc"": 0}"
+u-null-joins-20261012/prepare.log.gz,1,json_log_field,rc,0
+u-null-joins-20261012/source-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-DBPF"", ""-O1"", ""-Xclang"", ""-disable-llvm-passes"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/null_join_source.c"", ""-o"", ""/workspaces/repository/.build/u-null-joins/differential/source.bc""], ""rc"": 0}"
+u-null-joins-20261012/source-build.log.gz,1,json_log_field,rc,0
+u-null-joins-20261012/identities.json.gz,0,json,candidate_image,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-null-joins-20261012/identities.json.gz,0,json,native_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-null-joins-20261012/identities.json.gz,0,json,fixture,2fca4a7c73289956f7719c38c9f954484799370a4f94efb22db742f3ff6e0c37
+u-null-joins-20261012/codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-filetype=obj"", ""/workspaces/repository/.build/u-null-joins/differential/contract.bc"", ""-o"", ""/workspaces/repository/.build/u-null-joins/differential/fixture.o""], ""rc"": 0}"
+u-null-joins-20261012/codegen.log.gz,1,json_log_field,rc,0
+u-null-joins-20261012/codegen.log.gz,1,field,mtriple,"bpf"","
+u-null-joins-20261012/codegen.log.gz,1,field,filetype,"obj"","
+u-null-joins-20261012/field-controls-origin-gap.log.gz,1,observation,text,"{""argv"": [""python3"", "".build/u-null-joins/snapshot/tools/componentizer/idioms/test_pointer_field_facts.py"", ""--tool"", "".build/u-null-joins/field-tool"", ""--out"", "".build/u-null-joins/field-controls""], ""rc"": 1}"
+u-null-joins-20261012/field-controls-origin-gap.log.gz,1,json_log_field,rc,1
+u-null-joins-20261012/field-controls-origin-gap.log.gz,6,observation,text,"AssertionError: ('guarded-null-join', {'btf_id': '2', 'type': 'node', 'field': 'next', 'offset': '0', 'writes': '2', 'nulls': '0', 'maybe': '1', 'nonnull_candidates': '1', 'initializers': '0', 'unknown_writers': '0', 'candidate_nonnull': '0', 'effective_nullable': '1', 'proof_obligation': 'verify_all_writers_and_construction_publication', 'integer_addresses': '0'})"
+u-null-joins-20261012/before-controls-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", "".build/u-null-joins/snapshot/tools/componentizer/idioms/test_image_nonnull_arguments.cpp"", ""-l:libbpf.so.1"", ""-o"", "".build/u-null-joins/before-controls""], ""rc"": 0}"
+u-null-joins-20261012/before-controls-build.log.gz,1,json_log_field,rc,0
+u-null-joins-20261012/before-controls-build.log.gz,1,field,std,"c++17"","
+u-null-joins-20261012/before-controls-build.log.gz,1,field,std,"c++17"","
+u-null-joins-20261012/before-controls.log.gz,1,observation,text,"{""argv"": ["".build/u-null-joins/before-controls""], ""rc"": 3}"
+u-null-joins-20261012/before-controls.log.gz,1,json_log_field,rc,3
+u-null-joins-20261012/before-controls.log.gz,2,observation,text,mismatch source check of NULL select observed:
+u-null-joins-20261012/field-tool-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", "".build/u-null-joins/snapshot/tools/componentizer/idioms/field_write_table.cpp"", ""-l:libbpf.so.1"", ""-o"", "".build/u-null-joins/field-tool""], ""rc"": 0}"
+u-null-joins-20261012/field-tool-build.log.gz,1,json_log_field,rc,0
+u-null-joins-20261012/field-tool-build.log.gz,1,field,std,"c++17"","
+u-null-joins-20261012/field-tool-build.log.gz,1,field,std,"c++17"","
+u-null-joins-20261012:artifact-counts,0,json,regular_files,38
+u-null-joins-20261012:artifact-counts,0,json,member_bytes,297766
+u-null-joins-20261012:artifact-counts,0,json,extensions..gz,38
