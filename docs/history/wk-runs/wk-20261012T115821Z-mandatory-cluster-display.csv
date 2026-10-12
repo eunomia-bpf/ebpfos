@@ -15,3 +15,7 @@ warm publication positive,failures,0
 warm publication positive,stale_page_emitted,False
 warm publication positive,mandatory_rows_visible,3
 warm publication,compiler_KVM_calls,0
+process boundary readback,watch_round,os.execv
+process boundary readback,guest_refresh,os.execv
+process boundary readback,same_PID_proves_warm_modules,False
+warm control scope,publication,repeated in-process publication
