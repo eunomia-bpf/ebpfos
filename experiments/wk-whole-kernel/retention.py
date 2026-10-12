@@ -184,8 +184,9 @@ def bundle_raw(path):
 def prune(results, publisher=None):
     results = Path(results)
     if publisher is None:
-        from evidence import publish
-        publisher = publish
+        import importlib
+        import evidence
+        publisher = importlib.reload(evidence).publish
     # Full runs publish concurrently in this shared checkout. Serialize their
     # archive writes and deletions so one cannot remove another's input.
     with (results / '.wk-retention.lock').open('a') as lock:
@@ -235,7 +236,8 @@ def _prune_locked(results, publisher):
                 and preserve_archived_metadata(path, history)]
     # A completed compressed table alone is not the required committed data
     # record. Publish the analysis and extract before any payload deletion.
-    publisher(results, [*completed, *archived])
+    if publisher(results, [*completed, *archived]) is False:
+        return []  # Deferred publication never permits raw retirement.
     removed = []
     for directory in completed:
         # Only completed WK artifacts. Active compilation and KVM recovery

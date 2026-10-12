@@ -85,8 +85,7 @@ class TerminalRetention(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); marker = root/'.build/wk-whole-kernel/retention-publication-time.json'
             marker.parent.mkdir(parents=True); marker.write_text(json.dumps(dict(completed_at=110)))
-            with patch.object(retention, 'ROOT', root), patch.object(retention.subprocess, 'run') as git:
-                git.return_value.stdout = '100\n'
+            with patch.object(retention, 'ROOT', root), patch('publication.last_publication',return_value=100):
                 self.assertEqual(retention.last_publication(), 110)
 
     def test_missing_blob_keeps_original_and_reports_only_verified_links(self):
@@ -106,10 +105,10 @@ class TerminalRetention(unittest.TestCase):
             def command(argv, **kwargs):
                 commands.append(argv)
                 return type('Result', (), dict(returncode=0, stdout='', stderr=''))()
-            with patch.object(retention, 'ROOT', root), patch.object(retention.subprocess, 'run', side_effect=command), patch.object(retention.subprocess, 'check_output', return_value=b'published'):
+            with patch.object(retention, 'ROOT', root), patch('publication.submit',return_value=True) as submitted:
                 retention.commit_publication(['phase.md'])
             self.assertFalse(any(cmd[1] == 'commit' for cmd in commands))
-            self.assertEqual(sum(cmd[1] == 'push' for cmd in commands), 1)
+            submitted.assert_called_once_with(root,['phase.md'])
 
     def test_helper_failure_retains_selection_without_claiming_completion(self):
         with tempfile.TemporaryDirectory() as tmp:

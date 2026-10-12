@@ -168,20 +168,8 @@ def main():
         state['elapsed_seconds'] = time.monotonic() - started
         report()
         paths = [str(stem.with_suffix('.md').relative_to(ROOT)), str(stem.with_suffix('.csv').relative_to(ROOT))]
-        while (ROOT / '.git/index.lock').exists():
-            time.sleep(1)
-        subprocess.run(['git', 'add', '--', *paths], cwd=ROOT, check=True)
-        subprocess.run(['git', 'commit', '--only', '-m', 'wk: record generic typed-store image build and sequential handoff', '--', *paths], cwd=ROOT, check=True)
-        commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
-        for attempt in range(6):
-            if subprocess.run(['git', 'push', 'origin', 'main'], cwd=ROOT).returncode == 0:
-                break
-            subprocess.run(['git', 'fetch', 'origin', 'main'], cwd=ROOT, check=True)
-            if subprocess.run(['git', 'merge-base', '--is-ancestor', commit, 'origin/main'], cwd=ROOT).returncode == 0:
-                break
-            time.sleep(2)
-        else:
-            raise RuntimeError('image evidence push failed; raw retained')
+        from publication import submit
+        submit(ROOT, paths)
         print(json.dumps(state), flush=True)
 
 

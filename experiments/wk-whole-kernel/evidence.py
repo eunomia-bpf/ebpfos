@@ -267,7 +267,7 @@ def render(name, data):
     return text, output.getvalue()
 
 
-def publish(results, sources):
+def publish(results, sources, extra_paths=()):
     """Explicit-path publication; a failed push leaves all raw payloads intact."""
     paths = []
     for source in sources:
@@ -279,19 +279,18 @@ def publish(results, sources):
         for suffix,body in [('md',text),('csv',table)]:
             path=directory/(name+'.'+suffix);path.write_text(body)
             paths.append(str(path.relative_to(ROOT)))
+    paths.extend(extra_paths)
     if not paths:return
-    def git(*args):
-        for attempt in range(3):
-            while (ROOT/'.git/index.lock').exists():time.sleep(1)
-            result=subprocess.run(['git',*args],cwd=ROOT,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-            if result.returncode==0:return result
-            if 'index.lock' not in result.stdout and 'cannot lock ref' not in result.stdout:break
-            time.sleep(1)
-        raise RuntimeError('WK evidence publication failed: '+result.stdout)
-    git('add','--',*paths)
-    difference=subprocess.run(['git','diff','--cached','--quiet','--',*paths],cwd=ROOT)
-    if difference.returncode==1:
-        git('commit','--only','-m','WK: publish measured analysis and CSV before retention','--',*paths)
-    elif difference.returncode:
-        raise RuntimeError('WK evidence staged comparison failed')
-    git('push','origin','main')
+    from publication import submit
+    completed_sources = [Path(source) for source in sources if Path(source).is_dir()
+                         and (Path(source)/'whole-run-audit.json.gz').is_file()
+                         and (Path(source)/'summary.json.gz').is_file()]
+    completed = max(completed_sources, key=lambda source:source.name, default=None)
+    # A pre-fix frozen controller may have already written/pushed STATUS via
+    # its old publisher. Resubmit that exact completed page, so a deferred
+    # hub page cannot leave a stale shared-path snapshot in the phase queue.
+    if completed is not None and (completed/'STATUS.md.gz').is_file():
+        status = 'experiments/wk-whole-kernel/STATUS.md'
+        if (ROOT/status).read_bytes() == gzip.decompress((completed/'STATUS.md.gz').read_bytes()):
+            paths.append(status)
+    return submit(ROOT, sorted(set(paths)), completed_run=completed)

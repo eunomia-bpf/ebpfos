@@ -1,0 +1,33 @@
+scope,metric,value
+host publisher repair,host_tests_passed,123
+host publisher repair,new_local_git_controls,9
+host publisher repair,first_suite_tests,71
+host publisher repair,first_suite_errors,1
+host publisher repair,first_failure,hub board fixture still mocked the replaced per-check Git API; updated to shared queue
+host publisher repair,publication_interval_seconds,900
+host publisher repair,all_direct_publishers_replaced,5
+host publisher repair,source_paths,13
+host publisher repair,active_controller_pid,1990491
+host publisher repair,active_controller_alive,True
+host publisher repair,active_progress,load preparation 7700/21598
+host publisher repair,active_image,fb4facfe88af31e04130812ec5385a50ac8d00840bcef2ad13a9e74b7185359e
+host publisher repair,whole_image_admission,pending
+host publisher repair,busybox_closure,pending
+host publisher repair,disk_used_percent,85.06452315284572
+host publisher repair,old_hub_controller,2765875
+host publisher repair,old_hub_scope,3540095
+host publisher repair,old_retention_controller,3433289
+host publisher repair,old_services_stopped,True
+host publisher repair,raw_retained,True
+host publisher repair,interrupted_private_build_removed,/workspaces/repository/.build/wk-hub-checks/20261012T231852048862Z
+host publisher repair,interrupted_private_build_allocated_bytes,325820416
+host publisher repair,interrupted_build_live_references,0
+host publisher repair,disk_percent_after_private_build_removal,84.79070612311561
+host publisher repair,interrupted_scope_raw_retained,True
+host publisher repair,retired_kernel_build,/workspaces/repository/.build/wk-typed-store-e538a77cc
+host publisher repair,retired_kernel_build_pin,e538a77cc8a35f90582decefc2301e79445fe9a1
+host publisher repair,retired_kernel_build_allocated_bytes,211652608
+host publisher repair,retired_kernel_build_live_references,0
+host publisher repair,retired_kernel_build_external_symlinks,0
+host publisher repair,retained_active_queued_artifact_hashes_unchanged,4
+host publisher repair,disk_percent_after_old_kernel_tree_removal,84.86945340440313

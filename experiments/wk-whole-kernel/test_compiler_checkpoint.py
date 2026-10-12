@@ -117,24 +117,25 @@ class Checkpoint(unittest.TestCase):
         failure = json.loads(gzip.decompress((self.run/'compiler-checkpoint-publication-failure.json.gz').read_bytes()))
         self.assertEqual(failure, dict(error='git push failed', raw_retained=True))
 
-    def test_linking_follows_successful_compile_publication_and_republishes_outcome(self):
+    def test_shared_inputs_and_outcome_submit_in_one_publication(self):
         from unittest.mock import Mock
         observed=[]
-        def publication(*args):observed.append('publish')
+        def publication(*args):observed.append('publish');return True
         def links(*args):
-            self.assertEqual(observed,['publish']);observed.append('link')
+            self.assertEqual(observed,[]);observed.append('link')
             return dict(linked=2,released_bytes=8192)
         with patch('evidence.publish',side_effect=publication),patch('cache_input_links.link_inputs',side_effect=links):
             self.assertTrue(checkpoint.publish_checkpoint(self.run,{'root','callee'},self.inventory,self.rows,self.metrics))
-        self.assertEqual(observed,['publish','link','publish'])
+        self.assertEqual(observed,['link','publish'])
         text,table=render(self.run.name,metadata(self.root,self.run))
         self.assertIn('byte-identical existing compressed CAS',text)
         self.assertIn('released_bytes,8192',table)
 
-    def test_failed_publication_never_relinks_unpublished_inputs(self):
-        with patch('evidence.publish',side_effect=RuntimeError('not pushed')),patch('cache_input_links.link_inputs') as links:
+    def test_failed_publication_retains_shared_consumed_inputs_and_outcome(self):
+        with patch('evidence.publish',side_effect=RuntimeError('not pushed')),patch('cache_input_links.link_inputs',return_value=dict(linked=2,released_bytes=8192)) as links:
             self.assertFalse(checkpoint.publish_checkpoint(self.run,{'root','callee'},self.inventory,self.rows,self.metrics))
-        links.assert_not_called()
+        links.assert_called_once_with(self.run)
+        self.assertTrue((self.run/'compiler-checkpoint.json.gz').exists())
 
     def test_legacy_checkpoint_without_cause_census_is_not_reported_as_zero(self):
         data, _ = self.record()

@@ -105,6 +105,46 @@ class Evidence(unittest.TestCase):
             prune(results,publisher=lambda *args:None)
             self.assertFalse(runs[0].exists())
 
+    def test_shared_publication_cooldown_keeps_raw_and_generated_inputs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            results=Path(tmp);run=results/'wk-20261010T000001Z';run.mkdir()
+            (run/'objects').mkdir();(run/'objects/real.o.gz').write_bytes(gzip.compress(b'actual object'))
+            (run/'summary.json.gz').write_bytes(gzip.compress(json.dumps(dict(diagnostic=False)).encode()))
+            (run/'per-function.jsonl.gz').write_bytes(gzip.compress(b'{}\n'))
+            self.assertEqual(prune(results,publisher=lambda *args:False),[])
+            self.assertTrue((run/'objects/real.o.gz').exists())
+            self.assertTrue((run/'summary.json.gz').exists())
+
+    def test_completed_frozen_controller_resubmits_exact_full_status(self):
+        import evidence
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);run=root/'results/wk-20261012T000001Z';run.mkdir(parents=True)
+            for name in ('summary.json.gz','whole-run-audit.json.gz'):
+                (run/name).write_bytes(gzip.compress(b'{}'))
+            status=root/'experiments/wk-whole-kernel/STATUS.md';status.parent.mkdir(parents=True)
+            status.write_bytes(b'full completed counts')
+            (run/'STATUS.md.gz').write_bytes(gzip.compress(status.read_bytes()))
+            with patch.object(evidence,'ROOT',root),patch.object(evidence,'metadata',return_value={}),patch.object(evidence,'render',return_value=('analysis','key,data\n')),patch('publication.submit',return_value=True) as submit:
+                self.assertTrue(evidence.publish(run.parent,[run]))
+            self.assertIn('experiments/wk-whole-kernel/STATUS.md',submit.call_args.args[1])
+            self.assertEqual(submit.call_args.kwargs['completed_run'],run)
+
+    def test_completed_report_preserves_a_newer_scoped_status_page(self):
+        import evidence
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);run=root/'results/wk-20261012T000001Z';run.mkdir(parents=True)
+            for name in ('summary.json.gz','whole-run-audit.json.gz'):
+                (run/name).write_bytes(gzip.compress(b'{}'))
+            status=root/'experiments/wk-whole-kernel/STATUS.md';status.parent.mkdir(parents=True)
+            status.write_bytes(b'newer scoped board')
+            (run/'STATUS.md.gz').write_bytes(gzip.compress(b'full completed counts'))
+            with patch.object(evidence,'ROOT',root),patch.object(evidence,'metadata',return_value={}),patch.object(evidence,'render',return_value=('analysis','key,data\n')),patch('publication.submit',return_value=True) as submit:
+                evidence.publish(run.parent,[run])
+            self.assertNotIn('experiments/wk-whole-kernel/STATUS.md',submit.call_args.args[1])
+            self.assertEqual(status.read_bytes(),b'newer scoped board')
+
     def test_csv_extract_distinguishes_partial_and_completed_times(self):
         summary=dict(denominator=20965,measured=20965,compiled=14000,admitted=3000,
             closure_complete=2600,clusters=[dict(cause='dependency not compiled',functions=9000)],

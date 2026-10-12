@@ -1,0 +1,177 @@
+"""One durable WK publication phase across all background publishers."""
+from contextlib import contextmanager
+import fcntl
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import time
+
+INTERVAL = 900
+
+
+def git(root, *args):
+    for attempt in range(6):
+        while (root/'.git/index.lock').exists():
+            time.sleep(1)
+        result = subprocess.run(['git', *args], cwd=root, capture_output=True)
+        if result.returncode == 0:
+            return result.stdout
+        if b'index.lock' not in result.stderr and b'cannot lock ref' not in result.stderr:
+            break
+        time.sleep(1)
+    raise RuntimeError('WK phase publication failed: '+(result.stdout+result.stderr).decode(errors='replace'))
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def state_path(root):
+    return root/'.build/wk-whole-kernel/publication.json'
+
+
+def save(path, state):
+    temporary = path.with_suffix('.tmp')
+    temporary.write_text(json.dumps(state, sort_keys=True))
+    temporary.replace(path)
+
+
+@contextmanager
+def locked(root):
+    path = state_path(root)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.with_suffix('.lock').open('a') as stream:
+        fcntl.flock(stream, fcntl.LOCK_EX)
+        yield path
+
+
+def last_publication(root):
+    # Include manual WK steps and the old publishers, not only this service.
+    rows = git(root, 'log', '-1000', '--format=%ct %s').decode().splitlines()
+    return max((float(row.split(' ', 1)[0]) for row in rows
+                if row.split(' ', 1)[1].lower().startswith('wk:')), default=0)
+
+
+def published(root, paths):
+    for path, expected in paths.items():
+        try:
+            actual = git(root, 'show', 'origin/main:'+path)
+        except RuntimeError:
+            return False
+        if digest(actual) != expected:
+            return False
+    return True
+
+
+def _push(root, path, state, now):
+    receipt = state['committed']
+    try:
+        git(root, 'push', 'origin', 'main')
+    except RuntimeError:
+        # Another lane's push may already contain this phase.
+        git(root, 'merge-base', '--is-ancestor', receipt['commit'], 'origin/main')
+    git(root, 'merge-base', '--is-ancestor', receipt['commit'], 'origin/main')
+    for name, expected in receipt['paths'].items():
+        if digest(git(root, 'show', receipt['commit']+':'+name)) != expected:
+            raise RuntimeError('WK committed phase differs from selected evidence: '+name)
+        if state['paths'].get(name) == expected:
+            state['paths'].pop(name)
+    state['last'] = max(state.get('last', 0), now)
+    state.pop('committed')
+    save(path, state)
+
+
+def _flush(root, path, state, now, completed_run=None):
+    # Retry an existing commit's push even during cooldown; never commit twice.
+    if state.get('committed'):
+        _push(root, path, state, now)
+        return True
+    paths = state.get('paths', {})
+    if not paths:
+        return False
+    completed = False
+    if completed_run is not None:
+        import gzip
+        run = Path(completed_run)
+        completed = (run/'whole-run-audit.json.gz').is_file() and (run/'summary.json.gz').is_file()
+        if completed:
+            summary = json.loads(gzip.decompress((run/'summary.json.gz').read_bytes()))
+            completed = not summary.get('diagnostic', True)
+        if not completed:
+            raise ValueError('publication interval exception requires an audited completed full run')
+    if not completed and now-max(state.get('last', 0), last_publication(root)) < INTERVAL:
+        return False
+    # A changed shared file must be submitted again; never overwrite its edits.
+    for name, expected in paths.items():
+        if digest((root/name).read_bytes()) != expected:
+            raise RuntimeError('WK pending publication changed before batching: '+name)
+    selected = sorted(paths)
+    git(root, 'add', '--', *selected)
+    git(root, 'diff', '--cached', '--check', '--', *selected)
+    difference = subprocess.run(['git', 'diff', '--cached', '--quiet', '--', *selected], cwd=root)
+    if difference.returncode not in (0, 1):
+        raise RuntimeError('WK staged phase comparison failed')
+    if difference.returncode == 1:
+        message = ('WK: publish completed whole-image counts and batched evidence' if completed
+                   else 'WK: publish batched lane evidence and verified steps')
+        output = git(root, 'commit', '--only', '-m', message, '--', *selected)
+        import re
+        match = re.search(rb'\[main ([0-9a-f]+)\]', output)
+        if not match:
+            raise RuntimeError('WK phase commit identity unavailable: '+output.decode())
+        commit = match[1].decode()
+        # Save before push, preserving retry state and raw on a failed push.
+        state['committed'] = dict(commit=commit, paths=dict(paths))
+        state['last'] = now
+        save(path, state)
+        _push(root, path, state, now)
+    else:
+        git(root, 'push', 'origin', 'main')
+        if not published(root, paths):
+            raise RuntimeError('WK selected evidence has not been pushed')
+        state['paths'] = {}
+        save(path, state)
+    return True
+
+
+def submit(root, paths, *, completed_run=None, now=None):
+    """Queue exact selected paths; defer without stopping compilation or KVM."""
+    root = Path(root)
+    with locked(root) as path:
+        state = json.loads(path.read_text()) if path.exists() else dict(paths={})
+        requested = {name:digest((root/name).read_bytes()) for name in paths}
+        state.setdefault('paths', {}).update(requested)
+        save(path, state)
+        _flush(root, path, state, time.time() if now is None else now, completed_run)
+        return published(root, requested)
+
+
+def flush(root, now=None):
+    root = Path(root)
+    with locked(root) as path:
+        if not path.exists():
+            return False
+        state = json.loads(path.read_text())
+        return _flush(root, path, state, time.time() if now is None else now)
+
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--watch', action='store_true')
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parents[2]
+    while True:
+        try:
+            if flush(root):
+                print('WK phase publication flushed', flush=True)
+        except RuntimeError as error:
+            print(str(error), flush=True)
+        if not args.watch:
+            break
+        time.sleep(30)
+
+
+if __name__ == '__main__':
+    main()

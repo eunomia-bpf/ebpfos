@@ -1,0 +1,136 @@
+import gzip
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import time
+import unittest
+from concurrent.futures import ThreadPoolExecutor
+from unittest.mock import patch
+
+import publication
+
+
+class Publication(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)/'repo'
+        self.remote = Path(self.tmp.name)/'remote.git'
+        subprocess.run(['git','init','--bare',str(self.remote)],check=True,capture_output=True)
+        subprocess.run(['git','init','--initial-branch=main',str(self.root)],check=True,capture_output=True)
+        self.command('config','user.name','WK test')
+        self.command('config','user.email','wk@example.invalid')
+        self.command('remote','add','origin',str(self.remote))
+        self.write('initial','initial')
+        self.command('add','--','initial')
+        self.command('commit','-m','WK: previous verified step')
+        self.command('push','-u','origin','main')
+        self.previous = publication.last_publication(self.root)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def command(self,*args):
+        return subprocess.check_output(['git',*args],cwd=self.root,stderr=subprocess.DEVNULL)
+
+    def write(self,path,body):
+        target=self.root/path;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(body)
+        return path
+
+    def count(self):
+        return int(self.command('rev-list','--count','HEAD'))
+
+    def test_different_publishers_and_scope_updates_share_one_commit(self):
+        a=self.write('hub.md','running')
+        b=self.write('retention.csv','counts')
+        self.assertFalse(publication.submit(self.root,[a],now=self.previous+1))
+        self.assertFalse(publication.submit(self.root,[b],now=self.previous+2))
+        self.write(a,'completed named verdict')
+        self.assertFalse(publication.submit(self.root,[a],now=self.previous+3))
+        self.assertEqual(self.count(),1)
+        self.assertFalse(publication.flush(self.root,now=self.previous+899))
+        self.assertTrue(publication.flush(self.root,now=self.previous+900))
+        self.assertEqual(self.count(),2)
+        self.assertEqual(self.command('show','origin/main:hub.md'),b'completed named verdict')
+        self.assertEqual(set(self.command('diff-tree','--no-commit-id','--name-only','-r','HEAD').decode().splitlines()),{a,b})
+
+    def test_manual_wk_commit_starts_shared_cooldown(self):
+        a=self.write('new.md','new')
+        self.assertFalse(publication.submit(self.root,[a],now=self.previous+899))
+        self.assertEqual(self.count(),1)
+
+    def test_persistent_state_blocks_next_phase_after_restart(self):
+        a=self.write('a.md','a')
+        publication.submit(self.root,[a],now=self.previous+900)
+        b=self.write('b.md','b')
+        self.assertFalse(publication.submit(self.root,[b],now=self.previous+901))
+        self.assertFalse(publication.flush(self.root,now=self.previous+1799))
+        self.assertTrue(publication.flush(self.root,now=self.previous+1800))
+        self.assertEqual(self.count(),3)
+
+    def test_failed_push_retries_exact_commit_without_new_commit(self):
+        a=self.write('a.md','a')
+        actual=publication.git
+        def fail(root,*args):
+            if args[0]=='push':raise RuntimeError('remote unavailable')
+            return actual(root,*args)
+        with patch.object(publication,'git',side_effect=fail):
+            with self.assertRaises(RuntimeError):publication.submit(self.root,[a],now=self.previous+900)
+        self.assertEqual(self.count(),2)
+        state=json.loads(publication.state_path(self.root).read_text())
+        self.assertIn('committed',state)
+        self.assertTrue(publication.flush(self.root,now=self.previous+901))
+        self.assertEqual(self.count(),2)
+        self.assertEqual(self.command('show','origin/main:a.md'),b'a')
+
+    def test_failed_push_preserves_newer_submission_until_next_interval(self):
+        a=self.write('a.md','a')
+        actual=publication.git
+        with patch.object(publication,'git',side_effect=lambda root,*args: (_ for _ in ()).throw(RuntimeError('offline')) if args[0]=='push' else actual(root,*args)):
+            with self.assertRaises(RuntimeError):publication.submit(self.root,[a],now=self.previous+900)
+        self.write(a,'next completed phase')
+        self.assertFalse(publication.submit(self.root,[a],now=self.previous+901))
+        self.assertEqual(self.count(),2)
+        self.assertFalse(publication.flush(self.root,now=self.previous+1799))
+        self.assertTrue(publication.flush(self.root,now=self.previous+1801))
+        self.assertEqual(self.count(),3)
+
+    def test_foreign_staged_file_remains_outside_explicit_commit(self):
+        foreign=self.write('foreign','foreign')
+        self.command('add','--',foreign)
+        a=self.write('a.md','a')
+        self.assertTrue(publication.submit(self.root,[a],now=self.previous+900))
+        self.assertEqual(self.command('diff','--cached','--name-only').decode().strip(),foreign)
+        self.assertEqual(self.command('diff-tree','--no-commit-id','--name-only','-r','HEAD').decode().strip(),a)
+
+    def test_changed_shared_file_is_preserved_and_requires_new_submission(self):
+        a=self.write('a.md','a')
+        publication.submit(self.root,[a],now=self.previous+1)
+        self.write(a,'concurrent edit')
+        with self.assertRaisesRegex(RuntimeError,'changed before batching'):
+            publication.flush(self.root,now=self.previous+900)
+        self.assertEqual((self.root/a).read_text(),'concurrent edit')
+        self.assertEqual(self.count(),1)
+        self.assertTrue(publication.submit(self.root,[a],now=self.previous+900))
+
+    def test_completed_full_run_is_the_only_interval_exception(self):
+        a=self.write('status.md','completed counts')
+        run=self.root/'results/wk-full';run.mkdir(parents=True)
+        (run/'summary.json.gz').write_bytes(gzip.compress(json.dumps(dict(diagnostic=False)).encode()))
+        with self.assertRaisesRegex(ValueError,'audited completed full'):
+            publication.submit(self.root,[a],completed_run=run,now=self.previous+1)
+        (run/'whole-run-audit.json.gz').write_bytes(gzip.compress(b'{}'))
+        self.assertTrue(publication.submit(self.root,[a],completed_run=run,now=self.previous+1))
+        b=self.write('next.md','next')
+        self.assertFalse(publication.submit(self.root,[b],now=self.previous+2))
+
+    def test_concurrent_publishers_have_only_one_commit(self):
+        a=self.write('a.md','a');b=self.write('b.md','b')
+        with ThreadPoolExecutor(2) as pool:
+            list(pool.map(lambda name:publication.submit(self.root,[name],now=self.previous+900),[a,b]))
+        self.assertEqual(self.count(),2)
+        self.assertTrue(publication.flush(self.root,now=self.previous+1800))
+        self.assertEqual(self.count(),3)
+
+
+if __name__=='__main__':unittest.main()

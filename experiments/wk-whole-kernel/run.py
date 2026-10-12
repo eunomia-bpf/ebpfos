@@ -1046,24 +1046,9 @@ def publish_status(run):
     path = 'experiments/wk-whole-kernel/STATUS.md'
     with gzip.open(run/'STATUS.md.gz', 'rt') as stream:
         (HERE/'STATUS.md').write_text(stream.read())
-    commands = [
-        ['git', 'status', '--short'],
-        ['git', 'add', '--', path],
-        ['git', 'commit', '--only', '-m', 'WK: publish whole-image compilation and stock admission results', '--', path],
-        ['git', 'push', 'origin', 'main'],
-    ]
-    for number, argv in enumerate(commands):
-        attempt = 0
-        while True:
-            while (ROOT/'.git/index.lock').exists(): time.sleep(1)
-            rc, text = invoke(argv, run/'git'/f'{number}-{attempt}.gz', timeout=180)
-            if not rc: break
-            if 'index.lock' in text:
-                attempt += 1; time.sleep(1); continue
-            packed(run/'publish-failure.json.gz', json.dumps(dict(argv=argv, rc=rc, output=text)).encode())
-            print(f'report publication failed at {argv[:2]}; evidence {run}/publish-failure.json.gz', flush=True)
-            return False
-    return True
+    from evidence import publish
+    return publish(ROOT/'results', [run], extra_paths=[path])
+
 
 
 def audit_results(run):

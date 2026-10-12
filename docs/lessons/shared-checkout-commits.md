@@ -10,6 +10,16 @@ A shared main checkout can have another lane’s paths staged or its push in fli
 
 ## What happened
 
+WK's [October 12 shared publication repair/CSV](../history/wk-runs/wk-publication-batching-20261012.md)
+records six selected-hub commits in one minute despite the retention publisher's
+own cooldown. Each scope committed its pending and completed records separately;
+independent publishers did not share a phase. One durable selected-path queue
+now covers all WK publishers and manual WK timestamps, with a 900-second global
+interval outside audited full-run completion. Failed pushes retain their commit
+receipt and raw; retry never creates a second commit. 123 host controls include
+nine real local-Git cases. The full native-set controller continues unchanged;
+no admission gain comes from the publication repair.
+
 RT's [typed static publication](../../experiments/rt-component-runtime/direct-analysis.md)
 in `fa12ef3c5` repeats the shared-document race on October 12. Its pre-staging
 diff showed only the RT row in `docs/implementation.md`; the pushed commit

@@ -42,29 +42,8 @@ PUBLICATION_INTERVAL = 15 * 60
 
 
 def commit_publication(paths):
-    def git(*args):
-        for attempt in range(3):
-            while (ROOT/'.git/index.lock').exists():
-                time.sleep(1)
-            result = subprocess.run(['git', *args], cwd=ROOT, capture_output=True, text=True)
-            if result.returncode == 0:
-                return result.stdout
-            if 'index.lock' not in result.stderr and 'cannot lock ref' not in result.stderr:
-                break
-            time.sleep(1)
-        raise RuntimeError('retention publication failed: '+result.stdout+result.stderr)
-    git('add', '--', *paths)
-    git('diff', '--cached', '--check', '--', *paths)
-    changed = subprocess.run(['git', 'diff', '--cached', '--quiet', '--', *paths], cwd=ROOT)
-    if changed.returncode == 1:
-        git('commit', '--only', '-m', 'WK: publish terminal input retention evidence', '--', *paths)
-    elif changed.returncode != 0:
-        raise RuntimeError('retention staged comparison failed')
-    # A failed push can leave this exact phase committed locally. Retry that
-    # push without manufacturing a second commit or discarding phase raw.
-    git('push', 'origin', 'HEAD:main')
-    for path in paths:
-        assert subprocess.check_output(['git', 'show', 'origin/main:'+path], cwd=ROOT) == (ROOT/path).read_bytes()
+    from publication import submit
+    return submit(ROOT, paths)
 
 
 def publish_phase(raw):
@@ -113,17 +92,16 @@ def publish_phase(raw):
     for suffix, body in [('md', text), ('csv', csv_body)]:
         path = history/(raw.name+'.'+suffix); path.write_text(body)
         paths.append(str(path.relative_to(ROOT)))
-    commit_publication(paths)
+    return commit_publication(paths)
 
 
 def last_publication():
     """Persist cooldown across restarts, including the former publisher's commits."""
-    result = subprocess.run(['git', 'log', '-1', '--format=%ct', '--',
-                             'docs/history/wk-runs/wk-input-retention-*'],
-                            cwd=ROOT, capture_output=True, text=True, check=True)
+    from publication import last_publication as latest
     marker = ROOT/'.build/wk-whole-kernel/retention-publication-time.json'
     completed = json.loads(marker.read_text())['completed_at'] if marker.exists() else 0
-    return max(float(result.stdout.strip() or 0), completed)
+    return max(latest(ROOT), completed)
+
 
 
 class PhasePublisher:
@@ -154,7 +132,8 @@ class PhasePublisher:
         now = time.time() if now is None else now
         if not self.pending or now-self.last < PUBLICATION_INTERVAL: return False
         raw = self.pending[0]
-        publish_phase(raw)  # Failure keeps all phase raw and prevents retirement.
+        if publish_phase(raw) is False:  # Shared cooldown retains raw for this phase.
+            return False
         self.last = now if supplied_time else time.time()
         marker = ROOT/'.build/wk-whole-kernel/retention-publication-time.json'
         marker.parent.mkdir(parents=True, exist_ok=True)
@@ -211,6 +190,8 @@ def main():
             if 100*(disk.f_blocks-disk.f_bfree)/disk.f_blocks >= 84:
                 outcome = publisher.collect()
                 if outcome: print(json.dumps(outcome, sort_keys=True), flush=True)
+        from publication import flush
+        flush(ROOT)
         publisher.flush()
         if not active and not publisher.pending: break
         time.sleep(30)

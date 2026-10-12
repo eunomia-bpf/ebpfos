@@ -22,6 +22,7 @@ from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
+from publication import submit, flush, published
 from hub_board import HUBS, merge
 from hub_sources import snapshot, build_all, assembly_passes
 
@@ -484,34 +485,7 @@ def publish(raw, revision, error=None, pending=False):
         board=dict(rows=list(merged.values()),raw=str(raw.relative_to(ROOT)),note=f"Pushed rules `{revision[:12]}`; verifier image `{(result.get('image') or 'unavailable')[:12]}`; [scoped evidence/CSV](../../docs/history/wk-runs/{stem}.md). "+delta_note+f"Measured hubs: {', '.join(row['function'] for row in result['rows'])}; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits.")
         target=HERE/'hubs.json';temporary=target.with_suffix('.json.tmp');temporary.write_text(json.dumps(board,indent=2)+'\n');temporary.replace(target)
         status=HERE/'STATUS.md';status.write_text(merge(status.read_text(),board));paths += [str(target.relative_to(ROOT)),str(status.relative_to(ROOT))]
-    for n,args in enumerate([['git','add','--',*paths],['git','diff','--cached','--check','--',*paths],['git','commit','--only','-m','WK: publish scoped selected-hub incremental check','--',*paths],['git','push','origin','main']]):
-        while (ROOT/'.git/index.lock').exists():time.sleep(1)
-        attempt=0
-        already_published=False
-        while True:
-            p=subprocess.run(args,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);packed(raw/'git'/f'{n}-{attempt}.gz',p.stdout)
-            if p.returncode and (b'index.lock' in p.stdout or b'cannot lock ref' in p.stdout) and attempt<3:
-                attempt+=1;time.sleep(1);continue
-            if p.returncode and n==3:
-                # Another shared-checkout push may already have published
-                # our committed evidence while this push was rejected.
-                try:
-                    already_published=all(subprocess.check_output(
-                        ['git','show','origin/main:'+path],cwd=ROOT)==(ROOT/path).read_bytes()
-                        for path in paths[:2])
-                except subprocess.CalledProcessError:
-                    already_published=False
-                if already_published:
-                    print('hub analysis/CSV already published by concurrent push',flush=True)
-                    break
-            break
-        if p.returncode and not already_published:
-            if n==2 and all(subprocess.check_output(['git','show','HEAD:'+path],cwd=ROOT)==(ROOT/path).read_bytes() for path in paths):continue
-            raise RuntimeError('hub publication failed: '+p.stdout.decode()[-1500:])
-    for path in paths[:2]:
-        if subprocess.check_output(['git','show','origin/main:'+path],cwd=ROOT)!=(ROOT/path).read_bytes():raise RuntimeError('hub analysis/extract not published')
-    if not pending and (raw/'per-function.jsonl.gz').is_file():
-        for name in ('load-objects','objects','units'):shutil.rmtree(raw/name,ignore_errors=True)
+    return submit(ROOT, paths)
 
 
 def retain_scope_manifests(raw):
@@ -547,7 +521,6 @@ def check(revision,parent,kernel_build=None):
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ');raw=ROOT/'results'/('wk-hubs-'+stamp);raw.mkdir()
     build=ROOT/'.build/wk-hub-checks'/stamp;build.mkdir(parents=True)
     packed(raw/'controller.py.gz',Path(__file__).read_bytes());error=None
-    publish(raw,revision,pending=True)
     try:scoped(revision,parent,raw,build,kernel_build)
     except BaseException as exception:
         detail=exception_output(exception)
@@ -555,12 +528,27 @@ def check(revision,parent,kernel_build=None):
         if detail:error+=' Output: '+detail.decode(errors='replace')[-4000:].replace('\n',' | ')
         packed(raw/'failure.txt.gz',traceback.format_exc().encode()+b'\n'+detail)
         print(error,flush=True)
-    publish(raw,revision,error)
+    packed(raw/'scope-closed.json.gz', dict(revision=revision,error=error))
+    pushed = publish(raw,revision,error)
     shutil.rmtree(build)
-    retain_scope_manifests(raw)
-    retire_scope(raw)
-    if error:raise RuntimeError('scoped check incomplete (published): '+error)
+    if pushed:
+        retain_scope_manifests(raw)
+        retire_scope(raw)
+    if error:raise RuntimeError('scoped check incomplete (evidence queued or published): '+error)
     return raw
+
+
+def retire_ready_scopes():
+    for raw in sorted((ROOT/'results').glob('wk-hubs-*')):
+        if not (raw/'scope-closed.json.gz').is_file():
+            continue
+        paths = {f'docs/history/wk-runs/{raw.name}.{suffix}':
+                 __import__('hashlib').sha256((ROOT/f'docs/history/wk-runs/{raw.name}.{suffix}').read_bytes()).hexdigest()
+                 for suffix in ('md','csv')
+                 if (ROOT/f'docs/history/wk-runs/{raw.name}.{suffix}').is_file()}
+        if len(paths)==2 and published(ROOT,paths):
+            retain_scope_manifests(raw)
+            retire_scope(raw)
 
 
 def watch(parent):
@@ -595,6 +583,8 @@ def watch(parent):
         persist()
     if not saved:attempt(cursor)
     while True:
+        flush(ROOT)
+        retire_ready_scopes()
         ran=False
         for revision in pushed_events(cursor):
             changed=rule_change(cursor,revision)

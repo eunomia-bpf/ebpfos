@@ -91,6 +91,7 @@ class HubChecks(unittest.TestCase):
                  patch.object(hub_checks,'publish') as published, \
                  patch.object(hub_checks,'retain_scope_manifests'),patch.object(hub_checks,'retire_scope'):
                 with self.assertRaisesRegex(RuntimeError,'missing.h'):hub_checks.check('revision',root/'parent')
+            published.assert_called_once()
             error=published.call_args.args[2]
             self.assertIn('actual dependency scan',error)
             self.assertIn("'missing.h' file not found",error)
@@ -213,44 +214,32 @@ class HubChecks(unittest.TestCase):
             with patch.object(hub_checks,'ROOT',root),patch.object(hub_checks,'HERE',here):
                 self.assertEqual(hub_checks.previous_hub_result(),(reference,expected))
 
-    def test_pending_publication_retries_concurrent_remote_ref_race(self):
-        import subprocess
+    def test_pending_and_finished_evidence_use_shared_queue_without_raw_deletion(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);here=root/'experiments/wk-whole-kernel';here.mkdir(parents=True)
             raw=root/'results/wk-hubs-control';raw.mkdir(parents=True)
             (root/'docs/history/wk-runs').mkdir(parents=True)
-            pushes=[]
-            def invoke(args,**kwargs):
-                if args[:2]==['git','push']:
-                    pushes.append(args)
-                    if len(pushes)==1:return subprocess.CompletedProcess(args,1,b'cannot lock ref refs/heads/main: expected older head')
-                return subprocess.CompletedProcess(args,0,b'OK')
-            def published(args,**kwargs):
-                return (root/args[-1].split(':',1)[1]).read_bytes()
-            with patch.object(hub_checks,'ROOT',root),patch.object(hub_checks,'HERE',here),patch.object(hub_checks.subprocess,'run',side_effect=invoke),patch.object(hub_checks.subprocess,'check_output',side_effect=published),patch.object(hub_checks.time,'sleep'):
-                hub_checks.publish(raw,'pushed-revision',pending=True)
-            self.assertEqual(len(pushes),2)
-            self.assertTrue((root/'docs/history/wk-runs/wk-hubs-control.csv').is_file())
+            hub_checks.packed(raw/'unpublished-payload.json.gz',{'real':True})
+            with patch.object(hub_checks,'ROOT',root),patch.object(hub_checks,'HERE',here),patch.object(hub_checks,'submit',return_value=False) as queued:
+                self.assertFalse(hub_checks.publish(raw,'pushed-revision',pending=True))
+                self.assertFalse(hub_checks.publish(raw,'pushed-revision',error='actual failure'))
+            self.assertEqual(queued.call_count,2)
+            self.assertTrue((raw/'unpublished-payload.json.gz').exists())
+            self.assertIn('actual failure',(root/'docs/history/wk-runs/wk-hubs-control.md').read_text())
 
-    def test_rejected_push_accepts_only_exact_published_evidence(self):
-        import subprocess
-        for matching in (True,False):
-            with self.subTest(matching=matching),tempfile.TemporaryDirectory() as directory:
-                root=Path(directory);here=root/'experiments/wk-whole-kernel';here.mkdir(parents=True)
-                raw=root/'results/wk-hubs-control';raw.mkdir(parents=True)
-                (root/'docs/history/wk-runs').mkdir(parents=True)
-                hub_checks.packed(raw/'unpublished-payload.json.gz',{'real':True})
-                def invoke(args,**kwargs):
-                    failed=args[:2]==['git','push']
-                    return subprocess.CompletedProcess(args,int(failed),b'remote rejected main -> main (failed)' if failed else b'OK')
-                def published(args,**kwargs):
-                    return (root/args[-1].split(':',1)[1]).read_bytes() if matching else b'older remote evidence'
-                with patch.object(hub_checks,'ROOT',root),patch.object(hub_checks,'HERE',here),patch.object(hub_checks.subprocess,'run',side_effect=invoke),patch.object(hub_checks.subprocess,'check_output',side_effect=published):
-                    if matching:hub_checks.publish(raw,'pushed-revision',pending=True)
-                    else:
-                        with self.assertRaisesRegex(RuntimeError,'hub publication failed'):
-                            hub_checks.publish(raw,'pushed-revision',pending=True)
-                self.assertTrue((raw/'unpublished-payload.json.gz').is_file())
+    def test_deferred_scope_retires_only_after_close_and_exact_pushed_extract(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);raw=root/'results/wk-hubs-control';raw.mkdir(parents=True)
+            history=root/'docs/history/wk-runs';history.mkdir(parents=True)
+            for suffix in ('md','csv'):(history/f'{raw.name}.{suffix}').write_text('actual extract')
+            hub_checks.packed(raw/'per-function.jsonl.gz',{'partial':True})
+            with patch.object(hub_checks,'ROOT',root),patch.object(hub_checks,'published',return_value=False) as pushed,patch.object(hub_checks,'retain_scope_manifests'),patch.object(hub_checks,'retire_scope') as retire:
+                hub_checks.retire_ready_scopes()
+                pushed.assert_not_called();retire.assert_not_called()
+                hub_checks.packed(raw/'scope-closed.json.gz',{'closed':True})
+                hub_checks.retire_ready_scopes();retire.assert_not_called()
+                pushed.return_value=True
+                hub_checks.retire_ready_scopes();retire.assert_called_once_with(raw)
 
     def test_guest_follow_waits_for_new_full_preparation_context(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -309,8 +298,7 @@ class HubChecks(unittest.TestCase):
             hub_checks.packed(raw/'result.json.gz',dict(rows=rows[:2],image='candidate123'+('0'*52),required_real_units=2,compiled=0,admitted=0,closure_complete=0,closed_names=[]))
             def published(args,**kwargs):return (root/args[-1].split(':',1)[1]).read_bytes()
             with patch.object(hub_checks,'ROOT',root),patch.object(hub_checks,'HERE',here),\
-                 patch.object(hub_checks.subprocess,'run',return_value=subprocess.CompletedProcess([],0,b'OK')),\
-                 patch.object(hub_checks.subprocess,'check_output',side_effect=published):
+                 patch.object(hub_checks,'submit',return_value=False):
                 hub_checks.publish(raw,'pushed-revision')
             text=(here/'STATUS.md').read_text()
             self.assertIn('verifier image `candidate123`',text)
