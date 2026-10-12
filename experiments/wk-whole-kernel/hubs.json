@@ -5,6 +5,9 @@
       "function": "_copy_from_user",
       "measurement": {
         "admitted": false,
+        "compilation_cache_key": "073bc6c1900a4fbc613b1633d28ee7bb381e6d5298652d4ac89b0b3d42eeb1f2",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T030809365904Z",
+        "compilation_cached": true,
         "compiled": false,
         "compiler_cause": "assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",
         "compiler_diagnostic": "opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",
@@ -29,6 +32,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "09e499db7e5d020f8c69447350ee4301a378ae73b37dbcd604941030a141edc3",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T030809365904Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -52,12 +58,20 @@
         ],
         "normalized_cause": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#",
         "own_body_verdict": "not_checked",
+        "preparation_cache_key": "8bbac17e3f11eba84689f0ed5e044fd4741464982a6256af0cfffb84f9853323",
+        "preparation_cached": true,
         "rc": -22,
         "shared_state_external": true,
         "stage": "load",
         "stock_verifier_attempted": true,
         "subprogram_verdicts": [],
         "verdict_cache_key": "c2947c41f23b667b1f0bd7888d003579483f37aa6a4443c9dff6e36f3f272b7f",
+        "verdict_cache_origin": {
+          "archive": "0.tar.gz",
+          "load_id": 11038,
+          "run": "/workspaces/repository/results/wk-hubs-20261012T030809365904Z"
+        },
+        "verdict_cached": true,
         "verification": "not_checked",
         "verifier_class": "load_entry",
         "verifier_instruction": null,
@@ -124,6 +138,9 @@
       "function": "__mod_zone_page_state",
       "measurement": {
         "admitted": false,
+        "compilation_cache_key": "e03830d5f70bcfb3278e1ec96ff658aebd09d42fc5d37492035ebb8aab3cb9e2",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T030809365904Z",
+        "compilation_cached": true,
         "compiled": false,
         "compiler_cause": "assembly: typed CPU/context storage binding required",
         "compiler_diagnostic": "assembly: typed CPU/context storage binding required",
@@ -148,6 +165,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "e826837ef7c70a2f27261fe57dd2aab588bc5468ddb1b9fc02cd2fc793ee71df",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T030809365904Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -190,6 +210,8 @@
           "verdict": "rejected"
         },
         "own_body_verdict": "rejected",
+        "preparation_cache_key": "c9fec4d20503ffc4b952f323c76373668fe5ed8a673a7f2357f9eecb7eccd49c",
+        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -224,6 +246,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T030809365904Z",
-  "note": "Pushed rules `c4f59809a187`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T030809365904Z.md). Fixed six-hub compiled/own-body/closure delta +0/+0/+0; 1 diagnostic changes. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T032151202889Z",
+  "note": "Pushed rules `bc323ee90b4c`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T032151202889Z.md). Fixed six-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
