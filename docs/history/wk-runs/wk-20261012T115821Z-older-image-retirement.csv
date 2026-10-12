@@ -1,0 +1,8 @@
+scope,metric,value
+host disk inventory,target,/workspaces/repository/.build/wk-typed-store-5c4c21634
+host disk inventory,allocated_bytes,2005417984
+host disk inventory,processes_scanned,67
+host disk inventory,active_references,0
+host disk inventory,published_records,6
+host disk inventory,before_used_percent,83.42042098681306
+host disk inventory,removal,pending after inventory publication
