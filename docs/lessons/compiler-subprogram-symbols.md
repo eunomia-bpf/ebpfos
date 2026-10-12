@@ -18,6 +18,17 @@ The earlier [dedac4ba Step 19 record](https://github.com/eunomia-bpf/ebpfos/comm
 
 The full-cohort comparison diagnostically rewrote BTF parameter/linkage records while preserving non-BTF section payloads. Separate actual C++ LLVM compiler emission of `shmem_parse_monolithic` and an accepted-BTF execution fixture provided narrower product-path evidence. Real four-vCPU load batches used Clang/LLVM 18.1.3 and Linux 7.1.8 #3; the GCC-built #85 execution fixture was a different image. Raw: `results/i-import-abi-20261004/`. No composed BusyBox result, complete candidate closure or speed improvement followed. Today's compiler must emit coherent metadata directly; the old diagnostic editor is not a product implementation. [Recovered evidence and identities](../history/data/i-import-abi-20261004.tar.gz.md).
 
+The [bounded handoff prototype](../../experiments/proto/continuation-bounded-handoffs/README.md),
+2026-10-12, internalized its private helper but retained the entry's old debug
+name/global locality. Four stock loads reject the resulting void-pointer global
+call contract after seven instructions; no BPF case runs. Recreating metadata
+with the actual local name/linkage admits all four ceilings and matches 7,844
+source comparisons. Initial/final executable sections are identical. The
+intervening C++ declaration build failure is retained. This restores a private
+helper's actual boundary; the Linux step, reader and copy remain independently
+checked globals. All three raw attempts and function/code CSVs are cited in
+the prototype analysis.
+
 ## Root cause
 
 On 2026-10-10 [2fd4a2c8](https://github.com/eunomia-bpf/ebpfos/commit/2fd4a2c8761e07c8cdaea8b0ff3c817d375bde28) records the opposite diagnostic recurrence: changing the LRU writer to external LLVM linkage still leaves DWARF `SPFlagLocalToUnit` and static BTF. The first static-LRU attempt is excluded; existing `normalizeDebugLinkage` makes the actual final BTF global, and the full matrix independently validates the real LRU body before rejecting unmodeled publication at 13 processed instructions. No pointer writer executes. Raw `results/u-typed-pointer-stores-20261010.tar.gz`, `initial-static-lru-attempt/` and `global-matrix-complete-attempt/`; [actual identities, exclusions and verdicts](../../experiments/u-imports/typed-pointer-stores-20261010.md). A source linkage edit alone did not establish the independent-verification boundary.

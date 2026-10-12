@@ -1,0 +1,4 @@
+attempt,build_rc,native_rc,compiled_rc,native_cases,rejected_programs,bpf_comparisons,execution_errors,diagnostic,raw
+1,0,0,0,1961,4,0,0,inherited global BTF contract; all four reject invalid call arguments after seven instructions,results/proto-continuation-bounded-handoffs-20261012-01
+2,1,unrun,unrun,0,0,0,0,mixed auto pointer types in metadata helper; compiler build stopped before KVM,results/proto-continuation-bounded-handoffs-20261012-02
+3,0,0,0,1961,0,7844,0,actual local name/linkage; executable sections unchanged; source comparisons pass,results/proto-continuation-bounded-handoffs-20261012-03

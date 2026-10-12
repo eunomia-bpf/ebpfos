@@ -461,8 +461,17 @@ return. One/sixteen-step forms admit at 403/466 processed instructions and
 the separate copy entry and controller invalidation write: 985,288→498,527
 entries across both quanta. All 7,844 source comparisons preserve pointers,
 both arrays and 1,854,280 ordered reads, zero errors. Re-entry stays native.
-Next compiler question: repeat several record handoffs in a bounded compiled
-outer loop before yielding, preserving remaining source progress and read order.
+The [bounded handoff loop](../experiments/proto/continuation-bounded-handoffs/README.md)
+repeats 1/2/4/8 handoffs per entry, returning pending at the ceiling. All four
+admit at 486/768/1,301/3,015 processed instructions, limits unchanged. Outer
+entries fall 464,308→62,773; all retain 458,425 handoffs, including the longest
+261,631-handoff source case. All 7,844 comparisons preserve pointers, both
+arrays and 1,854,280 ordered reads, zero errors. The inherited-global metadata
+rejection and stopped C++ build are retained; local metadata repairs byte-
+identical executable sections. Re-entry and source lifetime remain open.
+Next compiler question: remove the private handoff's unused context argument
+and check whether a global version verifies independently with the same
+bounded-loop admission and source behavior.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

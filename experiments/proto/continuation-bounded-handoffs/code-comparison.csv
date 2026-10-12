@@ -1,0 +1,5 @@
+variant,bound,text_bytes,entry_bytes,executable_sections_equal
+601,1,1936,192,1
+602,2,1936,192,1
+604,4,1936,192,1
+608,8,1936,192,1
