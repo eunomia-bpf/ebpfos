@@ -30,6 +30,16 @@ class HubChecks(unittest.TestCase):
         checks.append(dict(function='real_helper',verdict='admitted'))
         self.assertEqual(hub_checks.missing_global_checks({'root','real_helper'},checks),[])
 
+    def test_guest_follow_waits_for_new_full_preparation_context(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);old=root/'results/wk-20261011T210138Z';new=root/'results/wk-20261011T235356Z'
+            old.mkdir(parents=True);new.mkdir()
+            (old/'identity.json.gz').touch();(old/'prepared-image.json.gz').touch();(new/'identity.json.gz').touch()
+            with patch.object(hub_checks,'ROOT',root):
+                self.assertEqual(hub_checks.latest_prepared_parent(old),old)
+                (new/'prepared-image.json.gz').touch()
+                self.assertEqual(hub_checks.latest_prepared_parent(old),new)
+
     def test_scoped_manifests_leave_full_completed_quota_intact(self):
         from cache import Cache
         with tempfile.TemporaryDirectory() as directory:

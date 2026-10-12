@@ -5,3 +5,6 @@ scope,requested_hubs,6
 source graph baseline,required_real_units,12
 execution,compiler_calls,0
 execution,KVM_calls,0
+guest-follow host controls,methods_passed,6
+full boundary,next_run,wk-20261011T235356Z
+full boundary,guest_build,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image

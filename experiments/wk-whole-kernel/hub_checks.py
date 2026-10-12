@@ -55,6 +55,16 @@ def read(path):
     return json.loads(gzip.decompress(path.read_bytes()))
 
 
+def latest_prepared_parent(fallback):
+    # Follow only a real full controller's initialized preparation context.
+    # A new identity alone does not yet supply its assembly census/context.
+    candidates=[fallback]
+    for path in (ROOT/'results').glob('wk-20*T*Z'):
+        if (path/'identity.json.gz').is_file() and (path/'prepared-image.json.gz').is_file():
+            candidates.append(path)
+    return max(candidates,key=lambda path:path.name)
+
+
 def source_closure(graph):
     pending = [name for name in HUBS if name in graph]
     selected = set()
@@ -406,7 +416,7 @@ def main():
         watch(args.parent.resolve())
     else:
         revision=git('rev-parse',args.revision or 'refs/remotes/origin/main');subprocess.run(['git','merge-base','--is-ancestor',revision,'refs/remotes/origin/main'],cwd=ROOT,check=True)
-        check(revision,args.parent.resolve())
+        check(revision,latest_prepared_parent(args.parent.resolve()))
 
 
 if __name__=='__main__':main()
