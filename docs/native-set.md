@@ -269,6 +269,7 @@ boundaries await their own interface and context selection.
 | APIC read binding | Kernel-read helper | Register original dispatch: selected APIC driver semantics are not a generic memory read. |
 | APIC write binding | Stock helper/kfunc registry | Register original dispatch: no interface with the selected APIC driver's write operation. |
 | `__const_udelay` | Stock helper/kfunc registry | Register original: no calibrated CPU-delay interface with this loop-count scaling and selected delay implementation. |
+| `ktime_get_with_offset` | `bpf_ktime_get_ns`, `bpf_ktime_get_boot_ns`, `bpf_ktime_get_tai_ns`, coarse clock helper | Register original: normal seqcount-consistent REAL/BOOT/TAI snapshot differs from fast/coarse reads. Actual enum bounds restrict the offset to 0–2. |
 | `strncpy_from_user` | `bpf_copy_from_user_str`, `bpf_probe_read_user_str` | Register original: length excludes NUL, truncation preserves count bytes without forcing NUL, faults retain partial writes. |
 | `strnlen_user` | User-string copy kfunc/helper, `bpf_strlen` | Register original: length includes NUL, overlong result exceeds count, faults return zero; no destination copy. |
 | `check_zeroed_user` | User-copy helper/kfunc | Register original: returns 1/0/`-EFAULT` while checking the complete native access window without copying. |
@@ -279,7 +280,8 @@ Source evidence: [user-copy helper](../kernel/kernel/bpf/helpers.c),
 [original user copy](../kernel/include/linux/uaccess.h),
 [original nofault copy](../kernel/mm/maccess.c),
 [original string copy](../kernel/lib/strncpy_from_user.c),
-[original length](../kernel/lib/strnlen_user.c), and
+[original length](../kernel/lib/strnlen_user.c),
+[original regular clock](../kernel/kernel/time/timekeeping.c), and
 [original zero check](../kernel/lib/usercopy.c).
 
 The [hardware-window implementation/CSVs](../experiments/sc-static-calls/NATIVE-USER-WINDOW-20261012.md)
@@ -296,4 +298,10 @@ consolidates five entries under the original public `memcpy`, `memmove` and
 entries; they are not additional bodies. Local `memcpy_orig`/`memset_orig`
 stay inside the original CPU-alternative dispatchers and are not imported
 as independent C APIs. Historical selection counts above remain snapshots;
-the executable list still registers six functions, with WK measurement pending.
+the executable list now registers eleven functions, with WK measurement pending.
+
+The [regular clock check/CSV](../experiments/sc-static-calls/NATIVE-CLOCK-20261012.md)
+registers the already-declared clock getter without changing its body. The same
+three original caller objects reject on the ten-entry image and admit on the
+eleven-entry image; eight enum controls pass. These are load checks, with no
+clock execution or whole-image gain claimed.

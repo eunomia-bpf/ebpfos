@@ -299,3 +299,9 @@ again stops on default CSV CRLF at the staged check. Normalizing both extracts
 preserves every parsed value; the differential writer now requests LF.
 `results/sc-native-user-window-20261012/first-parent-staged-check.log.gz`
 retains the failed check, whose dependent commit did not run.
+
+The [regular clock check/CSV](../../experiments/sc-static-calls/NATIVE-CLOCK-20261012.md)
+finds six P paths staged before SC staging; its ownership assertion stops both
+staging and the dependent commit. Their publication clears the index before
+SC retries, without changing foreign work. Raw refusal:
+`results/sc-native-clock-20261012/publication-index-refusal.json.gz`.

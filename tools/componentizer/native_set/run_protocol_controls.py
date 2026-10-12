@@ -38,6 +38,14 @@ CASES = [
     (18, "strncpy_ordinary_import_filtered", "reject", "calling kernel function"),
     (26, "strncpy_unknown_signed_count", "reject", "min value is negative"),
     (27, "strncpy_bounded_signed_count", "accept", ""),
+    (28, "ktime_offset_real", "accept", ""),
+    (29, "ktime_offset_boot", "accept", ""),
+    (30, "ktime_offset_tai", "accept", ""),
+    (31, "ktime_offset_negative", "reject", "scalar exceeds declared maximum"),
+    (32, "ktime_offset_sentinel", "reject", "scalar exceeds declared maximum"),
+    (33, "ktime_offset_unknown", "reject", "scalar exceeds declared maximum"),
+    (34, "ktime_offset_bounded", "accept", ""),
+    (28, "ktime_offset_ordinary_import_filtered", "reject", "calling kernel function"),
 ]
 
 def command(argv, **kwargs):

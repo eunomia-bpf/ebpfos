@@ -71,3 +71,12 @@ use the selected Linux min/max component and stock numeric iterator kfuncs;
 they measure no native-set hub or expanded WK admission. The archived ABI
 pass first erased the iterator's pointer-result prototype; committed
 `f24fac1f7` repairs it without weakening kernel argument/state checks.
+
+The [regular clock check/CSV](../../experiments/sc-static-calls/NATIVE-CLOCK-20261012.md)
+records another interface distinction: stock fast/coarse clock helpers do not
+provide the normal seqcount-consistent REAL/BOOT/TAI snapshot. The unchanged
+declared `ktime_get_with_offset` uses an enum to index three entries, so its
+actual BTF sentinel supplies a required 0–2 argument bound. Same-object KVM
+loads move three original callers from rejection to admission; four valid
+controls admit and four invalid/ordinary-import controls reject. None execute,
+and WK whole-image counts remain pending. Raw: `results/sc-native-clock-20261012/`.

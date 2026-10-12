@@ -7,6 +7,8 @@ struct pglist_data;
 struct printk_ringbuffer;
 struct printk_record;
 enum zone_stat_item { CONTROL_FREE_PAGES = 0 };
+enum tk_offsets { TK_OFFS_REAL, TK_OFFS_BOOT, TK_OFFS_TAI, TK_OFFS_MAX };
+extern long long ktime_get_with_offset(enum tk_offsets);
 extern unsigned long _copy_from_user(void *, const void *, unsigned long);
 extern long copy_from_kernel_nofault(void *, const void *, unsigned long);
 extern long strncpy_from_user(char *, const char *, long);
@@ -88,6 +90,23 @@ __attribute__((section("syscall"))) int native_control(void *ctx)
 	if (count < 0 || count > 16)
 		return 0;
 	strncpy_from_user((char *)destination, (const char *)0x1234UL, count);
+#elif CONTROL_CASE == 28
+	ktime_get_with_offset(TK_OFFS_REAL);
+#elif CONTROL_CASE == 29
+	ktime_get_with_offset(TK_OFFS_BOOT);
+#elif CONTROL_CASE == 30
+	ktime_get_with_offset(TK_OFFS_TAI);
+#elif CONTROL_CASE == 31
+	ktime_get_with_offset((enum tk_offsets)-1);
+#elif CONTROL_CASE == 32
+	ktime_get_with_offset(TK_OFFS_MAX);
+#elif CONTROL_CASE == 33
+	ktime_get_with_offset(*(enum tk_offsets *)ctx);
+#elif CONTROL_CASE == 34
+	int offset = *(int *)ctx;
+	if (offset < 0 || offset >= TK_OFFS_MAX)
+		return 0;
+	ktime_get_with_offset((enum tk_offsets)offset);
 #else
 #error unknown CONTROL_CASE
 #endif
