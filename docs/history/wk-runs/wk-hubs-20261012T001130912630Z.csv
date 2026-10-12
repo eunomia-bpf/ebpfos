@@ -101,3 +101,10 @@ scoped context,,btf,ed0d1093244722eae2f26aaf92d2e758904456461aaf791fde0d62d972a8
 scoped context,,loader,6be5a101c51e3813572aa8bfa15ecead39776d5799f31563e3277048d98e4968
 scoped context,,protocol,"{'field_authority_sha256': '265a29ac51f84f5d5d20bc90c7a148c3cf93706b6f6d1e6d6f6a74a232ea6959', 'guest_cpus': 4, 'guest_memory_mb': 4096, 'guest_sysfs': 'mounted before loading', 'section_layout': 'ordinary BPF sections', 'verifier_log_level': 2}"
 scoped context,,entries_executed,False
+scoped delta vs wk-hubs-20261011T235651397622Z,,compiled,0
+scoped delta vs wk-hubs-20261011T235651397622Z,,admitted,0
+scoped delta vs wk-hubs-20261011T235651397622Z,,closure_complete,0
+scoped context delta,,fresh_kvm_loads,8
+scoped context delta,,isolated_rule_attribution,False
+scoped hub delta,_copy_from_user,reason_previous,assembly: opcode=STAC; effect instruction requires its lowering: STAC
+scoped hub delta,_copy_from_user,reason_current,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"

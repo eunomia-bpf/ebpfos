@@ -223,3 +223,7 @@ WK alone supplies the subsequent whole-image admission delta.
 ## Optional preparation receipts in completed readbacks, 2026-10-12
 
 The [closed-root failed-load readback/CSV](../history/wk-runs/wk-20261011T210138Z-closed-failed-load-readback.md) retains an actual host `KeyError`: a completed table row need not carry the optional terminal preparation cache key. The first control recovered seven exact objects before indexing that absent field. The corrected control recovers 12/13 objects, recomputes their actual full verdict keys, and finds named admissions for all 20 loaded global-body instances despite later load failures. It records the remaining row as unavailable for this ELF check; no fabricated helper success or verdict/count change follows. Failure, correction and all outcomes remain compressed in the cited raw directory.
+
+## A core barrier advances before a body emits, 2026-10-12
+
+The [refreshed-guest scoped run/CSV](../history/wk-runs/wk-hubs-20261012T001130912630Z.md) makes eight fresh KVM loads but retains 10/4/4 compiled/own-body/closure over 12 real units. `_copy_from_user` stays uncompiled while its first refusal advances from STAC effect lowering to protected CALL exception recovery (type/data 3). A cleared first refusal is not emission or admission, and changed compiler plus guest/BTF context prevents isolated kernel-rule attribution. The actual rows, stage diagnostics, KVM triplets and `scoped-delta.json.gz` retain both the barrier change and zero count delta.
