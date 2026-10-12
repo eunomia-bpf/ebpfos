@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,record_bytes,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,pending,calls,string_reads,table_reads,maximum_reads,errors,rejection,raw
+0,-7,0,0,0,137619,1000000,1395,1395,5,0,0,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-strncasecmp-verified-steps-20261012-01
+1,0,197,1068,200,365,1000000,22,22,1,1,0,2319,120195,127152,243950,209216,32766,0,,results/proto-strncasecmp-verified-steps-20261012-01
+16,0,260,1353,200,428,1000000,30,30,1,1,1,2319,7360,14317,243950,209216,32766,0,,results/proto-strncasecmp-verified-steps-20261012-01

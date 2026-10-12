@@ -273,8 +273,15 @@ retain the actual `_find_next_zero_bit` result and read order across 2,456
 separate-native/JIT comparisons: 73,884 word reads, zero errors. The unsplit
 form rejects; primitive and sixteen-call group verify independently at
 292/355 processed instructions with a 184-byte record. Typed bitmap lifetime
-and compiled re-entry remain open. Next ranked question: returning steps for
-`strncasecmp` (12,268 overlapping compiled callers in the priority table).
+and compiled re-entry remain open.
+The [case-comparison returning steps](../experiments/proto/strncasecmp-verified-steps/README.md)
+retain the actual `strncasecmp` length counter, full integer result and all
+906,332 string/table reads across 4,638 separate-native/JIT comparisons,
+zero errors. Unsplit exceeds the 8,193-jump limit; primitive and sixteen-call
+group verify independently at 365/428 processed instructions with a 200-byte
+record. Typed string lifetime and compiled re-entry remain open. Next ranked
+question: returning steps for `hash_contains_ip` (12,267 overlapping compiled
+callers in the priority table).
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed
