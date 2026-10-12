@@ -454,8 +454,15 @@ limits unchanged. All 486,761 BPF copies and paired native copies preserve all
 80 bytes, source pointers, both arrays and 1,854,280 ordered reads across 7,844
 comparisons, zero errors. Native code still invokes copy, invalidates the old
 record and re-enters. The unrecognized-section attempt is retained.
-Next compiler question: combine pending step, copy and old-record invalidation
-in one compiled entry before yielding, preserving pointers and read order.
+The [compiled pending handoff](../experiments/proto/continuation-compiled-handoff/README.md)
+combines step, copy, old-phase invalidation and next-record selection before
+return. One/sixteen-step forms admit at 403/466 processed instructions and
+260/323 BPF slots, limits unchanged. All 486,761 combined handoffs eliminate
+the separate copy entry and controller invalidation write: 985,288→498,527
+entries across both quanta. All 7,844 source comparisons preserve pointers,
+both arrays and 1,854,280 ordered reads, zero errors. Re-entry stays native.
+Next compiler question: repeat several record handoffs in a bounded compiled
+outer loop before yielding, preserving remaining source progress and read order.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed
