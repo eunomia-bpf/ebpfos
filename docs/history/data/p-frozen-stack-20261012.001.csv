@@ -1,0 +1,63 @@
+member,line_in_preview,record,key,value
+p-frozen-stack-20261012/host-controller.log,3,observation,text,"result=subprocess.run([args.probe.resolve(),path,path.with_suffix('.out.ll')],capture_output=True)"
+p-frozen-stack-20261012/host-controller.log,3,field,result,"subprocess.run([args.probe.resolve(),path,path.with_suffix('.out.ll')],capture_output=True)"
+p-frozen-stack-20261012/host-controller.log,12,observation,text,FileNotFoundError: [Errno 2] No such file or directory: PosixPath('/workspaces/repository/.build/p-next-family/frozen-stack-probe')
+p-frozen-stack-20261012/scoped-controller.log,1,observation,text,"{""arm"": ""before"", ""source_sha256"": ""5b046ab63f5bb14326ebe1040dc92117feb1bea0f0c540f80bd147505c73a37e"", ""compiler_plugin_sha256"": ""6d5343fb3c4fe7ee27bc0b5498b0b2b55634aa3cb65fe87ca9bcbd3122338104"", ""compiled"": false, ""stage"": ""codegen"", ""message"": ""LLVM ERROR: Named registers not implemented for this target""}"
+p-frozen-stack-20261012/scoped-controller.log,1,json_log_field,arm,before
+p-frozen-stack-20261012/scoped-controller.log,1,json_log_field,source_sha256,5b046ab63f5bb14326ebe1040dc92117feb1bea0f0c540f80bd147505c73a37e
+p-frozen-stack-20261012/scoped-controller.log,1,json_log_field,compiler_plugin_sha256,6d5343fb3c4fe7ee27bc0b5498b0b2b55634aa3cb65fe87ca9bcbd3122338104
+p-frozen-stack-20261012/scoped-controller.log,1,json_log_field,compiled,false
+p-frozen-stack-20261012/scoped-controller.log,1,json_log_field,stage,codegen
+p-frozen-stack-20261012/scoped-controller.log,1,json_log_field,message,LLVM ERROR: Named registers not implemented for this target
+p-frozen-stack-20261012/rows.json,0,json,.length,2
+p-frozen-stack-20261012/rows.json,0,json,[0].arm,before
+p-frozen-stack-20261012/rows.json,0,json,[0].source_sha256,5b046ab63f5bb14326ebe1040dc92117feb1bea0f0c540f80bd147505c73a37e
+p-frozen-stack-20261012/rows.json,0,json,[0].compiler_plugin_sha256,6d5343fb3c4fe7ee27bc0b5498b0b2b55634aa3cb65fe87ca9bcbd3122338104
+p-frozen-stack-20261012/rows.json,0,json,[0].compiled,false
+p-frozen-stack-20261012/rows.json,0,json,[0].stage,codegen
+p-frozen-stack-20261012/rows.json,0,json,[0].message,LLVM ERROR: Named registers not implemented for this target
+p-frozen-stack-20261012/rows.json,0,json,[1].arm,after
+p-frozen-stack-20261012/rows.json,0,json,[1].source_sha256,5b046ab63f5bb14326ebe1040dc92117feb1bea0f0c540f80bd147505c73a37e
+p-frozen-stack-20261012/rows.json,0,json,[1].compiler_plugin_sha256,ac3901341f16b66a190831f3a848ffeb496cf78bc16ff416a2ae2a51289f7dd3
+p-frozen-stack-20261012/rows.json,0,json,[1].compiled,true
+p-frozen-stack-20261012/rows.json,0,json,[1].stage,compiled
+p-frozen-stack-20261012/rows.json,0,json,[1].message,
+p-frozen-stack-20261012/rows.json,0,json,[1].instructions,58
+p-frozen-stack-20261012/host-final-controller.log,1,observation,text,PASS 10 frozen RSP transport controls; host only
+p-frozen-stack-20261012/host-final/rows.json,0,json,.length,10
+p-frozen-stack-20261012/host-final/rows.json,0,json,[0].control,scalar
+p-frozen-stack-20261012/host-final/rows.json,0,json,[0].closed,1
+p-frozen-stack-20261012/host-final/rows.json,0,json,[0].expected,1
+p-frozen-stack-20261012/host-final/rows.json,0,json,[1].control,aggregate
+p-frozen-stack-20261012/host-final/rows.json,0,json,[1].closed,1
+p-frozen-stack-20261012/host-final/rows.json,0,json,[1].expected,1
+p-frozen-stack-20261012/host-final/rows.json,0,json,[2].control,nested freeze
+p-frozen-stack-20261012/host-final/rows.json,0,json,[2].closed,1
+p-frozen-stack-20261012/host-final/rows.json,0,json,[2].expected,1
+p-frozen-stack-20261012/host-final/rows.json,0,json,[3].control,poison field
+p-frozen-stack-20261012/host-final/rows.json,0,json,[3].closed,0
+p-frozen-stack-20261012/host-final/rows.json,0,json,[3].expected,0
+p-frozen-stack-20261012/host-final/rows.json,0,json,[4].control,undef field
+p-frozen-stack-20261012/host-final/rows.json,0,json,[4].closed,0
+p-frozen-stack-20261012/host-final/rows.json,0,json,[4].expected,0
+p-frozen-stack-20261012/host-final/rows.json,0,json,[5].control,escaped stack
+p-frozen-stack-20261012/host-final/rows.json,0,json,[5].closed,0
+p-frozen-stack-20261012/host-final/rows.json,0,json,[5].expected,0
+p-frozen-stack-20261012/host-final/rows.json,0,json,[6].control,stored stack
+p-frozen-stack-20261012/host-final/rows.json,0,json,[6].closed,0
+p-frozen-stack-20261012/host-final/rows.json,0,json,[6].expected,0
+p-frozen-stack-20261012/host-final/rows.json,0,json,[7].control,adjusted stack
+p-frozen-stack-20261012/host-final/rows.json,0,json,[7].closed,0
+p-frozen-stack-20261012/host-final/rows.json,0,json,[7].expected,0
+p-frozen-stack-20261012/host-final/rows.json,0,json,[8].control,stack changing instruction
+p-frozen-stack-20261012/host-final/rows.json,0,json,[8].closed,0
+p-frozen-stack-20261012/host-final/rows.json,0,json,[8].expected,0
+p-frozen-stack-20261012/host-final/rows.json,0,json,[9].control,changed path
+p-frozen-stack-20261012/host-final/rows.json,0,json,[9].closed,0
+p-frozen-stack-20261012/host-final/rows.json,0,json,[9].expected,0
+p-frozen-stack-20261012:artifact-counts,0,json,regular_files,55
+p-frozen-stack-20261012:artifact-counts,0,json,member_bytes,35100
+p-frozen-stack-20261012:artifact-counts,0,json,extensions..log,4
+p-frozen-stack-20261012:artifact-counts,0,json,extensions..gz,28
+p-frozen-stack-20261012:artifact-counts,0,json,extensions..json,2
+p-frozen-stack-20261012:artifact-counts,0,json,extensions..ll,21
