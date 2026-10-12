@@ -125,3 +125,5 @@ published immutable input retention,invalid_blob,0,files,compiler-checkpoint.jso
 published immutable input retention,linked,6074,files,compiler-checkpoint.json.gz
 published immutable input retention,missing_blob,0,files,compiler-checkpoint.json.gz
 published immutable input retention,released_bytes,1059659776,bytes,compiler-checkpoint.json.gz
+completed batch cache clock,elapsed,16862.16844563745,seconds,completed-clock.json.gz
+completed batch cache clock,scope,through first report/audit/publication and payload retention; before cache pruning,scope,completed-clock.json.gz
