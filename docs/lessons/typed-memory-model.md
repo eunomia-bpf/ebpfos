@@ -378,3 +378,5 @@ permissions and effective nullability. An `inbounds` GEP alone does not prove
 the index range. Nine new and 25 existing host controls pass; 2,048 separate
 native/KVM private-storage records match. The two real core loads retain
 their old refusals; the fact repair supplies no admission or publication proof.
+
+V's October 12 [reader screen/CSV](../../experiments/v-verifier/WK-TYPE-READBACK-20261012.md) finds 59 nominal read-only argument matches in writing bodies, without a new rule or guest. In the actual `buffer_pipe_buf_get`, LLVM marks `pipe_buffer *` read-only while a loaded integer field is reconstructed as `buffer_ref *` and used for volatile and atomic writes. The existing native-object use walk stops at that integer load; its positive result alone does not close the transitive effects. Whole-function read-only filtering therefore cannot simply be replaced with the formal's `readonly` attribute. An enclosing hybrid-PMU cast in `nvl_latency_data` independently requires a construction-phase proof. Retain these source obligations before claiming an admission repair; raw queries and original instructions are in the cited compressed follow-up.

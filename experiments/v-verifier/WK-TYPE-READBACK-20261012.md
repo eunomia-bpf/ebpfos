@@ -8,4 +8,12 @@
 
 Seven formals in four core bodies match canonical BTF; five fail against both old and refreshed L1 BTF. The first mismatch is `struct file`: source 168 bytes, both L1 descriptions 160. Matching physical pointer registers is insufficient; no layout/name-only relaxation or new pointer/write contract was added. This does not establish the cause for all 340 bodies.
 
-Nofault still needs U's CPU/context binding; the PMU phase regression remains open. WK alone runs the image. Raw source queries, failed diagnostic traversal, exact tool source and selected WK rows: `results/v-type-readback-20261012/raw.tar.gz`; [key CSV](WK-TYPE-READBACK-20261012.csv). No KVM was launched this turn; execution verdicts come from WK's already-published full runs.
+The later [nofault checkpoint](NOFAULT-HUB-20261011.md) reaches the unsized destination ABI after U's storage repair; source/destination ranges and the PMU phase remain open. WK alone runs the image. Raw source queries, failed diagnostic traversal, exact tool source and selected WK rows: `results/v-type-readback-20261012/raw.tar.gz`; [key CSV](WK-TYPE-READBACK-20261012.csv). No KVM was launched this turn; execution verdicts come from WK's already-published full runs.
+
+| Follow-up screen against WK `235356` | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| Opaque scalar views: 113 affected bodies, eight views, zero complete scalar writers | No rule shipped | Not run |
+| Native readers: 570 affected bodies; three whole-function reader formals, zero missing-symbol additions | No rule shipped | Not run |
+| Readers in writing bodies: 59 nominal argument matches | Withheld; argument `readonly` does not close loaded integer-address writes or called effects | Not run |
+
+These are host source queries using the refreshed `2038aa1b6991` image's BTF, not a preparation or load round. `nvl_latency_data` needs an enclosing hybrid-PMU proof; its indexed constant table is unrelated. `buffer_pipe_buf_get` reconstructs `buffer_ref *` from an integer field and writes through it despite its outer formal's `readonly`. No guard, extent, pointer contract or per-CPU lowering changed. Raw queries, selected WK rows and retained tools: `results/v-type-readback-20261012/reader-screen-20261012.tar.gz`; data is appended to the existing CSV. An initial query launch preceded tool-build completion; the successful retry supplies the results.
