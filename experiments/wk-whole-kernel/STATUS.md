@@ -3,18 +3,16 @@
 <!-- WK HUB BOARD -->
 | Hub | Compiled | Own body | Current blocking reason | Owner |
 |---|---|---|---|---|
-| `_copy_from_user` | yes | rejected | pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first | P |
-| `copy_from_kernel_nofault` | yes | rejected | field_authority: pointer store: field authority missing for func## type=# off=# size=# | V (U storage) |
+| `_copy_from_user` | yes | not checked | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | P |
+| `copy_from_kernel_nofault` | yes | not checked | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | V (U storage) |
 | `__ebpfos_bound_apic_call_read` | no | not compiled | binding unavailable: unassociated_update_sites, unattributed_memory_writes | SC |
 | `__ebpfos_bound_apic_call_write` | no | not compiled | binding unavailable: unassociated_update_sites, unattributed_memory_writes | SC |
 | `__mod_zone_page_state` | yes | rejected | pointer_provenance: # invalid mem access 'mem_or_null' | U |
 | `_prb_read_valid` | yes | rejected | pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first | U |
-Pushed rules `8134b89f68f6`; verifier image `5685a9928bbe`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T092131448942Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 2 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits.
+Pushed rules `e8ce891550f4`; verifier image `2038aa1b6991`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T092837942176Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 2 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits.
 <!-- END WK HUB BOARD -->
 
-Last completed run: compiled **17831/20,965**; own-body admitted **3176/20,965**; closure-complete **2866/20,965**. All-eBPF boot/BusyBox untested.
-
-Compiler/image-context delta versus `wk-20261011T235356Z`: compiled +181 (195 gained/14 lost); own-body admitted +161 (165 gained/4 lost); closure-complete +84 (88 gained/4 lost). Canonical IR/source BTF match; verifier context changed. No isolated compiler-rule or kernel-effect attribution. [Named delta/CSV](../../docs/history/wk-runs/wk-20261012T032234Z-completed-name-delta.md). Lost admissions: `read_current_timer`, `use_mwaitx_delay`, `use_tpause_delay`, `use_tsc_delay`, all compiled but unchecked at delay externs.
+Last completed run: compiled **17831/20,965**; own-body admitted **3176/20,965**; closure-complete **2866/20,965**. All-eBPF boot/BusyBox untested. Compiler/image-context delta versus `wk-20261011T235356Z`: compiled +181 (195 gained/14 lost); own-body admitted +161 (165 gained/4 lost); closure-complete +84 (88 gained/4 lost). Canonical IR/source BTF match; verifier context changed. No isolated compiler-rule or kernel-effect attribution. [Named delta/CSV](../../docs/history/wk-runs/wk-20261012T032234Z-completed-name-delta.md). Lost admissions: `read_current_timer`, `use_mwaitx_delay`, `use_tpause_delay`, `use_tsc_delay`, all compiled but unchecked at delay externs.
 
 Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `2038aa1b6991` KVM, limits unchanged. Own-body admission is this verifier’s named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
