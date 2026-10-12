@@ -1,0 +1,14 @@
+metric,value,raw_source
+argv,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-e538a77cc/source"", ""O=/workspaces/repository/.build/wk-typed-store-e538a77cc/image"", ""LLVM=-18"", ""LD=ld.lld-18 --threads=1"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""--eval=wk-linker-control:; @echo $(LD); $(LD) --version"", ""wk-linker-control""]",link-thread-control/observer.json.gz
+rc,0,link-thread-control/observer.json.gz
+configuration_sha256,"""758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906""",link-thread-control/observer.json.gz
+configuration_restored,true,link-thread-control/observer.json.gz
+link_threads,1,link-thread-control/observer.json.gz
+make_jobs,2,link-thread-control/observer.json.gz
+kvm_calls,0,link-thread-control/observer.json.gz
+first_image_sha256,"""863175fb2f0b368103381f1ba98e56ec896381e77cf76eb02eee4b05d497e5a8""",link-thread-control/observer.json.gz
+first_image_kvm_verified,false,link-thread-control/observer.json.gz
+refresh_withdrawn,true,link-thread-control/observer.json.gz
+old_builder_completed,true,link-thread-control/observer.json.gz
+full_controller_alive,true,link-thread-control/observer.json.gz
+initial_failure,"""control omitted matching PAHOLE and changed CONFIG_PAHOLE_VERSION 131 to 125""",link-thread-control/observer.json.gz

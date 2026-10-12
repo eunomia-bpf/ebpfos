@@ -52,3 +52,5 @@ The [October 12 controller continuation/CSV](../history/wk-runs/wk-20261012T0322
 ## Sized-buffer recurrence, 2026-10-12
 
 [Sized-buffer controls/CSV](../../experiments/v-verifier/BUFFER-CONTRACT-20261012.md) retains an LTO link killed with exit 137 and changed cumulative cgroup OOM counters; no group kill or per-PID event is claimed. Retrying with one host LTO worker produces the completed image with an empty configuration delta. This changes build concurrency, no verifier budget.
+
+The [WK pinned-image linker control/CSV](../history/wk-runs/wk-typed-store-image-e538a77cc-link-threads.md) confirms LLD 18 defaults to all hardware threads even when Make uses two jobs. Pass and record an explicit one-thread LD setting for future host image builds. A real Kbuild target accepts the option; this does not prove immunity to OOM. The first image completed before an attempted stop, so no builder was interrupted. Its unused refresh request is withdrawn for a corrected-recipe rebuild; existing source, objects, logs and hashes remain. Guest CPUs, RAM, verifier limits and the active whole-image guest are unchanged.
