@@ -226,3 +226,7 @@ Continue the existing implementation into the actual BusyBox/KVM execution path 
 ## 2026-10-11: PX2 returns to ranked core blockers
 
 > Coordinator: the recovery and payload-ownership series has produced about eight closely related prototypes in an hour; publish the current one, write one summary lesson for the series, and stop it. Return to the critical path: take WK's blocking-callee ranking and its verifier-limit and loop-bound clusters, pick the core functions that block the most closures, and for each one answer with a prototype what generic compiler transformation (loop splitting into verified steps, block outlining, bound recovery) would let the stock verifier admit it under unchanged limits, executed against native Linux run separately. One function family per prototype; no further replacement-protocol variants until the core blockers are covered.
+
+## 2026-10-12: WK kernel image build retention
+
+> Disk: keep at most the two newest kernel image build trees (.build/wk-typed-store-*) plus any one in active use; remove the others once a newer image is verified (they are rebuildable from the committed kernel pin).

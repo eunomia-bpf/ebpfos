@@ -53,7 +53,9 @@ now on:
 
 Reports are short: a table of rule, functions newly admitted, differential
 test. Disk is shared (125 GB): never copy the canonical IR/BTF/images; keep
-raw outputs compressed.
+raw outputs compressed. Keep at most the two newest kernel image build trees
+(`.build/wk-typed-store-*`) plus any tree in active use; retire older trees
+after a newer image is verified. They are rebuildable from the committed kernel pin.
 
 ## Lanes
 
@@ -397,9 +399,20 @@ One/sixteen-call work falls 266/344→243/320 processed instructions; step,
 reader and groups verify independently with unchanged limits. Static step IR
 load/store sites fall 32/28→16/16; each form saves sixteen BPF slots and 132
 JIT bytes. No timing or allocation saving follows from the fixed diagnostic
-map. Typed source memory and compiled re-entry remain open. Next compiler
-question: reuse spill storage only where live intervals do not interfere,
-including writes during a resume-phase transition.
+map. Typed source memory and compiled re-entry remain open.
+The [shared continuation cells](../experiments/proto/continuation-slot-sharing/README.md)
+connect pending returns to their resume headers for liveness analysis and
+account for stores before an old cell's last use. Eight distinct cells use
+six colors, shrinking the verifier-checked record 112→96 bytes. All 7,844
+correct layout/group comparisons preserve native pointers, 1,854,280 ordered
+byte reads and both inputs, zero errors; pending counts are unchanged.
+One/sixteen-call work falls 243/320→241/316 processed instructions with
+unchanged limits. The 80-byte phase-only negative control also admits, but
+three of four cases return wrong pointers and all four have different read
+traces. It has three conflicting pairs, including a store before an old
+value's last load. Typed source memory and compiled re-entry remain open.
+Next compiler question: assign same-value copies to the same storage where
+interference permits, keeping the six-cell footprint.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed
