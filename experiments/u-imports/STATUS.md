@@ -13,7 +13,7 @@ at unresolved externs, requiring the call-binding repairs; no new own-body
 rejections are recorded for the named U successes. Zone is uncompiled in the
 older frozen full cohort, but later scoped checks confirm compilation and
 nullable formal rejection; ring remains nullable. New GS compare/store rules
-await containing measurements. [Instruction-result writer repair/CSV](instruction-pointer-writers-20261012.md) clears the actual nofault task-counter store in a same-object KVM pair; its first fault read then rejects a nullable trusted input. Forty-six host controls and 1,024 separate-native counter records pass; no original admission gain, containing WK check pending. Annotations added 0, total 1.
+await containing measurements. [Instruction-result writer repair/CSV](instruction-pointer-writers-20261012.md) clears the actual nofault task-counter store in a same-object KVM pair; its first fault read then rejects a nullable trusted input. Forty-six host controls and 1,024 separate-native counter records pass. WK containing `625f8e628` reports six-hub 0/0/0, with nofault unchecked on its old image; its source table exposes an earlier producer-description gap. [Source-analysis follow-up/CSV](source-instruction-writers-20261012.md) repairs that gap with the shared GS decoder and checked initializer binding: 59 host controls, identical paired compiler output, source-table KVM controls and 1,024 fresh separate-native records pass. Zero original admission gains, next containing check pending. Annotations added 0, total 1.
 
 The current U failure counts in that cohort are 196 loop bounds, 183 verifier
 complexity and 94 typed CPU/context bindings. Original-source producers,

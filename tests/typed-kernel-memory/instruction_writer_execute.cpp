@@ -44,11 +44,21 @@ int main(int argc,char **argv) {
     LIBBPF_OPTS(bpf_object_open_opts,opts,.kernel_log_buf=log.data(),.kernel_log_size=log.size(),.kernel_log_level=2);
     auto *object=bpf_object__open_file(argv[1],&opts);
     if(!object||libbpf_get_error(object))return 4;
+    #ifdef SOURCE_BINDING_CONTROL
+    bpf_map *map;
+    bpf_object__for_each_map(map,object) {
+        if(bpf_map__is_internal(map) &&
+           bpf_map__set_map_flags(map,bpf_map__map_flags(map)&~BPF_F_MMAPABLE))return 4;
+    }
+#endif
     fields.types=bpf_object__btf(object);int rc=bpf_object__load(object);
     std::ofstream("/output/instruction.verifier")<<log.data();
     if(rc)return 5;
     auto *program=bpf_object__find_program_by_name(object,"__wk_load_test");
-    if(!program||bpf_object__next_map(object,nullptr))return 6;
+    if(!program)return 6;
+#ifndef SOURCE_BINDING_CONTROL
+    if(bpf_object__next_map(object,nullptr))return 6;
+#endif
     bpf_prog_info info={};unsigned size=sizeof(info);
     if(bpf_obj_get_info_by_fd(bpf_program__fd(program),&info,&size)||!info.jited_prog_len)return 7;
     std::vector<bpf_func_info> functions(info.nr_func_info);

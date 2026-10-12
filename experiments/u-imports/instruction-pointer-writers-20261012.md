@@ -95,3 +95,5 @@ other tool products and table hashes. Each before/after load uses the identical
 ELF, loader, image and companion BTF; only its field table changes. Kernel
 source and gitlink are unchanged by this step. The next WK containing check
 must confirm the removed store stop and measure remaining original barriers.
+
+WK follow-up: [containing check/CSV](../../docs/history/wk-runs/wk-hubs-20261012T095558618097Z.md) has six-hub delta 0/0/0 and no regressions; nofault is unchecked on its old image. Its source write table exposed the missing pre-lowering producer description. The [source-analysis repair/CSV](source-instruction-writers-20261012.md) fixes that generic stage gap, with fresh KVM source tables and differential evidence; its next containing measurement remains pending.

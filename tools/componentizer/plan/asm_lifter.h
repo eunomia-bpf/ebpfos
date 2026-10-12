@@ -1899,18 +1899,20 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
   return true;
 }
 
-static bool liftMemoryLoad(CallBase *call, InlineAsm *assembly,
-                           std::string *liftedOpcode = nullptr) {
+struct CpuMemoryRead { Value *memory; unsigned bits; bool memoryClobber; };
+// Shared by source write analysis and instruction lowering. Decode only; do
+// not create IR or derive a pointer capability from the slot layout.
+static std::optional<CpuMemoryRead> cpuMemoryRead(CallBase *call, InlineAsm *assembly) {
   if (!isa<CallInst>(call) || assembly->canThrow() ||
       assembly->getDialect() != InlineAsm::AD_ATT ||
       call->getNumOperandBundles() || !call->getType()->isIntegerTy() ||
       call->arg_size() != 1)
-    return false;
+    return {};
   unsigned bits = call->getType()->getIntegerBitWidth();
   if (bits != 8 && bits != 16 && bits != 32 && bits != 64)
-    return false;
+    return {};
   Value *memory = call->getArgOperand(0);
-  if (!memory->getType()->isPointerTy()) return false;
+  if (!memory->getType()->isPointerTy()) return {};
   std::vector<BoundOperand> operands;
   unsigned outputs = 0, inputs = 0;
   bool symbolic = false, memoryClobber = false;
@@ -1922,12 +1924,12 @@ static bool liftMemoryLoad(CallBase *call, InlineAsm *assembly,
            constraint.Codes.front() != "{fpsr}" &&
            constraint.Codes.front() != "{flags}" &&
            constraint.Codes.front() != "{cc}"))
-        return false;
+        return {};
       memoryClobber |= constraint.Codes.front() == "{memory}";
       continue;
     }
     if (constraint.isMultipleAlternative || constraint.Codes.size() != 1)
-      return false;
+      return {};
     BoundOperand bound;
     if (constraint.Type == InlineAsm::isOutput && !constraint.isIndirect &&
         ++outputs == 1 &&
@@ -1947,15 +1949,15 @@ static bool liftMemoryLoad(CallBase *call, InlineAsm *assembly,
         symbolic = true;
         bound.address = "__p_lifter_address";
         bound.text = "$" + bound.address;
-      } else return false;
+      } else return {};
     } else {
-      return false;
+      return {};
     }
     operands.push_back(std::move(bound));
   }
-  if (outputs != 1 || inputs != 1 || operands.size() != 2) return false;
+  if (outputs != 1 || inputs != 1 || operands.size() != 2) return {};
   std::string expanded;
-  if (!expand(assembly->getAsmString(), operands, expanded)) return false;
+  if (!expand(assembly->getAsmString(), operands, expanded)) return {};
   SmallVector<MCInst> instructions;
   std::unique_ptr<MCRegisterInfo> registerInfo;
   std::unique_ptr<MCInstrInfo> instructionInfo;
@@ -1971,7 +1973,7 @@ static bool liftMemoryLoad(CallBase *call, InlineAsm *assembly,
   };
   if (!parse(expanded, instructions, registerInfo, instructionInfo, inspect) ||
       instructions.size() != 1)
-    return false;
+    return {};
   const MCInst &instruction = instructions.front();
   if (instruction.getFlags() ||
       instructionInfo->getName(instruction.getOpcode()) !=
@@ -1994,7 +1996,15 @@ static bool liftMemoryLoad(CallBase *call, InlineAsm *assembly,
       !instruction.getOperand(5).isReg() ||
       StringRef(registerInfo->getName(instruction.getOperand(5).getReg())) !=
           "GS")
-    return false;
+    return {};
+  return CpuMemoryRead{memory,bits,memoryClobber};
+}
+
+static bool liftMemoryLoad(CallBase *call, InlineAsm *assembly,
+                           std::string *liftedOpcode = nullptr) {
+  auto read=cpuMemoryRead(call,assembly);
+  if (!read)return false;
+  auto [memory,bits,memoryClobber]=*read;
   IRBuilder<> builder(call);
   builder.SetCurrentDebugLocation(call->getDebugLoc());
   if (auto *pointer=x86_effects::cpuNativeRead(builder,memory,bits)) {
@@ -2004,7 +2014,7 @@ static bool liftMemoryLoad(CallBase *call, InlineAsm *assembly,
       auto *barrier=InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),"","~{memory}",true);
       builder.CreateCall(barrier);
     }
-    if (liftedOpcode)*liftedOpcode=instructionInfo->getName(instruction.getOpcode()).str();
+    if (liftedOpcode)*liftedOpcode="MOV"+std::to_string(bits)+"rm";
     call->replaceAllUsesWith(pointer);call->eraseFromParent();return true;
   }
   return false;

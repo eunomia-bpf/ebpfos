@@ -157,3 +157,5 @@ pass. Effective field nullability and both priority core tables are unchanged;
 no annotation or original admission gain, containing WK check pending. Raw:
 `results/u-instruction-writers-20261012/`. A producer's layout does not establish
 pointer lifetime, destination non-nullness or any other function's write set.
+
+The [next WK check/CSV](../history/wk-runs/wk-hubs-20261012T095558618097Z.md) contains that change with six-hub delta 0/0/0, but original assembly still lacks the emitted return description when WK extracts writes. The [source-analysis follow-up/CSV](../../experiments/u-imports/source-instruction-writers-20261012.md) shares the existing GS decoder and checked slot/initializer binding between analysis and lowering. Source-extracted tables now clear the actual nofault store stop; 59 host controls, unchanged paired compiler output and 1,024 fresh separate-native records pass. Missing/other-owner authority still rejects, fields remain nullable, and original admissions remain zero. Fix both the source-table and emitted-instruction stages when a typed result changes LLVM spelling; an after-lowering control alone cannot validate the earlier table.

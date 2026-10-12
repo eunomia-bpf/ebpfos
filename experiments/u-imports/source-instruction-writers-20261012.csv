@@ -1,0 +1,24 @@
+scope,case,count,verdict,processed,detail
+host source,original,1,pass,,destination identified
+host source,spacing,1,pass,,destination identified
+host source,volatile,1,pass,,destination identified
+host source,memory_clobber,1,pass,,destination identified
+host source,fs,1,pass,,destination refused
+host source,plain,1,pass,,destination refused
+host source,narrow,1,pass,,destination refused
+host source,extra,1,pass,,destination refused
+host source,offset,1,pass,,destination refused
+host source,lea,1,pass,,destination refused
+host source,unknown_clobber,1,pass,,destination refused
+host source,uninitialized,1,pass,,destination refused
+host source,shifted_operand,1,pass,,destination refused
+host emitted/field compatibility,unchanged controls,46,pass,,15 result controls plus 31 field fact controls; no promotions
+KVM load,core-before,1,reject,23,missing field authority
+KVM load,core-after,1,reject,34,possibly NULL trusted fault-read argument
+KVM load,fixture-before,1,reject,46,missing field authority
+KVM load,fixture-after,1,admit,86,global source independently admitted
+KVM load,fixture-wrong,1,reject,46,missing field authority
+KVM differential,source GS producer and scalar stores,1024,match,,BPF actual task; separate native private GS; restored counter
+compiler pair,shared read decoder,1,identical ELF,,matched snapshots differing only in decoder refactor; executed code sections match
+host source tables,zone,1,unchanged,,scalar load pointer and nullability tables unchanged
+host source tables,ring,1,unchanged,,scalar load pointer and nullability tables unchanged

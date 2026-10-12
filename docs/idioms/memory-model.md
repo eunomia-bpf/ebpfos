@@ -236,6 +236,8 @@ inferred effective nullability stays conservative. No annotation was added.
 
 [Typed instruction-result destinations/control and CSV](../../experiments/u-imports/instruction-pointer-writers-20261012.md) recover exact source write fields through lossless full-width r0 integer-to-pointer conversions, checked against the native FUNC pointer return and argument prototype. Original nofault clears its task-counter authority stop in a same-object KVM pair, then rejects its nullable trusted fault-read input. The balanced counter control matches 1,024 separate-native records; forty-six host controls pass. Layout recovery supplies no value, lifetime, non-null or phase fact; all field reads remain conservative, annotations +0, original admission gain 0, containing WK check pending.
 
+[Source-stage follow-up/CSV](../../experiments/u-imports/source-instruction-writers-20261012.md) recovers the same destinations before lowering by sharing the exact GS decoder and checked symbol/initializer binding. The first containing WK check had six-hub delta 0/0/0 and exposed this earlier stage gap. Source-table KVM controls clear the counter store, 59 host controls pass, compiler output stays identical and 1,024 fresh separate-native records match. No pointer value, phase, lifetime, non-null read or new annotation is inferred; original gains 0, next containing check pending.
+
 ## Second extension: kfunc-style contracts for global functions
 
 Approved by the operator on 2026-10-12 ("去做"). Calls between compiled

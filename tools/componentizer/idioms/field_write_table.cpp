@@ -5,6 +5,7 @@
 #include "percpu_selection.h"
 #include "percpu_store_footprint.h"
 #include "locked_bits_footprint.h"
+#include "../plan/asm_lifter.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/ConstantRange.h"
 #include "llvm/IR/Dominators.h"
@@ -170,14 +171,30 @@ static unsigned instructionPointerType(Value *value,const ebpfos::BTF &image,
   auto *instruction=dyn_cast<Instruction>(value);
   if (!instruction || !value->getType()->isIntegerTy(layout.getPointerSizeInBits(0)))return 0;
   unsigned id=ebpfos::koperationFunction(*instruction);
+  auto *sourceCall=dyn_cast<CallInst>(instruction);
+  bool sourceRead=false;
+  if (!id && sourceCall) {
+    auto *assembly=dyn_cast<InlineAsm>(sourceCall->getCalledOperand());
+    auto read=assembly ? asm_lifter::cpuMemoryRead(sourceCall,assembly):std::nullopt;
+    auto field=read && read->bits==64 ?
+        x86_effects::cpuFieldAddress(read->memory,8,layout):std::nullopt;
+    if (field && field->indices.empty() && field->constant.isZero()) {
+      auto *record=field->global->getMetadata("ebpfos.percpu.pointer-producer");
+      auto *number=record && record->getNumOperands()==1 ?
+          mdconst::dyn_extract<ConstantInt>(record->getOperand(0)):nullptr;
+      if (number && number->getType()->isIntegerTy(32)) {
+        id=number->getZExtValue();sourceRead=true;
+      }
+    }
+  }
   auto *native=image.type(id);
   auto *signature=native && btf_is_func(native) ? image.type(native->type):nullptr;
   auto *call=dyn_cast<CallInst>(instruction);
   if (auto *extract=dyn_cast<ExtractValueInst>(instruction))
     call=dyn_cast<CallInst>(extract->getAggregateOperand());
   if (!signature || !btf_is_func_proto(signature) || !call ||
-      call->arg_size()!=btf_vlen(signature))return 0;
-  for (unsigned i=0;i<call->arg_size();++i)
+      (sourceRead ? btf_vlen(signature)!=0 : call->arg_size()!=btf_vlen(signature)))return 0;
+  for (unsigned i=0;!sourceRead && i<call->arg_size();++i)
     if (!scalarIR(call->getArgOperand(i)->getType(),image,btf_params(signature)[i].type))return 0;
   auto *result=signature && btf_is_func_proto(signature) ?
       image.type(image.strip(signature->type,false)):nullptr;
@@ -658,6 +675,9 @@ int main(int argc,char **argv) {
     errs()<<"source BTF/IR pointer sizes differ\n"; return 1;
   }
   x86_effects::sourceStorageRoots(*module,storage,OriginalStorageRoots,true);
+  // Source tables precede lowering. Reuse the same checked symbol/initializer
+  // binding that permits a native typed producer, without changing operations.
+  x86_effects::bindCpuSymbols(*module,Image.c_str());
   if (int result=pointerFacts(*module,image)) return result;
   std::error_code ec;
   raw_fd_ostream table(Table,ec);
