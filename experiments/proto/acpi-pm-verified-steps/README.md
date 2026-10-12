@@ -50,3 +50,7 @@ python3 experiments/proto/acpi-pm-verified-steps/extract.py \
   --attempt results/proto-acpi-pm-verified-steps-20261012-01 \
   --attempt results/proto-acpi-pm-verified-steps-20261012-02
 ```
+
+## Compiler shape for U
+
+The [exact shared cut, state and resumption description](../integer-parser-verified-steps/README.md#exact-compiler-shape-for-u) applies to this prototype's returning forms. Each taken source backedge stores its own header phase after predecessor values and source effects have been saved, then returns pending. Re-entry dispatches to that header; it does not restart the function or replay earlier source writes. The record size, source loops and measured effects above belong to this experiment; its private memory adapters do not establish live pointer or writer authority.

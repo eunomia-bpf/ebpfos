@@ -70,3 +70,7 @@ removed after compressed sources, objects and guest outputs are retained.
 The four VMA/anon-VMA search and iteration questions are now measured.
 Next distinct candidate: `trace_array_find`'s list walk with a string
 comparison, subject to re-ranking against WK's native-set results.
+
+## Compiler shape for U
+
+The [exact shared cut, state and resumption description](../integer-parser-verified-steps/README.md#exact-compiler-shape-for-u) applies to this prototype's returning forms. Each taken source backedge stores its own header phase after predecessor values and source effects have been saved, then returns pending. Re-entry dispatches to that header; it does not restart the function or replay earlier source writes. The record size, source loops and measured effects above belong to this experiment; its private memory adapters do not establish live pointer or writer authority.

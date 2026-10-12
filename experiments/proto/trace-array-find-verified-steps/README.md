@@ -75,3 +75,7 @@ Next distinct candidate: `perf_event_groups_first`'s tuple comparison and
 leftmost matching tree entry, subject to re-ranking against WK's completed
 native-set failures. The native-only latched-tree/NMI question is already
 measured and is not repeated here.
+
+## Compiler shape for U
+
+The [exact shared cut, state and resumption description](../integer-parser-verified-steps/README.md#exact-compiler-shape-for-u) applies to this prototype's returning forms. Each taken source backedge stores its own header phase after predecessor values and source effects have been saved, then returns pending. Re-entry dispatches to that header; it does not restart the function or replay earlier source writes. The record size, source loops and measured effects above belong to this experiment; its private memory adapters do not establish live pointer or writer authority.
