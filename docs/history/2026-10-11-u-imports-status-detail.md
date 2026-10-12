@@ -143,3 +143,58 @@ without changing proof budgets; DMA still rejects at 8,193 jumps with its
 complete trace. 4,466 separate-native LCM records and guards match. DMA's
 sentinel-array extent/publication remains the outstanding measured regression;
 next containing WK measurement pending, annotations +0 / total 1.
+
+## Archived narrative (before the 2026-10-12 third condense)
+
+[Indexed CPU-global stores/CSV](indexed-gs-stores-20261012.md) now retain source
+indices through the original-area binding. Original
+`__bpf_local_storage_insert_cache` compiles; its standalone load opens neither
+body nor closure because the real spinlock slow-path callee is missing.
+An initial modified-template rejection is fixed by keeping constant symbol
+and field offsets in the existing payload. 33 host controls and 2,048
+separate-native source records pass; unchecked indices and missing authority
+still reject. Zone/ring objects remain byte-identical. No original admission
+gain; WK containing measurement pending. Annotations added 0, total 1.
+
+[Scalar GS compare-and-exchange/CSV](gs-compare-20261012.md) now binds all four
+widths through the typed original CPU area. Original `mod_node_page_state`
+compiles; its KVM load rejects the nullable node argument before CPU storage
+(17 processed instructions). 102 host controls, 40 KVM load controls
+(8 admit/32 reject), 1,024 new source records and 4,096 direct register records
+pass against separate native Linux; existing XADD retains 1,024 matches.
+Fixture-free image `a36639b47115` boots and admits four load-only widths.
+No original admission gain; WK containing measurement pending.
+Annotations added 0, total 1. Zone already compiles but rejects nullable formal
+memory; ring rejects nullable descriptor arithmetic. Indexed pointer stores,
+CPU object producers, publication phases and retry termination remain open.
+
+[Previous narrow XADD/CSV](narrow-gs-xadd-20261012.md) compiles original node
+increment/decrement. WK [containing check](../../docs/history/wk-runs/wk-hubs-20261012T070417325153Z.md)
+confirms six-hub delta 0/0/0; their nullable node arguments still reject.
+
+[Source-checked writer facts/CSV](guarded-writer-facts-20261012.md) now use
+store-site dominance, including Linux IR that permits address zero. 31 fact
+controls, nine bounded-writer controls and 2,048 separate-native KVM guarded
+store records pass. Seven core queries retain all five tables; no field
+promotion or original admission gain. WK's
+[containing check](../../docs/history/wk-runs/wk-hubs-20261012T060139233292Z.md)
+confirms six-hub delta 0/0/0, with no diagnostic changes.
+Annotations added 0, total 1.
+
+[Variable GS operands/CSV](variable-cpu-addresses-20261012.md) now emit the
+zone and SRCU notifier bodies in a scoped compiler pair. 69 host controls
+and 1,024 separate-native KVM records pass; unchecked indices and NULL still
+reject. Zone's scoped load stops at its nullable formal before the CPU reload;
+ring still rejects its maybe-NULL descriptor at 32 instructions. No original
+admission gain or new non-null field. WK's
+[containing scoped check](../../docs/history/wk-runs/wk-hubs-20261012T052253071530Z.md)
+confirms zone compiles: six-hub delta +1 compiled / +0 admitted / +0 closed;
+zone now rejects nullable memory access and ring retains nullable arithmetic.
+Annotations added 0, total 1. The preceding `83ff19e9c` writer repair has WK
+containing six-hub delta 0/0/0.
+
+[Module-assembly writer repair/CSV](module-writer-facts-20261012.md) prevents
+omitted assembly effects from creating a non-null candidate. 22 fact controls,
+nine bounded-writer controls, 1,024 native NULL stores and 2,048 separate-native
+compatibility records pass. Core tables are unchanged; zero original admission
+gains, containing WK six-hub delta 0/0/0. Annotations added 0, total 1.
