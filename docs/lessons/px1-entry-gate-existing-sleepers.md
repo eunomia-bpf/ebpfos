@@ -121,3 +121,25 @@ remain unmeasured. This recurrence adds no product gate or epoch rule; the
 [reference](../../experiments/proto/entry-object-reference/README.md) and
 [field-read](../../experiments/proto/entry-object-fields/README.md) controls
 retain the corresponding lifetime and consistency observations.
+
+## Compiled closure covers reservation and a delayed prelude, October 12
+
+[RT's admission measurement](../../experiments/rt-component-runtime/admission-analysis.md)
+selects a binding and reserves its pending record under the same compiled
+writer that closes admission. A real delayed prelude acquires neither binding
+nor source object before reservation. After closure it refuses, alongside
+late entries, without changing the inventory generation or source state.
+Existing segments finish while closed; a wrong-version abort refuses, and
+reopening retains the completed source updates. Separate native/compiled KVM
+guests match 240 observations, 520 denied entries and 48 original Linux calls.
+
+The new schedule finds another inventory omission: a never-used slot is all
+zero, so the old scanner reports unsupported kind even when all active calls
+have returned. Three native attempts retain nine failed assertions each. The
+product scanner now recognizes exactly that unused record; an unknown live
+holder remains unsupported. Existing 69-case drain and 117-observation boundary
+regressions pass in separate KVM guests. This covers the fixture's entries and
+post-drain abort, not complete hardware/scheduling admission, arbitrary queued
+arrivals or actual second-version publication. The test harness retains the
+refused request; no compiled scheduler queue is established. Entry/control
+timings are not ordinary-call overhead or switch latency.

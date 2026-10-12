@@ -10,6 +10,10 @@ struct rt_boundary_request {
 };
 struct rt_boundary_data {
  struct ebpfos_execution_inventory inventory;
+#ifdef RT_ADMISSION_TEST
+ struct ebpfos_entry_binding binding;
+ unsigned int preentry_waiting, preentry_released;
+#endif
  struct ebpfos_execution_slot slots[RT_BOUNDARY_SLOTS];
  struct rt_observation observations[RT_BOUNDARY_SLOTS];
  unsigned int waiting, released[RT_BOUNDARY_SLOTS], local_errors;

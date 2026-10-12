@@ -38,6 +38,15 @@ return and stale completion refusal. This still needs compiled hardware and
 scheduling integration, stable complete inventories, entry closure and code
 references; it supplies neither all-context discovery nor code replacement.
 
+`begin_bound`, `close` and `reopen` in that compiled producer now select the
+binding and reserve pending entries under one writer, exclude new entries
+while existing calls finish, and abort closure without restoring old state.
+The scanner recognizes the all-zero never-used slot while still refusing
+unknown live holders. [KVM analysis/CSVs](../experiments/rt-component-runtime/admission-analysis.md)
+cover an actual delayed entry prelude, two held source-call segments, 520
+closed-entry refusals and post-drain retry. Complete scheduling/entry
+integration, executable references and second-version publication remain open.
+
 `ebpfos_runtime.c` and `include/ebpfos_runtime.h` retain a host model of
 component admission, epoch publication, state migration and rollback.
 `ebpfos_control.c` is the generic control ioctl adapter. These are reference

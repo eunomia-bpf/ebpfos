@@ -4,7 +4,7 @@
 #include "link.h"
 
 enum ebpfos_execution_kind {
- EBPFOS_CPU_SEGMENT = 1, EBPFOS_TASK_SEGMENT, EBPFOS_HARDIRQ_SEGMENT,
+ EBPFOS_UNUSED_SEGMENT = 0, EBPFOS_CPU_SEGMENT = 1, EBPFOS_TASK_SEGMENT, EBPFOS_HARDIRQ_SEGMENT,
  EBPFOS_SOFTIRQ_SEGMENT, EBPFOS_NMI_SEGMENT, EBPFOS_DEVICE_SEGMENT
 };
 enum ebpfos_execution_holder {
@@ -14,6 +14,8 @@ struct ebpfos_execution_record {
  ebpfos_u64 code_version;
  unsigned int holders, kind;
 };
+/* All three fields zero represent a never-used slot. An unused kind with a
+ * version or holder is not an empty slot and must refuse inspection. */
 struct ebpfos_drain_scan {
  ebpfos_u64 retiring_version, inventory_generation, remaining, blockers;
  unsigned int blocked_kinds, finished;

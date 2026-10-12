@@ -7,15 +7,21 @@ struct ebpfos_execution_slot {
  struct ebpfos_execution_record record;
  ebpfos_u64 incarnation;
 };
+struct ebpfos_entry_binding {
+ ebpfos_u64 code_version, closed;
+};
 /* Boundary operations, not ordinary component-call instrumentation. The
  * inventory and its slots have stable membership/lifetime supplied by their
  * owner. Each segment retains its returned incarnation until it leaves.
  * Interrupted/suspended segments keep their slot; reuse requires completion.
  * A failed -EAGAIN transition must be retried outside affected source code.
- * These operations do not close entry admission, enumerate frames, publish
- * code or acquire executable references. Their owner must provide those.
+ * Record operations do not enumerate frames, publish code or acquire
+ * executable references. Their owner must provide those. An entry protected
+ * by the binding below uses begin_bound, rather than the unbound primitive.
  */
-/* Returns the positive incarnation or a negative errno. Returning the scalar
+/* Unbound primitive: its caller must already hold entry permission through
+ * its own boundary protocol. Returns the positive incarnation or a negative
+ * errno. Returning the scalar
  * prevents an output pointer from aliasing the inventory writer state. */
 long long ebpfos_execution_begin(struct ebpfos_execution_inventory *, struct ebpfos_execution_slot *,
                                   ebpfos_u64 version, unsigned int kind);
@@ -23,4 +29,19 @@ int ebpfos_execution_change(struct ebpfos_execution_inventory *, struct ebpfos_e
                              ebpfos_u64 incarnation, unsigned int from, unsigned int to);
 /* Returns an even generation, including zero, or a negative errno. */
 long long ebpfos_execution_snapshot(struct ebpfos_execution_inventory *);
+/* Binding selection and pending-entry reservation are one writer operation.
+ * The owner associates this binding with this inventory for its whole lifetime.
+ * No affected code, object, layout or executable address may be acquired before
+ * begin_bound succeeds. A closed entry returns -EAGAIN without changing a slot;
+ * the entry/scheduler retains the operation outside the affected closure.
+ * Existing segments may still change/complete while admission is closed.
+ */
+long long ebpfos_execution_begin_bound(struct ebpfos_execution_inventory *,
+                                      struct ebpfos_execution_slot *,
+                                      struct ebpfos_entry_binding *, unsigned int kind);
+int ebpfos_execution_close(struct ebpfos_execution_inventory *, struct ebpfos_entry_binding *);
+/* Abort closure only: this cannot publish a different code version. An abort
+ * preserves the post-drain state; it never restores an earlier inventory. */
+int ebpfos_execution_reopen(struct ebpfos_execution_inventory *, struct ebpfos_entry_binding *,
+                             ebpfos_u64 expected_version);
 #endif

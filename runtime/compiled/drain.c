@@ -23,6 +23,10 @@ int ebpfos_drain_consider(struct ebpfos_drain_scan *scan,
  if (scan->error) return scan->error;
  if (scan->finished || !scan->remaining) return -EBUSY;
  if (generation != scan->inventory_generation) return scan->error = -ESTALE;
+ if (record->kind == EBPFOS_UNUSED_SEGMENT && !record->holders && !record->code_version) {
+  --scan->remaining;
+  return 0;
+ }
  if (record->kind < EBPFOS_CPU_SEGMENT || record->kind > EBPFOS_DEVICE_SEGMENT)
   return scan->error = -EOPNOTSUPP;
  if (record->holders & ~(EBPFOS_EXECUTING | EBPFOS_SAVED_RETURN | EBPFOS_PENDING_ENTRY))

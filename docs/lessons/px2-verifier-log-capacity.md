@@ -209,3 +209,20 @@ A larger per-load buffer retains the complete trace at extra diagnostic memory
 and output cost; no verifier budget, bytecode or source operation changes.
 The first failure remains evidence rather than being relabeled as admission.
 No performance comparison or new acceptance rule is established.
+
+## RT admission closure fills the eight-MiB trace, October 12
+
+[RT's compiled admission measurement](../../experiments/rt-component-runtime/admission-analysis.md)
+retains another successful native workload followed by a failed BPF load.
+Attempt `rt-admission-closure-20261012-05` returns ENOSPC with exactly
+8,388,607 captured worker-log bytes. Its surviving tail ends at 283,261
+processed instructions and named global successes, but the failed syscall
+supplies no admission or compiled execution. Attempt `-06` uses level-one
+observer logging; the BPF object is byte-identical. Both entries actually
+admit and the full workload matches separate native Linux. Compact worker
+and controller logs are 188 and 180 bytes, with 283,261 and 624 processed
+instructions at the unchanged one-million limit. The adjacent key CSV retains
+the failed errno, captured sizes, object equality and final admission.
+No verifier rule, bytecode or proof budget changes. Compact logs report the
+complete load result; they do not restore the earlier detailed instruction
+trace or justify attributing named per-function successes absent from them.

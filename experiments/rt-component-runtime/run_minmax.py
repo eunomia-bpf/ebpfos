@@ -43,6 +43,25 @@ def restore_compiler(run, compiler, include_linker=False):
     its whole-image output. This is orchestration, not a product code cache.
     """
     run = Path(run)
+    # A focused RT attempt can retain exactly the same compiler in its work
+    # archive after WK's original run is removed. Restore only these tools;
+    # leave selected IR and all other work members compressed in place.
+    if (run/'compiler-record.json.gz').exists() and (run/'work.tar.gz').exists():
+        record = json.loads(gzip.decompress((run/'compiler-record.json.gz').read_bytes()))
+        names = {p+'.so' for _, plugins, _ in record['lowering_stages'] for p in plugins}
+        if include_linker: names.add('linker')
+        compiler.mkdir()
+        restored = set()
+        with tarfile.open(run/'work.tar.gz', 'r|gz') as stream:
+            for member in stream:
+                path = Path(member.name)
+                if member.isfile() and path.parent.name == 'compiler' and path.name in names:
+                    target = compiler/path.name
+                    target.write_bytes(stream.extractfile(member).read());target.chmod(0o755)
+                    restored.add(path.name)
+        if restored != names: raise FileNotFoundError('missing retained compiler tools: '+str(names-restored))
+        record['retained_archive'] = str(run/'work.tar.gz')
+        return record
     try:
         record = json.loads(gzip.decompress((run / 'identity.json.gz').read_bytes()))
         names = {p+'.so' for _, plugins, _ in record['lowering_stages'] for p in plugins}

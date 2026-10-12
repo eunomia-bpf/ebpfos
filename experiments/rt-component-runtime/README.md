@@ -104,3 +104,27 @@ discovery or a second-version publication.
 python3 experiments/rt-component-runtime/run_boundary.py --out results/rt-boundary-NEW
 python3 experiments/rt-component-runtime/extract_boundary.py --run results/rt-boundary-NEW
 ```
+
+The [admission closure measurement](admission-analysis.md), with
+[key CSV](admission.csv), [complete observations](admission-cases.csv) and
+[boundary timings](admission-timings.csv), reserves entries and selects their
+binding under one compiled writer. Two held calls drain while admission stays
+closed; a delayed prelude and late entries refuse without touching source
+state. Abort reopens the original binding and a retained request completes.
+Separate KVM guests match 240 observations, 520 denials and 48 source calls.
+The fresh unused-slot counterexample is fixed; existing drain and boundary
+regressions pass. This supplies entry closure for this fixture, with actual
+second-version publication and complete scheduling integration still open.
+
+The original WK archive has been removed; the same compiler and small selected
+IR survive in RT's compressed artifacts. Reproduce without restoring a whole
+run or copying canonical inputs:
+
+```sh
+python3 experiments/rt-component-runtime/run_boundary.py --admission \
+  --compiler-run results/rt-boundary-records-20261012-01 \
+  --source-run results/rt-boundary-records-20261012-06 --out results/rt-admission-NEW
+```
+
+`extract_admission.py` takes that `--run`, plus the existing boundary runner's
+`--regression` and drain runner's `--drain-regression` output directories.
