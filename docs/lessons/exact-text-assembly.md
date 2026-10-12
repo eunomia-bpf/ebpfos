@@ -113,3 +113,16 @@ false positive; `host-controls-shared/controls.json` and
 The final producer emitted the same ELF as the one family KVM differential.
 
 The [CR0/CR4 control-write check/CSV](../../experiments/p-asm-files/control-writes-20261012.md) initially expected an operand-size prefix to reject a 64-bit control-register MOV. LLVM MC decoded the prefixed transfer as `MOV64cr`; the expectation was wrong. Intel's [MOV control-register specification](https://cdrdv2-public.intel.com/868141/253667-089-sdm-vol-2b.pdf) states that 64-bit mode fixes the operand width at 64 bits and ignores `66H`. Corrected host controls and 512 prefixed cases within the 1,024-case native/L1 differential pass. Preserve the failed expectation in raw `results/p-control-writes-20261012/controls/`; do not impose a narrowing rule on an ignored prefix. Illegal control words and #GP delivery remain untested.
+
+## RDPMC prefix decoding, 2026-10-12
+
+The [RDPMC family/CSV](../../experiments/p-asm-files/rdpmc-20261012.md)
+retains `host-controls-v1/rep.out.ll`: LLVM 18 decodes the REP-prefixed
+instruction as RDPMC with no prefix flag, so testing `MCInst::getFlags()`
+alone admitted a form the new rule had not reviewed. The tested candidate also
+checks the two-byte decoded extent of bare RDPMC. It is withdrawn under the
+updated native-set plan before any KVM; no production rule is published. Seven host controls cover
+bare, missing binding, nonvolatile, LOCK, REP, operand-size and address-size
+forms. This records a decoder fact and conservative refusal; no prefixed
+instruction execution or source misbehavior is claimed. Raw:
+`results/p-rdpmc-20261012/`.

@@ -1,0 +1,16 @@
+metric,value,evidence
+hardware_extension_withdrawn,True,withdrawal.json
+host_controls_passed,7,withdrawal.json
+native_build_completed,False,withdrawal.json
+KVM_runs,0,withdrawal.json
+originals_newly_admitted,0,withdrawal.json
+oracle_selection_removed,True,withdrawal.json
+retained_bzImage_sha256,dd60a1b9449bed1f8914aced639755cc84efb0ae745deb5d4417a2af7a4f1d12,withdrawal.json
+source x86_perf_event_update,1af8a93a0a7df592437b41d94d7deb876d4f3a60172aa6b534ebd0bcd618d05f,selected.json
+source icl_update_topdown_event,87b80a0d12ee649b51ad8eb396e765f68173a90381b00c72602e9d05f52dd7ba,selected.json
+source intel_pmu_save_and_restart_reload,bde377cafacf84baf4bcf34af583ef509f6926c2a0de659888d5a9e865b32722,selected.json
+restore pin,ab9e145289a517a4b6ec67ce14169f7e6f45479c,restore-source-summary.json
+restore restored_files,58351,restore-source-summary.json
+restore restored_bytes,813816647,restore-source-summary.json
+restore existing_paths_preserved,True,restore-source-summary.json
+restore canonical_ir_btf_images_copied,False,restore-source-summary.json

@@ -117,3 +117,17 @@ The corrected diagnostic retains the small catalog and executable from
 Its scoped pair uses that run's recorded recipe and non-P plugins, separately
 from the older completed run. These are setup failures, not assembly or
 verifier rejections; raw `results/p-df-extraction-20261012/` retains them.
+
+## Retired private source before its next build, 2026-10-12
+
+The [RDPMC family/CSV](../../experiments/p-asm-files/rdpmc-20261012.md)
+first stops on missing `scripts/pahole-version.sh` and `scripts/Makefile.btf`:
+WK had retired matching files from P's inactive private source after LGDT.
+`retired-source-native-build.log` preserves the failed preparation, with no
+KVM. Restore missing paths from the cleanup's recorded `ab9e14528` commit,
+preserve every existing private path, and reuse original checkout timestamps
+only where restored bytes match. The source restoration records distinguish
+that same-content repair from instruction overlays. The operator interrupts the
+next build before completion; no fresh image or KVM is claimed. No
+canonical IR, BTF or image is copied. Retire the restored matching files after
+the family's analysis/CSV is pushed, preserving private edits and ready images.
