@@ -1,0 +1,249 @@
+scope,name,metric,value
+baseline-host,module assembly writer,writes,1
+baseline-host,module assembly writer,nulls,0
+baseline-host,module assembly writer,unknown_writers,0
+baseline-host,module assembly writer,candidate_nonnull,1
+baseline-host,module assembly writer,effective_nullable,1
+final-host,module assembly writer,writes,1
+final-host,module assembly writer,nulls,0
+final-host,module assembly writer,unknown_writers,1
+final-host,module assembly writer,candidate_nonnull,0
+final-host,module assembly writer,effective_nullable,1
+host,nonnull,candidate_nonnull,1
+host,nonnull,effective_nullable,1
+host,nonnull,writes,1
+host,nonnull,nulls,0
+host,nonnull,maybe,0
+host,nonnull,nonnull_candidates,1
+host,nonnull,integer_addresses,0
+host,nonnull,unknown_writers,0
+host,nonnull,pass,1
+host,null-writer,candidate_nonnull,0
+host,null-writer,effective_nullable,1
+host,null-writer,writes,2
+host,null-writer,nulls,1
+host,null-writer,maybe,0
+host,null-writer,nonnull_candidates,1
+host,null-writer,integer_addresses,0
+host,null-writer,unknown_writers,0
+host,null-writer,pass,1
+host,poison,candidate_nonnull,0
+host,poison,effective_nullable,1
+host,poison,writes,2
+host,poison,nulls,0
+host,poison,maybe,1
+host,poison,nonnull_candidates,1
+host,poison,integer_addresses,1
+host,poison,unknown_writers,0
+host,poison,pass,1
+host,poison-select,candidate_nonnull,0
+host,poison-select,effective_nullable,1
+host,poison-select,writes,2
+host,poison-select,nulls,0
+host,poison-select,maybe,1
+host,poison-select,nonnull_candidates,1
+host,poison-select,integer_addresses,1
+host,poison-select,unknown_writers,0
+host,poison-select,pass,1
+host,poison-gep-select,candidate_nonnull,0
+host,poison-gep-select,effective_nullable,1
+host,poison-gep-select,writes,2
+host,poison-gep-select,nulls,0
+host,poison-gep-select,maybe,1
+host,poison-gep-select,nonnull_candidates,1
+host,poison-gep-select,integer_addresses,1
+host,poison-gep-select,unknown_writers,0
+host,poison-gep-select,pass,1
+host,poison-return,candidate_nonnull,0
+host,poison-return,effective_nullable,1
+host,poison-return,writes,2
+host,poison-return,nulls,0
+host,poison-return,maybe,1
+host,poison-return,nonnull_candidates,1
+host,poison-return,integer_addresses,1
+host,poison-return,unknown_writers,0
+host,poison-return,pass,1
+host,source-select,candidate_nonnull,1
+host,source-select,effective_nullable,1
+host,source-select,writes,2
+host,source-select,nulls,0
+host,source-select,maybe,0
+host,source-select,nonnull_candidates,2
+host,source-select,integer_addresses,0
+host,source-select,unknown_writers,0
+host,source-select,pass,1
+host,unknown-alias,candidate_nonnull,0
+host,unknown-alias,effective_nullable,1
+host,unknown-alias,writes,1
+host,unknown-alias,nulls,0
+host,unknown-alias,maybe,0
+host,unknown-alias,nonnull_candidates,1
+host,unknown-alias,integer_addresses,0
+host,unknown-alias,unknown_writers,1
+host,unknown-alias,pass,1
+host,partial,candidate_nonnull,0
+host,partial,effective_nullable,1
+host,partial,writes,1
+host,partial,nulls,0
+host,partial,maybe,0
+host,partial,nonnull_candidates,1
+host,partial,integer_addresses,0
+host,partial,unknown_writers,1
+host,partial,pass,1
+host,bulk,candidate_nonnull,0
+host,bulk,effective_nullable,1
+host,bulk,writes,1
+host,bulk,nulls,0
+host,bulk,maybe,0
+host,bulk,nonnull_candidates,1
+host,bulk,integer_addresses,0
+host,bulk,unknown_writers,1
+host,bulk,pass,1
+host,asm,candidate_nonnull,0
+host,asm,effective_nullable,1
+host,asm,writes,1
+host,asm,nulls,0
+host,asm,maybe,0
+host,asm,nonnull_candidates,1
+host,asm,integer_addresses,0
+host,asm,unknown_writers,1
+host,asm,pass,1
+host,module-asm-writer,candidate_nonnull,0
+host,module-asm-writer,effective_nullable,1
+host,module-asm-writer,writes,1
+host,module-asm-writer,nulls,0
+host,module-asm-writer,maybe,0
+host,module-asm-writer,nonnull_candidates,1
+host,module-asm-writer,integer_addresses,0
+host,module-asm-writer,unknown_writers,1
+host,module-asm-writer,pass,1
+host,module-asm-empty,candidate_nonnull,1
+host,module-asm-empty,effective_nullable,1
+host,module-asm-empty,writes,1
+host,module-asm-empty,nulls,0
+host,module-asm-empty,maybe,0
+host,module-asm-empty,nonnull_candidates,1
+host,module-asm-empty,integer_addresses,0
+host,module-asm-empty,unknown_writers,0
+host,module-asm-empty,pass,1
+host,initializer,candidate_nonnull,0
+host,initializer,effective_nullable,1
+host,initializer,writes,1
+host,initializer,nulls,1
+host,initializer,maybe,0
+host,initializer,nonnull_candidates,1
+host,initializer,integer_addresses,0
+host,initializer,unknown_writers,0
+host,initializer,pass,1
+host,external-initializer,candidate_nonnull,0
+host,external-initializer,effective_nullable,1
+host,external-initializer,writes,1
+host,external-initializer,nulls,0
+host,external-initializer,maybe,0
+host,external-initializer,nonnull_candidates,1
+host,external-initializer,integer_addresses,0
+host,external-initializer,unknown_writers,1
+host,external-initializer,pass,1
+host,poison-phi,candidate_nonnull,0
+host,poison-phi,effective_nullable,1
+host,poison-phi,writes,2
+host,poison-phi,nulls,0
+host,poison-phi,maybe,1
+host,poison-phi,nonnull_candidates,1
+host,poison-phi,integer_addresses,1
+host,poison-phi,unknown_writers,0
+host,poison-phi,pass,1
+host,poison-freeze,candidate_nonnull,0
+host,poison-freeze,effective_nullable,1
+host,poison-freeze,writes,2
+host,poison-freeze,nulls,0
+host,poison-freeze,maybe,1
+host,poison-freeze,nonnull_candidates,1
+host,poison-freeze,integer_addresses,1
+host,poison-freeze,unknown_writers,0
+host,poison-freeze,pass,1
+host,poison-gep,candidate_nonnull,0
+host,poison-gep,effective_nullable,1
+host,poison-gep,writes,2
+host,poison-gep,nulls,0
+host,poison-gep,maybe,1
+host,poison-gep,nonnull_candidates,1
+host,poison-gep,integer_addresses,1
+host,poison-gep,unknown_writers,0
+host,poison-gep,pass,1
+host,nonnull-load,candidate_nonnull,0
+host,nonnull-load,effective_nullable,1
+host,nonnull-load,writes,2
+host,nonnull-load,nulls,0
+host,nonnull-load,maybe,1
+host,nonnull-load,nonnull_candidates,1
+host,nonnull-load,integer_addresses,0
+host,nonnull-load,unknown_writers,0
+host,nonnull-load,pass,1
+host,nonnull-call,candidate_nonnull,0
+host,nonnull-call,effective_nullable,1
+host,nonnull-call,writes,2
+host,nonnull-call,nulls,0
+host,nonnull-call,maybe,1
+host,nonnull-call,nonnull_candidates,1
+host,nonnull-call,integer_addresses,0
+host,nonnull-call,unknown_writers,1
+host,nonnull-call,pass,1
+host,undef-freeze,candidate_nonnull,0
+host,undef-freeze,effective_nullable,1
+host,undef-freeze,writes,2
+host,undef-freeze,nulls,0
+host,undef-freeze,maybe,1
+host,undef-freeze,nonnull_candidates,1
+host,undef-freeze,integer_addresses,0
+host,undef-freeze,unknown_writers,0
+host,undef-freeze,pass,1
+host,pointer-cycle,candidate_nonnull,0
+host,pointer-cycle,effective_nullable,1
+host,pointer-cycle,writes,2
+host,pointer-cycle,nulls,0
+host,pointer-cycle,maybe,1
+host,pointer-cycle,nonnull_candidates,1
+host,pointer-cycle,integer_addresses,0
+host,pointer-cycle,unknown_writers,0
+host,pointer-cycle,pass,1
+host,bounded writer compatibility,cases,9
+native KVM,module assembly NULL store,records,1024
+native KVM,module assembly NULL store,guards,2
+original analysis,ring,scalar_identical,1
+original analysis,ring,load_identical,1
+original analysis,ring,sites_identical,1
+original analysis,ring,pointers_identical,1
+original analysis,ring,facts_identical,1
+original analysis,nofault,scalar_identical,1
+original analysis,nofault,load_identical,1
+original analysis,nofault,sites_identical,1
+original analysis,nofault,pointers_identical,1
+original analysis,nofault,facts_identical,1
+original analysis,srcu,scalar_identical,1
+original analysis,srcu,load_identical,1
+original analysis,srcu,sites_identical,1
+original analysis,srcu,pointers_identical,1
+original analysis,srcu,facts_identical,1
+separate-native differential,bounded pointer NULL store,records,2048
+separate-native differential,bounded pointer NULL store,differences,0
+separate-native differential,bounded pointer NULL store,input_guards,5
+separate-native differential,bounded pointer NULL store,neighbor_markers,2
+separate-native differential,bounded pointer NULL store,private_representation_storage,True
+separate-native differential,bounded pointer NULL store,pointers_dereferenced,False
+separate-native differential,bounded pointer NULL store,annotations_added,0
+separate-native differential,bounded pointer NULL store,processed,29
+separate-native differential,bounded pointer NULL store,object_identical,1
+identity,compiler_source,sha256,706df270b87281fb57531323c72ed284b36c6439662900023f960549e4a6966a
+identity,field_tool,sha256,ed93173fde59077131d26e4a2fcb236939fad4a99f90a2add891fd69b382533c
+identity,baseline_field_tool,sha256,6d6cc567cddde2a840da10fc8eff54bda207809193a039b40d9676378bbfb251
+identity,native_writer_source,sha256,c43c963f7d27e164e2cda1e1385e67a32e3997d44156cfd94f1ae97bed63fd90
+identity,native_writer_executor,sha256,a69c77c537049d337c4bbd7ebcdc57b9dfd2a586097a5956c67898d880172a92
+identity,differential_object,sha256,aa3c533c7c7902c6045e43f3cb0f906fd242d2ab3e0f4398b44f0e49de1515bf
+identity,image,sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+identity,btf,sha256,ed0d1093244722eae2f26aaf92d2e758904456461aaf791fde0d62d972a895cc
+identity,native_image,sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+scope,WK,containing_measurement,pending
+scope,admission,new_original_gains,0
+scope,annotations,added,0
+scope,annotations,total,1

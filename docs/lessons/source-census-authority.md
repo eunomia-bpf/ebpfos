@@ -47,6 +47,15 @@ The October 4 [field-declaration recovery](https://github.com/eunomia-bpf/ebpfos
 
 ## Root cause
 
+U's [module-assembly writer control/CSV](../../experiments/u-imports/module-writer-facts-20261012.md)
+reproduces another omitted effect: visiting LLVM function instructions did
+not include a NULL writer defined only by module assembly. The old report
+produced a non-null candidate, although effective reads stayed nullable.
+The C++ analysis now records nonempty module assembly as unresolved writes.
+The omitted NULL store executes 1,024 times in native KVM; 22 fact controls,
+nine bounded-writer controls and 2,048 separate-native compatibility records
+pass. No original admission gain or assembly translation is claimed.
+
 Inference: incomplete observation was at risk of becoming a negative fact or authority grant. Layout identity also did not prove synchronization or lifetime.
 
 The [array-join source](https://github.com/eunomia-bpf/ebpfos/commit/a2709c0a) previously indexed named member starts without representing interior fixed-array element boundaries. Inference: a missing array candidate could make a competing scalar/anonymous member look uniquely matched, as well as leaving genuine array accesses unnamed. Neither an exact numeric offset nor a smaller unresolved count establishes exclusive ownership.

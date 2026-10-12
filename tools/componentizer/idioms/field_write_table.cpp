@@ -428,7 +428,11 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
   if (ec) { errs()<<ec.message()<<'\n';return 1; }
   table<<"function\tbtf_id\toffset\tsize\tfield\tvalue_obligation\tfield_btf_id\tfield_offset\tcanonical_field\n";
   std::map<std::pair<unsigned,uint64_t>,PointerFact> fields;
-  unsigned unknown=0;
+  // Module assembly can define callable writers or initialization code with
+  // no LLVM instruction/operand naming their destinations. Its effects are
+  // unresolved just like an opaque assembly call; no field can acquire an
+  // all-writer non-null candidate while those effects remain unaccounted for.
+  unsigned unknown=module.getModuleInlineAsm().empty()?0:1;
   const auto &layout=module.getDataLayout();
   auto registerSlot=[&](unsigned root,uint64_t offset,unsigned bytes) -> PointerFact * {
     std::set<unsigned> active;

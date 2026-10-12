@@ -31,6 +31,8 @@ cohorts = {
     'partial': prefix + 'void partial(struct node *n) { *(unsigned *)&n->next=7; }\n',
     'bulk': prefix + 'void bulk(struct node *n) { __builtin_memset(n,0,sizeof(*n)); }\n',
     'asm': prefix + 'void assembly(void) { asm volatile("" ::: "memory"); }\n',
+    'module-asm-writer': prefix + 'asm(".text\\n.globl module_clear\\nmodule_clear:\\nmovq $0, (%rdi)\\nret\\n");\n',
+    'module-asm-empty': prefix + 'asm("");\n',
     'initializer': prefix + 'struct node global;\n',
     'external-initializer': prefix + 'extern struct node global;\n'
         'struct node *external_address(void) { return &global; }\n',
@@ -98,7 +100,14 @@ for name, source in cohorts.items():
         command(name + '-ir', ['llvm-as-18', ll, '-o', ir])
     else:
         command(name + '-ir', ['clang-18', '-O1', '-g', '-emit-llvm', '-c', c, '-o', ir])
-    command(name + '-btf', ['clang-18', '-target', 'bpf', '-O1', '-g', '-c', c, '-o', image])
+    # The BTF view describes the same source record and live() signature.
+    # The module-level writer is x86 assembly, so obtain that view without
+    # asking the BPF assembler to assemble an unrelated instruction set.
+    btf_source = c
+    if name.startswith('module-asm-'):
+        btf_source = out / (name + '-btf.c')
+        btf_source.write_text(prefix)
+    command(name + '-btf', ['clang-18', '-target', 'bpf', '-O1', '-g', '-c', btf_source, '-o', image])
     before = hashlib.sha256(ir.read_bytes()).hexdigest()
     args = [a.tool.resolve(), '--input', ir, '--btf', image,
             '--table', out / (name + '-scalar.tsv'), '--report', out / (name + '-writes.tsv'),
@@ -108,9 +117,12 @@ for name, source in cohorts.items():
     facts = list(csv.DictReader((out / (name + '-facts.tsv')).open(), delimiter='\t'))
     f = next(x for x in facts if x['type'] == 'node' and x['field'] == 'next')
     assert f['effective_nullable'] == '1', (name, f)
-    assert f['candidate_nonnull'] == str(int(name in ('nonnull', 'source-select'))), (name, f)
+    assert f['candidate_nonnull'] == str(int(name in ('nonnull', 'source-select', 'module-asm-empty'))), (name, f)
     if name == 'null-writer':
         assert f['writes'] == '2' and f['nulls'] == '1', f
+    if name in ('module-asm-writer', 'module-asm-empty'):
+        assert f['writes'] == '1' and f['nulls'] == '0', f
+        assert f['unknown_writers'] == str(int(name == 'module-asm-writer')), f
     if name in ('poison', 'poison-select', 'poison-gep-select', 'poison-return'):
         assert f['maybe'] == '1' and f['nonnull_candidates'] == '1', f
     if name in ssa:
@@ -119,7 +131,7 @@ for name, source in cohorts.items():
         assert f['integer_addresses'] == '1', f
     if name == 'initializer':
         assert f['initializers'] == '1' and f['nulls'] == '1', f
-    if name in ('unknown-alias', 'partial', 'bulk', 'asm', 'external-initializer'):
+    if name in ('unknown-alias', 'partial', 'bulk', 'asm', 'module-asm-writer', 'external-initializer'):
         assert int(f['unknown_writers']) > 0, (name, f)
     expected = (out / (name + '-facts.tsv')).read_bytes()
     command(name + '-repeat', args)

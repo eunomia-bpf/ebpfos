@@ -1,5 +1,11 @@
 # U — generic effect compiler rules
 
+[Module-assembly writer repair/CSV](module-writer-facts-20261012.md) prevents
+omitted assembly effects from creating a non-null candidate. 22 fact controls,
+nine bounded-writer controls, 1,024 native NULL stores and 2,048 separate-native
+compatibility records pass. Core tables are unchanged; zero original admission
+gains, WK containing measurement pending. Annotations added 0, total 1.
+
 Latest completed WK `235356Z`: **17,650 compiled / 3,015 own-body admitted /
 2,782 closure-complete**; +7/+13/+6 and no new losses versus `210138Z`, across
 changed compiler/image context. [Named readback/CSV](wk-235356-readback-20261012.md)
