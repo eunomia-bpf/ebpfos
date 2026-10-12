@@ -1,18 +1,26 @@
 # U — generic effect compiler rules
 
+[Later assembly restoration/CSV](late-asm-witnesses-20261012.md) fixes an
+initializer-rule regression: newly introduced opaque assembly restores retired
+data and debug throughout the dependency graph. **194 checks / 16 cases**,
+26 compatibility cases, native KVM restored-word control and **1,024/1,024**
+separate-native GS records pass. Real nofault-copy and all tables stay identical;
+its argument contract still stops admission. New correction WK check pending;
+annotations +0 / total 1.
+
 [Bounded pointer writers/CSV](bounded-pointer-writers-20261012.md) include
 LLVM-bounded array NULL/poison stores in the shared field fact, once per source
 store. **34 host cases pass**, and **2,048/2,048** separate-native KVM records
 match. All loading permissions remain unchanged; five constructor queries
 and two core loads retain their old facts/refusals. **Zero admission gains**,
-containing WK check pending. Annotations +0 / total 1.
+[WK containing scoped check](../../docs/history/wk-runs/wk-hubs-20261012T032151202889Z.md) confirms six-hub delta 0/0/0. Annotations +0 / total 1.
 
 [Source-only CPU initializers/CSV](cpu-initializer-witnesses-20261012.md) retain
 definitions and debug evidence without emitting copied data. Thirteen source-use
 cases pass 134 assertions, plus 26 compatibility cases; all paired facts and
 authority tables remain identical. Real nofault-copy now opens and loads BTF;
 KVM stops before its body on an unsized first argument at five instructions.
-**Zero admission gains**, containing WK check pending. Fresh four-CPU GS
+**Zero admission gains**; [WK containing scoped check](../../docs/history/wk-runs/wk-hubs-20261012T030809365904Z.md) confirms the copied-data stop disappears, six-hub delta 0/0/0. Fresh four-CPU GS
 differential: **1,024/1,024** separate-native matches. Annotations +0 / total 1.
 
 [CPU initializer accounting/CSV](cpu-initializers-20261012.md) includes retained

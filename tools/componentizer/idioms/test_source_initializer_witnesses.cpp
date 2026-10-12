@@ -3,14 +3,22 @@
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/Verifier.h"
+#include "llvm/Bitcode/BitcodeWriter.h"
+#include "llvm/Support/FileSystem.h"
 #include <cstdio>
 using namespace llvm;
-int main() {
+int main(int argc,char **argv) {
   unsigned checks=0;
-  auto expect=[&](bool value){++checks;if(!value)std::abort();};
-  for(unsigned control=0;control<13;++control) {
+  auto expect=[&](bool value){
+    ++checks;if(!value) {
+      std::fprintf(stderr,"INITIALIZER_WITNESS_FAILED check=%u\n",checks);
+      std::abort();
+    }
+  };
+  for(unsigned control=0;control<16;++control) {
     LLVMContext context;Module module("initializer witnesses",context);
     module.setDataLayout("e-p:64:64-i64:64-n8:16:32:64");
+    module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
     auto *word=Type::getInt64Ty(context);auto *pointer=PointerType::get(context,0);
     auto *leaf=new GlobalVariable(module,word,false,GlobalValue::InternalLinkage,
                                   ConstantInt::get(word,31),"leaf");
@@ -31,12 +39,12 @@ int main() {
     if(control==3)appendToCompilerUsed(module,{leaf});
     if(control==4)leaf->setExternallyInitialized(true);
     if(control==5)object->setLinkage(GlobalValue::WeakAnyLinkage);
-    if(control==8) {
+    if(control==8 || control==15) {
       leaf->setInitializer(nullptr);leaf->setLinkage(GlobalValue::ExternalLinkage);
     }
     if(control==9)leaf->setInitializer(ConstantExpr::getPtrToInt(object,word));
     auto *function=Function::Create(FunctionType::get(word,{},false),
-                                    GlobalValue::ExternalLinkage,"read",module);
+                                    GlobalValue::ExternalLinkage,"witness_read",module);
     IRBuilder<> builder(BasicBlock::Create(context,"entry",function));
     if(control==6)builder.CreateLoad(word,leaf);
     if(control==10) {
@@ -54,8 +62,8 @@ int main() {
     auto objectInitial=object->getInitializer();
     auto *leafInitial=leaf->hasInitializer()?leaf->getInitializer():nullptr;
     ebpfos::preserveInitializerWitnesses(module);
-    bool rootAvailable=control!=1 && control!=5 && control!=10 && control<11;
-    bool leafAvailable=control==0 || control==7 || control==9;
+    bool rootAvailable=control!=1 && control!=5 && control!=10 && control!=11 && control!=12;
+    bool leafAvailable=control==0 || control==7 || control==9 || control==13 || control==14;
     expect(object->hasAvailableExternallyLinkage()==rootAvailable);
     expect(leaf->hasAvailableExternallyLinkage()==leafAvailable);
     expect(object->getInitializer()==objectInitial &&
@@ -78,6 +86,40 @@ int main() {
       expect(ebpfos::preserveInitializerWitnesses(module)==4);
       expect(object->hasExternalLinkage() && leaf->hasInternalLinkage());
       emitted.clear();object->getDebugInfo(emitted);expect(emitted.size()==1 && emitted[0]==objectDebug);
+      expect(!verifyModule(module,&errs()));
+    }
+    if(control>=13) {
+      // A later opaque assembler use has no LLVM operand to follow. Restore
+      // the evidence's storage/debug graph before continuing compilation.
+      CallInst *opaque=nullptr;
+      if(control==14)module.setModuleInlineAsm(".quad object");
+      else {
+        builder.SetInsertPoint(function->getEntryBlock().getTerminator());
+        opaque=builder.CreateCall(InlineAsm::get(
+            FunctionType::get(builder.getVoidTy(),false),"movq object(%rip), %rax",
+            "~{rax},~{memory}",true));
+      }
+      auto emit=[&](StringRef phase) {
+        if(argc!=2 || control!=13)return;
+        std::error_code error;
+        raw_fd_ostream output(std::string(argv[1])+"-late-"+phase.str()+".bc",error);
+        expect(!error);WriteBitcodeToFile(module,output);
+      };
+      emit("before");
+      unsigned restored=ebpfos::preserveInitializerWitnesses(module);
+      emit("after");
+      expect(restored==(control==15?3u:4u));
+      expect(object->hasExternalLinkage());
+      expect(control==15?leaf->isDeclaration():leaf->hasInternalLinkage());
+      emitted.clear();object->getDebugInfo(emitted);
+      expect(emitted.size()==1 && emitted[0]==objectDebug);
+      emitted.clear();leaf->getDebugInfo(emitted);
+      expect(emitted.size()==1 && emitted[0]==leafDebug);
+      expect(ebpfos::preserveInitializerWitnesses(module)==0);
+      expect(!verifyModule(module,&errs()));
+      if(opaque)opaque->eraseFromParent();else module.setModuleInlineAsm("");
+      expect(ebpfos::preserveInitializerWitnesses(module)==(control==15?3u:4u));
+      expect(ebpfos::preserveInitializerWitnesses(module)==0);
       expect(!verifyModule(module,&errs()));
     }
   }

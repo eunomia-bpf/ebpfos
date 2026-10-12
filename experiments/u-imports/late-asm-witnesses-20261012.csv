@@ -1,0 +1,65 @@
+scope,name,metric,value
+host,baseline,failed_check,145
+host,baseline,returncode,-6
+host,rule,cases,16
+host,rule,checks,194
+host,GS stores,cases,18
+host,initializers,cases,8
+native linking,baseline,failed_check_with_artifacts,147
+native linking,baseline,linked,False
+native linking,rule,checks_with_artifacts,196
+native linking,rule,linked,True
+native KVM,restored word,value,31
+differential,GS read,records,1024
+differential,GS read,cpus,4
+differential,GS read,differences,0
+differential,GS read,packet_guards,5
+differential,GS read,unchanged_object,True
+differential,GS read,original_nofault_executed,False
+differential,GS read,annotations_added,0
+original nofault,program.o,byte_identical,True
+original nofault,scalar,byte_identical,True
+original nofault,fields,byte_identical,True
+original nofault,sites,byte_identical,True
+original nofault,pointers,byte_identical,True
+original nofault,facts,byte_identical,True
+original nofault,baseline,rc,-22
+original nofault,baseline,errno,22
+original nofault,baseline,stage,load
+original nofault,baseline,load_instructions,125
+original nofault,baseline,global_functions,0
+original nofault,baseline,verifier_log_capacity,8388608
+original nofault,baseline,verifier_log_bytes,16044
+original nofault,baseline,verifier_log_full,False
+original nofault,baseline,processed,5
+original nofault,baseline,own_body,not_checked_unsized_argument
+original nofault,rule,rc,-22
+original nofault,rule,errno,22
+original nofault,rule,stage,load
+original nofault,rule,load_instructions,125
+original nofault,rule,global_functions,0
+original nofault,rule,verifier_log_capacity,8388608
+original nofault,rule,verifier_log_bytes,16044
+original nofault,rule,verifier_log_full,False
+original nofault,rule,processed,5
+original nofault,rule,own_body,not_checked_unsized_argument
+WK initializer repair,six hubs,closure_complete,0
+WK initializer repair,six hubs,compiled,0
+WK initializer repair,six hubs,own_body_admitted,0
+WK initializer repair,six hubs,diagnostic_changes,1
+WK bounded writers,six hubs,closure_complete,0
+WK bounded writers,six hubs,compiled,0
+WK bounded writers,six hubs,own_body_admitted,0
+WK bounded writers,six hubs,diagnostic_changes,0
+identity,source_rule,sha256,5b66bb497503ebeab98685c22004c74f2d54ed600bab38c6317bad89030274f2
+identity,baseline_rule,sha256,84875acc21ae5ec839c77055e78ce2b1bb272043e1621c432bd671749815c0c1
+identity,control_source,sha256,682f940a500045200e1a808ff36fa44845188108014fa521e0bb59a582737152
+identity,baseline_object,sha256,9ad857226c2b0de0fc93132fdfee94c1820d282c0e73728f262204cb984a8868
+identity,rule_object,sha256,9ad857226c2b0de0fc93132fdfee94c1820d282c0e73728f262204cb984a8868
+identity,native_object,sha256,aa69032b0427c2ed71f6f5cf35431d3c229f517ed9cdb2187d3572ce474e9382
+identity,CPU_object,sha256,ed2686ae97ddd6e0fac38cdd8d050501d79ef9bc0dce82e63aba731b8156b7f3
+identity,image,sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+identity,BTF,sha256,ed0d1093244722eae2f26aaf92d2e758904456461aaf791fde0d62d972a895cc
+scope,annotations,added,0
+scope,annotations,total,1
+scope,admission,new_gains,0

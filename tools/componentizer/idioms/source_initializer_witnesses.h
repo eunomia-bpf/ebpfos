@@ -69,11 +69,13 @@ inline unsigned preserveInitializerWitnesses(llvm::Module &module) {
   using namespace llvm;
   // An unlifted assembler symbol is not necessarily an LLVM operand. Keep
   // storage until every nonempty asm operation has its compiler call ABI.
-  if(!module.getModuleInlineAsm().empty())return 0;
+  // If a later pass introduces opaque asm, restore already retired objects
+  // and their declaration debug records too; skipping this walk is too late.
+  bool opaqueAssembly=!module.getModuleInlineAsm().empty();
   for(auto &function:module)for(auto &block:function)for(auto &instruction:block)
     if(auto *call=dyn_cast<CallBase>(&instruction))
       if(auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand()))
-        if(!assembly->getAsmString().empty() && !koperationFunction(instruction))return 0;
+        if(!assembly->getAsmString().empty() && !koperationFunction(instruction))opaqueAssembly=true;
   SmallPtrSet<GlobalVariable *,32> candidates,live;
   SmallVector<GlobalVariable *,16> pending;
   for (auto &global:module.globals())
@@ -98,6 +100,7 @@ inline unsigned preserveInitializerWitnesses(llvm::Module &module) {
     if(global->hasInitializer())references(global->getInitializer(),pending);
   }
   for(auto *global:candidates) {
+    if(opaqueAssembly) { live.insert(global);continue; }
     SmallPtrSet<User *,32> seen;
     std::function<bool(User *)> runtime=[&](User *user) {
       if(!seen.insert(user).second)return false;

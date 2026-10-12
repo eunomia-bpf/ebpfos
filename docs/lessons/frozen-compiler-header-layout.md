@@ -6,6 +6,16 @@ An archive that resolves omitted relative includes through the live checkout
 has the same incomplete-dependency problem: [mixed archived/live headers](#partial-source-snapshot-mixed-headers)
 produced real redefinitions. Keep the selected include graph together and
 report cold preparation separately from Linux compilation or stock admission.
+
+U's [late-assembly regression control](../../experiments/u-imports/late-asm-witnesses-20261012.md)
+initially compiled the live test file with a frozen include directory. Its
+quoted include resolved beside the test first, selecting the live header and
+making the supposed old native variant pass. Copying the identical test into
+each isolated tree restores the actual old failure/new success comparison.
+Keep source files and their quoted includes in the same frozen include graph;
+an `-I` option cannot override that first search location. The raw directory
+also retains a native build begun before its setup finished; complete snapshot
+mutations before starting dependent compiler commands.
 The original records below retain missing-header, layout and mixed-tree
 failures; an unexplained retry remains unexplained.
 

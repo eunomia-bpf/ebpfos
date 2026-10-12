@@ -34,6 +34,17 @@ final form. KVM now opens the actual nofault-copy object, but its first argument
 is unsized and verification stops before the body at five instructions. Raw
 `results/u-cpu-witnesses-20261012/`; zero admission gains, annotations +0.
 
+[Later opaque assembly](../../experiments/u-imports/late-asm-witnesses-20261012.md)
+exposes another ordering counterexample: an early return can preserve an
+allocation on the first walk yet leave it retired when assembly appears after
+that walk. The native instruction then has an unresolved data symbol. The
+final rule restores original linkage and debug for the complete initializer
+graph, including declaration-only dependencies, before proceeding. Removing
+the assembly permits retirement again. Sixteen host cases pass 194 checks;
+native KVM observes the restored private word and the existing four-CPU read
+matches 1,024 separate-native records. Real nofault-copy remains stopped at its
+argument contract; no original admission or non-null promotion follows.
+
 A compiler transformation can preserve a global's name and C type while discarding the storage-class fact needed by a later machine operation. Renaming the object into an import section does not erase the source's per-CPU semantics.
 
 ## What happened
