@@ -1,5 +1,13 @@
 # U — generic effect compiler rules
 
+Current work follows the [declared native stage](../../docs/native-set.md#assembly-in-this-stage):
+U owns source nullability, every-writer/phase facts and valid arguments in the
+eBPF logic above the declared functions. Remaining CPU assembly boundaries
+follow that page; existing CPU operations and the measurements below remain.
+The last pushed compiler repair `c16434c57` reused the landed GS addition and
+added zero KOperation descriptors. No new execution or annotation is claimed
+by this scope update.
+
 [Indexed CPU arithmetic regression/CSV](indexed-cpu-arithmetic-20261012.md)
 restores the lost `account_system_index_time` compilation through the original
 typed area, retaining its signed index. Its real KVM load rejects that
