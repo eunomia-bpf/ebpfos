@@ -12,3 +12,18 @@ refresh_withdrawn,true,link-thread-control/observer.json.gz
 old_builder_completed,true,link-thread-control/observer.json.gz
 full_controller_alive,true,link-thread-control/observer.json.gz
 initial_failure,"""control omitted matching PAHOLE and changed CONFIG_PAHOLE_VERSION 131 to 125""",link-thread-control/observer.json.gz
+rebuild_launch_builder_pid,2199169,link-thread-control/rebuild-launch.json.gz
+rebuild_launch_prior_image_users,[],link-thread-control/rebuild-launch.json.gz
+rebuild_launch_full_controller_alive,true,link-thread-control/rebuild-launch.json.gz
+rebuild_launch_host_make_jobs,2,link-thread-control/rebuild-launch.json.gz
+rebuild_launch_host_link_threads,1,link-thread-control/rebuild-launch.json.gz
+rebuild_launch_old_attempt_preserved_under,"""rebuilt-1""",link-thread-control/rebuild-launch.json.gz
+rebuild_launch_kvm_calls,0,link-thread-control/rebuild-launch.json.gz
+rebuild_state,"""built""",link-thread-control/rebuild-observation.json.gz
+rebuild_image_sha256,"""5685a9928bbedf5273911ddfdb66969e3463e3b04f451c930b74e3c2c1a9068b""",link-thread-control/rebuild-observation.json.gz
+rebuild_btf_sha256,"""654be62fb9da4098a096731fa63134001e7373b35bc753944ffd1c79163e266c""",link-thread-control/rebuild-observation.json.gz
+rebuild_link_threads,1,link-thread-control/rebuild-observation.json.gz
+rebuild_configuration_delta,{},link-thread-control/rebuild-observation.json.gz
+rebuild_queued,true,link-thread-control/rebuild-observation.json.gz
+rebuild_resume_count,1,link-thread-control/rebuild-observation.json.gz
+rebuild_elapsed_seconds,169.23522754199803,link-thread-control/rebuild-observation.json.gz
