@@ -1,0 +1,270 @@
+member,line_in_preview,record,key,value
+p-native-cr4-diff-20261012/candidate-readback.log.gz,58,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+p-native-cr4-diff-20261012/candidate-readback.log.gz,70,observation,text,"!14 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !12, file: !7, line: 14, baseType: !15, size: 32)"
+p-native-cr4-diff-20261012/candidate-readback.log.gz,84,observation,text,"!28 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+p-native-cr4-diff-20261012/commands.json.gz,0,json,.length,13
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[0].label,oracle-source
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[0].argv.length,119
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[0].cwd,/workspaces/repository/.build/sc-native-inline-cr4/image
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[0].rc,0
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[1].label,oracle-scope
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[1].argv.length,8
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[1].argv[0],llvm-extract-18
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[1].argv[1],--func=write_closure_driver
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[1].argv[2],--glob=closure_license
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[1].argv[3],--glob=closure_answer
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[1].argv[4],--recursive
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[1].argv[5],/workspaces/repository/.build/p-native-cr4-diff-20261012/oracle.raw.bc
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[1].argv[6],-o
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[1].argv[7],/workspaces/repository/.build/p-native-cr4-diff-20261012/oracle.scope.bc
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[1].cwd,/workspaces/repository
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[1].rc,0
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[2].label,oracle-import
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[2].argv.length,6
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[2].argv[0],opt-18
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[2].argv[1],-load-pass-plugin=/tmp/native-set-compiler/btf-types.so
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[2].argv[2],"-passes=ebpfos-native-set,verify"
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/p-native-cr4-diff-20261012/oracle.scope.bc
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[2].argv[4],-o
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/p-native-cr4-diff-20261012/oracle.import.bc
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[2].cwd,/workspaces/repository
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[2].rc,0
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[3].label,oracle-readback
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[3].argv.length,4
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[3].argv[0],llvm-dis-18
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[3].argv[1],/workspaces/repository/.build/p-native-cr4-diff-20261012/oracle.import.bc
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[3].argv[2],-o
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[3].argv[3],-
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[3].cwd,/workspaces/repository
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[3].rc,0
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[4].label,oracle-codegen
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[4].argv.length,7
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[4].argv[0],llc-18
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[4].argv[1],-mtriple=bpf
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[4].argv[2],-mcpu=v3
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[4].argv[3],-filetype=obj
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/.build/p-native-cr4-diff-20261012/oracle.import.bc
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[4].argv[5],-o
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[4].argv[6],/workspaces/repository/.build/p-native-cr4-diff-20261012/oracle.o
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[4].cwd,/workspaces/repository
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[4].rc,0
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[5].label,oracle-relocations
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[5].argv.length,3
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[5].argv[0],llvm-readelf-18
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[5].argv[1],-r
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[5].argv[2],/workspaces/repository/.build/p-native-cr4-diff-20261012/oracle.o
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[5].cwd,/workspaces/repository
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[5].rc,0
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[6].label,candidate-source
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[6].argv.length,118
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[6].cwd,/workspaces/repository/.build/sc-native-inline-cr4/image
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[6].rc,0
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[7].label,candidate-scope
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[7].argv.length,8
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[7].argv[0],llvm-extract-18
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[7].argv[1],--func=write_closure_driver
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[7].argv[2],--glob=closure_license
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[7].argv[3],--glob=closure_answer
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[7].argv[4],--recursive
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[7].argv[5],/workspaces/repository/.build/p-native-cr4-diff-20261012/candidate.raw.bc
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[7].argv[6],-o
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[7].argv[7],/workspaces/repository/.build/p-native-cr4-diff-20261012/candidate.scope.bc
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[7].cwd,/workspaces/repository
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[7].rc,0
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[8].label,candidate-import
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[8].argv.length,6
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[8].argv[0],opt-18
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[8].argv[1],-load-pass-plugin=/tmp/native-set-compiler/btf-types.so
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[8].argv[2],"-passes=ebpfos-native-set,verify"
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[8].argv[3],/workspaces/repository/.build/p-native-cr4-diff-20261012/candidate.scope.bc
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[8].argv[4],-o
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[8].argv[5],/workspaces/repository/.build/p-native-cr4-diff-20261012/candidate.import.bc
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[8].cwd,/workspaces/repository
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[8].rc,0
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[9].label,candidate-readback
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[9].argv.length,4
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[9].argv[0],llvm-dis-18
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[9].argv[1],/workspaces/repository/.build/p-native-cr4-diff-20261012/candidate.import.bc
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[9].argv[2],-o
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[9].argv[3],-
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[9].cwd,/workspaces/repository
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[9].rc,0
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[10].label,candidate-codegen
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[10].argv.length,7
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[10].argv[0],llc-18
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[10].argv[1],-mtriple=bpf
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[10].argv[2],-mcpu=v3
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[10].argv[3],-filetype=obj
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[10].argv[4],/workspaces/repository/.build/p-native-cr4-diff-20261012/candidate.import.bc
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[10].argv[5],-o
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[10].argv[6],/workspaces/repository/.build/p-native-cr4-diff-20261012/candidate.o
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[10].cwd,/workspaces/repository
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[10].rc,0
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[11].label,candidate-relocations
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[11].argv.length,3
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[11].argv[0],llvm-readelf-18
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[11].argv[1],-r
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[11].argv[2],/workspaces/repository/.build/p-native-cr4-diff-20261012/candidate.o
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[11].cwd,/workspaces/repository
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[11].rc,0
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[12].label,runner
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[12].argv.length,16
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[12].argv[0],gcc
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[12].argv[1],-O2
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[12].argv[2],-g
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[12].argv[3],-static
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[12].argv[4],-DWRITE_CPU_INSTANCES=4
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[12].argv[5],-DWRITE_VALUE_WORDS=4
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[12].argv[6],-DWRITE_EBPFOS_COMPONENT
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[12].argv[7],-I/workspaces/repository/.build/sc-native-inline-cr4/image/tools/bpf/resolve_btfids/libbpf/include
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[12].argv[8],-I/workspaces/repository/kernel/tools/include/uapi
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[12].argv[9],/workspaces/repository/experiments/u-imports/write_closure_runner.c
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[12].argv[10],/workspaces/repository/.build/sc-native-inline-cr4/image/tools/bpf/resolve_btfids/libbpf/libbpf.a
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[12].argv[11],-lelf
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[12].argv[12],-lz
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[12].argv[13],-lzstd
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[12].argv[14],-o
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[12].argv[15],/workspaces/repository/.build/p-native-cr4-diff-20261012/runner
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[12].cwd,/workspaces/repository
+p-native-cr4-diff-20261012/commands.json.gz,0,json,[12].rc,0
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,.length,5
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[0].label,oracle-source
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[0].argv.length,122
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[0].cwd,/workspaces/repository/.build/sc-native-inline-cr4/image
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[0].rc,0
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[1].label,oracle-scope
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[1].argv.length,7
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[1].argv[0],llvm-extract-18
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[1].argv[1],--func=write_closure_driver
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[1].argv[2],--glob=closure_license
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[1].argv[3],--recursive
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[1].argv[4],/workspaces/repository/.build/p-native-cr4-diff-20261012/oracle.raw.bc
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[1].argv[5],-o
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[1].argv[6],/workspaces/repository/.build/p-native-cr4-diff-20261012/oracle.scope.bc
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[1].cwd,/workspaces/repository
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[1].rc,0
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[2].label,oracle-import
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[2].argv.length,6
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[2].argv[0],opt-18
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[2].argv[1],-load-pass-plugin=/tmp/native-set-compiler/btf-types.so
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[2].argv[2],"-passes=ebpfos-native-set,verify"
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/p-native-cr4-diff-20261012/oracle.scope.bc
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[2].argv[4],-o
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/p-native-cr4-diff-20261012/oracle.import.bc
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[2].cwd,/workspaces/repository
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[2].rc,0
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[3].label,oracle-readback
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[3].argv.length,4
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[3].argv[0],llvm-dis-18
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[3].argv[1],/workspaces/repository/.build/p-native-cr4-diff-20261012/oracle.import.bc
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[3].argv[2],-o
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[3].argv[3],-
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[3].cwd,/workspaces/repository
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[3].rc,0
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[4].label,oracle-codegen
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[4].argv.length,7
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[4].argv[0],llc-18
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[4].argv[1],-mtriple=bpf
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[4].argv[2],-mcpu=v3
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[4].argv[3],-filetype=obj
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[4].argv[4],/workspaces/repository/.build/p-native-cr4-diff-20261012/oracle.import.bc
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[4].argv[5],-o
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[4].argv[6],/workspaces/repository/.build/p-native-cr4-diff-20261012/oracle.o
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[4].cwd,/workspaces/repository
+p-native-cr4-diff-20261012/initial-commands.json.gz,0,json,[4].rc,-6
+p-native-cr4-diff-20261012/candidate.command.json.gz,0,json,argv.length,16
+p-native-cr4-diff-20261012/candidate.command.json.gz,0,json,argv[0],qemu-system-x86_64
+p-native-cr4-diff-20261012/candidate.command.json.gz,0,json,argv[1],-enable-kvm
+p-native-cr4-diff-20261012/candidate.command.json.gz,0,json,argv[2],-cpu
+p-native-cr4-diff-20261012/candidate.command.json.gz,0,json,argv[3],host
+p-native-cr4-diff-20261012/candidate.command.json.gz,0,json,argv[4],-smp
+p-native-cr4-diff-20261012/candidate.command.json.gz,0,json,argv[5],4
+p-native-cr4-diff-20261012/candidate.command.json.gz,0,json,argv[6],-m
+p-native-cr4-diff-20261012/candidate.command.json.gz,0,json,argv[7],1024
+p-native-cr4-diff-20261012/candidate.command.json.gz,0,json,argv[8],-kernel
+p-native-cr4-diff-20261012/candidate.command.json.gz,0,json,argv[9],/workspaces/repository/.build/sc-native-inline-cr4/image/arch/x86/boot/bzImage
+p-native-cr4-diff-20261012/candidate.command.json.gz,0,json,argv[10],-initrd
+p-native-cr4-diff-20261012/candidate.command.json.gz,0,json,argv[11],/workspaces/repository/.build/p-native-cr4-diff-20261012/candidate.initramfs.gz
+p-native-cr4-diff-20261012/candidate.command.json.gz,0,json,argv[12],-append
+p-native-cr4-diff-20261012/candidate.command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-native-cr4-diff-20261012/candidate.command.json.gz,0,json,argv[14],-nographic
+p-native-cr4-diff-20261012/candidate.command.json.gz,0,json,argv[15],-no-reboot
+p-native-cr4-diff-20261012/candidate.command.json.gz,0,json,image_sha256,191122ef5d684c123d55d9e6650117c95764f3ce496f010b1aa6d2588538c3b2
+p-native-cr4-diff-20261012/candidate.command.json.gz,0,json,inputs.runner,363cd4e98836bee5a0eab8ed66ec05b1e5100c958314e753498d5056d21f5499
+p-native-cr4-diff-20261012/candidate.command.json.gz,0,json,inputs.closure.o,820254f6e0d71d1bdd3ee00a6bab33a147a12df014a5b57a486e493a3edcb470
+p-native-cr4-diff-20261012/paired-analysis.json.gz,0,json,paired_cases,4096
+p-native-cr4-diff-20261012/paired-analysis.json.gz,0,json,mismatches,0
+p-native-cr4-diff-20261012/paired-analysis.json.gz,0,json,cpu_affinities.length,4
+p-native-cr4-diff-20261012/paired-analysis.json.gz,0,json,cpu_affinities[0],0
+p-native-cr4-diff-20261012/paired-analysis.json.gz,0,json,cpu_affinities[1],1
+p-native-cr4-diff-20261012/paired-analysis.json.gz,0,json,cpu_affinities[2],2
+p-native-cr4-diff-20261012/paired-analysis.json.gz,0,json,cpu_affinities[3],3
+p-native-cr4-diff-20261012/paired-analysis.json.gz,0,json,actual_cr4,3475120
+p-native-cr4-diff-20261012/paired-analysis.json.gz,0,json,csv_bytes,564485
+p-native-cr4-diff-20261012/paired-analysis.json.gz,0,json,all_arithmetic_checks,true
+p-native-cr4-diff-20261012/initial-oracle-codegen.log.gz,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-native-cr4-diff-20261012/initial-oracle-codegen.log.gz,4,observation,text,0.	Program arguments: llc-18 -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/p-native-cr4-diff-20261012/oracle.import.bc -o /workspaces/repository/.build/p-native-cr4-diff-20261012/oracle.o
+p-native-cr4-diff-20261012/initial-oracle-codegen.log.gz,4,field,mtriple,bpf
+p-native-cr4-diff-20261012/initial-oracle-codegen.log.gz,4,field,mcpu,v3
+p-native-cr4-diff-20261012/initial-oracle-codegen.log.gz,4,field,filetype,obj
+p-native-cr4-diff-20261012/initial-oracle-codegen.log.gz,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/p-native-cr4-diff-20261012/oracle.import.bc'.
+p-native-cr4-diff-20261012/initial-oracle-codegen.log.gz,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@write_closure_driver'
+p-native-cr4-diff-20261012/oracle.command.json.gz,0,json,argv.length,16
+p-native-cr4-diff-20261012/oracle.command.json.gz,0,json,argv[0],qemu-system-x86_64
+p-native-cr4-diff-20261012/oracle.command.json.gz,0,json,argv[1],-enable-kvm
+p-native-cr4-diff-20261012/oracle.command.json.gz,0,json,argv[2],-cpu
+p-native-cr4-diff-20261012/oracle.command.json.gz,0,json,argv[3],host
+p-native-cr4-diff-20261012/oracle.command.json.gz,0,json,argv[4],-smp
+p-native-cr4-diff-20261012/oracle.command.json.gz,0,json,argv[5],4
+p-native-cr4-diff-20261012/oracle.command.json.gz,0,json,argv[6],-m
+p-native-cr4-diff-20261012/oracle.command.json.gz,0,json,argv[7],1024
+p-native-cr4-diff-20261012/oracle.command.json.gz,0,json,argv[8],-kernel
+p-native-cr4-diff-20261012/oracle.command.json.gz,0,json,argv[9],/workspaces/repository/.build/sc-native-inline-cr4/image/arch/x86/boot/bzImage
+p-native-cr4-diff-20261012/oracle.command.json.gz,0,json,argv[10],-initrd
+p-native-cr4-diff-20261012/oracle.command.json.gz,0,json,argv[11],/workspaces/repository/.build/p-native-cr4-diff-20261012/oracle.initramfs.gz
+p-native-cr4-diff-20261012/oracle.command.json.gz,0,json,argv[12],-append
+p-native-cr4-diff-20261012/oracle.command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-native-cr4-diff-20261012/oracle.command.json.gz,0,json,argv[14],-nographic
+p-native-cr4-diff-20261012/oracle.command.json.gz,0,json,argv[15],-no-reboot
+p-native-cr4-diff-20261012/oracle.command.json.gz,0,json,image_sha256,191122ef5d684c123d55d9e6650117c95764f3ce496f010b1aa6d2588538c3b2
+p-native-cr4-diff-20261012/oracle.command.json.gz,0,json,inputs.runner,363cd4e98836bee5a0eab8ed66ec05b1e5100c958314e753498d5056d21f5499
+p-native-cr4-diff-20261012/oracle.command.json.gz,0,json,inputs.closure.o,c688ab0252e0dd28eb21b1808a9733292ea4e8114f5eaeb4af8e5fe84851c490
+p-native-cr4-diff-20261012/oracle-readback.log.gz,58,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !4, retainedTypes: !9388, globals: !9390, splitDebugInlining: false, nameTableKind: None)"
+p-native-cr4-diff-20261012/oracle-readback.log.gz,1367,observation,text,"!1311 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !1308, file: !1300, line: 79, baseType: !7, size: 32, offset: 32)"
+p-native-cr4-diff-20261012/oracle-readback.log.gz,2475,observation,text,"!2419 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !2416, file: !2337, line: 625, baseType: !220, size: 64, offset: 128)"
+p-native-cr4-diff-20261012/oracle-readback.log.gz,3106,observation,text,"!3050 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !3041, file: !3042, line: 20, baseType: !264, size: 8, offset: 176)"
+p-native-cr4-diff-20261012/oracle-readback.log.gz,3269,observation,text,"!3213 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !3208, file: !3209, line: 17, baseType: !205, size: 32, offset: 128)"
+p-native-cr4-diff-20261012/oracle-readback.log.gz,3829,observation,text,"!3773 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !3770, file: !531, line: 1813, baseType: !203, size: 64, offset: 64)"
+p-native-cr4-diff-20261012/oracle-readback.log.gz,3974,observation,text,"!3918 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !3909, file: !432, line: 1722, baseType: !1092, size: 32, offset: 288)"
+p-native-cr4-diff-20261012/oracle-readback.log.gz,5387,observation,text,"!5331 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !5321, file: !531, line: 1334, baseType: !1432, size: 8, offset: 392)"
+p-native-cr4-diff-20261012/oracle-readback.log.gz,5404,observation,text,"!5348 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !5343, file: !531, line: 1803, baseType: !1432, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+p-native-cr4-diff-20261012/oracle-readback.log.gz,6240,observation,text,"!6184 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !2237, file: !19, line: 100, baseType: !6185, size: 64, offset: 128)"
+p-native-cr4-diff-20261012/oracle-readback.log.gz,8500,observation,text,"!8444 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""tcf_result"", file: !8323, line: 345, size: 128, elements: !8445)"
+p-native-cr4-diff-20261012/oracle-readback.log.gz,8945,observation,text,"!8889 = !DIDerivedType(tag: DW_TAG_typedef, name: ""rx_handler_result_t"", file: !396, line: 507, baseType: !8890)"
+p-native-cr4-diff-20261012/oracle-readback.log.gz,8946,observation,text,"!8890 = !DICompositeType(tag: DW_TAG_enumeration_type, name: ""rx_handler_result"", file: !396, line: 501, baseType: !7, size: 32, elements: !8891)"
+p-native-cr4-diff-20261012/oracle-readback.log.gz,8951,observation,text,"!8895 = !DIEnumerator(name: ""RX_HANDLER_PASS"", value: 3)"
+p-native-cr4-diff-20261012/oracle-readback.log.gz,9453,observation,text,"!9397 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !9395, file: !9393, line: 14, baseType: !205, size: 32)"
+p-native-cr4-diff-20261012/oracle-readback.log.gz,9463,observation,text,"!9407 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+p-native-cr4-diff-20261012/candidate.guest.json.gz,0,json,complete,true
+p-native-cr4-diff-20261012/candidate.guest.json.gz,0,json,returncode,0
+p-native-cr4-diff-20261012/candidate.guest.json.gz,0,json,elapsed_seconds,10.038892457261682
+p-native-cr4-diff-20261012/candidate.guest.json.gz,0,json,host_reclaimed,true
+p-native-cr4-diff-20261012/candidate.guest.json.gz,0,json,source_admission_claim,false
+p-native-cr4-diff-20261012/oracle.guest.json.gz,0,json,complete,true
+p-native-cr4-diff-20261012/oracle.guest.json.gz,0,json,returncode,0
+p-native-cr4-diff-20261012/oracle.guest.json.gz,0,json,elapsed_seconds,9.572030964307487
+p-native-cr4-diff-20261012/oracle.guest.json.gz,0,json,host_reclaimed,true
+p-native-cr4-diff-20261012/oracle.guest.json.gz,0,json,source_admission_claim,false
+p-native-cr4-diff-20261012/guest-lifecycle-host-checks.log.gz,4,observation,text,Ran 8 tests in 6.559s
+p-native-cr4-diff-20261012/guest-lifecycle-host-checks.log.gz,6,observation,text,OK
+p-native-cr4-diff-20261012/oracle/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+p-native-cr4-diff-20261012/oracle/kernel.log.gz,157,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-native-cr4-diff-20261012/oracle/kernel.log.gz,159,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-native-cr4-diff-20261012/oracle/verifier.log.gz,1,observation,text,processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-native-cr4-diff-20261012/candidate/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+p-native-cr4-diff-20261012/candidate/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-native-cr4-diff-20261012/candidate/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-native-cr4-diff-20261012/candidate/verifier.log.gz,1,observation,text,processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-native-cr4-diff-20261012:artifact-counts,0,json,regular_files,52
+p-native-cr4-diff-20261012:artifact-counts,0,json,member_bytes,927836
+p-native-cr4-diff-20261012:artifact-counts,0,json,extensions..gz,52
