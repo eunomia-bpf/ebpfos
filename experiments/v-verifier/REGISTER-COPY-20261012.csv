@@ -156,3 +156,4 @@ wk_scoped_runtime,entries_executed,False,wk-scoped-runtime.json.gz
 wk_scoped_runtime,_copy_from_user,not compiled: assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX,wk-scoped-runtime.json.gz
 wk_scoped_runtime,copy_from_kernel_nofault,not checked: verifier_limit: The sequence of # jumps is too complex.,wk-scoped-runtime.json.gz
 wk_scoped_runtime,role_callee,rejected: scalar source expected fp @24,wk-scoped-runtime.json.gz
+publication,duplicate_V_memory_paragraphs_in_HEAD,2,shared-doc-repair.json.gz
