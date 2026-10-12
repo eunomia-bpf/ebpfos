@@ -71,3 +71,14 @@ the scratch clobber. Numeric templates, missing authority, wrong fields and
 partial pointer accesses remain rejected or unbound. Binding grants no
 nonnull or allocation fact. Original node increment/decrement now compile;
 their nullable entry arguments still reject before CPU storage is reached.
+
+[Scalar compare-and-exchange](../../experiments/u-imports/gs-compare-20261012.md)
+uses one unlocked GS CMPXCHG at all four widths. The stock proof checks an
+exact-width store on success and failure, because failed x86 CMPXCHG still
+requires write permission. It returns the zero-extended old word, retains the
+desired and normalized expected words in registers 6 and 7, and clears
+registers 3–5; native register moves preserve its flags, and LLVM declares
+both scratch clobbers. The source success flag uses old versus expected
+without another load. Pointer exchanges remain outside this scalar rule.
+Original `mod_node_page_state` now compiles but its nullable entry argument
+still rejects before CPU storage. No annotation or read promotion is added.

@@ -259,3 +259,20 @@ kernel-context physical flags are not measured by the encoding control.
 Test observable state at the emitted instruction boundary as well as lifted
 IR results; preserve the current flags internally, never restore supplied
 flag bits. No verifier rule or bounds requirement changed.
+
+## GS comparison failure still requires a store, 2026-10-12
+
+The [scalar GS comparison rule/CSV](../../experiments/u-imports/gs-compare-20261012.md)
+checks a destination store on both CMPXCHG outcomes. A proof that checks only
+the successful update would incorrectly permit a failed comparison on a
+read-only destination or without writer authority; x86 writes the old word
+back on failure. Both scalar inputs must survive stock CPU selection, and
+the native emitter must establish the same two retained scratch words and
+three cleared words as the proof. LLVM declares both scratch clobbers.
+Forty KVM admission controls pass; missing authority on failure rejects.
+The separate-native differential matches 4,096 complete register/memory
+records, including narrow upper bits, plus 1,024 compiled-source records.
+This is bounded private-storage evidence, not interrupt contention or retry
+termination proof. Clang already expresses boolean flag-output assumptions;
+host checks compare their count before/after lowering instead of prohibiting
+an existing source fact.

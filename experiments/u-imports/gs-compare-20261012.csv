@@ -1,0 +1,181 @@
+scope,name,metric,value
+host,compare decoder/footprints,passed,20
+host,narrow XADD compatibility,passed,13
+host,pointer-store compatibility,passed,19
+host,arithmetic compatibility,passed,50
+host,total,passed,102
+private KVM load,cmpxchg8_old_equal,admitted,1
+private KVM load,cmpxchg8_old_equal,errno,0
+private KVM load,cmpxchg8_old_equal,executed,0
+private KVM load,cmpxchg8_old_different,admitted,1
+private KVM load,cmpxchg8_old_different,errno,0
+private KVM load,cmpxchg8_old_different,executed,0
+private KVM load,cmpxchg8_missing_authority,admitted,0
+private KVM load,cmpxchg8_missing_authority,errno,13
+private KVM load,cmpxchg8_missing_authority,executed,0
+private KVM load,cmpxchg8_missing_authority_mismatch,admitted,0
+private KVM load,cmpxchg8_missing_authority_mismatch,errno,13
+private KVM load,cmpxchg8_missing_authority_mismatch,executed,0
+private KVM load,cmpxchg8_another_function_authority,admitted,0
+private KVM load,cmpxchg8_another_function_authority,errno,13
+private KVM load,cmpxchg8_another_function_authority,executed,0
+private KVM load,cmpxchg8_null_template,admitted,0
+private KVM load,cmpxchg8_null_template,errno,13
+private KVM load,cmpxchg8_null_template,executed,0
+private KVM load,cmpxchg8_readonly_scalar,admitted,0
+private KVM load,cmpxchg8_readonly_scalar,errno,13
+private KVM load,cmpxchg8_readonly_scalar,executed,0
+private KVM load,cmpxchg8_pointer_slot,admitted,0
+private KVM load,cmpxchg8_pointer_slot,errno,13
+private KVM load,cmpxchg8_pointer_slot,executed,0
+private KVM load,cmpxchg8_outside_object,admitted,0
+private KVM load,cmpxchg8_outside_object,errno,13
+private KVM load,cmpxchg8_outside_object,executed,0
+private KVM load,cmpxchg8_outside_payload,admitted,0
+private KVM load,cmpxchg8_outside_payload,errno,22
+private KVM load,cmpxchg8_outside_payload,executed,0
+private KVM load,cmpxchg16_old_equal,admitted,1
+private KVM load,cmpxchg16_old_equal,errno,0
+private KVM load,cmpxchg16_old_equal,executed,0
+private KVM load,cmpxchg16_old_different,admitted,1
+private KVM load,cmpxchg16_old_different,errno,0
+private KVM load,cmpxchg16_old_different,executed,0
+private KVM load,cmpxchg16_missing_authority,admitted,0
+private KVM load,cmpxchg16_missing_authority,errno,13
+private KVM load,cmpxchg16_missing_authority,executed,0
+private KVM load,cmpxchg16_missing_authority_mismatch,admitted,0
+private KVM load,cmpxchg16_missing_authority_mismatch,errno,13
+private KVM load,cmpxchg16_missing_authority_mismatch,executed,0
+private KVM load,cmpxchg16_another_function_authority,admitted,0
+private KVM load,cmpxchg16_another_function_authority,errno,13
+private KVM load,cmpxchg16_another_function_authority,executed,0
+private KVM load,cmpxchg16_null_template,admitted,0
+private KVM load,cmpxchg16_null_template,errno,13
+private KVM load,cmpxchg16_null_template,executed,0
+private KVM load,cmpxchg16_readonly_scalar,admitted,0
+private KVM load,cmpxchg16_readonly_scalar,errno,13
+private KVM load,cmpxchg16_readonly_scalar,executed,0
+private KVM load,cmpxchg16_pointer_slot,admitted,0
+private KVM load,cmpxchg16_pointer_slot,errno,13
+private KVM load,cmpxchg16_pointer_slot,executed,0
+private KVM load,cmpxchg16_outside_object,admitted,0
+private KVM load,cmpxchg16_outside_object,errno,13
+private KVM load,cmpxchg16_outside_object,executed,0
+private KVM load,cmpxchg16_outside_payload,admitted,0
+private KVM load,cmpxchg16_outside_payload,errno,22
+private KVM load,cmpxchg16_outside_payload,executed,0
+private KVM load,cmpxchg32_old_equal,admitted,1
+private KVM load,cmpxchg32_old_equal,errno,0
+private KVM load,cmpxchg32_old_equal,executed,0
+private KVM load,cmpxchg32_old_different,admitted,1
+private KVM load,cmpxchg32_old_different,errno,0
+private KVM load,cmpxchg32_old_different,executed,0
+private KVM load,cmpxchg32_missing_authority,admitted,0
+private KVM load,cmpxchg32_missing_authority,errno,13
+private KVM load,cmpxchg32_missing_authority,executed,0
+private KVM load,cmpxchg32_missing_authority_mismatch,admitted,0
+private KVM load,cmpxchg32_missing_authority_mismatch,errno,13
+private KVM load,cmpxchg32_missing_authority_mismatch,executed,0
+private KVM load,cmpxchg32_another_function_authority,admitted,0
+private KVM load,cmpxchg32_another_function_authority,errno,13
+private KVM load,cmpxchg32_another_function_authority,executed,0
+private KVM load,cmpxchg32_null_template,admitted,0
+private KVM load,cmpxchg32_null_template,errno,13
+private KVM load,cmpxchg32_null_template,executed,0
+private KVM load,cmpxchg32_readonly_scalar,admitted,0
+private KVM load,cmpxchg32_readonly_scalar,errno,13
+private KVM load,cmpxchg32_readonly_scalar,executed,0
+private KVM load,cmpxchg32_pointer_slot,admitted,0
+private KVM load,cmpxchg32_pointer_slot,errno,13
+private KVM load,cmpxchg32_pointer_slot,executed,0
+private KVM load,cmpxchg32_outside_object,admitted,0
+private KVM load,cmpxchg32_outside_object,errno,13
+private KVM load,cmpxchg32_outside_object,executed,0
+private KVM load,cmpxchg32_outside_payload,admitted,0
+private KVM load,cmpxchg32_outside_payload,errno,22
+private KVM load,cmpxchg32_outside_payload,executed,0
+private KVM load,cmpxchg64_old_equal,admitted,1
+private KVM load,cmpxchg64_old_equal,errno,0
+private KVM load,cmpxchg64_old_equal,executed,0
+private KVM load,cmpxchg64_old_different,admitted,1
+private KVM load,cmpxchg64_old_different,errno,0
+private KVM load,cmpxchg64_old_different,executed,0
+private KVM load,cmpxchg64_missing_authority,admitted,0
+private KVM load,cmpxchg64_missing_authority,errno,13
+private KVM load,cmpxchg64_missing_authority,executed,0
+private KVM load,cmpxchg64_missing_authority_mismatch,admitted,0
+private KVM load,cmpxchg64_missing_authority_mismatch,errno,13
+private KVM load,cmpxchg64_missing_authority_mismatch,executed,0
+private KVM load,cmpxchg64_another_function_authority,admitted,0
+private KVM load,cmpxchg64_another_function_authority,errno,13
+private KVM load,cmpxchg64_another_function_authority,executed,0
+private KVM load,cmpxchg64_null_template,admitted,0
+private KVM load,cmpxchg64_null_template,errno,13
+private KVM load,cmpxchg64_null_template,executed,0
+private KVM load,cmpxchg64_readonly_scalar,admitted,0
+private KVM load,cmpxchg64_readonly_scalar,errno,13
+private KVM load,cmpxchg64_readonly_scalar,executed,0
+private KVM load,cmpxchg64_pointer_slot,admitted,0
+private KVM load,cmpxchg64_pointer_slot,errno,13
+private KVM load,cmpxchg64_pointer_slot,executed,0
+private KVM load,cmpxchg64_outside_object,admitted,0
+private KVM load,cmpxchg64_outside_object,errno,13
+private KVM load,cmpxchg64_outside_object,executed,0
+private KVM load,cmpxchg64_outside_payload,admitted,0
+private KVM load,cmpxchg64_outside_payload,errno,22
+private KVM load,cmpxchg64_outside_payload,executed,0
+private KVM load,total,admitted,8
+private KVM load,total,rejected,32
+fixture-free KVM load,product_cmpxchg8,admitted,1
+fixture-free KVM load,product_cmpxchg8,executed,0
+fixture-free KVM load,product_cmpxchg16,admitted,1
+fixture-free KVM load,product_cmpxchg16,executed,0
+fixture-free KVM load,product_cmpxchg32,admitted,1
+fixture-free KVM load,product_cmpxchg32,executed,0
+fixture-free KVM load,product_cmpxchg64,admitted,1
+fixture-free KVM load,product_cmpxchg64,executed,0
+source differential,baseline-rule,records,1024
+source differential,baseline-rule,differences,0
+source differential,baseline-rule,processed,158
+source differential,narrow-rule,records,1024
+source differential,narrow-rule,differences,0
+source differential,narrow-rule,processed,349
+register differential,8,records,1024
+register differential,8,differences,0
+register differential,16,records,1024
+register differential,16,differences,0
+register differential,32,records,1024
+register differential,32,differences,0
+register differential,64,records,1024
+register differential,64,differences,0
+core compiler before,mod_node_page_state,stage,assembly-requirements
+core compiler before,mod_node_page_state,reason,segmented CMPXCHG8rm requires typed CPU storage
+core compiler after,mod_node_page_state,stage,compiled
+core KVM,mod_node_page_state,rc,-13
+core KVM,mod_node_page_state,processed,17
+core KVM,mod_node_page_state,reason,R1 invalid mem access 'mem_or_null'
+core KVM,mod_node_page_state,executed,0
+identity,private,image_sha256,8a43f55e115292eb409f54402961660538baea37f7d2c7319299bfd3dcd5ad69
+identity,private,btf_sha256,fc72bce890faf01fc9976c695b47f79556ccd2076c8965aee7bd6770a08ac958
+identity,private,config_sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+identity,product,image_sha256,a36639b471159ee33bd85b39c569b17e1341370463921e991c2f368e53a9c784
+identity,product,btf_sha256,b7b44f0e5a3e6b913107c096d229adb938a93c7f2669b2cffb72066618af044f
+identity,product,config_sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+identity,native,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+identity,frozen sources,parent_base,d856fa2f8d8c1e3d66c6232f293cc7ccacfc3e0c
+identity,frozen sources,kernel_base,0243138642ac25d1c6e8d4f157f03e7bd9dc9823
+identity,frozen sources,private_storage,True
+identity,LLVM,version,18.1.3
+compatibility reuse,before/after exact artifacts,program.o,True
+compatibility reuse,before/after exact artifacts,fields,True
+compatibility reuse,before/after exact artifacts,scalar,True
+compatibility reuse,before/after exact artifacts,sites,True
+current rule,original admission gains,count,0
+current rule,WK containing measurement,pending,1
+annotations,added,count,0
+annotations,total,count,1
+raw archive,source-and-products.tar.gz,bytes,26294030
+raw archive,source-and-products.tar.gz,sha256,b4b11b4a7e7ddf8a990a7ddb88e7a4f7a195e26021b8ea8077e147b1e7a1c243
+raw archive,shared-tools.tar.gz,bytes,6640555
+raw archive,shared-tools.tar.gz,sha256,28bfc1c5e9727acca0b885b94584b9c872ba76bf96e3ff7a813a0fc1152fe0cf
+identity,published kernel,revision,c7ce3bb8073413eef1c6b35caf1d8918bc3becdf

@@ -1,16 +1,20 @@
 # U — generic effect compiler rules
 
-[Narrow GS exchange-and-add/CSV](narrow-gs-xadd-20261012.md) extends the
-original-area rule to byte/halfword XADD, preserving its old value, scratch
-sum, flags and neighboring bytes. Original node increment/decrement now
-compile; both scoped loads reject their nullable incoming node before CPU
-storage. 92 host controls, 92 KVM load controls (64 admit/28 reject), 1,024
-new source records and 4,096 direct register records pass against separate
-native Linux; both wide compiler arms retain 1,024 matches. Fixture-free
-kernel `0243138642ac`, image `00e0f3a3c79`, boots and admits four load-only
-width controls. No original admission gain; WK containing check pending.
-Annotations added 0, total 1. GS byte compare-and-exchange, indexed pointer
-stores and core nullability/publication remain open.
+[Scalar GS compare-and-exchange/CSV](gs-compare-20261012.md) now binds all four
+widths through the typed original CPU area. Original `mod_node_page_state`
+compiles; its KVM load rejects the nullable node argument before CPU storage
+(17 processed instructions). 102 host controls, 40 KVM load controls
+(8 admit/32 reject), 1,024 new source records and 4,096 direct register records
+pass against separate native Linux; existing XADD retains 1,024 matches.
+Fixture-free image `a36639b47115` boots and admits four load-only widths.
+No original admission gain; WK containing measurement pending.
+Annotations added 0, total 1. Zone already compiles but rejects nullable formal
+memory; ring rejects nullable descriptor arithmetic. Indexed pointer stores,
+CPU object producers, publication phases and retry termination remain open.
+
+[Previous narrow XADD/CSV](narrow-gs-xadd-20261012.md) compiles original node
+increment/decrement. WK [containing check](../../docs/history/wk-runs/wk-hubs-20261012T070417325153Z.md)
+confirms six-hub delta 0/0/0; their nullable node arguments still reject.
 
 [Source-checked writer facts/CSV](guarded-writer-facts-20261012.md) now use
 store-site dominance, including Linux IR that permits address zero. 31 fact

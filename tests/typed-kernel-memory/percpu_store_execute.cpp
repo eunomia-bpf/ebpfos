@@ -87,13 +87,13 @@ int main(int argc,char **argv) {
         memcpy(io,&before,8);memcpy(io+16,&full,8);memcpy(io+24,&after,8);
       }
 #endif
-#if defined(ARITHMETIC_CONTROL) || defined(LOGICAL_CONTROL) || defined(XADD_CONTROL)
+#if defined(ARITHMETIC_CONTROL) || defined(LOGICAL_CONTROL) || defined(XADD_CONTROL) || defined(GS_COMPARE_CONTROL)
       if((n&15)<3) {
         uint64_t full=(n&15)==0 ? 0 : (n&15)==1 ? 0x7fffffffffffffffULL : ~0ULL;
         uint64_t before=(n&15)==0 ? 1 : full;
         uint32_t word=(n&15)==0 ? 0xfffffffeU : (n&15)==1 ? 0x80000000U : ~0U;
         memcpy(io,&before,8);memcpy(io+12,&word,4);memcpy(io+16,&full,8);
-#ifdef NARROW_XADD_CONTROL
+#if defined(NARROW_XADD_CONTROL) || defined(GS_COMPARE_CONTROL)
         io[8]=(n&15)==0 ? 255 : (n&15)==1 ? 128 : 0;
         uint16_t half=(n&15)==0 ? 65535 : (n&15)==1 ? 32768 : 0;
         memcpy(io+10,&half,2);
@@ -110,7 +110,18 @@ int main(int argc,char **argv) {
       memcpy(io,frame+176,64);
 #endif
       unsigned char expected[32];memcpy(expected,io,32);
-#ifdef FINITE_CHOICE_CONTROL
+#ifdef GS_COMPARE_CONTROL
+      uint64_t before,full,after;uint32_t word;uint16_t half;
+      memcpy(&before,io,8);memcpy(&full,io+16,8);memcpy(&after,io+24,8);
+      memcpy(&word,io+12,4);memcpy(&half,io+10,2);
+      unsigned expectedAnswer=io[8]^(unsigned(half)<<16)^word^unsigned(full)^unsigned(full>>32);
+      bool success=!(after&1);expectedAnswer^=success?15:0;
+      if(success) {
+        uint64_t desired=before^full;uint16_t h=desired;uint32_t w=desired;
+        expected[8]=uint8_t(desired);memcpy(expected+10,&h,2);
+        memcpy(expected+12,&w,4);memcpy(expected+16,&desired,8);
+      }
+#elif defined(FINITE_CHOICE_CONTROL)
       uint64_t before,full,value;
       memcpy(&before,io,8);memcpy(&full,io+16,8);
       unsigned index=before&1 ? (before&2 ? 2 : 3) : 0;

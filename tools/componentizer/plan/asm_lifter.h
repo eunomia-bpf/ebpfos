@@ -952,7 +952,8 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
       if (constraint.isIndirect && code == "m" && !duplicate) {
         duplicate = value;
         bound.text = "(%r11)";
-      } else if (!constraint.isIndirect && code == "r" && !desired) {
+      } else if (!constraint.isIndirect && !desired &&
+                 (code == "r" || (code == "q" && value->getType()->isIntegerTy(8)))) {
         desired = value;
         bound.reg = "NEW";
       } else if (!constraint.isIndirect &&
@@ -980,7 +981,7 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
       layout.getPointerSizeInBits(0) != 64 || layout.isNonIntegralAddressSpace(0)))
     return false;
   unsigned bits = pointerValue ? 64 : expected->getType()->getIntegerBitWidth();
-  if (bits != 32 && bits != 64) return false;
+  if (bits != 8 && bits != 16 && bits != 32 && bits != 64) return false;
   if (flagOutput) {
     auto *result = dyn_cast<StructType>(call->getType());
     if (output != 3 || scalarOutputs != 2 || !result ||
@@ -993,8 +994,8 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
     return false;
   }
   for (BoundOperand &operand : operands) {
-    if (operand.reg == "AX") operand.text = bits == 32 ? "%eax" : "%rax";
-    if (operand.reg == "NEW") operand.text = bits == 32 ? "%r12d" : "%r12";
+    if (operand.reg == "AX") operand.text = bits == 8 ? "%al" : bits == 16 ? "%ax" : bits == 32 ? "%eax" : "%rax";
+    if (operand.reg == "NEW") operand.text = bits == 8 ? "%r12b" : bits == 16 ? "%r12w" : bits == 32 ? "%r12d" : "%r12";
   }
   std::string expanded;
   if (!expand(assembly->getAsmString(), operands, expanded, true)) return false;
@@ -1024,7 +1025,7 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
       !instruction.getOperand(4).isReg() ||
       !instruction.getOperand(5).isReg() ||
       StringRef(registerInfo->getName(instruction.getOperand(5).getReg())) !=
-          (bits == 32 ? "R12D" : "R12"))
+          (bits == 8 ? "R12B" : bits == 16 ? "R12W" : bits == 32 ? "R12D" : "R12"))
     return false;
   bool gs = instruction.getOperand(4).getReg() != 0;
   if (gs && StringRef(registerInfo->getName(instruction.getOperand(4).getReg())) != "GS")
@@ -1034,6 +1035,22 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
   // scalar GS storage binding cannot grant a pointer slot's authority.
   if (pointerValue && (local || gs)) return false;
   if (memory->getType()->getPointerAddressSpace()) return false;
+  if (gs && local) {
+    if (requirement)return false;
+    auto *old=x86_effects::cpuNativeCompare(*cast<CallInst>(call),memory,bits,expected,desired);
+    if (!old)return false;
+    IRBuilder<> builder(call);builder.SetCurrentDebugLocation(call->getDebugLoc());
+    old=builder.CreateTruncOrBitCast(old,expected->getType());
+    Value *result=old;
+    if (flagOutput) {
+      auto *success=builder.CreateZExt(builder.CreateICmpEQ(old,expected),builder.getInt8Ty());
+      result=builder.CreateInsertValue(PoisonValue::get(call->getType()),success,flagResult);
+      result=builder.CreateInsertValue(result,old,accumulatorResult);
+    }
+    if (liftedOpcode)*liftedOpcode=instructionInfo->getName(instruction.getOpcode()).str();
+    call->replaceAllUsesWith(result);call->eraseFromParent();return true;
+  }
+  if (bits<32)return false;
   bool nativeLocked = !local &&
       sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8;
   // Scalar descriptors return scalar words. They cannot convey a pointer

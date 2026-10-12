@@ -15,7 +15,7 @@ unsigned long this_cpu_off __attribute__((section(".data..percpu")));
 #endif
 
 __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
-#if defined(REGISTER_STORE_CONTROL) || defined(IMMEDIATE_STORE_CONTROL) || defined(LOCKED_BITS_CONTROL) || defined(ARITHMETIC_CONTROL) || defined(LOGICAL_CONTROL) || defined(READ_CHOICE_CONTROL) || defined(AREA_CONTROL) || defined(XADD_CONTROL) || defined(FINITE_CHOICE_CONTROL)
+#if defined(REGISTER_STORE_CONTROL) || defined(IMMEDIATE_STORE_CONTROL) || defined(LOCKED_BITS_CONTROL) || defined(ARITHMETIC_CONTROL) || defined(LOGICAL_CONTROL) || defined(READ_CHOICE_CONTROL) || defined(AREA_CONTROL) || defined(XADD_CONTROL) || defined(FINITE_CHOICE_CONTROL) || defined(GS_COMPARE_CONTROL)
   // The diagnostic interface accepts NULL; the source performs its check.
   if (!io) return 0;
 #endif
@@ -42,7 +42,19 @@ __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
   selected->word=io->input.word;
   selected->full=io->input.full;
   selected->after=io->input.after;
-#ifdef FINITE_CHOICE_CONTROL
+#ifdef GS_COMPARE_CONTROL
+  unsigned long desired=io->input.before ^ io->input.full;
+  unsigned char fail=io->input.after & 1;
+  unsigned char old8=io->input.byte ^ fail,ok8;
+  unsigned short old16=io->input.half ^ fail;
+  unsigned old32=io->input.word ^ fail;
+  unsigned long old64=io->input.full ^ fail;
+  unsigned char ok16,ok32,ok64;
+  asm volatile("cmpxchgb %3,%%gs:%2":"=@ccz"(ok8),"+a"(old8),"+m"(ebpfos_percpu_store_sample.byte):"q"((unsigned char)desired):"memory","cc");
+  asm volatile("cmpxchgw %3,%%gs:%2":"=@ccz"(ok16),"+a"(old16),"+m"(ebpfos_percpu_store_sample.half):"r"((unsigned short)desired):"memory","cc");
+  asm volatile("cmpxchgl %3,%%gs:%2":"=@ccz"(ok32),"+a"(old32),"+m"(ebpfos_percpu_store_sample.word):"r"((unsigned)desired):"memory","cc");
+  asm volatile("cmpxchgq %3,%%gs:%2":"=@ccz"(ok64),"+a"(old64),"+m"(ebpfos_percpu_store_sample.full):"r"(desired):"memory","cc");
+#elif defined(FINITE_CHOICE_CONTROL)
   unsigned char zero;
   unsigned long amount=io->input.before ^ io->input.full;
   unsigned long index=(io->input.before & 1) ?
@@ -115,7 +127,10 @@ __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
   io->output.word=observe->word;
   io->output.full=observe->full;
   io->output.after=observe->after;
-#ifdef FINITE_CHOICE_CONTROL
+#ifdef GS_COMPARE_CONTROL
+  return old8 ^ ((unsigned)old16<<16) ^ old32 ^ (unsigned)old64 ^
+      (unsigned)(old64>>32) ^ (ok8 | (unsigned)ok16<<1 | (unsigned)ok32<<2 | (unsigned)ok64<<3);
+#elif defined(FINITE_CHOICE_CONTROL)
   return (unsigned)io->output.full ^ zero;
 #elif defined(XADD_CONTROL)
   return old32 ^ (unsigned)old64 ^ (unsigned)(old64>>32)

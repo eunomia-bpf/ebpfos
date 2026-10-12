@@ -304,6 +304,44 @@ inline bool cpuNativeRegisterStore(IRBuilder<> &builder, Value *address,
   return true;
 }
 
+// Scalar CMPXCHG keeps CPU selection and the conditional update in one GS
+// instruction. A failed comparison still requires a writable destination.
+// Pointer exchanges need their own stored-value/lifetime proof and stay out
+// of this scalar instruction binding.
+inline Value *cpuNativeCompare(CallInst &source,Value *address,unsigned bits,
+                               Value *expected,Value *desired) {
+  auto *module=source.getModule();
+  if (!expected->getType()->isIntegerTy(bits) ||
+      !desired->getType()->isIntegerTy(bits) ||
+      (bits!=8 && bits!=16 && bits!=32 && bits!=64))return nullptr;
+  unsigned id=koperation_data::descriptorId(*module,"percpu_area_cmpxchg"+std::to_string(bits));
+  if (!id)return nullptr;
+  auto field=cpuFieldAddress(address,bits/8,module->getDataLayout());
+  Value *root=nullptr;uint64_t offset=0;
+  if (field) {
+    if (!field->indices.empty() || !cpuAreaBound(*field->global) ||
+        !field->global->getMetadata("ebpfos.percpu.symbol") ||
+        field->first+cpuAreaNumber(*field->global,2)>0xffffff)return nullptr;
+    exposeCpuSymbol(*field->global);root=cpuTemplate(*field->global);
+    offset=field->first+cpuAreaNumber(*field->global,2);
+  } else {
+    auto operand=cpuPointerOperand(address,module->getDataLayout());
+    if (!operand)return nullptr;
+    root=operand->root;offset=operand->offset;
+  }
+  if (!root)return nullptr;
+  IRBuilder<> builder(&source);builder.SetCurrentDebugLocation(source.getDebugLoc());
+  auto *result=koperation_data::emitKoperation(builder,id,offset,
+      {root,builder.CreateZExtOrBitCast(desired,builder.getInt64Ty()),
+            builder.CreateZExtOrBitCast(expected,builder.getInt64Ty())},64,true,0,false,true,true);
+  auto *call=cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
+  call->setMetadata("ebpfos.koperation.percpu-cmpxchg",MDNode::get(module->getContext(),{
+      ConstantAsMetadata::get(builder.getInt32(bits)),
+      ConstantAsMetadata::get(builder.getInt32(offset))}));
+  if (field)retainCpuEffectSource(*call,*field->global,field->first);
+  return result;
+}
+
 // Keep GS selection and arithmetic at the source instruction. A source
 // boolean/select index has exact addresses: branch on those existing
 // conditions here, not on a synthesized bounds/NULL condition or an earlier CPU
