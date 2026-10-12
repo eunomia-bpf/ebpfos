@@ -1,0 +1,5 @@
+scope,metric,value,raw_source
+immutable selection,run,/workspaces/repository/results/wk-20261012T212637Z,selection.json.gz
+immutable selection,terminal_rows,150,selection.json.gz
+immutable selection,selected_paths,300,selection.json.gz
+immutable selection,captured_allocated_bytes,78364672,selection.json.gz
