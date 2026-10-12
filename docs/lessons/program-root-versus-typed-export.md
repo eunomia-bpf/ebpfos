@@ -33,3 +33,16 @@ The historical runtime selected checked marked typed helpers and refused invalid
 Test the actual multi-entry assembled object through publication and compare nonzero source results. Separate root and implementation ABIs, and include missing, duplicate and misplaced selection metadata. Contract checks and successful stock load cannot replace the invocation oracle. [LK reports](../history/toolchain-before-end-state/lk-native-routes/STATUS.md)
 
 Inspect the emitted BTF and each root/export pair, then report object opening, stock loading, actual target invocation and result/effect comparison separately. Do not count an unfinished command log as another completed assessment. [October 5 evidence](../history/data/lk-cpp-admission-units-20261005.tar.gz.md).
+
+## Resident export inspection, RT, 2026-10-12
+
+[RT's loading measurement](../../experiments/rt-component-runtime/loaded-analysis.md)
+reads the loaded program's function records and resident BTF, rather than
+assuming a context root is the implementation. In
+`results/rt-loaded-exports-20261012-04/`, both actual min/max exports are
+global subprogram index 2. Four root/private-helper requests refuse `-EINVAL`,
+and two other-entry requests refuse `-ENOENT`. The compiled resolver selects
+the correct descriptions; 16,384 actual source calls and complete states
+match original Linux exports called directly in a separate native guest.
+These are bootstrap/diagnostic references held by open libbpf objects, not
+the retired native route or complete cross-object publication.

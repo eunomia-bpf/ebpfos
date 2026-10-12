@@ -48,3 +48,16 @@ part of linking, not complete operational loading or direct-call binding.
 ```sh
 python3 experiments/rt-component-runtime/run_link.py --out results/rt-link-NEW
 ```
+
+The next [loading measurement](loaded-analysis.md), with [CSV](loaded.csv),
+loads one min/max object with two direct-call entries sharing live state,
+resolves actual resident global subprograms with the compiled policy, and
+matches 16,384 calls against original Linux exports in a separate guest.
+Cross-object call patching and concurrent switching remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_loaded.py --out results/rt-loaded-NEW
+```
+
+The runners accept the retained WK run directory or its `.tar.gz` archive;
+only the selected compiler tools are restored from that archive.

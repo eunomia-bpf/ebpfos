@@ -1,0 +1,53 @@
+kind,attempt,mode,name,value,detail
+attempt,01,host,observer_build,failed,btf_func_linkage is an enum; no KVM
+attempt,02,host,compiler_restore,failed,completed WK directory archived; no KVM
+attempt,03,native,calls,16384,512 histories; returns and all six state fields
+attempt,03,native,failures,0,actual controller assertions
+attempt,03,native,controller_rc,0,completed
+attempt,03,compiled,calls,16384,512 histories; returns and all six state fields
+attempt,03,compiled,failures,0,actual controller assertions
+attempt,03,compiled,controller_rc,0,completed
+attempt,04,native,calls,16384,512 histories; returns and all six state fields
+attempt,04,native,failures,0,actual controller assertions
+attempt,04,native,controller_rc,0,completed
+attempt,04,compiled,calls,16384,512 histories; returns and all six state fields
+attempt,04,compiled,failures,0,actual controller assertions
+attempt,04,compiled,controller_rc,0,completed
+exports,04,compiled,minmax_running_min.root,rt_min_entry,actual resident records / selection
+exports,04,compiled,minmax_running_min.program_id,5,actual resident records / selection
+exports,04,compiled,minmax_running_min.btf_id,13,actual resident records / selection
+exports,04,compiled,minmax_running_min.function_btf_id,10,actual resident records / selection
+exports,04,compiled,minmax_running_min.function_index,2,actual resident records / selection
+exports,04,compiled,minmax_running_min.instruction_offset,58,actual resident records / selection
+exports,04,compiled,minmax_running_min.instructions,183,actual resident records / selection
+exports,04,compiled,minmax_running_min.jit_bytes,842,actual resident records / selection
+exports,04,compiled,minmax_running_min.jit_functions,5,actual resident records / selection
+exports,04,compiled,minmax_running_max.root,rt_max_entry,actual resident records / selection
+exports,04,compiled,minmax_running_max.program_id,4,actual resident records / selection
+exports,04,compiled,minmax_running_max.btf_id,13,actual resident records / selection
+exports,04,compiled,minmax_running_max.function_btf_id,17,actual resident records / selection
+exports,04,compiled,minmax_running_max.function_index,2,actual resident records / selection
+exports,04,compiled,minmax_running_max.instruction_offset,58,actual resident records / selection
+exports,04,compiled,minmax_running_max.instructions,183,actual resident records / selection
+exports,04,compiled,minmax_running_max.jit_bytes,842,actual resident records / selection
+exports,04,compiled,minmax_running_max.jit_functions,5,actual resident records / selection
+bindings,04,compiled,minmax_running_min.result,0,actual resident records / selection
+bindings,04,compiled,minmax_running_min.selected_correct,1,actual resident records / selection
+bindings,04,compiled,minmax_running_min.remaining,0,actual resident records / selection
+bindings,04,compiled,minmax_running_min.matches,1,actual resident records / selection
+bindings,04,compiled,minmax_running_min.finished,1,actual resident records / selection
+bindings,04,compiled,minmax_running_max.result,0,actual resident records / selection
+bindings,04,compiled,minmax_running_max.selected_correct,1,actual resident records / selection
+bindings,04,compiled,minmax_running_max.remaining,0,actual resident records / selection
+bindings,04,compiled,minmax_running_max.matches,1,actual resident records / selection
+bindings,04,compiled,minmax_running_max.finished,1,actual resident records / selection
+roles,04,compiled,context_root.error,-22,actual resident records / selection
+roles,04,compiled,private_helper.error,-22,actual resident records / selection
+roles,04,compiled,other_entry_export.error,-2,actual resident records / selection
+roles,04,compiled,context_root.error,-22,actual resident records / selection
+roles,04,compiled,private_helper.error,-22,actual resident records / selection
+roles,04,compiled,other_entry_export.error,-2,actual resident records / selection
+verification,04,compiled,component-rt_max_entry-verifier.log.gz,213,processed; unchanged limit 1000000
+verification,04,compiled,component-rt_min_entry-verifier.log.gz,213,processed; unchanged limit 1000000
+verification,04,compiled,runtime-rt_link_entry-verifier.log.gz,288,processed; unchanged limit 1000000
+btf,01-04,host,old_object_contract,1,ambiguous interface layout: minmax

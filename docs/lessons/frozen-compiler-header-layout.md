@@ -357,6 +357,16 @@ restored checks are retained in `results/v-definition-parameters-20261012/raw.ta
 Shared temporary paths are disposable; completed raw compiler snapshots
 supply the scoped diagnostic's dependencies.
 
+RT reproduced this on 2026-10-12 when WK archived its completed directory
+between two loading attempts. `rt-loaded-exports-20261012-02` stops on the
+missing identity file, before any guest. The runners now restore only the
+selected compiler tools from either the directory or a single streaming read
+of its retained archive. The final loading pair uses the same WK recipe and
+matches 16,384 source calls, with canonical inputs read in place.
+[Analysis/CSV](../../experiments/rt-component-runtime/loaded-analysis.md)
+distinguishes this preparation failure from the preceding host observer build
+failure and completed KVM measurements.
+
 ## Moved image without its library companion, 2026-10-12
 
 The [WK descriptor refresh/CSV](../history/wk-runs/wk-20261012T030425Z-guest-refresh.md) first stops before a new run because the published image has no sibling `source/tools/lib/bpf/libbpf.a`. The existing refresh helper validates configuration and selects the image, but the source-key reader still needs that L1 field-access library. The known L1 archive’s seven checked source/header files match the new pin, which changes no libbpf files. Linking this actual archive at the companion path repairs both full and scoped readers without copying canonical inputs; the actual archive remains in the loader’s hashed recipe. Initial failure, stopped old preparation and fresh descriptor identity are retained. A moved image alone does not carry all compiler/loader dependencies.

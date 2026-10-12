@@ -19,14 +19,15 @@ static void digest(const std::string &text, ebpfos_u64 words[4])
 
 int main(int argc, char **argv)
 {
- if (argc != 5) {
-  llvm::errs() << "usage: runtime-contract BTF SYMBOL CONTRACT.bin REPORT.json\n";
+ if (argc != 5 && (argc != 7 || std::string(argv[5]) != "--btf-name")) {
+  llvm::errs() << "usage: runtime-contract BTF SYMBOL CONTRACT.bin REPORT.json [--btf-name NAME]\n";
   return 2;
  }
  e2::BtfModel model(argv[1]);
- auto found = model.functions.find(argv[2]);
+ const char *btfName = argc == 7 ? argv[6] : argv[2];
+ auto found = model.functions.find(btfName);
  if (found == model.functions.end() || found->second.empty()) {
-  llvm::errs() << "missing BTF function: " << argv[2] << '\n'; return 1;
+  llvm::errs() << "missing BTF function: " << btfName << '\n'; return 1;
  }
  std::string prototype, layouts;
  for (const auto &record : found->second) {
@@ -58,7 +59,7 @@ int main(int argc, char **argv)
  std::ofstream output(argv[3], std::ios::binary);
  output.write((const char *)bytes, sizeof(bytes));
  if (!output) return 1;
- e2::writeJson(argv[4], llvm::json::Object{{"symbol", argv[2]},
+ e2::writeJson(argv[4], llvm::json::Object{{"symbol", argv[2]}, {"btf_name", btfName},
   {"canonical_prototype", prototype}, {"type_versions", layouts},
   {"symbol_hash", e2::sha256(argv[2])}, {"prototype_hash", e2::sha256(prototype)},
   {"layouts_hash", e2::sha256(layouts)}});

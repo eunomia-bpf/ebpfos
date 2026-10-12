@@ -1,7 +1,10 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #ifndef RT_MINMAX_FIXTURE_H
 #define RT_MINMAX_FIXTURE_H
-struct minmax_sample { unsigned int t, v; };
+/* Keep source typedefs as well as byte offsets in the fixture's BTF. */
+typedef unsigned int __u32;
+typedef __u32 u32;
+struct minmax_sample { u32 t, v; };
 struct minmax { struct minmax_sample s[3]; };
 struct rt_request {
  unsigned int operation, reset, window, time, measurement;

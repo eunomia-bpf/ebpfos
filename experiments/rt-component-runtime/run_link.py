@@ -11,7 +11,7 @@ import shlex
 import shutil
 import subprocess
 import traceback
-from run_minmax import command, packed, CANONICAL, ROOT, HERE
+from run_minmax import command, packed, restore_compiler, CANONICAL, ROOT, HERE
 
 
 def main():
@@ -23,12 +23,9 @@ def main():
     out = args.out.resolve(); out.mkdir()
     work = out / 'work'; work.mkdir()
     try:
-        record = json.loads(gzip.decompress((args.compiler_run / 'identity.json.gz').read_bytes()))
-        compiler = work / 'compiler'; compiler.mkdir()
+        compiler = work / 'compiler'
+        record = restore_compiler(args.compiler_run, compiler)
         stages = record['lowering_stages']
-        for name in {p for _, plugins, _ in stages for p in plugins}:
-            path = compiler / (name + '.so')
-            path.write_bytes(gzip.decompress((args.compiler_run / 'compiler' / (name + '.so.gz')).read_bytes()))
         library = args.kernel_build.parent / 'source/tools/lib/bpf/libbpf.a'
         flags = shlex.split(subprocess.check_output(
             ['llvm-config-18', '--cxxflags', '--ldflags', '--system-libs', '--libs', 'support'], text=True))

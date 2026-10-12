@@ -9,6 +9,9 @@ lookup. [KVM analysis/CSV](../experiments/rt-component-runtime/link-analysis.md)
 records the incomplete-scan counterexample and its correction. Complete
 loading, code-reference lifetime, direct-call publication and quiescence
 remain unimplemented; this policy is not the full runtime.
+The [next loading measurement](../experiments/rt-component-runtime/loaded-analysis.md)
+connects that policy to actual resident min/max exports in one multi-entry
+object. Its C++ controller is bootstrap/test code, not an OS runtime.
 
 `ebpfos_runtime.c` and `include/ebpfos_runtime.h` retain a host model of
 component admission, epoch publication, state migration and rollback.

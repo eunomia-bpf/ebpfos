@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import tarfile
 import traceback
 
 HERE = Path(__file__).resolve().parent
@@ -34,6 +35,44 @@ def command(out, args, name, **kwargs):
     return process.stdout
 
 
+def restore_compiler(run, compiler, include_linker=False):
+    """Read one retained compiler from its directory or compressed archive.
+
+    WK may archive a completed run while another lane uses its small tools.
+    Read selected members in one pass; never unpack its canonical inputs or
+    its whole-image output. This is orchestration, not a product code cache.
+    """
+    run = Path(run)
+    try:
+        record = json.loads(gzip.decompress((run / 'identity.json.gz').read_bytes()))
+        names = {p+'.so' for _, plugins, _ in record['lowering_stages'] for p in plugins}
+        if include_linker: names.add('linker')
+        blobs = {name: (run/'compiler'/(name+'.gz')).read_bytes() for name in names}
+    except FileNotFoundError:
+        archive = run if str(run).endswith('.tar.gz') else Path(str(run)+'.tar.gz')
+        identity = None; retained = {}
+        with tarfile.open(archive, 'r|gz') as stream:
+            for member in stream:
+                path = Path(member.name)
+                if not member.isfile(): continue
+                if path.name == 'identity.json.gz' and path.parent.name == archive.name.removesuffix('.tar.gz'):
+                    identity = stream.extractfile(member).read()
+                elif path.parent.name == 'compiler' and (path.name.endswith('.so.gz') or
+                        (include_linker and path.name == 'linker.gz')):
+                    retained[path.name.removesuffix('.gz')] = stream.extractfile(member).read()
+        if identity is None: raise FileNotFoundError('missing compiler identity in '+str(archive))
+        record = json.loads(gzip.decompress(identity))
+        names = {p+'.so' for _, plugins, _ in record['lowering_stages'] for p in plugins}
+        if include_linker: names.add('linker')
+        blobs = {name: retained[name] for name in names}
+        record['retained_archive'] = str(archive)
+    compiler.mkdir()
+    for name, blob in blobs.items():
+        path = compiler / name
+        path.write_bytes(gzip.decompress(blob)); path.chmod(0o755)
+    return record
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
@@ -44,14 +83,9 @@ def main():
     out = args.out.resolve(); out.mkdir()
     work = out / 'work'; work.mkdir()
     try:
-        record = json.loads(gzip.decompress((args.compiler_run / 'identity.json.gz').read_bytes()))
-        compiler = work / 'compiler'; compiler.mkdir()
+        compiler = work / 'compiler'
+        record = restore_compiler(args.compiler_run, compiler, include_linker=True)
         stages = record['lowering_stages']
-        for name in {*[p for _, plugins, _ in stages for p in plugins], 'linker'}:
-            filename = name if name == 'linker' else name + '.so'
-            path = compiler / filename
-            path.write_bytes(gzip.decompress((args.compiler_run / 'compiler' / (filename + '.gz')).read_bytes()))
-            path.chmod(0o755)
         (work / 'members.txt').write_text('\n'.join(MEMBERS) + '\n')
         command(out, [compiler / 'linker', '--input', CANONICAL / 'linked-ir.bc',
                       '--members', work / 'members.txt', '--entry', MEMBERS[0],

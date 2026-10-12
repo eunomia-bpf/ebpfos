@@ -9,12 +9,17 @@ Build: `build.sh OUTPUT_LINKER [OUTPUT_SUBPROGRAM_PLUGIN]`.
 `runtime_contract.cpp` serializes the existing libbpf-backed BTF model's
 symbol, canonical callable prototype and interface type-version dictionary
 as three SHA256 fingerprints for `runtime/compiled/link.c`. Its CLI is
-`runtime-contract BTF SYMBOL CONTRACT.bin REPORT.json`; words use little
+`runtime-contract BTF SYMBOL CONTRACT.bin REPORT.json [--btf-name NAME]`; words use little
 endian order. This is publication-time compatibility data, not verifier
 evidence or a signature. The complete loader still needs code references,
 callee argument/context contracts and every accessed layout outside the
 callable interface. The [compiled policy measurement](../../../experiments/rt-component-runtime/link-analysis.md)
 keeps those obligations separate from the admitted metadata scan.
+The optional BTF name pairs a logical symbol with its actual compiler-emitted
+function record. `loaded_exports.cpp` inspects resident program function
+records and BTF for bootstrap/diagnostics, distinguishing callable global
+subprograms from context roots and private helpers. [KVM loading evidence](../../../experiments/rt-component-runtime/loaded-analysis.md)
+does not establish independently loaded cross-object calls or code retirement.
 For IR assembly use `--units functions.tsv --members MEMBERS --out OUTPUT.bc
 --graph CALLS.tsv`, or `--input INPUT.bc` with the same member selection.
 `--static-members` keeps selected helpers in caller context. `--entry` names
