@@ -4,6 +4,8 @@ Counts from different images, compiler recipes, root sets or workload windows ca
 
 ## What happened
 
+WK's October 12 [six-import handoff/CSV](../history/wk-runs/wk-native-set-handoff-20261012.md) repeats mutable source/image drift. The first private-source equality check stops before writing a guest queue: SC's build source has grown from six native entries to nine while the pushed six-entry image hash stays unchanged. SC's archived `kernel-inputs.tar.gz` matches the pushed kernel pin; freezing that small committed list selects the verified image's six imports and excludes the later draft additions. Image/BTF/library assets stay in place, and WK keeps its full-run CPU/RAM configuration. The queue starts no guest and supplies no native-set admission gain.
+
 SC's [October 12 full authority readback/CSV](../../experiments/sc-static-calls/APIC-AUTHORITY-LEDGER-20261012.md)
 initially queried the newer saved table with the older image's native IDs:
 APIC 27238 and static-call key 44651 returned no rows. WK's matching ELF has

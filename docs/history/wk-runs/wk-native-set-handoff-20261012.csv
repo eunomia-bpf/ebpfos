@@ -1,0 +1,23 @@
+metric,value
+compiler_commit,dfa6a219d9033135fe035b5dd32b955b51b2a232
+kernel_pin,1870dc60f0147f7ce8c54b3735866f7879f5378f
+image_sha256,122c6444e8aa770b6e12bcd1d1b902f488b370d8714afdecc0037c3efe8da194
+btf_sha256,bac3b14ad764522458ba8aa47cf132cc5ceea1abed6bf4127ddbb1305360a82c
+libbpf_sha256,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+native_set_sha256,09b2726379f5a8cfc1dbb0640505a1e09e2c6bcf48c33288daf8c6583d54a4e5
+registered_entries,6
+configuration_delta,{}
+current_run,results/wk-20261012T163930Z/
+adoption,after completed current-wave audit
+cpus,4
+memory_mib,4096
+compiler_jobs,4
+load_jobs,6
+batch_size,128
+new_kvm_runs,0
+whole_image_native_gain,pending
+request,"{""kernel_build"": ""/var/tmp/sc-native-set-20261012/image"", ""libbpf_archive"": ""/var/tmp/sc-native-set-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a"", ""native_set"": ""/workspaces/repository/.build/wk-whole-kernel/native-set-1870dc60f.def""}"
+first_private_source_check,stopped before queue: private build list changed after verified image
+private_source_entries_now,9
+private_source_sha256_now,4fa725c668d0067fd896fd2bdeb082c4ecf89daab5882f9395edfacc8a86e5c8
+archived_list_matches_pin,true
