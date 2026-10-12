@@ -1,0 +1,16 @@
+variant,function,linkage,arguments
+808,probe_read,1,2
+808,strpbrk_step,1,1
+808,copy_record,1,2
+808,handoff_once,1,0
+808,repeat_entry,1,1
+832,probe_read,1,2
+832,strpbrk_step,1,1
+832,copy_record,1,2
+832,handoff_once,1,0
+832,repeat_entry,1,1
+928,probe_read,1,2
+928,strpbrk_step,1,1
+928,copy_record,1,2
+928,handoff_once,1,0
+928,repeat_entry,1,1

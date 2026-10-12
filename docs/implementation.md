@@ -479,9 +479,17 @@ code loses two slots/twelve JIT bytes. Non-entry executable text is identical;
 caller text changes 192→176 bytes. All 7,844 source comparisons retain pointers,
 both arrays and 1,854,280 ordered reads, zero errors. Source-byte observation
 uses the stock probe-read helper; re-entry and typed source lifetime remain open.
-Next compiler question: test larger entry ceilings, such as 32/128 handoffs,
-with the independently verified global helper, preserving long source completion
-and read order.
+The [larger global handoff loops](../experiments/proto/continuation-global-handoff-bounds/README.md)
+admit ceilings 8/32/128 at 529/889/2,329 processed instructions, limits unchanged.
+All forms retain 282 loaded slots; helper text is identical and only the
+entry ceiling immediate changes. Outer entries fall 62,773→19,984→9,325;
+all 5,883 source comparisons preserve pointers, arrays and 1,390,710 ordered
+reads, zero errors. Each form completes the same longest 261,631-handoff call.
+Source observations use stock probe reads; typed lifetime and compiled
+CPU/context retention remain open.
+Next compiler question: derive the entry ceiling from a range-checked scalar
+field rather than a compile-time constant, preserving admission and completed
+Linux calls.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

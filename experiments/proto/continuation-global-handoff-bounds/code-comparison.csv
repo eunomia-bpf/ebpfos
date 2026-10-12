@@ -1,0 +1,4 @@
+bound,control_variant,variant,changed_entry_instructions,ceiling_branch_slot,ceiling_immediate,control_text_bytes,text_bytes,text_equal,control_entry_bytes,entry_bytes,entry_equal
+8,808,808,0,19,8,1936,1936,1,176,176,1
+32,808,832,1,19,32,1936,1936,1,176,176,0
+128,808,928,1,19,128,1936,1936,1,176,176,0

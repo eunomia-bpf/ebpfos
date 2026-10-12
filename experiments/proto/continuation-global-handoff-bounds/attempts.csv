@@ -1,0 +1,2 @@
+attempt,build_rc,native_rc,compiled_rc,native_cases,rejected_programs,bpf_comparisons,execution_errors,diagnostic,raw
+1,0,0,0,1961,0,5883,0,bounded global handoff loops at 8/32/128; named independent checks and source comparisons,results/proto-continuation-global-handoff-bounds-20261012-01
