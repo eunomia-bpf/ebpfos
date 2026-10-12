@@ -2,6 +2,11 @@ scope,metric,value,unit,raw_source
 pending verification context,kernel_build,/workspaces/repository/.build/sc-fixed-memory/image,path,identity.json.gz
 pending verification context,image_sha256,9534c876d19e1576a0aaec17a153b7ee8ded0d156b170ea121e9138b3f75ec73,image,identity.json.gz
 incomplete run,stock_admission_complete,False,boolean,no summary.json.gz
+published immutable input retention,already_linked,34748,files,compiler-checkpoint.json.gz
+published immutable input retention,invalid_blob,0,files,compiler-checkpoint.json.gz
+published immutable input retention,linked,2942,files,compiler-checkpoint.json.gz
+published immutable input retention,missing_blob,0,files,compiler-checkpoint.json.gz
+published immutable input retention,released_bytes,403509248,bytes,compiler-checkpoint.json.gz
 completed compilation only,compiled_originals,18309,functions,compiler-checkpoint.json.gz
 completed compilation only,compiled_auxiliary,536,functions,compiler-checkpoint.json.gz
 completed compilation only,original_denominator,20965,functions,compiler-checkpoint.json.gz
