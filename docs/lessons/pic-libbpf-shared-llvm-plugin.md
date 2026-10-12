@@ -28,6 +28,14 @@ The October 5 host failure was repaired in the archived controlled oracle by loc
 
 ## Notice it early
 
+The October 12 [IRQ native-boundary check/CSV](../../experiments/p-asm-files/native-irq-flags-20261012.md)
+repeats `R_X86_64_TPOFF32` against `libbpf_errstr.buf` when the retained image's
+static libbpf is linked into the frozen type plugin. A default `-lbpf` retry
+also fails because only the versioned system library is installed. Reusing
+the existing shared library under `.build/libbpf-syscall-probe/build/` repairs
+the plugin build and source import/codegen. Both failed links remain compressed;
+there is no KVM or admission result in this check.
+
 Link the small plugin before launching a guest. Inspect the object form of static dependencies and retain the first linker diagnostic, separately from program emission and admission. [Failed host attempts](../../experiments/u-imports/typed-pointer-stores-20261010.md).
 
 For a bitcode-based oracle, inspect the source compilation options as well as the final link command. A host `R_X86_64_PC32` failure precedes guest execution; confirm whether local binding is intentional before accepting `-Bsymbolic`. [October 5 preparation evidence](../history/data/lk-caller-context-cpp-20261005.tar.gz.attempts.csv).

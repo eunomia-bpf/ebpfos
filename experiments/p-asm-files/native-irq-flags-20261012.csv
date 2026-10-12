@@ -1,0 +1,24 @@
+record,scope,value
+rule,native_save_fl,original existing .S native-set entry
+declared_names,unchanged,169
+source_registration_count,before,13
+source_registration_count,after,14
+new_original_admissions,WK pending,0
+differential,new native-set boundary,pending registered-image KVM
+image,retained thirteen-entry readback,191122ef5d684c123d55d9e6650117c95764f3ce496f010b1aa6d2588538c3b2
+prototype,FUNC id,39169
+prototype,FUNC_PROTO id,3480
+prototype,argument count,0
+prototype,unsigned result bits,64
+body,ELF address,0xffffffff815c4660
+body,ELF bytes,7
+body,original source,kernel/arch/x86/kernel/irqflags.S
+source header,original C prototype,kernel/arch/x86/include/asm/irqflags.h:16
+registration unit,configured native compile,pass
+header caller,early boundary retention/import,pass
+header caller,BPF codegen and kfunc relocation,pass
+old importer,current-list parsing,rejected; archived
+static libbpf,shared plugin,TPOFF32 rejection; archived
+default shared link,libbpf linker name,unavailable; archived
+frozen importer,existing shared libbpf,pass
+kernel commit,registration change,6c3903a85613ff0ad3c057ce9dc32f10688b5176

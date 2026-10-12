@@ -2,6 +2,13 @@
 
 A compiler snapshot must preserve both its committed dependencies and their relative directory layout. Headers left by a previous build can hide an incomplete snapshot or override the intended revision.
 
+The [IRQ native-boundary check/CSV](../../experiments/p-asm-files/native-irq-flags-20261012.md)
+reuses an older cached type plugin and fails parsing the current native list
+at `NATIVE_INLINE_FUNCTION`. Rebuilding from SC's complete frozen include tree
+supports that list and imports the original flags-read call. The parser failure
+and corrected commands are retained under `results/p-native-irq-flags-20261012/`;
+this is tool preparation, not a source-body or verifier failure.
+
 The [original inline CR4 check/CSV](../../experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md)
 repeats two setup failures: an old binding plugin and newer assembly plugin
 share an incompatible catalog ABI and fail with LLVM “out of memory”; then

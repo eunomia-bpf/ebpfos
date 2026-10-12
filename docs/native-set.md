@@ -62,7 +62,7 @@ as a satisfied dependency.
 | `__mod_zone_page_state` | maybe-NULL memory access | U |
 | `_prb_read_valid` | maybe-NULL pointer arithmetic | U |
 | APIC read/write binding targets | target set not closed | SC |
-| `native_save_fl` | IRQ flags and halt: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_save_fl` | IRQ flags read: original existing .S body; source registration landed, registered-image checks pending | P (SC prototype/dispatch) |
 | `native_irq_disable` | IRQ flags and halt: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `native_irq_enable` | IRQ flags and halt: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `native_local_irq_save` | IRQ flags and halt: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
@@ -300,7 +300,9 @@ consolidates five entries under the original public `memcpy`, `memmove` and
 entries; they are not additional bodies. Local `memcpy_orig`/`memset_orig`
 stay inside the original CPU-alternative dispatchers and are not imported
 as independent C APIs. Historical selection counts above remain snapshots;
-the executable list now registers thirteen functions, with WK measurement pending.
+the source list now registers fourteen functions. The retained image has
+thirteen; the [IRQ flags entry/CSV](../experiments/p-asm-files/native-irq-flags-20261012.md)
+awaits its registered-image checks and WK measurement.
 
 The [regular clock check/CSV](../experiments/sc-static-calls/NATIVE-CLOCK-20261012.md)
 registers the already-declared clock getter without changing its body. The same

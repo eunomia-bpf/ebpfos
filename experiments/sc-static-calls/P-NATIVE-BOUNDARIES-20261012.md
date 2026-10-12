@@ -1,5 +1,13 @@
 # P to SC/WK: native assembly boundaries
 
+[IRQ flags registration/CSV](../p-asm-files/native-irq-flags-20261012.md)
+adds `native_save_fl` to the shared table (fourteen source entries). Its original
+`.S` body and no-argument unsigned 64-bit FUNC prototype already exist in your
+thirteen-entry image; use `NATIVE_FUNCTION`, with no emitted inline duplicate.
+The original-header call imports and emits BPF with the frozen SC importer.
+Kernel `6c3903a85` is pushed; actual registered-image differential and WK caller
+counts are pending. The queued thirteen-entry image is unchanged.
+
 [Prototype ownership follow-up/CSVs](../p-inline-asm/guest-prototypes-20261012.md)
 closes the earlier 91-name gap: 90 repaired and one already owned, plus one
 retired timeout-only transport. Eight lifecycle and six collection host

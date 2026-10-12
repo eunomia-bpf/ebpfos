@@ -4,6 +4,12 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Original IRQ flags boundary/CSV](native-irq-flags-20261012.md) registers
+`native_save_fl` using its existing seven-byte `.noinstr.text` body and actual
+image prototype. Registration compilation and original-header import/codegen
+pass. The source table has fourteen entries; SC/WK's registered-image KVM and
+caller counts remain pending. No new lifting or KOperation is added.
+
 [Prototype guest repair/CSVs](../p-inline-asm/guest-prototypes-20261012.md)
 closes the earlier 91-name cohort: 90 repairs and one already owned, plus a
 retired timeout-only transport. Twelve exception paths and twenty completion
