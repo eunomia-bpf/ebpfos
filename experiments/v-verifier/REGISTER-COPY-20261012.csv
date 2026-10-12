@@ -143,3 +143,16 @@ runtime_encoding,movabsq_19_bytes,10,runtime-sites.tar.gz:runtime-small-immediat
 sha256,runtime-hubs-final.bc,a3689af9ab707685da95dd24ab19df8510699984c161366fdeee45cd465b2be1,runtime-sites.tar.gz
 shared_hook,concurrent_commit,5edbfcd28,runtime-sites.tar.gz:stage-interleaving-commit.txt
 shared_hook,duplicate_cached_delta,removed before commit; live source preserved,runtime-sites.tar.gz:stage-interleaving.diff
+wk_scoped_runtime,required_real_units,5,wk-scoped-runtime.json.gz
+wk_scoped_runtime,compiled,4,wk-scoped-runtime.json.gz
+wk_scoped_runtime,admitted_existing_dependencies,2,wk-scoped-runtime.json.gz
+wk_scoped_runtime,closure_complete_existing_dependencies,2,wk-scoped-runtime.json.gz
+wk_scoped_runtime,selected_hub_compiled_delta,-1,wk-scoped-runtime.json.gz
+wk_scoped_runtime,selected_hub_own_delta,-1,wk-scoped-runtime.json.gz
+wk_scoped_runtime,selected_hub_closure_delta,0,wk-scoped-runtime.json.gz
+wk_scoped_runtime,fresh_KVM_loads,0,wk-scoped-runtime.json.gz
+wk_scoped_runtime,actual_KVM_verdict_reuses,4,wk-scoped-runtime.json.gz
+wk_scoped_runtime,entries_executed,False,wk-scoped-runtime.json.gz
+wk_scoped_runtime,_copy_from_user,not compiled: assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX,wk-scoped-runtime.json.gz
+wk_scoped_runtime,copy_from_kernel_nofault,not checked: verifier_limit: The sequence of # jumps is too complex.,wk-scoped-runtime.json.gz
+wk_scoped_runtime,role_callee,rejected: scalar source expected fp @24,wk-scoped-runtime.json.gz
