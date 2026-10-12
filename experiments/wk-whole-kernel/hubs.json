@@ -12,7 +12,7 @@
         "compiler_stage": "assembly-requirements",
         "function": "_copy_from_user",
         "id": 15345,
-        "input_ir_hash": "8d5568b4e41886485a640b6fb82b1395950c94b92875b508fecf28e3d7068291",
+        "input_ir_hash": "6bb0e1c0d32c8bb28f06bb4e651cce2cea44f02031bb525115840da04dbbd241",
         "instructions": null,
         "normalized_cause": "assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",
         "own_body_verdict": "not_compiled",
@@ -230,6 +230,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T013957967367Z",
-  "note": "Pushed rules `1aec86dd020b`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T013957967367Z.md). Fixed six-hub compiled/own-body/closure delta +0/+0/+0; 2 diagnostic changes. Full batch continues; four CPUs/4 GiB, unchanged limits. [Exact load-stop readback/CSV](../../docs/history/wk-runs/wk-20261011T235356Z-hub-load-stop-readback.md)."
+  "raw": "results/wk-hubs-20261012T023739460740Z",
+  "note": "Pushed rules `78ec7c32599d`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T023739460740Z.md). Fixed six-hub compiled/own-body/closure delta +0/+0/+0; 1 diagnostic changes. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
