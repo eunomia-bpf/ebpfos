@@ -69,3 +69,30 @@ the work. Re-entry must also respect an invocation whose updates are still
 in progress. Reservation covers this measured interval; recovery when the
 reserved owner fails or never finishes remains unmeasured. This extends
 the same repeated-effects trap above, without adding a product rule.
+
+## A real Linux callee repeated an output store, 2026-10-12
+
+The [output-store compiler prototype](../../experiments/proto/continuation-output-store/README.md)
+keeps the real `_parse_integer` caller and `_parse_integer_limit` callee, with
+a separate bounded eight-byte output pointer across returning steps. Correct
+forms preserve 1,248 complete histories through suspension and 7,488 completed
+child/parent resumes: one direct source store, 7,706 reads and 1,248 call tuples.
+The output sentinel survives pending steps; input bytes and neighboring words
+remain unchanged.
+
+A negative compiler control sends the child's completed phase back to its
+original capture block. Three completed-child resumes per case add 3,744 real
+stores and 23,118 reads across 1,248 cases, with no new source call or record
+initialization. Every final result and output value still equals native Linux.
+The recorded stores occur after successive complete read sequences. Final
+snapshots hide these repeated same-value stores; completion progress prevents
+the replay. Direct child re-entry is a diagnostic entry, not an extra call
+issued by the original parent's completion guard.
+
+All four forms independently verify with unchanged limits. The native original
+runs separately; only the two-function closure is extracted. Raw is
+`results/proto-continuation-output-store-20261012-{01,02}/`: group-name metadata
+and host report failures remain separate from the passing KVM executions.
+This extends the same completed-effect replay problem to actual compiler
+steps. Source input/output aliasing, typed input lifetime, source faults,
+concurrent re-entry and compiled CPU/context retention remain unmeasured.

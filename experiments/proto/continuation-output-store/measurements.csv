@@ -1,0 +1,5 @@
+variant,guard_completed_child,steps_per_entry,rc,instructions,jit_bytes,processed,limit,total_states,peak_states,max_states_per_insn,parent_own_bytes,parent_total_bytes,child_bytes,output_bytes,map_bytes,independent_parent,independent_child,raw
+101,1,1,0,398,2203,509,1000000,27,27,1,72,344,272,8,11816,1,1,results/proto-continuation-output-store-20261012-02
+116,1,16,0,556,2883,667,1000000,45,45,1,72,344,272,8,11816,1,1,results/proto-continuation-output-store-20261012-02
+201,0,1,0,392,2180,531,1000000,29,29,1,72,344,272,8,11816,1,1,results/proto-continuation-output-store-20261012-02
+216,0,16,0,550,2860,689,1000000,47,47,1,72,344,272,8,11816,1,1,results/proto-continuation-output-store-20261012-02

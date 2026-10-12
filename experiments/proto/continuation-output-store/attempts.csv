@@ -1,0 +1,3 @@
+attempt,native_rc,compiled_rc,cases,execution_errors,initial_report_rc,final_report_rc,diagnostic,raw
+1,0,0,2496,0,1,1,ELF group rename followed BTF emission; duplicate parser_group_16 names; report assertion,results/proto-continuation-output-store-20261012-01
+2,0,0,2496,0,1,0,group names before BTF emission; report argument shadow fixed from same raw; identical bodies and execution streams,results/proto-continuation-output-store-20261012-02

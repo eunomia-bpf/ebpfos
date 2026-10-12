@@ -96,3 +96,24 @@ the generated source; 1,024 separate-native records then match. Keep the
 initial preparation refusal separate from the later verifier verdicts.
 
 The [sized-buffer driver controls/CSV](../../experiments/v-verifier/BUFFER-CONTRACT-20261012.md) distinguish original LLVM symbols from encoded `__wk_btf_...` debug/BTF names. The first host assertion searched LLVM for the BTF name; a second retained renumbered header debug IDs. Both are preserved host comparison failures, not compiler or guest failures; the corrected comparison retains all executable body instructions. The separate-native runner uses the actual encoded verifier root name.
+
+## Group names changed after description emission, 2026-10-12
+
+The first [output-store prototype](../../experiments/proto/continuation-output-store/README.md)
+created two sixteen-step groups with the same temporary name, emitted their
+`DISubprogram` descriptions, then renamed their ELF functions. Both BTF names
+remained `parser_group_16`, with different 344/272-byte record bounds and the
+same separate eight-byte output argument. Both groups received independent
+stock checks and all 2,496 initial Linux comparisons passed, but the report
+refused the ambiguous function names. This is an observed description/report
+mismatch, not a failed verifier load or an observed wrong pointer bound.
+
+Passing the final group name to the builder before emitting descriptions
+repairs BTF naming. A fresh native/BPF KVM run has identical function bodies,
+case and re-entry rows, complete read/store/call streams and verifier work.
+The final report identifies both groups separately and retains the original
+assertion. Its unrelated first extraction shadowed parsed command arguments;
+that host error was repaired from the same raw output without another guest.
+Raw `results/proto-continuation-output-store-20261012-{01,02}/` and the adjacent
+attempts CSV preserve both stages. Name functions before recording their
+interfaces, and read actual ELF/BTF/log names when attributing checks.

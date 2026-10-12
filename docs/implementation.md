@@ -531,8 +531,20 @@ negative, with unchanged limits; records use 80 caller plus 192 child bytes.
 The failed byte-difference fixture reference and corrected native/BPF KVM runs
 remain compressed. This callee returns only -1/0/1; arbitrary signed values,
 typed strings, source faults and compiled re-entry remain open.
-Next compiler question: preserve a real callee's output-parameter store exactly
-once across suspended caller/callee steps.
+The [output-store prototype](../experiments/proto/continuation-output-store/README.md)
+keeps real `_parse_integer`/`_parse_integer_limit` calls and forwards a separate
+bounded eight-byte output argument. All 2,496 initial completions match Linux;
+correct forms preserve 1,248 complete store histories, 7,706 reads and 1,248
+call tuples through suspension and 7,488 completed child/parent resumes.
+Negative completed-child restarts also verify but repeat 3,744 stores and
+23,118 reads while final values remain equal. Stock work is 509/667 correct
+versus 531/689 negative, with unchanged limits. Records use 72 caller plus
+272 child bytes. Duplicate BTF group names and the host report shadow error
+are retained; names are assigned before descriptions in the final run.
+Typed input lifetime, aliasing, source faults, concurrent resumes and compiled
+re-entry remain open.
+Next compiler question: preserve source input/output aliasing across suspended
+caller/callee steps.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

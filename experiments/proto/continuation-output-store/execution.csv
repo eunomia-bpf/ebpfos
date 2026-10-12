@@ -1,0 +1,5 @@
+variant,cases,initial_native_matches,final_value_matches,exact_store_histories,reads_initial,reads_final,stores_initial,stores_final,extra_stores,calls,initial_entries,initial_pending,child_completed_entries,parent_completed_entries,maximum_initial_pending,errors,raw
+101,624,624,624,624,3853,3853,624,624,0,624,3853,3229,1872,1872,255,0,results/proto-continuation-output-store-20261012-02
+116,624,624,624,624,3853,3853,624,624,0,624,785,161,1872,1872,15,0,results/proto-continuation-output-store-20261012-02
+201,624,624,624,0,3853,15412,624,2496,1872,624,3853,3229,11559,1872,255,0,results/proto-continuation-output-store-20261012-02
+216,624,624,624,0,3853,15412,624,2496,1872,624,785,161,2355,1872,15,0,results/proto-continuation-output-store-20261012-02
