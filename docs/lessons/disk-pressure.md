@@ -205,3 +205,14 @@ publications at least fifteen minutes apart. Persist the cooldown across restart
 retain all unpublished phase raw, and retry an already committed phase's failed
 push without creating another commit. Eight host controls exercise these paths;
 consumed input bytes remain available throughout collection.
+
+The [inactive rebuildable phase/CSV](../history/wk-runs/wk-inactive-rebuildable-retention-20261012.md)
+finds 1,240,440,832 allocated bytes in driver headers left after prior source
+retirement, plus 436,043,776 bytes of unused native intermediates. A source
+subtree's size alone does not show which kinds remain. These inactive driver
+headers match their committed pins byte-for-byte and have no current users;
+remove them while preserving finished images, actual dependencies and private
+files. Restore selected headers as well as previously omitted C source before
+Kbuild, merging retained edits. Both mutation inventories and actual counters
+publish in one phase; the retained 13 artifact hashes pass and disk measures
+84.78%, without attributing later shared-volume changes solely to this cleanup.

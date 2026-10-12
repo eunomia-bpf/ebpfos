@@ -1,0 +1,40 @@
+scope,metric,value,raw_source
+native intermediates,changed_preserved,0,outcome.json.gz
+native intermediates,disk_percent,85.42715758924862,outcome.json.gz
+native intermediates,kvm_calls,0,outcome.json.gz
+native intermediates,removed_allocated_bytes,436043776,outcome.json.gz
+native intermediates,removed_files,2601,outcome.json.gz
+native intermediates,retained_hashes_checked,13,outcome.json.gz
+matching driver headers,changed_preserved,0,header-outcome.json.gz
+matching driver headers,disk_percent,84.77692305883753,header-outcome.json.gz
+matching driver headers,kvm_calls,0,header-outcome.json.gz
+matching driver headers,removed_allocated_bytes,1240440832,header-outcome.json.gz
+matching driver headers,removed_files,23000,header-outcome.json.gz
+matching driver headers,retained_hashes_checked,13,header-outcome.json.gz
+/workspaces/repository/.build/u-core-cpu/kernel-source/drivers,matched,11500,header-inventory.json.gz
+/workspaces/repository/.build/u-core-cpu/kernel-source/drivers,pin,ab9e145289a517a4b6ec67ce14169f7e6f45479c,header-inventory.json.gz
+/workspaces/repository/.build/u-core-cpu/kernel-source/drivers,selected_allocated_bytes,620306432,header-inventory.json.gz
+/workspaces/repository/.build/u-core-cpu/kernel-source/drivers,tree,/workspaces/repository/.build/u-core-cpu/kernel-source/drivers,header-inventory.json.gz
+/workspaces/repository/.build/u-core-cpu/kernel-source/drivers,unmatched_preserved,0,header-inventory.json.gz
+/workspaces/repository/.build/u-core-cpu/kernel-source/drivers,unstable_preserved,0,header-inventory.json.gz
+/workspaces/repository/.build/u-image-nonnull/source/drivers,matched,11500,header-inventory.json.gz
+/workspaces/repository/.build/u-image-nonnull/source/drivers,pin,823c942741abd813969c0b53986da811f4a77a28,header-inventory.json.gz
+/workspaces/repository/.build/u-image-nonnull/source/drivers,selected_allocated_bytes,620134400,header-inventory.json.gz
+/workspaces/repository/.build/u-image-nonnull/source/drivers,tree,/workspaces/repository/.build/u-image-nonnull/source/drivers,header-inventory.json.gz
+/workspaces/repository/.build/u-image-nonnull/source/drivers,unmatched_preserved,0,header-inventory.json.gz
+/workspaces/repository/.build/u-image-nonnull/source/drivers,unstable_preserved,0,header-inventory.json.gz
+retained artifact,/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a,bd1b278d27565f990873cd5c819d992f60d41cec43df3f3b8a587128d29a8bba,inventory.json.gz
+retained artifact,/workspaces/repository/.build/u-image-nonnull/image/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,inventory.json.gz
+retained artifact,/workspaces/repository/.build/u-image-nonnull/image/vmlinux,78e3ae73e635875fb05740638c742a99926146b76f4e6425d21fc6b2c9c5302d,inventory.json.gz
+retained artifact,/workspaces/repository/.build/u-image-nonnull/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,13b41463a6afff25d10dc79769d09b3ad63af38bdbf235928a51d8779277016c,inventory.json.gz
+retained artifact,/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,inventory.json.gz
+retained artifact,/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/compressed/vmlinux,b380389c4784523363a4a065a87140885164392041ab2b674941abcf23000c46,inventory.json.gz
+retained artifact,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,inventory.json.gz
+retained artifact,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux,ed0d1093244722eae2f26aaf92d2e758904456461aaf791fde0d62d972a895cc,inventory.json.gz
+retained artifact,/workspaces/repository/.build/u-cpu-image-172/image/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,inventory.json.gz
+retained artifact,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/tools/bpf/resolve_btfids/libbpf/libbpf.a,72243b152f55fbbda4a907442686b675ed4574e7e682481d8173195fbab9daa5,inventory.json.gz
+retained artifact,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08,inventory.json.gz
+retained artifact,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/compressed/vmlinux,af998aef031984c4dd3e6204f95ae6b950ad1c4c6989cb3354f5dee2939a3294,inventory.json.gz
+retained artifact,/workspaces/repository/.build/u-cpu-image-172/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,72243b152f55fbbda4a907442686b675ed4574e7e682481d8173195fbab9daa5,inventory.json.gz
+combined phase,removed_allocated_bytes,1676484608,operation.json.gz + header-operation.json.gz
+combined phase,removed_files,25601,operation.json.gz + header-operation.json.gz
