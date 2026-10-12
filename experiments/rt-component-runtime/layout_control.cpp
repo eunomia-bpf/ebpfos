@@ -24,8 +24,9 @@ static bool retained_equal(const minmax &before,const minmax_v2 &after)
 int main(int argc,char **argv)
 {
  if(argc!=2 && argc!=3)return 2;
- bool recovery=argc==3, counterexample=recovery && !strcmp(argv[2],"counterexample");
- if(recovery && !counterexample && strcmp(argv[2],"fixed"))return 2;
+ bool recovery=argc==3, unrelated=recovery && !strncmp(argv[2],"journal-",8);
+ bool counterexample=recovery && (!strcmp(argv[2],"counterexample") || !strcmp(argv[2],"journal-counterexample"));
+ if(recovery && !counterexample && strcmp(argv[2],"fixed") && strcmp(argv[2],"journal-fixed"))return 2;
  bool compiled=!strcmp(argv[1],"compiled");if(!compiled && strcmp(argv[1],"native"))return 2;
  if(!pin(0))return 3;
  bpf_object *object=nullptr;int worker=-1,manager=-1,map=-1;
@@ -80,6 +81,7 @@ int main(int argc,char **argv)
  auto version=[&](ebpfos_u64 value){return value==versions[0]?1ULL:value==versions[1]?2ULL:0ULL;};
  auto target=[&](ebpfos_u64 value){if(!value)return 0ULL;for(unsigned v=0;v<2;++v)for(unsigned m=0;m<2;++m)if(value==targets[v][m])return 1ULL+v*2+m;
   for(unsigned v=0;v<2;++v)for(unsigned m=0;m<2;++m)if((value^1)==targets[v][m])return 101ULL+v*2+m;++failures;return 999ULL;};
+ std::ofstream transactions("/output/transactions.csv");transactions<<"trial,stage,selected,journal_owner,journal_count,journal_applied,journal_state,prepared_count,unrelated_applied,unrelated_state,cell0_owner,cell1_owner,cell0_target,cell1_target\n";
  std::ofstream states("/output/storage.csv");states<<"trial,stage,result,normalized_storage_hex\n";
  printf("trial,stage,result,binding,closed,generation,phase,completed,migration_error,slot,incarnation,holders,record_version,first,second,returned,calls,old_t0,old_v0,old_t1,old_v1,old_t2,old_v2,new_t0,new_v0,new_t1,new_v1,new_t2,new_v2,reserved\n");
  auto observe=[&](unsigned trial,const char *stage,int result,unsigned binding,unsigned closed,bool coherent=true){
@@ -89,11 +91,12 @@ int main(int argc,char **argv)
   for(unsigned slot=0;slot<3;++slot){auto &record=data.slots[slot];
    printf("%u,%s,%d,%u,%llu,%llu,%u,%llu,%d,%u,%llu,%u,%llu,%u,%u,%u,%u",trial,stage,result,binding,data.binding.closed,data.inventory.generation,data.domain.cursor.phase,data.domain.cursor.completed,data.domain.cursor.error,slot,record.incarnation,record.record.holders,version(record.record.code_version),data.first[slot],data.second[slot],data.returned[slot],data.calls[slot]);
    for(auto &sample:old.objects[slot].s)printf(",%u,%u",sample.t,sample.v);for(auto &sample:next.objects[slot].s)printf(",%u,%u",sample.t,sample.v);printf(",%llu\n",next.objects[slot].reserved);}
-  auto normalized=data;normalized.binding.code_version=version(normalized.binding.code_version);normalized.scan.retiring_version=version(normalized.scan.retiring_version);normalized.selection.selected=version(normalized.selection.selected);normalized.domain.cursor.retiring_version=version(normalized.domain.cursor.retiring_version);
+  auto normalized=data;normalized.binding.code_version=version(normalized.binding.code_version);normalized.scan.retiring_version=version(normalized.scan.retiring_version);normalized.selection.selected=version(normalized.selection.selected);normalized.domain.cursor.retiring_version=version(normalized.domain.cursor.retiring_version);normalized.domain.cursor.selected_version=version(normalized.domain.cursor.selected_version);normalized.preparation.selection.selected=version(normalized.preparation.selection.selected);
   for(auto &record:normalized.slots)record.record.code_version=version(record.record.code_version);
   for(auto &provider:normalized.providers){provider.version=version(provider.version);for(auto &entry:provider.targets)entry=target(entry);}
   for(auto &cell:normalized.domain.exports.cells){cell.owner=version(cell.owner);cell.target=target(cell.target);}
-  for(auto &journal:normalized.ledgers){journal.owner=version(journal.owner);for(auto &record:journal.records){record.before.owner=version(record.before.owner);record.after.owner=version(record.after.owner);record.before.target=target(record.before.target);record.after.target=target(record.after.target);}}
+  for(auto *journal_pointer:{&normalized.ledgers[0],&normalized.ledgers[1],&normalized.unrelated,&normalized.domain.journal,&normalized.preparation.journal}){auto &journal=*journal_pointer;journal.owner=version(journal.owner);for(auto &record:journal.records){record.before.owner=version(record.before.owner);record.after.owner=version(record.after.owner);record.before.target=target(record.before.target);record.after.target=target(record.after.target);}}
+  transactions<<trial<<','<<stage<<','<<version(data.domain.cursor.selected_version)<<','<<version(data.domain.journal.owner)<<','<<data.domain.journal.recorded<<','<<data.domain.journal.applied<<','<<data.domain.journal.state<<','<<data.preparation.journal.recorded<<','<<data.unrelated.applied<<','<<data.unrelated.state<<','<<version(data.domain.exports.cells[0].owner)<<','<<version(data.domain.exports.cells[1].owner)<<','<<target(data.domain.exports.cells[0].target)<<','<<target(data.domain.exports.cells[1].target)<<'\n';
   states<<trial<<','<<stage<<','<<result<<',';
   auto hex=[&](const void *value,unsigned size){auto *bytes=(const unsigned char *)value;const char *digits="0123456789abcdef";for(unsigned i=0;i<size;++i)states<<digits[bytes[i]>>4]<<digits[bytes[i]&15];};
   hex(&normalized,sizeof(normalized));hex(&old,sizeof(old));hex(&next,sizeof(next));states<<'\n';++observations;
@@ -127,12 +130,12 @@ int main(int argc,char **argv)
    for(unsigned slot=0;slot<3;++slot)failures+=invoke(false,21,slot)!=0;
    int result=invoke(false,27,candidate);failures+=result!=-116;
    if(!report("first_export_changed_second_refused",result,previous,1,false))return 7;
-   failures+=data.ledgers[candidate].applied!=1 || data.domain.exports.cells[0].owner!=versions[candidate] ||
+   failures+=data.domain.journal.applied!=1 || data.domain.exports.cells[0].owner!=versions[candidate] ||
     data.domain.exports.cells[0].target!=targets[candidate][0] || data.domain.exports.cells[1].owner!=versions[previous];
    if(counterexample){
-    result=invoke(false,23,candidate);failures+=result!=-125;++cancellations;
+    result=invoke(false,unrelated?29:23,candidate);failures+=result!=-125;++cancellations;
     if(!report("unsafe_abort_releases_writer_with_changed_export",result,previous,1,false))return 7;
-    failures+=data.domain.cursor.phase!=EBPFOS_MIGRATION_ABORTED || (data.inventory.generation&1) || data.ledgers[candidate].applied!=1;
+    failures+=data.domain.cursor.phase!=EBPFOS_MIGRATION_ABORTED || (data.inventory.generation&1) || data.domain.journal.applied!=1;
     result=invoke(false,4,previous);failures+=result!=0;unsafe+=result==0;
     failures+=invoke(true,11,0,trial)!=-116;failures+=invoke(true,11,1,trial,1)!=0;source_calls+=2;
     if(!report("unsafe_old_graph_reopened_min_refuses_max_executes",result,previous,0,false))return 7;
@@ -141,11 +144,22 @@ int main(int argc,char **argv)
    auto deny=[&](){auto current=data;auto a=old;auto z=next;
     for(unsigned n=0;n<8;++n){int error=invoke(true,11,2,trial);failures+=error!=-11;denials+=error==-11;}
     if(!read())return false;failures+=memcmp(&current,&data,sizeof(data))||memcmp(&a,&old,sizeof(old))||memcmp(&z,&next,sizeof(next));return true;};
+   if(unrelated){
+    result=invoke(false,29,candidate);failures+=result!=-125;cancellations+=result==-125;
+    if(!report("unrelated_preparation_cannot_redirect_cancellation",result,previous,1) || !deny())return 7;
+    failures+=data.domain.journal.applied || data.domain.journal.state!=EBPFOS_EFFECT_ROLLED_BACK ||
+     data.unrelated.applied || data.unrelated.state!=EBPFOS_EFFECT_PREPARED || (data.inventory.generation&1);
+    failures+=previous?memcmp(&active_new,&next,sizeof(next)):memcmp(&active_old,&old,sizeof(old));
+    failures+=scan()!=0;failures+=invoke(false,6,candidate,2)!=0;failures+=invoke(false,20)!=0;
+    for(unsigned slot=0;slot<3;++slot)failures+=invoke(false,21,slot)!=0;
+    result=invoke(false,27,candidate);failures+=result!=-116;
+    if(!report("second_partial_export_attempt_owns_fresh_journal",result,previous,1,false))return 7;
+   }
    // A deliberately damaged inverse must keep both the writer and admission
    // closed. Repair only that injected journal word before retrying cancellation.
    failures+=invoke(false,28,candidate)!=0;result=invoke(false,23,candidate);failures+=result!=-116;refusals+=result==-116;
    if(!report("unrepresentable_inverse_keeps_writer_reserved",result,previous,1,false) || !deny())return 7;
-   failures+=!(data.inventory.generation&1) || data.domain.cursor.phase!=EBPFOS_MIGRATION_COPYING || data.ledgers[candidate].applied!=1;
+   failures+=!(data.inventory.generation&1) || data.domain.cursor.phase!=EBPFOS_MIGRATION_COPYING || data.domain.journal.applied!=1;
    failures+=invoke(false,4,previous)!=-11;failures+=invoke(false,22,candidate)!=-116;
    if(!report("reopen_and_publish_refuse_while_inverse_unavailable",-116,previous,1,false))return 7;
    failures+=invoke(false,28,candidate)!=0;
@@ -161,8 +175,8 @@ int main(int argc,char **argv)
    for(unsigned slot=0;slot<2;++slot){failures+=invoke(true,11,slot,trial*17+slot+3,slot)!=0;source_calls+=2;}
    if(!report("old_min_and_max_execute_after_recovery",0,previous,0))return 7;
    failures+=invoke(false,3)!=0;failures+=scan()!=0;failures+=invoke(false,6,candidate)!=0;
-   // All copies succeed, but the supplied publication ledger belongs to the
-   // predecessor. The compiled driver must cancel the actual candidate.
+   // All copies succeed, but the command names the predecessor. The
+   // compiled driver cancels its retained candidate journal.
    result=invoke(false,26,previous);failures+=result!=-116;validation_aborts+=result==-116;
    if(!report("publication_validation_failure_cancels_candidate",result,previous,1) || !deny())return 7;
    failures+=data.domain.cursor.phase!=EBPFOS_MIGRATION_ABORTED || (data.inventory.generation&1) || data.domain.cursor.completed!=3;

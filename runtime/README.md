@@ -81,7 +81,9 @@ compiled driver for successful and failing publication. The owner supplies
 complete objects/users, disjoint inactive storage and admitted migrators.
 General alias rebasing, all-context integration and reclamation remain open.
 
-Cancellation supplies the transaction's ledger and migration domain. It reverses
+Cancellation uses the journal retained in the migration domain. Begin copies
+immutable preparation while reserving the closed, drained writer; abort and
+publication take no external journal or selection. Cancellation reverses
 applied export changes before releasing the writer; an unavailable inverse keeps
 both exclusion and admission closed for repair/retry. The compiled driver also
 cancels its candidate after publication validation failure. The
@@ -121,3 +123,11 @@ migration transfers named fields; native Linux's unmodified algorithm supplies
 the independent reference. Publication, inverse refusal and cancellation pass,
 with both earlier layouts retained as regressions. General reference rebasing,
 allocation relayout and executable-reference retirement remain open.
+
+The [journal ownership differential](../experiments/rt-component-runtime/owned-journal-analysis.md)
+records a cancellation that previously accepted an unrelated prepared journal
+and reopened a partially rebound graph. The domain now retains its selected
+version, copy count and journal under the same writer reservation. Preparing
+another journal cannot redirect cancellation. The owner archives the finished
+journal with its version before starting another migration; object/reference
+discovery and retirement remain open.

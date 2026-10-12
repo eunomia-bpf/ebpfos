@@ -240,3 +240,28 @@ python3 experiments/rt-component-runtime/extract_packed.py --run results/rt-pack
   --recovery results/rt-packed-recovery-NEW --prefix-regression results/rt-packed-prefix-regression-NEW \
   --tail-regression results/rt-packed-tail-regression-NEW
 ```
+
+
+The [journal ownership measurement](owned-journal-analysis.md) makes the
+migration domain retain its prepared journal and selected code/type graph.
+Cancellation and publication cannot accept a different journal. The historical
+counterexample reopens the old graph with one candidate export; the repaired
+compiled runtime reverses that export even after another journal is prepared.
+Eight trials also exercise unavailable inverses, repair/retry and later joint
+publication. [Key data](owned-journal.csv) and [journal observations](owned-journal-transactions.csv)
+retain the separate-native differential; general references and retirement remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_layout.py --reorder-layout \
+  --recovery journal-fixed --out results/rt-owned-journal-NEW
+python3 experiments/rt-component-runtime/run_layout.py --reorder-layout \
+  --out results/rt-owned-journal-regression-NEW
+python3 experiments/rt-component-runtime/extract_owned_journal.py \
+  --counterexample results/rt-owned-journal-20261012-03 \
+  --run results/rt-owned-journal-NEW --regression results/rt-owned-journal-regression-NEW
+```
+
+`journal-counterexample` expects the historical bug and should fail on the
+repaired runtime. Its actual source and compiler inputs are retained in run 03.
+The runner defaults now use the retained packed-reorder compiler and selected
+IR because the earlier boundary/compiler directories were archived.

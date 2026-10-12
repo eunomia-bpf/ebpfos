@@ -64,25 +64,41 @@ SEC("syscall") int rt_layout_worker(const struct rt_layout_request *request)
  ctx.result=-11;fixture_loop(8388608,leave,&ctx,0);
  return ctx.result?ctx.result:result;
 }
+static int archive_journal(int result)
+{
+ if(rt_layout_control_data.domain.cursor.phase==EBPFOS_MIGRATION_ABORTED ||
+    rt_layout_control_data.domain.cursor.phase==EBPFOS_MIGRATION_PUBLISHED)
+  for(unsigned int i=0;i<2;++i)
+   if(rt_layout_control_data.domain.cursor.selected_version==rt_layout_control_data.providers[i].version)
+    rt_layout_control_data.ledgers[i]=rt_layout_control_data.domain.journal;
+ return result;
+}
 static int begin_migration(void)
 {
- long long token=ebpfos_migration_begin(&rt_layout_control_data.inventory,&rt_layout_control_data.binding,
-   &rt_layout_control_data.scan,&rt_layout_control_data.selection);
-  if(token<0)return token;
-  rt_layout_control_data.domain.cursor.token=token;
-  rt_layout_control_data.domain.cursor.retiring_version=rt_layout_control_data.binding.code_version;
-  rt_layout_control_data.domain.cursor.expected=3;rt_layout_control_data.domain.cursor.completed=0;
-  rt_layout_control_data.domain.cursor.phase=EBPFOS_MIGRATION_COPYING;rt_layout_control_data.domain.cursor.error=0;return 0;
+ for(unsigned int i=0;i<2;++i)
+  if(rt_layout_control_data.selection.selected==rt_layout_control_data.providers[i].version){
+   rt_layout_control_data.preparation.selection=rt_layout_control_data.selection;
+   rt_layout_control_data.preparation.journal=rt_layout_control_data.ledgers[i];
+   rt_layout_control_data.preparation.objects=3;
+   long long token=ebpfos_migration_begin(&rt_layout_control_data.inventory,&rt_layout_control_data.binding,
+    &rt_layout_control_data.scan,&rt_layout_control_data.preparation,&rt_layout_control_data.domain);
+   return token<0?(int)token:0;
+  }
+ return -116;
 }
 static int abort_migration(int error)
 {
- /* Copy failures and driver validation failures cancel the prepared candidate,
-  * even when a request supplied the wrong publication ledger. */
- for(unsigned int i=0;i<2;++i)
-  if(rt_layout_control_data.selection.selected==rt_layout_control_data.providers[i].version)
-   return ebpfos_migration_abort(&rt_layout_control_data.inventory,&rt_layout_control_data.binding,
-    &rt_layout_control_data.ledgers[i],&rt_layout_control_data.domain,error);
- return -116;
+ return archive_journal(ebpfos_migration_abort(&rt_layout_control_data.inventory,&rt_layout_control_data.binding,
+  &rt_layout_control_data.domain,error));
+}
+static int publish_migration(unsigned int slot)
+{
+ /* The command names an expected candidate; a delayed predecessor command
+  * cannot publish the newly prepared graph. The runtime owns its journal. */
+ if(rt_layout_control_data.domain.cursor.selected_version!=rt_layout_control_data.providers[slot].version)
+  return -116;
+ return archive_journal(ebpfos_migration_publish(&rt_layout_control_data.inventory,&rt_layout_control_data.binding,
+  &rt_layout_control_data.domain));
 }
 static int copy_object(unsigned int slot,unsigned int seed)
 {
@@ -130,14 +146,12 @@ SEC("syscall") int rt_layout_manager(const struct rt_layout_request *request)
  if(operation==20)return begin_migration();
  if(operation==21)return copy_object(slot,seed);
  if(operation==22){if(slot>1)return -22;
-  return ebpfos_migration_publish(&rt_layout_control_data.inventory,&rt_layout_control_data.binding,&rt_layout_control_data.selection,
-   &rt_layout_control_data.ledgers[slot],&rt_layout_control_data.domain);}
+  return publish_migration(slot);}
  if(operation==26){
   if(slot>1)return -22;
   int error=begin_migration();if(error)return error;
   for(unsigned int i=0;i<3;++i){error=copy_object(i,0);if(error)return error;}
-  error=ebpfos_migration_publish(&rt_layout_control_data.inventory,&rt_layout_control_data.binding,
-   &rt_layout_control_data.selection,&rt_layout_control_data.ledgers[slot],&rt_layout_control_data.domain);
+  error=publish_migration(slot);
   if(error && rt_layout_control_data.domain.cursor.phase==EBPFOS_MIGRATION_COPYING)return abort_migration(error);
   return error;
  }
@@ -146,16 +160,27 @@ SEC("syscall") int rt_layout_manager(const struct rt_layout_request *request)
  if(operation==27){if(slot>1)return -22;
   if(rt_layout_control_data.domain.cursor.phase!=EBPFOS_MIGRATION_COPYING ||
      __sync_val_compare_and_swap(&rt_layout_control_data.inventory.generation,0,0)!=rt_layout_control_data.domain.cursor.token)return -116;
-  return ebpfos_effect_apply(&rt_layout_control_data.ledgers[slot],&rt_layout_control_data.domain.exports);
+  return ebpfos_effect_apply(&rt_layout_control_data.domain.journal,&rt_layout_control_data.domain.exports);
  }
  if(operation==28){if(slot>1)return -22;
   if(rt_layout_control_data.domain.cursor.phase!=EBPFOS_MIGRATION_COPYING ||
      __sync_val_compare_and_swap(&rt_layout_control_data.inventory.generation,0,0)!=rt_layout_control_data.domain.cursor.token)return -116;
-  rt_layout_control_data.ledgers[slot].records[0].after.target^=1; /* Fault injection and its exact repair. */
+  rt_layout_control_data.domain.journal.records[0].after.target^=1; /* Fault injection and its exact repair. */
   return 0;
  }
- if(operation==23){if(slot>1)return -22;return ebpfos_migration_abort(&rt_layout_control_data.inventory,&rt_layout_control_data.binding,
-  &rt_layout_control_data.ledgers[slot],&rt_layout_control_data.domain,-125);}
+ if(operation==23){if(slot>1)return -22;return abort_migration(-125);}
+ if(operation==29){
+  if(slot>1)return -22;
+  /* A complete unrelated journal has no applied writes. Cancellation must
+   * still reverse the actual transaction's first export write. */
+  int error=ebpfos_effect_begin(&rt_layout_control_data.unrelated,rt_layout_control_data.providers[slot].version,1);
+  if(error)return error;
+  error=ebpfos_effect_record(&rt_layout_control_data.unrelated,&rt_layout_control_data.domain.exports,0,
+   rt_layout_control_data.providers[slot].targets[0]);
+  if(error)return error;
+  rt_layout_control_data.preparation.journal=rt_layout_control_data.unrelated;
+  return abort_migration(-125);
+ }
  if(operation==24)return ebpfos_migration_advance(&rt_layout_control_data.domain.cursor,
   rt_layout_control_data.domain.cursor.token+2,slot);
  if(operation==25){

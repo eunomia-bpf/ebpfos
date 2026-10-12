@@ -13,7 +13,9 @@ struct rt_layout_control_data {
  struct ebpfos_link_scan selection;
  struct rt_layout_provider providers[2];
  struct ebpfos_effect_ledger ledgers[2];
+ struct ebpfos_migration_preparation preparation;
  struct ebpfos_migration_domain domain;
+ struct ebpfos_effect_ledger unrelated; /* Test-owned independent preparation. */
  unsigned int waiting, released[3], first[3], second[3], returned[3], calls[3];
 };
 extern struct rt_layout_control_data rt_layout_control_data;

@@ -5,35 +5,39 @@
 enum ebpfos_migration_phase { EBPFOS_MIGRATION_IDLE, EBPFOS_MIGRATION_COPYING,
  EBPFOS_MIGRATION_ABORTED, EBPFOS_MIGRATION_PUBLISHED };
 struct ebpfos_migration_cursor {
- ebpfos_u64 token, retiring_version, expected, completed;
+ ebpfos_u64 token, retiring_version, selected_version, expected, completed;
  unsigned int phase;
  int error;
 };
-/* The registry and migration progress have the same exclusion and lifetime. */
+/* Immutable preparation supplied by the owner. Begin copies it while claiming
+ * the closed, drained domain. Later preparation cannot change the transaction. */
+struct ebpfos_migration_preparation {
+ struct ebpfos_link_scan selection;
+ struct ebpfos_effect_ledger journal;
+ ebpfos_u64 objects;
+};
 struct ebpfos_migration_domain {
  struct ebpfos_migration_cursor cursor;
  struct ebpfos_effect_registry exports;
+ struct ebpfos_effect_ledger journal;
 };
 /* The owner prepares admitted typed callers/migrators, complete object/user
  * inventories and disjoint inactive storage. Begin returns the positive writer
- * token, not an output pointer. On success the writer remains reserved until
- * abort/publish; therefore begin requires an already completed drain, and no
- * operation needed for drain progress occurs under this reservation.
- * The owner initializes its private cursor from this token and advances only
- * after each actual migration returns. This cursor does not discover objects
- * or prove migration semantics. Code-version publication names the entire
- * prepared code/type graph; the owner closes every user of the changed layout.
+ * token, initializes the cursor and retains its own journal and selected graph.
+ * The writer stays reserved until abort/publish, after an already completed
+ * drain. Advance follows each actual copy. Object discovery, migration semantics
+ * and closure of every layout user remain the owner's obligations.
+ * The committed journal stays in the domain; the owner archives it with the
+ * version before beginning another transaction. All APIs fit five BPF arguments.
  */
 long long ebpfos_migration_begin(struct ebpfos_execution_inventory *, struct ebpfos_entry_binding *,
- const struct ebpfos_drain_scan *, const struct ebpfos_link_scan *);
+ const struct ebpfos_drain_scan *, const struct ebpfos_migration_preparation *, struct ebpfos_migration_domain *);
 int ebpfos_migration_advance(struct ebpfos_migration_cursor *, ebpfos_u64 token, ebpfos_u64 index);
-/* The owner supplies the same ledger used for this transaction. Abort first
- * reverses its applied export changes, then discards permission to publish
- * inactive storage and releases the writer with admission still closed.
- * An unavailable inverse leaves the cursor and writer reserved for repair and
- * retry; returning an error never grants permission to reopen a partial graph. */
+/* Abort reverses the domain's actual journal before releasing the writer, with
+ * admission still closed. Neither abort nor publication accepts another journal
+ * or selection. An unavailable inverse retains ownership for repair and retry. */
 int ebpfos_migration_abort(struct ebpfos_execution_inventory *, struct ebpfos_entry_binding *,
- struct ebpfos_effect_ledger *, struct ebpfos_migration_domain *, int error);
+ struct ebpfos_migration_domain *, int error);
 int ebpfos_migration_publish(struct ebpfos_execution_inventory *, struct ebpfos_entry_binding *,
- const struct ebpfos_link_scan *, struct ebpfos_effect_ledger *, struct ebpfos_migration_domain *);
+ struct ebpfos_migration_domain *);
 #endif

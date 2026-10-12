@@ -241,3 +241,23 @@ establishes no general snapshot algorithm or performance result. Arbitrary
 field interleavings, attempt-number wrap, owner death and code retirement
 remain open. This extends the existing recovery lesson; design replacement
 safety and AGENTS.md retain the requirements.
+
+
+## Cancellation accepted a different prepared journal, October 12
+
+[RT's admitted migration runtime](../../experiments/rt-component-runtime/owned-journal-analysis.md)
+reserved a writer and applied one export change. Cancellation accepted another
+complete prepared journal with no applied changes, reversed nothing and released
+the writer. Both separate KVM guests reopened the old graph with its min export
+still naming the candidate; min refused while max executed. A valid journal is
+insufficient when the API lets recovery select a journal unrelated to its writes.
+
+Begin now copies the prepared journal, selected graph and object count into its
+own domain under the writer. Abort and publication consume that retained journal
+without another journal argument. Preparing another journal leaves the active
+transaction intact; an unavailable inverse still retains exclusion for repair.
+The owner archives finished registration records before reusing the domain.
+This costs one retained journal and preparation storage, with no new ordinary
+source-call operation. The eight-trial differential and layout regression are
+finite private-domain evidence; owner-death recovery, general holders and code
+retirement remain open. Existing design safety and AGENTS.md own the rules.

@@ -20,11 +20,11 @@ from run_minmax import command, packed, restore_compiler, ROOT, HERE, CANONICAL
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
-    parser.add_argument('--recovery',choices=('counterexample','fixed'))
+    parser.add_argument('--recovery',choices=('counterexample','fixed','journal-counterexample','journal-fixed'))
     parser.add_argument('--prefix-layout',action='store_true')
     parser.add_argument('--reorder-layout',action='store_true')
-    parser.add_argument('--compiler-run',type=Path,default=ROOT/'results/rt-boundary-records-20261012-01')
-    parser.add_argument('--source-run',type=Path,default=ROOT/'results/rt-export-effects-20261012-03')
+    parser.add_argument('--compiler-run',type=Path,default=ROOT/'results/rt-packed-reorder-20261012-03')
+    parser.add_argument('--source-run',type=Path,default=ROOT/'results/rt-packed-reorder-20261012-03')
     parser.add_argument('--kernel-build',type=Path,default=ROOT/'.build/u-cpu-image-172/fixture-free-image')
     args=parser.parse_args();args.prefix_layout |= args.reorder_layout;out=args.out.resolve();out.mkdir();work=out/'work';work.mkdir()
     link=ROOT/'tools/componentizer/component_link';migrate=ROOT/'tools/componentizer/migrate'
@@ -150,7 +150,7 @@ def main():
             transport.guest(out,work,image,files,'/control '+mode+(' '+args.recovery if args.recovery else '')+' > /output/cases.csv 2> /output/control.log\necho $? > /output/control.rc',mode)
             if gzip.decompress((out/mode/'control.rc.gz').read_bytes()).strip()!=b'0':raise RuntimeError(mode+' controller failed')
             print(mode+' KVM complete',flush=True)
-        for name in ('cases.csv','storage.csv','verdict.csv'):
+        for name in ('cases.csv','storage.csv','verdict.csv','transactions.csv'):
             if gzip.decompress((out/'native'/(name+'.gz')).read_bytes())!=gzip.decompress((out/'compiled'/(name+'.gz')).read_bytes()):raise RuntimeError('native/compiled differ: '+name)
         verdict=next(csv.DictReader(io.StringIO(gzip.decompress((out/'compiled/verdict.csv.gz').read_bytes()).decode())));assert verdict['failures']=='0'
         packed(out/'summary.json.gz',json.dumps(dict(**verdict,differences=0)).encode());print(verdict,flush=True)
