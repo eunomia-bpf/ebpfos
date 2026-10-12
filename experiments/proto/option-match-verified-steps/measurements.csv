@@ -1,0 +1,4 @@
+quantum,load_rc,errno,instructions,jit_bytes,map_bytes,record_bytes,source_loops,remaining_loops,cuts,spills,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,independently_verified_reader,cases,reads,length_reads,compare_list_reads,compare_option_reads,control_reads,calls,pending,maximum_reads,maximum_pending,true_results,errors,rejection,raw
+0,-7,7,0,0,0,48,4,4,0,0,36914,1000000,828,828,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-option-match-verified-steps-20261012-01
+1,0,0,274,1550,19520,360,4,0,4,39,431,1000000,27,27,1,1,0,1,1471,368037,84872,73432,73432,136301,275646,271233,32767,24572,858,0,,results/proto-option-match-verified-steps-20261012-01
+16,0,0,337,1835,19520,360,4,0,4,39,506,1000000,35,35,1,1,1,1,1471,368037,84872,73432,73432,136301,21036,16623,32767,1535,858,0,,results/proto-option-match-verified-steps-20261012-01

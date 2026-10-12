@@ -363,8 +363,18 @@ from the saved-counter observation. Step/group verify independently at
 716/768 processed instructions, limits unchanged. Constructor, native-section
 and diagnostic-reader failures are retained. Live BPF counter operations,
 typed per-CPU imports, CPU retention, concurrent ordering and compiled
-re-entry remain open. Next unmeasured ranked question: `parse_option_str`
-(12,263 overlapping compiled callers).
+re-entry remain open.
+The [option-matcher returning steps](../experiments/proto/option-match-verified-steps/README.md)
+inline `parse_option_str`'s real `strlen`/`strncmp` bodies and cut all four
+loops, preserving the saved option length and comparison/scan positions.
+All 2,942 separate native/JIT comparisons preserve 736,074 ordered byte reads
+and both inputs, zero errors. A 360-byte record retains its result sentinel
+through 287,856 pending returns. Uncut rejects at the 8,193-jump sequence;
+step/reader/group verify independently at 431/506 processed instructions,
+limits unchanged. Failed prefix boundaries keep the source's advanced scan
+position, including options containing commas. Typed string authority,
+lifetime, fault semantics and compiled re-entry remain open. Next unmeasured
+ranked question: `strpbrk` (12,263 overlapping compiled callers).
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed
