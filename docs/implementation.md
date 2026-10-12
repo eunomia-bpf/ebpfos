@@ -762,3 +762,17 @@ native registration or KOperation. Build and incomplete named-log attempts remai
 recorded. Completed WK native-set ranking is pending at selection. Next distinct
 candidate: `pcpu_next_fit_region`'s request/alignment relations and cross-block
 fallback, subject to WK re-ranking.
+
+The [allocator fit source-bound prototype/CSVs](../experiments/proto/percpu-fit-source-bound/README.md)
+admits the original `pcpu_next_fit_region` loop with array/index bounds alone
+at 512 blocks: 195,480 processed instructions. Request bounds reduce work to
+160,624; adding alignment bounds gives 160,760, limits unchanged. The unchanged
+generic cut admits step/group independently at 592/660, using 440-byte records
+without encoding refinement. All 16,316 separate native/eBPF KVM comparisons
+preserve both outputs, source images and 3,871,429 ordered reads/writes, zero
+errors. Search windows, discarded partial aggregates and failure sizes are
+retained; all 71,003 pending prefixes match. Private array bounds, real caller
+fact recovery and typed live allocator access remain distinct. No product change,
+native registration or new KOperation. Completed WK native-set ranking is pending
+at selection. Next distinct candidate: `pcpu_find_block_fit`'s populated-page
+check and search restart, subject to WK re-ranking.

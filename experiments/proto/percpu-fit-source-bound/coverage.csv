@@ -1,0 +1,7 @@
+model_exit,cases,events,writes,discarded_candidate,remaining_bits_on_failure,unaligned_search_start,wider_than_request,largest_result,largest_trace,raw
+no_fit,1363,648024,244553,108,95,0,0,4096,6405,results/proto-percpu-fit-source-bound-20261012-01
+interior_first_free,486,87877,34684,0,0,80,172,1024,5122,results/proto-percpu-fit-source-bound-20261012-01
+interior_scan_end,119,1879,638,22,0,58,119,517,26,results/proto-percpu-fit-source-bound-20261012-01
+suffix,266,3724,1330,0,0,0,0,1024,14,results/proto-percpu-fit-source-bound-20261012-01
+aggregate_fit,202,5012,1644,0,0,0,0,8192,52,results/proto-percpu-fit-source-bound-20261012-01
+zero_iteration,192,768,384,0,0,0,0,0,4,results/proto-percpu-fit-source-bound-20261012-01
