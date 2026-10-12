@@ -2,6 +2,11 @@ scope,metric,value,unit,raw_source
 pending verification context,kernel_build,/workspaces/repository/.build/wk-typed-store-e538a77cc/image,path,identity.json.gz
 pending verification context,image_sha256,5685a9928bbedf5273911ddfdb66969e3463e3b04f451c930b74e3c2c1a9068b,image,identity.json.gz
 incomplete run,stock_admission_complete,False,boolean,no summary.json.gz
+published immutable input retention,already_linked,31540,files,compiler-checkpoint.json.gz
+published immutable input retention,invalid_blob,0,files,compiler-checkpoint.json.gz
+published immutable input retention,linked,6074,files,compiler-checkpoint.json.gz
+published immutable input retention,missing_blob,0,files,compiler-checkpoint.json.gz
+published immutable input retention,released_bytes,1059659776,bytes,compiler-checkpoint.json.gz
 completed compilation only,compiled_originals,18287,functions,compiler-checkpoint.json.gz
 completed compilation only,compiled_auxiliary,520,functions,compiler-checkpoint.json.gz
 completed compilation only,original_denominator,20965,functions,compiler-checkpoint.json.gz
