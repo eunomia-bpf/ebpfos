@@ -1,0 +1,21 @@
+member,line_in_preview,record,key,value
+sc-apic-authority-20261012T113508Z/build-missing-header.log,3,observation,text,/workspaces/repository/tools/componentizer/idioms/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
+sc-apic-authority-20261012T113508Z/build-missing-header.log,6,observation,text,1 error generated.
+sc-apic-authority-20261012T113508Z/build-reader-api.log,5,observation,text,results/sc-apic-authority-20261012T113508Z/query.cpp:10:15: error: no matching function for call to 'getLazyBitcodeModule'
+sc-apic-authority-20261012T113508Z/build-reader-api.log,11,observation,text,1 warning and 1 error generated.
+sc-apic-authority-20261012T113508Z/authority.tsv,0,json,rows,0
+sc-apic-authority-20261012T113508Z/authority.tsv,0,json,columns.length,0
+sc-apic-authority-20261012T113508Z/authority.tsv,0,json,malformed_rows,0
+sc-apic-authority-20261012T113508Z/authority.tsv,0,json,header_recognized,false
+sc-apic-authority-20261012T113508Z/authority.tsv,0,json,preface.length,0
+sc-apic-authority-20261012T113508Z/authority.tsv,0,json,schema_known,true
+sc-apic-authority-20261012T113508Z/authority.tsv,0,json,schema_source,empty table
+sc-apic-authority-20261012T113508Z/authority.tsv,0,json,outcomes.length,0
+sc-apic-authority-20261012T113508Z/authority.tsv,0,json,small_rows.length,0
+sc-apic-authority-20261012T113508Z:artifact-counts,0,json,regular_files,9
+sc-apic-authority-20261012T113508Z:artifact-counts,0,json,member_bytes,3184996
+sc-apic-authority-20261012T113508Z:artifact-counts,0,json,extensions..log,5
+sc-apic-authority-20261012T113508Z:artifact-counts,0,json,extensions..cpp,1
+sc-apic-authority-20261012T113508Z:artifact-counts,0,json,extensions.[no suffix],1
+sc-apic-authority-20261012T113508Z:artifact-counts,0,json,extensions..py,1
+sc-apic-authority-20261012T113508Z:artifact-counts,0,json,extensions..tsv,1
