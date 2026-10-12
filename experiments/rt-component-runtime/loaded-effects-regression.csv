@@ -1,0 +1,5 @@
+run,mode,loads,publications,source_calls,closed_references,stale_release_refusals,numeric_fd_reuse,live_refusals,failed_loads,failures,refused_btf,refused_logs,retained_old_references
+rt-program-references-20261012-07,native,9,8,272,9,7,7,16,9,0,,,
+rt-program-references-20261012-07,compiled,9,8,272,9,7,7,16,9,0,,,
+rt-compiled-load-20261012-10,native,8,,128,8,,,,,0,8,8,14
+rt-compiled-load-20261012-10,compiled,8,,128,8,,,,,0,8,8,14

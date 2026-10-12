@@ -5,11 +5,13 @@ from pathlib import Path
 from run_minmax import ROOT,HERE,CANONICAL,command,packed,restore_compiler,retained_blob
 from run_pcpu import guest_launch
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--references',action='store_true');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--references',action='store_true');p.add_argument('--effects',action='store_true');a=p.parse_args()
+ if a.effects:a.references=True
  out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir();link=ROOT/'tools/componentizer/component_link'
  try:
   extra=[HERE/n for n in ('reference_fixture.h','reference_fixture.c','reference_control.cpp','pcpu_reference_entry.c')] if a.references else []
   if a.references:extra += [ROOT/'runtime/compiled'/n for n in ('program.h','program.c','execution.h','execution.c','execution_writer.h','drain.h','drain.c','link.c')]
+  if a.effects:extra += [ROOT/'runtime/compiled'/n for n in ('program_effects.h','program_effects.c','effects.h','effects.c','execution_effects.c')]
   for path in [Path(__file__),HERE/'run_minmax.py',HERE/'run_pcpu.py',*[HERE/n for n in ('load_fixture.h','load_fixture.c','load_control.cpp','pcpu_load_entry.c','pcpu_types.h')],
     ROOT/'runtime/compiled/load.c',ROOT/'runtime/compiled/load.h',ROOT/'runtime/compiled/link.h',link/'compiled_imports.cpp',link/'unit_types.h',link/'elf_prepare.cpp',link/'elf_link.cpp',ROOT/'tools/ownership/btf_model.cpp',ROOT/'tools/ownership/btf_model.h',*extra]:
    packed(out/(path.name+'.gz'),path.read_bytes())
@@ -30,6 +32,7 @@ def main():
   env=dict(os.environ,EBPFOS_TYPE_BTF=str(ROOT/'.build/u-cpu-image-172/fixture-free-image/vmlinux'),EBPFOS_STATIC_CALL_BTF=str(CANONICAL/'vmlinux.btf'),
    EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
   common=['clang-18','-O2','-g','-fshort-wchar','-funsigned-char','-fno-vectorize','-fno-slp-vectorize','-fno-eliminate-unused-debug-types','-I',HERE,'-I',ROOT/'kernel/tools/include/uapi']
+  if a.effects:common.append('-DRT_REFERENCE_EFFECTS')
   def lower(name,current):
    for stage,plugins,passes in record['lowering_stages']:
     target=work/(name+'-'+stage+'.bc');command(out,['opt-18',*['-load-pass-plugin='+str(work/'compiler'/(n+'.so')) for n in plugins],'-passes='+passes,current,'-o',target],name+'-'+stage,env=env);current=target
@@ -47,6 +50,7 @@ def main():
   units=[];native=[]
   sources=[('load',ROOT/'runtime/compiled/load.c'),('fixture',HERE/('reference_fixture.c' if a.references else 'load_fixture.c'))]
   if a.references:sources += [(name,ROOT/'runtime/compiled'/(name+'.c')) for name in ('program','link','drain','execution')]
+  if a.effects:sources += [(name,ROOT/'runtime/compiled'/(name+'.c')) for name in ('program_effects','effects','execution_effects')]
   rename=['-Drt_reference_data=native_reference_data','-Drt_reference_manager=native_reference_manager'] if a.references else ['-Drt_load_data=native_load_data','-Drt_load_manager=native_load_manager']
   for name,path in sources:
    command(out,[*common,'-emit-llvm','-c',path,'-o',work/(name+'.bc')],name+'-source');units.append(work/(name+'.bc'))
@@ -60,11 +64,12 @@ def main():
      '-Drt_reference_hold=native_reference_hold','-Drt_reference_owned=native_reference_owned',f'-Drt_reference_entry_license=native_entry_license_{variant}',
      '-c',HERE/'pcpu_reference_entry.c','-o',target],f'native-worker-{variant}');native.append(target)
    (work/'contract.bin').write_bytes(gzip.decompress(retained_blob(prepared,'contract-v1-min.bin.gz')))
-  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static','-pthread','-I',HERE,*includes,HERE/('reference_control.cpp' if a.references else 'load_control.cpp'),*native,work/'v1-native.o',library,'-lelf','-lz','-lzstd','-o',work/'control'],'build-control')
+  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static','-pthread',*(['-DRT_REFERENCE_EFFECTS'] if a.effects else []),'-I',HERE,*includes,HERE/('reference_control.cpp' if a.references else 'load_control.cpp'),*native,work/'v1-native.o',library,'-lelf','-lz','-lzstd','-o',work/'control'],'build-control')
   (work/'workload').write_bytes(gzip.decompress(retained_blob(ROOT/'results/rt-busybox-pcpu-20261012-03','workload.gz')))
   image=ROOT/'.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage'
   scope='Compiled C reference publication/removal; real held allocator entry; shared private owned state; bootstrap ELF/BTF preparation; no live Linux route.' if a.references else 'Compiled C program load/close; bootstrap ELF/BTF preparation; independent private allocator program instances; no live route.'
-  packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),compiler=record['compiler'],stages=record['lowering_stages'],references=a.references,scope=scope),indent=2).encode())
+  if a.effects:scope='Compiled C loaded-reference/effect publication, rollback and removal; real held allocator entry; private owned state and two typed runtime exports; bootstrap ELF/BTF preparation; no live Linux route.'
+  packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),compiler=record['compiler'],stages=record['lowering_stages'],references=a.references,effects=a.effects,scope=scope),indent=2).encode())
   path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   for mode in ('native','compiled'):
    files={'control':work/'control','workload':work/'workload',**{f'component{v if v else ""}.o':work/f'component{v if v else ""}.o' for v in variants}}
@@ -73,7 +78,9 @@ def main():
    transport.guest(out,work,image,files,guest_launch(mode),mode)
    if gzip.decompress((out/mode/'control.rc.gz').read_bytes()).strip()!=b'0':raise RuntimeError(mode+' controller failed')
    print(mode+' KVM complete',flush=True)
-  for name in ('cases.csv','policy.csv','inflight.csv') if a.references else ('cases.csv','verdict.csv'):
+  comparisons=('cases.csv','policy.csv','inflight.csv') if a.references else ('cases.csv','verdict.csv')
+  if a.effects:comparisons+=('effects.csv','effect-verdict.csv')
+  for name in comparisons:
    if gzip.decompress((out/'native'/(name+'.gz')).read_bytes())!=gzip.decompress((out/'compiled'/(name+'.gz')).read_bytes()):raise RuntimeError('differential mismatch: '+name)
   print(gzip.decompress((out/'compiled/verdict.csv.gz').read_bytes()).decode(),flush=True)
   for mode in ('native','compiled'):

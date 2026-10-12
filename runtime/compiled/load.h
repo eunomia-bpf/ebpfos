@@ -2,6 +2,7 @@
 #ifndef EBPFOS_COMPILED_LOAD_H
 #define EBPFOS_COMPILED_LOAD_H
 #include "link.h"
+#include <linux/bpf.h>
 /* Immutable prepared image. The owner retains the BTF descriptor, complete
  * relocated instructions and function descriptions through load. This is
  * preparation, not verification evidence; the stock loader checks the image.
@@ -15,8 +16,8 @@ struct ebpfos_program_description {
   * Compiled code passes this address as a scalar and never dereferences it. */
  unsigned long long log_user_address;
 };
-int ebpfos_program_load(const struct ebpfos_program_description *,const void *instructions,
- const void *functions);
+int ebpfos_program_load(const struct ebpfos_program_description *,const struct bpf_insn *instructions,
+ const struct bpf_func_info *functions);
 /* Only the reference owner may close. Live call/entry references and complete
  * quiescence are the publisher's obligations; close is not a drain primitive. */
 int ebpfos_program_close(unsigned int fd);

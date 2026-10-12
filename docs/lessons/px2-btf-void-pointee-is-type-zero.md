@@ -61,6 +61,21 @@ rows. Its adjacent `host-reader.csv` and
 reader sources, corrected output and the original compiled build. The BPF
 fixture was unchanged; host extraction failure was not a stock verdict.
 
+## Compiled loader recurrence, 2026-10-12
+
+The [loaded-effect test and CSVs](../../experiments/rt-component-runtime/loaded-effects-analysis.md)
+exposed the runtime load interface's `const void *instructions` argument once
+the larger caller left `ebpfos_program_reference_load` independently callable.
+Run 01 rejected `arg#3 reference type('UNKNOWN ') size cannot be determined:
+-22`, at 180 processed instructions. The runtime API actually receives Linux
+`bpf_insn` and `bpf_func_info` arrays; naming those concrete UAPI types in both
+load declarations/definitions preserves their real size and type across this
+boundary. The following runs pass that boundary and expose the separate nullable
+registration failure. Runs 04/05 execute successfully, and reference-only and
+bare-loader regressions pass. The stock loader still validates every submitted
+program. This source API correction neither invents a pointee for arbitrary
+Linux void pointers nor removes an observed argument.
+
 ## Related lessons
 
 [BTF function linkage uses vlen](px2-btf-function-linkage-is-vlen.md),

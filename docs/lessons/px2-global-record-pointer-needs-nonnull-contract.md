@@ -70,6 +70,20 @@ Re-preparing an extracted body cannot recover callers already removed from
 that body. Use the complete-source contract boundary when identifying the
 remaining compiler failure; no annotation, source guard or loop cap follows.
 
+## Compiled runtime recurrence, 2026-10-12
+
+The [loaded-effect test and CSVs](../../experiments/rt-component-runtime/loaded-effects-analysis.md)
+reached independent validation of the new `ebpfos_program_remove_effects`
+function. Its registration formal started as nullable 496-byte memory even
+though the fixture passed a known map address. Runs 02/03 rejected the first
+handle read with `R3 invalid mem access 'mem_or_null'`; verbose run 03 identifies
+that callee and instruction. The new runtime API now explicitly returns EINVAL
+for NULL domain, scan, registration or registry inputs. Runs 04/05 admit and
+execute the complete runtime with no contract promotion, forced inlining or
+verifier change. This is the authored runtime's source behavior; it supplies
+no compiler rule that inserts checks into unmodified Linux. Keep the earlier
+tagged controls distinct from this source API repair.
+
 ## Related lessons
 
 [Caller work failed first at bound 40](px2-global-record-pointer-caller-exhausts-work.md),

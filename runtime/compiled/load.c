@@ -9,7 +9,7 @@ static long (*ebpfos_test_sys_bpf)(unsigned int,void *,unsigned int)=(void *)166
 static long (*ebpfos_test_sys_close)(unsigned int)=(void *)168;
 #endif
 int ebpfos_program_load(const struct ebpfos_program_description *description,
- const void *instructions,const void *functions)
+ const struct bpf_insn *instructions,const struct bpf_func_info *functions)
 {
  if(!description || !instructions || !description->instructions)return -22;
  union bpf_attr attr={0};

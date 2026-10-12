@@ -14,7 +14,7 @@ struct ebpfos_program_reference { ebpfos_u64 handle; unsigned int fd,state; };
  * closes or includes all external producers/aliases before retirement.
  * These functions close owned descriptors, not a physical reclamation proof. */
 int ebpfos_program_reference_load(struct ebpfos_program_owner *,struct ebpfos_program_reference *,
- const struct ebpfos_program_description *,const void *instructions,const void *functions);
+ const struct ebpfos_program_description *,const struct bpf_insn *instructions,const struct bpf_func_info *functions);
 int ebpfos_program_reference_publish(struct ebpfos_execution_inventory *,struct ebpfos_entry_binding *,
  const struct ebpfos_drain_scan *,const struct ebpfos_link_scan *,struct ebpfos_program_reference *);
 /* A published current binding cannot be released. A detached published

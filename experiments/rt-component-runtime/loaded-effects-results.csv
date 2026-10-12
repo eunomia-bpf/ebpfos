@@ -1,0 +1,11 @@
+run,mode,control_rc,loads,publications,source_calls,closed_references,stale_release_refusals,numeric_fd_reuse,live_refusals,failed_loads,failures,partial_rollbacks,removed_ledgers,effect_failures,diagnostic,inverse_refusals
+rt-loaded-effects-20261012-01,native,0,9,8,272,9,7,7,16,9,0,8,9,0,void instruction argument lacks concrete pointee,
+rt-loaded-effects-20261012-01,compiled,4,,,,,,,,,,,,,void instruction argument lacks concrete pointee,
+rt-loaded-effects-20261012-02,native,0,9,8,272,9,7,7,16,9,0,8,9,0,independent global nullable registration,
+rt-loaded-effects-20261012-02,compiled,4,,,,,,,,,,,,,independent global nullable registration,
+rt-loaded-effects-20261012-03,native,0,9,8,272,9,7,7,16,9,0,8,9,0,same nullable failure with verbose log,
+rt-loaded-effects-20261012-03,compiled,4,,,,,,,,,,,,,same nullable failure with verbose log,
+rt-loaded-effects-20261012-04,native,0,9,8,272,9,7,7,16,9,0,8,9,0,typed inputs and source NULL guards,
+rt-loaded-effects-20261012-04,compiled,0,9,8,272,9,7,7,16,9,0,8,9,0,typed inputs and source NULL guards,
+rt-loaded-effects-20261012-05,native,0,9,8,272,9,7,7,16,9,0,8,9,0,removal inverse failure and retry,1
+rt-loaded-effects-20261012-05,compiled,0,9,8,272,9,7,7,16,9,0,8,9,0,removal inverse failure and retry,1

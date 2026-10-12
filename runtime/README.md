@@ -231,3 +231,22 @@ state, publication refusal/retry, retirement with a new pending entry and final
 removal. These operations add no instrumentation to ordinary source calls.
 Physical reclamation, complete discovery, independent direct-call patching,
 layout-migration integration and live BusyBox routing remain open.
+
+`compiled/program_effects.c` couples a loaded reference to its registration
+journal. Publication checks the selected loaded handle and applies its effects
+under the existing quiescence writer; partial failure reverses them and retains
+the prepared descriptor. Detached retirement removes only that publication's
+registrations before closing its program, preserving successor registrations.
+Current removal keeps entry closed while checking inverses and closing the
+descriptor. A failed inverse retains the reference and binding; a failed close
+retains the journal's actual removed state for retry without duplicate inverses.
+The sole cold owner serializes this state and supplies complete typed registry
+membership and all executable/producer holders. No ordinary source call reads
+the journal. Instruction and function-description buffers use their concrete
+Linux UAPI types at the load boundary.
+[Loaded effects analysis/CSVs](../experiments/rt-component-runtime/loaded-effects-analysis.md)
+compare actual loaded allocator versions, partial-publication rollback,
+superseded and duplicate removal, and damaged-current removal refusal/retry in
+separate KVM guests. These two runtime exports describe directly linked private
+source call sites; the selected Linux helper registers no callbacks, timers or
+work. General source registration discovery and live Linux routing remain open.

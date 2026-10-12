@@ -501,3 +501,16 @@ commands refuse after numeric descriptor reuse. Live BusyBox routing remains ope
 ```sh
 python3 experiments/rt-component-runtime/run_load.py --references --out results/rt-program-references-NEW
 ```
+
+[Loaded references with registration journals](loaded-effects-analysis.md)
+couples actual descriptors to compiled effect publication, rollback and removal.
+Separate native/eBPF KVM matches nine loads, eight publications and 272 source
+calls, with eight partial-publication rollbacks and a removal inverse refusal
+that retains the descriptor and closed entry until repair and fresh drain.
+Old-version removal preserves the successor's exports. This remains private
+allocator state under actual BusyBox workload; live-path replacement is zero.
+
+```sh
+python3 experiments/rt-component-runtime/run_load.py --effects --out results/rt-loaded-effects-NEW
+python3 experiments/rt-component-runtime/extract_loaded_effects.py
+```

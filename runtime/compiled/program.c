@@ -2,7 +2,7 @@
 #include "program.h"
 #include "execution_writer.h"
 int ebpfos_program_reference_load(struct ebpfos_program_owner *owner,struct ebpfos_program_reference *reference,
- const struct ebpfos_program_description *description,const void *instructions,const void *functions)
+ const struct ebpfos_program_description *description,const struct bpf_insn *instructions,const struct bpf_func_info *functions)
 {
  if(reference->state || reference->handle)return -EBUSY;
  if(owner->next_handle==~0ULL)return -EOVERFLOW;
