@@ -1,0 +1,9 @@
+# New prepared-object publication shares validated P9 blobs
+
+Raw: `results/wk-20261012T115821Z/prepared-blob-publication-controls/`. [CSV extract](wk-20261012T115821Z-prepared-blob-publication-controls.csv).
+
+The active wave repeatedly restores compressed prepared ELF copies beside existing P9 blobs; three published reuse subsets already reclaimed 1,686,638,592 bytes. New preparation publication now links each finished load object directly to its validated compressed content-addressed blob. Cache restores keep their existing decoded-byte validation and missing/corrupt fallbacks; freshly prepared objects use the same actual-output blob validation. Atomic pathname replacement preserves old open readers and avoids writing a changed object through an earlier blob link. Compiler units retain their existing publication because later compiler rewrites can modify them.
+
+The live cache lease and existing used-blob tracking remain in place. Prepared ELF bytes, real compiled callee bodies, preparation recipes, verifier keys and limits are unchanged. The active full controller remains frozen; fresh scoped processes and the next normal controller boundary adopt this storage change. No current full-run saving is inferred from these host controls.
+
+All 60 preparation/materialization/cache controls pass. New controls cover a changed callee ELF replacing an older output link without mutating that old blob or its open reader, fresh prepared output sharing, and preserved corrupt-blob evidence followed by repair from actual producer bytes. Existing controls retain source/callee/tool/BTF misses, missing/corrupt fallbacks, failed-preparation diagnostics and absent admission claims. Printed guest/batch messages belong to mocked host controls: no compiler code generation or KVM call occurs here. Tested source snapshots, actual test stdout and result JSON stay compressed under the raw path.

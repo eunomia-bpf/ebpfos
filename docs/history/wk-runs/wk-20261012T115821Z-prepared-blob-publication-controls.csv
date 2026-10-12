@@ -1,0 +1,8 @@
+scope,metric,value
+host controls,scope,host storage/control diagnostics only
+host controls,tests,60
+host controls,rc,0
+host controls,compiler_codegen_calls,0
+host controls,kvm_calls,0
+host controls,active_full_controller_restarted,False
+host controls,argv,"['python3', '-m', 'unittest', 'test_preparation_results', 'test_compile_materialization', 'test_cache']"

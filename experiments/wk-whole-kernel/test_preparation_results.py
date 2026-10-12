@@ -44,8 +44,39 @@ class TerminalPreparation(unittest.TestCase):
         with patch.object(self.runner, 'packed', side_effect=AssertionError('unchanged object recompressed')):
             self.assertTrue(plan.restore(identity, 17, result))
         self.assertEqual(gzip.decompress((result/'load-objects/17.o.gz').read_bytes()), b'real loaded ELF')
+        self.assertEqual((result/'load-objects/17.o.gz').resolve(),
+                         self.cache.path('blobs', content(b'real loaded ELF'), '.gz'))
         self.assertEqual((result/'link/17/codegen.gz').read_bytes(), self.logs()['codegen.gz'])
         self.assertEqual(sorted(p.name for p in result.iterdir()), ['link', 'load-objects'])
+
+    def test_changed_restore_replaces_link_without_mutating_old_blob_or_open_reader(self):
+        plan = self.plan(); first = self.identity(plan)
+        second = self.identity(plan, source=b'changed actual callee body')
+        self.assertTrue(plan.save(first, b'first real callee ELF', self.logs()))
+        self.assertTrue(plan.save(second, b'second real callee ELF', self.logs()))
+        result = self.root/'restored'
+        self.assertTrue(plan.restore(first, 17, result))
+        target = result/'load-objects/17.o.gz'
+        with target.open('rb') as opened:
+            self.assertTrue(plan.restore(second, 17, result))
+            self.assertEqual(gzip.decompress(opened.read()), b'first real callee ELF')
+        self.assertEqual(gzip.decompress(target.read_bytes()), b'second real callee ELF')
+        self.assertEqual(self.cache.read_blob(content(b'first real callee ELF')), b'first real callee ELF')
+
+    def test_new_prepared_elf_replaces_existing_link_and_repairs_invalid_blob(self):
+        target = self.root/'prepared/load-objects/17.o.gz'
+        old = self.cache.blob(b'old real ELF')
+        target.parent.mkdir(parents=True)
+        target.symlink_to(self.cache.path('blobs', old, '.gz'))
+        with patch.object(run, 'CACHE', self.cache):
+            run.packed_compiler_output(target, b'new real ELF', share=True)
+        self.assertEqual(gzip.decompress(target.read_bytes()), b'new real ELF')
+        self.assertEqual(self.cache.read_blob(old), b'old real ELF')
+        target.resolve().write_bytes(b'damaged gzip')
+        with patch.object(run, 'CACHE', self.cache):
+            run.packed_compiler_output(target, b'new real ELF', share=True)
+        self.assertEqual(gzip.decompress(target.read_bytes()), b'new real ELF')
+        self.assertTrue(list((self.cache.run/'invalid-cache-outputs').glob('*/observation.json.gz')))
 
     def test_body_prototype_data_and_selected_callee_changes_miss(self):
         plan = self.plan(); identity = self.identity(plan)

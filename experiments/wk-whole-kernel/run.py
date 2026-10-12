@@ -136,7 +136,7 @@ def packed(path, data):
     with gzip.open(path, 'wb', compresslevel=6) as stream: stream.write(data)
 
 
-def packed_compiler_output(path, data):
+def packed_compiler_output(path, data, share=False):
     """Reuse the cache's validated compression of this actual compiled output."""
     if CACHE is None:
         return packed(path, data)
@@ -148,6 +148,12 @@ def packed_compiler_output(path, data):
         # The producer's real bytes are available here. Preserve damaged
         # cache evidence and repair it; never substitute an older output.
         body = CACHE.read_packed_blob(CACHE.blob(data))
+    if share:
+        # Finished load ELF inputs have no later compiler rewrite. Replace
+        # the output path, never write through an older cache-blob link.
+        blob = CACHE.path('blobs', identity, '.gz').resolve()
+        CACHE.atomic(path, lambda temporary: temporary.symlink_to(blob))
+        return
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(body)
 
@@ -664,7 +670,7 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
             else: stage, text, obj = lower(build, folder/'driver.bc', folder, logs)
             if obj:
                 object_bytes = obj.read_bytes()
-                packed(run/'load-objects'/f'{index}.o.gz', object_bytes)
+                packed_compiler_output(run/'load-objects'/f'{index}.o.gz', object_bytes, share=True)
                 row['verification'] = 'ready'
                 if outcomes is not None:
                     outcomes.save(preparation_key, object_bytes,
