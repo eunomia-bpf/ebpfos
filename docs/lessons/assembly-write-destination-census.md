@@ -61,6 +61,18 @@ known targets while both slots become open; no WK admission gain or KVM
 differential is claimed. Failures and final checks:
 `results/sc-callback-assembly-20261012.tar.gz`.
 
+The [native-address readback/CSV](../../experiments/sc-static-calls/NATIVE-ADDRESS-EXPOSURE-20261012.md)
+finds another address channel outside LLVM uses: canonical `KALLSYMS_ALL`
+tables encode both delay slots, both APIC keys and four encoded callback arrays.
+Eight scoped compressed-name/relative-offset decodes match ELF and System.map.
+Native nonescape therefore also needs generated-address flow coverage; MC
+symbol references alone do not supply it. No writer-to-slot path or execution
+is established, and the existing module-assembly obligation remains. The first
+query’s whole-symbol dictionary rejected unrelated repeated local absolute
+`_XFER_SIZE` symbols; indexing only queried names fixes that diagnostic while
+retaining ambiguity checks on those names. Failed and corrected host readers:
+`results/sc-native-addresses-20261012T103432Z.tar.gz`.
+
 ## Related lessons
 
 The [protected-CALL repair/CSV](../../experiments/sc-static-calls/PROTECTED-CALL-EFFECTS-20261012.md)

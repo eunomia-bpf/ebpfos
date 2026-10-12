@@ -1,0 +1,11 @@
+kind,object,native_address,decoded_lookup_address,matched,wk_encoded,detail
+native_address_export,delay_fn,0xffffffff81755e28,0xffffffff81755e28,ELF+System.map,false,Host binary-search decode of compressed native names and signed relative offsets; 14 search steps
+native_address_export,delay_halt_fn,0xffffffff81755e30,0xffffffff81755e30,ELF+System.map,false,Host binary-search decode of compressed native names and signed relative offsets; 13 search steps
+native_address_export,__SCK__apic_call_read,0xffffffff81ad52d0,0xffffffff81ad52d0,ELF+System.map,not a callback table,Host binary-search decode of compressed native names and signed relative offsets; 15 search steps
+native_address_export,__SCK__apic_call_write,0xffffffff81ad52e0,0xffffffff81ad52e0,ELF+System.map,not a callback table,Host binary-search decode of compressed native names and signed relative offsets; 15 search steps
+native_address_export,actions,0xffffffff81b8c670,0xffffffff81b8c670,ELF+System.map,true,Host binary-search decode of compressed native names and signed relative offsets; 15 search steps
+native_address_export,k_handler,0xffffffff81731bd0,0xffffffff81731bd0,ELF+System.map,true,Host binary-search decode of compressed native names and signed relative offsets; 14 search steps
+native_address_export,fn_handler,0xffffffff81731e50,0xffffffff81731e50,ELF+System.map,true,Host binary-search decode of compressed native names and signed relative offsets; 15 search steps
+native_address_export,acpi_gbl_op_type_dispatch,0xffffffff8172ab00,0xffffffff8172ab00,ELF+System.map,true,Host binary-search decode of compressed native names and signed relative offsets; 16 search steps
+failed_probe,unscoped ELF name index,,,exit 2,,Unrelated local absolute symbol _XFER_SIZE has several values; selected-name indexing corrects the diagnostic. Both sources/logs retained.
+scope,admissions,,,0 measured,unchanged,"Read-only data query; no compiler rule, IR round, KVM, fixture or canonical asset copy."

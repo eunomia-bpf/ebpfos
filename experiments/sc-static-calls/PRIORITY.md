@@ -26,10 +26,12 @@ restoring encoding requires the missing assembly effects, not suppressing them.
 The [scoped control repair/CSV](PROTECTED-CONTROL-SCHEMA-20261012.md) retains a
 zero-gain coverage candidate rather than publishing it. WK `082200` already
 lifts the INT3 selftest writer; its caller remains unavailable at INT3.
-P’s missing producer is the resumed pointer-argument relation through the
-saved exception frame. Binding discovery must retain module assembly until
-that source effect is indexed; extraction’s later deletion is not a proof.
-
+An outstanding P producer is the resumed pointer-argument relation through
+the saved exception frame. The [native-address readback/CSV](NATIVE-ADDRESS-EXPOSURE-20261012.md)
+also confirms generated lookup entries for both slots and APIC keys; native
+nonescape needs their reader/writer flows too. Binding discovery must retain
+module assembly until its source effects are indexed; extraction’s later
+deletion is not a proof.
 
 Then APIC read/write under the coordinator's assignment, followed by clock
 read. WK's **compiled** blocker counts are APIC read **12,807**,
