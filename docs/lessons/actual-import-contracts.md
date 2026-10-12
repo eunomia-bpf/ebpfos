@@ -25,3 +25,16 @@ The C++ planner checked actual caller BTF before scheduling. [Design Loading and
 ## Notice it early
 
 Keep the caller's public entry unchanged while changing only one imported scalar width or pointee layout. Inspect the actual emitted import, not just the manifest or export record, before binding it.
+
+## RT's compiled publication inputs, 2026-10-12
+
+The [RT direct-call publication](../../experiments/rt-component-runtime/direct-analysis.md)
+uses the same BTF model to check every emitted external function against one
+compiled global definition before libbpf's standard static ELF link. The
+counterexample keeps both caller entries and the min import unchanged while
+changing only the max import's return width. It refuses before relocation,
+as do a reordered pointee layout and duplicate exports. The accepted inputs
+then load their complete closures and match 16,384 original Linux calls and
+complete state snapshots in separate native/compiled KVM guests. Host
+contract refusals and actual admitted execution remain separate evidence;
+after-handoff compiled loading is still open.

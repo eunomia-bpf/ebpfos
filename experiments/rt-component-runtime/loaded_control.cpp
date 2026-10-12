@@ -2,6 +2,7 @@
 // KVM bootstrap and observer for the actual component and compiled resolver.
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>
+#include <bpf/btf.h>
 #include <cerrno>
 #include <cstdio>
 #include <cstring>
@@ -18,11 +19,15 @@ extern "C" struct rt_link_fixture native_link_data;
 
 static std::string btfName(const char *symbol)
 {
+#ifdef RT_STATIC_LINK
+ return symbol;
+#else
  std::string out = "__wk_btf_";
  for (const unsigned char *s = (const unsigned char *)symbol; *s; ++s) {
   out += "0123456789abcdef"[*s >> 4]; out += "0123456789abcdef"[*s & 15];
  }
  return out;
+#endif
 }
 static bool readContract(const char *path, ebpfos_link_contract &out)
 {
@@ -33,7 +38,11 @@ static bpf_object *load(const char *path, const char *label)
 {
  bpf_object_open_opts opts = {}; opts.sz = sizeof(opts);
  auto *object = bpf_object__open_file(path, &opts);
- if (libbpf_get_error(object)) return nullptr;
+ int open_error = libbpf_get_error(object);
+ if (open_error) {
+  std::ofstream(std::string("/output/")+label+"-admission.csv") << "error,programs\n" << open_error << ",0\n";
+  return nullptr;
+ }
  bpf_program *program; unsigned index = 0;
  bpf_object__for_each_program(program, object) {
   bpf_program__set_log_level(program, 2);
@@ -72,7 +81,11 @@ int main(int argc, char **argv)
  bool compiled = !strcmp(argv[1], "compiled");
  if (!compiled && strcmp(argv[1], "native")) return 2;
  const char *symbols[] = {"minmax_running_min", "minmax_running_max"};
+#ifdef RT_STATIC_LINK
+ const char *roots[] = {"rt_caller_min", "rt_caller_max"};
+#else
  const char *roots[] = {"rt_min_entry", "rt_max_entry"};
+#endif
  ebpfos_link_contract required[2] = {}, candidates[2] = {};
  for (unsigned i = 0; i < 2; ++i)
   if (!readContract(("/required-"+std::to_string(i)+".bin").c_str(), required[i]) ||
@@ -81,14 +94,42 @@ int main(int argc, char **argv)
  component_link::LoadedExport exports[2];
  int state = -1, resolver = -1, scanmap = -1, bound[2] = {-1,-1};
  unsigned key = 0, failures = 0;
+ unsigned state_size = sizeof(rt_observation), state_offset = 0;
  std::ofstream records("/output/exports.csv"), bindings("/output/bindings.csv"), roles("/output/roles.csv");
  records << "symbol,root,program_id,btf_id,function_btf_id,function_index,instruction_offset,instructions,jit_bytes,jit_functions\n";
  bindings << "symbol,result,selected_correct,remaining,matches,finished\n";
  roles << "requested_role,error\n";
  if (compiled) {
-  component = load("/component.o", "component"); runtime = load("/runtime.o", "runtime");
+#ifdef RT_STATIC_LINK
+  auto *unlinked = load("/caller.o", "unlinked");
+  if (unlinked) { bpf_object__close(unlinked); return 4; }
+  component = load("/linked.o", "component");
+#else
+  component = load("/component.o", "component");
+#endif
+  runtime = load("/runtime.o", "runtime");
   if (!component || !runtime) return 4;
-  state = stateMap(component, sizeof(rt_observation)); scanmap = stateMap(runtime, sizeof(rt_link_fixture));
+#ifdef RT_STATIC_LINK
+  // Standard ELF linking lays both components' globals in the data section.
+  // Observe the caller's variable at its actual BTF offset, not a C overlay.
+  auto *types = bpf_object__btf(component);
+  int section = btf__find_by_name_kind(types, ".bss", BTF_KIND_DATASEC);
+  auto *description = section > 0 ? btf__type_by_id(types, section) : nullptr;
+  if (!description) return 5;
+  auto *variables = btf_var_secinfos(description); bool found = false;
+  state_size = description->size;
+  for (unsigned i = 0; i < btf_vlen(description); ++i) {
+   auto *variable = btf__type_by_id(types, variables[i].type);
+   if (!strcmp(btf__name_by_offset(types, variable->name_off), "rt_caller_observation")) {
+    state_offset = variables[i].offset; found = true;
+    if (variables[i].size != sizeof(rt_observation)) return 5;
+   }
+  }
+  if (!found || state_offset > state_size || state_size-state_offset < sizeof(rt_observation)) return 5;
+  std::ofstream("/output/state-layout.csv") << "variable,offset,bytes,map_bytes\nrt_caller_observation,"
+   << state_offset << ',' << sizeof(rt_observation) << ',' << state_size << '\n';
+#endif
+  state = stateMap(component, state_size); scanmap = stateMap(runtime, sizeof(rt_link_fixture));
   resolver = bpf_program__fd(bpf_object__find_program_by_name(runtime, "rt_link_entry"));
   if (state < 0 || scanmap < 0 || resolver < 0) return 5;
   for (unsigned i = 0; i < 2; ++i) {
@@ -146,7 +187,9 @@ int main(int argc, char **argv)
   struct rt_observation out = {};
   if (compiled) {
    if (invoke(bound[op], &r, sizeof(r))) return 10;
-   if (bpf_map_lookup_elem(state, &key, &out)) return 11;
+   std::vector<unsigned char> bytes(state_size);
+   if (bpf_map_lookup_elem(state, &key, bytes.data())) return 11;
+   memcpy(&out, bytes.data()+state_offset, sizeof(out));
   } else {
    // The oracle calls Linux's exports directly, independently of the BPF
    // root wrappers and their root-to-implementation association.

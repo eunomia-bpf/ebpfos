@@ -47,3 +47,14 @@ layout and actual map allocation are distinct pieces of evidence. Raw
 `results/proto-atomic-or-retry-collapse-20261011/` and the adjacent
 [attempt extract](../../experiments/proto/atomic-or-retry-collapse/attempts.csv)
 retain the initial failure and later configured-API failures separately.
+
+## RT's separately linked component globals, 2026-10-12
+
+The [RT direct-call publication](../../experiments/rt-component-runtime/direct-analysis.md)
+combines a provider's 32-byte observation and a caller's 32-byte observation
+in one 64-byte `.bss` map. The caller variable is at BTF DATASEC offset 32;
+a map-size-only overlay would read the provider's state instead. The observer
+reads the actual variable offset and extent before copying the caller's
+complete state. Separate original-Linux and compiled KVM guests match all
+16,384 returns, call counts and six sample fields. No source global is
+regrouped or arbitrary map offset inferred from declaration order.

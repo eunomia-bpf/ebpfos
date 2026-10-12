@@ -12,6 +12,12 @@ remain unimplemented; this policy is not the full runtime.
 The [next loading measurement](../experiments/rt-component-runtime/loaded-analysis.md)
 connects that policy to actual resident min/max exports in one multi-entry
 object. Its C++ controller is bootstrap/test code, not an OS runtime.
+The [direct-call publication measurement](../experiments/rt-component-runtime/direct-analysis.md)
+then separately compiles a caller object, checks its actual imports and
+statically links complete callee bodies using ordinary libbpf. The resulting
+closures use direct BPF calls and pass the separate-native KVM differential.
+This advances bootstrap preparation; it supplies no independently loaded
+JIT call target, after-handoff compiled loader or concurrent update.
 
 `ebpfos_runtime.c` and `include/ebpfos_runtime.h` retain a host model of
 component admission, epoch publication, state migration and rollback.

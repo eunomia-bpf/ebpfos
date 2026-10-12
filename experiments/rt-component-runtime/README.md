@@ -61,3 +61,17 @@ python3 experiments/rt-component-runtime/run_loaded.py --out results/rt-loaded-N
 
 The runners accept the retained WK run directory or its `.tar.gz` archive;
 only the selected compiler tools are restored from that archive.
+
+The [direct-call publication measurement](direct-analysis.md), with
+[CSV](direct.csv), separately compiles the provider and a caller, matches
+imports by symbol, BTF prototype and interface layout version, and uses
+libbpf's standard static ELF linker. The linked caller's complete closure
+is admitted and compared with the original Linux exports in separate KVM
+guests. Reordered layouts and duplicate exports refuse before publication;
+the unresolved caller fails without any native fallback. This bootstrap
+composition carries provider bodies into caller closures. It does not yet
+switch independently allocated code, measure quiescence or migrate state.
+
+```sh
+python3 experiments/rt-component-runtime/run_direct.py --out results/rt-direct-NEW
+```

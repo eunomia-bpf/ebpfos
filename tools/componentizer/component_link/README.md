@@ -20,6 +20,21 @@ function record. `loaded_exports.cpp` inspects resident program function
 records and BTF for bootstrap/diagnostics, distinguishing callable global
 subprograms from context roots and private helpers. [KVM loading evidence](../../../experiments/rt-component-runtime/loaded-analysis.md)
 does not establish independently loaded cross-object calls or code retirement.
+
+`build-elf.sh OUTPUT_DIRECTORY` builds the final BPF ELF preparation plugin
+and publication linker. After lowering, `ebpfos-component-elf` makes callable
+BTF names agree with ELF symbols while preserving types, annotations and
+debug scopes. On BPF targets it removes the native unwind-table attribute,
+whose `.eh_frame` section the standard BPF linker cannot relocate.
+`elf-link OUTPUT.o INPUT.o INPUT.o ...` matches every external function to
+one compiled global definition using this project's canonical BTF prototype
+and interface type versions, then calls libbpf's ordinary ELF linker. The
+result contains the callee bodies and direct BPF calls; all closures still
+require verifier admission. This is a static bootstrap publication image,
+not calls between independently allocated JIT programs. Changed callees
+require republishing affected callers. [KVM direct-call evidence](../../../experiments/rt-component-runtime/direct-analysis.md)
+records unresolved, duplicate and layout-drift refusals separately from
+actual source execution. After-handoff compiled linking remains open.
 For IR assembly use `--units functions.tsv --members MEMBERS --out OUTPUT.bc
 --graph CALLS.tsv`, or `--input INPUT.bc` with the same member selection.
 `--static-members` keeps selected helpers in caller context. `--entry` names
