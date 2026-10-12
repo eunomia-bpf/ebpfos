@@ -24,6 +24,14 @@ is the operator's later decision for the functions listed below.
 - Everything outside the set is unchanged: compiled automatically,
   verified, and switchable by the runtime.
 
+## Assembly in this stage
+
+Operator, 2026-10-12: “kprog / koperation 的要不先不急着做, 这些涉及底层汇编的先用
+kfunc 替代? 顶部的系统逻辑用 ebpf”. In this stage no new KOperations are
+built: functions whose bodies are low-level assembly (inline or in .S files)
+are provided as kfuncs from the declared set, and the system logic above
+them is compiled to eBPF. KOperations already landed stay as they are.
+
 ## How entries are chosen
 
 - Primary candidates (operator, 2026-10-12: “有些底层的函数可以用 kfunc 代替” —
@@ -56,3 +64,12 @@ as a satisfied dependency.
 | APIC read/write binding targets | target set not closed | SC |
 
 WK extends this table from its ranking, staying within the 200-function target.
+
+APIC calls use the original `__SCT__apic_call_read` and
+`__SCT__apic_call_write` dispatch entries, with BTF prototypes preserved from
+`struct apic.read` and `struct apic.write`. Their register argument is checked
+against `arg:max:4092` and `arg:align:16`: the complete 32-bit access stays in
+the 4 KB APIC page and uses the native register stride. These are argument
+checks on the original native API; no driver body or trampoline is wrapped.
+The current validation configuration disables x2APIC; these MMIO bounds do
+not establish the supported MSR register set for an x2APIC configuration.
