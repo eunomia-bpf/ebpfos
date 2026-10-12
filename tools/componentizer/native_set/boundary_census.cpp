@@ -41,6 +41,21 @@ static json::Object describe(const ebpfos::BTF &image, unsigned id) {
   return result;
 }
 
+static void prototype(const ebpfos::BTF &image, unsigned id, json::Object &row) {
+  const auto *type = image.type(id);
+  if (!type || !btf_is_func_proto(type)) return;
+  row["prototype_id"] = id;
+  row["return"] = describe(image, type->type);
+  json::Array parameters;
+  for (unsigned i = 0; i < btf_vlen(type); ++i) {
+    auto parameter = btf_params(type)[i];
+    auto description = describe(image, parameter.type);
+    description["name"] = btf__name_by_offset(image.data, parameter.name_off);
+    parameters.push_back(std::move(description));
+  }
+  row["parameters"] = std::move(parameters);
+}
+
 int main(int argc, char **argv) {
   if (argc < 3) {
     errs() << "usage: boundary-census BTF [--elf ELF] FUNCTION_OR_RECORD...\n";
@@ -104,7 +119,8 @@ int main(int argc, char **argv) {
     }
   }
   json::Array entries;
-  const unsigned kinds[] = {BTF_KIND_FUNC, BTF_KIND_STRUCT, BTF_KIND_UNION};
+  const unsigned kinds[] = {BTF_KIND_FUNC, BTF_KIND_STRUCT, BTF_KIND_UNION,
+                            BTF_KIND_VAR};
   for (int argument = first; argument < argc; ++argument) {
     json::Array matches;
     for (unsigned kind : kinds) {
@@ -112,19 +128,15 @@ int main(int argc, char **argv) {
         const auto *type = image.type(id);
         json::Object row{{"id", id}, {"kind", kind}};
         if (btf_is_func(type)) {
-          const auto *prototype = image.type(type->type);
           row["prototype_id"] = type->type;
-          if (prototype && btf_is_func_proto(prototype)) {
-            row["return"] = describe(image, prototype->type);
-            json::Array parameters;
-            for (unsigned i = 0; i < btf_vlen(prototype); ++i) {
-              auto parameter = btf_params(prototype)[i];
-              auto description = describe(image, parameter.type);
-              description["name"] = btf__name_by_offset(image.data, parameter.name_off);
-              parameters.push_back(std::move(description));
-            }
-            row["parameters"] = std::move(parameters);
-          }
+          prototype(image, type->type, row);
+        } else if (btf_is_var(type)) {
+          // A declaration variable retains its source function-pointer type.
+          // It is not a FUNC, native body, registration or ABI/context proof.
+          row["declared_type"] = describe(image, type->type);
+          const auto *pointer = image.type(image.strip(type->type));
+          if (pointer && btf_is_ptr(pointer))
+            prototype(image, image.strip(pointer->type), row);
         } else {
           row["static_size_bytes"] = type->size;
           json::Array members;

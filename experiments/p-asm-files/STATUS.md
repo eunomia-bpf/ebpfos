@@ -4,6 +4,12 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Original declaration capture/CSV](native-prototypes-20261012.md) supplies 15
+source prototypes for 12 distinct native boundaries plus three memory aliases
+in one configured build. BTF/LLVM widths and relocations agree; these are
+diagnostic VAR roots, not registrations. Span, return and context contracts
+remain SC/WK work; no new original admission or KVM execution is claimed.
+
 [Guest-consumer repair/CSV](../p-inline-asm/guest-consumers-20261012.md) closes
 the named U/V/SC and typed-memory/store lifecycle gaps in ten launchers.
 Independent timeout, parent-death ownership, guest power-off and group cleanup

@@ -228,6 +228,14 @@ sites, rather than equal addresses alone, justify the change. The first six
 registered imports are unchanged; matching prototypes and return identity
 still need SC/WK validation.
 
+The [original-declaration capture/CSV](../../experiments/p-asm-files/native-prototypes-20261012.md)
+retains those interfaces through `typeof(&name)` variables. Clang's builtin
+memory declarations encode an `unsigned long` count while the source aliases
+retain the equivalent `size_t` typedef chain; comparing raw type descriptions
+first failed. Effective qualifiers, widths and signedness agree. A source
+array parameter such as `u32 regs[8]` decays to a pointer in its function type;
+metadata capture alone cannot supply the required 32-byte span contract.
+
 The [BusyBox accounting publication/CSVs](../../experiments/rt-component-runtime/vm-analysis.md)
 exposes the same source/physical distinction at compiled imports. The original
 `vm_stat_account` body uses a checked byte-extent argument while its separate

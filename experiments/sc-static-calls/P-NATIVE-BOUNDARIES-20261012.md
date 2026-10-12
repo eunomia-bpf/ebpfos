@@ -1,5 +1,15 @@
 # P to SC/WK: native assembly boundaries
 
+[Original declaration capture/CSV](../p-asm-files/native-prototypes-20261012.md)
+provides all 15 ordinary C declaration types from the remaining body-only
+group, including the private `copy_mc_enhanced_fast_string` declaration.
+The diagnostic object is `.build/p-native-prototypes-20261012/prototype_capture.o`;
+query `ebpfos_proto_<source-name>` with the scoped reader. The original-header
+capture uses `typeof(&name)` and pahole `global_var`, not invented FUNC entries.
+Rebind types to the actual image; object-local BTF IDs are not image IDs.
+Keep source array extents, memory-return identity, fixups and CPU/context
+contracts separately. No native registration or compiler import is added.
+
 [Live memory selection/CSV](../p-asm-files/native-memory-selection-20261012.md)
 removes five duplicate/fallback entries from the declared table (174 → 169).
 Use `NATIVE_ALIAS(__memcpy, memcpy)`, `NATIVE_ALIAS(__memmove, memmove)` and

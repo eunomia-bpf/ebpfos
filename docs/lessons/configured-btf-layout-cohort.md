@@ -60,3 +60,15 @@ The initial diagnostic stopped on recursive backedges; tracing the existing
 matcher's real failure identifies the size check instead. Source queries
 remain in `results/v-type-readback-20261012/raw.tar.gz`; no KVM, layout
 relaxation or new pointer contract is claimed.
+
+The [P original-declaration capture/CSV](../../experiments/p-asm-files/native-prototypes-20261012.md)
+roots 15 source function-pointer declarations through typed variables. The
+configured pahole executable still omits all of them with plain `--btf_encode`;
+`--btf_features=global_var` retains all 15. Selecting the right executable alone
+does not select its variable-encoding features. Both encodings and readbacks
+are retained under `results/p-native-prototypes-20261012/`. The same configured
+source omits `copy_mc_fragile_key` with `CONFIG_X86_MCE=n`; expecting an emitted
+scalar control was an invalid diagnostic assumption. Clang also exits zero
+with 42 ignored context-guard attribute warnings. The captured primitive
+prototypes agree with LLVM, but that does not recover ignored context tags or
+establish pointer/context authority.
