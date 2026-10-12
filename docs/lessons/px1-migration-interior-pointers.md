@@ -35,6 +35,26 @@ Prototype work is listed in [implementation.md](../implementation.md); native/ho
 
 After migration, update through every registered alias and observe which allocation changed.
 
+## Compiler-derived caller-local destinations, 2026-10-12
+
+The [real parser relocation prototype](../../experiments/proto/continuation-local-output-relocation/analysis.md)
+keeps a child destination as a constant address relative to its current checked
+caller record. All 750 correct comparisons match separate native Linux while
+277 records move between live slots. A bounded negative destination stays in
+the old slot: it also verifies, but 132 child stores overwrite the marked
+retired local word and 54 caller loads/outputs become wrong. Source return
+values and read streams still match. Moving only after the child returns
+misses this live-destination failure; zero-valued/error calls can hide it in
+the final output too. Full retired-slot checks expose those cases.
+
+This uses compiler-derived addresses for two fixed local objects, not a closed
+registry of all escaping aliases or reclaimed memory. The controller copies
+400 bytes once between two slots of one map; both slots remain allocated.
+All 554 correct/negative moves have observed address delta 512. Stock work
+limits remain unchanged. Four raw attempts and adjacent CSVs preserve setup,
+observer rejections and actual execution. Copying field values and redirecting
+a still-live destination remain separate obligations under the existing design.
+
 ## Related lessons
 
 [stale pointee layouts](stale-pointee-layouts.md), [source census authority](source-census-authority.md).

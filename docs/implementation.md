@@ -561,8 +561,18 @@ returned-phase snapshots and 1,500 completed re-entries pass; zero unexpected
 errors. Stock work is 649/703 correct versus 651/705 negative with unchanged
 limits; records use 128 caller plus 272 child bytes. Four setup/build failures
 and the successful separate native/BPF KVM attempt remain compressed.
-Next compiler question: relocate the caller and child records together while
-preserving the callee's live destination within the caller-local object.
+The [local-output relocation prototype](../experiments/proto/continuation-local-output-relocation/README.md)
+moves real caller/child records together. All 750 correct comparisons retain
+source effects and outputs. Keeping the child destination in the old slot also
+verifies, but causes 132 stale local stores and 54 wrong outputs; all returns
+and reads still match. All 554 moves, 870 returned snapshots and 35,142 paired
+address/retired-record checks pass with zero unexpected errors. Stock work is
+661/753 correct versus 672/740 negative at unchanged limits; records remain
+128+272 bytes. Build, observer-bound and mixed-pointer-arithmetic failures,
+and the corrected byte-comparison report remain compressed with the final
+separate native/BPF KVM run. Lifetime and concurrent execution stay open.
+Next compiler question: interleave two suspended parser calls while each
+callee retains its own caller-local output object.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

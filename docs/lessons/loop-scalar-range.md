@@ -53,6 +53,20 @@ Normalizing every loop is simple but can regress existing scalar proofs. Restric
 
 Compare bounds at every memory access before and after a loop rewrite. Test backward copies, early exits, modular counts and empty inputs.
 
+## A diagnostic record selector was reloaded after its check, 2026-10-12
+
+Attempt 02 of the [local-output relocation prototype](../../experiments/proto/continuation-local-output-relocation/analysis.md)
+checks a two-slot selector, then LLVM reloads it after stores to diagnostic
+memory. The second load has no inherited scalar range; the first BPF object
+rejects the observer's address arithmetic at 302 processed instructions under
+limit 1,000,000. Keeping the checked SSA value repairs that observer. Attempt
+03 reaches a separate integer-address/map-pointer subtraction rejection at
+335, with no BPF entry in either attempt. The final diagnostic retains its
+saved scalar input base and runs all 1,500 comparisons. This changes no source
+parser access or verifier budget and grants no typed source-pointer lifetime.
+Check the emitted operand of the access, rather than the spelling of an earlier
+source guard. All failures remain in the prototype's compressed raw and CSVs.
+
 ## Related lessons
 
 [regressions before new rules](regressions-before-new-rules.md), [loop caps short io](loop-caps-short-io.md), [pointer roundtrip origin](pointer-roundtrip-origin.md), [caller and PHI frame bounds](assembly-frame-bounds-need-path-and-phi-correlations.md).

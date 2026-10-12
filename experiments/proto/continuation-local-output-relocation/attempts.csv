@@ -1,0 +1,5 @@
+attempt,native_rc,compiled_rc,cases,errors,diagnostic,raw
+1,not_run,not_run,0,not_measured,controller nested-loop indentation build failure; no guest,results/proto-continuation-local-output-relocation-20261012-01
+2,0,4,0,not_measured,native 125 cases pass; first BPF load rejects observer selector reload at 302 processed; no BPF entry,results/proto-continuation-local-output-relocation-20261012-02
+3,0,4,0,not_measured,store observer checks; integer source address minus known map pointer rejects at 335 processed; no BPF entry,results/proto-continuation-local-output-relocation-20261012-03
+4,0,0,1500,0,observer retains checked selector; diagnostic input base uses saved scalar; native and BPF KVM complete,results/proto-continuation-local-output-relocation-20261012-04
