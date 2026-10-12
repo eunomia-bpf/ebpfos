@@ -1462,6 +1462,7 @@ struct Lower : PassInfoMixin<Lower> {
         ++changed;
       }
     }
+    changed += ebpfos::lowerBufferSuffixSets(M);
     // A short dynamic memcpy can be expanded into guarded byte accesses.
     // The bound comes from the ordinary LLVM range analysis, so this keeps
     // the intrinsic's length and pointer semantics on every defined path.

@@ -1,0 +1,44 @@
+kind,case,expected,observed,scope,detail,raw_member
+host,identity,1,1,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,divide,1,1,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,guarded,1,1,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,decreasing,1,1,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,narrow_guarded,1,1,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,aligned,1,1,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,low_word_guard,1,1,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,zero_extended,1,1,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,underflow,0,0,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,increase,0,0,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,signed_divide,0,0,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,wrapping_loop,0,0,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,growing_loop,0,0,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,narrow_wrapping,0,0,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,unguarded_alignment,0,0,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,wrong_phi,0,0,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,positive_bootstrap,0,0,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,wrong_counter_guard,0,0,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,wrong_ne_guard,0,0,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,swapping_bad_state,0,0,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,sign_extended,0,0,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,unchecked_call,0,0,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,masked_counter_growth,0,0,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,real-rep,1,1,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,real-byte-underflow,0,0,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,real-word-underflow,0,0,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,real-alignment-underflow,0,0,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,real-wrong-word-scale,0,0,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,real-unbound-rep,0,0,numeric source proof,read-only diagnostic,.build/v-unsigned-remaining-20261012/review/controls.csv
+host,use_bound,1,1,callee/argument transport,read-only diagnostic,.build/v-unsigned-result-20261012/result-host-final/controls.csv
+host,wrong_input,0,0,callee/argument transport,read-only diagnostic,.build/v-unsigned-result-20261012/result-host-final/controls.csv
+host,no_bound,0,0,callee/argument transport,read-only diagnostic,.build/v-unsigned-result-20261012/result-host-final/controls.csv
+host,unavailable,0,0,callee/argument transport,read-only diagnostic,.build/v-unsigned-result-20261012/result-host-final/controls.csv
+host,real,1,1,callee/argument transport,read-only diagnostic,.build/v-unsigned-result-20261012/result-host-final/controls.csv
+host,wrong-call-input,0,0,callee/argument transport,read-only diagnostic,.build/v-unsigned-result-20261012/result-host-final/controls.csv
+host,overwritten-normal-count,0,0,callee/argument transport,read-only diagnostic,.build/v-unsigned-result-20261012/result-host-final/controls.csv
+host,overwritten-fault-count,0,0,callee/argument transport,read-only diagnostic,.build/v-unsigned-result-20261012/result-host-final/controls.csv
+host,unbound-protected-target,0,0,callee/argument transport,read-only diagnostic,.build/v-unsigned-result-20261012/result-host-final/controls.csv
+host,dead argument removal,1,1,callee/argument transport,read-only diagnostic,.build/v-unsigned-result-20261012/result-host-final/controls.csv
+differential,copy_clear_suffix,8192 matching,8192 matching,separate native/eBPF KVM,1353 distinct results; zero differences,.build/v-unsigned-result-20261012/differential-current/raw/comparison.json
+KVM,named globals,checked,3 globals / 4 functions / 285 instructions,source control,copy and count helper safe for matching prototypes,.build/v-unsigned-result-20261012/differential-current/raw/stock-verifier.log
+host,source triple before x86 pass,lowered,initial codegen failure,failed setup,early BPF triple left REP unbound; no eBPF execution,.build/v-unsigned-result-20261012/differential/raw/bpf-object.log
+KVM,global-name query,actual emitted BTF name,initial source-name failure,successful load / zero execution,corrected query precedes the final paired run,.build/v-unsigned-result-20261012/differential2/raw/bpf-kvm.log

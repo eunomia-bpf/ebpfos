@@ -2,6 +2,7 @@
 // Generic byte-copy followed by an exact scalar suffix clear.
 typedef unsigned long word;
 typedef unsigned char byte;
+__attribute__((noinline)) word remaining_count(word n) { return n / 3; }
 __attribute__((noinline)) word copy_clear_suffix(void *destination, const void *source, word size)
 {
  if (size > 64) return ~0UL;
@@ -11,7 +12,7 @@ __attribute__((noinline)) word copy_clear_suffix(void *destination, const void *
    ".pushsection __ex_table,\"aM\",@progbits,12\n.balign 4\n"
    ".long 1b - .\n.long 2b - .\n.long 3\n.popsection\n"
    : "+D"(destination), "+S"(source), "+c"(size) : : "memory");
- word left = original / 3;
+ word left = remaining_count(original);
  __builtin_memset((byte *)base + (original - left), 0x59, left);
  return size;
 }

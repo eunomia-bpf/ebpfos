@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "buffer_size_arguments.h"
+#include "unsigned_result_bounds.h"
 #include "../plan/koperation_emitter.h"
 #include "../plan/koperation_result.h"
 #include "llvm/Transforms/Utils/Local.h"
@@ -10,33 +11,51 @@
 #include "llvm/Analysis/TargetLibraryInfo.h"
 
 namespace ebpfos {
-// LLVM 18's predicate query does not prove even n/constant <= n. These
-// unsigned operations cannot increase a defined numeric input, including
-// truncation followed by zero extension. Never follow signed division,
-// arithmetic subtraction, a call, a load, or an unconstrained join here.
+// Resolve a scalar field through the real protected-call result transport.
+// Cycles and overwritten/unknown aggregate fields refuse; each join arm must
+// independently retain the same unsigned bound.
 inline bool unsignedBufferSubextent(llvm::Value *value,llvm::Value *size,
-                                    llvm::SmallPtrSetImpl<llvm::Value *> &seen) {
+    llvm::SmallPtrSetImpl<llvm::Value *> &active,llvm::ArrayRef<unsigned> path={}) {
   using namespace llvm;
-  if (value==size)return true;
-  if (!seen.insert(value).second)return false;
-  if (isa<ZExtInst>(value) || isa<TruncInst>(value))
-    return unsignedBufferSubextent(cast<Instruction>(value)->getOperand(0),size,seen);
-  auto *operation=dyn_cast<BinaryOperator>(value);
-  if (!operation)return false;
-  if (operation->getOpcode()==Instruction::UDiv) {
-    auto *divisor=dyn_cast<ConstantInt>(operation->getOperand(1));
-    return divisor && !divisor->isZero() &&
-        unsignedBufferSubextent(operation->getOperand(0),size,seen);
+  if (path.empty() && value==size)return true;
+  if (!active.insert(value).second)return false;
+  bool bounded=false;
+  if (auto *extract=dyn_cast<ExtractValueInst>(value)) {
+    SmallVector<unsigned,4> indices(extract->idx_begin(),extract->idx_end());
+    indices.append(path.begin(),path.end());
+    bounded=unsignedBufferSubextent(extract->getAggregateOperand(),size,active,indices);
+  } else if (auto *insert=dyn_cast<InsertValueInst>(value);insert && !path.empty()) {
+    ArrayRef<unsigned> indices=insert->getIndices();
+    if (path.take_front(std::min(path.size(),indices.size()))==
+        indices.take_front(std::min(path.size(),indices.size()))) {
+      if (indices.size()<=path.size())
+        bounded=unsignedBufferSubextent(insert->getInsertedValueOperand(),size,active,
+                                       path.drop_front(indices.size()));
+    } else bounded=unsignedBufferSubextent(insert->getAggregateOperand(),size,active,path);
+  } else if (auto *phi=dyn_cast<PHINode>(value)) {
+    bounded=true;
+    for (Value *incoming:phi->incoming_values())
+      if (!unsignedBufferSubextent(incoming,size,active,path)){bounded=false;break;}
+  } else if (auto *select=dyn_cast<SelectInst>(value)) {
+    bounded=unsignedBufferSubextent(select->getTrueValue(),size,active,path) &&
+            unsignedBufferSubextent(select->getFalseValue(),size,active,path);
+  } else if (path.empty()) {
+    if (auto *call=dyn_cast<CallBase>(value))bounded=unsignedResultInput(*call,size);
+    else if (isa<ZExtInst>(value) || isa<TruncInst>(value))
+      bounded=unsignedBufferSubextent(cast<Instruction>(value)->getOperand(0),size,active);
+    else if (auto *operation=dyn_cast<BinaryOperator>(value)) {
+      unsigned opcode=operation->getOpcode();
+      auto *constant=dyn_cast<ConstantInt>(operation->getOperand(1));
+      if ((opcode==Instruction::UDiv && constant && !constant->isZero()) ||
+          (opcode==Instruction::LShr && constant &&
+           constant->getValue().ult(operation->getType()->getIntegerBitWidth())))
+        bounded=unsignedBufferSubextent(operation->getOperand(0),size,active);
+      else if (opcode==Instruction::And)
+        bounded=unsignedBufferSubextent(operation->getOperand(0),size,active) ||
+                unsignedBufferSubextent(operation->getOperand(1),size,active);
+    }
   }
-  if (operation->getOpcode()==Instruction::LShr) {
-    auto *shift=dyn_cast<ConstantInt>(operation->getOperand(1));
-    return shift && shift->getValue().ult(operation->getType()->getIntegerBitWidth()) &&
-        unsignedBufferSubextent(operation->getOperand(0),size,seen);
-  }
-  if (operation->getOpcode()==Instruction::And)
-    return unsignedBufferSubextent(operation->getOperand(0),size,seen) ||
-        unsignedBufferSubextent(operation->getOperand(1),size,seen);
-  return false;
+  active.erase(value);return bounded;
 }
 // The original complete buffer remains the checked operand. Form no interior
 // pointer in BPF. The single-instruction consumer separately checks its scalar

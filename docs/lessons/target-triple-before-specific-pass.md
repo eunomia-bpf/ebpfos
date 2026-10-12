@@ -27,3 +27,5 @@ Record module triple, data layout and pass order at each stage. Confirm the expe
 ## Related lessons
 
 [two pipelines](two-pipelines.md), [measurement identity drift](measurement-identity-drift.md), [constant storage address chains](constant-storage-address-chains.md).
+
+The October 12 [copy-count differential/CSV](../../experiments/v-verifier/UNSIGNED-COPY-COUNT-20261012.md) repeats the opposite-ordering failure: selecting BPF before the x86 source instruction pass leaves REP unbound, and codegen rejects the original `{di}` output constraint. Keep the x86 source triple through instruction lowering, then select BPF for the type/backend stages. Both failed logs and corrected pass results remain compressed; the failed attempt executes no eBPF cases.

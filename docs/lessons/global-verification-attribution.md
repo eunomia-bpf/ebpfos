@@ -222,3 +222,5 @@ root bodies also match byte-for-byte; four named global checks retain one
 admission and three rejections. The failed audit and corrected readback remain
 under `results/wk-20261011T175901Z/regression-checkpoint/`; no second guest or
 new helper admission is inferred from ELF binding or whole-load aggregates.
+
+The October 12 [copy-count differential/CSV](../../experiments/v-verifier/UNSIGNED-COPY-COUNT-20261012.md) admits three globals, including the copy body and scalar-count helper, but its initial source-name query reports `MISSING_GLOBAL_ROOT copy_clear_suffix` and executes zero eBPF cases. The corrected emitted BTF-name query checks the named global success before execution. Preserve the successful load and failed harness record separately from the completed paired comparison.

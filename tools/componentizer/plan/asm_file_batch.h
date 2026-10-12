@@ -5,6 +5,7 @@
 #include "asm_register_results.h"
 #include "asm_caller_registers.h"
 #include "asm_protected_call.h"
+#include "../idioms/unsigned_result_bounds.h"
 #include "llvm/ADT/StringMap.h"
 #include "llvm/Analysis/TargetLibraryInfo.h"
 #include "llvm/IR/InstIterator.h"
@@ -776,6 +777,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
             })) discardUnobservedRegisterResults(*binding.function,binding.calls);
         auto projection=binding.prototype?RegisterResultProjection{}:
             projectRegisterResults(binding.function,binding.abi);
+        ebpfos::describeUnsignedResultBounds(*binding.function);
         // The MC body and every return proved the stack-register identity.
         // Inlining keeps that identity in the caller's register transport,
         // allowing the existing merged-identity proof to close the pair.
