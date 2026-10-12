@@ -1,0 +1,2 @@
+native_cases,valid_value_cases,invalid_value_cases,errors,flags_offset,compiled_comparisons,compiled_source_executions,concurrent_or_failed_cas_checks,scope,raw
+60,36,24,0,1136,0,0,0,original native stable-input checks only; both cuts refuse; uncut BPF load rejects,results/proto-dumpable-flags-20261012-03

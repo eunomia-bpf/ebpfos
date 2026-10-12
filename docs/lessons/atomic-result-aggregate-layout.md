@@ -4,6 +4,17 @@ An atomic lowering must preserve the actual aggregate carrying its flags and old
 
 ## What happened
 
+The [October 12 dumpable-flags prototype/CSVs](../../experiments/proto/dumpable-flags-verified-steps/analysis.md)
+records an unsupported carried result rather than a layout repair. Landed
+atomic lowering leaves the retry PHI as `{i8,i64}`; ordinary `instcombine`
+changes it to `{i64,i1}`. The unchanged scalar/pointer cut refuses both with
+`Unsupported carried value` before emitting a module. The uncut KVM control
+rejects an infinite loop at 49 processed instructions; 60 original-native
+stable flags checks pass, with zero compiled executions or contention checks.
+Raw `results/proto-dumpable-flags-20261012-preflight/` and `-01/` through `-03/`
+retain both compiler boundaries and failed preparations. No carried encoding,
+source result or verifier budget is changed to hide the refusal.
+
 The September 8 [source atomic review](https://github.com/eunomia-bpf/ebpfos/blob/213ca7ee/results/llvm-source-atomic-execution-20260908-v72/review.md) records independent review finding packed/nonstandard-layout result alignment bugs. Repairs and rejection tests preceded the recorded execution. Exact authenticated add64, subzero64, xadd32 and sret cmpxchg64 then used LLVM system-scope seq_cst atomics; compare/exchange retained both zero flag and old value in the source layout. The real four-vCPU fixture checked successful and failed comparisons, old values and final words 9/7, with 197 JIT bytes. Raw results/llvm-source-atomic-execution-20260908-v72/. The review does not provide a separately named failed guest artifact for the earlier layout defects.
 
 The initial committed implementation at [53612f78, September 8 09:18 UTC](https://github.com/eunomia-bpf/ebpfos/commit/53612f7806ebf3a384ed5bd8acf76e45e8765132) is narrower than general packed-result support. Compare/exchange requires a direct alloca result in address space zero, an **unpacked** two-element `{ i8, i64 }` aggregate, second-field offset 8, total ABI size 16 and proved output alignment of at least 8. It stores the success flag with alignment 1 and the old value with alignment 8. The whole host fixture refuses packed results, a changed second-element type and a DataLayout placing i64 at a different offset; those cases retain the two source compare/exchange calls while the other three operations lower. Thus the recorded repair includes conservative refusal, not execution support for every source layout. [Whole C++ implementation](https://github.com/eunomia-bpf/ebpfos/blob/53612f7806ebf3a384ed5bd8acf76e45e8765132/tools/component-gen/atomic_pointer_lowering.inc), [whole host fixture](https://github.com/eunomia-bpf/ebpfos/blob/53612f7806ebf3a384ed5bd8acf76e45e8765132/tests/atomic-source-lowering/test_atomic_source.py).

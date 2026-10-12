@@ -1,0 +1,4 @@
+stage,compiler_rc,source_loops,aggregate_phis,carried_type,emitted_cut,load_rc,processed,limit,compiled_source_executions,diagnostic,raw
+lower,-6,1,1,"{i8,i64}",0,unrun,unmeasured,1000000,0,Unsupported carried value,results/proto-dumpable-flags-20261012-03
+combined,-6,1,1,"{i64,i1}",0,unrun,unmeasured,1000000,0,Unsupported carried value,results/proto-dumpable-flags-20261012-03
+uncut_control,0,1,1,"{i8,i64}",0,-22,49,1000000,0,infinite loop detected at insn 23,results/proto-dumpable-flags-20261012-03

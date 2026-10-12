@@ -1,0 +1,2 @@
+wk_run,function,busybox_paths,trace_denominator,state,cause,owner,whole_image_gain,native_set_matching_ranking
+wk-20261012T163930Z,set_dumpable,846,1012,rejected,loop_bound: infinite loop detected at insn #,U,unmeasured,pending

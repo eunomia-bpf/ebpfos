@@ -1,0 +1,5 @@
+attempt,scope,native,compiled,raw
+preflight,landed assembly and ordinary instcombine retain aggregate PHIs,unrun,unrun,results/proto-dumpable-flags-20261012-preflight
+01,observer also captured wrapper load; Unexpected source load before intended cut,unrun,unrun,results/proto-dumpable-flags-20261012-01
+02,both intended cut refusals; control build fails misleading indentation under Werror,unrun,unrun,results/proto-dumpable-flags-20261012-02
+03,both intended cut refusals; native60 pass; uncut stock admission rejects,0,0,results/proto-dumpable-flags-20261012-03
