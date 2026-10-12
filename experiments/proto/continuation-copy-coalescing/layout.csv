@@ -1,0 +1,17 @@
+strategy,cell,direct_phases,future_phases,color,new_slot
+greedy,6,2,6,0,6
+greedy,7,2,6,1,7
+greedy,8,2,2,3,9
+greedy,9,2,2,2,8
+greedy,10,4,4,3,9
+greedy,11,4,4,4,10
+greedy,12,4,4,2,8
+greedy,13,4,4,5,11
+transfer_preferred,6,2,6,0,6
+transfer_preferred,7,2,6,1,7
+transfer_preferred,8,2,2,2,8
+transfer_preferred,9,2,2,3,9
+transfer_preferred,10,4,4,4,10
+transfer_preferred,11,4,4,5,11
+transfer_preferred,12,4,4,3,9
+transfer_preferred,13,4,4,2,8

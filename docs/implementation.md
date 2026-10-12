@@ -411,8 +411,18 @@ unchanged limits. The 80-byte phase-only negative control also admits, but
 three of four cases return wrong pointers and all four have different read
 traces. It has three conflicting pairs, including a store before an old
 value's last load. Typed source memory and compiled re-entry remain open.
-Next compiler question: assign same-value copies to the same storage where
-interference permits, keeping the six-cell footprint.
+The [continuation copy preferences](../experiments/proto/continuation-copy-coalescing/README.md)
+retain the six-cell / 96-byte record, joining the eligible byte transfer
+while preserving its narrowing/widening conversion. All 7,844 comparisons
+match separate native pointer results, 1,854,280 ordered reads and both inputs,
+zero errors. No further work reduction: both allocations emit 12 record loads
+and 14 stores; one/sixteen-call work stays 241/316 processed instructions,
+162/225 BPF slots and 838/1,123 JIT bytes with unchanged limits.
+The pointer copy already shared storage; byte normalization remains emitted.
+Next compiler question: can source byte-width facts remove the coalesced
+cell's normalization store while retaining results/read order for resumed
+cells with arbitrary high bits? Typed source memory and compiled re-entry
+remain open.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

@@ -1,0 +1,9 @@
+strategy,source,destination,conversion,interferes,baseline_same,selected_same
+greedy,9,12,full_width,0,1,1
+greedy,6,11,full_width,1,0,0
+greedy,8,13,narrow_widen,0,0,0
+greedy,7,10,narrow_widen,1,0,0
+transfer_preferred,9,12,full_width,0,1,1
+transfer_preferred,6,11,full_width,1,0,0
+transfer_preferred,8,13,narrow_widen,0,0,1
+transfer_preferred,7,10,narrow_widen,1,0,0
