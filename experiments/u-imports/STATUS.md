@@ -53,20 +53,27 @@ nine bounded-writer controls, 1,024 native NULL stores and 2,048 separate-native
 compatibility records pass. Core tables are unchanged; zero original admission
 gains, containing WK six-hub delta 0/0/0. Annotations added 0, total 1.
 
-Latest completed WK `235356Z`: **17,650 compiled / 3,015 own-body admitted /
-2,782 closure-complete**; +7/+13/+6 and no new losses versus `210138Z`, across
-changed compiler/image context. [Named readback/CSV](wk-235356-readback-20261012.md)
-confirms `llc_count_cores` newly admits and closes; `gcd`, `int_sqrt` and
-`account_system_time` remain admitted and closed. DMA and both remote CPU
-regressions persist; `lcm` still returns ENOSPC in this pre-retry run.
-Regressions take priority. [Cursor-mask repair/CSV](bitmap-cpu-regressions-20261012.md)
-newly admits ten original CPU-scan bodies in a focused same-image KVM pair;
-full loads improve 2 to 12 of 14, and 2,048 separate-native traces match.
-DMA's real-callee complexity remains open; the later log-capacity check above resolves `lcm`'s unmeasured context.
-The earlier core-count repair is now confirmed by WK as described above.
-The ten later cursor-mask repairs and the log retry await a containing full
-measurement; `235356Z` started before those patches. Annotation
-total 1, added 0. Historical `175901Z` results below retain their original scope.
+Latest completed WK `032234Z`: **17,831 compiled / 3,176 own-body admitted /
+2,866 closure-complete**; +181/+161/+84 across changed compiler/image context.
+[Named U readback/CSV](wk-032234-readback-20261012.md) retains 23 selected
+bodies: 22 compiled, 19 own-body admitted, 16 closed. All fourteen CPU-scan
+roots admit their own bodies; eleven close. DMA complexity, the remote CPU
+producer in the CPPC callee and the hybrid-capacity callee's scalar access
+still block their three closures. `lcm`, `llc_count_cores`, `gcd`, `int_sqrt`
+and `account_system_time` admit and close. Both historical remote-offset
+roots still reject. Four global admission losses are delay callers unchecked
+at unresolved externs, requiring the call-binding repairs; no new own-body
+rejections are recorded for the named U successes. Zone is uncompiled in the
+older frozen full cohort, but later scoped checks confirm compilation and
+nullable formal rejection; ring remains nullable. New GS compare/store rules
+await containing measurements. Annotations added 0, total 1.
+
+The current U failure counts in that cohort are 196 loop bounds, 183 verifier
+complexity and 94 typed CPU/context bindings. Original-source producers,
+field construction/publication and the priority zone/ring states remain open.
+Historical `235356Z` and earlier results retain their original contexts in
+their linked reports; the scoped CPU-mask pair remains a separate same-image
+comparison, not isolated attribution for this full run.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |

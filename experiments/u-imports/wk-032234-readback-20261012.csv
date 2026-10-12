@@ -1,0 +1,24 @@
+function,compiled,own_body_verdict,closure_complete,compiler_stage,failed_subprogram,load_verifier_message
+init_cea_offsets,True,rejected,False,compiled,init_cea_offsets,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+nr_processes,True,rejected,False,compiled,nr_processes,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+llc_count_cores,True,admitted,True,compiled,,
+account_system_time,True,admitted,True,compiled,,
+percpu_is_read_locked,True,admitted,True,compiled,,
+_prb_read_valid,True,rejected,False,compiled,_prb_read_valid,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+srcu_readers_active,True,admitted,True,compiled,,
+dma_get_required_mask,True,admitted,False,compiled,dma_direct_get_required_mask,The sequence of 8193 jumps is too complex.
+ring_buffer_overruns,True,admitted,True,compiled,,
+ring_buffer_entries,True,admitted,True,compiled,,
+get_total_entries,True,admitted,True,compiled,,
+bpf_prog_get_stats,True,admitted,True,compiled,,
+bpf_map_sum_elem_count,True,admitted,True,compiled,,
+bp_constraints_is_locked,True,admitted,True,compiled,,
+zone_reclaimable_pages,True,admitted,True,compiled,,
+__mod_zone_page_state,False,not_compiled,False,assembly-requirements,,
+mnt_get_count,True,admitted,True,compiled,,
+mnt_get_writers,True,admitted,True,compiled,,
+gcd,True,admitted,True,compiled,,
+lcm,True,admitted,True,compiled,,
+int_sqrt,True,admitted,True,compiled,,
+cppc_perf_ctrs_in_pcc,True,admitted,False,compiled,cppc_perf_ctrs_in_pcc_cpu,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+hybrid_set_capacity_of_cpus,True,admitted,False,compiled,hybrid_set_cpu_capacity,R2 invalid mem access 'scalar'
