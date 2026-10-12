@@ -1,0 +1,15 @@
+scope,metric,value
+host controls,scope,host watcher/publication controls; no compiler codegen or KVM
+host controls,tests,31
+host controls,rc,0
+host controls,published_failures_same_frozen_revision,8
+host controls,compiler_codegen_calls,0
+host controls,kvm_calls,0
+observed historical retry,analysis,docs/history/wk-runs/wk-hubs-20261012T150401289592Z.md
+observed historical retry,analysis,docs/history/wk-runs/wk-hubs-20261012T152035101183Z.md
+observed historical retry,analysis,docs/history/wk-runs/wk-hubs-20261012T152322114798Z.md
+observed historical retry,analysis,docs/history/wk-runs/wk-hubs-20261012T152429063760Z.md
+observed historical retry,analysis,docs/history/wk-runs/wk-hubs-20261012T152536123806Z.md
+observed historical retry,analysis,docs/history/wk-runs/wk-hubs-20261012T152716554589Z.md
+observed historical retry,analysis,docs/history/wk-runs/wk-hubs-20261012T152823555537Z.md
+observed historical retry,analysis,docs/history/wk-runs/wk-hubs-20261012T152930627973Z.md

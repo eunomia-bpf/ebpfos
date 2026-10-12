@@ -7,6 +7,45 @@ import json,gzip
 
 
 class HubChecks(unittest.TestCase):
+    def test_completed_new_scope_retires_old_retry_work_without_changing_history(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);(root/'.build').mkdir()
+            state=root/'.build/wk-hub-checks-state.json'
+            state.write_text(json.dumps(dict(cursor='old-cursor',last_completed='previous-good',
+                incomplete=['frozen-missing-header'],guest_context=['image','btf'])))
+            history=root/'failed-analysis.md';history.write_text('prior scope failed; no verdict\n')
+            class EndLoop(Exception):pass
+            with patch.object(hub_checks,'ROOT',root),patch.object(hub_checks,'git',return_value='old-cursor'), \
+                 patch.object(hub_checks,'pushed_events',return_value=['new-rule']), \
+                 patch.object(hub_checks,'rule_change',return_value=['compiler.cpp']), \
+                 patch.object(hub_checks,'latest_prepared_parent',return_value=root/'parent'), \
+                 patch.object(hub_checks,'previous_hub_result',return_value=('new',dict(image='image',btf='btf'))), \
+                 patch.object(hub_checks.subprocess,'run',return_value=type('Completed',(),{'returncode':0})()) as executed, \
+                 patch.object(hub_checks.time,'sleep',side_effect=EndLoop):
+                with self.assertRaises(EndLoop):hub_checks.watch(root/'parent')
+            saved=json.loads(state.read_text())
+            self.assertEqual(saved['last_completed'],'new-rule')
+            self.assertEqual(saved['incomplete'],[])
+            self.assertEqual(executed.call_count,1)
+            self.assertEqual(history.read_text(),'prior scope failed; no verdict\n')
+
+    def test_captured_tool_stderr_survives_scope_failure_publication(self):
+        import subprocess
+        failure=subprocess.CalledProcessError(1,['clang++','-MM'],
+            output=b'actual dependency scan\n',stderr=b"fatal error: 'missing.h' file not found\n")
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);(root/'results').mkdir()
+            with patch.object(hub_checks,'ROOT',root), \
+                 patch.object(hub_checks,'scoped',side_effect=failure), \
+                 patch.object(hub_checks,'publish') as published, \
+                 patch.object(hub_checks,'retain_scope_manifests'),patch.object(hub_checks,'retire_scope'):
+                with self.assertRaisesRegex(RuntimeError,'missing.h'):hub_checks.check('revision',root/'parent')
+            error=published.call_args.args[2]
+            self.assertIn('actual dependency scan',error)
+            self.assertIn("'missing.h' file not found",error)
+            raw=next((root/'results').glob('wk-hubs-*'))
+            self.assertIn(failure.stderr,gzip.decompress((raw/'failure.txt.gz').read_bytes()))
+
     def test_comparison_prefers_matching_guest_and_population_over_candidate(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);raw=root/'results/wk-hubs-20261012T000005Z'

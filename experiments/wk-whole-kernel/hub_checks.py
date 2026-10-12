@@ -491,6 +491,13 @@ def retire_scope(raw):
     policy.retire_published_payload(raw,keep={'result.json.gz','hub-comparison.json.gz'})
 
 
+def exception_output(exception):
+    """Keep captured tool diagnostics as well as the command/exit status."""
+    parts = [getattr(exception, 'output', None), getattr(exception, 'stderr', None)]
+    return b'\n'.join(part if isinstance(part, bytes) else str(part).encode()
+                      for part in parts if part)
+
+
 def check(revision,parent,kernel_build=None):
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ');raw=ROOT/'results'/('wk-hubs-'+stamp);raw.mkdir()
     build=ROOT/'.build/wk-hub-checks'/stamp;build.mkdir(parents=True)
@@ -498,7 +505,11 @@ def check(revision,parent,kernel_build=None):
     publish(raw,revision,pending=True)
     try:scoped(revision,parent,raw,build,kernel_build)
     except BaseException as exception:
-        error=str(exception);packed(raw/'failure.txt.gz',traceback.format_exc().encode());print(traceback.format_exc(),flush=True)
+        detail=exception_output(exception)
+        error=str(exception)
+        if detail:error+=' Output: '+detail.decode(errors='replace')[-4000:].replace('\n',' | ')
+        packed(raw/'failure.txt.gz',traceback.format_exc().encode()+b'\n'+detail)
+        print(error,flush=True)
     publish(raw,revision,error)
     shutil.rmtree(build)
     retain_scope_manifests(raw)
@@ -530,7 +541,9 @@ def watch(parent):
             retries+=1
             print('hub check incomplete; evidence retained; full watcher continues:',revision,flush=True)
         else:
-            if revision in incomplete:incomplete.remove(revision)
+            # A completed current scope supersedes older retry work. Their
+            # published failures remain failures, never inferred verdicts.
+            incomplete.clear()
             completed=revision;retries=0
             _,result=previous_hub_result()
             guest_context=[result['image'],result['btf']]
