@@ -110,3 +110,14 @@ hub diagnostic change,_copy_from_user,previous,btf_prototype: arg## reference ty
 hub diagnostic change,_copy_from_user,current,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first"
 hub diagnostic change,copy_from_kernel_nofault,previous,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
 hub diagnostic change,copy_from_kernel_nofault,current,no_diagnostic
+readback,,selected_hubs,6
+readback,,selected_compiled,4
+readback,,selected_own_body_admitted,0
+readback,,selected_closure_complete,0
+readback,,fresh_KVM_loads,13
+readback,copy_from_kernel_nofault,return_code,-13
+readback,copy_from_kernel_nofault,instruction,36
+readback,copy_from_kernel_nofault,verifier_log_bytes,20094
+readback,copy_from_kernel_nofault,verifier_log_capacity,8388608
+readback,copy_from_kernel_nofault,verifier_log_full,False
+readback,copy_from_kernel_nofault,diagnostic_note,no terminating verifier diagnostic (last instruction: instruction)
