@@ -1,0 +1,5 @@
+strategy,source,destination,observed_bits,stored_bits,eligible,removed
+store_retained,8,8,8,8,1,0
+store_retained,7,10,8,8,0,0
+store_removed,8,8,8,8,1,1
+store_removed,7,10,8,8,0,0

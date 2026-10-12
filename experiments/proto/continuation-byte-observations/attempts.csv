@@ -1,0 +1,3 @@
+attempt,native_rc,compiled_rc,cases,errors,diagnostic,raw
+1,not_run,not_run,0,not_run,host controller build rejects unbraced nested test loops under -Werror; no guest runs,results/proto-continuation-byte-observations-20261012-01
+2,0,0,15688,0,four forms admit and both resume modes match separate original Linux execution,results/proto-continuation-byte-observations-20261012-02

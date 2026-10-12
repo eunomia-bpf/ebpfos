@@ -1,0 +1,9 @@
+variant,variant_id,quantum,high_bits,cases,reads,input_reads,accept_reads,calls,pending,high_entries,injected_cells,retained_cells,errors,raw
+store_retained,401,1,0,1961,463570,43082,420488,464308,458425,0,0,0,0,results/proto-continuation-byte-observations-20261012-02
+store_retained,401,1,1,1961,463570,43082,420488,464308,458425,458425,1375275,876301,0,results/proto-continuation-byte-observations-20261012-02
+store_retained,416,16,0,1961,463570,43082,420488,34219,28336,0,0,0,0,results/proto-continuation-byte-observations-20261012-02
+store_retained,416,16,1,1961,463570,43082,420488,34219,28336,28336,85008,50904,0,results/proto-continuation-byte-observations-20261012-02
+store_removed,501,1,0,1961,463570,43082,420488,464308,458425,0,0,0,0,results/proto-continuation-byte-observations-20261012-02
+store_removed,501,1,1,1961,463570,43082,420488,464308,458425,458425,1375275,899589,0,results/proto-continuation-byte-observations-20261012-02
+store_removed,516,16,0,1961,463570,43082,420488,34219,28336,0,0,0,0,results/proto-continuation-byte-observations-20261012-02
+store_removed,516,16,1,1961,463570,43082,420488,34219,28336,28336,85008,51583,0,results/proto-continuation-byte-observations-20261012-02

@@ -1,0 +1,13 @@
+strategy,physical_slot,observed_bits,loads,stores
+store_retained,6,64,3,1
+store_retained,7,8,2,1
+store_retained,8,8,3,3
+store_retained,9,64,3,3
+store_retained,10,8,1,2
+store_retained,11,64,1,2
+store_removed,6,64,3,1
+store_removed,7,8,2,1
+store_removed,8,8,3,3
+store_removed,9,64,3,3
+store_removed,10,8,1,2
+store_removed,11,64,1,2
