@@ -45,6 +45,11 @@ file-lifter interface, built without `EBPFOS_ASM_BATCH_PLUGIN`, and opt reported
 family proceed. Raw `results/p-user-window-cfg-20261012.tar.gz` preserves the
 first attempt separately; a `.so` suffix does not establish the plugin role.
 
+The [runtime capture repair/CSV](../../experiments/p-asm-files/runtime-capture-20261012.md)
+repeats the missing `EBPFOS_ASM_BATCH_PLUGIN` definition while rebuilding the
+file pass. `all-assembly.log` stops at registration; the correctly named and
+configured plugin completes the catalog. No guest ran from that failed attempt.
+
 Read the actual source interface and first failed command before replacing
 link flags or attributing failure to an instruction family. A generator's
 `main` and the missing plugin entry point describe different roles; a PIC

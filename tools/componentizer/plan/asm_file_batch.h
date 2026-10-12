@@ -6,6 +6,7 @@
 #include "asm_caller_registers.h"
 #include "asm_protected_call.h"
 #include "asm_argument_roles.h"
+#include "../indirect/runtime_constants.h"
 #include "../idioms/unsigned_result_bounds.h"
 #include "llvm/ADT/StringMap.h"
 #include "llvm/Analysis/TargetLibraryInfo.h"
@@ -305,6 +306,7 @@ inline std::string entryTailTarget(const object::ObjectFile &object,
 inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     Module &module,const json::Array &catalog,const MachineFeatures &features,
     const object::ObjectFile *image=nullptr,const std::map<std::string,ObjectSymbol> *nativeSymbols=nullptr) {
+  runtime_constants::lower(module);
   std::vector<const json::Object *> rows;
   std::set<std::string> selection;
   for (auto &value:catalog) {
@@ -469,6 +471,9 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     }
   }
   ObjectDecoder decoder;
+  decoder.bindRuntimeCapture=[&](StringRef group,unsigned bits,uint64_t initial) {
+    return runtime_capture::bind(module,group,bits,initial)!=nullptr;
+  };
   std::map<std::string,std::pair<SectionLocation,uint64_t>> linkedExtents;
   std::map<uint64_t,std::set<std::string>> linkedEntries;
   if (image && nativeSymbols) {
@@ -911,6 +916,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
       if (auto *callee=call->getCalledFunction();callee && !callee->isDeclaration() && callee->hasLocalLinkage() && seen.insert(callee).second) {
         result.auxiliaries.push_back(callee);pending.push_back(callee);
       }
+  runtime_capture::widenReaders(module);
   return result;
 }
 

@@ -1,0 +1,46 @@
+scope,function_or_metric,value,evidence
+assembly catalog,selected,120,all-assembly-final-report.json
+assembly catalog,lifted,46,all-assembly-final-report.json
+assembly catalog,assembly_aliases,47,all-assembly-final-report.json
+assembly catalog,unavailable,27,all-assembly-final-report.json
+assembly catalog,caller_variants,5,all-assembly-final-report.json
+source initializer,arch_cpu_finalize_init,ptr_USER_PTR_MAX,all-assembly-final.log
+source initializer,files_init,ptr___filp_cache,all-assembly-final.log
+source initializer,files_init,ptr___bfilp_cache,all-assembly-final.log
+source initializer,filename_init,ptr___names_cache,all-assembly-final.log
+source initializer,dcache_init_early,shift_d_hash_shift,all-assembly-final.log
+source initializer,dcache_init_early,ptr_dentry_hashtable,all-assembly-final.log
+source initializer,dcache_init,ptr___dentry_cache,all-assembly-final.log
+before,_copy_from_user compiled,False,copy-final-rows.json
+before,_copy_from_user instructions,,copy-final-rows.json
+before,_copy_from_user message,error: unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in _copy_from_user,copy-final-rows.json
+captured,_copy_from_user compiled,True,copy-final-rows.json
+captured,_copy_from_user instructions,36,copy-final-rows.json
+captured,_copy_from_user message,,copy-final-rows.json
+admission,original body gains,WK pending,none measured
+host,capture controls,15,controls-published/rows.json
+host,old runtime-site controls,15,old-runtime-sites.log
+KVM v1,native cases,1024,differential-v1/native-execution.log
+KVM v1,native invariant failures,512,differential-v1/native-execution.log
+KVM v1,bpf cases,1024,differential-v1/bpf-execution.log
+KVM v1,bpf invariant failures,512,differential-v1/bpf-execution.log
+KVM v1,different pairs,0,differential-v1
+KVM v2,native cases,1024,differential-v2/native-execution.log
+KVM v2,native invariant failures,0,differential-v2/native-execution.log
+KVM v2,bpf cases,1024,differential-v2/bpf-execution.log
+KVM v2,bpf invariant failures,0,differential-v2/bpf-execution.log
+KVM v2,different pairs,0,differential-v2
+KVM v3,native cases,1024,differential-v3/native-execution.log
+KVM v3,native invariant failures,0,differential-v3/native-execution.log
+KVM v3,bpf cases,1024,differential-v3/bpf-execution.log
+KVM v3,bpf invariant failures,0,differential-v3/bpf-execution.log
+KVM v3,different pairs,0,differential-v3
+final KVM,processed instructions,245,differential-v3/bpf-verifier.log
+final KVM,JIT bytes,545,differential-v3/bpf-execution.log
+identity,L1 image,551ad07b790edd39b12ba5de8b87ef17b563cf0694a710fe1eadad9046d25f4c,.build/p-idtr-20261012/image/arch/x86/boot/bzImage
+identity,L1 BTF,45cd5494ca8c0240adbac13779bf16a1c4526be79fad02b30fe15edc47805ca9,.build/p-idtr-20261012/image/vmlinux
+identity,native image,02239e9643927c9afe7fbddc84e302e39d58934efae04f534bfbb20b5d945ead,.build/p-file-user-window-native/image/arch/x86/boot/bzImage
+identity,native BTF,933f2d5485772e797d12e6ea55b524158f68d1a15650434e1981236a3a86c34c,.build/p-file-user-window-native/image/vmlinux
+setup,native source recovery,v1/v2 recovered and verified against recorded hashes,source-recovery.json
+setup,standalone artifact,first catalog attempt lacked plugin entry; registration macro corrected,all-assembly.log
+setup,retired unit index,15372 was derived index; original extracted by name,check-copy.log

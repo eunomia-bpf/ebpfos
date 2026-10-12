@@ -7,3 +7,17 @@ Linux patches the immediate using the `runtime_ptr_USER_PTR_MAX` relocation reco
 Decode the instruction and patch record together, and bind the captured value before using the clamp or enabling user-memory execution. A guessed architectural limit or a mutable-global substitution would change source semantics. This binding remains open; neither the directional type repair nor an admission verdict supplies it. [Design Compilation](../design.md) owns the instruction-semantic requirement.
 
 The execution decoder now refuses reachable unbound patch sites from the MC PC-relative record, including linked groups merged into init data and selected alternative bytes. Ordinary immediates, other extents and unreachable/inactive sites remain supported; direction-only analysis supplies no execution binding. Sixteen host controls, including the original user-copy macro, pass. This is a correctness refusal, not an admission gain or a captured-cell implementation. The initial small-immediate test used a shorter `mov` encoding with an eight-byte patch field; forcing `movabsq` gives the intended record. Initial/final controls and complete compiler sources are compressed in `results/v-copy-roles-20261012/runtime-sites.tar.gz`, with the lane CSV.
+
+The [P capture repair/CSV](../../experiments/p-asm-files/runtime-capture-20261012.md)
+replaces validated source boot-patch loops with per-group cell stores at their
+original point. Exact MC immediate fields and pure runtime-const consumers
+read that capture, retaining pointer types and byte truncation. Unconverted
+writers keep the group unbound. Seven original groups bind; `_copy_from_user`
+compiles again, with admission left to WK. The first private recapture test
+matched 1,024 pairs but failed 512 independent expectations in each guest:
+Clang had reused pure asm results across the test's second patch. Linux's
+once-at-boot contract does not promise re-evaluation of those SSA results.
+The corrected family captures fixed values before varying the source and
+inputs, and also covers shared MC consumers and carry: 1,024 pairs match with
+zero invariant failures. Raw `results/p-runtime-capture-20261012/` retains
+both designs; the original boot and user-memory fault paths remain unexecuted.

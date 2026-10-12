@@ -88,6 +88,9 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
   InitializeAllTargetInfos();InitializeAllTargetMCs();InitializeAllAsmParsers();
   auto assembled=assembleTemplate(text);if (!assembled) return fail(toString(assembled.takeError()));
   auto &object=*assembled->getBinary();ObjectDecoder decoder;
+  decoder.bindRuntimeCapture=[&](StringRef group,unsigned bits,uint64_t initial) {
+    return runtime_capture::bind(*call->getModule(),group,bits,initial)!=nullptr;
+  };
   std::optional<object::SymbolRef> symbol;std::optional<uint64_t> exitsBegin;
   for (auto candidate:object.symbols()) {
     auto name=cantFail(candidate.getName());

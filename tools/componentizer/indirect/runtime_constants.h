@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../plan/asm_lifter.h"
+#include "../plan/runtime_capture.h"
 #include "llvm/MC/MCAsmBackend.h"
 #include "llvm/MC/MCCodeEmitter.h"
 #include "llvm/MC/MCObjectWriter.h"
@@ -157,17 +158,24 @@ static bool lower(CallInst *call) {
              !instruction.getOperand(1).isImm() ||
              StringRef(registers->getName(instruction.getOperand(0).getReg())) != "R10") return false;
   GlobalVariable *global = call->getModule()->getGlobalVariable(symbol, true);
-  // Reading the initialized value agrees with a once-patched immediate only
-  // when subsequent updates are forbidden by Linux's read-only-after-init ABI.
-  if (!global || !global->getSection().contains(".ro_after_init") ||
+  // Prefer the boot capture. Without a source initializer binding, the prior
+  // global-read fallback remains limited to Linux's read-only-after-init ABI.
+  if (!global ||
       global->getAddressSpace() ||
       (shift ? !global->getValueType()->isIntegerTy() :
        !(global->getValueType()->isPointerTy() || global->getValueType()->isIntegerTy(64)))) return false;
+  GlobalVariable *captured=runtime_capture::bind(*call->getModule(),
+      (shift?"runtime_shift_":"runtime_ptr_")+symbol,shift?8:64,
+      instruction.getOperand(shift?2:1).getImm());
+  if (!captured && call->getModule()->getNamedValue("__ebpfos_captured_"+
+      (shift?std::string("runtime_shift_"):std::string("runtime_ptr_"))+symbol)) return false;
+  if (!captured && !global->getSection().contains(".ro_after_init")) return false;
   IRBuilder<> builder(call);
   builder.SetCurrentDebugLocation(call->getDebugLoc());
   call->getFunction()->setMemoryEffects(call->getFunction()->getMemoryEffects() |
                                       MemoryEffects::readOnly());
-  Value *value = builder.CreateLoad(global->getValueType(), global, "runtime.constant");
+  Value *value = builder.CreateLoad(captured?captured->getValueType():global->getValueType(),
+      captured?captured:global, "runtime.constant");
   if (shift) {
     value = builder.CreateAnd(builder.CreateZExtOrTrunc(value, builder.getInt32Ty()), builder.getInt32(31));
     Value *inputValue = builder.CreateZExtOrTrunc(call->getArgOperand(0), builder.getInt32Ty());
@@ -185,6 +193,7 @@ static bool lower(CallInst *call) {
 }
 
 static unsigned lower(Module &module) {
+  unsigned captures=runtime_capture::lowerInitializers(module);
   SmallVector<CallInst *> calls;
   for (Function &function : module)
     for (Instruction &inst : instructions(function))
@@ -222,6 +231,6 @@ static unsigned lower(Module &module) {
           }
     } while (changed);
   }
-  return count;
+  return count+captures;
 }
 } // namespace runtime_constants

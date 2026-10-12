@@ -43,6 +43,7 @@
 #include "koperation_emitter.h"
 #include "../idioms/buffer_suffix_sets.h"
 #include "../idioms/buffer_mov_windows.h"
+#include "../indirect/runtime_constants.h"
 #include <cstdlib>
 #include <cstdio>
 #include <map>
@@ -1227,6 +1228,7 @@ struct Lower : PassInfoMixin<Lower> {
     }
     unsigned pushf64BtfId = koperation_data::descriptorId(M, "pushf64");
     unsigned changed = ebpfos::lowerBufferSuffixSets(M), unmapped = 0;
+    if (x86Source) changed += runtime_constants::lower(M);
     if (x86Source)
       for (Function &function : M)
         if (!function.isDeclaration())
@@ -1553,6 +1555,7 @@ struct Lower : PassInfoMixin<Lower> {
                             .setVerifyFixpoint(true)).run(F, FAM);
       }
     }
+    runtime_capture::widenReaders(M);
     errs() << "P_X86_LOWER changed=" << changed << " unmapped=" << unmapped << '\n';
     return PreservedAnalyses::none();
   }

@@ -2,6 +2,7 @@
 #pragma once
 #include "asm_sections.h"
 #include "asm_runtime_sites.h"
+#include "runtime_capture.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/Transforms/Utils/PromoteMemToReg.h"
 #include "llvm/IR/Dominators.h"
@@ -40,6 +41,7 @@ struct FunctionInstruction {
   std::optional<SectionLocation> controlTarget;
   uint32_t exceptionData=0;
   std::string relocationTarget,externalFunction;
+  std::string runtimeCapture;
   bool hasRelocation=false, externalFunctionDefined=false;
   bool rangeEnd=false;
   std::optional<SectionLocation> data;
@@ -462,8 +464,21 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
             site=*original+patch.immediate.offset-alternative.replacement.offset;
       }
       if (!site) continue;
-      for (const auto &item:instructions)
+      for (auto &item:instructions)
         if (live.count(item.offset) && *site>=item.offset && *site-item.offset<item.size) {
+          StringRef opcode=decoder.opcodes->getName(item.inst.getOpcode());
+          bool pointer=StringRef(patch.group).starts_with("runtime_ptr_");
+          unsigned bits=pointer?64:8,width=bits/8,operand=pointer?1:2;
+          if (decoder.bindRuntimeCapture && !item.inst.getFlags() &&
+              opcode==(pointer?"MOV64ri":"SHR32ri") &&
+              item.inst.getNumOperands()==operand+1 &&
+              item.inst.getOperand(operand).isImm() && item.size>=width &&
+              *site==item.offset+item.size-width &&
+              (item.runtimeCapture.empty() || item.runtimeCapture==patch.group) &&
+              decoder.bindRuntimeCapture(patch.group,bits,item.inst.getOperand(operand).getImm())) {
+            item.runtimeCapture=patch.group;
+            continue;
+          }
           if (refusal) *refusal=instructionRefusal(item,nullptr,decoder);
           return createStringError(inconvertibleErrorCode(),
               "runtime-constant patch site requires captured-value binding: %s",
@@ -1822,7 +1837,15 @@ public:
             done=true;break;
           }
           if (opcode=="MOV"+width+"rr" || opcode=="MOV"+width+"ri" || opcode=="MOV"+width+"ri32") {
-            Value *value=operand(inst.getOperand(1),bits);
+            Value *value=nullptr;
+            if (!item.runtimeCapture.empty()) {
+              auto *captured=runtime_capture::cell(*function.getParent(),item.runtimeCapture);
+              if (!captured || (!captured->getValueType()->isIntegerTy(bits) &&
+                  !(bits==64 && captured->getValueType()->isPointerTy())))
+                return fail("runtime pointer capture has no matching typed cell");
+              value=builder.CreateLoad(captured->getValueType(),captured,"runtime.captured");
+              if (value->getType()->isPointerTy()) value=builder.CreatePtrToInt(value,builder.getInt64Ty());
+            } else value=operand(inst.getOperand(1),bits);
             if (!value || !write(inst.getOperand(0).getReg(),value)) return fail(error);
             done=true;break;
           }
@@ -1903,7 +1926,13 @@ public:
               left=loadWord(bits,builder.CreateIntToPtr(address,builder.getPtrTy()));
             } else left=accumulator?read(destination):operand(inst.getOperand(leftIndex),bits);
             Value *right=nullptr;
-            if (memoryRight) {
+            if (!item.runtimeCapture.empty()) {
+              auto *captured=runtime_capture::cell(*function.getParent(),item.runtimeCapture);
+              if (!shift || bits!=32 || !captured || !captured->getValueType()->isIntegerTy(8))
+                return fail("runtime shift capture has no matching typed cell");
+              right=builder.CreateZExt(builder.CreateLoad(captured->getValueType(),captured,
+                  "runtime.captured"),builder.getInt32Ty());
+            } else if (memoryRight) {
               Value *address=memoryAddress(inst,leftIndex+1,bits/8,true);if (!address) return fail(error);
               right=loadWord(bits,builder.CreateIntToPtr(address,builder.getPtrTy()));
             } else right=memoryLeft?operand(inst.getOperand(5),bits):accumulator?operand(inst.getOperand(0),bits):

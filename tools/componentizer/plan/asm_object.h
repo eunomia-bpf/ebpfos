@@ -30,6 +30,7 @@ public:
   // linker map. The batch supplies only source functions in executable
   // sections; relocatable objects continue to use their own ELF symbols.
   std::function<std::string(const object::ObjectFile &,object::SectionRef,uint64_t)> linkedEntry;
+  std::function<bool(StringRef,unsigned,uint64_t)> bindRuntimeCapture;
   ObjectDecoder() {
     InitializeAllTargetInfos(); InitializeAllTargetMCs();
     InitializeAllDisassemblers();
