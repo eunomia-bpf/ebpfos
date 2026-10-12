@@ -5,6 +5,10 @@
 #ifdef RT_VM_EFFECTS
 #include "../../runtime/compiled/effects.h"
 #endif
+#ifdef RT_VM_ARRIVALS
+#include "../../runtime/compiled/arrival.h"
+#define RT_VM_ARRIVAL_SLOTS 3
+#endif
 #define RT_VM_SLOTS 3
 struct rt_vm_request {
  unsigned int operation,slot,hold,pad;
@@ -25,6 +29,9 @@ struct rt_vm_data {
  struct ebpfos_link_contract required;
  struct ebpfos_link_scan selection;
  struct ebpfos_drain_scan scan;
+#ifdef RT_VM_ARRIVALS
+ struct ebpfos_arrival_record arrivals[RT_VM_ARRIVAL_SLOTS];
+#endif
 #ifdef RT_VM_EFFECTS
  struct ebpfos_effect_registry exports;
  struct ebpfos_effect_ledger ledgers[2];

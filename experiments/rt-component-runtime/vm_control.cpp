@@ -23,8 +23,8 @@ int main(int argc,char **argv)
  if(compiled){
   object=bpf_object__open_file("/vm.o",nullptr);if(libbpf_get_error(object))return 4;
   bpf_program *program;unsigned count=0;bpf_object__for_each_program(program,object)++count;
-  std::vector<std::vector<char>> logs(count,std::vector<char>(8<<20));unsigned n=0;
-  bpf_object__for_each_program(program,object){bpf_program__set_log_level(program,2);bpf_program__set_log_buf(program,logs[n++].data(),8<<20);}
+  std::vector<std::vector<char>> logs(count,std::vector<char>(32<<20));unsigned n=0;
+  bpf_object__for_each_program(program,object){bpf_program__set_log_level(program,2);bpf_program__set_log_buf(program,logs[n++].data(),32<<20);}
   int error=bpf_object__load(object);n=0;
   bpf_object__for_each_program(program,object){std::ofstream(std::string(bpf_program__name(program))+".verifier")<<logs[n++].data();bpf_program__set_log_buf(program,nullptr,0);}
   printf("LOAD error=%d roots=%u\n",error,count);if(error)return 5;
@@ -57,6 +57,18 @@ int main(int argc,char **argv)
  auto control=[&](unsigned operation,unsigned slot=0){rt_vm_request request={operation,slot,0,0,0,0};return call(true,request);};
  struct rt_vm_data data={};unsigned failures=0,requests=0,switches=0,denied=0;
  auto read=[&](){if(compiled){std::vector<char> snapshot(bytes.size());if(bpf_map_lookup_elem(map,&key,snapshot.data()))return false;memcpy(&data,snapshot.data()+offset,sizeof(data));}else memcpy(&data,&native_vm_data,sizeof(data));return true;};
+#ifdef RT_VM_ARRIVALS
+ std::ofstream arrivals("arrivals.csv");
+ arrivals<<"request,stage,index,result,operation,acceptance,claimant,state,flags,pages,binding,closed,source_calls\n";
+ unsigned accepted=0,delivered=0,duplicate_refusals=0,stale_completions=0,stale_scans=0,held_arrivals=0;
+ ebpfos_u64 previous_claims[RT_VM_ARRIVAL_SLOTS]={};
+ auto arrival_observe=[&](const char *stage,unsigned index,int result){
+  if(!read())return false;auto &record=data.arrivals[index];
+  arrivals<<requests<<','<<stage<<','<<index<<','<<result<<','<<record.operation<<','<<record.acceptance<<','<<record.claimant<<','<<record.state
+   <<','<<record.arguments.first<<','<<record.arguments.second<<','<<data.binding.code_version<<','<<data.binding.closed<<','<<data.observations[2].calls<<'\n';return true;
+ };
+ auto queued_call=[&](unsigned index,unsigned hold=0){rt_vm_request request={20,2,hold,index,0,0};return call(false,request);};
+#endif
 #ifdef RT_VM_EFFECTS
  std::ofstream effects("effects.csv");
  effects<<"request,stage,result,binding,closed,binding_identity,cell0_owner,cell0_target,cell0_identity,cell1_owner,cell1_target,cell1_identity,ledger0_state,ledger1_state,ledger0_applied,ledger1_applied\n";
@@ -89,7 +101,11 @@ int main(int argc,char **argv)
   if(pages<1 || pages>4096)return 10;
   rt_vm_request request={0,2,0,0,flags,pages};int result=call(false,request);failures+=result!=0;
   if(!observe("ordinary",2,result))return 8;
-  auto &out=data.observations[2];failures+=out.total || out.exec || out.stack || out.data || out.first!=out.second || out.calls!=2*(requests+1);
+  auto &out=data.observations[2];failures+=out.total || out.exec || out.stack || out.data || out.first!=out.second || out.calls!=2*(requests+1
+#ifdef RT_VM_ARRIVALS
+   +delivered
+#endif
+  );
   ++requests;
   if(requests%16)continue;
   failures+=control(8)!=0;unsigned old=data.binding.code_version,target=old==41?1:0;
@@ -115,9 +131,39 @@ int main(int argc,char **argv)
   int busy=control(1);failures+=busy!=-16;observe("held",0,busy);observe("held",1,busy);
   int early=control(7);failures+=early!=-16;observe("early_publication",0,early);
   int late=call(false,request);failures+=late!=-11;denied+=late==-11;observe("closed_entry",2,late);
+#ifdef RT_VM_ARRIVALS
+  for(unsigned index=0;index<RT_VM_ARRIVAL_SLOTS;++index){
+   rt_vm_request arrival={12,0,requests*10+index+1,index,flags^(index==1?4:0),pages+index};
+   int result=call(true,arrival);failures+=result<=0;++accepted;
+   if(!arrival_observe("accepted_closed",index,result))return 8;
+   auto conserved=data.arrivals[index];
+   failures+=conserved.state!=EBPFOS_ARRIVAL_WAITING || conserved.operation!=arrival.hold || conserved.arguments.first!=arrival.flags || conserved.arguments.second!=(ebpfos_u64)arrival.pages;
+   arrival.flags=256;arrival.pages+=17;arrival.hold+=9000;
+   int duplicate=call(true,arrival);failures+=duplicate!=-16;++duplicate_refusals;
+   if(!arrival_observe("occupied_record_refused",index,duplicate))return 8;
+   failures+=memcmp(&conserved,&data.arrivals[index],sizeof(conserved))!=0;
+   if(previous_claims[index]){
+    rt_vm_request delayed={13,0,0,index,0,(long long)previous_claims[index]};int stale=call(true,delayed);failures+=stale!=-116;++stale_completions;
+    if(!arrival_observe("stale_completion_refused",index,stale))return 8;
+    failures+=memcmp(&conserved,&data.arrivals[index],sizeof(conserved))!=0;
+   }
+   int closed=queued_call(index);failures+=closed!=-11;
+   if(!arrival_observe("accepted_entry_parked",index,closed))return 8;
+   failures+=memcmp(&conserved,&data.arrivals[index],sizeof(conserved))!=0;
+  }
+#endif
   auto started=std::chrono::steady_clock::now();control(0,0);control(0,1);a.join();b.join();
   failures+=result0 || result1;failures+=control(7)!=-16; // retained busy scan must refuse after completion
   failures+=control(1)!=0;
+#ifdef RT_VM_ARRIVALS
+  // A refused accept on an occupied record still uses the inventory writer
+  // invalidates the exact snapshot, while preserving its operation.
+  rt_vm_request busy_accept={12,0,requests*10+999,0,flags,pages};
+  failures+=call(true,busy_accept)!=-16;
+  int stale_scan=control(7);failures+=stale_scan!=-116;++stale_scans;
+  if(!arrival_observe("changed_inventory_publication_refused",0,stale_scan))return 8;
+  failures+=control(1)!=0;
+#endif
 #ifdef RT_VM_EFFECTS
   auto predecessor=data.exports;
   failures+=control(9,target)!=0;int aborted=control(7);failures+=aborted!=-116;
@@ -128,6 +174,13 @@ int main(int argc,char **argv)
   ++rollbacks;
   int after_abort=call(false,request);failures+=after_abort!=-11;
   if(!effect_observe("aborted_entry_closed",after_abort))return 8;
+#ifdef RT_VM_ARRIVALS
+  for(unsigned index=0;index<RT_VM_ARRIVAL_SLOTS;++index){
+   auto conserved=data.arrivals[index];int parked=queued_call(index);failures+=parked!=-11;
+   if(!arrival_observe("accepted_operation_survives_abort",index,parked))return 8;
+   failures+=memcmp(&conserved,&data.arrivals[index],sizeof(conserved))!=0 || conserved.state!=EBPFOS_ARRIVAL_WAITING;
+  }
+#endif
   failures+=control(6,target)!=0;failures+=control(1)!=0;
 #endif
   int publication=control(7);failures+=publication!=0;
@@ -136,6 +189,43 @@ int main(int argc,char **argv)
    failures+=out.first!=old-40 || out.second!=old-40 || out.total || out.exec || out.stack || out.data;
    failures+=data.binding.code_version!=41+target || data.binding.closed || data.slots[slot].record.holders;}
   printf("TIMING switch=%u release_to_publication_ns=%lld\n",switches,(long long)elapsed);++switches;
+#ifdef RT_VM_ARRIVALS
+  for(unsigned index=0;index<RT_VM_ARRIVAL_SLOTS;++index){
+   int result;
+   if(index==0){
+    result=-999;std::thread queued([&](){if(!pin(3)){result=-998;return;}result=queued_call(index,1);});
+    auto until=std::chrono::steady_clock::now()+std::chrono::seconds(10);bool parked=false;
+    while(std::chrono::steady_clock::now()<until){
+     unsigned waiting;
+     if(compiled){if(!read())break;waiting=data.waiting;}
+     else waiting=__sync_val_compare_and_swap(&native_vm_data.waiting,0,0);
+     if(waiting==3){parked=true;break;}std::this_thread::yield();
+    }
+    if(!parked){control(0,2);queued.join();return 11;}
+    if(!arrival_observe("accepted_operation_executing",index,0) || !observe("accepted_held",2,0)){control(0,2);queued.join();return 8;}
+    auto conserved=data.arrivals[index];failures+=conserved.state!=EBPFOS_ARRIVAL_CLAIMED;++held_arrivals;
+    rt_vm_request duplicate_claim={14,0,0,index,0,(long long)conserved.acceptance};
+    int busy_claim=call(true,duplicate_claim);failures+=busy_claim!=-16;
+    if(!arrival_observe("active_claim_refused",index,busy_claim)){control(0,2);queued.join();return 8;}
+    failures+=memcmp(&conserved,&data.arrivals[index],sizeof(conserved))!=0;
+    if(previous_claims[index]){
+     rt_vm_request delayed={13,0,0,index,0,(long long)previous_claims[index]};int stale=call(true,delayed);failures+=stale!=-116;++stale_completions;
+     if(!arrival_observe("executing_stale_completion_refused",index,stale)){control(0,2);queued.join();return 8;}
+     failures+=memcmp(&conserved,&data.arrivals[index],sizeof(conserved))!=0;
+    }
+    control(0,2);queued.join();
+   }else result=queued_call(index);
+   failures+=result!=0;++delivered;
+   if(!observe("accepted_delivered",2,result) || !arrival_observe("accepted_operation_completed",index,result))return 8;
+   auto &record=data.arrivals[index];auto &out=data.observations[2];
+   failures+=record.state!=EBPFOS_ARRIVAL_DONE || !record.claimant || out.first!=target+1 || out.second!=target+1;
+   failures+=out.total || out.exec || out.stack || out.data || out.calls!=2*(requests+delivered);
+   previous_claims[index]=record.claimant;auto conserved=record;ebpfos_u64 calls=out.calls;
+   int duplicate=queued_call(index);failures+=duplicate!=-114;++duplicate_refusals;
+   if(!arrival_observe("duplicate_delivery_refused",index,duplicate))return 8;
+   failures+=memcmp(&conserved,&data.arrivals[index],sizeof(conserved))!=0 || data.observations[2].calls!=calls;
+  }
+#endif
 #ifdef RT_VM_EFFECTS
   if(!effect_observe("replacement_published",publication))return 8;
   failures+=!exports_match(41+target) || data.binding.closed;
@@ -164,6 +254,9 @@ int main(int argc,char **argv)
   data.observations[0].calls+data.observations[1].calls+data.observations[2].calls,switches,denied,failures);
 #ifdef RT_VM_EFFECTS
  printf("EFFECTS rollbacks=%u removals=%u reactivations=%u refused_removals=%u failures=%u\n",rollbacks,removals,reactivations,refused_removals,failures);
+#endif
+#ifdef RT_VM_ARRIVALS
+ printf("ARRIVALS accepted=%u delivered=%u duplicates_refused=%u stale_completions=%u stale_scans=%u held=%u failures=%u\n",accepted,delivered,duplicate_refusals,stale_completions,stale_scans,held_arrivals,failures);
 #endif
  if(object)bpf_object__close(object);return failures?13:0;
 }

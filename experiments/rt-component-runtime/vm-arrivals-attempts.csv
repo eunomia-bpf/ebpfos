@@ -1,0 +1,5 @@
+run,side,controller_rc,source_calls,worker_log_bytes,worker_processed_instructions,outcome
+rt-busybox-arrivals-20261012-01,native,0,336,0,,native completes; compiled counterpart does not execute
+rt-busybox-arrivals-20261012-01,compiled,5,0,8388607,30337,ENOSPC at 8 MiB log; no compiled execution
+rt-busybox-arrivals-20261012-02,native,0,336,0,,complete differential passes
+rt-busybox-arrivals-20261012-02,compiled,0,336,25411390,30278,complete differential passes

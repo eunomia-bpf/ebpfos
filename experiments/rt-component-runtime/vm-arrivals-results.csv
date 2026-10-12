@@ -1,0 +1,3 @@
+side,requests,source_calls,accepted,delivered,duplicates_refused,stale_waiting_completions,stale_executing_completions,stale_publications,held_arrivals,source_states,arrival_states,export_states,failures,release_through_abort_retry_to_publication_median_ns,native_workload_function_events,live_kernel_functions_replaced
+native,128,336,24,24,48,21,7,8,8,208,196,65,0,66036.5,6538,0
+compiled,128,336,24,24,48,21,7,8,8,208,196,65,0,84862.0,6538,0

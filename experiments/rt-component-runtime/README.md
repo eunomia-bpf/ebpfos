@@ -424,3 +424,17 @@ private-object and live-routing limits above still apply.
 python3 experiments/rt-component-runtime/run_vm.py --effects --out results/rt-busybox-effects-NEW
 python3 experiments/rt-component-runtime/extract_vm_effects.py --run results/rt-busybox-effects-NEW
 ```
+
+The next accounting step retains accepted scalar requests while entries are
+closed. [Analysis and CSVs](vm-arrivals-analysis.md) record 24 accepted/delivered
+operations, 336 source calls, 208 source states, 196 operation states and 65
+export states matching separate native/eBPF KVM. Occupied records, duplicate
+delivery, changed publication scans and old completion tokens refuse without
+losing their current operation. Eight new-version operations park in flight;
+seven delayed completions from previous uses leave them executing. Live kernel
+routing and general continuation/context integration remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_vm.py --arrivals --out results/rt-busybox-arrivals-NEW
+python3 experiments/rt-component-runtime/extract_vm_arrivals.py --run results/rt-busybox-arrivals-NEW
+```

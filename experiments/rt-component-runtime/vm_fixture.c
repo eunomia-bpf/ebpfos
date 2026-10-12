@@ -22,6 +22,19 @@ static long leave(unsigned int unused,void *opaque)
  ctx->result=ebpfos_execution_change(&rt_vm_data.inventory,&rt_vm_data.slots[ctx->slot],ctx->nonce,EBPFOS_EXECUTING,0);
  return ctx->result!=-11;
 }
+#ifdef RT_VM_ARRIVALS
+struct arrival_command { unsigned int index,complete;ebpfos_u64 token;long long result; };
+static long arrival_transition(unsigned int unused,void *opaque)
+{
+ (void)unused;struct arrival_command *command=opaque;
+ if(command->index>=RT_VM_ARRIVAL_SLOTS){command->result=-22;return 1;}
+ struct ebpfos_arrival_record *record=&rt_vm_data.arrivals[command->index];
+ command->result=command->complete?
+  ebpfos_arrival_complete(&rt_vm_data.inventory,record,command->token):
+  ebpfos_arrival_claim(&rt_vm_data.inventory,record,command->token);
+ return command->result!=-11;
+}
+#endif
 static long released(unsigned int unused,void *opaque)
 { (void)unused;unsigned int slot=*(unsigned int *)opaque;if(slot>=RT_VM_SLOTS)return 1;return __sync_val_compare_and_swap(&rt_vm_data.released[slot],0,0)!=0; }
 #ifdef RT_VM_NATIVE
@@ -43,15 +56,56 @@ int rt_vm_hold(unsigned int slot)
 SEC("syscall") int rt_vm_worker(const struct rt_vm_request *request)
 {
  if(request->slot>=RT_VM_SLOTS)return -22;
+#ifdef RT_VM_ARRIVALS
+ unsigned int queued=request->operation==20,index=request->pad;
+ if(queued && index>=RT_VM_ARRIVAL_SLOTS)return -22;
+#endif
  struct boundary ctx={request->slot,0,-11};fixture_loop(8388608,enter,&ctx,0);
  if(ctx.result)return ctx.result;
  ebpfos_u64 version=rt_vm_data.slots[ctx.slot].record.code_version;
- int result=version==rt_vm_data.providers[0].version?rt_vm_segment_v1(request):
+ int result;
+#ifdef RT_VM_ARRIVALS
+ struct arrival_command command={index,0,0,-11};
+ struct rt_vm_request retained;
+ const struct rt_vm_request *input=request;
+ if(queued){
+  command.token=rt_vm_data.arrivals[index].acceptance;
+  fixture_loop(8388608,arrival_transition,&command,0);
+  if(command.result<0){result=command.result;goto completed;}
+  if(command.index>=RT_VM_ARRIVAL_SLOTS){result=-22;goto completed;}
+  struct ebpfos_arrival_record *record=&rt_vm_data.arrivals[command.index];
+  retained=(struct rt_vm_request){0,ctx.slot,request->hold,0,record->arguments.first,(long long)record->arguments.second};
+  input=&retained;
+ }
+ result=version==rt_vm_data.providers[0].version?rt_vm_segment_v1(input):
+  version==rt_vm_data.providers[1].version?rt_vm_segment_v2(input):-116;
+ if(queued){command.complete=1;command.token=command.result;command.result=-11;
+  fixture_loop(8388608,arrival_transition,&command,0);if(command.result)result=command.result;}
+completed:
+#else
+ result=version==rt_vm_data.providers[0].version?rt_vm_segment_v1(request):
   version==rt_vm_data.providers[1].version?rt_vm_segment_v2(request):-116;
+#endif
  ctx.result=-11;fixture_loop(8388608,leave,&ctx,0);return ctx.result?ctx.result:result;
 }
 SEC("syscall") int rt_vm_manager(const struct rt_vm_request *request)
 {
+#ifdef RT_VM_ARRIVALS
+ if(request->operation==12){
+  unsigned int index=request->pad;
+  if(index>=RT_VM_ARRIVAL_SLOTS || request->pages<1 || request->pages>4096)return -22;
+  struct ebpfos_arrival_arguments arguments={request->flags,(ebpfos_u64)request->pages};
+  return ebpfos_arrival_accept(&rt_vm_data.inventory,&rt_vm_data.arrivals[index],request->hold,&arguments);
+ }
+ if(request->operation==13){
+  unsigned int index=request->pad;if(index>=RT_VM_ARRIVAL_SLOTS)return -22;
+  return ebpfos_arrival_complete(&rt_vm_data.inventory,&rt_vm_data.arrivals[index],request->pages);
+ }
+ if(request->operation==14){
+  unsigned int index=request->pad;if(index>=RT_VM_ARRIVAL_SLOTS)return -22;
+  return ebpfos_arrival_claim(&rt_vm_data.inventory,&rt_vm_data.arrivals[index],request->pages);
+ }
+#endif
  if(request->operation==0){
   if(request->slot>=RT_VM_SLOTS)return -22;
   __sync_lock_test_and_set(&rt_vm_data.released[request->slot],1);return 0;

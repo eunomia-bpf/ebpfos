@@ -178,3 +178,16 @@ an unchanged inventory are checked under the publication writer. Typed entries
 can then publish again with a fresh registration identity while their compatible
 owned data stays intact. Partial entry publication reverses to the absent state.
 This does not discover object/reference holders or migrate an incompatible layout.
+
+`compiled/arrival.c` retains a not-yet-entered operation's two scalar argument
+values in stable owner-supplied storage. Acceptance, claim and completion share
+the publication inventory writer. Occupied records refuse replacement; each
+acceptance and claimant has a distinct writer token, so delayed completion
+cannot consume a recycled operation. Claimed operations retain their owner
+until completion, and completed records can accept a new operation. This adds
+no operation to an ordinary source call. The owner supplies the operation's
+meaning, argument types, storage lifetime, entry permission and execution frame;
+these scalar records grant no pointer authority and are not saved continuations.
+[Accounting arrivals/CSVs](../experiments/rt-component-runtime/vm-arrivals-analysis.md)
+match separate native/eBPF KVM across publication rollback, new-version
+execution and delayed completion while a new source segment is held.
