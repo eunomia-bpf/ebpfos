@@ -649,7 +649,7 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
             rc, text = cached_command('link/driver',
                 [build/'driver', '--input', folder/'source.bc', '--entry', row['function'],
                 '--btf', CANONICAL/'vmlinux.btf', '--out', folder/'driver.bc'], logs/'driver.gz',
-                {'unit':folder/'source.bc'}, {'unit':folder/'driver.bc'})
+                {'unit':folder/'source.bc'}, {'unit':folder/'driver.bc'}, env=environment())
             failure_stage = 'driver'
         if rc:
             row.update(verification='link_failure', verifier_class='component_link', verifier_message=message(text))

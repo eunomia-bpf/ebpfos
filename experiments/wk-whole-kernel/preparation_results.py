@@ -24,6 +24,10 @@ class PreparationResults:
         self.driver = binary(build/'driver')
         self.linker = binary(build/'linker')
         self.btf = binary(runner.CANONICAL/'vmlinux.btf')
+        # The load caller reads this image's contract capability, even on
+        # the standalone unit route that does not rerun lowering.
+        driver_btf = runner.environment().get('EBPFOS_TYPE_BTF')
+        self.driver_btf = binary(driver_btf) if driver_btf else None
         self.codegen = binary(shutil.which('llc-18'))
 
     def unchanged(self):
@@ -61,7 +65,7 @@ class PreparationResults:
 
     def identity(self, input_hash, function, members, standalone):
         return self.recipe_key(dict(kind='load-preparation', input=input_hash, entry=function,
-                        driver=self.driver, source_btf=self.btf,
+                        driver=self.driver, source_btf=self.btf, driver_btf=self.driver_btf,
                         context=self.context(standalone),
                         route='unit' if standalone else 'image',
                         members=None if standalone else sorted(members),
@@ -105,6 +109,7 @@ class PreparationResults:
             reached['linker'] = self.linker
             identities['source'] = self.recipe_key(dict(reached, terminal='source'))
         reached['driver'] = self.driver
+        reached['driver_btf'] = self.driver_btf
         identities['driver'] = self.recipe_key(dict(reached, terminal='driver'))
         if standalone:
             identities['codegen'] = self.recipe_key(dict(reached, terminal='codegen', pipeline=self.codegen))

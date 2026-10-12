@@ -54,3 +54,5 @@ preparation,candidate companion libbpf,result,built,,own source/tools/lib/bpf/li
 WK scoped,_copy_from_user,new_own_body_admissions,0,,root call refuses unbounded count; body not checked; 080429930433Z
 WK scoped,copy_from_kernel_nofault,new_own_body_admissions,0,,root call refuses unbounded count; body not checked; 080429930433Z
 host,sized load entry,positive_callers,2,2,variable count 0..1; 1 excluded; legacy image unchanged; body instructions unchanged
+WK scoped,driver retry,exact_old_verdict_reuses,5,5,083320080745Z; image environment missing; unchanged caller outputs
+host,driver environment and cache,tests_passed,20,20,workflow forwards environment; actual BTF dependency invalidates cached direct caller

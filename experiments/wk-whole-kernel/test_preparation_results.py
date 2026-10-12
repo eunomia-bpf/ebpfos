@@ -91,6 +91,17 @@ class TerminalPreparation(unittest.TestCase):
         changed = self.plan()
         self.assertFalse(changed.restore(self.identity(changed, True), 0, self.root/'miss'))
 
+    def test_direct_driver_capability_uses_actual_btf_input(self):
+        image=self.root/'driver-image.btf';image.write_bytes(b'legacy argument capability')
+        self.runner.environment=lambda: {'EBPFOS_TYPE_BTF':str(image)}
+        before=self.plan();identity=self.identity(before,True)
+        self.assertTrue(before.save(identity,b'legacy caller ELF',self.logs()))
+        image.write_bytes(b'sized argument capability')
+        after=self.plan()
+        self.assertNotEqual(identity,self.identity(after,True))
+        self.assertFalse(after.restore(self.identity(after,True),0,self.root/'miss'))
+        self.assertFalse(before.restore(identity,0,self.root/'mutated'))
+
     def test_direct_unit_reached_inputs_still_invalidate(self):
         plan = self.plan(); identity = self.identity(plan, True)
         self.assertTrue(plan.save(identity, b'actual direct ELF', self.logs()))
@@ -203,7 +214,9 @@ class TerminalPreparation(unittest.TestCase):
             self.cache.path('blobs', content(b'actual load object'), '.gz').write_bytes(b'')
             rows[0]['verification'] = 'pending'
             observed = []
-            def compile_real(_, argv, log, inputs, outputs):
+            def compile_real(_, argv, log, inputs, outputs, env=None):
+                if Path(argv[0]).name == 'driver':
+                    self.assertEqual(env, {})  # actual workflow forwards its environment
                 observed.append(next(iter(inputs.values())).read_bytes())
                 for output in outputs.values(): output.write_bytes(body if 'driver' in str(output) else b'actual load object')
                 log.parent.mkdir(parents=True, exist_ok=True)
@@ -314,7 +327,7 @@ class TerminalPreparation(unittest.TestCase):
             plan=PreparationResults(run,self.root)
             ids=plan.failure_identities(content(body),'root',['root','callee'],True)
             calls=[]
-            def fail_driver(_,argv,log,inputs,outputs):
+            def fail_driver(_,argv,log,inputs,outputs,env=None):
                 calls.append((next(iter(inputs.values())).read_bytes(),Path(argv[0]).name))
                 log.parent.mkdir(parents=True,exist_ok=True)
                 log.write_bytes(gzip.compress(b'{"rc": 1}\nactual driver diagnostic'))
