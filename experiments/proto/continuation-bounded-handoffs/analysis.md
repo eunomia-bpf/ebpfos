@@ -32,6 +32,9 @@ pointer words, three bytes and five padding bytes. Source arrays remain in a
 19,520-byte map; value bytes total 19,680, excluding map overhead. Actual BTF
 reports 144 record-field rows and 40 initial/final function rows. Step and copy
 independently check nullable 80-byte arguments; reader also verifies globally.
+Source-byte observation uses stock `bpf_probe_read_kernel` in the published
+reader: valid fixture-array reads are logged by role, offset and byte. This
+measures compiled loop structure, not typed direct kernel loads or fault behavior.
 The handoff is checked in caller context. Entry uses zero local stack, handoff/
 reader eight bytes, step/copy zero. Encoded source pointers have no new typed
 source authority or lifetime proof.
