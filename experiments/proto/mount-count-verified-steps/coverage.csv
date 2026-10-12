@@ -1,0 +1,5 @@
+exit,cases,visits,parent_backedges,pointer_reads,output_writes,maximum_trace,raw
+current_count_at_limit,35,0,0,0,0,2,results/proto-mount-count-20261012-01
+pending_count_at_limit,85,0,0,0,0,3,results/proto-mount-count-20261012-01
+subtree_exceeds_remaining,55,9370,4682,28000,0,1537,results/proto-mount-count-20261012-01
+accepted_subtree,105,7675,3823,22845,105,1538,results/proto-mount-count-20261012-01

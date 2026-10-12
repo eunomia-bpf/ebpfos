@@ -806,3 +806,20 @@ allocator access, locking and compiled re-entry remain open. Completed WK
 native-set ranking is pending at selection. Next distinct candidate:
 `pcpu_alloc_area`'s allocation/boundary bitmap writes and metadata update order,
 subject to WK re-ranking.
+
+The [mount subtree count prototype/CSVs](../experiments/proto/mount-count-verified-steps/README.md)
+uses completed WK `163930Z`'s BusyBox ranking: `count_mounts` has a jump-limit
+rejection on 846 trace paths. The unchanged cut splits the walk and its nested
+parent climb; step/group independently verify at 367/430 processed instructions,
+limits unchanged. All 560 separate native/eBPF KVM comparisons preserve signed
+results, subtree visit order, full source bytes and 103,510 ordered reads/writes,
+zero errors. Over-limit subtrees still walk completely and make no namespace
+write; successful counts update pending mounts only at the source exit.
+Both cuts and all 26,920 pending prefixes pass, using 208-byte records without
+encoding refinement. The exact shared cut/state/resumption summary is published
+in the parser README and linked by 21 measured Linux prototype READMEs for U;
+this README records both concrete cut positions. No product change, native
+registration or new KOperation. Live mount/namespace permissions, locking and
+compiled re-entry remain open; matching-image native-set ranking is pending.
+Next distinct BusyBox candidate: `name_to_int`'s decimal accumulation and overflow
+exits, subject to WK re-ranking and existing measurements.
