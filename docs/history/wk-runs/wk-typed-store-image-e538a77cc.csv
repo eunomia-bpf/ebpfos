@@ -6,14 +6,17 @@ kernel_build,"""/workspaces/repository/.build/wk-typed-store-e538a77cc/image""",
 jobs,2,state.json.gz
 canonical_configuration,"""/workspaces/canonical/20261006-2d3e88d9f/kernel.config""",state.json.gz
 configuration_delta,{},state.json.gz
-state,"""building""",state.json.gz
-queued,false,state.json.gz
+state,"""built""",state.json.gz
+queued,true,state.json.gz
 canonical_assets_copied,false,state.json.gz
 private_fixture_source,false,state.json.gz
 refresh,true,state.json.gz
 controller_pid,2100482,state.json.gz
 libbpf_archive,"""/workspaces/repository/.build/wk-typed-store-e538a77cc/source/tools/lib/bpf/libbpf.a""",state.json.gz
 libbpf_sha256,"""c5b612b082adcbeafe074a2e7932ef03d5719326af5af9914a024a5c991302fb""",state.json.gz
+image_sha256,"""863175fb2f0b368103381f1ba98e56ec896381e77cf76eb02eee4b05d497e5a8""",state.json.gz
+btf_sha256,"""2d8207f0845b10bf9888cc12694ebdcf4923c5d4e26bacfce9cceea520a17867""",state.json.gz
+elapsed_seconds,638.1983904065564,state.json.gz
 command_0,"[""git"", ""-C"", ""/workspaces/repository/kernel"", ""archive"", ""e538a77cc8a35f90582decefc2301e79445fe9a1""]",commands.json.gz
 command_1,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-e538a77cc/source"", ""O=/workspaces/repository/.build/wk-typed-store-e538a77cc/image"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-j2"", ""olddefconfig""]",commands.json.gz
 command_2,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-e538a77cc/source/tools/lib/bpf"", ""-j2""]",commands.json.gz
