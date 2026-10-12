@@ -9,7 +9,7 @@
 | `__ebpfos_bound_apic_call_write` | no | not compiled | binding unavailable: unassociated_update_sites, unattributed_memory_writes | SC |
 | `__mod_zone_page_state` | yes | rejected | pointer_provenance: # invalid mem access 'mem_or_null' | U |
 | `_prb_read_valid` | yes | rejected | pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first | U |
-Pushed rules `f198d1431068`; verifier image `5685a9928bbe`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T125059007636Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits.
+Pushed rules `348f4d5321ff`; verifier image `5685a9928bbe`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T125152194197Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits.
 <!-- END WK HUB BOARD -->
 
 Last completed run: compiled **17932/20,965**; own-body admitted **3176/20,965**; closure-complete **2866/20,965**. All-eBPF boot/BusyBox untested.
