@@ -15,23 +15,23 @@
         "global_functions": 0,
         "global_root_verified": false,
         "id": 15345,
-        "input_ir_hash": "afd41226a7116c76e1711d50241e2ea4620c7310023b01de3ab02f9e7a819c82",
-        "instructions": 35,
-        "load_instructions": 207,
+        "input_ir_hash": "1c95ff4807d9ccdcf5355d8d304f07914c5e6fdbc9355a23ec4f5266bdf8675e",
+        "instructions": 37,
+        "load_instructions": 208,
         "load_verification": "verifier_failure",
-        "load_verifier_class": "other",
-        "load_verifier_instruction": 24,
-        "load_verifier_message": "R3 type=scalar expected=fp",
+        "load_verifier_class": "pointer_provenance",
+        "load_verifier_instruction": 33,
+        "load_verifier_message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first",
         "loaded_global_bodies_not_admitted": [
           "_copy_from_user",
           "rep_movs_alternative"
         ],
-        "normalized_cause": "other: # type=scalar expected=fp",
+        "normalized_cause": "pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",
         "own_body_evidence": {
           "function": "_copy_from_user",
-          "instruction": 24,
+          "instruction": 33,
           "load_id": 15345,
-          "message": "R3 type=scalar expected=fp",
+          "message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first",
           "raw_function": "__wk_btf_5f636f70795f66726f6d5f75736572",
           "subprogram": 1,
           "verdict": "rejected"
@@ -44,48 +44,106 @@
         "subprogram_verdicts": [
           {
             "function": "_copy_from_user",
-            "instruction": 24,
-            "message": "R3 type=scalar expected=fp",
+            "instruction": 33,
+            "message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first",
             "raw_function": "__wk_btf_5f636f70795f66726f6d5f75736572",
             "subprogram": 1,
             "verdict": "rejected"
           }
         ],
-        "verdict_cache_key": "42b2aa7859cd16772616ac66040aabd3222f53b3c35e453d7be351a3aac50208",
+        "verdict_cache_key": "806b5b472a4bc63f1bb7e2fefeced31be0cae3aa91526c683dc6bdb23fecaf2e",
+        "verdict_cache_origin": {
+          "archive": "0.tar.gz",
+          "load_id": 15345,
+          "run": "/workspaces/repository/results/wk-hubs-20261012T121333212466Z"
+        },
+        "verdict_cached": true,
         "verification": "verifier_failure",
-        "verifier_class": "other",
-        "verifier_instruction": 24,
-        "verifier_log_bytes": 33002,
+        "verifier_class": "pointer_provenance",
+        "verifier_instruction": 33,
+        "verifier_log_bytes": 28692,
         "verifier_log_capacity": 8388608,
         "verifier_log_full": false,
-        "verifier_message": "R3 type=scalar expected=fp"
+        "verifier_message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first"
       },
       "own_body_verdict": "rejected",
       "owner": "P",
-      "reason": "other: # type=scalar expected=fp"
+      "reason": "pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first"
     },
     {
-      "compiled": false,
+      "compiled": true,
       "function": "copy_from_kernel_nofault",
       "measurement": {
         "admitted": false,
-        "compiled": false,
-        "compiler_cause": "assembly: constraints: unsupported operand constraint",
-        "compiler_diagnostic": "constraints: unsupported operand constraint",
-        "compiler_message": "error: unlowered x86 assembly: constraints: unsupported operand constraint in copy_from_kernel_nofault",
-        "compiler_stage": "assembly-requirements",
+        "blocking_callees": [],
+        "compiled": true,
+        "compiler_message": "",
+        "compiler_stage": "compiled",
+        "errno": 13,
+        "failed_subprogram": "copy_from_kernel_nofault",
         "function": "copy_from_kernel_nofault",
+        "global_functions": 0,
+        "global_root_verified": false,
         "id": 11038,
-        "input_ir_hash": "494d9579f76ef6a600be5892a024c9004e8c7c4ab607aa242c4d00c8622888c8",
-        "instructions": null,
-        "normalized_cause": "assembly: constraints: unsupported operand constraint",
-        "own_body_verdict": "not_compiled",
+        "input_ir_hash": "48b0d6268dc4aa0b9992a4f806c8b58048d5ff54fbe1bfcf9194989beef25d39",
+        "instructions": 91,
+        "load_instructions": 126,
+        "load_verification": "verifier_failure",
+        "load_verifier_class": "no_diagnostic",
+        "load_verifier_instruction": 36,
+        "load_verifier_message": "",
+        "load_verifier_note": "no terminating verifier diagnostic (last instruction: instruction)",
+        "loaded_global_bodies_not_admitted": [
+          "copy_from_kernel_nofault",
+          "copy_from_kernel_nofault_allowed",
+          "do_no_restart_syscall"
+        ],
+        "normalized_cause": "no_diagnostic",
+        "own_body_evidence": {
+          "diagnostic_note": "no terminating verifier diagnostic (last instruction: instruction)",
+          "function": "copy_from_kernel_nofault",
+          "instruction": 36,
+          "load_id": 11038,
+          "message": "",
+          "raw_function": "__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c74",
+          "subprogram": 1,
+          "verdict": "rejected"
+        },
+        "own_body_verdict": "rejected",
+        "rc": -13,
         "shared_state_external": true,
-        "verification": "not_compiled"
+        "stage": "load",
+        "stock_verifier_attempted": true,
+        "subprogram_verdicts": [
+          {
+            "diagnostic_note": "no terminating verifier diagnostic (last instruction: instruction)",
+            "function": "copy_from_kernel_nofault",
+            "instruction": 36,
+            "message": "",
+            "raw_function": "__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c74",
+            "subprogram": 1,
+            "verdict": "rejected"
+          }
+        ],
+        "verdict_cache_key": "11c1e8110a84d46856deb2c779f319e9911a1f57c0f29fd6fb20e3be8a004d17",
+        "verdict_cache_origin": {
+          "archive": "0.tar.gz",
+          "load_id": 11038,
+          "run": "/workspaces/repository/results/wk-hubs-20261012T121333212466Z"
+        },
+        "verdict_cached": true,
+        "verification": "verifier_failure",
+        "verifier_class": "no_diagnostic",
+        "verifier_instruction": 36,
+        "verifier_log_bytes": 20094,
+        "verifier_log_capacity": 8388608,
+        "verifier_log_full": false,
+        "verifier_message": "",
+        "verifier_note": "no terminating verifier diagnostic (last instruction: instruction)"
       },
-      "own_body_verdict": "not compiled",
+      "own_body_verdict": "rejected",
       "owner": "V (U storage)",
-      "reason": "assembly: constraints: unsupported operand constraint"
+      "reason": "no_diagnostic"
     },
     {
       "binding": {
@@ -187,6 +245,12 @@
           }
         ],
         "verdict_cache_key": "40ccccca623ee02d5aa75ac94567bd1a3fb9ed10e05b8c1976ac8e302575514d",
+        "verdict_cache_origin": {
+          "archive": "0.tar.gz",
+          "load_id": 11514,
+          "run": "/workspaces/repository/results/wk-hubs-20261012T121333212466Z"
+        },
+        "verdict_cached": true,
         "verification": "verifier_failure",
         "verifier_class": "pointer_provenance",
         "verifier_instruction": 14,
@@ -262,6 +326,12 @@
           }
         ],
         "verdict_cache_key": "cd6ae8ade98eccbda59a89e60745d5c08017dbd3b3bf064d00cbfb02be8ecb9b",
+        "verdict_cache_origin": {
+          "archive": "0.tar.gz",
+          "load_id": 5300,
+          "run": "/workspaces/repository/results/wk-hubs-20261012T121333212466Z"
+        },
+        "verdict_cached": true,
         "verification": "verifier_failure",
         "verifier_class": "pointer_provenance",
         "verifier_instruction": 35,
@@ -275,6 +345,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T121823070440Z",
-  "note": "Pushed rules `713a9ebf083d`; verifier image `b50432c09d3a`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T121823070440Z.md). Fixed selected-hub compiled/own-body/closure delta -1/+0/+0; 2 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T123017258180Z",
+  "note": "Pushed rules `713a9ebf083d`; verifier image `5685a9928bbe`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T123017258180Z.md). Fixed selected-hub compiled/own-body/closure delta +1/+0/+0; 2 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
