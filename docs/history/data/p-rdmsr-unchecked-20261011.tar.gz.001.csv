@@ -1,0 +1,711 @@
+member,line_in_preview,record,key,value
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,.length,5
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[0].label,assembly-build
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[0].shell,clang++-18 -fPIC -shared -O2 .build/p-user-window-20261011/compiler/tools/componentizer/plan/x86_ir_pass.cpp -o .build/p-user-window-20261011/assembly-rdmsr.so $(llvm-config-18 --cxxflags --ldflags --system-libs --libs all) -std=c++17
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[0].rc,0
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[1].label,bindings-build-final
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[1].shell,clang++-18 -fPIC -shared -O2 .build/p-user-window-20261011/compiler/tools/componentizer/idioms/koperation_bindings.cpp -o .build/p-user-window-20261011/bindings-rdmsr-final.so $(llvm-config-18 --cxxflags --ldflags --system-libs --libs all) -std=c++17 -Ikernel/tools/lib -Ikernel/tools/include -l:libbpf.so.1 -lelf -lz -lzstd
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[1].rc,0
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[2].label,kernel-build-final
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[2].argv.length,8
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[2].argv[0],make
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[2].argv[1],-C
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[2].argv[2],.build/p-user-window-20261011/source
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[2].argv[3],O=/workspaces/repository/.build/p-user-window-20261011/image
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[2].argv[4],LLVM=-18
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[2].argv[5],PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[2].argv[6],-j4
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[2].argv[7],bzImage
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[2].rc,0
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[3].label,safe-controls
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[3].argv.length,2
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[3].argv[0],python3
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[3].argv[1],tools/componentizer/plan/test_asm_rdmsr.py
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[3].env.ASM_INLINE_PLUGIN,/workspaces/repository/.build/p-user-window-20261011/assembly-rdmsr.so
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[3].rc,0
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[4].label,default-controls
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[4].argv.length,2
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[4].argv[0],python3
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[4].argv[1],tools/componentizer/plan/test_asm_msr_default.py
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[4].env.ASM_INLINE_PLUGIN,/workspaces/repository/.build/p-user-window-20261011/assembly-rdmsr.so
+p-rdmsr-unchecked-20261011/build-commands.json,0,json,[4].rc,0
+p-rdmsr-unchecked-20261011/default-host-controls.log,3,observation,text,Ran 3 tests in 0.267s
+p-rdmsr-unchecked-20261011/default-host-controls.log,5,observation,text,OK
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,.length,5
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[0].label,driver
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[0].argv.length,10
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[0].argv[0],clang-18
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[0].argv[1],-target
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[0].argv[2],x86_64-linux-gnu
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[0].argv[3],-O2
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[0].argv[4],-g
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[0].argv[5],-emit-llvm
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[0].argv[6],-c
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[0].argv[7],/workspaces/repository/experiments/p-inline-asm/rdmsr_unchecked_driver.c
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[0].argv[8],-o
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[0].argv[9],/workspaces/repository/.build/p-user-window-20261011/family-rdmsr/driver.bc
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[1].label,lift
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[1].argv.length,7
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[1].argv[0],opt-18
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/bindings-rdmsr.so
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[1].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-rdmsr.so
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[1].argv[4],/workspaces/repository/.build/p-user-window-20261011/family-rdmsr/driver.bc
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[1].argv[5],-o
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[1].argv[6],/workspaces/repository/.build/p-user-window-20261011/family-rdmsr/lifted.bc
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[2].label,codegen
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[2].argv.length,7
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[2].argv[0],llc-18
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[2].argv[1],-mtriple=bpf
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[2].argv[2],-mcpu=v3
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[2].argv[3],-filetype=obj
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/p-user-window-20261011/family-rdmsr/lifted.bc
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[2].argv[5],-o
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/p-user-window-20261011/family-rdmsr/closure.o
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[3].label,runner
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[3].argv.length,14
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[3].argv[0],clang-18
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[3].argv[1],-O2
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[3].argv[2],-static
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[3].argv[3],-I
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[3].argv[4],/workspaces/repository/kernel/tools/lib
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[3].argv[5],-I
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[3].argv[6],/workspaces/repository/kernel/tools/include
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[3].argv[7],/workspaces/repository/experiments/u-imports/write_closure_runner.c
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[3].argv[8],.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[3].argv[9],-lelf
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[3].argv[10],-lz
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[3].argv[11],-lzstd
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[3].argv[12],-o
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[3].argv[13],/workspaces/repository/.build/p-user-window-20261011/family-rdmsr/runner
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[4].label,native-kvm
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[4].argv.length,16
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[4].argv[0],qemu-system-x86_64
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[4].argv[1],-enable-kvm
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[4].argv[2],-cpu
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[4].argv[3],host
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[4].argv[4],-smp
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[4].argv[5],4
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[4].argv[6],-m
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[4].argv[7],2048
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[4].argv[8],-kernel
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[4].argv[9],.build/p-user-window-20261011/image/arch/x86/boot/bzImage
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[4].argv[10],-initrd
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[4].argv[11],/workspaces/repository/.build/p-user-window-20261011/family-rdmsr/native-initramfs.gz
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[4].argv[12],-append
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[4].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init p_rdmsr_unchecked_native
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[4].argv[14],-nographic
+p-rdmsr-unchecked-20261011/family/commands.json,0,json,[4].argv[15],-no-reboot
+p-rdmsr-unchecked-20261011/family/native-kernel.log,145,repeated_observation,occurrences,3
+p-rdmsr-unchecked-20261011/family/native-kernel.log,145,repeated_observation,last_source_line,149
+p-rdmsr-unchecked-20261011/family/native-kernel.log,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT Sun Oct 11 23:11:10 UTC 2026"
+p-rdmsr-unchecked-20261011/family/native-kernel.log,79,observation,text,"Unknown kernel command line parameters ""p_rdmsr_unchecked_native"", will be passed to user space."
+p-rdmsr-unchecked-20261011/family/native-kernel.log,145,observation,text,calibrate_delay_direct() failed to get a good estimate for loops_per_jiffy.
+p-rdmsr-unchecked-20261011/family/native-kernel.log,163,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-rdmsr-unchecked-20261011/family/native-kernel.log,165,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-rdmsr-unchecked-20261011/family-final/bpf-kernel.log,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #4 SMP PREEMPT Sun Oct 11 23:22:17 UTC 2026"
+p-rdmsr-unchecked-20261011/family-final/bpf-kernel.log,146,observation,text,calibrate_delay_direct() failed to get a good estimate for loops_per_jiffy.
+p-rdmsr-unchecked-20261011/family-final/bpf-kernel.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-rdmsr-unchecked-20261011/family-final/bpf-kernel.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-rdmsr-unchecked-20261011/family-final/bpf-kernel.log,195,observation,text,unchecked MSR access error: RDMSR from 0xdeadbeef at rIP: 0xffffffffa00000c2 (bpf_prog_61a7d6e61c609075_write_closure_driver+0xb6/0x140)
+p-rdmsr-unchecked-20261011/family-final/bpf-verifier.log,1,observation,text,processed 328 insns (limit 1000000) max_states_per_insn 3 total_states 24 peak_states 24 mark_read 0
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,.length,6
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[0].label,driver
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[0].argv.length,10
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[0].argv[0],clang-18
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[0].argv[1],-target
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[0].argv[2],x86_64-linux-gnu
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[0].argv[3],-O2
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[0].argv[4],-g
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[0].argv[5],-emit-llvm
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[0].argv[6],-c
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[0].argv[7],/workspaces/repository/experiments/p-inline-asm/rdmsr_unchecked_driver.c
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[0].argv[8],-o
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[0].argv[9],/workspaces/repository/.build/p-user-window-20261011/family-rdmsr-final/driver.bc
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[1].label,lift
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[1].argv.length,7
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[1].argv[0],opt-18
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/bindings-rdmsr.so
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[1].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-rdmsr.so
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[1].argv[4],/workspaces/repository/.build/p-user-window-20261011/family-rdmsr-final/driver.bc
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[1].argv[5],-o
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[1].argv[6],/workspaces/repository/.build/p-user-window-20261011/family-rdmsr-final/lifted.bc
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[2].label,codegen
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[2].argv.length,7
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[2].argv[0],llc-18
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[2].argv[1],-mtriple=bpf
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[2].argv[2],-mcpu=v3
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[2].argv[3],-filetype=obj
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/p-user-window-20261011/family-rdmsr-final/lifted.bc
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[2].argv[5],-o
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/p-user-window-20261011/family-rdmsr-final/closure.o
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[3].label,runner
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[3].argv.length,14
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[3].argv[0],clang-18
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[3].argv[1],-O2
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[3].argv[2],-static
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[3].argv[3],-I
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[3].argv[4],/workspaces/repository/kernel/tools/lib
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[3].argv[5],-I
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[3].argv[6],/workspaces/repository/kernel/tools/include
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[3].argv[7],/workspaces/repository/experiments/u-imports/write_closure_runner.c
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[3].argv[8],.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[3].argv[9],-lelf
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[3].argv[10],-lz
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[3].argv[11],-lzstd
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[3].argv[12],-o
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[3].argv[13],/workspaces/repository/.build/p-user-window-20261011/family-rdmsr-final/runner
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[4].label,native-kvm
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[4].argv.length,16
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[4].argv[0],qemu-system-x86_64
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[4].argv[1],-enable-kvm
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[4].argv[2],-cpu
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[4].argv[3],host
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[4].argv[4],-smp
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[4].argv[5],4
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[4].argv[6],-m
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[4].argv[7],2048
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[4].argv[8],-kernel
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[4].argv[9],.build/p-user-window-20261011/image/arch/x86/boot/bzImage
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[4].argv[10],-initrd
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[4].argv[11],/workspaces/repository/.build/p-user-window-20261011/family-rdmsr-final/native-initramfs.gz
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[4].argv[12],-append
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[4].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init p_rdmsr_unchecked_native
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[4].argv[14],-nographic
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[4].argv[15],-no-reboot
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[5].label,bpf-kvm
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[5].argv.length,16
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[5].argv[0],qemu-system-x86_64
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[5].argv[1],-enable-kvm
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[5].argv[2],-cpu
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[5].argv[3],host
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[5].argv[4],-smp
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[5].argv[5],4
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[5].argv[6],-m
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[5].argv[7],2048
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[5].argv[8],-kernel
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[5].argv[9],.build/p-user-window-20261011/image/arch/x86/boot/bzImage
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[5].argv[10],-initrd
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[5].argv[11],/workspaces/repository/.build/p-user-window-20261011/family-rdmsr-final/bpf-initramfs.gz
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[5].argv[12],-append
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[5].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[5].argv[14],-nographic
+p-rdmsr-unchecked-20261011/family-final/commands.json,0,json,[5].argv[15],-no-reboot
+p-rdmsr-unchecked-20261011/family-final/native-kernel.log,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #4 SMP PREEMPT Sun Oct 11 23:22:17 UTC 2026"
+p-rdmsr-unchecked-20261011/family-final/native-kernel.log,144,observation,text,calibrate_delay_direct() failed to get a good estimate for loops_per_jiffy.
+p-rdmsr-unchecked-20261011/family-final/native-kernel.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-rdmsr-unchecked-20261011/family-final/native-kernel.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-rdmsr-unchecked-20261011/family-final/native-kernel.log,184,observation,text,unchecked MSR access error: RDMSR from 0xdeadbeef at rIP: 0xffffffff813ad3f5 (rdmsr_unchecked_write_closure_driver+0x85/0x100)
+p-rdmsr-unchecked-20261011/family-final/summary.json,0,json,paired_cases,1024
+p-rdmsr-unchecked-20261011/family-final/summary.json,0,json,differences,0
+p-rdmsr-unchecked-20261011/family-final/summary.json,0,json,family,rdmsr-unchecked
+p-rdmsr-unchecked-20261011/family-final/summary.json,0,json,comparison,paired output values
+p-rdmsr-unchecked-20261011/family-final/summary.json,0,json,inline_call_alternatives,false
+p-rdmsr-unchecked-20261011/family-final/summary.json,0,json,late_memory,false
+p-rdmsr-unchecked-20261011/family-final/summary.json,0,json,following_alignment,false
+p-rdmsr-unchecked-20261011/family-final/summary.json,0,json,atomic_witness,false
+p-rdmsr-unchecked-20261011/family-final/summary.json,0,json,plain_offsets,false
+p-rdmsr-unchecked-20261011/family-final/summary.json,0,json,instructions.length,3
+p-rdmsr-unchecked-20261011/family-final/summary.json,0,json,instructions[0],RDMSR
+p-rdmsr-unchecked-20261011/family-final/summary.json,0,json,instructions[1],CMP32ri8
+p-rdmsr-unchecked-20261011/family-final/summary.json,0,json,instructions[2],STC
+p-rdmsr-unchecked-20261011/family-final/summary.json,0,json,canonical_stock_load,false
+p-rdmsr-unchecked-20261011/family-final/summary.json,0,json,stock_load,true
+p-rdmsr-unchecked-20261011/family-final/summary.json,0,json,admission_btf,/workspaces/repository/.build/p-user-window-20261011/image/vmlinux
+p-rdmsr-unchecked-20261011/family-final/summary.json,0,json,admission_image,/workspaces/repository/.build/p-user-window-20261011/image/arch/x86/boot/bzImage
+p-rdmsr-unchecked-20261011/family-final/summary.json,0,json,execution_image,/workspaces/repository/.build/p-user-window-20261011/image/arch/x86/boot/bzImage
+p-rdmsr-unchecked-20261011/family-final/summary.json,0,json,verifier,Linux L1
+p-rdmsr-unchecked-20261011/family-final/summary.json,0,json,native_oracle,"source RDMSR type-9 family built into native Linux, enabled only in its separate KVM guest"
+p-rdmsr-unchecked-20261011/family-final/summary.json,0,json,observables,"full AX/DX, unchanged error sentinel, virtual source CF/ZF; 256 faults across two source sites; one shared Linux warning/stack per guest; native/JIT addresses differ"
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,.length,4
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[0].argv.length,5
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[0].argv[0],git
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[0].argv[1],diff
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[0].argv[2],--check
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[0].argv[3],--
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[0].argv[4],docs/implementation.md
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[0].rc,0
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[0].output,
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[1].argv.length,4
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[1].argv[0],git
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[1].argv[1],add
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[1].argv[2],--
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[1].argv[3],docs/implementation.md
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[1].rc,0
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[1].output,
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[2].argv.length,7
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[2].argv[0],git
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[2].argv[1],commit
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[2].argv[2],--only
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[2].argv[3],-m
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[2].argv[4],Record P core window and RDMSR handoff with remaining copy contract
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[2].argv[5],--
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[2].argv[6],docs/implementation.md
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[2].rc,0
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[2].output,"[main cba536150] Record P core window and RDMSR handoff with remaining copy contract
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+"
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[3].argv.length,4
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[3].argv[0],git
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[3].argv[1],push
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[3].argv[2],origin
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[3].argv[3],HEAD:main
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[3].rc,0
+p-rdmsr-unchecked-20261011/handoff-publication.json,0,json,[3].output,"To https://github.com/eunomia-bpf/ebpfos.git
+   749907486..cba536150  HEAD -> main
+"
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,.length,5
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[0].control,type9
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[0].data,9
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[0].descriptor,101
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[0].lowered,true
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[0].argv.length,7
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[0].argv[0],opt-18
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-rdmsr.so
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[0].argv[2],"-passes=p-x86-lower,default<O2>,verify"
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[0].argv[3],-S
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[0].argv[4],results/p-rdmsr-unchecked-20261011/host-controls/type9.ll
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[0].argv[5],-o
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[0].argv[6],results/p-rdmsr-unchecked-20261011/host-controls/type9.out.ll
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[1].control,absent_binding
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[1].data,9
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[1].descriptor,0
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[1].lowered,false
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[1].argv.length,7
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[1].argv[0],opt-18
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-rdmsr.so
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[1].argv[2],"-passes=p-x86-lower,default<O2>,verify"
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[1].argv[3],-S
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[1].argv[4],results/p-rdmsr-unchecked-20261011/host-controls/absent_binding.ll
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[1].argv[5],-o
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[1].argv[6],results/p-rdmsr-unchecked-20261011/host-controls/absent_binding.out.ll
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[2].control,extra_data
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[2].data,265
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[2].descriptor,101
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[2].lowered,false
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[2].argv.length,7
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[2].argv[0],opt-18
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-rdmsr.so
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[2].argv[2],"-passes=p-x86-lower,default<O2>,verify"
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[2].argv[3],-S
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[2].argv[4],results/p-rdmsr-unchecked-20261011/host-controls/extra_data.ll
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[2].argv[5],-o
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[2].argv[6],results/p-rdmsr-unchecked-20261011/host-controls/extra_data.out.ll
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[3].control,wrong_type
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[3].data,12
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[3].descriptor,101
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[3].lowered,false
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[3].argv.length,7
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[3].argv[0],opt-18
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-rdmsr.so
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[3].argv[2],"-passes=p-x86-lower,default<O2>,verify"
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[3].argv[3],-S
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[3].argv[4],results/p-rdmsr-unchecked-20261011/host-controls/wrong_type.ll
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[3].argv[5],-o
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[3].argv[6],results/p-rdmsr-unchecked-20261011/host-controls/wrong_type.out.ll
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[4].control,safe_not_unchecked
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[4].data,11
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[4].descriptor,101
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[4].lowered,false
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[4].argv.length,7
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[4].argv[0],opt-18
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[4].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-rdmsr.so
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[4].argv[2],"-passes=p-x86-lower,default<O2>,verify"
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[4].argv[3],-S
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[4].argv[4],results/p-rdmsr-unchecked-20261011/host-controls/safe_not_unchecked.ll
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[4].argv[5],-o
+p-rdmsr-unchecked-20261011/host-controls/controls.json.gz,0,json,[4].argv[6],results/p-rdmsr-unchecked-20261011/host-controls/safe_not_unchecked.out.ll
+p-rdmsr-unchecked-20261011/kernel-build-final.log,3095,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#4)
+p-rdmsr-unchecked-20261011/kernel-build.log,1664,observation,text,ld.lld-18: error: duplicate symbol: write_closure_driver
+p-rdmsr-unchecked-20261011/kernel-build.log,1668,observation,text,ld.lld-18: error: duplicate symbol: closure_answer
+p-rdmsr-unchecked-20261011/kernel-build.log,1671,observation,text,make[3]: *** [/workspaces/repository/.build/p-user-window-20261011/source/scripts/Makefile.vmlinux_o:76: vmlinux.o] Error 1
+p-rdmsr-unchecked-20261011/kernel-build.log,1672,observation,text,make[2]: *** [/workspaces/repository/.build/p-user-window-20261011/source/Makefile:1340: vmlinux_o] Error 2
+p-rdmsr-unchecked-20261011/kernel-build.log,1673,observation,text,make[1]: *** [/workspaces/repository/.build/p-user-window-20261011/source/Makefile:248: __sub-make] Error 2
+p-rdmsr-unchecked-20261011/kernel-build.log,1675,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,.length,5
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[0].argv.length,5
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[0].argv[0],git
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[0].argv[1],-C
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[0].argv[2],kernel
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[0].argv[3],status
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[0].argv[4],--short
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[0].rc,0
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[0].output," M kernel/ebpfos/rdmsr.c
+?? kernel/ebpfos/koperation_rdmsr_unchecked.generated.h
+"
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[1].argv.length,8
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[1].argv[0],git
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[1].argv[1],-C
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[1].argv[2],kernel
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[1].argv[3],diff
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[1].argv[4],--check
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[1].argv[5],--
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[1].argv[6],kernel/ebpfos/rdmsr.c
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[1].argv[7],kernel/ebpfos/koperation_rdmsr_unchecked.generated.h
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[1].rc,0
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[1].output,
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[2].argv.length,7
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[2].argv[0],git
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[2].argv[1],-C
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[2].argv[2],kernel
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[2].argv[3],add
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[2].argv[4],--
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[2].argv[5],kernel/ebpfos/rdmsr.c
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[2].argv[6],kernel/ebpfos/koperation_rdmsr_unchecked.generated.h
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[2].rc,0
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[2].output,
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[3].argv.length,10
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[3].argv[0],git
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[3].argv[1],-C
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[3].argv[2],kernel
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[3].argv[3],commit
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[3].argv[4],--only
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[3].argv[5],-m
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[3].argv[6],bpf: retain unchecked RDMSR exception recovery as a typed instruction
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[3].argv[7],--
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[3].argv[8],kernel/ebpfos/rdmsr.c
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[3].argv[9],kernel/ebpfos/koperation_rdmsr_unchecked.generated.h
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[3].rc,0
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[3].output,"[ebpfos/v7.1.8 8f5837a48] bpf: retain unchecked RDMSR exception recovery as a typed instruction
+ 2 files changed, 81 insertions(+), 2 deletions(-)
+ create mode 100644 kernel/ebpfos/koperation_rdmsr_unchecked.generated.h
+"
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[4].argv.length,6
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[4].argv[0],git
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[4].argv[1],-C
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[4].argv[2],kernel
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[4].argv[3],push
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[4].argv[4],origin
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[4].argv[5],HEAD:ebpfos/v7.1.8
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[4].rc,0
+p-rdmsr-unchecked-20261011/kernel-publication.json,0,json,[4].output,"To https://github.com/eunomia-bpf/ebpfos-linux.git
+   35c68d729..8f5837a48  HEAD -> ebpfos/v7.1.8
+"
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,.length,5
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[0].argv.length,17
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[0].argv[0],git
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[0].argv[1],diff
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[0].argv[2],--check
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[0].argv[3],--
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[0].argv[4],docs/lessons/exception-table-types.md
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[0].argv[5],docs/lessons/fixture-helper-collided-with-linux-entry.md
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[0].argv[6],docs/lessons/shared-build-output-races.md
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[0].argv[7],experiments/p-asm-files/BATCH.md
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[0].argv[8],experiments/p-asm-files/rdmsr-unchecked-20261011.md
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[0].argv[9],experiments/p-asm-files/rdmsr-unchecked-20261011.csv
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[0].argv[10],experiments/p-inline-asm/run-family.py
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[0].argv[11],experiments/p-inline-asm/rdmsr_unchecked_driver.c
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[0].argv[12],tools/componentizer/plan/rdmsr_data.h
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[0].argv[13],tools/componentizer/plan/asm_function_lifter.h
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[0].argv[14],tools/componentizer/plan/test_asm_rdmsr_unchecked.py
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[0].argv[15],tools/componentizer/idioms/koperation_bindings.cpp
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[0].argv[16],kernel
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[0].rc,0
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[0].output,
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[1].argv.length,16
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[1].argv[0],git
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[1].argv[1],add
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[1].argv[2],--
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[1].argv[3],docs/lessons/exception-table-types.md
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[1].argv[4],docs/lessons/fixture-helper-collided-with-linux-entry.md
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[1].argv[5],docs/lessons/shared-build-output-races.md
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[1].argv[6],experiments/p-asm-files/BATCH.md
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[1].argv[7],experiments/p-asm-files/rdmsr-unchecked-20261011.md
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[1].argv[8],experiments/p-asm-files/rdmsr-unchecked-20261011.csv
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[1].argv[9],experiments/p-inline-asm/run-family.py
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[1].argv[10],experiments/p-inline-asm/rdmsr_unchecked_driver.c
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[1].argv[11],tools/componentizer/plan/rdmsr_data.h
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[1].argv[12],tools/componentizer/plan/asm_function_lifter.h
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[1].argv[13],tools/componentizer/plan/test_asm_rdmsr_unchecked.py
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[1].argv[14],tools/componentizer/idioms/koperation_bindings.cpp
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[1].argv[15],kernel
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[1].rc,0
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[1].output,
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[2].argv.length,18
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[2].argv[0],git
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[2].argv[1],diff
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[2].argv[2],--cached
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[2].argv[3],--check
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[2].argv[4],--
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[2].argv[5],docs/lessons/exception-table-types.md
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[2].argv[6],docs/lessons/fixture-helper-collided-with-linux-entry.md
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[2].argv[7],docs/lessons/shared-build-output-races.md
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[2].argv[8],experiments/p-asm-files/BATCH.md
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[2].argv[9],experiments/p-asm-files/rdmsr-unchecked-20261011.md
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[2].argv[10],experiments/p-asm-files/rdmsr-unchecked-20261011.csv
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[2].argv[11],experiments/p-inline-asm/run-family.py
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[2].argv[12],experiments/p-inline-asm/rdmsr_unchecked_driver.c
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[2].argv[13],tools/componentizer/plan/rdmsr_data.h
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[2].argv[14],tools/componentizer/plan/asm_function_lifter.h
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[2].argv[15],tools/componentizer/plan/test_asm_rdmsr_unchecked.py
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[2].argv[16],tools/componentizer/idioms/koperation_bindings.cpp
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[2].argv[17],kernel
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[2].rc,0
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[2].output,
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[3].argv.length,19
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[3].argv[0],git
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[3].argv[1],commit
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[3].argv[2],--only
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[3].argv[3],-m
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[3].argv[4],Preserve original unchecked RDMSR recovery through the MC lifter
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[3].argv[5],--
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[3].argv[6],docs/lessons/exception-table-types.md
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[3].argv[7],docs/lessons/fixture-helper-collided-with-linux-entry.md
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[3].argv[8],docs/lessons/shared-build-output-races.md
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[3].argv[9],experiments/p-asm-files/BATCH.md
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[3].argv[10],experiments/p-asm-files/rdmsr-unchecked-20261011.md
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[3].argv[11],experiments/p-asm-files/rdmsr-unchecked-20261011.csv
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[3].argv[12],experiments/p-inline-asm/run-family.py
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[3].argv[13],experiments/p-inline-asm/rdmsr_unchecked_driver.c
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[3].argv[14],tools/componentizer/plan/rdmsr_data.h
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[3].argv[15],tools/componentizer/plan/asm_function_lifter.h
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[3].argv[16],tools/componentizer/plan/test_asm_rdmsr_unchecked.py
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[3].argv[17],tools/componentizer/idioms/koperation_bindings.cpp
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[3].argv[18],kernel
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[3].rc,0
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[3].output,"[main 84dc44052] Preserve original unchecked RDMSR recovery through the MC lifter
+ 13 files changed, 216 insertions(+), 21 deletions(-)
+ create mode 100644 experiments/p-asm-files/rdmsr-unchecked-20261011.csv
+ create mode 100644 experiments/p-asm-files/rdmsr-unchecked-20261011.md
+ create mode 100644 experiments/p-inline-asm/rdmsr_unchecked_driver.c
+ create mode 100644 tools/componentizer/plan/test_asm_rdmsr_unchecked.py
+"
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[4].argv.length,4
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[4].argv[0],git
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[4].argv[1],push
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[4].argv[2],origin
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[4].argv[3],HEAD:main
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[4].rc,0
+p-rdmsr-unchecked-20261011/parent-publication.json,0,json,[4].output,"To https://github.com/eunomia-bpf/ebpfos.git
+   b80efbfde..84dc44052  HEAD -> main
+"
+p-rdmsr-unchecked-20261011/preparation-notes.txt,1,observation,text,"The first rebind command started before the shared-plugin build completed and failed to load the absent bindings-rdmsr-final.so. No emission or guest followed from it; the successful post-completion rebind is retained separately and its object equals the loaded family object byte for byte. Initial kernel link names and premature old-image boot are retained, not claimed as final differential."
+p-rdmsr-unchecked-20261011/rebound-equality.json,0,json,commands.length,2
+p-rdmsr-unchecked-20261011/rebound-equality.json,0,json,commands[0].argv.length,7
+p-rdmsr-unchecked-20261011/rebound-equality.json,0,json,commands[0].argv[0],opt-18
+p-rdmsr-unchecked-20261011/rebound-equality.json,0,json,commands[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/bindings-rdmsr-final.so
+p-rdmsr-unchecked-20261011/rebound-equality.json,0,json,commands[0].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-rdmsr.so
+p-rdmsr-unchecked-20261011/rebound-equality.json,0,json,commands[0].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"
+p-rdmsr-unchecked-20261011/rebound-equality.json,0,json,commands[0].argv[4],results/p-rdmsr-unchecked-20261011/family-final/driver.bc
+p-rdmsr-unchecked-20261011/rebound-equality.json,0,json,commands[0].argv[5],-o
+p-rdmsr-unchecked-20261011/rebound-equality.json,0,json,commands[0].argv[6],results/p-rdmsr-unchecked-20261011/rebound.bc
+p-rdmsr-unchecked-20261011/rebound-equality.json,0,json,commands[0].rc,0
+p-rdmsr-unchecked-20261011/rebound-equality.json,0,json,commands[0].output,"KOperation bindings: 166 matching image descriptors
+Per-CPU original symbols: 0 matching storage layouts
+Per-CPU typed selections: 0
+U_GS_LOCAL_ARITHMETIC sites=0
+U_LOCAL_BITS sites=0
+U_FRAME_ADDRESSES sites=0
+P_X86_LOWER changed=2 unmapped=0
+"
+p-rdmsr-unchecked-20261011/rebound-equality.json,0,json,commands[1].argv.length,7
+p-rdmsr-unchecked-20261011/rebound-equality.json,0,json,commands[1].argv[0],llc-18
+p-rdmsr-unchecked-20261011/rebound-equality.json,0,json,commands[1].argv[1],-mtriple=bpf
+p-rdmsr-unchecked-20261011/rebound-equality.json,0,json,commands[1].argv[2],-mcpu=v3
+p-rdmsr-unchecked-20261011/rebound-equality.json,0,json,commands[1].argv[3],-filetype=obj
+p-rdmsr-unchecked-20261011/rebound-equality.json,0,json,commands[1].argv[4],results/p-rdmsr-unchecked-20261011/rebound.bc
+p-rdmsr-unchecked-20261011/rebound-equality.json,0,json,commands[1].argv[5],-o
+p-rdmsr-unchecked-20261011/rebound-equality.json,0,json,commands[1].argv[6],results/p-rdmsr-unchecked-20261011/rebound.o
+p-rdmsr-unchecked-20261011/rebound-equality.json,0,json,commands[1].rc,0
+p-rdmsr-unchecked-20261011/rebound-equality.json,0,json,commands[1].output,
+p-rdmsr-unchecked-20261011/rebound-equality.json,0,json,same_guest_tested_object,true
+p-rdmsr-unchecked-20261011/rebound-equality.json,0,json,sha256,42258b2bfbba08e27c47b0208fc8b971ab6d274bca567da6432eda8a10845fc7
+p-rdmsr-unchecked-20261011/runner-correction-check.json,0,json,ast_parse,pass
+p-rdmsr-unchecked-20261011/runner-correction-check.json,0,json,exact_warning_assertion_on_retained_native_and_bpf_logs,pass
+p-rdmsr-unchecked-20261011/runner-correction-check.json,0,json,guest_execution_changed,false
+p-rdmsr-unchecked-20261011/runner-correction-check.json,0,json,bad_publication,84dc44052
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,.length,4
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[0].argv.length,8
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[0].argv[0],git
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[0].argv[1],diff
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[0].argv[2],--check
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[0].argv[3],--
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[0].argv[4],experiments/p-inline-asm/run-family.py
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[0].argv[5],experiments/p-asm-files/rdmsr-unchecked-20261011.md
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[0].argv[6],experiments/p-asm-files/rdmsr-unchecked-20261011.csv
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[0].argv[7],docs/lessons/shared-checkout-commits.md
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[0].rc,0
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[0].output,
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[1].argv.length,7
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[1].argv[0],git
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[1].argv[1],add
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[1].argv[2],--
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[1].argv[3],experiments/p-inline-asm/run-family.py
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[1].argv[4],experiments/p-asm-files/rdmsr-unchecked-20261011.md
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[1].argv[5],experiments/p-asm-files/rdmsr-unchecked-20261011.csv
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[1].argv[6],docs/lessons/shared-checkout-commits.md
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[1].rc,0
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[1].output,
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[2].argv.length,10
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[2].argv[0],git
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[2].argv[1],commit
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[2].argv[2],--only
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[2].argv[3],-m
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[2].argv[4],Fix RDMSR family warning assertion syntax and retain publication failure
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[2].argv[5],--
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[2].argv[6],experiments/p-inline-asm/run-family.py
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[2].argv[7],experiments/p-asm-files/rdmsr-unchecked-20261011.md
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[2].argv[8],experiments/p-asm-files/rdmsr-unchecked-20261011.csv
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[2].argv[9],docs/lessons/shared-checkout-commits.md
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[2].rc,0
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[2].output,"[main 749907486] Fix RDMSR family warning assertion syntax and retain publication failure
+ 4 files changed, 12 insertions(+), 3 deletions(-)
+"
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[3].argv.length,4
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[3].argv[0],git
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[3].argv[1],push
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[3].argv[2],origin
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[3].argv[3],HEAD:main
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[3].rc,0
+p-rdmsr-unchecked-20261011/runner-correction-publication-retry.json,0,json,[3].output,"To https://github.com/eunomia-bpf/ebpfos.git
+   91c220c2c..749907486  HEAD -> main
+"
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,.length,3
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[0].argv.length,8
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[0].argv[0],git
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[0].argv[1],diff
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[0].argv[2],--check
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[0].argv[3],--
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[0].argv[4],experiments/p-inline-asm/run-family.py
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[0].argv[5],experiments/p-asm-files/rdmsr-unchecked-20261011.md
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[0].argv[6],experiments/p-asm-files/rdmsr-unchecked-20261011.csv
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[0].argv[7],docs/lessons/shared-checkout-commits.md
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[0].rc,0
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[0].output,
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[1].argv.length,7
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[1].argv[0],git
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[1].argv[1],add
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[1].argv[2],--
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[1].argv[3],experiments/p-inline-asm/run-family.py
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[1].argv[4],experiments/p-asm-files/rdmsr-unchecked-20261011.md
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[1].argv[5],experiments/p-asm-files/rdmsr-unchecked-20261011.csv
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[1].argv[6],docs/lessons/shared-checkout-commits.md
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[1].rc,0
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[1].output,
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[2].argv.length,10
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[2].argv[0],git
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[2].argv[1],commit
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[2].argv[2],--only
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[2].argv[3],-m
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[2].argv[4],Fix RDMSR family warning assertion syntax and retain publication failure
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[2].argv[5],--
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[2].argv[6],experiments/p-inline-asm/run-family.py
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[2].argv[7],experiments/p-asm-files/rdmsr-unchecked-20261011.md
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[2].argv[8],experiments/p-asm-files/rdmsr-unchecked-20261011.csv
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[2].argv[9],docs/lessons/shared-checkout-commits.md
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[2].rc,128
+p-rdmsr-unchecked-20261011/runner-correction-publication.json,0,json,[2].output,"fatal: Unable to create '/workspaces/repository/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+"
+p-rdmsr-unchecked-20261011/safe-host-controls.log,3,observation,text,Ran 2 tests in 0.783s
+p-rdmsr-unchecked-20261011/safe-host-controls.log,5,observation,text,OK
+p-rdmsr-unchecked-20261011/source-base.json,0,json,image_sha256,e2c26560980f633693bbb0094d4d6186a5a4b1a4f96293775387a297cecd856e
+p-rdmsr-unchecked-20261011/source-base.json,0,json,image_bytes,2872320
+p-rdmsr-unchecked-20261011/source-base.json,0,json,kernel_source_base,3fde97bea + owned AC-window patch + type9 candidate
+p-rdmsr-unchecked-20261011/source-base.json,0,json,kernel_private_oracles.length,2
+p-rdmsr-unchecked-20261011/source-base.json,0,json,kernel_private_oracles[0],user_window_native_oracle.c
+p-rdmsr-unchecked-20261011/source-base.json,0,json,kernel_private_oracles[1],rdmsr_unchecked_native_oracle.c
+p-rdmsr-unchecked-20261011/source-base.json,0,json,compiler_sources,retained complete frozen tree from window step plus explicit RDMSR headers/binding; not a fresh live HEAD build
+p-rdmsr-unchecked-20261011/source-base.json,0,json,compiler,Ubuntu clang version 18.1.3 (1ubuntu1)
+p-rdmsr-unchecked-20261011/source-base.json,0,json,linker,Ubuntu LLD 18.1.3 (compatible with GNU linkers)
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,.length,4
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[0].argv.length,8
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[0].argv[0],opt-18
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/bindings-rdmsr.so
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[0].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-rdmsr.so
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[0].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[0].argv[4],-S
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[0].argv[5],results/p-rdmsr-unchecked-20261011/source/216.bc
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[0].argv[6],-o
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[0].argv[7],results/p-rdmsr-unchecked-20261011/216-lowered.ll
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[0].rc,0
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[1].argv.length,5
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[1].argv[0],opt-18
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-rdmsr.so
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[1].argv[2],"-passes=p-x86-require-lowered,verify"
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[1].argv[3],-disable-output
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[1].argv[4],results/p-rdmsr-unchecked-20261011/216-lowered.ll
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[1].rc,0
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[2].argv.length,8
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[2].argv[0],opt-18
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/bindings-rdmsr.so
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[2].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-rdmsr.so
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[2].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[2].argv[4],-S
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[2].argv[5],results/p-rdmsr-unchecked-20261011/source/740.bc
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[2].argv[6],-o
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[2].argv[7],results/p-rdmsr-unchecked-20261011/740-lowered.ll
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[2].rc,0
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[3].argv.length,5
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[3].argv[0],opt-18
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-rdmsr.so
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[3].argv[2],"-passes=p-x86-require-lowered,verify"
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[3].argv[3],-disable-output
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[3].argv[4],results/p-rdmsr-unchecked-20261011/740-lowered.ll
+p-rdmsr-unchecked-20261011/source-check-commands.json,0,json,[3].rc,0
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,.length,4
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[0].argv.length,5
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[0].argv[0],opt-18
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[0].argv[1],"-passes=default<O2>,verify"
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[0].argv[2],results/p-rdmsr-unchecked-20261011/216-lowered.ll
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[0].argv[3],-o
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[0].argv[4],results/p-rdmsr-unchecked-20261011/216-optimized.bc
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[0].rc,0
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[1].argv.length,7
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[1].argv[0],llc-18
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[1].argv[1],-mtriple=bpf
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[1].argv[2],-mcpu=v3
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[1].argv[3],-filetype=obj
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[1].argv[4],results/p-rdmsr-unchecked-20261011/216-optimized.bc
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[1].argv[5],-o
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[1].argv[6],results/p-rdmsr-unchecked-20261011/216.o
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[1].rc,0
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[2].argv.length,5
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[2].argv[0],opt-18
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[2].argv[1],"-passes=default<O2>,verify"
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[2].argv[2],results/p-rdmsr-unchecked-20261011/740-lowered.ll
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[2].argv[3],-o
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[2].argv[4],results/p-rdmsr-unchecked-20261011/740-optimized.bc
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[2].rc,0
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[3].argv.length,7
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[3].argv[0],llc-18
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[3].argv[1],-mtriple=bpf
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[3].argv[2],-mcpu=v3
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[3].argv[3],-filetype=obj
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[3].argv[4],results/p-rdmsr-unchecked-20261011/740-optimized.bc
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[3].argv[5],-o
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[3].argv[6],results/p-rdmsr-unchecked-20261011/740.o
+p-rdmsr-unchecked-20261011/source-codegen-commands.json,0,json,[3].rc,0
+p-rdmsr-unchecked-20261011/source-extract-command.json,0,json,argv.length,9
+p-rdmsr-unchecked-20261011/source-extract-command.json,0,json,argv[0],.build/wk-whole-kernel/20261011T210138Z/units
+p-rdmsr-unchecked-20261011/source-extract-command.json,0,json,argv[1],--input
+p-rdmsr-unchecked-20261011/source-extract-command.json,0,json,argv[2],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+p-rdmsr-unchecked-20261011/source-extract-command.json,0,json,argv[3],--lazy-input
+p-rdmsr-unchecked-20261011/source-extract-command.json,0,json,argv[4],--out
+p-rdmsr-unchecked-20261011/source-extract-command.json,0,json,argv[5],results/p-rdmsr-unchecked-20261011/source
+p-rdmsr-unchecked-20261011/source-extract-command.json,0,json,argv[6],--select-function=native_read_msr
+p-rdmsr-unchecked-20261011/source-extract-command.json,0,json,argv[7],--select-function=x86_fsbase_read_task
+p-rdmsr-unchecked-20261011/source-extract-command.json,0,json,argv[8],--unit-context=false
+p-rdmsr-unchecked-20261011/source-extract-command.json,0,json,rc,0
+p-rdmsr-unchecked-20261011.tar.gz:artifact-counts,0,json,regular_files,99
+p-rdmsr-unchecked-20261011.tar.gz:artifact-counts,0,json,member_bytes,14211982
+p-rdmsr-unchecked-20261011.tar.gz:artifact-counts,0,json,extensions..log,37
+p-rdmsr-unchecked-20261011.tar.gz:artifact-counts,0,json,extensions..ll,12
+p-rdmsr-unchecked-20261011.tar.gz:artifact-counts,0,json,extensions..bc,9
+p-rdmsr-unchecked-20261011.tar.gz:artifact-counts,0,json,extensions..o,5
+p-rdmsr-unchecked-20261011.tar.gz:artifact-counts,0,json,extensions..json,15
+p-rdmsr-unchecked-20261011.tar.gz:artifact-counts,0,json,extensions..gz,9
+p-rdmsr-unchecked-20261011.tar.gz:artifact-counts,0,json,extensions..c,3
+p-rdmsr-unchecked-20261011.tar.gz:artifact-counts,0,json,extensions..py,2
+p-rdmsr-unchecked-20261011.tar.gz:artifact-counts,0,json,extensions..h,3
+p-rdmsr-unchecked-20261011.tar.gz:artifact-counts,0,json,extensions..cpp,1
+p-rdmsr-unchecked-20261011.tar.gz:artifact-counts,0,json,extensions..config,1
+p-rdmsr-unchecked-20261011.tar.gz:artifact-counts,0,json,extensions..txt,1
+p-rdmsr-unchecked-20261011.tar.gz:artifact-counts,0,json,extensions..tsv,1
+p-rdmsr-unchecked-20261011.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,5

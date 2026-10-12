@@ -1,0 +1,5 @@
+member,line_in_preview,record,key,value
+proto-radix-lookup-verified-steps-20261011-02:artifact-counts,0,json,regular_files,2
+proto-radix-lookup-verified-steps-20261011-02:artifact-counts,0,json,member_bytes,20967
+proto-radix-lookup-verified-steps-20261011-02:artifact-counts,0,json,extensions..gz,1
+proto-radix-lookup-verified-steps-20261011-02:artifact-counts,0,json,extensions..bc,1

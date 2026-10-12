@@ -1,0 +1,341 @@
+member,line_in_preview,record,key,value
+proto-ftrace-lookup-verified-steps-20261011-01/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/1.o""], ""rc"": 0}"
+proto-ftrace-lookup-verified-steps-20261011-01/codegen-1.log.gz,1,json_log_field,rc,0
+proto-ftrace-lookup-verified-steps-20261011-01/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-ftrace-lookup-verified-steps-20261011-01/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-ftrace-lookup-verified-steps-20261011-01/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-ftrace-lookup-verified-steps-20261011-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-ftrace-lookup-verified-steps-20261011-01/qemu.log.gz,1,json_log_field,rc,0
+proto-ftrace-lookup-verified-steps-20261011-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/shape"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/0.bc""], ""rc"": 0}"
+proto-ftrace-lookup-verified-steps-20261011-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-ftrace-lookup-verified-steps-20261011-01/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/0.o""], ""rc"": 0}"
+proto-ftrace-lookup-verified-steps-20261011-01/stack-0.log.gz,1,json_log_field,rc,0
+proto-ftrace-lookup-verified-steps-20261011-01/stack-0.log.gz,3,observation,text,File: /workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/0.o
+proto-ftrace-lookup-verified-steps-20261011-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/sources/ftrace-lookup-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/control""], ""rc"": 0}"
+proto-ftrace-lookup-verified-steps-20261011-01/control-build.log.gz,1,json_log_field,rc,0
+proto-ftrace-lookup-verified-steps-20261011-01/control-build.log.gz,1,field,std,"c++17"","
+proto-ftrace-lookup-verified-steps-20261011-01/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-16.log.gz,1,json_log_field,rc,0
+proto-ftrace-lookup-verified-steps-20261011-01/ir-16.log.gz,103,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-ftrace-lookup-verified-steps-20261011-01/ir-16.log.gz,221,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-ftrace-lookup-verified-steps-20261011-01/ir-16.log.gz,392,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !6, splitDebugInlining: false, nameTableKind: None)"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-16.log.gz,393,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/sources/ftrace-lookup-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""cecb86eb883e267e55cdd326bc12a29f"")"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-16.log.gz,399,observation,text,"!9 = !DIFile(filename: ""results/proto-ftrace-lookup-verified-steps-20261011-01/work/sources/ftrace-lookup-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""cecb86eb883e267e55cdd326bc12a29f"")"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-16.log.gz,414,observation,text,"!24 = !DIFile(filename: ""results/proto-ftrace-lookup-verified-steps-20261011-01/work/sources/ftrace-lookup-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""58fbb97f8b101a7ef87a6ca8371a03a4"")"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-16.log.gz,435,observation,text,"!45 = distinct !DICompileUnit(language: DW_LANG_C11, file: !46, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-16.log.gz,438,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-16.log.gz,442,observation,text,"!52 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-16.log.gz,746,observation,text,"!356 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !357}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-16.log.gz,1546,observation,text,"!1156 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1157}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-16.log.gz,1642,observation,text,"!1252 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1253}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-16.log.gz,1660,observation,text,"!1270 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1271}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-16.log.gz,1774,observation,text,"!1384 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-16.log.gz,2041,observation,text,"!1651 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-16.log.gz,2073,observation,text,"!1683 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-16.log.gz,2079,observation,text,"!1689 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-16.log.gz,5957,observation,text,"!5567 = !{i32 0, i32 4133, !""struct rc.error"", !1714}"
+proto-ftrace-lookup-verified-steps-20261011-01/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/shape"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/1.bc""], ""rc"": 0}"
+proto-ftrace-lookup-verified-steps-20261011-01/shape-1.log.gz,1,json_log_field,rc,0
+proto-ftrace-lookup-verified-steps-20261011-01/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-1.log.gz,1,json_log_field,rc,0
+proto-ftrace-lookup-verified-steps-20261011-01/ir-1.log.gz,103,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-ftrace-lookup-verified-steps-20261011-01/ir-1.log.gz,221,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-ftrace-lookup-verified-steps-20261011-01/ir-1.log.gz,265,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !6, splitDebugInlining: false, nameTableKind: None)"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-1.log.gz,266,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/sources/ftrace-lookup-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""cecb86eb883e267e55cdd326bc12a29f"")"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-1.log.gz,272,observation,text,"!9 = !DIFile(filename: ""results/proto-ftrace-lookup-verified-steps-20261011-01/work/sources/ftrace-lookup-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""cecb86eb883e267e55cdd326bc12a29f"")"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-1.log.gz,287,observation,text,"!24 = !DIFile(filename: ""results/proto-ftrace-lookup-verified-steps-20261011-01/work/sources/ftrace-lookup-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""58fbb97f8b101a7ef87a6ca8371a03a4"")"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-1.log.gz,308,observation,text,"!45 = distinct !DICompileUnit(language: DW_LANG_C11, file: !46, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-1.log.gz,311,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-1.log.gz,314,observation,text,"!51 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-1.log.gz,618,observation,text,"!355 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !356}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-1.log.gz,1418,observation,text,"!1155 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1156}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-1.log.gz,1514,observation,text,"!1251 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1252}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-1.log.gz,1532,observation,text,"!1269 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1270}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-1.log.gz,1646,observation,text,"!1383 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-1.log.gz,1913,observation,text,"!1650 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-1.log.gz,1945,observation,text,"!1682 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-1.log.gz,1951,observation,text,"!1688 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-1.log.gz,5829,observation,text,"!5566 = !{i32 0, i32 4133, !""struct rc.error"", !1713}"
+proto-ftrace-lookup-verified-steps-20261011-01/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/16.o""], ""rc"": 0}"
+proto-ftrace-lookup-verified-steps-20261011-01/stack-16.log.gz,1,json_log_field,rc,0
+proto-ftrace-lookup-verified-steps-20261011-01/stack-16.log.gz,3,observation,text,File: /workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/16.o
+proto-ftrace-lookup-verified-steps-20261011-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-ftrace-lookup-verified-steps-20261011-01/compiler.log.gz,1,json_log_field,rc,0
+proto-ftrace-lookup-verified-steps-20261011-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-ftrace-lookup-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv.length,16
+proto-ftrace-lookup-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-ftrace-lookup-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-ftrace-lookup-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-ftrace-lookup-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[3],host
+proto-ftrace-lookup-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[4],-smp
+proto-ftrace-lookup-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[5],4
+proto-ftrace-lookup-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[6],-m
+proto-ftrace-lookup-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[7],1024
+proto-ftrace-lookup-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-ftrace-lookup-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-ftrace-lookup-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-ftrace-lookup-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/compiled-guest/initramfs.gz
+proto-ftrace-lookup-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[12],-append
+proto-ftrace-lookup-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-ftrace-lookup-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-ftrace-lookup-verified-steps-20261011-01/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-ftrace-lookup-verified-steps-20261011-01/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-ftrace-lookup-verified-steps-20261011-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/sources/ftrace-lookup-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/reader.bc""], ""rc"": 0}"
+proto-ftrace-lookup-verified-steps-20261011-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-ftrace-lookup-verified-steps-20261011-01/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-0.log.gz,1,json_log_field,rc,0
+proto-ftrace-lookup-verified-steps-20261011-01/ir-0.log.gz,193,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !6, splitDebugInlining: false, nameTableKind: None)"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-0.log.gz,194,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/sources/ftrace-lookup-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""cecb86eb883e267e55cdd326bc12a29f"")"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-0.log.gz,200,observation,text,"!9 = !DIFile(filename: ""results/proto-ftrace-lookup-verified-steps-20261011-01/work/sources/ftrace-lookup-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""cecb86eb883e267e55cdd326bc12a29f"")"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-0.log.gz,215,observation,text,"!24 = !DIFile(filename: ""results/proto-ftrace-lookup-verified-steps-20261011-01/work/sources/ftrace-lookup-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""58fbb97f8b101a7ef87a6ca8371a03a4"")"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-0.log.gz,236,observation,text,"!45 = distinct !DICompileUnit(language: DW_LANG_C11, file: !46, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-0.log.gz,239,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-0.log.gz,242,observation,text,"!51 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-0.log.gz,546,observation,text,"!355 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !356}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-0.log.gz,1346,observation,text,"!1155 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1156}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-0.log.gz,1442,observation,text,"!1251 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1252}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-0.log.gz,1460,observation,text,"!1269 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1270}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-0.log.gz,1574,observation,text,"!1383 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-0.log.gz,1841,observation,text,"!1650 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-0.log.gz,1873,observation,text,"!1682 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-0.log.gz,1879,observation,text,"!1688 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-ftrace-lookup-verified-steps-20261011-01/ir-0.log.gz,5757,observation,text,"!5566 = !{i32 0, i32 4133, !""struct rc.error"", !1713}"
+proto-ftrace-lookup-verified-steps-20261011-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/0.o""], ""rc"": 0}"
+proto-ftrace-lookup-verified-steps-20261011-01/codegen-0.log.gz,1,json_log_field,rc,0
+proto-ftrace-lookup-verified-steps-20261011-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-ftrace-lookup-verified-steps-20261011-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-ftrace-lookup-verified-steps-20261011-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-ftrace-lookup-verified-steps-20261011-01/work-compression.json.gz,0,json,archive,results/proto-ftrace-lookup-verified-steps-20261011-01/work.tar.gz
+proto-ftrace-lookup-verified-steps-20261011-01/work-compression.json.gz,0,json,verified_files,35
+proto-ftrace-lookup-verified-steps-20261011-01/work-compression.json.gz,0,json,archive_bytes,16197616
+proto-ftrace-lookup-verified-steps-20261011-01/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/native.o""], ""rc"": 0}"
+proto-ftrace-lookup-verified-steps-20261011-01/native-codegen.log.gz,1,json_log_field,rc,0
+proto-ftrace-lookup-verified-steps-20261011-01/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-ftrace-lookup-verified-steps-20261011-01/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-ftrace-lookup-verified-steps-20261011-01/native-command.json.gz,0,json,argv.length,16
+proto-ftrace-lookup-verified-steps-20261011-01/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-ftrace-lookup-verified-steps-20261011-01/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-ftrace-lookup-verified-steps-20261011-01/native-command.json.gz,0,json,argv[2],-cpu
+proto-ftrace-lookup-verified-steps-20261011-01/native-command.json.gz,0,json,argv[3],host
+proto-ftrace-lookup-verified-steps-20261011-01/native-command.json.gz,0,json,argv[4],-smp
+proto-ftrace-lookup-verified-steps-20261011-01/native-command.json.gz,0,json,argv[5],4
+proto-ftrace-lookup-verified-steps-20261011-01/native-command.json.gz,0,json,argv[6],-m
+proto-ftrace-lookup-verified-steps-20261011-01/native-command.json.gz,0,json,argv[7],1024
+proto-ftrace-lookup-verified-steps-20261011-01/native-command.json.gz,0,json,argv[8],-kernel
+proto-ftrace-lookup-verified-steps-20261011-01/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-ftrace-lookup-verified-steps-20261011-01/native-command.json.gz,0,json,argv[10],-initrd
+proto-ftrace-lookup-verified-steps-20261011-01/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/native-guest/initramfs.gz
+proto-ftrace-lookup-verified-steps-20261011-01/native-command.json.gz,0,json,argv[12],-append
+proto-ftrace-lookup-verified-steps-20261011-01/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-ftrace-lookup-verified-steps-20261011-01/native-command.json.gz,0,json,argv[14],-nographic
+proto-ftrace-lookup-verified-steps-20261011-01/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-ftrace-lookup-verified-steps-20261011-01/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-ftrace-lookup-verified-steps-20261011-01/source-extraction.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=ftrace_lookup_ip"", ""/workspaces/repository/.build/wk-whole-kernel/20261011T210138Z/prepared/linked.bc"", ""-o"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/source.bc""], ""rc"": 0}"
+proto-ftrace-lookup-verified-steps-20261011-01/source-extraction.log.gz,1,json_log_field,rc,0
+proto-ftrace-lookup-verified-steps-20261011-01/source-extraction.log.gz,1,field,func,"ftrace_lookup_ip"","
+proto-ftrace-lookup-verified-steps-20261011-01/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/source.bc"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/combined.bc""], ""rc"": 0}"
+proto-ftrace-lookup-verified-steps-20261011-01/reader-link.log.gz,1,json_log_field,rc,0
+proto-ftrace-lookup-verified-steps-20261011-01/reader-link.log.gz,2,observation,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/reader.bc' is 'e-m:e-p:64:64-i64:64-i128:128-n32:64-S128' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+proto-ftrace-lookup-verified-steps-20261011-01/reader-link.log.gz,4,observation,text,warning: Linking two modules of different target triples: '/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/reader.bc' is 'bpf' whereas 'llvm-link' is 'x86_64-unknown-linux-gnu'
+proto-ftrace-lookup-verified-steps-20261011-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-ftrace-lookup-verified-steps-20261011-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-ftrace-lookup-verified-steps-20261011-01/source-ir.log.gz,93,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-ftrace-lookup-verified-steps-20261011-01/source-ir.log.gz,96,observation,text,"!3 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-ftrace-lookup-verified-steps-20261011-01/source-ir.log.gz,410,observation,text,"!317 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !318}"
+proto-ftrace-lookup-verified-steps-20261011-01/source-ir.log.gz,1210,observation,text,"!1117 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1118}"
+proto-ftrace-lookup-verified-steps-20261011-01/source-ir.log.gz,1306,observation,text,"!1213 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1214}"
+proto-ftrace-lookup-verified-steps-20261011-01/source-ir.log.gz,1324,observation,text,"!1231 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1232}"
+proto-ftrace-lookup-verified-steps-20261011-01/source-ir.log.gz,1438,observation,text,"!1345 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-ftrace-lookup-verified-steps-20261011-01/source-ir.log.gz,1705,observation,text,"!1612 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-ftrace-lookup-verified-steps-20261011-01/source-ir.log.gz,1737,observation,text,"!1644 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-ftrace-lookup-verified-steps-20261011-01/source-ir.log.gz,1743,observation,text,"!1650 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-ftrace-lookup-verified-steps-20261011-01/source-ir.log.gz,5621,observation,text,"!5528 = !{i32 0, i32 4133, !""struct rc.error"", !1675}"
+proto-ftrace-lookup-verified-steps-20261011-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/sources/ftrace-lookup-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/shape""], ""rc"": 0}"
+proto-ftrace-lookup-verified-steps-20261011-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-ftrace-lookup-verified-steps-20261011-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-ftrace-lookup-verified-steps-20261011-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-ftrace-lookup-verified-steps-20261011-01/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/sources/ftrace-lookup-verified-steps/shape.cpp:3:
+proto-ftrace-lookup-verified-steps-20261011-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/sources/ftrace-lookup-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-ftrace-lookup-verified-steps-20261011-01/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/16.o""], ""rc"": 0}"
+proto-ftrace-lookup-verified-steps-20261011-01/codegen-16.log.gz,1,json_log_field,rc,0
+proto-ftrace-lookup-verified-steps-20261011-01/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-ftrace-lookup-verified-steps-20261011-01/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-ftrace-lookup-verified-steps-20261011-01/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-ftrace-lookup-verified-steps-20261011-01/native-serial.log.gz,9,observation,text,PROTO_RESULTS_BEGIN
+proto-ftrace-lookup-verified-steps-20261011-01/native-serial.log.gz,1925,observation,text,PROTO_RESULTS_END
+proto-ftrace-lookup-verified-steps-20261011-01/compiled-serial.log.gz,9,observation,text,PROTO_RESULTS_BEGIN
+proto-ftrace-lookup-verified-steps-20261011-01/compiled-serial.log.gz,509,observation,text,PROTO_RESULTS_END
+proto-ftrace-lookup-verified-steps-20261011-01/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/shape"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/16.bc""], ""rc"": 0}"
+proto-ftrace-lookup-verified-steps-20261011-01/shape-16.log.gz,1,json_log_field,rc,0
+proto-ftrace-lookup-verified-steps-20261011-01/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/shape"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/native.bc""], ""rc"": 0}"
+proto-ftrace-lookup-verified-steps-20261011-01/native-shape.log.gz,1,json_log_field,rc,0
+proto-ftrace-lookup-verified-steps-20261011-01/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/1.o""], ""rc"": 0}"
+proto-ftrace-lookup-verified-steps-20261011-01/stack-1.log.gz,1,json_log_field,rc,0
+proto-ftrace-lookup-verified-steps-20261011-01/stack-1.log.gz,3,observation,text,File: /workspaces/repository/results/proto-ftrace-lookup-verified-steps-20261011-01/work/1.o
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/1-verifier.log.gz,792,observation,text,processed 235 insns (limit 1000000) max_states_per_insn 0 total_states 16 peak_states 16 mark_read 0
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/0-verifier.log.gz,477,observation,text,infinite loop detected at insn 61
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/0-verifier.log.gz,480,observation,text,processed 76 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,rows,737
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns.length,21
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[18],column_19
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[19],column_20
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,columns[20],column_21
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,preface.length,0
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,schema_known,false
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/cases.csv.gz,0,json,small_rows.length,737
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/kernel.log.gz,351,observation,text,"[    0.478257] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/kernel.log.gz,358,observation,text,[    0.480849] busybox (71) used greatest stack depth: 13848 bytes left
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/kernel.log.gz,363,observation,text,[    2.406321] control (76) used greatest stack depth: 13032 bytes left
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,rows,4
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,columns.length,6
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,preface.length,0
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,schema_known,false
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[2][3],143
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[2][4],722
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[2][5],265328
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[3][3],206
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[3][4],1007
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/admission.csv.gz,0,json,small_rows[3][5],265328
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,rows,2
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,columns.length,2
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,small_rows[0].length,2
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,small_rows[0][1],errors
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,small_rows[1].length,2
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,small_rows[1][0],736
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/verdict.csv.gz,0,json,small_rows[1][1],0
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/control.log.gz,52,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/control.log.gz,63,observation,text,libbpf: prog 'lookup_entry': BPF program load failed: -EINVAL
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/control.log.gz,64,observation,text,libbpf: prog 'lookup_entry': failed to load: -EINVAL
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/control.log.gz,65,observation,text,libbpf: failed to load object '/0.o'
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/control.log.gz,117,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/control.log.gz,196,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-ftrace-lookup-verified-steps-20261011-01/compiled/16-verifier.log.gz,1139,observation,text,processed 304 insns (limit 1000000) max_states_per_insn 0 total_states 23 peak_states 23 mark_read 0
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,rows,368
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,columns.length,14
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,columns[0],id
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,columns[1],bits
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,columns[2],nodes
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,columns[3],mode
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,columns[4],query
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,columns[5],count
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,columns[6],flags
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,columns[7],null_hash
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,columns[8],result
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,columns[9],traced_result
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,columns[10],expected
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,columns[11],reads
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,columns[12],input_errors
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,columns[13],errors
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,malformed_rows,0
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,header_recognized,true
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,preface.length,0
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,schema_known,true
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,schema_source,named header
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.result.0,97
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.result.2096,131
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.result.4432,32
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.result.20784,16
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.result.39472,21
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.result.13776,16
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.result.11312,16
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.result.18192,16
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.result.51152,16
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.result.10288,1
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.result.4048,1
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.result.32528,1
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.result.12240,1
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.result.65296,2
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.result.22384,1
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.traced_result.0,97
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.traced_result.2096,131
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.traced_result.4432,32
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.traced_result.20784,16
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.traced_result.39472,21
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.traced_result.13776,16
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.traced_result.11312,16
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.traced_result.18192,16
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.traced_result.51152,16
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.traced_result.10288,1
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.traced_result.4048,1
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.traced_result.32528,1
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.traced_result.12240,1
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.traced_result.65296,2
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,counts.traced_result.22384,1
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,outcomes.length,368
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,numeric.count.count,368
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,numeric.count.min,0.0
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,numeric.count.max,2048.0
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,numeric.count.sum,20360.0
+proto-ftrace-lookup-verified-steps-20261011-01/native/cases.csv.gz,0,json,small_rows.length,368
+proto-ftrace-lookup-verified-steps-20261011-01/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-ftrace-lookup-verified-steps-20261011-01/native/kernel.log.gz,351,observation,text,"[    0.473570] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-ftrace-lookup-verified-steps-20261011-01/native/kernel.log.gz,358,observation,text,[    0.476096] busybox (71) used greatest stack depth: 13848 bytes left
+proto-ftrace-lookup-verified-steps-20261011-01:artifact-counts,0,json,regular_files,71
+proto-ftrace-lookup-verified-steps-20261011-01:artifact-counts,0,json,member_bytes,19802912
+proto-ftrace-lookup-verified-steps-20261011-01:artifact-counts,0,json,extensions..gz,71
