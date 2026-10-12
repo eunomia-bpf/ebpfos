@@ -2,6 +2,10 @@
 """One read-only writer census and one native KVM guest; no BPF batch."""
 import argparse,gzip,json,shlex,shutil,subprocess,time
 from pathlib import Path
+
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+from kvm_guest import GuestProcess
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
 CANONICAL=Path('/workspaces/canonical/20261006-2d3e88d9f')
@@ -47,7 +51,9 @@ def main():
 /probe
 echo PROBE_RC=$?
 echo WRITER_DONE
-while :; do /bin/busybox sleep 1; done
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
 ''');(fs/'init').chmod(0o755)
     listing=subprocess.check_output(['find','.','-print0'],cwd=fs)
     cpio=command(['cpio','--null','-o','-H','newc','--quiet'],'initramfs',cwd=fs,input=listing)
@@ -55,15 +61,14 @@ while :; do /bin/busybox sleep 1; done
     argv=['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp','1','-m','4096','-kernel',str(CANONICAL/'image.bzImage'),'-initrd',str(work/'initramfs.gz'),'-append','console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init','-nographic','-no-reboot']
     serial=work/'serial.log'
     with serial.open('wb') as f:
-        child=subprocess.Popen(argv,stdout=f,stderr=subprocess.STDOUT);start=time.monotonic()
-        while child.poll() is None and time.monotonic()-start<180:
-            with serial.open('rb') as s:s.seek(max(0,serial.stat().st_size-8192));tail=s.read()
-            if b'WRITER_DONE' in tail:break
-            time.sleep(.5)
-        if child.poll() is None:
-            child.terminate()
-            try:child.wait(timeout=10)
-            except subprocess.TimeoutExpired:child.kill();child.wait()
+        child=GuestProcess(argv,stdout=f,stderr=subprocess.STDOUT, timeout=180);start=time.monotonic()
+        try:
+            while child.poll() is None and time.monotonic()-start<180:
+                with serial.open('rb') as s:s.seek(max(0,serial.stat().st_size-8192));tail=s.read()
+                if b'WRITER_DONE' in tail:break
+                time.sleep(.5)
+        finally:
+            child.shutdown()
     raw=serial.read_bytes();packed(out/'kvm.serial.gz',(json.dumps(dict(argv=argv,rc=child.returncode))+'\n').encode()+raw)
     if b'PROBE_RC=0' not in raw or b'CHECK failures=0 cases=36' not in raw:raise RuntimeError('native KVM control did not complete; retain serial')
     print('Native KVM control completed; extract.py produces the key CSVs.')

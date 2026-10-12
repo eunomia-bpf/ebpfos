@@ -14,6 +14,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'experiments/wk-whole-kernel'))
 import run as wk
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+from kvm_guest import GuestProcess
+
 
 def main():
     parser = argparse.ArgumentParser()
@@ -65,7 +68,9 @@ echo PROTO_OUTPUT_BEGIN
 echo PROTO_RC=$?
 echo PROTO_OUTPUT_END
 echo PROTO_COMPLETE
-while true; do sleep 1; done
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
 ''')
     (fs / 'init').chmod(0o755)
     # Pack only the tiny generated guest root; the canonical image stays in place.
@@ -80,7 +85,7 @@ while true; do sleep 1; done
             '-nographic', '-no-reboot']
     serial = work / 'serial.txt'
     with serial.open('wb') as stream:
-        guest = subprocess.Popen(argv, stdout=stream, stderr=subprocess.STDOUT)
+        guest = GuestProcess(argv, stdout=stream, stderr=subprocess.STDOUT, timeout=120)
         deadline = time.monotonic() + 120
         try:
             while time.monotonic() < deadline:
@@ -88,12 +93,7 @@ while true; do sleep 1; done
                     break
                 time.sleep(0.2)
         finally:
-            if guest.poll() is None:
-                guest.terminate()
-                try:
-                    guest.wait(timeout=5)
-                except subprocess.TimeoutExpired:
-                    guest.kill(); guest.wait()
+            guest.shutdown()
     raw = serial.read_text(errors='replace')
     wk.packed(out / 'kvm-serial.txt.gz', (json.dumps({'argv': argv, 'qemu_rc': guest.returncode}) + '\n' + raw).encode())
     if 'PROTO_COMPLETE' not in raw or 'PROTO_RC=0' not in raw or 'correct=1' not in raw:

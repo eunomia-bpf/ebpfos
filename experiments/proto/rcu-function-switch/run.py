@@ -9,6 +9,10 @@ import subprocess
 import tempfile
 import time
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+from kvm_guest import GuestProcess
+
 ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -86,7 +90,7 @@ echo PX1_EXIT=$status
         commands.append(argv)
         log = work/'console.log'
         with log.open('wb') as f:
-            process = subprocess.Popen(argv, stdout=f, stderr=subprocess.STDOUT)
+            process = GuestProcess(argv, stdout=f, stderr=subprocess.STDOUT, timeout=120)
             deadline = time.monotonic()+120
             try:
                 while process.poll() is None and time.monotonic() < deadline:
@@ -94,13 +98,7 @@ echo PX1_EXIT=$status
                 if process.poll() is None:
                     raise RuntimeError('KVM probe timed out')
             finally:
-                if process.poll() is None:
-                    process.terminate()
-                    try:
-                        process.wait(timeout=5)
-                    except subprocess.TimeoutExpired:
-                        process.kill()
-                        process.wait()
+                process.shutdown()
                 raw = log.read_bytes()
                 (out/'console.log.gz').write_bytes(gzip.compress(raw))
                 (out/'commands.json').write_text(json.dumps(commands, indent=2)+'\n')

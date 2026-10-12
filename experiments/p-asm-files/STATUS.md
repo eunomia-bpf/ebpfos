@@ -4,6 +4,12 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Prototype guest repair/CSVs](../p-inline-asm/guest-prototypes-20261012.md)
+closes the earlier 91-name cohort: 90 repairs and one already owned, plus a
+retired timeout-only transport. Twelve exception paths and twenty completion
+loops are repaired. Eight host lifecycle/six collection controls pass; no new
+KVM workload or original admission is claimed.
+
 [Original CR4 read differential/CSVs](native-cr4-differential-20261012.md)
 matches all 4,096 pairs across four CPU affinities using separate guests of SC's
 existing thirteen-entry image. Actual-image imports and full-width caller

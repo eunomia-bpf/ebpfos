@@ -1,0 +1,8 @@
+metric,scope,verdict,value
+source syntax and timeout checks,all modified paths,pass,91
+existing guest lifecycle tests,tools/test_kvm_guest.py,pass; host only,8
+consumer collection tests,tools/test_guest_consumers.py,pass; host only,3
+actual consumer tails,four V tails and two prototype error paths,pass; host only,6
+new KVM workloads,none,not run,0
+original bodies newly admitted,none,WK unchanged,0
+actual module import/help checks,two prototype forms and retired transport,pass; host only,3

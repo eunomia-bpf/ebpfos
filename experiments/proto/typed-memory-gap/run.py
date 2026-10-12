@@ -2,6 +2,9 @@
 """Replay U's existing typed-memory objects in one modified-kernel KVM guest."""
 import argparse,base64,gzip,json,re,shutil,subprocess,sys,tarfile,time,io,hashlib
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+from kvm_guest import GuestProcess
 ROOT=Path(__file__).resolve().parents[3]
 CASES=[('chain-trusted','device_is_bound'),('chain-untrusted','device_is_bound'),
        ('current-task','task_prio'),('global-trusted','task_prio'),
@@ -29,7 +32,7 @@ def main():
            'echo $? > /output/list-no-authority.exit','/bin/busybox mv list-write.o.verifier /output/list-no-authority.verifier',
            '/control calibrate > /output/calibration.stdout 2>&1','/bin/busybox mv *.verifier /output/',
            'echo GAP_RESULTS_BEGIN','/bin/busybox tar -cf - -C /output . | /bin/busybox gzip -c | /bin/busybox base64',
-           'echo GAP_RESULTS_END','echo GAP_COMPLETE','while :; do /bin/busybox sleep 1; done']
+           'echo GAP_RESULTS_END','echo GAP_COMPLETE','/bin/busybox sync', '/bin/busybox sleep 1', '/bin/busybox poweroff -f']
  (fs/'init').write_text('\n'.join(lines)+'\n');(fs/'init').chmod(0o755)
  listing=subprocess.check_output(['find','.','-print0'],cwd=fs)
  cpio=subprocess.run(['cpio','--null','-o','-H','newc','--quiet'],cwd=fs,input=listing,capture_output=True,check=True).stdout
@@ -38,15 +41,13 @@ def main():
  image_hash=hashlib.sha256(a.image.read_bytes()).hexdigest()
  serial=a.out/'work/serial'
  with serial.open('wb') as f:
-  proc=subprocess.Popen(argv,stdout=f,stderr=subprocess.STDOUT);deadline=time.monotonic()+120
+  proc=GuestProcess(argv,stdout=f,stderr=subprocess.STDOUT, timeout=120);deadline=time.monotonic()+120
   try:
    while proc.poll() is None and time.monotonic()<deadline:
     if b'GAP_COMPLETE' in serial.read_bytes():break
     time.sleep(.5)
   finally:
-   proc.terminate()
-   try:proc.wait(timeout=10)
-   except subprocess.TimeoutExpired:proc.kill();proc.wait()
+   proc.shutdown()
  raw=serial.read_bytes()
  with gzip.open(a.out/'serial.gz','wb') as f:f.write(raw)
  if b'GAP_COMPLETE' not in raw:raise RuntimeError('incomplete guest; serial retained')

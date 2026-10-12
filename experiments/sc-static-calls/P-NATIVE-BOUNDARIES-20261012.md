@@ -1,5 +1,11 @@
 # P to SC/WK: native assembly boundaries
 
+[Prototype ownership follow-up/CSVs](../p-inline-asm/guest-prototypes-20261012.md)
+closes the earlier 91-name gap: 90 repaired and one already owned, plus one
+retired timeout-only transport. Eight lifecycle and six collection host
+controls pass. No new KVM workload, orphan incident or admission is claimed;
+the CR4 execution handoff below remains current.
+
 [CR4 read differential/CSVs](../p-asm-files/native-cr4-differential-20261012.md)
 executes the original registered `native_read_cr4` on your thirteen-entry image.
 All 4,096 pairs match the existing native read service in a separate guest,

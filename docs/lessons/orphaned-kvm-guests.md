@@ -87,3 +87,16 @@ seconds; this image reports power-off unavailable and halts, so host cleanup
 still matters. The independent 240-second wall-clock timeout and parent-death
 ownership remain unchanged. This is normal-completion execution evidence,
 not another controller-SIGKILL test or a newly observed orphan incident.
+
+The [prototype cohort repair/CSVs](../../experiments/p-inline-asm/guest-prototypes-20261012.md)
+closes the 91 previously named prototype findings: 90 adopt the owned launcher
+and one was already repaired. Twelve also lacked exception cleanup, and twenty
+idled after completion; all now call shutdown and request power-off. A retired
+native-address transport had an independent timeout but lacked parent-death
+ownership and is repaired too. Eight host lifecycle and six actual collection
+controls pass; no new KVM workload or orphan incident is claimed. The broader
+Python scan distinguishes WK's compiler reader and initramfs `cpio` from guest
+launches. Its initial piped `rg` invocation omitted a search path and read stdin;
+an explicit `.` is needed for this source scan. Controller-block tests select
+the innermost launch block, preserving outer function returns; the initial
+outer-block extraction error and corrected controls remain compressed.

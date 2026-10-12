@@ -10,6 +10,10 @@ import tarfile
 import time
 from pathlib import Path
 from extract import extract
+
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+from kvm_guest import GuestProcess
 ROOT=Path(__file__).resolve().parents[3]
 HERE=Path(__file__).resolve().parent
 spec=importlib.util.spec_from_file_location('wk_transport',ROOT/'experiments/wk-whole-kernel/run.py')
@@ -58,7 +62,9 @@ echo PROTO_OUTPUT_BEGIN
 echo PROTO_RC=$?
 echo PROTO_OUTPUT_END
 echo PROTO_COMPLETE
-while :; do sleep 1; done
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
 ''');(fs/'init').chmod(0o755)
     listing=subprocess.check_output(['find','.','-print0'],cwd=fs)
     cpio=subprocess.run(['cpio','--null','-o','-H','newc','--quiet'],cwd=fs,input=listing,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True)
@@ -66,7 +72,7 @@ while :; do sleep 1; done
     argv=['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp','1','-m','2048','-kernel',str(wk.CANONICAL/'image.bzImage'),'-initrd',str(work/'initramfs.gz'),'-append','console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init','-nographic','-no-reboot']
     serial=work/'serial.txt'
     with serial.open('wb') as stream:
-        guest=subprocess.Popen(argv,stdout=stream,stderr=subprocess.STDOUT);deadline=time.monotonic()+300
+        guest=GuestProcess(argv,stdout=stream,stderr=subprocess.STDOUT, timeout=300);deadline=time.monotonic()+300
         try:
             while time.monotonic()<deadline:
                 with serial.open('rb') as source:
@@ -74,10 +80,7 @@ while :; do sleep 1; done
                 if b'PROTO_COMPLETE' in tail or guest.poll() is not None:break
                 time.sleep(.2)
         finally:
-            if guest.poll() is None:
-                guest.terminate()
-                try:guest.wait(timeout=5)
-                except subprocess.TimeoutExpired:guest.kill();guest.wait()
+            guest.shutdown()
     raw=serial.read_text(errors='replace')
     wk.packed(out/'kvm-serial.txt.gz',(json.dumps(dict(argv=argv,qemu_rc=guest.returncode))+'\n'+raw).encode())
     with tarfile.open(out/'derived-work.tar.gz','w:gz',compresslevel=6) as archive:archive.add(work,arcname='work')

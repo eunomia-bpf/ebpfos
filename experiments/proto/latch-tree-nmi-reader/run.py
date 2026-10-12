@@ -3,6 +3,10 @@
 import argparse, base64, gzip, io, json, shutil, subprocess, tarfile, time, zipfile
 from pathlib import Path
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+from kvm_guest import GuestProcess
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 NATIVE = ROOT / '.build/kvm-test-kernel-x86_64'
@@ -46,7 +50,9 @@ echo PROTO_RESULTS_BEGIN
 /bin/busybox tar -cf - -C /output . | /bin/busybox gzip -c | /bin/busybox base64
 echo PROTO_RESULTS_END
 echo PROTO_COMPLETE
-while :; do /bin/busybox sleep 1; done
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
 ''')
     (fs / 'init').chmod(0o755)
     listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
@@ -62,22 +68,18 @@ while :; do /bin/busybox sleep 1; done
     packed(out / 'qemu-command.json.gz', json.dumps({'argv': argv}).encode())
     serial = fs.parent / 'serial.log'
     with serial.open('wb') as stream:
-        p = subprocess.Popen(argv, stdout=stream, stderr=subprocess.STDOUT)
+        p = GuestProcess(argv, stdout=stream, stderr=subprocess.STDOUT, timeout=240)
         start = time.monotonic()
-        while p.poll() is None and time.monotonic() - start < 240:
-            with serial.open('rb') as f:
-                f.seek(max(0, serial.stat().st_size - 8192))
-                tail = f.read()
-            if b'PROTO_COMPLETE' in tail:
-                break
-            time.sleep(.5)
-        if p.poll() is None:
-            p.terminate()
-            try:
-                p.wait(timeout=10)
-            except subprocess.TimeoutExpired:
-                p.kill()
-                p.wait()
+        try:
+            while p.poll() is None and time.monotonic() - start < 240:
+                with serial.open('rb') as f:
+                    f.seek(max(0, serial.stat().st_size - 8192))
+                    tail = f.read()
+                if b'PROTO_COMPLETE' in tail:
+                    break
+                time.sleep(.5)
+        finally:
+            p.shutdown()
     raw = serial.read_bytes()
     packed(out / 'serial.log.gz', raw)
     if b'PROTO_COMPLETE' not in raw:

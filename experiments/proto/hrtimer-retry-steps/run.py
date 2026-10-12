@@ -2,6 +2,10 @@
 """Native hrtimer retry phase controls; no whole-image batch."""
 import argparse,base64,gzip,hashlib,io,json,shutil,subprocess,tarfile,time
 from pathlib import Path
+
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+from kvm_guest import GuestProcess
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
 NATIVE=ROOT/'.build/kvm-test-kernel-x86_64'
 HEADERS=ROOT/'results/px3-percpu-context-exclusion-20261010-01/headers-and-build-source.tar.gz'
@@ -32,7 +36,9 @@ echo PROTO_RESULTS_BEGIN
 /bin/busybox tar -cf - -C /output . | /bin/busybox gzip -c | /bin/busybox base64
 echo PROTO_RESULTS_END
 echo PROTO_COMPLETE
-while :; do /bin/busybox sleep 1; done
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
 ''');(fs/'init').chmod(0o755)
  listing=subprocess.check_output(['find','.','-print0'],cwd=fs)
  cpio=subprocess.run(['cpio','--null','-o','-H','newc','--quiet'],cwd=fs,input=listing,capture_output=True,check=True)
@@ -41,15 +47,14 @@ while :; do /bin/busybox sleep 1; done
  packed(out/(label+'-command.json.gz'),json.dumps(dict(argv=args,image_sha256=hashlib.sha256(image.read_bytes()).hexdigest())).encode())
  serial=fs.parent/'serial.log'
  with serial.open('wb') as stream:
-  p=subprocess.Popen(args,stdout=stream,stderr=subprocess.STDOUT);start=time.monotonic()
-  while p.poll() is None and time.monotonic()-start<240:
-   with serial.open('rb') as f:f.seek(max(0,serial.stat().st_size-8192));tail=f.read()
-   if b'PROTO_COMPLETE' in tail:break
-   time.sleep(.5)
-  if p.poll() is None:
-   p.terminate()
-   try:p.wait(timeout=10)
-   except subprocess.TimeoutExpired:p.kill();p.wait()
+  p=GuestProcess(args,stdout=stream,stderr=subprocess.STDOUT, timeout=240);start=time.monotonic()
+  try:
+      while p.poll() is None and time.monotonic()-start<240:
+       with serial.open('rb') as f:f.seek(max(0,serial.stat().st_size-8192));tail=f.read()
+       if b'PROTO_COMPLETE' in tail:break
+       time.sleep(.5)
+  finally:
+      p.shutdown()
  raw=serial.read_bytes();packed(out/(label+'-serial.log.gz'),raw)
  if b'PROTO_COMPLETE' not in raw:raise RuntimeError(label+' guest incomplete')
  data=base64.b64decode(b''.join(raw.split(b'PROTO_RESULTS_BEGIN',1)[1].split(b'PROTO_RESULTS_END',1)[0].split()),validate=True)

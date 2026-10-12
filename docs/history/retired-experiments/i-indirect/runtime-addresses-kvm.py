@@ -10,6 +10,10 @@ import argparse
 from collections import defaultdict
 import hashlib
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'tools'))
+from kvm_guest import GuestProcess
 import shutil
 import subprocess
 
@@ -45,11 +49,15 @@ echo I_NATIVE_ADDRESSES_END
         if cpio.wait():
             raise RuntimeError("initramfs generation failed")
     with (out / "guest.log").open("w") as stream:
-        result = subprocess.run(["timeout", "120", "qemu-system-x86_64", "-enable-kvm",
+        result = GuestProcess(["qemu-system-x86_64", "-enable-kvm",
                                  "-cpu", "host", "-smp", "4", "-m", "1024",
                                  "-kernel", str(args.image.resolve()), "-initrd", str(archive),
                                  "-append", "console=ttyS0 init=/init nokaslr panic=-1",
-                                 "-nographic", "-no-reboot"], stdout=stream, stderr=stream)
+                                 "-nographic", "-no-reboot"], timeout=120, stdout=stream, stderr=stream)
+        try:
+            result.wait()
+        finally:
+            result.shutdown()
     (out / "qemu-status.txt").write_text(str(result.returncode) + "\n")
     (out / "image.sha256").write_text(hashlib.sha256(args.image.read_bytes()).hexdigest() + "\n")
     raw = (out / "guest.log").read_text(errors="replace")

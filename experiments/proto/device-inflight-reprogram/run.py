@@ -15,6 +15,10 @@ import tarfile
 import tempfile
 import time
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+from kvm_guest import GuestProcess
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 HEADER_REVISION = 'b809cfaaf37b'
@@ -49,14 +53,14 @@ echo LOGS_END
         (out/'linux-command.json').write_text(json.dumps(argv,indent=2)+'\n')
         log=work/'console'
         with log.open('wb') as f:
-            process=subprocess.Popen(argv,stdout=f,stderr=subprocess.STDOUT)
+            process=GuestProcess(argv,stdout=f,stderr=subprocess.STDOUT, timeout=150)
             try:
                 deadline=time.monotonic()+150
                 while process.poll() is None and time.monotonic()<deadline:
                     if b'LOGS_END' in log.read_bytes(): break
                     time.sleep(.2)
             finally:
-                if process.poll() is None: process.terminate();process.wait(timeout=5)
+                process.shutdown()
                 raw=log.read_bytes();(out/'linux-console.log.gz').write_bytes(gzip.compress(raw))
         text=raw.decode(errors='replace')
         if 'LOGS_END' in text:

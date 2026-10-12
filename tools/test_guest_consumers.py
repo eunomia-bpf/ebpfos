@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exercise consumer completion after a guest exits before the first poll."""
 import ast
+import io
 import json
 from pathlib import Path
 import tempfile
@@ -82,6 +83,60 @@ class ConsumerCompletion(unittest.TestCase):
                         self.assertFalse(data.get('host_stopped_after_marker',
                                                   data.get('stopped_after_marker')))
                         self.assertFalse(data['host_reclaimed'])
+
+
+class PrototypeCleanup(unittest.TestCase):
+    def check_collection_error(self, consumer):
+        # Execute the actual controller block. A serial-read failure must still
+        # hand cleanup to the owned launcher, including its kill escalation.
+        tree = ast.parse((ROOT / consumer).read_text(), filename=consumer)
+        launch = min((node for node in ast.walk(tree)
+                      if isinstance(node, ast.With) and any(
+                          isinstance(call, ast.Call)
+                          and isinstance(call.func, ast.Name)
+                          and call.func.id == 'GuestProcess'
+                          for call in ast.walk(node))),
+                     key=lambda node: node.end_lineno - node.lineno)
+        guests = []
+
+        class Guest:
+            def __init__(self, *args, **kwargs):
+                self.cleaned = False
+                guests.append(self)
+
+            def poll(self):
+                return None
+
+            def shutdown(self):
+                self.cleaned = True
+
+        class FailedSerial:
+            def open(self, mode):
+                if mode == 'wb':
+                    return io.BytesIO()
+                raise OSError('serial collection failed')
+
+            def read_bytes(self):
+                raise OSError('serial collection failed')
+
+            def stat(self):
+                return SimpleNamespace(st_size=0)
+
+        serial = FailedSerial()
+        namespace = dict(GuestProcess=Guest, argv=[], args=[], time=time,
+                         subprocess=SimpleNamespace(STDOUT=-2),
+                         serial=serial, log=serial)
+        module = ast.fix_missing_locations(ast.Module(body=[launch], type_ignores=[]))
+        with self.assertRaisesRegex(OSError, 'serial collection failed'):
+            exec(compile(module, consumer, 'exec'), namespace)
+        self.assertEqual(len(guests), 1)
+        self.assertTrue(guests[0].cleaned)
+
+    def test_native_family_collection_error(self):
+        self.check_collection_error('experiments/proto/rep-movs-fault-side/run.py')
+
+    def test_source_load_collection_error(self):
+        self.check_collection_error('experiments/proto/zone-order-call-boundary/run.py')
 
 
 if __name__ == '__main__':

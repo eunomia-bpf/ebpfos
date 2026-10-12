@@ -2,6 +2,10 @@
 """Two real CAS-to-OR shapes, stock loads and separate native/JIT controls."""
 import argparse,base64,csv,gzip,io,json,os,shlex,shutil,subprocess,tarfile,time
 from pathlib import Path
+
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+from kvm_guest import GuestProcess
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
 CANONICAL=Path('/workspaces/canonical/20261006-2d3e88d9f')
@@ -34,7 +38,9 @@ echo PROTO_RESULTS_BEGIN
 /bin/busybox tar -cf - -C /output . | /bin/busybox gzip -c | /bin/busybox base64
 echo PROTO_RESULTS_END
 echo PROTO_COMPLETE
-while :; do /bin/busybox sleep 1; done
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
 '''.replace('IDS',' '.join(map(str,ids))).replace('LOADCMD', '/loader /objects/$i.o > /output/$i.csv 2> /output/$i.libbpf; echo $? > /output/$i.rc' if execute else '/loader /objects/$i.o /output/$i > /output/$i.libbpf 2>&1'));(fs/'init').chmod(0o755)
     listing=subprocess.check_output(['find','.','-print0'],cwd=fs)
     cpio=subprocess.run(['cpio','--null','-o','-H','newc','--quiet'],cwd=fs,input=listing,capture_output=True,check=True)
@@ -43,16 +49,15 @@ while :; do /bin/busybox sleep 1; done
     packed(out/(prefix+'qemu-command.json.gz'),json.dumps(args).encode())
     serial=fs.parent/'serial.log'
     with serial.open('wb') as stream:
-        p=subprocess.Popen(args,stdout=stream,stderr=subprocess.STDOUT);start=time.monotonic()
-        while p.poll() is None and time.monotonic()-start < 1200:
-            with serial.open('rb') as reader:
-                reader.seek(max(0,serial.stat().st_size-8192));tail=reader.read()
-            if b'PROTO_COMPLETE' in tail:break
-            time.sleep(.5)
-        if p.poll() is None:
-            p.terminate()
-            try:p.wait(timeout=10)
-            except subprocess.TimeoutExpired:p.kill();p.wait()
+        p=GuestProcess(args,stdout=stream,stderr=subprocess.STDOUT, timeout=1200);start=time.monotonic()
+        try:
+            while p.poll() is None and time.monotonic()-start < 1200:
+                with serial.open('rb') as reader:
+                    reader.seek(max(0,serial.stat().st_size-8192));tail=reader.read()
+                if b'PROTO_COMPLETE' in tail:break
+                time.sleep(.5)
+        finally:
+            p.shutdown()
     raw=serial.read_bytes();packed(out/(prefix+'serial.log.gz'),raw)
     if b'PROTO_COMPLETE' not in raw:raise RuntimeError('KVM transport incomplete')
     data=base64.b64decode(b''.join(raw.split(b'PROTO_RESULTS_BEGIN',1)[1].split(b'PROTO_RESULTS_END',1)[0].split()),validate=True)
