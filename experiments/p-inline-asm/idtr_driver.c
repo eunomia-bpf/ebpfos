@@ -16,10 +16,15 @@ _Static_assert(sizeof(struct table_descriptor)==10,"64-bit descriptor operand");
 struct request { unsigned function,seed; };
 struct answer { int result; unsigned untouched; unsigned long values[4]; };
 struct answer closure_answer SEC(".bss.answer");
-#ifdef GDTR_READ
+#if defined(GDTR_READ) || defined(GDTR_LOAD)
 #define READ_TABLE "sgdt "
 #else
 #define READ_TABLE "sidt "
+#endif
+#ifdef GDTR_LOAD
+#define LOAD_TABLE "lgdt "
+#else
+#define LOAD_TABLE "lidt "
 #endif
 static struct guarded_descriptor first SEC(".bss.first"),second SEC(".bss.second");
 #ifdef IDTR_SHORT
@@ -28,19 +33,27 @@ static unsigned char short_operand[9] SEC(".bss.short");
 SEC("syscall") int write_closure_driver(const struct request *request)
 {
 #if defined(IDTR_SHORT)
+#ifdef GDTR_LOAD
+ asm volatile(LOAD_TABLE "%0"::"m"(*(struct table_descriptor *)short_operand):"memory");
+#else
  asm volatile(READ_TABLE "%0":"=m"(*(struct table_descriptor *)short_operand));
+#endif
  return 0;
 #elif defined(IDTR_NULL)
+#ifdef GDTR_LOAD
+ asm volatile(LOAD_TABLE "%0"::"m"(*(struct table_descriptor *)0):"memory");
+#else
  asm volatile(READ_TABLE "%0":"=m"(*(struct table_descriptor *)0));
+#endif
  return 0;
 #elif defined(IDTR_UNINITIALIZED)
  struct table_descriptor uninitialized;
- asm volatile("lidt %0"::"m"(uninitialized));
+ asm volatile(LOAD_TABLE "%0"::"m"(uninitialized));
  return 0;
 #elif defined(IDTR_PARTIAL)
  struct table_descriptor partial;
  partial.limit=4095;
- asm volatile("lidt %0"::"m"(partial));
+ asm volatile(LOAD_TABLE "%0"::"m"(partial));
  return 0;
 #else
  unsigned seed=request->seed&511;unsigned long a=seed*0x9e3779b97f4a7c15UL;
@@ -52,8 +65,8 @@ SEC("syscall") int write_closure_driver(const struct request *request)
 #ifndef GDTR_READ
  if(seed&8) {
   struct table_descriptor local={0};
-  asm volatile("sidt %0":"=m"(local));
-  asm volatile("lidt %0"::"m"(local):"memory");
+  asm volatile(READ_TABLE "%0":"=m"(local));
+  asm volatile(LOAD_TABLE "%0"::"m"(local):"memory");
  }
 #endif
  unsigned char carry,zero,sign,overflow,parity;
@@ -65,9 +78,9 @@ SEC("syscall") int write_closure_driver(const struct request *request)
   else asm volatile("cmpq %[b],%[a];stc;.byte 0x66;sgdt %[table]":FLAGS,[table]"=m"(second.table)
     :[a]"r"(a),[b]"r"(b):"memory");
 #else
-  if(seed&2) asm volatile("cmpq %[b],%[a];stc;lidt %[table]":FLAGS
+  if(seed&2) asm volatile("cmpq %[b],%[a];stc;" LOAD_TABLE "%[table]":FLAGS
     :[a]"r"(a),[b]"r"(b),[table]"m"(first.table):"memory");
-  else asm volatile("cmpq %[b],%[a];stc;.byte 0x66;lidt %[table]":FLAGS
+  else asm volatile("cmpq %[b],%[a];stc;.byte 0x66;" LOAD_TABLE "%[table]":FLAGS
     :[a]"r"(a),[b]"r"(b),[table]"m"(first.table):"memory");
 #endif
  } else asm volatile("cmpq %[b],%[a];stc":FLAGS:[a]"r"(a),[b]"r"(b));

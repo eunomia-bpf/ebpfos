@@ -1,0 +1,89 @@
+scope,metric,value,evidence
+before,load_fixmap_gdt source_sha256,b44b0ec6f9530f359c42e0626cdf0b6646231ee629ac77c885643f66d3f794e4,original-rows.json
+before,load_fixmap_gdt compiled,False,original-rows.json
+before,load_fixmap_gdt stage,assembly-requirements,original-rows.json
+before,load_fixmap_gdt message,error: unlowered x86 assembly: opcode=LGDT64m; effect instruction requires its lowering: LGDT64m in load_fixmap_gdt at line 8986551,original-rows.json
+before,load_fixmap_gdt instructions,,original-rows.json
+before,load_direct_gdt source_sha256,3e258006c27512d5ecfd7eb360caa8005d7beb8c5754d18dfa4a7fd4bb69a703,original-rows.json
+before,load_direct_gdt compiled,False,original-rows.json
+before,load_direct_gdt stage,assembly-requirements,original-rows.json
+before,load_direct_gdt message,error: unlowered x86 assembly: opcode=LGDT64m; effect instruction requires its lowering: LGDT64m in load_direct_gdt at line 8986551,original-rows.json
+before,load_direct_gdt instructions,,original-rows.json
+before,switch_gdt_and_percpu_base source_sha256,c6badbc321d1738eade46ac6c31d6c6f8bb314ca4ae0a24842c1af687cb9e182,original-rows.json
+before,switch_gdt_and_percpu_base compiled,False,original-rows.json
+before,switch_gdt_and_percpu_base stage,assembly-requirements,original-rows.json
+before,switch_gdt_and_percpu_base message,error: unlowered x86 assembly: opcode=LGDT64m; effect instruction requires its lowering: LGDT64m in switch_gdt_and_percpu_base at line 8986551,original-rows.json
+before,switch_gdt_and_percpu_base instructions,,original-rows.json
+before,cpu_init_exception_handling source_sha256,81a1a825a6b03938b891814b1938a2907ab3daea4ecd8ae17b567e45e914e26f,original-rows.json
+before,cpu_init_exception_handling compiled,False,original-rows.json
+before,cpu_init_exception_handling stage,assembly-requirements,original-rows.json
+before,cpu_init_exception_handling message,error: unlowered x86 assembly: opcode=LGDT64m; effect instruction requires its lowering: LGDT64m in cpu_init_exception_handling,original-rows.json
+before,cpu_init_exception_handling instructions,,original-rows.json
+before,cpu_init source_sha256,06b6bf978be28c277fca94b3ccffb87cc800c3788493ff015157832e32114c5b,original-rows.json
+before,cpu_init compiled,False,original-rows.json
+before,cpu_init stage,assembly-requirements,original-rows.json
+before,cpu_init message,"error: unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3 in cpu_init",original-rows.json
+before,cpu_init instructions,,original-rows.json
+lgdt,load_fixmap_gdt source_sha256,b44b0ec6f9530f359c42e0626cdf0b6646231ee629ac77c885643f66d3f794e4,original-rows.json
+lgdt,load_fixmap_gdt compiled,True,original-rows.json
+lgdt,load_fixmap_gdt stage,compiled,original-rows.json
+lgdt,load_fixmap_gdt message,,original-rows.json
+lgdt,load_fixmap_gdt instructions,17,original-rows.json
+lgdt,load_direct_gdt source_sha256,3e258006c27512d5ecfd7eb360caa8005d7beb8c5754d18dfa4a7fd4bb69a703,original-rows.json
+lgdt,load_direct_gdt compiled,True,original-rows.json
+lgdt,load_direct_gdt stage,compiled,original-rows.json
+lgdt,load_direct_gdt message,,original-rows.json
+lgdt,load_direct_gdt instructions,25,original-rows.json
+lgdt,switch_gdt_and_percpu_base source_sha256,c6badbc321d1738eade46ac6c31d6c6f8bb314ca4ae0a24842c1af687cb9e182,original-rows.json
+lgdt,switch_gdt_and_percpu_base compiled,True,original-rows.json
+lgdt,switch_gdt_and_percpu_base stage,compiled,original-rows.json
+lgdt,switch_gdt_and_percpu_base message,,original-rows.json
+lgdt,switch_gdt_and_percpu_base instructions,41,original-rows.json
+lgdt,cpu_init_exception_handling source_sha256,81a1a825a6b03938b891814b1938a2907ab3daea4ecd8ae17b567e45e914e26f,original-rows.json
+lgdt,cpu_init_exception_handling compiled,False,original-rows.json
+lgdt,cpu_init_exception_handling stage,assembly-requirements,original-rows.json
+lgdt,cpu_init_exception_handling message,error: unlowered x86 assembly: opcode=LTRr; effect instruction requires its lowering: LTRr in cpu_init_exception_handling,original-rows.json
+lgdt,cpu_init_exception_handling instructions,,original-rows.json
+lgdt,cpu_init source_sha256,06b6bf978be28c277fca94b3ccffb87cc800c3788493ff015157832e32114c5b,original-rows.json
+lgdt,cpu_init compiled,False,original-rows.json
+lgdt,cpu_init stage,assembly-requirements,original-rows.json
+lgdt,cpu_init message,"error: unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3 in cpu_init",original-rows.json
+lgdt,cpu_init instructions,,original-rows.json
+all assembly bodies,selected,120,assembly-report.json
+all assembly bodies,lifted,46,assembly-report.json
+all assembly bodies,assembly_aliases,47,assembly-report.json
+all assembly bodies,unavailable,27,assembly-report.json
+all assembly bodies,caller_variants,5,assembly-report.json
+host,descriptor MC/span/event controls,19,host-controls/rows.json
+catalog,previous rows unchanged,51,opcode-prefix-control.json
+source,affected functions,5,affected.json
+source,LGDT sites,6,affected.json
+differential,paired cases,1024,differential-v3/summary.json
+differential,differences,0,differential-v3/summary.json
+differential,independent full flags/data/guards checked,2048,independent-descriptor-check.log
+differential,executed image release,Linux 7.1.8 #22,differential-v3/native-kvm.log and bpf-kvm.log
+bpf,processed instructions,892,differential-v3/bpf-verifier.log
+admission-gdtr-short,processed instructions,11,differential-v3/admission-gdtr-short-verifier.log
+admission-gdtr-null,processed instructions,2,differential-v3/admission-gdtr-null-verifier.log
+bpf,JIT bytes,955,differential-v3/bpf-execution.log
+bpf,subprograms,1,differential-v3/bpf-execution.log
+admission-gdtr-short,verdict,rejected: ninth offset byte outside nine-byte map,differential-v3/admission-gdtr-short-verifier.log
+admission-gdtr-null,verdict,rejected: R1 invalid mem access 'scalar',differential-v3/admission-gdtr-null-verifier.log
+native build,image_sha256,31b534eac364c4c288e853b9f358699778140a29bff35931ff986d8be9566d72,native-build-command.json
+native build,btf_sha256,f65ad622bf710f2cc34065732eb531534aacb00350759015245db08fe4bdfef1,native-build-command.json
+native build,config_sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,native-build-command.json
+native build,kernel_parent,ab9e145289a517a4b6ec67ce14169f7e6f45479c,native-build-command.json
+preparation failure,first attempt,standalone catalog generator supplied as pass; no KVM,differential-v1/lift.log
+diagnostic mismatch,second attempt,NULL input rejected at read proof; harness expected output-pointer diagnostic,differential-v2/admission-gdtr-null-verifier.log
+WK,original admission/closure,pending; no original KVM gain measured,original-rows.json
+fixture-free build,image_sha256,dd60a1b9449bed1f8914aced639755cc84efb0ae745deb5d4417a2af7a4f1d12,fixture-free-build-command.json
+fixture-free build,btf_sha256,fd099fe6c8e191e12af76e431ec9b1c06cf087ea266d093a0cb71fe33a1d3a32,fixture-free-build-command.json
+fixture-free build,config_sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,fixture-free-build-command.json
+fixture-free build,native_oracle_symbols,[],fixture-free-build-command.json
+pure-load,executed cases,0,pure-load/summary.json
+pure-load,processed instructions,892,pure-load/admission-verifier.log
+pure-load,JIT bytes,955,pure-load/admission-execution.log
+compiler,assembly.so sha256,814b04f7ea0e10075f4769dc5ab1e3140b2fd09294af8eb625f6ed48d4d2b930,assembly.so.gz
+compiler,bindings.so sha256,1533cfafe9741c1e4ab9e3201867d849dfd30f9baad370b0983b28dcb496de9f,bindings.so.gz
+compiler,asm-files.so sha256,f043a75feeaaa6a61b261dd84b52d538e4be784e7245619f747c046ed04c9a48,asm-files.so.gz
+kernel,pushed instruction commit,823c942741abd813969c0b53986da811f4a77a28,native-source-koperation_idtr.h.gz and fixture-free-build-command.json

@@ -79,3 +79,11 @@ loads the existing ELF products in place. Neither failed preparation ran BPF.
 [PIC static-library linkage](pic-libbpf-shared-llvm-plugin.md),
 [compiler snapshot layout](frozen-compiler-header-layout.md), and
 [product generator boundary](product-generators.md).
+
+The October 12 [LGDT check/CSV](../../experiments/p-asm-files/lgdt-20261012.md)
+repeats the standalone binding-generator selection: `plan/koperation_bindings.cpp`
+exports `main`, while `idioms/koperation_bindings.cpp` supplies the pass.
+`results/p-lgdt-20261012/differential-v1/lift.log` stops at registration before
+KVM; the corrected frozen plugin is retained with its build command. The
+successful native/L1 family is a separate attempt, not a verdict from this
+host failure.

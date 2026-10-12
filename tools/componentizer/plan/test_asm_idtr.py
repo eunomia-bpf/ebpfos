@@ -26,6 +26,12 @@ def main():
               ('gdtr-missing', 'sgdt $0', True, True, False, False),
               ('gdtr-lock', '.byte 0xf0;sgdt $0', True, True, True, False),
               ('gdtr-address-size', '.byte 0x67;sgdt $0', True, True, True, False)]
+    cases += [('gdtr-load', 'lgdt $0', False, True, True, True),
+              ('gdtr-load-prefix', '.byte 0x66;lgdt $0', False, True, True, True),
+              ('gdtr-load-missing', 'lgdt $0', False, True, False, False),
+              ('gdtr-load-nonvolatile', 'lgdt $0', False, False, True, False),
+              ('gdtr-load-lock', '.byte 0xf0;lgdt $0', False, True, True, False),
+              ('gdtr-load-address-size', '.byte 0x67;lgdt $0', False, True, True, False)]
     for name, body, storing, sideeffect, binding, expected in cases:
         source = f'''target triple="x86_64-pc-linux-gnu"
 define void @probe(ptr %p) {{
@@ -35,7 +41,7 @@ define void @probe(ptr %p) {{
 }}
 '''
         if binding:
-            source += '!ebpfos.koperation.bindings=!{!0,!1,!2}\n!0=!{!"lidt64",i32 101}\n!1=!{!"sidt64",i32 102}\n!2=!{!"sgdt64",i32 103}\n'
+            source += '!ebpfos.koperation.bindings=!{!0,!1,!2,!3}\n!0=!{!"lidt64",i32 101}\n!1=!{!"sidt64",i32 102}\n!2=!{!"sgdt64",i32 103}\n!3=!{!"lgdt64",i32 104}\n'
         inp = out / (name + '.ll'); lowered = out / (name + '.out.ll'); inp.write_text(source)
         argv = ['opt-18', '-load-pass-plugin=' + str(args.plugin.resolve()),
                 '-passes=p-x86-lower,verify', '-S', str(inp), '-o', str(lowered)]
