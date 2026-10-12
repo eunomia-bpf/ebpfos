@@ -121,7 +121,7 @@ def prepare(runner, captured, build, raw, parent):
     rc, text = runner.cached_command('image/assembly',
         ['opt-18', '-load-pass-plugin='+str(build/'kop-bindings.so'),
          '-load-pass-plugin='+str(build/'asm-files.so'),
-         '-passes=ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify',
+         '-passes=ebpfos-image-nonnull-source,ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify',
          runner.CANONICAL/'linked-ir.bc', '-o', build/'assembly.bc'],
         raw/'assembly-files.gz', {'image':runner.CANONICAL/'linked-ir.bc','catalog':catalog},
         {'unit':build/'assembly.bc','report':build/'assembly-report.json'}, env,

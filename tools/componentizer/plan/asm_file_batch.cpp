@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Standalone batch and a module-pass entry point for WK's preparation stage.
 #include "asm_file_batch.h"
+#include "../idioms/image_nonnull_assembly.h"
+#include "../idioms/image_global_pointer_cells.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -83,6 +85,24 @@ Error writeOverlay(Module &source,AssemblyBatchResult &result,StringRef path) {
 }
 #ifdef EBPFOS_ASM_BATCH_PLUGIN
 StringRef env(const char *name) {const char *value=std::getenv(name);return value?value:"";}
+// WK invokes this on its complete source module before MC register variants
+// are created. Consume U's source analysis, not optimizer pointer attributes.
+// Unit preparation still recomputes these revocable facts after bindings.
+struct ImageNonnullSource : PassInfoMixin<ImageNonnullSource> {
+  PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    ebpfos::ImageNonnullOptions options;options.completeImage=true;
+    auto assembly=ebpfos::collectImageNonnullAssembly(module);
+    options.openCallers=[&](const Function &function){return assembly.opens(function);};
+    ebpfos::ImageGlobalCellOptions cellOptions;cellOptions.completeImage=true;
+    auto cells=ebpfos::collectImageGlobalPointerCells(module,cellOptions);
+    options.nonnullGlobalLoad=[&](const LoadInst &load){return ebpfos::globalCellNonnullAt(load,cells);};
+    auto facts=ebpfos::inferImageNonnullArguments(module,options);
+    errs()<<"IMAGE_NONNULL_SOURCE arguments="<<facts.inferred<<" rounds="<<facts.rounds
+          <<" assembly_open_exports="<<assembly.openExportedScope
+          <<" closed_global_cell_loads="<<cells.nonnullLoads.size()<<'\n';
+    return PreservedAnalyses::none();
+  }
+};
 struct AssemblyFileBatch : PassInfoMixin<AssemblyFileBatch> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
     StringRef catalog=env("EBPFOS_ASM_FILES_CATALOG");
@@ -104,6 +124,9 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"assembly-file-batch",LLVM_VERSION_STRING,[](PassBuilder &builder) {
     builder.registerPipelineParsingCallback([](StringRef name,ModulePassManager &passes,
                                                ArrayRef<PassBuilder::PipelineElement>) {
+      if (name=="ebpfos-image-nonnull-source") {
+        passes.addPass(ImageNonnullSource());return true;
+      }
       if (name!="ebpfos-asm-file-batch") return false;
       passes.addPass(AssemblyFileBatch());return true;
     });

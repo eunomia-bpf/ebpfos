@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Source/metadata controls only. No admission or execution claim.
 #include "asm_argument_roles.h"
+#include "../idioms/image_nonnull_assembly.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/Linker/Linker.h"
@@ -125,7 +126,27 @@ static bool synthetic(StringRef mode) {
   auto *operation=InlineAsm::get(FunctionType::get(word,actualTypes,false),"call $0",
       "={cx},0,{di},{si}"+std::string(alternate?",{r8}":"")+",{rsp},~{memory}",true);
   auto *call=builder.CreateCall(operation,actual);builder.CreateRet(call);
+  bool imageOrder=mode=="image-before-roles" || mode=="image-after-roles" || mode=="image-null-caller";
+  if (imageOrder) {
+    // Match the complete image's unresolved physical assembly callers:
+    // original private C callers can close, generated global variants cannot.
+    module.setModuleInlineAsm("call *%rax\n");
+    caller->setLinkage(GlobalValue::InternalLinkage);
+    auto *entry=Function::Create(FunctionType::get(word,{},false),GlobalValue::ExternalLinkage,"entry",module);
+    IRBuilder<> root(BasicBlock::Create(context,"entry",entry));
+    auto *object=root.CreateAlloca(root.getInt8Ty(),root.getInt64(16));
+    root.CreateRet(root.CreateCall(caller,{root.getInt64(mode=="image-null-caller"?0:8),
+        mode=="image-null-caller"?static_cast<Value *>(ConstantPointerNull::get(pointer)):object,
+        ConstantPointerNull::get(pointer)}));
+  }
   debug.finalize();
+  auto imageFacts=[&]() {
+    auto assembly=ebpfos::collectImageNonnullAssembly(module);
+    ebpfos::ImageNonnullOptions options;options.completeImage=true;
+    options.openCallers=[&](const Function &function){return assembly.opens(function);};
+    ebpfos::inferImageNonnullArguments(module,options);
+  };
+  if (imageOrder && mode!="image-after-roles")imageFacts();
   if (verifyModule(module,&errs()))return false;
   asm_lifter::RegisterResultProjection projection;projection.inputs={-1};
   projection.arguments={0,1,2};if (alternate)projection.arguments.push_back(3);
@@ -136,7 +157,7 @@ static bool synthetic(StringRef mode) {
   bool expected=mode=="forward" || mode=="reverse" || mode=="cast" || mode=="user-phi" ||
       mode=="clamp-debug" || mode=="readonly-destination" || mode=="retained" || mode=="formal-typedef" ||
       mode=="checked-nonnull" || mode=="inferred-nonnull" || mode=="optimizer-nonnull" ||
-      mode=="guarded-nonnull" || mode=="formal-nonnull" || alternate;
+      mode=="guarded-nonnull" || mode=="formal-nonnull" || imageOrder || alternate;
   bool passed=(selected!=callee)==expected;
   if (expected) {
     passed&=specializer.select(*call,*callee,projection)==selected &&
@@ -159,9 +180,25 @@ static bool synthetic(StringRef mode) {
     if (mode=="readonly-destination")passed&=!selected->getArg(1)->hasAttribute(Attribute::ReadOnly);
     if (mode=="retained")passed&=hasTag(*selected,2,"retained");
     bool nonnull=mode=="checked-nonnull" || mode=="inferred-nonnull" ||
-        mode=="guarded-nonnull" || mode=="formal-nonnull";
+        mode=="guarded-nonnull" || mode=="formal-nonnull" || mode=="image-before-roles";
     passed&=hasTag(*selected,reverse?2:1,"arg:nonnull")==nonnull;
     if (mode=="checked-nonnull")passed&=hasTag(*caller,1,"arg:nonnull") && hasTag(*caller,1,"arg:sz:0");
+    if (imageOrder) {
+      IRBuilder<> site(call);SmallVector<Value *,4> inputs;
+      for (unsigned index:projection.arguments)inputs.push_back(call->getArgOperand(index));
+      auto *bound=site.CreateCall(selected,inputs);
+      bound->setDebugLoc(DILocation::get(context,1,0,scope));
+      call->replaceAllUsesWith(bound);call->eraseFromParent();call=bound;
+    }
+    if (mode=="image-after-roles") {
+      imageFacts();
+      passed&=caller->getAttributes().hasParamAttr(1,ebpfos::InferredNonnullAttribute) &&
+          !hasTag(*selected,1,"arg:nonnull") &&
+          !selected->getAttributes().hasParamAttr(1,ebpfos::InferredNonnullAttribute);
+    }
+    if (imageOrder && mode!="image-after-roles")
+      passed&=caller->getAttributes().hasParamAttr(1,ebpfos::InferredNonnullAttribute)==
+          (mode=="image-before-roles");
     if (mode=="inferred-nonnull") {
       caller->removeParamAttr(1,ebpfos::InferredNonnullAttribute);
       auto *nullable=specializer.select(*call,*callee,projection);
@@ -206,7 +243,7 @@ int main(int argc,char **argv) {
   for (StringRef mode:{"forward","reverse","cast","user-phi","clamp-debug","readonly-destination",
       "retained","other-count","mixed-phi","unknown-phi","count-changed","kernel-offset",
       "conflicting-tags","typed-tags-conflict","nonempty-debug","missing-map","formal-user-conflict","formal-domain-conflict","formal-typedef",
-      "checked-nonnull","inferred-nonnull","optimizer-nonnull","guarded-nonnull","formal-nonnull","user-nonnull","user-formal-nonnull"})
+      "checked-nonnull","inferred-nonnull","optimizer-nonnull","guarded-nonnull","formal-nonnull","user-nonnull","user-formal-nonnull","image-before-roles","image-after-roles","image-null-caller"})
     passed=synthetic(mode) && passed;
   return passed?0:1;
 }

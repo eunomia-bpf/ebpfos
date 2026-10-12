@@ -104,7 +104,9 @@ inline unsigned describeBufferSizeArguments(llvm::Module &module) {
   unsigned changed=0;
   for(Function &function:module) {
     auto *scope=function.getSubprogram();
-    if(function.isDeclaration() || function.hasLocalLinkage() || function.isVarArg() ||
+    // Private C callers also feed register-ABI assembly bodies. Describe their
+    // source spans for that adapter; tags alone grant no memory authority.
+    if(function.isDeclaration() || function.isVarArg() ||
         !scope || !scope->getType() || !scope->getAnnotations().empty() ||
         scope->getType()->getTypeArray().size()!=function.arg_size()+1)continue;
     Argument *count=nullptr;bool ambiguous=false;

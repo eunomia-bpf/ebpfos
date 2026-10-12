@@ -126,3 +126,5 @@ Raw: `results/proto-bitmap-loop-step-20261011/attempt-2/` and `attempt-3/`;
 LLVM host rc 9 from final KVM outcomes. The earlier missing-header/enum-spelling
 build failure is retained separately. A valid instruction clone or a new
 subprogram alone does not repair every call and loop-location owner.
+
+The [copy-nullability ordering control/CSV](../../experiments/v-verifier/COPY-NULLABILITY-20261012.md) replaces an inline assembly call with its real bound register variant. The first direct calls omit `!dbg`, so LLVM rejects all three controls: `inlinable function call in a function with debug info must have a !dbg location`. Assigning the caller’s source scope fixes this host metadata error; 29 final controls pass. Raw `results/v-copy-nonnull-order-20261012/before-direct-call-debug-*` preserves the input and failures, separate from the completed native differential.

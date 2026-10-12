@@ -1070,7 +1070,7 @@ def run_once(args):
             EBPFOS_ASM_FILES_REPORT=str(build/'assembly-report.json'))
         rc, text = cached_command('image/assembly',['opt-18', '-load-pass-plugin='+str(build/'kop-bindings.so'),
             '-load-pass-plugin='+str(build/'asm-files.so'),
-            '-passes=ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify', CANONICAL/'linked-ir.bc', '-o', build/'assembly.bc'],
+            '-passes=ebpfos-image-nonnull-source,ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify', CANONICAL/'linked-ir.bc', '-o', build/'assembly.bc'],
             run/'assembly-files.gz', {'image':CANONICAL/'linked-ir.bc','catalog':build/'assembly-catalog.json'},
             {'unit':build/'assembly.bc','report':build/'assembly-report.json'},
             assembly_env, timeout=1800, input_bytes=original_image)
