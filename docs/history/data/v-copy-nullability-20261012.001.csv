@@ -1,0 +1,472 @@
+member,line_in_preview,record,key,value
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,rows,26
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,columns.length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,columns[0],column_1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,columns[1],column_2
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,columns[2],column_3
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,columns[3],column_4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,malformed_rows,0
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,header_recognized,false
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,preface.length,0
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,schema_known,false
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,schema_source,unknown
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,outcomes.length,0
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows.length,26
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[0].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[0][0],forward
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[0][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[0][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[0][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[1].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[1][0],reverse
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[1][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[1][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[1][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[2].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[2][0],cast
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[2][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[2][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[2][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[3].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[3][0],user-phi
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[3][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[3][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[3][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[4].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[4][0],clamp-debug
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[4][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[4][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[4][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[5].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[5][0],readonly-destination
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[5][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[5][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[5][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[6].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[6][0],retained
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[6][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[6][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[6][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[7].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[7][0],other-count
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[7][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[7][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[7][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[8].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[8][0],mixed-phi
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[8][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[8][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[8][3],conflicting source argument roles
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[9].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[9][0],unknown-phi
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[9][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[9][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[9][3],unknown pointer role
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[10].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[10][0],count-changed
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[10][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[10][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[10][3],kernel span count not forwarded unchanged
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[11].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[11][0],kernel-offset
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[11][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[11][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[11][3],unknown pointer role
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[12].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[12][0],conflicting-tags
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[12][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[12][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[12][3],conflicting source argument roles
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[13].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[13][0],typed-tags-conflict
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[13][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[13][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[13][3],unknown pointer role
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[14].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[14][0],nonempty-debug
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[14][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[14][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[14][3],unknown pointer role
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[15].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[15][0],missing-map
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[15][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[15][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[15][3],reduced argument count mismatch
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[16].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[16][0],formal-user-conflict
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[16][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[16][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[16][3],conflicting source argument roles
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[17].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[17][0],formal-domain-conflict
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[17][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[17][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[17][3],user role cannot erase imported domain or lifetime type
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[18].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[18][0],formal-typedef
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[18][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[18][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[18][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[19].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[19][0],checked-nonnull
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[19][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[19][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[19][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[20].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[20][0],inferred-nonnull
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[20][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[20][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[20][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[21].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[21][0],optimizer-nonnull
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[21][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[21][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[21][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[22].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[22][0],guarded-nonnull
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[22][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[22][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[22][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[23].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[23][0],formal-nonnull
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[23][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[23][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[23][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[24].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[24][0],user-nonnull
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[24][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[24][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[24][3],conflicting source argument roles
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[25].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[25][0],user-formal-nonnull
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[25][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[25][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[25][3],user address cannot inherit a pointer nonnull contract
+v-copy-nullability-20261012/diagnostic-controls.log.gz,3,observation,text,Ran 2 tests in 0.004s
+v-copy-nullability-20261012/diagnostic-controls.log.gz,5,observation,text,OK
+v-copy-nullability-20261012/role-original.csv.gz,0,json,rows,1
+v-copy-nullability-20261012/role-original.csv.gz,0,json,columns.length,3
+v-copy-nullability-20261012/role-original.csv.gz,0,json,columns[0],column_1
+v-copy-nullability-20261012/role-original.csv.gz,0,json,columns[1],column_2
+v-copy-nullability-20261012/role-original.csv.gz,0,json,columns[2],column_3
+v-copy-nullability-20261012/role-original.csv.gz,0,json,malformed_rows,0
+v-copy-nullability-20261012/role-original.csv.gz,0,json,header_recognized,false
+v-copy-nullability-20261012/role-original.csv.gz,0,json,preface.length,0
+v-copy-nullability-20261012/role-original.csv.gz,0,json,schema_known,false
+v-copy-nullability-20261012/role-original.csv.gz,0,json,schema_source,unknown
+v-copy-nullability-20261012/role-original.csv.gz,0,json,outcomes.length,0
+v-copy-nullability-20261012/role-original.csv.gz,0,json,small_rows.length,1
+v-copy-nullability-20261012/role-original.csv.gz,0,json,small_rows[0].length,3
+v-copy-nullability-20261012/role-original.csv.gz,0,json,small_rows[0][0],actual-original
+v-copy-nullability-20261012/role-original.csv.gz,0,json,small_rows[0][1],1
+v-copy-nullability-20261012/role-original.csv.gz,0,json,small_rows[0][2],
+v-copy-nullability-20261012/wk-scoped.log.gz,9,observation,text,if error:raise RuntimeError('scoped check incomplete (published): '+error)
+v-copy-nullability-20261012/wk-scoped.log.gz,11,observation,text,RuntimeError: scoped check incomplete (published): [Errno 2] No such file or directory: '/workspaces/repository/.build/u-image-nonnull/source/tools/lib/bpf/libbpf.a'
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,key,11c1e8110a84d46856deb2c779f319e9911a1f57c0f29fd6fb20e3be8a004d17
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,meta.rc,-13
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,meta.errno,13
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,meta.stage,load
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,meta.load_instructions,126
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,meta.global_functions,0
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,meta.verifier_log_capacity,8388608
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,meta.verifier_log_bytes,20094
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,meta.verifier_log_full,false
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,message,Possibly NULL pointer passed to trusted arg0
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,instruction,36
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,category,pointer_provenance
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,subprograms.length,1
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,subprograms[0].function,copy_from_kernel_nofault
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,subprograms[0].raw_function,__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c74
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,subprograms[0].subprogram,1
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,subprograms[0].verdict,rejected
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,subprograms[0].message,Possibly NULL pointer passed to trusted arg0
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,subprograms[0].instruction,36
+v-copy-nullability-20261012/control-types.log.gz,1,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,call_parameters,1
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,container_relations,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,field_accesses,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,fixed_memory_equalities,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,forward_enums,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,global_storage_roots,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,import_prototypes,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,integer_pointer_values,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,koperation_pointer_results,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,loop_pointer_values,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,pointer_exchanges,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,pointer_values,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,prototypes,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,read_chain_loads,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,same_object_pointer_differences,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,typed_object_parameters,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,unused_pointer_operands,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,user_address_copies,0
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,archive,/workspaces/repository/.build/u-image-nonnull/image/tools/bpf/resolve_btfids/libbpf/libbpf.a
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,archive_sha256,13b41463a6afff25d10dc79769d09b3ad63af38bdbf235928a51d8779277016c
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,copied_canonical_inputs,false
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,field_access_symbol,true
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,pin,c51102437
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files.length,7
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[0].matches_committed_pin,true
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[0].path,tools/lib/bpf/libbpf.c
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[0].sha256,82d77a39487a5bba28ded080922bccc4a6dc75c6c0cbac81afce7fc6a159e0e1
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[1].matches_committed_pin,true
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[1].path,tools/lib/bpf/libbpf.h
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[1].sha256,b5f6cd4a2c7d046210c137a384a06257012fcdaec05eae468700e1df7eea8c0b
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[2].matches_committed_pin,true
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[2].path,tools/lib/bpf/bpf.c
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[2].sha256,525d0fb1dbed2509965baa949fb0d293d282c6a258fa919859cf8a2924aa8688
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[3].matches_committed_pin,true
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[3].path,tools/lib/bpf/bpf.h
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[3].sha256,826d02e2e1f424d60d921940a6bcfe258c775ca3279fed1ca9e072ae5fabaa22
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[4].matches_committed_pin,true
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[4].path,tools/lib/bpf/libbpf.map
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[4].sha256,1d4efb2b1887cee835b717244462d7aee73697bbfc49f96923164dee6c93b657
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[5].matches_committed_pin,true
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[5].path,tools/include/uapi/linux/bpf.h
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[5].sha256,c477428b360c39957a97e5792afe4039ee13e93358fe2e7edb0294bc3fa1dcd8
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[6].matches_committed_pin,true
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[6].path,include/uapi/linux/bpf.h
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[6].sha256,a1de9211b0426047df85194f52deffa2f49c195470ac9158763c4f3669e4edc7
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,.length,5
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[0].label,control-bind
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[0].argv.length,6
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[0].argv[0],opt-18
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-mov-20261012/bindings.so
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[0].argv[2],"-passes=ebpfos-koperation-bindings,verify"
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[0].argv[3],/workspaces/repository/.build/v-copy-nullability-20261012/control.prepared.bc
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[0].argv[4],-o
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[0].argv[5],/workspaces/repository/.build/v-copy-nullability-20261012/control.bound.bc
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[0].rc,0
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[1].label,control-asm
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[1].argv.length,6
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[1].argv[0],opt-18
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-copy-nullability-20261012/assembly.so
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[1].argv[2],"-passes=p-x86-lower,verify"
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[1].argv[3],/workspaces/repository/.build/v-copy-nullability-20261012/control.bound.bc
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[1].argv[4],-o
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[1].argv[5],/workspaces/repository/.build/v-copy-nullability-20261012/control.asm.bc
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[1].rc,0
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[2].label,control-windows
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[2].argv.length,7
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[2].argv[0],opt-18
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[2].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-copy-nullability-20261012/memory.so
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[2].argv[3],"-passes=ebpfos-memory-loops,verify"
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[2].argv[4],/workspaces/repository/.build/v-copy-nullability-20261012/control.asm.bc
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[2].argv[5],-o
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[2].argv[6],/workspaces/repository/.build/v-copy-nullability-20261012/control.windows.bc
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[2].rc,0
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[3].label,control-optimize
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[3].argv.length,7
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[3].argv[0],opt-18
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[3].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-copy-nullability-20261012/memory.so
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[3].argv[3],"-passes=default<O2>,verify"
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-copy-nullability-20261012/control.windows.bc
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[3].argv[5],-o
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-copy-nullability-20261012/control.lower.bc
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[3].rc,0
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[4].label,control-types
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[4].argv.length,6
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[4].argv[0],opt-18
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[4].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-contract-20261012/types.so
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[4].argv[2],"-passes=ebpfos-btf-types,verify"
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[4].argv[3],/workspaces/repository/.build/v-copy-nullability-20261012/control.lower.bc
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[4].argv[4],-o
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-copy-nullability-20261012/control.bpf.bc
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[4].rc,0
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,entry,copy_fixed_width
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,paired_cases,2048
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,differences,0
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,writer_address_input_mask,null
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,scalar_input_limit,null
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,scalar_argument_masks.length,0
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,percpu_scalar_storage,false
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,observation_start,null
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,observation_selector,false
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,writer_view,null
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,pinned_guest_cpu,null
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,verifier_entry,__wk_btf_636f70795f66697865645f7769647468
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,distinct_results.length,883
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,first_argument_range.length,2
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,first_argument_range[0],0
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,first_argument_range[1],64
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,vcpus,4
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,input_seed_stride,1
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,scalar_global_words.length,0
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,linker_map,null
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,linker_map_sha256,null
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,native_source,/workspaces/repository/experiments/v-verifier/buffer-mov-control.c
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,native_control_bitcode,/workspaces/repository/.build/v-copy-nullability-20261012/control.source.bc
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,native_scalar_global_inputs.length,0
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,bpf_unit,null
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-copy-nullability-20261012/control.bpf.bc
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,image,/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,.length,8
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[0].label,native-source
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[0].argv.length,4
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[0].argv[0],opt-18
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-copy-nullability-20261012/differential/native.bc
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[0].returncode,0
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[1].label,bpf-source
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[1].argv.length,4
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[1].argv[0],opt-18
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-copy-nullability-20261012/differential/bpf.bc
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[1].returncode,0
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[2].argv.length,8
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[2].argv[0],opt-18
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-copy-nullability-20261012/differential/bpf.bc
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[2].argv[6],-o
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-copy-nullability-20261012/differential/fixed.bc
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[2].returncode,0
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[3].label,bpf-object
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[3].argv.length,7
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[3].argv[0],llc-18
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-copy-nullability-20261012/differential/fixed.bc
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[3].argv[5],-o
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-copy-nullability-20261012/differential/program.o
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[3].returncode,0
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[4].label,native-runner
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[4].argv.length,8
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[4].argv[0],clang-18
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[4].argv[1],-O2
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[4].argv[2],-static
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-copy-nullability-20261012/differential/native.bc
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[4].argv[6],-o
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-copy-nullability-20261012/differential/native
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[4].returncode,0
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].label,bpf-runner
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv.length,14
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[0],clang-18
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[1],-O2
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[2],-static
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[4],-I
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[6],-I
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[9],-lelf
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[10],-lz
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[12],-o
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-copy-nullability-20261012/differential/bpf
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].returncode,0
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].label,native-kvm
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv.length,16
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[2],-cpu
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[3],host
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[4],-smp
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[5],4
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[6],-m
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[7],1024
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[8],-kernel
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[10],-initrd
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-copy-nullability-20261012/differential/native-initramfs.gz
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[12],-append
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[14],-nographic
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].returncode,0
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].label,bpf-kvm
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv.length,16
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[2],-cpu
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[3],host
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[4],-smp
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[5],4
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[6],-m
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[7],1024
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[8],-kernel
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[10],-initrd
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-copy-nullability-20261012/differential/bpf-initramfs.gz
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[12],-append
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[14],-nographic
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].returncode,0
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-copy-nullability-20261012/differential/stock-verifier.log.gz,14651,observation,text,processed 1637 insns (limit 1000000) max_states_per_insn 5 total_states 54 peak_states 45 mark_read 0
+v-copy-nullability-20261012/differential/bpf-kvm.log.gz,13,observation,text,ADMITTED btf=13 functions=2 globals=2 instructions=423
+v-copy-nullability-20261012/differential/bpf-kvm.log.gz,13,field,btf,13
+v-copy-nullability-20261012/differential/bpf-kvm.log.gz,13,field,functions,2
+v-copy-nullability-20261012/differential/bpf-kvm.log.gz,13,field,globals,2
+v-copy-nullability-20261012/differential/bpf-kvm.log.gz,13,field,instructions,423
+v-copy-nullability-20261012:artifact-counts,0,json,regular_files,35
+v-copy-nullability-20261012:artifact-counts,0,json,member_bytes,3372382
+v-copy-nullability-20261012:artifact-counts,0,json,extensions..gz,35

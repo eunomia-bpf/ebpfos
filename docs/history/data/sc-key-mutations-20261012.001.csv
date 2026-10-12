@@ -1,0 +1,8 @@
+member,line_in_preview,record,key,value
+sc-key-mutations-20261012/controls-first.log.gz,16,observation,text,/workspaces/repository/.build/sc-key-mutations/controls/key-mutation-unknown-clear.c:27:62: error: A call to built-in function 'memset' is not supported.
+sc-key-mutations-20261012/controls-first.log.gz,19,observation,text,1 error generated.
+sc-key-mutations-20261012/controls-first.log.gz,20,observation,text,"Void static NULL compiles as a no-op state; arguments, source NULL and binding identity survive republishing; non-void/open/non-nullable NULL selections refuse: pass"
+sc-key-mutations-20261012/controls-first.log.gz,30,observation,text,"subprocess.CalledProcessError: Command '['clang', '-target', 'bpf', '-O1', '-g', '-c', '/workspaces/repository/.build/sc-key-mutations/controls/key-mutation-unknown-clear.c', '-o', '/workspaces/repository/.build/sc-key-mutations/controls/key-mutation-unknown-clear.o']' returned non-zero exit status 1."
+sc-key-mutations-20261012:artifact-counts,0,json,regular_files,1
+sc-key-mutations-20261012:artifact-counts,0,json,member_bytes,706
+sc-key-mutations-20261012:artifact-counts,0,json,extensions..gz,1
