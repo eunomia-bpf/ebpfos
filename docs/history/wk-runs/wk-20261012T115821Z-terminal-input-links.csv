@@ -1,0 +1,9 @@
+scope,metric,value
+host selection controls,tests,37
+host selection controls,failures,0
+host selection controls,unfinished_failed_mismatched_unpaired,preserved
+partial emitted compiler inputs,selected_rows,6588
+partial emitted compiler inputs,candidate_files,13176
+partial emitted compiler inputs,candidate_allocated_bytes,2171375616
+partial emitted compiler inputs,relinking,pending inventory publication
+partial emitted compiler inputs,full_compilation_admission_closure,pending
