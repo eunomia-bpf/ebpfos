@@ -368,3 +368,5 @@ contained the introduced IRQ calls (two). `rb_commit` and
 observations, excluded from affected-body and gain counts. Further checks
 cover only `perf_swevent_event` and the instruction family. Source emission
 or removing a dependency does not establish WK admission of the callers.
+
+The October 12 [nofault checkpoint/CSV](../../experiments/v-verifier/NOFAULT-HUB-20261011.md) keeps U's source-storage preparation repair separate from the remaining argument ABI: the real link opens, then rejects its unsized void destination after five processed instructions, before checking the body. Existing 1/2/4/8-byte MOV footprints cannot establish the runtime copy range. A removed preparation stop supplies no admission gain; the next containing WK verdict remains pending. No V load or new memory contract was added.

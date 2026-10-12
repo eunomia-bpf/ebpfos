@@ -38,3 +38,12 @@ source inspection,copy_from_kernel_nofault,source_extent,unestablished; const-vo
 source inspection,fault_mov8/16/32/64,proof_source_bytes,1/2/4/8; primitive readable pointee required,kernel/kernel/ebpfos/fault_loads.c
 source inspection,KOperation reader controls,void_input_promotion,excluded; bounded pointee retained; controls inspected only,tools/componentizer/test_btf_koperation_readers.py
 source inspection,fault address observations,numeric_output_profile,opaque advancing destination has no established scalar output slot,tools/componentizer/idioms/numeric_address_uses.h
+U pushed scoped 20261012,copy_from_kernel_nofault,stage,load,experiments/u-imports/cpu-initializer-witnesses-20261012.csv
+U pushed scoped 20261012,copy_from_kernel_nofault,load_instructions,125,experiments/u-imports/cpu-initializer-witnesses-20261012.csv
+U pushed scoped 20261012,copy_from_kernel_nofault,processed_instructions,5,experiments/u-imports/cpu-initializer-witnesses-20261012.csv
+U pushed scoped 20261012,copy_from_kernel_nofault,failure,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,experiments/u-imports/cpu-initializer-witnesses-20261012.csv
+U pushed scoped 20261012,copy_from_kernel_nofault,own_body_verdict,not_checked,experiments/u-imports/cpu-initializer-witnesses-20261012.csv
+WK 210138 regression readback,regsafe,own_body_admitted,True,results/wk-20261011T210138Z/per-function.jsonl.gz
+WK 210138 regression readback,regs_exact,own_body_admitted,True,results/wk-20261011T210138Z/per-function.jsonl.gz
+WK 210138 regression readback,init_scattered_cpuid_features,own_body_admitted,True,results/wk-20261011T210138Z/per-function.jsonl.gz
+WK 210138 regression readback,inat_get_avx_attribute,own_body_admitted,True,results/wk-20261011T210138Z/per-function.jsonl.gz
