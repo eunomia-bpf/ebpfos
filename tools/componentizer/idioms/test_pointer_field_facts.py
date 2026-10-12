@@ -27,6 +27,15 @@ cohorts = {
     'poison-return': prefix + '__attribute__((returns_nonnull,noinline)) struct node *bad_return(void) { return (struct node *)0xdead000000000100UL; }\n'
         'void returned(struct node *n) { n->next=bad_return(); }\n',
     'source-select': prefix + '__attribute__((nonnull(2,3))) void mixed(struct node *n, struct node *v, struct node *w, int c) { n->next=c?v:w; }\n',
+    'guarded-source': prefix + 'void checked(struct node *n, struct node *v) { if(v) n->next=v; }\n',
+    'guarded-source-return': prefix + 'void checked(struct node *n, struct node *v) { if(!v) return; n->next=v; }\n',
+    'guarded-wrong-value': prefix + 'void checked(struct node *n, struct node *v, struct node *w) { if(v) n->next=w; }\n',
+    'guarded-other-path': prefix + 'void checked(struct node *n, struct node *v) { if(v) n->count=1; n->next=v; }\n',
+    'guarded-after-store': prefix + 'void checked(struct node *n, struct node *v) { n->next=v; if(v) n->count=1; }\n',
+    'guarded-null-valid': prefix.replace('n->next=v;', 'if(v) n->next=v;') + 'void checked(struct node *n, struct node *v) { if(v) n->next=v; }\n',
+    'guarded-integer': prefix + 'void checked(struct node *n, unsigned long address) { if(address) n->next=(struct node *)address; }\n',
+    'guarded-load': prefix + 'void checked(struct node *n, struct node **cell) { struct node *v=*cell; if(v) n->next=v; }\n',
+    'guarded-call': prefix + 'extern struct node *produce(void); void checked(struct node *n) { struct node *v=produce(); if(v) n->next=v; }\n',
     'unknown-alias': prefix + 'void unknown(void *p) { *(void **)p=0; }\n',
     'partial': prefix + 'void partial(struct node *n) { *(unsigned *)&n->next=7; }\n',
     'bulk': prefix + 'void bulk(struct node *n) { __builtin_memset(n,0,sizeof(*n)); }\n',
@@ -99,7 +108,8 @@ for name, source in cohorts.items():
                       'declare nonnull ptr @opaque_return()\n!0 = !{}\n')
         command(name + '-ir', ['llvm-as-18', ll, '-o', ir])
     else:
-        command(name + '-ir', ['clang-18', '-O1', '-g', '-emit-llvm', '-c', c, '-o', ir])
+        flags = ['-fno-delete-null-pointer-checks'] if name == 'guarded-null-valid' else []
+        command(name + '-ir', ['clang-18', '-O1', '-g', *flags, '-emit-llvm', '-c', c, '-o', ir])
     # The BTF view describes the same source record and live() signature.
     # The module-level writer is x86 assembly, so obtain that view without
     # asking the BPF assembler to assemble an unrelated instruction set.
@@ -117,7 +127,14 @@ for name, source in cohorts.items():
     facts = list(csv.DictReader((out / (name + '-facts.tsv')).open(), delimiter='\t'))
     f = next(x for x in facts if x['type'] == 'node' and x['field'] == 'next')
     assert f['effective_nullable'] == '1', (name, f)
-    assert f['candidate_nonnull'] == str(int(name in ('nonnull', 'source-select', 'module-asm-empty'))), (name, f)
+    guarded_source = name in ('guarded-source', 'guarded-source-return', 'guarded-null-valid')
+    assert f['candidate_nonnull'] == str(int(name in ('nonnull', 'source-select', 'module-asm-empty') or guarded_source)), (name, f)
+    if guarded_source:
+        assert f['writes'] == '2' and f['nonnull_candidates'] == '2' and f['maybe'] == '0', f
+    if name.startswith('guarded-') and not guarded_source:
+        assert f['writes'] == '2' and f['nonnull_candidates'] == '1' and f['maybe'] == '1', f
+    if name == 'guarded-integer':
+        assert f['integer_addresses'] == '1', f
     if name == 'null-writer':
         assert f['writes'] == '2' and f['nulls'] == '1', f
     if name in ('module-asm-writer', 'module-asm-empty'):

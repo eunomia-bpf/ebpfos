@@ -1,0 +1,383 @@
+scope,name,metric,value
+host control,nonnull,candidate_nonnull,1
+host control,nonnull,effective_nullable,1
+host control,nonnull,writes,1
+host control,nonnull,nulls,0
+host control,nonnull,maybe,0
+host control,nonnull,nonnull_candidates,1
+host control,nonnull,integer_addresses,0
+host control,nonnull,unknown_writers,0
+host control,nonnull,pass,1
+host control,null-writer,candidate_nonnull,0
+host control,null-writer,effective_nullable,1
+host control,null-writer,writes,2
+host control,null-writer,nulls,1
+host control,null-writer,maybe,0
+host control,null-writer,nonnull_candidates,1
+host control,null-writer,integer_addresses,0
+host control,null-writer,unknown_writers,0
+host control,null-writer,pass,1
+host control,poison,candidate_nonnull,0
+host control,poison,effective_nullable,1
+host control,poison,writes,2
+host control,poison,nulls,0
+host control,poison,maybe,1
+host control,poison,nonnull_candidates,1
+host control,poison,integer_addresses,1
+host control,poison,unknown_writers,0
+host control,poison,pass,1
+host control,poison-select,candidate_nonnull,0
+host control,poison-select,effective_nullable,1
+host control,poison-select,writes,2
+host control,poison-select,nulls,0
+host control,poison-select,maybe,1
+host control,poison-select,nonnull_candidates,1
+host control,poison-select,integer_addresses,1
+host control,poison-select,unknown_writers,0
+host control,poison-select,pass,1
+host control,poison-gep-select,candidate_nonnull,0
+host control,poison-gep-select,effective_nullable,1
+host control,poison-gep-select,writes,2
+host control,poison-gep-select,nulls,0
+host control,poison-gep-select,maybe,1
+host control,poison-gep-select,nonnull_candidates,1
+host control,poison-gep-select,integer_addresses,1
+host control,poison-gep-select,unknown_writers,0
+host control,poison-gep-select,pass,1
+host control,poison-return,candidate_nonnull,0
+host control,poison-return,effective_nullable,1
+host control,poison-return,writes,2
+host control,poison-return,nulls,0
+host control,poison-return,maybe,1
+host control,poison-return,nonnull_candidates,1
+host control,poison-return,integer_addresses,1
+host control,poison-return,unknown_writers,0
+host control,poison-return,pass,1
+host control,source-select,candidate_nonnull,1
+host control,source-select,effective_nullable,1
+host control,source-select,writes,2
+host control,source-select,nulls,0
+host control,source-select,maybe,0
+host control,source-select,nonnull_candidates,2
+host control,source-select,integer_addresses,0
+host control,source-select,unknown_writers,0
+host control,source-select,pass,1
+host control,guarded-source,candidate_nonnull,1
+host control,guarded-source,effective_nullable,1
+host control,guarded-source,writes,2
+host control,guarded-source,nulls,0
+host control,guarded-source,maybe,0
+host control,guarded-source,nonnull_candidates,2
+host control,guarded-source,integer_addresses,0
+host control,guarded-source,unknown_writers,0
+host control,guarded-source,pass,1
+host control,guarded-source-return,candidate_nonnull,1
+host control,guarded-source-return,effective_nullable,1
+host control,guarded-source-return,writes,2
+host control,guarded-source-return,nulls,0
+host control,guarded-source-return,maybe,0
+host control,guarded-source-return,nonnull_candidates,2
+host control,guarded-source-return,integer_addresses,0
+host control,guarded-source-return,unknown_writers,0
+host control,guarded-source-return,pass,1
+host control,guarded-wrong-value,candidate_nonnull,0
+host control,guarded-wrong-value,effective_nullable,1
+host control,guarded-wrong-value,writes,2
+host control,guarded-wrong-value,nulls,0
+host control,guarded-wrong-value,maybe,1
+host control,guarded-wrong-value,nonnull_candidates,1
+host control,guarded-wrong-value,integer_addresses,0
+host control,guarded-wrong-value,unknown_writers,0
+host control,guarded-wrong-value,pass,1
+host control,guarded-other-path,candidate_nonnull,0
+host control,guarded-other-path,effective_nullable,1
+host control,guarded-other-path,writes,2
+host control,guarded-other-path,nulls,0
+host control,guarded-other-path,maybe,1
+host control,guarded-other-path,nonnull_candidates,1
+host control,guarded-other-path,integer_addresses,0
+host control,guarded-other-path,unknown_writers,0
+host control,guarded-other-path,pass,1
+host control,guarded-after-store,candidate_nonnull,0
+host control,guarded-after-store,effective_nullable,1
+host control,guarded-after-store,writes,2
+host control,guarded-after-store,nulls,0
+host control,guarded-after-store,maybe,1
+host control,guarded-after-store,nonnull_candidates,1
+host control,guarded-after-store,integer_addresses,0
+host control,guarded-after-store,unknown_writers,0
+host control,guarded-after-store,pass,1
+host control,guarded-null-valid,candidate_nonnull,1
+host control,guarded-null-valid,effective_nullable,1
+host control,guarded-null-valid,writes,2
+host control,guarded-null-valid,nulls,0
+host control,guarded-null-valid,maybe,0
+host control,guarded-null-valid,nonnull_candidates,2
+host control,guarded-null-valid,integer_addresses,0
+host control,guarded-null-valid,unknown_writers,0
+host control,guarded-null-valid,pass,1
+host control,guarded-integer,candidate_nonnull,0
+host control,guarded-integer,effective_nullable,1
+host control,guarded-integer,writes,2
+host control,guarded-integer,nulls,0
+host control,guarded-integer,maybe,1
+host control,guarded-integer,nonnull_candidates,1
+host control,guarded-integer,integer_addresses,1
+host control,guarded-integer,unknown_writers,0
+host control,guarded-integer,pass,1
+host control,guarded-load,candidate_nonnull,0
+host control,guarded-load,effective_nullable,1
+host control,guarded-load,writes,2
+host control,guarded-load,nulls,0
+host control,guarded-load,maybe,1
+host control,guarded-load,nonnull_candidates,1
+host control,guarded-load,integer_addresses,0
+host control,guarded-load,unknown_writers,0
+host control,guarded-load,pass,1
+host control,guarded-call,candidate_nonnull,0
+host control,guarded-call,effective_nullable,1
+host control,guarded-call,writes,2
+host control,guarded-call,nulls,0
+host control,guarded-call,maybe,1
+host control,guarded-call,nonnull_candidates,1
+host control,guarded-call,integer_addresses,0
+host control,guarded-call,unknown_writers,1
+host control,guarded-call,pass,1
+host control,unknown-alias,candidate_nonnull,0
+host control,unknown-alias,effective_nullable,1
+host control,unknown-alias,writes,1
+host control,unknown-alias,nulls,0
+host control,unknown-alias,maybe,0
+host control,unknown-alias,nonnull_candidates,1
+host control,unknown-alias,integer_addresses,0
+host control,unknown-alias,unknown_writers,1
+host control,unknown-alias,pass,1
+host control,partial,candidate_nonnull,0
+host control,partial,effective_nullable,1
+host control,partial,writes,1
+host control,partial,nulls,0
+host control,partial,maybe,0
+host control,partial,nonnull_candidates,1
+host control,partial,integer_addresses,0
+host control,partial,unknown_writers,1
+host control,partial,pass,1
+host control,bulk,candidate_nonnull,0
+host control,bulk,effective_nullable,1
+host control,bulk,writes,1
+host control,bulk,nulls,0
+host control,bulk,maybe,0
+host control,bulk,nonnull_candidates,1
+host control,bulk,integer_addresses,0
+host control,bulk,unknown_writers,1
+host control,bulk,pass,1
+host control,asm,candidate_nonnull,0
+host control,asm,effective_nullable,1
+host control,asm,writes,1
+host control,asm,nulls,0
+host control,asm,maybe,0
+host control,asm,nonnull_candidates,1
+host control,asm,integer_addresses,0
+host control,asm,unknown_writers,1
+host control,asm,pass,1
+host control,module-asm-writer,candidate_nonnull,0
+host control,module-asm-writer,effective_nullable,1
+host control,module-asm-writer,writes,1
+host control,module-asm-writer,nulls,0
+host control,module-asm-writer,maybe,0
+host control,module-asm-writer,nonnull_candidates,1
+host control,module-asm-writer,integer_addresses,0
+host control,module-asm-writer,unknown_writers,1
+host control,module-asm-writer,pass,1
+host control,module-asm-empty,candidate_nonnull,1
+host control,module-asm-empty,effective_nullable,1
+host control,module-asm-empty,writes,1
+host control,module-asm-empty,nulls,0
+host control,module-asm-empty,maybe,0
+host control,module-asm-empty,nonnull_candidates,1
+host control,module-asm-empty,integer_addresses,0
+host control,module-asm-empty,unknown_writers,0
+host control,module-asm-empty,pass,1
+host control,initializer,candidate_nonnull,0
+host control,initializer,effective_nullable,1
+host control,initializer,writes,1
+host control,initializer,nulls,1
+host control,initializer,maybe,0
+host control,initializer,nonnull_candidates,1
+host control,initializer,integer_addresses,0
+host control,initializer,unknown_writers,0
+host control,initializer,pass,1
+host control,external-initializer,candidate_nonnull,0
+host control,external-initializer,effective_nullable,1
+host control,external-initializer,writes,1
+host control,external-initializer,nulls,0
+host control,external-initializer,maybe,0
+host control,external-initializer,nonnull_candidates,1
+host control,external-initializer,integer_addresses,0
+host control,external-initializer,unknown_writers,1
+host control,external-initializer,pass,1
+host control,poison-phi,candidate_nonnull,0
+host control,poison-phi,effective_nullable,1
+host control,poison-phi,writes,2
+host control,poison-phi,nulls,0
+host control,poison-phi,maybe,1
+host control,poison-phi,nonnull_candidates,1
+host control,poison-phi,integer_addresses,1
+host control,poison-phi,unknown_writers,0
+host control,poison-phi,pass,1
+host control,poison-freeze,candidate_nonnull,0
+host control,poison-freeze,effective_nullable,1
+host control,poison-freeze,writes,2
+host control,poison-freeze,nulls,0
+host control,poison-freeze,maybe,1
+host control,poison-freeze,nonnull_candidates,1
+host control,poison-freeze,integer_addresses,1
+host control,poison-freeze,unknown_writers,0
+host control,poison-freeze,pass,1
+host control,poison-gep,candidate_nonnull,0
+host control,poison-gep,effective_nullable,1
+host control,poison-gep,writes,2
+host control,poison-gep,nulls,0
+host control,poison-gep,maybe,1
+host control,poison-gep,nonnull_candidates,1
+host control,poison-gep,integer_addresses,1
+host control,poison-gep,unknown_writers,0
+host control,poison-gep,pass,1
+host control,nonnull-load,candidate_nonnull,0
+host control,nonnull-load,effective_nullable,1
+host control,nonnull-load,writes,2
+host control,nonnull-load,nulls,0
+host control,nonnull-load,maybe,1
+host control,nonnull-load,nonnull_candidates,1
+host control,nonnull-load,integer_addresses,0
+host control,nonnull-load,unknown_writers,0
+host control,nonnull-load,pass,1
+host control,nonnull-call,candidate_nonnull,0
+host control,nonnull-call,effective_nullable,1
+host control,nonnull-call,writes,2
+host control,nonnull-call,nulls,0
+host control,nonnull-call,maybe,1
+host control,nonnull-call,nonnull_candidates,1
+host control,nonnull-call,integer_addresses,0
+host control,nonnull-call,unknown_writers,1
+host control,nonnull-call,pass,1
+host control,undef-freeze,candidate_nonnull,0
+host control,undef-freeze,effective_nullable,1
+host control,undef-freeze,writes,2
+host control,undef-freeze,nulls,0
+host control,undef-freeze,maybe,1
+host control,undef-freeze,nonnull_candidates,1
+host control,undef-freeze,integer_addresses,0
+host control,undef-freeze,unknown_writers,0
+host control,undef-freeze,pass,1
+host control,pointer-cycle,candidate_nonnull,0
+host control,pointer-cycle,effective_nullable,1
+host control,pointer-cycle,writes,2
+host control,pointer-cycle,nulls,0
+host control,pointer-cycle,maybe,1
+host control,pointer-cycle,nonnull_candidates,1
+host control,pointer-cycle,integer_addresses,0
+host control,pointer-cycle,unknown_writers,0
+host control,pointer-cycle,pass,1
+host compatibility,bounded pointer writers,passed,9
+old analysis,guarded-source,expected assertion failure,1
+initial repair,guarded-null-valid,failed inference corrected,1
+core tables,prb_init,scalar identical,1
+core tables,prb_init,fields identical,1
+core tables,prb_init,sites identical,1
+core tables,prb_init,pointers identical,1
+core tables,prb_init,facts identical,1
+core field,prb_init/prb_data_ring.data,effective_nullable,1
+core field,prb_init/prb_desc_ring.descs,effective_nullable,1
+core field,prb_init/prb_desc_ring.infos,effective_nullable,1
+core tables,setup_log_buf,scalar identical,1
+core tables,setup_log_buf,fields identical,1
+core tables,setup_log_buf,sites identical,1
+core tables,setup_log_buf,pointers identical,1
+core tables,setup_log_buf,facts identical,1
+core field,setup_log_buf/prb_data_ring.data,effective_nullable,1
+core field,setup_log_buf/prb_desc_ring.descs,effective_nullable,1
+core field,setup_log_buf/prb_desc_ring.infos,effective_nullable,1
+core tables,setup_zone_pageset,scalar identical,1
+core tables,setup_zone_pageset,fields identical,1
+core tables,setup_zone_pageset,sites identical,1
+core tables,setup_zone_pageset,pointers identical,1
+core tables,setup_zone_pageset,facts identical,1
+core field,setup_zone_pageset/zone.per_cpu_pageset,effective_nullable,1
+core field,setup_zone_pageset/zone.per_cpu_zonestats,effective_nullable,1
+core tables,zone_pcp_init,scalar identical,1
+core tables,zone_pcp_init,fields identical,1
+core tables,zone_pcp_init,sites identical,1
+core tables,zone_pcp_init,pointers identical,1
+core tables,zone_pcp_init,facts identical,1
+core field,zone_pcp_init/zone.per_cpu_pageset,effective_nullable,1
+core field,zone_pcp_init/zone.per_cpu_zonestats,effective_nullable,1
+core tables,zone_pcp_reset,scalar identical,1
+core tables,zone_pcp_reset,fields identical,1
+core tables,zone_pcp_reset,sites identical,1
+core tables,zone_pcp_reset,pointers identical,1
+core tables,zone_pcp_reset,facts identical,1
+core field,zone_pcp_reset/zone.per_cpu_pageset,effective_nullable,1
+core field,zone_pcp_reset/zone.per_cpu_zonestats,effective_nullable,1
+core tables,ring,scalar identical,1
+core tables,ring,fields identical,1
+core tables,ring,sites identical,1
+core tables,ring,pointers identical,1
+core tables,ring,facts identical,1
+core tables,zone,scalar identical,1
+core tables,zone,fields identical,1
+core tables,zone,sites identical,1
+core tables,zone,pointers identical,1
+core tables,zone,facts identical,1
+differential table,baseline,writes,3
+differential table,baseline,nulls,2
+differential table,baseline,maybe,3
+differential table,baseline,nonnull_candidates,0
+differential table,baseline,initializers,2
+differential table,baseline,unknown_writers,5
+differential table,baseline,candidate_nonnull,0
+differential table,baseline,effective_nullable,1
+differential table,baseline,integer_addresses,2
+differential table,rule,writes,3
+differential table,rule,nulls,2
+differential table,rule,maybe,2
+differential table,rule,nonnull_candidates,1
+differential table,rule,initializers,2
+differential table,rule,unknown_writers,5
+differential table,rule,candidate_nonnull,0
+differential table,rule,effective_nullable,1
+differential table,rule,integer_addresses,2
+KVM differential,bpf,records,2048
+KVM differential,bpf,executor rc,0
+KVM differential,native,records,2048
+KVM differential,native,executor rc,0
+KVM differential,paired,differences,0
+KVM differential,bpf,processed instructions,31
+KVM differential,paired,input words preserved,5
+KVM differential,paired,neighbor markers preserved,2
+KVM differential,paired,pointer dereferences,0
+identity,bpf image,sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+identity,native image,sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+identity,BPF program,sha256,fb3d1a1391cd941ae9c50ae8fa13a4e93ed2552cea2b77cba603745d8e77f267
+identity,analysis source,sha256,8dfe8c384f8929f599bf6d382d53c08cedce8f20a07e5a3b1a8116ac356938b4
+identity,archive,sha256,cbd13ca2eaadaa5b019967d20494c8c418774fd0e02c812a52b8fa1cb926370d
+identity,L1 kernel,revision,35c68d729ed4398a4f3ecce1bfabdf58bb9da4e0
+identity,LLVM,version,18.1.3
+preceding WK hub,__mod_zone_page_state,compiled,True
+preceding WK hub,__mod_zone_page_state,own_body_verdict,rejected
+preceding WK hub,__mod_zone_page_state,reason,pointer_provenance: # invalid mem access 'mem_or_null'
+preceding WK hub,__mod_zone_page_state,owner,U
+preceding WK hub,_prb_read_valid,compiled,True
+preceding WK hub,_prb_read_valid,own_body_verdict,rejected
+preceding WK hub,_prb_read_valid,reason,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+preceding WK hub,_prb_read_valid,owner,U
+preceding WK fixed six-hub delta,,previous_raw,results/wk-hubs-20261012T050258018668Z
+preceding WK fixed six-hub delta,,compiled,1
+preceding WK fixed six-hub delta,,own_body_admitted,0
+preceding WK fixed six-hub delta,,closure_complete,0
+preceding WK hub diagnostic change,__mod_zone_page_state,previous,assembly: typed CPU/context storage binding required
+preceding WK hub diagnostic change,__mod_zone_page_state,current,pointer_provenance: # invalid mem access 'mem_or_null'
+current rule,WK containing measurement,pending,1
+current rule,original admission gains,count,0
+annotations,added,count,0
+annotations,total,count,1
+raw,source archive,bytes,7147229

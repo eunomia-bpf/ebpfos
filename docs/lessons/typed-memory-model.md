@@ -211,6 +211,16 @@ temporary NULL and poison states are early counterexamples to the shortcut;
 the census's unresolved writers explain why a positive sample cannot close
 the proof. [Native cases and coverage](../history/data/proto-list-tree-writer-phases-20261010.md).
 
+Query source nonzero evidence at the store instruction, with dominance:
+a check on a different value, another path or a later instruction does not
+establish the stored value's address. Linux's address-zero-permitted LLVM
+model can suppress ordinary nonnull inference even for an explicit source
+NULL comparison. The [guarded-writer control/CSV](../../experiments/u-imports/guarded-writer-facts-20261012.md)
+retains that initial failed inference, checks the comparison separately and
+passes 31 fact controls plus 2,048 separate-native KVM effect records. The
+evidence still establishes only nonzero bits, with every effective field
+nullable and no core admission gain.
+
 ## Related lessons
 
 [loaded pointer is scalar](loaded-pointer-is-scalar.md), [percpu delta](percpu-delta.md), [function type safety units](function-type-safety-units.md).

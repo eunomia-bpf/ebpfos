@@ -4,8 +4,15 @@
 #include <cstring>
 #include <fstream>
 #include <vector>
+#ifdef GUARDED_WRITER
+#define WRITER guarded_writer
+#define WRITER_NAME "guarded_writer"
+#else
+#define WRITER bounded_writer
+#define WRITER_NAME "bounded_writer"
+#endif
 #ifdef NATIVE
-extern "C" int bounded_writer(void *);
+extern "C" int WRITER(void *);
 #else
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>
@@ -21,7 +28,7 @@ int main(int argc, char **argv) {
     int rc=bpf_object__load(object);
     std::ofstream("/output/execute.verifier") << log.data();
     if (rc) return 4;
-    auto *program=bpf_object__find_program_by_name(object,"bounded_writer");
+    auto *program=bpf_object__find_program_by_name(object,WRITER_NAME);
     if (!program) return 5;
 #endif
     FILE *file=fopen(argv[2],"rb");
@@ -31,15 +38,20 @@ int main(int argc, char **argv) {
     while (fread(data,sizeof(data),1,file)==1) {
         memcpy(before,data,sizeof(data));
 #ifdef NATIVE
-        if (bounded_writer(data)) return 7;
+        if (WRITER(data)) return 7;
 #else
         LIBBPF_OPTS(bpf_test_run_opts, run, .ctx_in=data, .ctx_size_in=sizeof(data));
         if (bpf_prog_test_run_opts(bpf_program__fd(program),&run) || run.retval) return 7;
 #endif
         unsigned selected=unsigned(before[0])&1;
+        uint64_t expected[2]={before[1],before[2]};
+#ifdef GUARDED_WRITER
+        if (before[0]) expected[selected]=before[0];
+#else
+        expected[selected]=0;
+#endif
         if (memcmp(data,before,5*sizeof(uint64_t)) ||
-            data[5]!=(selected ? before[1] : 0) ||
-            data[6]!=(selected ? 0 : before[2]) ||
+            data[5]!=expected[0] || data[6]!=expected[1] ||
             data[7]!=before[3] || data[8]!=before[4]) return 8;
         printf("ARRAY,%u,%u,%llu,%llu,%llu,%llu\n",cases,selected,
                (unsigned long long)data[5],(unsigned long long)data[6],

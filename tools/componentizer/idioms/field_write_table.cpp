@@ -7,6 +7,7 @@
 #include "locked_bits_footprint.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/ConstantRange.h"
+#include "llvm/IR/Dominators.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
@@ -366,6 +367,18 @@ struct PointerFact {
   std::string name;
   unsigned writes=0, nulls=0, maybe=0, candidates=0, initializers=0, integerAddresses=0;
 };
+static bool nonzeroAtStore(Value *value, Instruction &store,
+                           const DataLayout &layout, DominatorTree &dominance) {
+  if (isKnownNonZero(value,layout,0,nullptr,&store,&dominance))return true;
+  if (!value->getType()->isPointerTy())return false;
+  // Linux permits address zero in LLVM's memory model. That blocks generic
+  // nonnull inference even when the source explicitly compares this value
+  // with NULL. The comparison still establishes nonzero address bits at this
+  // store, never a pointee, lifetime, publication or destination permission.
+  auto implied=isImpliedByDomCondition(CmpInst::ICMP_NE,value,
+      ConstantPointerNull::get(cast<PointerType>(value->getType())),&store,layout);
+  return implied && *implied;
+}
 // A field has one nullability fact regardless of the enclosing view used by
 // a writer. In particular, T.member and outer.embedded.member must not become
 // independent facts. Array instances likewise share their element field;
@@ -443,6 +456,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
   for (Function &function:module) {
     if (function.isDeclaration() || function.isIntrinsic()) continue;
     const auto *signature=prototype(function,image);
+    DominatorTree dominance(function);
     std::set<std::tuple<unsigned,uint64_t,unsigned,std::string>> authority;
     for (Instruction &instruction:instructions(function)) {
       Value *destination=nullptr,*value=nullptr;
@@ -509,7 +523,8 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
           if (origin==PointerOrigin::IntegerAddress) {
             if (first) { ++fact->maybe;++fact->integerAddresses; }
             obligation="integer_address_not_pointee";
-          } else if (origin==PointerOrigin::Source && isKnownNonZero(value,layout)) {
+          } else if (origin==PointerOrigin::Source &&
+                     nonzeroAtStore(value,instruction,layout,dominance)) {
             if (first) ++fact->candidates;
             obligation="verify_nonnull_pointee";
           } else {

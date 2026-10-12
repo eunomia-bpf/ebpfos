@@ -1,11 +1,21 @@
 # U — generic effect compiler rules
 
+[Source-checked writer facts/CSV](guarded-writer-facts-20261012.md) now use
+store-site dominance, including Linux IR that permits address zero. 31 fact
+controls, nine bounded-writer controls and 2,048 separate-native KVM guarded
+store records pass. Seven core queries retain all five tables; no field
+promotion or original admission gain. WK's next containing measurement is
+pending. Annotations added 0, total 1.
+
 [Variable GS operands/CSV](variable-cpu-addresses-20261012.md) now emit the
 zone and SRCU notifier bodies in a scoped compiler pair. 69 host controls
 and 1,024 separate-native KVM records pass; unchecked indices and NULL still
 reject. Zone's scoped load stops at its nullable formal before the CPU reload;
 ring still rejects its maybe-NULL descriptor at 32 instructions. No original
-admission gain or new non-null field; WK containing measurement pending.
+admission gain or new non-null field. WK's
+[containing scoped check](../../docs/history/wk-runs/wk-hubs-20261012T052253071530Z.md)
+confirms zone compiles: six-hub delta +1 compiled / +0 admitted / +0 closed;
+zone now rejects nullable memory access and ring retains nullable arithmetic.
 Annotations added 0, total 1. The preceding `83ff19e9c` writer repair has WK
 containing six-hub delta 0/0/0.
 

@@ -50,7 +50,10 @@ Last-resort annotations live in one separate file, with a justification each,
 at type/field level only. They add obligations checked at every store, never
 unchecked assumptions or per-function exceptions. [SSA origin accounting](../../experiments/u-imports/pointer-origins-20261010.md)
 excludes integer addresses and unproved loads/calls. Effective facts stay
-nullable. **Annotations added: 1**, in
+nullable. [Store-site source checks](../../experiments/u-imports/guarded-writer-facts-20261012.md)
+use dominating NULL comparisons, including address-zero-permitted Linux IR,
+only as nonzero-address evidence; they grant no pointee, lifetime or field
+read contract. **Annotations added: 1**, in
 [kernel's field file](../../kernel/tools/bpf/resolve_btfids/field-obligations.tsv):
 `__percpu_layout.current_task: nonnull`. It protects an existing stock helper
 promise, is checked at every typed store/KOperation proof, and requires a
