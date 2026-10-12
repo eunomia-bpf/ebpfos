@@ -31,3 +31,9 @@ identity,native_image,sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b6413
 identity,selected_real_source,sha256,93fbd46fb7a1fc095183f96f0a323461202afa87aca471dd6ff99037e765b965
 identity,fixed_original_ELF,sha256,cbc43d9040eac8950687c799937707157c716f45bec2bfdc1b91f698014f4a42
 identity,read_control_ELF,sha256,ed2686ae97ddd6e0fac38cdd8d050501d79ef9bc0dce82e63aba731b8156b7f3
+WK scoped,six hubs,revision,177bec5bbce023e1d852fed01664d55650308563
+WK scoped,six hubs,raw,results/wk-hubs-20261012T013553593767Z/
+WK scoped,six hubs,compiled_delta,0
+WK scoped,six hubs,own_body_delta,0
+WK scoped,six hubs,closure_delta,0
+WK scoped,six hubs,diagnostic_changes,2

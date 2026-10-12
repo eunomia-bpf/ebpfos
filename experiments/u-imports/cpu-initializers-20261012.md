@@ -35,5 +35,8 @@ Raw **`results/u-cpu-initializers-20261012/`**, [CSV](cpu-initializers-20261012.
 frozen C++ sources, selected inputs, paired tables, controls and complete
 KVM open failure are compressed. LLVM 18.1.3, fixture-free L1 `35c68d729`,
 image `1d1d9af62b94`, unchanged verifier limits. No whole-image batch, kernel
-change or read promotion. Annotations **+0 / 1 total**. WK acceptance remains
-pending; zone dynamic CPU storage and ring construction/nullability stay open.
+change or read promotion. Annotations **+0 / 1 total**. [WK containing scoped check](../../docs/history/wk-runs/wk-hubs-20261012T013553593767Z.md) at
+`177bec5bb` confirms both CPU preparation stops disappear, with six-hub
+compiled/own-body/closure delta **0/0/0** and two diagnostic changes. Its raw
+is `results/wk-hubs-20261012T013553593767Z/`. Full-image admission, zone dynamic
+CPU storage and ring construction/nullability remain open.

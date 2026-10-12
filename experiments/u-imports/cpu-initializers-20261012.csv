@@ -49,3 +49,9 @@ identity,fixed_field_tool,sha256,fc735382f30ef61cfcfaa398e340984156c6d9d1644b26b
 identity,nofault_ELF,sha256,9b5c77e9a1f3fd37eb03dff21848ebd1a9c9255442e628edd96a66b2950d12e9
 identity,L1_image,sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
 identity,core_input,sha256,40c0e5f300597c021529bac52d7b3cb6055093e6be6358719b5e81b0b7c052fa
+WK scoped,six hubs,revision,177bec5bbce023e1d852fed01664d55650308563
+WK scoped,six hubs,raw,results/wk-hubs-20261012T013553593767Z/
+WK scoped,six hubs,compiled_delta,0
+WK scoped,six hubs,own_body_delta,0
+WK scoped,six hubs,closure_delta,0
+WK scoped,six hubs,diagnostic_changes,2

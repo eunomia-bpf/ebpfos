@@ -2,7 +2,7 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| The load driver retains native per-CPU sections until GS lowering binds their original storage. | **0 admission gains.** Real `_prb_read_valid` and its six real callees now prepare; KVM rejects the unchanged nullable descriptor access at 32 processed instructions. Next containing WK check pending. | **1,024/1,024** read-only GS records match separate native Linux, 256 per CPU on four CPUs; five packet guards remain unchanged. |
+| The load driver retains native per-CPU sections until GS lowering binds their original storage. | **0 admission gains.** Real `_prb_read_valid` and its six real callees now prepare; KVM rejects the unchanged nullable descriptor access at 32 processed instructions. WK containing scoped check confirms the new failure. | **1,024/1,024** read-only GS records match separate native Linux, 256 per CPU on four CPUs; five packet guards remain unchanged. |
 
 WK's scoped hub result `005630747204Z` exposed the regression: preparation
 removed `.data..percpu..hot..cpu_number`, so subsequent GS lowering found zero
@@ -35,3 +35,9 @@ diagnostics are retained: an output-storage test was given an already repaired
 baseline, the scalar-only adapter refused GS assembly, and `--inspect` produced
 no bitcode. Corrected checks complete; none of those preparation mistakes is
 a verifier result. WK alone measures whole-image acceptance.
+
+[WK containing scoped check](../../docs/history/wk-runs/wk-hubs-20261012T013553593767Z.md) at `177bec5bb` independently
+confirms both CPU preparation stops disappear. The ring reaches the nullable
+pointer rejection; nofault-copy reaches unresolved storage binding. Fixed
+six-hub compiled/own-body/closure delta **0/0/0**, two diagnostic changes.
+Raw `results/wk-hubs-20261012T013553593767Z/`; full-image admission pending.

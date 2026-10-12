@@ -11,7 +11,7 @@ admission gain. Annotations +0 / total 1; publication proof remains open.
 native per-CPU section that the load driver erased before GS lowering.
 Real `_prb_read_valid` and all six real callees now prepare; KVM reaches its
 unchecked nullable descriptor and rejects at 32 processed instructions.
-**Zero admission gains**; next containing WK check pending. Read-only GS
+**Zero admission gains**; [WK containing scoped check](../../docs/history/wk-runs/wk-hubs-20261012T013553593767Z.md) confirms both CPU preparation stops disappear, six-hub delta 0/0/0. Full-image measurement remains pending. Read-only GS
 execution matches **1,024/1,024** separate-native records across four CPUs.
 Zone's dynamic index/live CPU producer remains open. Annotations +0 / total 1.
 
