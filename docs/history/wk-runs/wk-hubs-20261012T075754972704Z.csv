@@ -11,4 +11,4 @@ scoped context,,btf,
 scoped context,,loader,
 scoped context,,protocol,
 scoped context,,entries_executed,
-incomplete check,,state,running; no completed measurement
+incomplete check,,failure,No module named 'kvm_guest'
