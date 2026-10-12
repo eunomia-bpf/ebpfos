@@ -4,6 +4,17 @@ The recorded failure or scope limit shows why verbose verifier logs can fail a v
 
 ## What happened
 
+The [allocator region source-bound prototype/CSVs](../../experiments/proto/percpu-region-source-bound/analysis.md)
+retains the same named-log limitation in
+`results/proto-percpu-region-source-bound-20261012-03/`: level five (basic
+logging plus statistics) admits all four objects, but retains only the last
+observer's success. The `-04/` guest loads those exact objects on the same
+image at level six with a 64-MiB buffer. Complete logs retain the independently
+verified scan and observers, with identical work/states and loaded code sizes;
+the largest log is 26,646,447 bytes. Neither retry executes a source entry.
+The 1,488 separate native/JIT comparisons remain in `-02/`. Statistics-only
+negative logs there retain complete jump-budget failures; no limit is changed.
+
 The [October 12 PTE source-bound prototype/CSVs](../../experiments/proto/folio-pte-source-bound/analysis.md)
 retains two 64-MiB level-two ENOSPC logs in
 `results/proto-folio-pte-source-bound-20261012-02/`, each exactly 67,108,863

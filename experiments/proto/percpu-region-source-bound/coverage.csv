@@ -1,0 +1,9 @@
+pattern,cases,events,writes,zero_iteration,backward_hint,largest_region,largest_trace,raw
+0,66,29042,12402,6,0,0,3588,results/proto-percpu-region-source-bound-20261012-02
+1,66,16946,4298,6,45,524288,2056,results/proto-percpu-region-source-bound-20261012-02
+2,66,786,285,6,0,19,16,results/proto-percpu-region-source-bound-20261012-02
+3,66,846,282,6,15,28,15,results/proto-percpu-region-source-bound-20261012-02
+4,66,16890,4293,6,18,522285,2055,results/proto-percpu-region-source-bound-20261012-02
+5,66,28910,12354,6,0,33,3585,results/proto-percpu-region-source-bound-20261012-02
+6,66,826,277,6,30,1041,15,results/proto-percpu-region-source-bound-20261012-02
+7,66,672,234,6,15,31,15,results/proto-percpu-region-source-bound-20261012-02

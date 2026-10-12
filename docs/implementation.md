@@ -748,3 +748,17 @@ product, native registration or KOperation changes. Full-run WK native-set
 results remain pending at selection. Next distinct candidate:
 `pcpu_next_md_free_region`'s metadata-block extent and signed index relations,
 subject to WK re-ranking.
+
+The [allocator region source-bound prototype/CSVs](../experiments/proto/percpu-region-source-bound/README.md)
+admits the original `pcpu_next_md_free_region` loop at capacities 8/32/128/512
+with both capacity and nonnegative initial-offset bounds. Capacity alone still
+hits 8,193 jumps. Named scan work is 1,452/6,552/27,096/109,272 instructions,
+limits unchanged. All 1,488 separate native/eBPF KVM comparisons preserve both
+outputs, full memory images and 133,024 ordered reads/writes, zero errors.
+Both zero-iteration resets and hints preceding the requested offset are retained.
+These are private producer bounds; Linux-wide bound recovery and typed live
+allocator access remain open. No loop cut, encoding refinement, product change,
+native registration or KOperation. Build and incomplete named-log attempts remain
+recorded. Completed WK native-set ranking is pending at selection. Next distinct
+candidate: `pcpu_next_fit_region`'s request/alignment relations and cross-block
+fallback, subject to WK re-ranking.

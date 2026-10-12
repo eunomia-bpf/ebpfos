@@ -1,0 +1,7 @@
+variant,form,capacity,index_bound,load_rc,instructions,jit_bytes,map_bytes,record_bytes,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_scan,cases,events,reads,writes,errors,rejection,raw,execution_raw
+0,unrestricted,0,0,-7,0,0,0,48,1,1,0,278500,1000000,3295,3295,4,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-percpu-region-source-bound-20261012-02,unrun
+100512,capacity_only,512,0,-7,0,0,0,48,1,1,0,151594,1000000,2068,2068,4,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-percpu-region-source-bound-20261012-02,unrun
+8,capacity_and_index,8,1,0,238,1192,214096,48,1,1,0,1452,1000000,87,76,6,1,216,3274,2122,1152,0,,results/proto-percpu-region-source-bound-20261012-04,results/proto-percpu-region-source-bound-20261012-02
+32,capacity_and_index,32,1,0,238,1192,214096,48,1,1,0,6552,1000000,265,93,14,1,320,8478,5451,3027,0,,results/proto-percpu-region-source-bound-20261012-04,results/proto-percpu-region-source-bound-20261012-02
+128,capacity_and_index,128,1,0,238,1198,214096,48,1,1,0,27096,1000000,985,129,14,1,424,26354,16844,9510,0,,results/proto-percpu-region-source-bound-20261012-04,results/proto-percpu-region-source-bound-20261012-02
+512,capacity_and_index,512,1,0,238,1198,214096,48,1,1,0,109272,1000000,3865,321,14,1,528,94918,60493,34425,0,,results/proto-percpu-region-source-bound-20261012-04,results/proto-percpu-region-source-bound-20261012-02

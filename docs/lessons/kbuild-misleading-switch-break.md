@@ -85,6 +85,14 @@ helper-main repair host warnings. Attempt 02 then executes 496 native/BPF
 comparisons and 20,428 entry checks with zero errors. Both raw attempts and
 CSV verdicts remain separate; no warning policy is weakened.
 
+The [allocator region bound prototype/CSVs](../../experiments/proto/percpu-region-source-bound/analysis.md)
+repeats that host warning: `results/proto-percpu-region-source-bound-20261012-01/`
+compiles the selected LLVM/BPF objects, but an unbraced nested controller loop
+followed by object close stops Clang before any guest. Explicit outer braces
+and a separate close repair only controller layout. Run `-02/` completes 528
+native requests and 1,488 compiled comparisons with zero errors; the earlier
+build remains a build failure, not a verifier rejection or executed control.
+
 [Double-shift defined counts](double-shift-width-and-defined-count.md) records
 the successful native experiment;
 [analysis failure versus a collected run](analysis-failure-versus-collected-run.md)

@@ -1,0 +1,5 @@
+attempt,control_build_rc,native_rc,compiled_rc,diagnostic,raw
+1,1,unrun,unrun,unbraced nested loop followed by object close; host warning stops before guests,results/proto-percpu-region-source-bound-20261012-01
+2,0,0,0,compact logs retain all six work summaries; four admitted forms execute separate native comparisons,results/proto-percpu-region-source-bound-20261012-02
+3,0,unrun,0,level-one plus stats logs retain only final observer success; no source execution,results/proto-percpu-region-source-bound-20261012-03
+4,0,unrun,0,"level-two plus stats logs retain named scan and observers; exact four objects, no source execution",results/proto-percpu-region-source-bound-20261012-04
