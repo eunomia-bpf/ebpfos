@@ -1,74 +1,27 @@
 {
   "rows": [
     {
-      "compiled": true,
+      "compiled": false,
       "function": "_copy_from_user",
       "measurement": {
         "admitted": false,
-        "blocking_callees": [],
-        "compiled": true,
-        "compiler_message": "",
-        "compiler_stage": "compiled",
-        "errno": 13,
-        "failed_subprogram": "_copy_from_user",
+        "compiled": false,
+        "compiler_cause": "assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX",
+        "compiler_diagnostic": "opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX",
+        "compiler_message": "error: unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in _copy_from_user at line 2152604666",
+        "compiler_stage": "assembly-requirements",
         "function": "_copy_from_user",
-        "global_functions": 0,
-        "global_root_verified": false,
         "id": 15345,
         "input_ir_hash": "f34cab805654e8b71ddae8ff8714d1c64f9472722575f53695e287a0742e89d7",
-        "instructions": 37,
-        "load_instructions": 208,
-        "load_verification": "verifier_failure",
-        "load_verifier_class": "pointer_provenance",
-        "load_verifier_instruction": 33,
-        "load_verifier_message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first",
-        "loaded_global_bodies_not_admitted": [
-          "__ebpfos_asm_role_rep_movs_alternative_s_kw0_u_",
-          "_copy_from_user"
-        ],
-        "normalized_cause": "pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",
-        "own_body_evidence": {
-          "function": "_copy_from_user",
-          "instruction": 33,
-          "load_id": 15345,
-          "message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first",
-          "raw_function": "__wk_btf_5f636f70795f66726f6d5f75736572",
-          "subprogram": 1,
-          "verdict": "rejected"
-        },
-        "own_body_verdict": "rejected",
-        "rc": -13,
+        "instructions": null,
+        "normalized_cause": "assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX",
+        "own_body_verdict": "not_compiled",
         "shared_state_external": true,
-        "stage": "load",
-        "stock_verifier_attempted": true,
-        "subprogram_verdicts": [
-          {
-            "function": "_copy_from_user",
-            "instruction": 33,
-            "message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first",
-            "raw_function": "__wk_btf_5f636f70795f66726f6d5f75736572",
-            "subprogram": 1,
-            "verdict": "rejected"
-          }
-        ],
-        "verdict_cache_key": "3e56abd22d6429bc45862d179289737610e0514635e5fe069033dc516d509ea3",
-        "verdict_cache_origin": {
-          "archive": "0.tar.gz",
-          "load_id": 15345,
-          "run": "/workspaces/repository/results/wk-hubs-20261012T142839042146Z"
-        },
-        "verdict_cached": true,
-        "verification": "verifier_failure",
-        "verifier_class": "pointer_provenance",
-        "verifier_instruction": 33,
-        "verifier_log_bytes": 28854,
-        "verifier_log_capacity": 8388608,
-        "verifier_log_full": false,
-        "verifier_message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first"
+        "verification": "not_compiled"
       },
-      "own_body_verdict": "rejected",
+      "own_body_verdict": "not compiled",
       "owner": "P",
-      "reason": "pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first"
+      "reason": "assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX"
     },
     {
       "compiled": true,
@@ -347,6 +300,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T145848183462Z",
-  "note": "Pushed rules `d78022c12aa4`; verifier image `5685a9928bbe`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T145848183462Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0 (same image/BTF and hub population); 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T150408728268Z",
+  "note": "Pushed rules `57a8cdd98891`; verifier image `5685a9928bbe`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T150408728268Z.md). Fixed selected-hub compiled/own-body/closure delta -1/+0/+0 (same image/BTF and hub population); 1 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
