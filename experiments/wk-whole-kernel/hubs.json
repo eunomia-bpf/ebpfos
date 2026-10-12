@@ -4,39 +4,36 @@
       "compiled": true,
       "function": "_copy_from_user",
       "measurement": {
-        "admitted": false,
+        "admitted": true,
         "blocking_callees": [],
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
         "errno": 13,
-        "failed_subprogram": "_copy_from_user",
+        "failed_subprogram": "__ebpfos_asm_role_rep_movs_alternative_s_kw0_u_",
         "function": "_copy_from_user",
         "global_functions": 0,
-        "global_root_verified": false,
+        "global_root_verified": true,
         "id": 15345,
-        "input_ir_hash": "fc5d9fe0b2adabe79d02d7b182e1b7c381ea1b4447566a962a4873b5fa7a5dc3",
-        "instructions": 38,
-        "load_instructions": 209,
+        "input_ir_hash": "2f4f22f6a4d853c513a27c3e745000c79778f52aa0f360d175691dd13893a3c5",
+        "instructions": 36,
+        "load_instructions": 207,
         "load_verification": "verifier_failure",
-        "load_verifier_class": "pointer_provenance",
-        "load_verifier_instruction": 34,
-        "load_verifier_message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first",
+        "load_verifier_class": "other",
+        "load_verifier_instruction": 56,
+        "load_verifier_message": "R1 type=scalar expected=fp",
         "loaded_global_bodies_not_admitted": [
-          "__ebpfos_asm_role_rep_movs_alternative_s_kw0_u_",
-          "_copy_from_user"
+          "__ebpfos_asm_role_rep_movs_alternative_s_kw0_u_"
         ],
-        "normalized_cause": "pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",
+        "normalized_cause": null,
         "own_body_evidence": {
           "function": "_copy_from_user",
-          "instruction": 34,
           "load_id": 15345,
-          "message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first",
           "raw_function": "__wk_btf_5f636f70795f66726f6d5f75736572",
           "subprogram": 1,
-          "verdict": "rejected"
+          "verdict": "admitted"
         },
-        "own_body_verdict": "rejected",
+        "own_body_verdict": "admitted",
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -44,25 +41,31 @@
         "subprogram_verdicts": [
           {
             "function": "_copy_from_user",
-            "instruction": 34,
-            "message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first",
             "raw_function": "__wk_btf_5f636f70795f66726f6d5f75736572",
             "subprogram": 1,
+            "verdict": "admitted"
+          },
+          {
+            "function": "__ebpfos_asm_role_rep_movs_alternative_s_kw0_u_",
+            "instruction": 56,
+            "message": "R1 type=scalar expected=fp",
+            "raw_function": "__wk_btf_5f5f656270666f735f61736d5f726f6c655f7265705f6d6f76735f616c7465726e61746976655f735f6b77305f755f",
+            "subprogram": 2,
             "verdict": "rejected"
           }
         ],
-        "verdict_cache_key": "8d68b932e00ce2233e651635dfb1e08eb9c83134298cb8568e63d948237f13d6",
-        "verification": "verifier_failure",
-        "verifier_class": "pointer_provenance",
-        "verifier_instruction": 34,
-        "verifier_log_bytes": 28702,
+        "verdict_cache_key": "da792d277245f45e3605942975b9767c2d4c17282237537a23de4b14220e25e2",
+        "verification": "admitted",
+        "verifier_class": null,
+        "verifier_instruction": null,
+        "verifier_log_bytes": 40420,
         "verifier_log_capacity": 8388608,
         "verifier_log_full": false,
-        "verifier_message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first"
+        "verifier_message": ""
       },
-      "own_body_verdict": "rejected",
+      "own_body_verdict": "admitted",
       "owner": "P",
-      "reason": "pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first"
+      "reason": "later loaded-body barrier: other"
     },
     {
       "compiled": true,
@@ -73,61 +76,43 @@
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
-        "errno": 13,
-        "failed_subprogram": "copy_from_kernel_nofault",
+        "errno": 28,
+        "failed_subprogram": null,
         "function": "copy_from_kernel_nofault",
         "global_functions": 0,
         "global_root_verified": false,
         "id": 11038,
-        "input_ir_hash": "b887e4a29ac0a5db4f9714fa32a1e41c1189b353fec41fb94978b4a45f902320",
-        "instructions": 91,
-        "load_instructions": 126,
+        "input_ir_hash": "1e59eaee076748689bb78e9d951f46688519f0cdee63f8e4806bab3da488dd40",
+        "instructions": 115,
+        "load_instructions": 150,
         "load_verification": "verifier_failure",
-        "load_verifier_class": "pointer_provenance",
-        "load_verifier_instruction": 36,
-        "load_verifier_message": "Possibly NULL pointer passed to trusted arg0",
+        "load_verifier_class": "verifier_limit",
+        "load_verifier_instruction": 47,
+        "load_verifier_message": "The sequence of 8193 jumps is too complex.",
         "loaded_global_bodies_not_admitted": [
           "copy_from_kernel_nofault",
           "copy_from_kernel_nofault_allowed",
           "do_no_restart_syscall"
         ],
-        "normalized_cause": "pointer_provenance: Possibly NULL pointer passed to trusted arg0",
-        "own_body_evidence": {
-          "function": "copy_from_kernel_nofault",
-          "instruction": 36,
-          "load_id": 11038,
-          "message": "Possibly NULL pointer passed to trusted arg0",
-          "raw_function": "__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c74",
-          "subprogram": 1,
-          "verdict": "rejected"
-        },
-        "own_body_verdict": "rejected",
-        "rc": -13,
+        "normalized_cause": "verifier_limit: The sequence of # jumps is too complex.",
+        "own_body_verdict": "not_checked",
+        "rc": -28,
         "shared_state_external": true,
         "stage": "load",
         "stock_verifier_attempted": true,
-        "subprogram_verdicts": [
-          {
-            "function": "copy_from_kernel_nofault",
-            "instruction": 36,
-            "message": "Possibly NULL pointer passed to trusted arg0",
-            "raw_function": "__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c74",
-            "subprogram": 1,
-            "verdict": "rejected"
-          }
-        ],
-        "verdict_cache_key": "65df40633454fa9870bc7d22d1a34b87620f7b3b8d3415758bc4264386df8c7b",
-        "verification": "verifier_failure",
-        "verifier_class": "pointer_provenance",
-        "verifier_instruction": 36,
-        "verifier_log_bytes": 20094,
-        "verifier_log_capacity": 8388608,
-        "verifier_log_full": false,
-        "verifier_message": "Possibly NULL pointer passed to trusted arg0"
+        "subprogram_verdicts": [],
+        "verdict_cache_key": "4319f4c976754f1e7cb2900a0bd341a352e05277da6ac9dfaea44d050d89272b",
+        "verification": "not_checked",
+        "verifier_class": "load_entry",
+        "verifier_instruction": null,
+        "verifier_log_bytes": 67108863,
+        "verifier_log_capacity": 67108864,
+        "verifier_log_full": true,
+        "verifier_message": "The sequence of 8193 jumps is too complex."
       },
-      "own_body_verdict": "rejected",
+      "own_body_verdict": "not checked",
       "owner": "V (U storage)",
-      "reason": "pointer_provenance: Possibly NULL pointer passed to trusted arg0"
+      "reason": "verifier_limit: The sequence of # jumps is too complex."
     },
     {
       "binding": {
@@ -664,7 +649,7 @@
             "verdict": "rejected"
           }
         ],
-        "verdict_cache_key": "c89fa53d2b89ec7ce17e32e06b4c6c8f668887c20854c0e48545cc5684ad5c3e",
+        "verdict_cache_key": "1552eba1f7f89ff1d4f839fba60de92d6c196f7ae66f22c977070d1085731b3d",
         "verification": "verifier_failure",
         "verifier_class": "pointer_provenance",
         "verifier_instruction": 14,
@@ -692,7 +677,7 @@
         "global_functions": 0,
         "global_root_verified": false,
         "id": 5300,
-        "input_ir_hash": "ea9438461430abc7fc816999bfce0a49dfd2741a3bac769c7f3c97d74bb307c7",
+        "input_ir_hash": "4f700f4ac1fc06df897dfaa10a9df23b11adfdc7ca3d93ad2bbffec4e995d2d7",
         "instructions": 205,
         "load_instructions": 799,
         "load_verification": "verifier_failure",
@@ -739,7 +724,7 @@
             "verdict": "rejected"
           }
         ],
-        "verdict_cache_key": "f0bd8557ee07e454d2dc1bfca6041f3cdcf79bb5a7472a3a4bce583d6470f927",
+        "verdict_cache_key": "cacaffe0e97f226d7cf28aee3560048f92988c3265e14553775e0bdd517ff70d",
         "verification": "verifier_failure",
         "verifier_class": "pointer_provenance",
         "verifier_instruction": 35,
@@ -753,6 +738,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T165427492809Z",
-  "note": "Pushed rules `43d7c7600244`; verifier image `5685a9928bbe`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T165427492809Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0 (same image/BTF and hub population); 2 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T171327389732Z",
+  "note": "Pushed rules `2b423619f169`; verifier image `9534c876d19e`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T171327389732Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+1/+0 (context or population transition); 2 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
