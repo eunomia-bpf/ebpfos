@@ -80,3 +80,13 @@ retained,/workspaces/repository/.build/u-gs-xadd/kernel/vmlinux,sha256,fab0baecb
 retained,/workspaces/repository/.build/u-narrow-gs-xadd/image/.config,sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
 retained,/workspaces/repository/.build/u-narrow-gs-xadd/image/arch/x86/boot/bzImage,sha256,00e0f3a3c79186f999d826df014b4e2530e2e14fc523886017928b5aff6d7f7c
 retained,/workspaces/repository/.build/u-narrow-gs-xadd/image/vmlinux,sha256,2c4aafe3a9455219c7d08fefccc067f43fee34fb6044b1f1c182af1915052c91
+outcome,,state,retired
+outcome,,removed_files,97883
+outcome,,removed_allocated_bytes,1147674624
+outcome,,retained_asset_hashes_unchanged,True
+outcome,,private_source_hashes_unchanged,True
+outcome,,active_references_before_removal,0
+outcome,,disk_used_percent,84.85518790234129
+outcome,,compiler_calls,0
+outcome,,kvm_calls,0
+retained private,/workspaces/repository/.build/u-gs-xadd/kernel-source/arch/x86/net/bpf_jit_comp.c,sha256 before/after,427cef18a4103fba848bb830958ac652a5ca4f74cd2f6794b1d2a2b486ff9389
