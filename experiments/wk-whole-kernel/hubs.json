@@ -31,6 +31,8 @@
         ],
         "normalized_cause": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#",
         "own_body_verdict": "not_checked",
+        "preparation_cache_key": "bef8fd3f9dbe1200e7c89e1161826d19ec9fa810290f630d62b0f919c063b0bf",
+        "preparation_cached": true,
         "rc": -22,
         "shared_state_external": true,
         "stage": "load",
@@ -87,6 +89,8 @@
         ],
         "normalized_cause": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#",
         "own_body_verdict": "not_checked",
+        "preparation_cache_key": "4907cdc8bd479a37a0224db8cd0f077e007d1fe368d50a7b1afe72981a00d87c",
+        "preparation_cached": true,
         "rc": -22,
         "shared_state_external": true,
         "stage": "load",
@@ -285,6 +289,8 @@
           "verdict": "rejected"
         },
         "own_body_verdict": "rejected",
+        "preparation_cache_key": "ffba8b5199d51740e3668141aedf49064a8c907bc7167da3dcf7999ae00771bb",
+        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -319,6 +325,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T063805206471Z",
-  "note": "Pushed rules `bc7c7266e390`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T063805206471Z.md). Fixed six-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T070316853913Z",
+  "note": "Pushed rules `1be01a247c70`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T070316853913Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
