@@ -41,6 +41,7 @@
 #include "koperation_data.h"
 #include "koperation_result.h"
 #include "koperation_emitter.h"
+#include "../idioms/buffer_suffix_sets.h"
 #include <cstdlib>
 #include <cstdio>
 #include <map>
@@ -1224,7 +1225,7 @@ struct Lower : PassInfoMixin<Lower> {
         F.removeFnAttr(name);
     }
     unsigned pushf64BtfId = koperation_data::descriptorId(M, "pushf64");
-    unsigned changed = 0, unmapped = 0;
+    unsigned changed = ebpfos::lowerBufferSuffixSets(M), unmapped = 0;
     if (x86Source)
       for (Function &function : M)
         if (!function.isDeclaration())

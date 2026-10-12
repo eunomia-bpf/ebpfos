@@ -32,3 +32,5 @@ Exercise real compiler-produced annotations and repeat the pass on its own outpu
 ## Related lessons
 
 [Unused pointer prototypes](unused-pointer-prototype-checks.md), [complete debug graphs](recursive-debug-graph-construction.md), [retained scope ownership](cloned-retained-debug-scopes.md), [physical result prototypes](physical-void-result-btf.md).
+
+The October 12 [buffer suffix control/CSV](../../experiments/v-verifier/BUFFER-SUFFIX-20261012.md) repeats the typed-array assertion while reading compiler-produced `arg:sz` tuples. Its corrected reader validates raw `MDOperand` nodes and both strings; positive, excluded, descriptor-absent and repeat controls pass. The failed `host/bound.log` is retained under `results/v-buffer-stos-20261012/`.

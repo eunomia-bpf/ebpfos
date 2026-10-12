@@ -49,3 +49,5 @@ Record loader capabilities and audit scratch initialization. Do not infer source
 ## Related lessons
 
 [source less admissions](source-less-admissions.md), [shared state extraction](shared-state-extraction.md), [global verification attribution](global-verification-attribution.md).
+
+The October 12 [buffer suffix control/CSV](../../experiments/v-verifier/BUFFER-SUFFIX-20261012.md) initially expects two uninitialized-prefix reads to reject. Both admit, never execute; full-span `use: fp0-8 fp0-16` is present. A direct uninitialized read before any global/operation call also admits. The actual frozen source enables `allow_uninit_stack` through CAP_PERFMON (CAP_SYS_ADMIN also satisfies it), and both direct/helper reads honor it. The calibrated matrix retains these as privileged load-only admissions; no verifier initialization restriction is added. Raw failed expectations and corrected KVM logs: `results/v-buffer-stos-20261012/`.

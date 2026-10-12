@@ -146,6 +146,7 @@ struct Bind : PassInfoMixin<Bind> {
             "u64(u64,void*,u32*)");
     abis.emplace("fault_rep_movsb","u64(void*,u64,void*)");
     abis.emplace("fault_rep_movsq","u64(void*,u64,void*)");
+    abis.emplace("buffer_stosb","u64(void*,u64,u64,u64,u64)");
     abis.emplace("irq_restore_if","void(unsigned long*)");
     abis.emplace("user_access_open","u64()");
     abis.emplace("user_access_close","u64(void*)");

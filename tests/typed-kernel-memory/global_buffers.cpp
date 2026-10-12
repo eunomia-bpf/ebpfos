@@ -44,9 +44,11 @@ struct Program {
   code.push_back(copy(1,10));code.push_back(I(BPF_ALU64|BPF_ADD|BPF_K,1,0,0,-int(bytes)));
   code.push_back(mov(2,count));
  }
- void finish(const std::vector<bpf_insn> &body,bool zero_return=false) {
+ void finish(const std::vector<bpf_insn> &body,bool zero_return=false,
+             const std::vector<bpf_insn> &after_call={}) {
   unsigned call=code.size();code.push_back(I(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_CALL));
   if(zero_return)code.push_back(mov(0,0));
+  code.insert(code.end(),after_call.begin(),after_call.end());
   code.push_back(exit_());start=code.size();code[call].imm=start-call-1;
   code.insert(code.end(),body.begin(),body.end());
  }
@@ -139,6 +141,55 @@ int main() {
   check("bulk-pointer-advanced",p,body,false);}
  {Program p(true,false,false,false,false,true);buffers(p);auto body=bulk;
   body.insert(body.begin(),I(BPF_ALU64|BPF_XOR|BPF_K,3,0,0,7));check("bulk-count-transformed",p,body,false);}
+ int stos=0;
+ {btf *types=btf__load_vmlinux_btf();stos=btf__find_by_name_kind(types,"bpf_ebpfos_kop_buffer_stosb",BTF_KIND_FUNC);btf__free(types);}
+ if(stos>0) {
+  auto window=[&](int offset,int count) {
+   uint64_t payload=uint64_t(stos)<<8;
+   return std::vector<bpf_insn>{mov(3,offset),mov(4,count),mov(5,89),
+    I(BPF_ALU64|BPF_MOV|BPF_K,payload&15,BPF_PSEUDO_KOP_SIDECAR,(payload>>4)&65535,payload>>20),
+    I(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_KOP_CALL,0,stos),exit_()};
+  };
+  {Program p;p.stack(16,16);check("window-forward",p,window(8,8),true);}
+  {Program p;p.code={mov(1,0),mov(2,0)};check("window-zero-null",p,window(0,0),true);}
+  {Program p;p.code={mov(1,0),mov(2,1)};check("window-null-nonzero",p,window(0,0),false);}
+  {Program p;p.stack(8,16);check("window-caller-extent",p,window(0,1),false);}
+  {Program p(true,true);p.stack(16,16);check("window-readonly",p,window(8,8),false);}
+  {Program p;p.stack(16,16);auto body=window(0,1);
+   body.insert(body.begin(),I(BPF_ALU64|BPF_ADD|BPF_K,2,0,0,1));check("window-transformed-size",p,body,false);}
+  for(bool partial:{false,true}) {
+   Program p;p.stack(16,16);
+   if(partial)p.code.erase(p.code.begin()+1);
+   else p.code.erase(p.code.begin(),p.code.begin()+2);
+   p.finish(window(8,8),false,{I(BPF_LDX|BPF_B|BPF_MEM,0,10,-16)});
+   // CAP_PERFMON permits uninitialized stack reads in stock Linux. These
+   // admissions calibrate that privilege policy; they are never executed.
+   int fd=p.load(partial?"window-partial-uninitialized-prefix":"window-uninitialized-prefix",-1,0,true);
+   failures+=fd<0;if(fd>=0)close(fd);
+  }
+  {Program p;p.code={I(BPF_LDX|BPF_B|BPF_MEM,0,10,-16),mov(1,0),mov(2,0)};
+   p.finish({mov(0,0),exit_()});
+   int fd=p.load("privileged-direct-uninitialized-baseline",-1,0,true);failures+=fd<0;if(fd>=0)close(fd);}
+  // Executed admitted controls check the full caller buffer and the result,
+  // including wraparound/out-of-span windows. No rejected program executes.
+  for(auto item:{std::pair<int,int>{0,16},{8,8},{16,0},{17,0},{16,1},{-1,1},{0,-1}}) {
+   int offset=item.first,count=item.second;
+   bool valid=offset>=0 && offset<=16 && count>=0 && count<=16-offset;
+   Program p;p.stack(16,16);std::vector<bpf_insn> after;
+   after.push_back(jump(BPF_JNE,0,valid?0:-1,0));
+   for(int i=0;i<16;++i) {
+    after.push_back(I(BPF_LDX|BPF_B|BPF_MEM,0,10,-16+i));
+    after.push_back(jump(BPF_JNE,0,valid && i>=offset && i-offset<count?89:0,0));
+   }
+   after.push_back(mov(0,0));after.push_back(exit_());unsigned failure=after.size();after.push_back(mov(0,1));
+   for(unsigned i=0;i<failure;++i)if(after[i].code==(BPF_JMP|BPF_JNE|BPF_K))after[i].off=failure-i-1;
+   p.finish(window(offset,count),false,after);
+   std::string name="window-execute-"+std::to_string(offset)+"-"+std::to_string(count);
+   int fd=p.load(name.c_str(),-1,0,true);bool passed=false;
+   if(fd>=0) {LIBBPF_OPTS(bpf_test_run_opts,run);int rc=bpf_prog_test_run_opts(fd,&run);passed=!rc && !run.retval;close(fd);}
+   failures+=!passed;printf("WINDOW_EXEC offset=%d count=%d valid=%d passed=%d executed=%d\n",offset,count,valid,passed,fd>=0);
+  }
+ }
  {Program target(false,false,false,false,true);target.stack(8,16);target.finish({mov(0,0),exit_()},true);
   int fd=target.load("freplace-target",-1,0,true,true);if(fd<0)++failures;
   else {Program replacement(true,false,false,false,true);replacement.stack(8,16);

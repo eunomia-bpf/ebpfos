@@ -1,0 +1,60 @@
+kind,case,expected,observed,scope,detail,raw_member
+KVM load,guarded-write,0,0,never executed at load,13,controls-kvm.log.gz
+KVM load,zero-null,1,1,never executed at load,0,controls-kvm.log.gz
+KVM load,nonnull-zero-null,0,0,never executed at load,22,controls-kvm.log.gz
+KVM load,nonzero-null,0,0,never executed at load,22,controls-kvm.log.gz
+KVM load,caller-extent,0,0,never executed at load,22,controls-kvm.log.gz
+KVM load,unguarded-write,0,0,never executed at load,13,controls-kvm.log.gz
+KVM load,one-byte-overrun,0,0,never executed at load,13,controls-kvm.log.gz
+KVM load,readonly-write,0,0,never executed at load,13,controls-kvm.log.gz
+KVM load,signed-count,0,0,never executed at load,22,controls-kvm.log.gz
+KVM load,size-limit,0,0,never executed at load,13,controls-kvm.log.gz
+KVM load,unbounded-count,0,0,never executed at load,13,controls-kvm.log.gz
+KVM load,alias-delta-overrun,0,0,never executed at load,13,controls-kvm.log.gz
+KVM load,alu32-width,0,0,never executed at load,13,controls-kvm.log.gz
+KVM load,guarded-cursor,0,0,never executed at load,13,controls-kvm.log.gz
+KVM load,readonly-read,0,0,never executed at load,13,controls-kvm.log.gz
+KVM load,user-address-value,1,1,never executed at load,0,controls-kvm.log.gz
+KVM load,user-address-read,0,0,never executed at load,13,controls-kvm.log.gz
+KVM load,kernel-pointer-address,0,0,never executed at load,22,controls-kvm.log.gz
+KVM load,typed-write-erasure,0,0,never executed at load,22,controls-kvm.log.gz
+KVM load,opaque-boundary,1,1,never executed at load,0,controls-kvm.log.gz
+KVM load,untrusted-readonly-buffer,0,0,never executed at load,13,controls-kvm.log.gz
+KVM load,service-null-nonzero,0,0,never executed at load,13,controls-kvm.log.gz
+KVM load,service-null-zero,1,1,never executed at load,0,controls-kvm.log.gz
+KVM load,bulk-forward,1,1,never executed at load,0,controls-kvm.log.gz
+KVM load,bulk-count-expanded,0,0,never executed at load,13,controls-kvm.log.gz
+KVM load,bulk-pointer-advanced,0,0,never executed at load,13,controls-kvm.log.gz
+KVM load,bulk-count-transformed,0,0,never executed at load,13,controls-kvm.log.gz
+KVM load,window-forward,1,1,never executed at load,0,controls-kvm.log.gz
+KVM load,window-zero-null,1,1,never executed at load,0,controls-kvm.log.gz
+KVM load,window-null-nonzero,0,0,never executed at load,22,controls-kvm.log.gz
+KVM load,window-caller-extent,0,0,never executed at load,22,controls-kvm.log.gz
+KVM load,window-readonly,0,0,never executed at load,13,controls-kvm.log.gz
+KVM load,window-transformed-size,0,0,never executed at load,13,controls-kvm.log.gz
+KVM load,window-uninitialized-prefix,1,1,never executed at load,0,controls-kvm.log.gz
+KVM load,window-partial-uninitialized-prefix,1,1,never executed at load,0,controls-kvm.log.gz
+KVM load,privileged-direct-uninitialized-baseline,1,1,never executed at load,0,controls-kvm.log.gz
+KVM load,window-execute-0-16,1,1,never executed at load,0,controls-kvm.log.gz
+KVM load,window-execute-8-8,1,1,never executed at load,0,controls-kvm.log.gz
+KVM load,window-execute-16-0,1,1,never executed at load,0,controls-kvm.log.gz
+KVM load,window-execute-17-0,1,1,never executed at load,0,controls-kvm.log.gz
+KVM load,window-execute-16-1,1,1,never executed at load,0,controls-kvm.log.gz
+KVM load,window-execute--1-1,1,1,never executed at load,0,controls-kvm.log.gz
+KVM load,window-execute-0--1,1,1,never executed at load,0,controls-kvm.log.gz
+KVM load,freplace-target,1,1,never executed at load,0,controls-kvm.log.gz
+KVM load,freplace-precondition,0,0,never executed at load,95,controls-kvm.log.gz
+KVM execution,offset=0 count=16,1,1,initialized 16-byte buffer,1,controls-kvm.log.gz
+KVM execution,offset=8 count=8,1,1,initialized 16-byte buffer,1,controls-kvm.log.gz
+KVM execution,offset=16 count=0,1,1,initialized 16-byte buffer,1,controls-kvm.log.gz
+KVM execution,offset=17 count=0,0,1,initialized 16-byte buffer,1,controls-kvm.log.gz
+KVM execution,offset=16 count=1,0,1,initialized 16-byte buffer,1,controls-kvm.log.gz
+KVM execution,offset=-1 count=1,0,1,initialized 16-byte buffer,1,controls-kvm.log.gz
+KVM execution,offset=0 count=-1,0,1,initialized 16-byte buffer,1,controls-kvm.log.gz
+differential,copy_clear_suffix,8192,8192,separate canonical Linux,differences=0,differential-final/raw/comparison.json
+host,unsigned suffix source proof,3 positive / 5 excluded,pass,descriptor-absent and repeat controls,0,host-final2/summary.json
+failed expectation,privileged uninitialized prefixes,2 refusals,2 admissions,never executed; stock CAP_PERFMON behavior,2,controls-final-run.log
+failed host,typed annotation iterator,compile,asserted,raw operands corrected,SIGABRT,host/bound.log
+failed build,live Kbuild on archived base,build,missing percpu_cmpxchg.o,archive base plus new object,2,kernel-build.log
+failed preparation,retired WK plugin,differential,before KVM,retained small plugin and actual hash,1,differential-run.log
+host,original copy hub count proof,unknown call result,not selected,no unsigned subextent proof supplied,0,hubs-final.log
