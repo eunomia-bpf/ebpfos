@@ -98,3 +98,24 @@ promise. Missing fields default nullable. Run on the whole image after lifting
 to expose assembly writes; the original-image analysis reports its unresolved
 writers honestly. [Control and whole-image analysis](../../../experiments/u-imports/pointer-field-facts-20261010.md).
 [SSA-origin correction and focused core checks](../../../experiments/u-imports/pointer-origins-20261010.md).
+
+## Construction values at normal return
+
+`--postconditions FILE` (with `--pointer-table` and `--nullability`) reports
+per-instance pointer-field values established on every reachable normal return.
+[The C++ analysis](pointer_field_postconditions.h) joins branch states, follows
+loops to a fixed point without a work cap, and invalidates values after
+possibly overlapping writes or calls. Exact full-width pointer stores establish
+new values; partial/integer writes, bulk effects, conditional atomic updates
+and opaque assembly do not. Re-entering an SSA definition cannot reuse a value
+saved by an earlier iteration. Basic alias analysis uses exact offsets and
+source contracts, without importing type-based/scoped alias metadata.
+
+Rows retain the exact formal or global instance and original field identity;
+array instances are separate even when they share a field's nullability fact.
+A nonzero-address result must hold at every return and retains source versus
+integer versus unknown origin. No row establishes a pointee or live reference.
+These are sequential construction obligations, conditional on exclusive object
+access; all callers, writers, publication/escape and lifetime still need checks.
+The existing authority/nullability tables stay unchanged, and `read_promotion`
+is always zero. [Core results and CSV](../../../experiments/u-imports/constructor-postconditions-20261012.md).

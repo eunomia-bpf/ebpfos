@@ -405,3 +405,22 @@ Binding a global and preserving an index supplies neither its bounds nor a
 field span or pointer lifetime. The original cache body compiles but its real
 slow-path callee is missing from the standalone load, so its own admission
 remains unmeasured. Initial products and rejection logs remain compressed.
+
+### A constructor store is not a publication proof, 2026-10-12
+
+[Normal-return analysis and CSV](../../experiments/u-imports/constructor-postconditions-20261012.md)
+show the real `prb_init` field stores followed by writes through other formals.
+Without disjointness, those writes can overlap the ring object. Recording only
+the first descriptor/info assignment would overstate its final value. The
+compiler now joins all return paths and discards possible clobbers, partial
+writes, opaque effects and stale loop SSA values. The boot zone initializer
+has two nonzero source-address results; dynamic setup/reset remain unresolved.
+Neither result certifies a published reader state or allocation lifetime.
+
+Twenty-five host cases retain later NULL, alias, skipped-path and integer
+counterexamples. Existing 31 writer controls and all old table bytes remain
+unchanged. A private constructor's 2,048 address-word/NULL/marker observations
+match native Linux separately; no pointer is dereferenced or promoted. Its
+sequential result does not prove concurrent publication, core execution or
+whole-image admission. Keep construction values separate from linked/deleted
+phase and all-writer facts; no new annotation is used.

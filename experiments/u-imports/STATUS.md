@@ -21,6 +21,8 @@ await containing measurements. [Instruction-result writer repair/CSV](instructio
 
 [Mixed-width subtraction/CSV](mixed-subtraction-20261012.md) preserves every accumulator's original wrapping width and the source zero-divisor loop. The initial 19-instruction global admission is withdrawn because it erased zero behavior. The corrected global rejects its retained infinite loop after 17 processed; a positive static diagnostic admits at 34 and matches 1,026 separate-native records, including actual 32-bit counter wraps. Thirty-seven host forms and 4,096 finite host records pass. Zero original admission gains, annotations +0; affected-body WK acceptance pending. [Containing `f4cc0ca299b0` core check](../../docs/history/wk-runs/wk-hubs-20261012T130923081084Z.md) confirms fixed six-hub 0/0/0 with unchanged zone/ring nullable-pointer refusals; it does not check the arithmetic body.
 
+[Constructor return values/CSV](constructor-postconditions-20261012.md) adds generic field-state analysis for exact formal/global instances, with branch joins, loop fixed points and conservative alias/opaque-write invalidation. Ring constructor fields remain unresolved; the zone boot initializer supplies two nonzero source-address results, while dynamic setup/reset remain unresolved. No read promotion or original gain. Twenty-five host cases, 31 compatibility controls and 2,048 separate-native private constructor observations pass; existing tables stay byte-identical. Annotations +0, total 1; WK containing check pending.
+
 The current U failure counts in that cohort are 196 loop bounds, 183 verifier
 complexity and 94 typed CPU/context bindings. Original-source producers,
 field construction/publication and the priority zone/ring states remain open.

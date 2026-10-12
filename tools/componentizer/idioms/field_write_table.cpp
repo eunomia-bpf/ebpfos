@@ -5,6 +5,7 @@
 #include "percpu_selection.h"
 #include "percpu_store_footprint.h"
 #include "locked_bits_footprint.h"
+#include "pointer_field_postconditions.h"
 #include "../plan/asm_lifter.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/ConstantRange.h"
@@ -26,6 +27,7 @@ static cl::opt<std::string> Input("input", cl::Required), Image("btf", cl::Requi
     Table("table", cl::Required), Report("report", cl::Required);
 static cl::opt<std::string> PointerTable("pointer-table", cl::init("")),
     Nullability("nullability", cl::init("")), LoadTable("load-table", cl::init(""));
+static cl::opt<std::string> Postconditions("postconditions", cl::init(""));
 
 struct Leaf { std::string name, reason; unsigned id=0; };
 // A declaration names one scalar member and precisely the source access span.
@@ -518,7 +520,7 @@ static std::optional<PointerField> pointerField(const ebpfos::BTF &image,
   return result;
 }
 static int pointerFacts(Module &module,const ebpfos::BTF &image) {
-  if (PointerTable.empty() && Nullability.empty()) return 0;
+  if (PointerTable.empty() && Nullability.empty() && Postconditions.empty()) return 0;
   if (PointerTable.empty() || Nullability.empty()) {
     errs()<<"--pointer-table and --nullability must be supplied together\n";return 1;
   }
@@ -527,6 +529,12 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
   if (ec) { errs()<<ec.message()<<'\n';return 1; }
   raw_fd_ostream facts(Nullability,ec);
   if (ec) { errs()<<ec.message()<<'\n';return 1; }
+  std::unique_ptr<raw_fd_ostream> postconditions;
+  if (!Postconditions.empty()) {
+    postconditions=std::make_unique<raw_fd_ostream>(Postconditions,ec);
+    if (ec) {errs()<<ec.message()<<'\n';return 1;}
+    *postconditions<<"function\tobject\tobject_argument\tbtf_id\toffset\tfield_btf_id\tfield_offset\tfield\tnormal_returns\treturn_value\tvalue_argument\tnonzero_address\tread_promotion\tproof_obligation\n";
+  }
   table<<"function\tbtf_id\toffset\tsize\tfield\tvalue_obligation\tfield_btf_id\tfield_offset\tcanonical_field\n";
   std::map<std::pair<unsigned,uint64_t>,PointerFact> fields;
   // Module assembly can define callable writers or initialization code with
@@ -546,6 +554,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
     const auto *signature=prototype(function,image);
     DominatorTree dominance(function);
     std::set<std::tuple<unsigned,uint64_t,unsigned,std::string>> authority;
+    std::set<std::tuple<Value *,unsigned,uint64_t>> summarized;
     for (Instruction &instruction:instructions(function)) {
       Value *destination=nullptr,*value=nullptr;
       unsigned bytes=0;
@@ -600,6 +609,45 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
         assert(field && "registered pointer field lost its identity");
         bool first=counted.emplace(field->root,field->offset).second;
         if (first) ++fact->writes;
+        if (postconditions)if (auto *store=dyn_cast<StoreInst>(&instruction);
+            store && value->getType()->isPointerTy()) {
+          auto *object=getUnderlyingObject(destination);
+          auto *objectArgument=dyn_cast<Argument>(object);
+          auto *objectGlobal=dyn_cast<GlobalVariable>(object);
+          // Field identity alone cannot merge distinct instances or loaded
+          // objects. Summarize exact formals and named global instances.
+          APInt offset(layout.getIndexTypeSizeInBits(destination->getType()),0);
+          if ((objectArgument && objectArgument->getParent()==&function || objectGlobal) &&
+              destination->stripAndAccumulateConstantOffsets(layout,offset,true)==object &&
+              offset.isSignedIntN(64) &&
+              summarized.emplace(object,binding.root,binding.offset).second) {
+            auto result=ebpfos::pointerFieldResult(*store,dominance);
+            std::string kind="unresolved",argument="";bool nonzero=false;
+            if (result.value) {
+              if (isa<ConstantPointerNull>(result.value))kind="null";
+              else {
+                SmallPtrSet<Value *,32> active;
+                auto origin=pointerOrigin(result.value,active);
+                kind=origin==PointerOrigin::Source ? "source" :
+                    origin==PointerOrigin::IntegerAddress ? "integer_address" : "unknown_origin";
+                if (auto *formal=dyn_cast<Argument>(result.value))
+                  argument=std::to_string(formal->getArgNo());
+                // A return fact must hold at every return, not only at the
+                // representative store or on one construction branch.
+                nonzero=result.returns && origin==PointerOrigin::Source;
+                for (BasicBlock &block:function)if (auto *ret=dyn_cast<ReturnInst>(block.getTerminator()))
+                  if (dominance.isReachableFromEntry(&block))
+                    nonzero &= nonzeroAtStore(result.value,*ret,layout,dominance);
+              }
+            }
+            *postconditions<<function.getName()<<'\t'
+                <<(objectGlobal ? objectGlobal->getName() : StringRef("argument"))<<'\t'
+                <<(objectArgument ? std::to_string(objectArgument->getArgNo()) : "")<<'\t'
+                <<binding.root<<'\t'<<binding.offset<<'\t'<<field->root<<'\t'
+                <<field->offset<<'\t'<<field->name<<'\t'<<result.returns<<'\t'
+                <<kind<<'\t'<<argument<<'\t'<<nonzero<<"\t0\tverify_exclusive_object_pointee_lifetime_all_writers_and_publication\n";
+          }
+        }
         std::string obligation="maybe_null";
         if (isa<ConstantPointerNull>(value) ||
             (isa<ConstantInt>(value) && cast<ConstantInt>(value)->isZero())) {

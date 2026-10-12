@@ -4,7 +4,10 @@
 #include <cstring>
 #include <fstream>
 #include <vector>
-#ifdef GUARDED_WRITER
+#ifdef CONSTRUCTOR_WRITER
+#define WRITER constructor_writer
+#define WRITER_NAME "constructor_writer"
+#elif defined(GUARDED_WRITER)
 #define WRITER guarded_writer
 #define WRITER_NAME "guarded_writer"
 #else
@@ -45,7 +48,9 @@ int main(int argc, char **argv) {
 #endif
         unsigned selected=unsigned(before[0])&1;
         uint64_t expected[2]={before[1],before[2]};
-#ifdef GUARDED_WRITER
+#ifdef CONSTRUCTOR_WRITER
+        expected[0]=before[0];expected[1]=0;
+#elif defined(GUARDED_WRITER)
         if (before[0]) expected[selected]=before[0];
 #else
         expected[selected]=0;

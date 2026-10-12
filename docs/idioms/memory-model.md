@@ -255,3 +255,16 @@ checks, is generic and upstreamable, and changes no verifier budget.
 [Checked suffix consumer/CSV](../../experiments/v-verifier/BUFFER-SUFFIX-20261012.md): one REP STOSB accepts the original buffer/count plus a scalar offset/count window, checks both bounds without overflow and fences before forming its address. It returns no pointer alias and adds no verifier relation or budget. The compiler chooses it only after proving an unsigned suffix. [Unsigned count-result facts/CSV](../../experiments/v-verifier/UNSIGNED-COPY-COUNT-20261012.md) check every return of the real translated callee, including guarded decrements and fault residue, and follow the unchanged count through the actual protected target and both result arms. A parameter attribute transports that numeric fact; it adds no verifier range or pointer authority. Unsupported results remain unmatched. Forty-five KVM loads, seven initialized windows and 8,192 separate-native pairs pass; copy-hub/full-run acceptance remains pending.
 
 [Original-width MOV windows/CSV](../../experiments/v-verifier/BUFFER-MOV-20261012.md) preserve nofault's actual load widths, exception results, address seeds and ordinary destination stores. Each single instruction takes the checked original base/count plus a scalar offset; it checks its window and fences before forming the address, with no returned pointer alias. Cursor conservation and unsigned remaining-count guards are separate source proofs. User-address inputs stay values. The valid-span differential matches 16,384 pairs; original hub and containing full-run admission remain pending.
+
+[Copy register contracts/CSV](../../experiments/v-verifier/REGISTER-COPY-20261012.md) follow exact integral cursor/count conservation without promoting integer addresses to kernel pointers. Imported register-ABI bodies keep separate caller-derived user/kernel argument roles: each kernel span forwards its original count unchanged, while a user address carries no readable or writable span. Directional variants retain the complete compiled body and source prototype; unknown or conflicting contexts keep the original callee. This supplies neither a user limit nor a faulting-access contract. User instructions and the source runtime-constant binding remain separate obligations; WK owns admission measurement.
+
+[Constructor field postconditions/CSV](../../experiments/u-imports/constructor-postconditions-20261012.md)
+add the compiler's sequential normal-return value analysis as an input to
+construction/publication proof. It reports exact instances, source values and
+possible clobbers; it grants no field read fact or pointer lifetime. The real
+ring constructor's descriptor/info/data postconditions remain unresolved,
+while the zone's boot initializer supplies two nonzero source-address results.
+Dynamic setup/reset, checked callers and publication remain open. Twenty-three
+host controls, 31 compatibility controls and 2,048 separate-native private
+constructor observations pass; all existing tables remain exact. Annotations
+added 0, total 1; no original admission gain, WK containing check pending.

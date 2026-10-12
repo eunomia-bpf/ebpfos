@@ -1,0 +1,46 @@
+scope,subject,field,count,verdict,nonzero_address,detail
+host source constructor,constructor_writer,storage:pointer@0,1,unresolved,0,read promotion 0; callers/exclusive access/pointee/lifetime/all writers/publication unresolved
+host source constructor,constructor_writer,storage:pointer@16,1,unresolved,0,read promotion 0; callers/exclusive access/pointee/lifetime/all writers/publication unresolved
+host source constructor,construct,storage:pointer@0,1,source,0,read promotion 0; callers/exclusive access/pointee/lifetime/all writers/publication unresolved
+host source constructor,construct,storage:pointer@16,1,null,0,read promotion 0; callers/exclusive access/pointee/lifetime/all writers/publication unresolved
+host source constructor,prb_init,argument:descs@8,1,unresolved,0,read promotion 0; callers/exclusive access/pointee/lifetime/all writers/publication unresolved
+host source constructor,prb_init,argument:infos@16,1,unresolved,0,read promotion 0; callers/exclusive access/pointee/lifetime/all writers/publication unresolved
+host source constructor,prb_init,argument:data@56,1,unresolved,0,read promotion 0; callers/exclusive access/pointee/lifetime/all writers/publication unresolved
+host source constructor,setup_zone_pageset,argument:per_cpu_zonestats@96,1,unresolved,0,read promotion 0; callers/exclusive access/pointee/lifetime/all writers/publication unresolved
+host source constructor,setup_zone_pageset,argument:per_cpu_pageset@88,1,unresolved,0,read promotion 0; callers/exclusive access/pointee/lifetime/all writers/publication unresolved
+host source constructor,zone_pcp_init,argument:per_cpu_pageset@88,1,source,1,read promotion 0; callers/exclusive access/pointee/lifetime/all writers/publication unresolved
+host source constructor,zone_pcp_init,argument:per_cpu_zonestats@96,1,source,1,read promotion 0; callers/exclusive access/pointee/lifetime/all writers/publication unresolved
+host source constructor,zone_pcp_reset,argument:per_cpu_pageset@88,1,unresolved,0,read promotion 0; callers/exclusive access/pointee/lifetime/all writers/publication unresolved
+host source constructor,zone_pcp_reset,argument:per_cpu_zonestats@96,1,unresolved,0,read promotion 0; callers/exclusive access/pointee/lifetime/all writers/publication unresolved
+host compatibility,pointer field facts,,31,pass,,existing suite; effective_nullable stays 1
+paired compiler tables,five inputs x five old tables,,25,identical,,same frozen dependencies; old vs final producer
+KVM fixture,constructor_writer,,1,admit,,27 processed instructions; static constructor checked in caller context
+KVM differential,constructor address-word observations,,2048,match,,separate native Linux; five input words and two neighboring markers preserved
+original admissions,this compiler step,,0,none,,core nullable facts unchanged
+annotations,U,,0,added,,total 1
+WK containing,new analysis,,0,pending,,no whole-image batch by U
+host control,initialize,head,1,source,1,25 controls total; input unchanged; deterministic; no field promotion
+host control,late_null,head,1,null,0,25 controls total; input unchanged; deterministic; no field promotion
+host control,conditional,head,1,unresolved,0,25 controls total; input unchanged; deterministic; no field promotion
+host control,same_branches,head,1,source,1,25 controls total; input unchanged; deterministic; no field promotion
+host control,different_branches,head,1,unresolved,0,25 controls total; input unchanged; deterministic; no field promotion
+host control,other_field,head,1,source,1,25 controls total; input unchanged; deterministic; no field promotion
+host control,partial,head,1,unresolved,0,25 controls total; input unchanged; deterministic; no field promotion
+host control,integer,head,1,unresolved,0,25 controls total; input unchanged; deterministic; no field promotion
+host control,alias,head,1,unresolved,0,25 controls total; input unchanged; deterministic; no field promotion
+host control,disjoint,head,1,source,1,25 controls total; input unchanged; deterministic; no field promotion
+host control,call,head,1,unresolved,0,25 controls total; input unchanged; deterministic; no field promotion
+host control,readonly_call,head,1,source,1,25 controls total; input unchanged; deterministic; no field promotion
+host control,atomic_store,head,1,source,1,25 controls total; input unchanged; deterministic; no field promotion
+host control,compare_exchange,head,1,unresolved,0,25 controls total; input unchanged; deterministic; no field promotion
+host control,readnone_asm,head,1,unresolved,0,25 controls total; input unchanged; deterministic; no field promotion
+host control,loop_same,head,1,source,1,25 controls total; input unchanged; deterministic; no field promotion
+host control,loop_clear,head,1,unresolved,0,25 controls total; input unchanged; deterministic; no field promotion
+host control,no_return,head,0,unresolved,0,25 controls total; input unchanged; deterministic; no field promotion
+host control,unreachable,head,1,source,1,25 controls total; input unchanged; deterministic; no field promotion
+host control,two_returns,head,2,source,1,25 controls total; input unchanged; deterministic; no field promotion
+host control,bulk,head,1,unresolved,0,25 controls total; input unchanged; deterministic; no field promotion
+host control,poison,head,1,integer_address,0,25 controls total; input unchanged; deterministic; no field promotion
+host control,maybe_argument,head,1,source,0,25 controls total; input unchanged; deterministic; no field promotion
+host control,guarded_return,head,1,source,1,25 controls total; input unchanged; deterministic; no field promotion
+host control,reentered_value,head,1,unresolved,0,25 controls total; input unchanged; deterministic; no field promotion
