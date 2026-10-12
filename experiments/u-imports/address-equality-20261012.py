@@ -28,7 +28,7 @@ def command(name, arguments):
 
 
 def main(source_name='image_address_equality_source.c', label='address-equality', optimize=False,
-         expected_arguments=1, return_only=False):
+         expected_arguments=1, return_only=False, source_passes='mem2reg', source_flags=()):
     BUILD.mkdir(parents=True, exist_ok=True)
     RAW.mkdir(parents=True, exist_ok=True)
     fixture = ROOT / 'tests/typed-kernel-memory'
@@ -40,9 +40,9 @@ def main(source_name='image_address_equality_source.c', label='address-equality'
     libs = [ROOT / '.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a',
             '-lelf', '-lz', '-lzstd']
     command('source-build', ['clang-18', '-target', 'bpf', '-DBPF', '-O1',
-        '-Xclang', '-disable-llvm-passes', '-g', '-emit-llvm', '-c', source,
+        '-Xclang', '-disable-llvm-passes', *source_flags, '-g', '-emit-llvm', '-c', source,
         '-o', BUILD / 'source.bc'])
-    command('source-ssa', ['opt-18', '-passes=mem2reg', BUILD / 'source.bc',
+    command('source-ssa', ['opt-18', '-passes=' + source_passes, BUILD / 'source.bc',
         '-o', BUILD / 'ssa.bc'])
     command('prepare-build', ['clang++-18', *flags, '-std=c++17', '-O2', *includes,
         fixture / 'image_nonnull_prepare.cpp', '-l:libbpf.so.1', '-o', BUILD / 'prepare'])

@@ -8,6 +8,19 @@ The last pushed compiler repair `c16434c57` reused the landed GS addition and
 added zero KOperation descriptors. No new execution or annotation is claimed
 by this scope update.
 
+[Conditional source NULL checks/CSV](null-select-20261012.md) follows every
+possible arm of a Boolean selection in the shared caller/store proof. An
+unchecked arm or different reload refuses. 90 argument / 40 field / 25
+constructor / 56 cell plus 9 integrated / 13 emitter controls pass. The
+actual selected-condition fixture changes from zero source argument facts
+to one, admits at99 processed / 9 states and matches2,048 separate-native
+records. Canonical source candidates1,178 to1,192, fourteen gained formals
+and no losses; zero new facts on the recorded BusyBox trace. Fields remain
+nullable, original admission gains0, next containing WK check pending.
+BusyBox loop review rejects a ten-digit name_to_int cap because signed
+length wrapping permits2^31 iterations; retry and mutable metadata limits
+remain open. Product annotations+0/total1, new KOperations0.
+
 [Indexed CPU arithmetic regression/CSV](indexed-cpu-arithmetic-20261012.md)
 restores the lost `account_system_index_time` compilation through the original
 typed area, retaining its signed index. Its real KVM load rejects that
@@ -26,8 +39,8 @@ private-storage verdicts match (118 processed). Zone nullable CPU allocation,
 ring construction/publication and physical caller closure remain open.
 Original gains 0; annotations +0 / total 1. Containing WK1c60a5f0ffb5 emits
 13 real units and reports fixed-hub0/0/0,0 diagnostic changes on9534c876d19e;
-zone/ring nullable refusals persist. The separately named15a39 controller
-is still incomplete at readback.
+zone/ring nullable refusals persist. Exact15a39 controller has also completed
+with the same13/5/4 units and fixed-hub0/0/0,0 diagnostic changes.
 
 [Generic image nullability/CSV](image-nonnull-20261012.md): argument facts now
 cross extraction into checked BTF contracts; physical assembler callers stay

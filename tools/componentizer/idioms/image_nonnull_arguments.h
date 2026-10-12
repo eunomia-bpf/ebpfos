@@ -136,6 +136,26 @@ inline bool nonnullCondition(llvm::Value *value, llvm::Value *condition, bool tr
     if (left == value && isa<ConstantPointerNull>(right))
       result = (comparison->getPredicate() == CmpInst::ICMP_NE && truth) ||
           (comparison->getPredicate() == CmpInst::ICMP_EQ && !truth);
+  } else if (auto *selection = dyn_cast<SelectInst>(condition)) {
+    if (selection->getType()->isIntegerTy(1)) {
+      bool feasible = false;
+      result = true;
+      for (unsigned arm = 0; arm < 2; ++arm) {
+        bool selected = arm == 0;
+        Value *expression = selected ? selection->getTrueValue() : selection->getFalseValue();
+        if (auto *choice=dyn_cast<ConstantInt>(selection->getCondition());
+            choice && (!choice->isZero() != selected)) continue;
+        if (auto *constant=dyn_cast<ConstantInt>(expression);
+            constant && (!constant->isZero() != truth)) continue;
+        feasible = true;
+        // Each feasible way to reach this source edge must establish the
+        // exact pointer's NULL comparison, in the selector or selected arm.
+        // An unchecked alternative never inherits another arm's proof.
+        result &= nonnullCondition(value,selection->getCondition(),selected,active) ||
+            nonnullCondition(value,expression,truth,active);
+      }
+      result &= feasible;
+    }
   } else if (auto *operation = dyn_cast<BinaryOperator>(condition)) {
     if (operation->getType()->isIntegerTy(1)) {
       if ((operation->getOpcode() == Instruction::And && truth) ||

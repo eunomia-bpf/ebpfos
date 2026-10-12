@@ -1,0 +1,70 @@
+scope,item,value,detail
+host,argument_controls,90,16 new; source instructions preserved; contract recomputation
+host,field_controls,40,4 new; deterministic unchanged source; effective fields nullable
+host,constructor_return_controls,25,10 source values;1 nonzero candidate;0 read promotions
+host,cell_controls,56,9 integrated controls; all passed
+host,argument_emitter_controls,13,instructions and prior contracts preserved
+counterexample,old_argument_fact,0,exact selected source guard
+counterexample,new_argument_fact,1,same selected source guard
+counterexample,old_field_candidate,0,maybe1; one earlier checked writer
+counterexample,new_field_candidate,1,maybe0; both writer values checked; effective_nullable1
+source,old_argument_candidates,1178,29820 pointer formals;12 rounds
+source,new_argument_candidates,1192,29820 pointer formals;12 rounds
+source,gained_formals,14,13 functions; caller facts only
+source,lost_formals,0,source facts only
+source,traced_busybox_gained_formals,0,actual canonical-executed.tsv join
+fixture,generated_global_nonnull_tags,1,original untrusted role retained
+kvm,processed_instructions,99,9 total and peak states; unchanged limit1000000
+differential,source_verdicts,2048,return0 and two input words; separately booted native Linux
+differential,guarded_read_paths,513,source pointer nonnull and selector true
+differential,source_skip_paths,1535,507 NULL;533 disabled;495 both
+originals,admission_gains,0,next containing WK check pending
+originals,field_read_promotions,0,every-writer construction linked deleted lifetime publication remain
+annotations,added,0,manual product total1; one fixture-only untrusted role
+operations,new_KOperation_descriptors,0,native-stage decision followed
+identity,candidate_image,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,SHA-256
+identity,native_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,SHA-256
+identity,fixture,8295efaff4b329fe2f6a7d9cc3fe3fd2d9b183ef060bbbfe37f23bd05c6cd167,SHA-256
+identity,canonical_IR,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,SHA-256; reused in place
+gained_source_formal,mount_nodev_root:0,1,all 1 source callers; no admission claim
+gained_source_formal,scan_microcode:0,1,all 1 source callers; no admission claim
+gained_source_formal,__do_trace_cpuhp_multi_enter:4,1,all 3 source callers; no admission claim
+gained_source_formal,irq_domain_free_irqs_hierarchy:0,1,all 5 source callers; no admission claim
+gained_source_formal,cache_mod:0,1,all 2 source callers; no admission claim
+gained_source_formal,early_event_add_tracer:0,1,all 1 source callers; no admission claim
+gained_source_formal,bpf_core_add_cands:1,1,all 2 source callers; no admission claim
+gained_source_formal,bpf_core_composites_match:1,1,all 1 source callers; no admission claim
+gained_source_formal,bpf_core_composites_match:3,1,all 1 source callers; no admission claim
+gained_source_formal,send_sigio_to_task:0,1,all 2 source callers; no admission claim
+gained_source_formal,send_sigurg_to_task:0,1,all 2 source callers; no admission claim
+gained_source_formal,acpi_processor_setup_cpuidle_dev:1,1,all 2 source callers; no admission claim
+gained_source_formal,pnpacpi_add_device:0,1,all 1 source callers; no admission claim
+gained_source_formal,atkbd_probe:0,1,all 2 source callers; no admission claim
+prior_wk_115821,mount_nodev_root,not_checked,unresolved_symbol: libbpf: failed to find BTF for extern 'get_free_pages_noprof' [10] section: -2
+prior_wk_115821,scan_microcode,not_checked,unresolved_symbol: libbpf: failed to find BTF for extern 'intel_microcode_sanity_check' [17] section: -2
+prior_wk_115821,__do_trace_cpuhp_multi_enter,not_checked,unresolved_symbol: libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_cpuhp_multi_enter': -2
+prior_wk_115821,irq_domain_free_irqs_hierarchy,not_compiled,:
+prior_wk_115821,cache_mod,not_checked,unresolved_symbol: libbpf: failed to find BTF for extern '__mutex_lock_slowpath': -2
+prior_wk_115821,early_event_add_tracer,not_checked,unresolved_symbol: libbpf: failed to find BTF for extern '__mutex_lock_slowpath': -2
+prior_wk_115821,bpf_core_add_cands,not_checked,unresolved_symbol: libbpf: failed to find BTF for extern 'strncmp' [55] section: -2
+prior_wk_115821,bpf_core_composites_match,not_checked,unresolved_symbol: libbpf: failed to find BTF for extern 'bpf_core_names_match' [17] section: -2
+prior_wk_115821,send_sigio_to_task,not_checked,unresolved_symbol: libbpf: failed to find BTF for extern 'preempt_schedule_thunk': -2
+prior_wk_115821,send_sigurg_to_task,not_checked,unresolved_symbol: libbpf: failed to find BTF for extern 'preempt_schedule_thunk': -2
+prior_wk_115821,acpi_processor_setup_cpuidle_dev,rejected,pointer_provenance: R1 invalid mem access 'mem_or_null'
+prior_wk_115821,pnpacpi_add_device,not_checked,unresolved_symbol: libbpf: failed to find BTF for extern 'acpi_get_handle' [178] section: -2
+prior_wk_115821,atkbd_probe,not_checked,unresolved_symbol: libbpf: failed to find BTF for extern 'ps2_command' [121] section: -2
+busybox_loop_review,ktime_get_coarse_real_ts64_mg,635,rejected: infinite loop detected at insn 10
+busybox_loop_review,mprotect_folio_pte_batch,56,not_checked: The sequence of 8193 jumps is too complex.
+busybox_loop_review,__zone_watermark_ok,42,not_checked: The sequence of 8193 jumps is too complex.
+busybox_loop_review,__lookup_mnt,21,rejected: infinite loop detected at insn 62
+busybox_loop_review,__dequeue_entity,20,rejected: infinite loop detected at insn 16
+busybox_loop_review,ktime_expiry_to_cycles,20,rejected: infinite loop detected at insn 24
+busybox_loop_review,pcpu_find_block_fit,15,rejected: The sequence of 8193 jumps is too complex.
+busybox_loop_review,pcpu_next_fit_region,15,rejected: The sequence of 8193 jumps is too complex.
+busybox_loop_review,pcpu_next_md_free_region,7,rejected: The sequence of 8193 jumps is too complex.
+busybox_loop_review,set_dumpable,7,rejected: infinite loop detected at insn 30
+busybox_loop_review,name_to_int,6,rejected: The sequence of 8193 jumps is too complex.
+busybox_loop_review,hrtimer_active,3,rejected: infinite loop detected at insn 14
+busybox_loop_review,pcpu_chunk_refresh_hint,3,rejected: infinite loop detected at insn 42
+busybox_loop_review,lookup_constant,2,rejected: infinite loop detected at insn 30
+busybox_loop_review,count_mounts,1,rejected: The sequence of 8193 jumps is too complex.

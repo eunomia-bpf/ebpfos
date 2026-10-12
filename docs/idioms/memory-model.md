@@ -290,7 +290,14 @@ source reports 813 candidates, not 813 admissions. The generic kernel contract
 accepts `arg:untrusted` with `arg:nonnull` only after checking an actual non-null
 pointer, address space and matching pointee. Probe-only NULL casts and old
 untrusted arguments cannot establish that precondition; no trust, lifetime,
-field read promotion or write permission follows. Forty-seven argument,
+field read promotion or write permission follows. Source NULL branches include
+Boolean selections only when every feasible arm reaching the observed edge
+implies the exact value's NULL check; unchecked arms and different reloads
+remain unproved. Arguments, stored-value and normal-return address candidates
+share that source implication rule. [Conditional-check evidence and CSV](../../experiments/u-imports/null-select-20261012.md)
+record fourteen additional source formals, no field promotion and zero measured
+original admission gains; next containing WK acceptance remains pending.
+Forty-seven argument,
 29 assembler and 13 emitter controls, 31 KVM load controls and 2,048
 separate-native source observations pass. Ring construction and zone/copy
 caller closure remain open; annotations added 0, total 1. WK containing

@@ -71,3 +71,7 @@ wk_containing,selected_hub_delta,0/0/0,matched image/BTF and selected population
 wk_containing,required_units_emitted,13,13 real required units;5 own bodies;4 recorded closures
 wk_containing,diagnostic_changes,0,zone/ring nullable-pointer refusals unchanged
 wk_containing,image,9534c876d19e1576a0aaec17a153b7ee8ded0d156b170ea121e9138b3f75ec73,SHA-256
+wk_exact,revision,15a39fb5e43f,completed; supersedes earlier incomplete controller readback
+wk_exact,selected_hub_delta,0/0/0,same image/BTF and population; no isolated attribution
+wk_exact,required_units_emitted,13,13 real units;5 own bodies;4 recorded closures
+wk_exact,diagnostic_changes,0,zone/ring nullable refusals unchanged

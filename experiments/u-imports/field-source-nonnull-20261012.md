@@ -87,5 +87,6 @@ emit, five own bodies admit and four recorded closures complete. The fixed
 selected-hub delta is **0/0/0**, with zero diagnostic changes, on the matching
 comparison image/BTF `9534c876d19e`. Zone and ring still reject their nullable
 pointers. This is containing feedback with no isolated attribution or U hub
-gain. The separately named `15a39fb5e43f` controller is still incomplete at
-this readback; it is not another completed measurement.
+gain. The [exact `15a39fb5e43f` controller](../../docs/history/wk-runs/wk-hubs-20261012T175109602189Z.md)
+has since completed with the same thirteen units, five own bodies, four
+recorded closures, fixed-hub 0/0/0 and zero diagnostic changes on that image.

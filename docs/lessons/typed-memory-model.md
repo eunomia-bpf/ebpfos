@@ -483,3 +483,15 @@ checks must be followed through the dominator tree; the nearest condition alone
 misses independently checked select operands. Boolean implications preserve
 edge truth, and a new load cannot reuse an older load's check. No field read,
 publication, lifetime or trust fact follows from these address candidates.
+
+The [conditional-check follow-up/CSV](../../experiments/u-imports/null-select-20261012.md)
+finds the same source implication represented by an i1 selection. Every
+possible selected arm reaching the observed branch must justify the exact
+pointer value. An unchecked arm or a later reload cannot borrow another
+arm's fact. Arguments and stores now share that proof; effective fields
+still require every writer and the publication phases. The first execution
+fixture became an AND under ordinary frontend metadata and therefore did
+not exercise the new case. Disabling optimization-only noundef analysis
+produces the actual selected condition; old/new source facts are0/1 and
+2,048 separate-native records match. Inspect the fixture's actual source IR
+before assigning a successful run to a new inference rule.

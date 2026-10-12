@@ -230,6 +230,44 @@ done: ret void
   booleanGuard("source inverted NULL disjunction",nulls,
       "%either=or i1 %ca,%cb\n%ok=xor i1 %either,true",
       "br i1 %ok,label %yes,label %done",true);
+  auto selectGuard = [&](StringRef name,StringRef expression,bool truth,bool expected) {
+    std::string source="define internal void @sink(ptr %p) {ret void}\n"
+        "define void @root(ptr %a,ptr %b,i1 %choose) null_pointer_is_valid {\nentry:\n"
+        "%ca=icmp ne ptr %a,null\n%na=icmp eq ptr %a,null\n%cb=icmp ne ptr %b,null\n"+
+        expression.str()+"\n"+(truth ? "br i1 %ok,label %yes,label %done" :
+        "br i1 %ok,label %done,label %yes")+
+        "\nyes:call void @sink(ptr %a) br label %done\ndone:ret void\n}\n";
+    test(name,source,expected ? std::set<std::string>{"sink:0"}:std::set<std::string>{});
+  };
+  selectGuard("selected NULL check/true arm","%ok=select i1 %choose,i1 %ca,i1 false",true,true);
+  selectGuard("selected NULL check/false arm","%ok=select i1 %choose,i1 false,i1 %ca",true,true);
+  selectGuard("NULL check is the selector","%ok=select i1 %ca,i1 %choose,i1 false",true,true);
+  selectGuard("selector opposite edge cannot prove","%ok=select i1 %ca,i1 false,i1 %choose",true,false);
+  selectGuard("selected false edge","%ok=select i1 %ca,i1 %choose,i1 true",false,true);
+  selectGuard("opposite selected false edge","%ok=select i1 %ca,i1 true,i1 %choose",false,false);
+  selectGuard("unchecked true alternative","%ok=select i1 %choose,i1 %ca,i1 true",true,false);
+  selectGuard("inverted NULL test selected false","%ok=select i1 %choose,i1 %na,i1 true",false,true);
+  selectGuard("both selected arms check the value","%ok=select i1 %choose,i1 %ca,i1 %ca",true,true);
+  selectGuard("constant true selector","%ok=select i1 true,i1 %ca,i1 true",true,true);
+  selectGuard("constant false selector unchecked","%ok=select i1 false,i1 %ca,i1 true",true,false);
+  selectGuard("nested source selections","%inner=select i1 %choose,i1 %ca,i1 false\n"
+      "%ok=select i1 %cb,i1 %inner,i1 false",true,true);
+  selectGuard("impossible selected edge supplies no fact","%ok=select i1 %choose,i1 false,i1 false",true,false);
+  selectGuard("other pointer alternative is insufficient","%ok=select i1 %choose,i1 %ca,i1 %cb",true,false);
+  selectGuard("undef selector unchecked alternative","%ok=select i1 undef,i1 true,i1 %ca",true,false);
+  test("selected guard cannot reuse another load",R"(
+@cell=global ptr null
+define internal void @sink(ptr %p) {ret void}
+define void @root(i1 %choose) null_pointer_is_valid {
+entry: %first=load ptr,ptr @cell
+ %ca=icmp ne ptr %first,null
+ %ok=select i1 %choose,i1 %ca,i1 false
+ br i1 %ok,label %yes,label %done
+yes: %again=load ptr,ptr @cell
+ call void @sink(ptr %again) br label %done
+done:ret void
+}
+)",{});
   test("unknown call",R"(
 declare nonnull ptr @produce()
 define internal void @sink(ptr %p) {ret void}

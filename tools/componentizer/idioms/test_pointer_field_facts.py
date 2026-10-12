@@ -54,6 +54,36 @@ cohorts = {
 # The BTF fixture describes the same node and function signature, not a
 # verifier contract or a Linux closure. None of these functions is executed.
 ssa = {
+    'guarded-boolean-select': '''%take = icmp ne i32 %c, 0
+ %checked = icmp ne ptr %v, null
+ %ok = select i1 %take, i1 %checked, i1 false
+ br i1 %ok, label %write, label %done
+write: store ptr %v, ptr %n
+ br label %done
+done: ret void''',
+    'guarded-boolean-select-false': '''%take = icmp ne i32 %c, 0
+ %isnull = icmp eq ptr %v, null
+ %ok = select i1 %take, i1 %isnull, i1 true
+ br i1 %ok, label %done, label %write
+write: store ptr %v, ptr %n
+ br label %done
+done: ret void''',
+    'guarded-unchecked-select-arm': '''%take = icmp ne i32 %c, 0
+ %checked = icmp ne ptr %v, null
+ %ok = select i1 %take, i1 %checked, i1 true
+ br i1 %ok, label %write, label %done
+write: store ptr %v, ptr %n
+ br label %done
+done: ret void''',
+    'guarded-stale-select-load': '''%take = icmp ne i32 %c, 0
+ %first = load ptr, ptr %v
+ %checked = icmp ne ptr %first, null
+ %ok = select i1 %take, i1 %checked, i1 false
+ br i1 %ok, label %write, label %done
+write: %again = load ptr, ptr %v
+ store ptr %again, ptr %n
+ br label %done
+done: ret void''',
     'poison-phi': '''%cond = icmp ne i32 %c, 0
  br i1 %cond, label %left, label %right
 left:
@@ -141,7 +171,8 @@ for name, source in cohorts.items():
     facts = list(csv.DictReader((out / (name + '-facts.tsv')).open(), delimiter='\t'))
     f = next(x for x in facts if x['type'] == 'node' and x['field'] == 'next')
     assert f['effective_nullable'] == '1', (name, f)
-    guarded_source = name in ('guarded-source', 'guarded-source-return', 'guarded-null-valid', 'guarded-select')
+    guarded_source = name in ('guarded-source', 'guarded-source-return', 'guarded-null-valid', 'guarded-select',
+                             'guarded-boolean-select', 'guarded-boolean-select-false')
     assert f['candidate_nonnull'] == str(int(name in ('nonnull', 'checked-btf', 'private-callers', 'guarded-select', 'module-asm-empty') or guarded_source)), (name, f)
     if name == 'optimizer-only':
         assert f['nonnull_candidates'] == '0' and f['maybe'] == '1', f
@@ -160,7 +191,7 @@ for name, source in cohorts.items():
         assert f['unknown_writers'] == str(int(name == 'module-asm-writer')), f
     if name in ('poison', 'poison-select', 'poison-gep-select', 'poison-return'):
         assert f['maybe'] == '1' and f['nonnull_candidates'] == '1', f
-    if name in ssa:
+    if name in ssa and not guarded_source:
         assert f['maybe'] == '1' and f['nonnull_candidates'] == '1', f
     if name in ('poison', 'poison-select', 'poison-gep-select', 'poison-phi', 'poison-freeze', 'poison-gep'):
         assert f['integer_addresses'] == '1', f
