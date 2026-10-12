@@ -1,0 +1,5 @@
+variant,share_exclusive,steps_per_entry,instructions,jit_bytes,processed,limit,total_states,peak_states,max_states_per_insn,outer_own_bytes,inner_own_bytes,child_bytes,total_bytes,child_records,output_bytes,map_bytes,emitted_inner_call_sites,raw
+101,0,1,746,4074,922,1000000,56,56,1,136,128,272,936,2,8,7352,2,results/proto-continuation-exclusive-child-record-20261012-01
+116,0,16,825,4414,1011,1000000,65,65,1,136,128,272,936,2,8,7352,2,results/proto-continuation-exclusive-child-record-20261012-01
+201,1,1,745,4067,921,1000000,54,54,1,136,128,272,536,1,8,7352,2,results/proto-continuation-exclusive-child-record-20261012-01
+216,1,16,824,4407,1019,1000000,66,66,1,136,128,272,536,1,8,7352,2,results/proto-continuation-exclusive-child-record-20261012-01

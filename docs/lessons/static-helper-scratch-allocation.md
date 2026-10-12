@@ -125,3 +125,20 @@ errors. Actual independently checked record/output bounds are 504/4, 400/8 and
 native/BPF KVM guests pass. This extends the same placement/lifetime obligation
 to nested source objects and widths; typed input lifetime, recursion and
 execution context remain outside the measured scope.
+
+## Mutually exclusive real calls share saved storage, 2026-10-12
+
+The [exclusive child-record prototype](../../experiments/proto/continuation-exclusive-child-record/analysis.md)
+uses conservative LLVM reachability before inserting polling loops. Neither
+of `kstrtoll`'s two calls can reach the other, so they share one 400-byte inner/
+loop record. The caller still retains both source continuations, sign and
+range checks. All 248 comparisons match separately executed Linux, including
+`LLONG_MIN`; the total record shrinks 936→536 bytes. Both emitted calls remain.
+
+All 10,214 entry checks, including 5,107 full inactive-record checks and
+744 completed re-entries, pass with zero errors. Unknown/reachable site pairs
+remain separate. The work limit is unchanged; the sixteen-step verifier count
+increases 1,011→1,019 despite smaller storage and code. This extends the same
+nonoverlapping-lifetime obligation to compiler-private saved child records.
+It supplies no permission to share recursive, escaping or concurrent state.
+Fresh caller records and full child initialization remain the measured setup.

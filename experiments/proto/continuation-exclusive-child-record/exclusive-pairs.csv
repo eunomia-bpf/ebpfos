@@ -1,0 +1,5 @@
+variant,caller,site_a,site_b,a_reaches_b,b_reaches_a,same_callee,shared
+101,parser_outer,0,1,0,0,1,0
+116,parser_outer,0,1,0,0,1,0
+201,parser_outer,0,1,0,0,1,1
+216,parser_outer,0,1,0,0,1,1

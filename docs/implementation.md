@@ -590,8 +590,17 @@ identical. All 6,432 entry checks and 528 completed re-entries pass with zero
 unexpected errors. Stock work is 836/921 correct versus 840/925 negative at
 unchanged limits; records use 104+128+272 bytes. First builds, separate native
 and BPF KVM guests and extraction pass. Typed lifetime and context remain open.
-Next compiler question: share one child record between mutually exclusive
-source call sites while preserving `kstrtoll`'s sign and range checks.
+The [exclusive child-record prototype](../experiments/proto/continuation-exclusive-child-record/README.md)
+shares storage for the two real `kstrtoll` branches after conservative LLVM
+reachability checks. All 248 comparisons retain original signed results and
+source effects, including the minimum signed value. Records shrink 936→536
+bytes; both emitted call sites remain, while code loses one BPF instruction
+and seven JIT bytes. Stock work changes 922/1,011→921/1,019 at unchanged limits.
+All 10,214 entry checks, 5,107 full unused-record checks and 744 completed
+re-entries pass with zero errors. First builds, separate native/BPF KVM guests
+and extraction pass. Concurrent/reachable calls and typed lifetime remain open.
+Next compiler question: remove redundant whole-child-record clearing using
+read-before-write analysis while preserving source initialization and repeated use.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed
