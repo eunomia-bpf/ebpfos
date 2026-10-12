@@ -21,37 +21,6 @@ BusyBox loop review rejects a ten-digit name_to_int cap because signed
 length wrapping permits2^31 iterations; retry and mutable metadata limits
 remain open. Product annotations+0/total1, new KOperations0.
 
-[Indexed CPU arithmetic regression/CSV](indexed-cpu-arithmetic-20261012.md)
-restores the lost `account_system_index_time` compilation through the original
-typed area, retaining its signed index. Its real KVM load rejects that
-unbounded index at17 processed; original admission gains0. 54 source forms /
-558 compatibility assertions pass; 1,024 fresh four-CPU records match separate
-native Linux (512 updates/skips each,64 zero results,144 wraps). Unchecked
-fixture rejects at85 and never executes. Annotations+0/total1; next containing
-WK check pending. Priority zone/ring allocation and publication remain open.
-
-[Shared store/caller source proof/CSV](field-source-nonnull-20261012.md) removes
-optimization-only field claims and follows earlier source NULL branches and
-Boolean conditions. Complete source: 1,178 argument candidates, 1,643 fields
-still nullable, zero read promotions. 74 argument / 36 field / 25 constructor
-controls and compatibility checks pass; 2,048 fresh separate-native KVM
-private-storage verdicts match (118 processed). Zone nullable CPU allocation,
-ring construction/publication and physical caller closure remain open.
-Original gains 0; annotations +0 / total 1. Containing WK1c60a5f0ffb5 emits
-13 real units and reports fixed-hub0/0/0,0 diagnostic changes on9534c876d19e;
-zone/ring nullable refusals persist. Exact15a39 controller has also completed
-with the same13/5/4 units and fixed-hub0/0/0,0 diagnostic changes.
-
-[Generic image nullability/CSV](image-nonnull-20261012.md): argument facts now
-cross extraction into checked BTF contracts; physical assembler callers stay
-accounted. Initial linked source analysis had 813 candidates; zone/copy interfaces and ring
-fields remain unresolved. 47 argument / 29 MC / 13 emitter controls, 31 real KVM
-loads and 2,048 separate-native source records pass. Kernel `c51102437`, fixture-free
-image `537ff7025036`; zero original gains, annotations +0 / total 1. WK acceptance
-pending; construction, linked/deleted phase and caller proofs remain open.
-Containing WK `2c5dca0c4b13` reports six-hub 0/0/0 on its old `5685a9928bbe`
-image, with unchanged zone/ring refusals; candidate-kernel acceptance is pending.
-
 The current U failure counts in that cohort are 196 loop bounds, 183 verifier
 complexity and 94 typed CPU/context bindings. Original-source producers,
 field construction/publication and the priority zone/ring states remain open.

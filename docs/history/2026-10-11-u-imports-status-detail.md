@@ -244,3 +244,36 @@ await containing measurements. [Instruction-result writer repair/CSV](instructio
 [Mixed-width subtraction/CSV](mixed-subtraction-20261012.md) preserves every accumulator's original wrapping width and the source zero-divisor loop. The initial 19-instruction global admission is withdrawn because it erased zero behavior. The corrected global rejects its retained infinite loop after 17 processed; a positive static diagnostic admits at 34 and matches 1,026 separate-native records, including actual 32-bit counter wraps. Thirty-seven host forms and 4,096 finite host records pass. Zero original admission gains, annotations +0; affected-body WK acceptance pending. [Containing `f4cc0ca299b0` core check](../../docs/history/wk-runs/wk-hubs-20261012T130923081084Z.md) confirms fixed six-hub 0/0/0 with unchanged zone/ring nullable-pointer refusals; it does not check the arithmetic body.
 
 [Constructor return values/CSV](constructor-postconditions-20261012.md) adds generic field-state analysis for exact formal/global instances, with branch joins, loop fixed points and conservative alias/opaque-write invalidation. Ring constructor fields remain unresolved; the zone boot initializer supplies two nonzero source-address results, while dynamic setup/reset remain unresolved. No read promotion or original gain. Twenty-five host cases, 31 compatibility controls and 2,048 separate-native private constructor observations pass; existing tables stay byte-identical. Annotations +0, total 1; WK containing check pending.
+
+## Archived narrative (before the 2026-10-12 fifth condense)
+
+[Indexed CPU arithmetic regression/CSV](indexed-cpu-arithmetic-20261012.md)
+restores the lost `account_system_index_time` compilation through the original
+typed area, retaining its signed index. Its real KVM load rejects that
+unbounded index at17 processed; original admission gains0. 54 source forms /
+558 compatibility assertions pass; 1,024 fresh four-CPU records match separate
+native Linux (512 updates/skips each,64 zero results,144 wraps). Unchecked
+fixture rejects at85 and never executes. Annotations+0/total1; next containing
+WK check pending. Priority zone/ring allocation and publication remain open.
+
+[Shared store/caller source proof/CSV](field-source-nonnull-20261012.md) removes
+optimization-only field claims and follows earlier source NULL branches and
+Boolean conditions. Complete source: 1,178 argument candidates, 1,643 fields
+still nullable, zero read promotions. 74 argument / 36 field / 25 constructor
+controls and compatibility checks pass; 2,048 fresh separate-native KVM
+private-storage verdicts match (118 processed). Zone nullable CPU allocation,
+ring construction/publication and physical caller closure remain open.
+Original gains 0; annotations +0 / total 1. Containing WK1c60a5f0ffb5 emits
+13 real units and reports fixed-hub0/0/0,0 diagnostic changes on9534c876d19e;
+zone/ring nullable refusals persist. Exact15a39 controller has also completed
+with the same13/5/4 units and fixed-hub0/0/0,0 diagnostic changes.
+
+[Generic image nullability/CSV](image-nonnull-20261012.md): argument facts now
+cross extraction into checked BTF contracts; physical assembler callers stay
+accounted. Initial linked source analysis had 813 candidates; zone/copy interfaces and ring
+fields remain unresolved. 47 argument / 29 MC / 13 emitter controls, 31 real KVM
+loads and 2,048 separate-native source records pass. Kernel `c51102437`, fixture-free
+image `537ff7025036`; zero original gains, annotations +0 / total 1. WK acceptance
+pending; construction, linked/deleted phase and caller proofs remain open.
+Containing WK `2c5dca0c4b13` reports six-hub 0/0/0 on its old `5685a9928bbe`
+image, with unchanged zone/ring refusals; candidate-kernel acceptance is pending.
