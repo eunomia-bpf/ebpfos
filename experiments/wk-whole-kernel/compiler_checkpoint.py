@@ -75,4 +75,19 @@ def publish_checkpoint(run, original_names, inventory, rows, metrics):
         print(f'compiler checkpoint publication failed; continuing loads with raw retained: {error}', flush=True)
         return False
     print(f'compiler checkpoint published: {data["compiled_originals"]}/{len(original_names)} originals; KVM pending', flush=True)
+    # Every compiler worker and compiled-call rewrite has joined. The pushed
+    # table now covers these immutable inputs; the live cache lease protects
+    # their existing blobs during subsequent load preparation.
+    from cache_input_links import link_inputs
+    links=link_inputs(run)
+    if any(links.values()):
+        data['cache_input_links']=links
+        packed(run/'compiler-checkpoint.json.gz',json.dumps(data,sort_keys=True).encode())
+        packed(run/'cache-input-links.py.gz',Path(__file__).with_name('cache_input_links.py').read_bytes())
+        import importlib
+        importlib.reload(importlib.import_module('evidence'))
+        try:publish(run.parent,[run])
+        except RuntimeError as error:
+            print(f'cache-input link extract publication failed; outcome retained: {error}',flush=True)
+        print(f'published compiler inputs reuse CAS: {links}',flush=True)
     return True

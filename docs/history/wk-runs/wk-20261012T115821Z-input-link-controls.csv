@@ -1,0 +1,11 @@
+scope,metric,value
+host controls,tests_run,36
+host controls,failures,0
+host controls,errors,0
+host controls,different_gzip_wrappers,decoded bytes preserved
+host controls,open_reader,original bytes preserved
+host controls,missing_invalid_blobs,original files retained
+host controls,publication_failure,no linking
+host controls,publication_order,push then link then publish outcome
+active full wave,automatic_relinking,pending joined compilation
+active full wave,admission_closure,pending

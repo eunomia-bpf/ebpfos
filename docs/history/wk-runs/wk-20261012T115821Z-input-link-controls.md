@@ -1,0 +1,9 @@
+# Published immutable compiler inputs reuse existing CAS blobs
+
+Raw: `results/wk-20261012T115821Z/input-link-controls/`. [CSV extract](wk-20261012T115821Z-input-link-controls.csv).
+
+The previous completed wave duplicated 18,440 unit files and 18,440 objects already held in compressed CAS. Its published [manual reclamation](wk-20261012T082200Z-disk-retention.md) removed duplicate allocation while retaining identical inputs. The ongoing new wave would otherwise recreate those copies. The completed compiler checkpoint now automates the same reuse after every compiler worker and compiled-call rewrite has joined, and only after its existing analysis/extract push succeeds. The live cache lease protects the blobs throughout preparation.
+
+For each immutable generated unit/object, the helper compares decoded bytes with the existing hash-addressed blob, then atomically replaces the path with a link. Gzip wrappers may differ. Missing or invalid blobs leave original files intact; already linked files stay untouched. No canonical input is copied. Allocation accounting subtracts the resulting symlink allocation. The actual counts are retained in `compiler-checkpoint.json.gz` and republished in its adjacent CSV, including the final full-run analysis. Compilation, final ELF bytes, verifier semantics and limits do not change.
+
+Thirty-six focused host controls pass: different gzip wrappers preserve decoded bytes and an already open reader; repeated reuse is idempotent; missing/mismatched/corrupt blobs retain originals; failed publication prevents linking; successful publication precedes linking and the outcome publication. Compressed tested sources/logs remain here. These are host storage and publication diagnostics, with no new KVM verdict. This active wave has not yet joined compilation, so no full-run relinking outcome or reclaimed-byte total is claimed. The cold checkpoint import at that boundary adopts the helper without restarting the full controller.

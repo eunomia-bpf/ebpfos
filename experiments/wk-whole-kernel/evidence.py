@@ -68,6 +68,8 @@ def render(name, data):
         writer.writerow(['incomplete run','stock_admission_complete',False,'boolean','no summary.json.gz'])
         checkpoint=data.get('compiler-checkpoint.json.gz')
         if checkpoint:
+            for metric,value in checkpoint.get('cache_input_links',{}).items():
+                writer.writerow(['published immutable input retention',metric,value,'bytes' if metric=='released_bytes' else 'files','compiler-checkpoint.json.gz'])
             for metric in ['compiled_originals','compiled_auxiliary','original_denominator','compiled_total']:
                 writer.writerow(['completed compilation only',metric,checkpoint[metric],'functions','compiler-checkpoint.json.gz'])
             if checkpoint.get('delta') is not None:
@@ -111,6 +113,8 @@ def render(name, data):
                    'The setup/compile cache clock excludes preparation, KVM and final reporting/publication; it is not complete incremental latency.\n\n')
         if failure:
             text+='The compressed failure record retains the actual interruption: '+json.dumps(failure.get('failure',failure),sort_keys=True)+'.\n\n'
+        if checkpoint and checkpoint.get('cache_input_links'):
+            text+='After the joined compilation table was pushed, immutable unit/object paths reuse byte-identical existing compressed CAS blobs. Missing/invalid blobs retain original files. The adjacent CSV records actual storage outcomes; compiler/verifier inputs and verdicts do not change.\n\n'
         if control:text+=f'The retained host regression log reports {control["tests_passed"]} tests passed. These include mocked orchestration controls and establish no KVM execution or admission.\n\n'
         if control and control.get('archive_metadata'):
             text+='A host archive control lost three metadata fields before repair, including the host-test CSV row. After repair, live and archived analysis/CSV agree exactly. `archive-metadata-before.json.gz`, `archive-metadata-after.json.gz` and the compressed reproduction script retain this diagnostic; it is not a stock load.\n\n'
@@ -160,6 +164,9 @@ def render(name, data):
     incremental = summary.get('incremental',{})
     if 'pre_report_seconds' in incremental:row('before report/audit','elapsed',incremental['pre_report_seconds'],'seconds')
     clock = data.get('completed-clock.json.gz')
+    links=data.get('compiler-checkpoint.json.gz',{}).get('cache_input_links',{})
+    for metric,value in links.items():
+        row('published immutable input retention',metric,value,'bytes' if metric=='released_bytes' else 'files','compiler-checkpoint.json.gz')
     if clock:
         row('completed batch cache clock','elapsed',clock['elapsed_seconds'],'seconds','completed-clock.json.gz')
         row('completed batch cache clock','scope',clock['scope'],'scope','completed-clock.json.gz')
@@ -242,6 +249,8 @@ def render(name, data):
     if control:text+=f'An adjacent host regression log records {control["tests_passed"]} tests passed; mocked orchestration tests are diagnostics, separate from this batch\'s actual stock KVM evidence.\n\n'
     if control and control.get('archive_metadata'):
         text+='A host metadata archive control now preserves the live analysis/CSV exactly; its before/after observations remain beside this batch.\n\n'
+    if links:
+        text+='Published immutable compiler inputs reuse existing compressed CAS blobs; the adjacent CSV retains actual allocation and skipped-file counts. This changes no compiler/verifier input or verdict.\n\n'
     text += ('The analysis and CSV are committed and pushed before retention removes '
         'generated objects/units and published full raw logs. Compressed cache '
         'inputs and compact historical comparisons remain.\n')
