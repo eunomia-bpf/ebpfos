@@ -313,3 +313,10 @@ without rewriting the live file; the foreign hunks remain uncommitted.
 `results/sc-native-inline-cr4-20261012/publication-owner-refusal.json.gz`
 retains both hashes and the foreign diff. Explicit paths alone would have
 included untested code and its still-uncommitted header.
+
+The [void-boundary check/CSV](../../experiments/sc-static-calls/NATIVE-VOID-20261012.md)
+finds a concurrent safe-MSR addition in the native list and native-set document.
+Stage the verified IRQ-only snapshot, preserving those live hunks. The first
+content guard stops staging; a subsequent empty-index commit attempt creates
+no commit. `results/sc-native-void-20261012/kernel-stage.json.gz` retains the
+correction, and final commit guards use fail-fast execution.

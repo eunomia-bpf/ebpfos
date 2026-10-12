@@ -50,6 +50,9 @@ CASES = [
     (36, "cr4_write", "accept", ""),
     (36, "cr4_write_no_boot", "reject", "destructive kfunc calls require CAP_SYS_BOOT"),
     (35, "cr4_read_ordinary_import_filtered", "reject", "calling kernel function"),
+    (37, "irq_disable", "accept", ""),
+    (37, "irq_disable_no_boot", "reject", "destructive kfunc calls require CAP_SYS_BOOT"),
+    (37, "irq_disable_ordinary_import_filtered", "reject", "calling kernel function"),
 ]
 
 def command(argv, **kwargs):
@@ -78,7 +81,8 @@ def main():
         command(["gcc", "-O2", "-Wall", "-Wextra", "-static",
                  "-I" + str(args.libbpf_build / "include"),
                  "-I" + str(ROOT / "kernel/tools/include/uapi"),
-                 HERE / "protocol_load.c", args.libbpf_build / "libbpf.a",
+                 HERE / "protocol_load.c", HERE.parent / "idioms/field_authority.c",
+                 HERE.parent / "idioms/field_authority_load.c", args.libbpf_build / "libbpf.a",
                  "-lelf", "-lz", "-lzstd", "-o", work / "protocol_load"])
         manifest = []
         for ident, name, expected, diagnostic in CASES:

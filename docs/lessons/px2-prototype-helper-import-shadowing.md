@@ -48,6 +48,12 @@ The [direction runner](../../experiments/proto/loop-counter-direction/run.py) an
 
 ## Notice it early
 
+The [October 12 void-boundary check/CSV](../../experiments/sc-static-calls/NATIVE-VOID-20261012.md)
+repeats `PyInit_types` with the type plugin beside the scoped controller.
+`python3 -P` repairs lookup before compiling selected originals. No guest
+starts in that failed attempt; `callers-initial-failure.log.gz` is retained
+under `results/sc-native-void-20261012/`.
+
 Import search order can change which report code runs without a syntax
 error. Load the intended shared helper explicitly and validate the actual
 postprocessing path against the saved observations. A host report failure

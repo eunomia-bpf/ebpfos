@@ -32,6 +32,12 @@ has the same incomplete-dependency problem: [mixed archived/live headers](#parti
 produced real redefinitions. Keep the selected include graph together and
 report cold preparation separately from Linux compilation or stock admission.
 
+The [void-boundary check/CSV](../../experiments/sc-static-calls/NATIVE-VOID-20261012.md)
+also pairs the current orchestrator with older WK plugins and stops at an
+unknown loop-progress pass. Replaying WK's recorded lowering stages restores
+the coherent recipe. The failed setup and selected-source results remain
+in `results/sc-native-void-20261012/`; no whole-image round is repeated.
+
 U's [late-assembly regression control](../../experiments/u-imports/late-asm-witnesses-20261012.md)
 initially compiled the live test file with a frozen include directory. Its
 quoted include resolved beside the test first, selecting the live header and

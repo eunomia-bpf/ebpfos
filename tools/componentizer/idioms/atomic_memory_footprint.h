@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "../plan/koperation_result.h"
+#include "../btf_image.h"
+
+namespace ebpfos {
+struct AtomicMemoryFootprint { llvm::Value *address, *value; unsigned bytes; };
+// The existing atomic descriptor writes this operand. This declares only its
+// destination; it supplies no stored-value, lifetime or whole-call effect fact.
+inline std::optional<AtomicMemoryFootprint> atomicMemoryFootprint(
+    llvm::Instruction &instruction, const BTF &image) {
+  using namespace llvm;
+  auto *call=dyn_cast<CallInst>(&instruction);
+  unsigned function=koperationFunction(instruction);
+  if (!call || !function || call->arg_size()!=3) return {};
+  auto *native=image.type(function);
+  auto *proto=native && btf_is_func(native) ? image.type(native->type) : nullptr;
+  if (!proto || !btf_is_func_proto(proto) || btf_vlen(proto)!=3) return {};
+  unsigned bytes=image.name(function)=="bpf_ebpfos_kop_atomic32" ? 4 :
+      image.name(function)=="bpf_ebpfos_kop_atomic64" ? 8 : 0;
+  if (!bytes) return {};
+  auto integer=[&](unsigned id) {
+    auto *type=image.type(image.strip(id));
+    return type && btf_is_int(type) && type->size==bytes;
+  };
+  auto *pointer=image.type(image.strip(btf_params(proto)[0].type));
+  if (!integer(proto->type) || !pointer || !btf_is_ptr(pointer) ||
+      !integer(pointer->type)) return {};
+  for (unsigned index=1;index<3;++index)
+    if (!integer(btf_params(proto)[index].type) ||
+        !call->getArgOperand(index)->getType()->isIntegerTy(bytes*8)) return {};
+  auto access=koperationMemoryAccess(*call,call->getArgOperandUse(0));
+  if (!access || !access->writes || access->bytes!=bytes) return {};
+  return AtomicMemoryFootprint{call->getArgOperand(0),call->getArgOperand(1),bytes};
+}
+}

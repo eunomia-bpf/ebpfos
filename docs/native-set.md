@@ -63,7 +63,7 @@ as a satisfied dependency.
 | `_prb_read_valid` | maybe-NULL pointer arithmetic | U |
 | APIC read/write binding targets | target set not closed | SC |
 | `native_save_fl` | IRQ flags read: original existing .S body; registered-image differential passes, WK callers pending | P (SC prototype/dispatch) |
-| `native_irq_disable` | IRQ flags and halt: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_irq_disable` | IRQ disable: original inline body registered; one original caller admits in scoped KVM, WK pending | P (SC prototype/dispatch) |
 | `native_irq_enable` | IRQ flags and halt: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `native_local_irq_save` | IRQ flags and halt: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `native_local_irq_restore` | IRQ flags and halt: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
@@ -275,6 +275,7 @@ boundaries await their own interface and context selection.
 | `ktime_get_with_offset` | `bpf_ktime_get_ns`, `bpf_ktime_get_boot_ns`, `bpf_ktime_get_tai_ns`, coarse clock helper | Register original: normal seqcount-consistent REAL/BOOT/TAI snapshot differs from fast/coarse reads. Actual enum bounds restrict the offset to 0–2. |
 | `native_read_cr4` | Kernel-read helper / CPU-state kfuncs | Retain and register the original inline body: a memory or shadow-state read does not read the current CPU's CR4. Restore only an exact original source frame. |
 | `native_write_cr4` | Stock helper/kfunc registry | Register the unchanged original envelope, preserving pinned-bit repair/retry/warning; no equivalent CR4 writer. Stock `KF_DESTRUCTIVE` requires `CAP_SYS_BOOT`; original caller CPU/IRQ/shadow obligations remain. |
+| `native_irq_disable` | `bpf_local_irq_save`, `bpf_res_spin_lock_irqsave` | Register the unchanged zero-argument CLI body: stock APIs also write a flags buffer and track saved IRQ state or acquire a lock. Keep `KF_DESTRUCTIVE` and the original caller CPU/IRQ protocol; no IRQ transition is executed in the scoped checks. |
 | `strncpy_from_user` | `bpf_copy_from_user_str`, `bpf_probe_read_user_str` | Register original: length excludes NUL, truncation preserves count bytes without forcing NUL, faults retain partial writes. |
 | `strnlen_user` | User-string copy kfunc/helper, `bpf_strlen` | Register original: length includes NUL, overlong result exceeds count, faults return zero; no destination copy. |
 | `check_zeroed_user` | User-copy helper/kfunc | Register original: returns 1/0/`-EFAULT` while checking the complete native access window without copying. |
@@ -307,6 +308,13 @@ the source list now registers fourteen functions. The
 [fourteen-entry IRQ image and differential/CSVs](../experiments/p-asm-files/native-irq-differential-20261012.md)
 match 4,096 complete flags snapshots in separate KVM guests. The retained
 thirteen-entry image is unchanged; original caller counts await WK measurement.
+
+The [original void-boundary check/CSV](../experiments/sc-static-calls/NATIVE-VOID-20261012.md)
+registers fifteen entries at kernel `f48f3ed6b`, adding the original IRQ-disable
+body. `play_dead_common` loads with its exact source write authority; empty
+authority, missing destructive permission and ordinary imports reject. The
+separate image and frozen list leave the queued images unchanged. Original
+execution, remaining callers and WK whole-image/closure counts remain pending.
 
 The [regular clock check/CSV](../experiments/sc-static-calls/NATIVE-CLOCK-20261012.md)
 registers the already-declared clock getter without changing its body. The same

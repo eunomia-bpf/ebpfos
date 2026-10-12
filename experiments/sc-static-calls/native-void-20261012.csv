@@ -10,7 +10,6 @@ identity,test source,c44e96e3b068f857a5b89176b5fcc0ccf8b17f5d4f2f03c183dcc8647c3
 identity,prior types.so,7f8f0c84f505dc411c41a72be8fb9e204fb9c84806966854136e95efe8d499e2
 diagnostic,initial plugin link,cannot find -lbpf; explicit shared library directory repairs host build
 diagnostic,initial refused-frame comparison,different bitcode module identifiers; identical normalized LLVM IR
-kernel image,separate source registration build,in progress; existing queued images unchanged
 host control,native_void_inline_exact_effects_outer_calls_btf_relocation_idempotence,pass
 host control,native_void_inline_effect_refusal,pass
 host control,native_void_inline_memory_clobber_refusal,pass
@@ -19,3 +18,52 @@ host control,native_void_inline_incomplete_refusal,pass
 host control,native_void_inline_intermediate_escape_refusal,pass
 host control,native_void_inline_foreign_instruction_refusal,pass
 host control,native_void_inline_split_frame_refusal,pass
+kernel image,separate original IRQ-disable registration,built; 15 imports; queued WK images unchanged
+kernel commit,original IRQ-disable registration,f48f3ed6b75c08cf1478ddad7e4fc9943abf9d27
+stock interface,bpf_local_irq_save / bpf_res_spin_lock_irqsave,not identical: flags-buffer write and IRQ-state/lock protocol; use original zero-argument CLI body
+compilation,actual affected originals,5 frames restored; 3 BPF bodies emitted; 2 idle assembly barriers retained
+scope,native_machine_halt,unchanged frame; no gain counted; unrelated machine_ops target set remains open
+new_original_admissions,scoped KVM with authority,play_dead_common only; whole-image acceptance pending
+write authority,play_dead_common,__percpu_layout.cpuhp_state.ap_sync_state.counter: BTF 23404 offset 92856 size 4
+rule,existing atomic32/64 destination footprints,destination authority only; no stored-value or complete-call summary
+host,existing field-table controls,36 pass
+host,atomic malformed footprint controls,7 no-grant controls pass
+diagnostic,authority tool before/after,same source types.bc: 0 rows / 1 exact destination row; source bytes unchanged
+diagnostic,initial scoped KVM,completed with 3 failed expected admissions: one missing authority and two unresolved real callees
+diagnostic,corrected scoped KVM,5/5 controls pass; source-safe marker retained; no BPF executed
+limitation,spin-lock originals,queued_spin_lock_slowpath / queued_read_lock_slowpath unresolved before verification
+limitation,historical delay losses and APIC eBPF closure,remain open
+limitation,WK whole-image field authority,current prepared-image table precedes this lowered atomic footprint; WK must measure the source destination/table integration
+staging,shared native list,live safe-MSR addition preserved; only verified IRQ-disable change committed
+identity,/var/tmp/sc-native-void-20261012/image/arch/x86/boot/bzImage,dc5a222794d4a56cd1b1068072ace4f8266ff9572e98974f02568d460adfcaf5
+identity,/var/tmp/sc-native-void-20261012/image/vmlinux,0b39b1bd39353eeb6d2653b27d84d6c92a0ea5ba86efa1021cc5dd430a0fd2ac
+identity,/var/tmp/sc-native-void-20261012/image/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+identity,/var/tmp/sc-native-void-20261012/image/kernel/ebpfos/native_inline.o,9dc89e5601dc7d1dbe2db6aba3e3332bb67235cfd82bf0681f97b9ce8dce47ea
+identity,/var/tmp/sc-native-void-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+identity,/var/tmp/sc-native-void-20261012/source/include/linux/ebpfos_native_set.def,ecd9fdc65f877c94dedfdcbc76d86f890bb28e2837f64ec83358bac6da09c03c
+guest,registered-void complete,True
+guest,registered-void exited,0
+KVM verdict,registered-void/_raw_read_lock_irq.json,rc=-2 stage=open pass=False executed=False
+KVM verdict,registered-void/_raw_spin_lock_irq.json,rc=-2 stage=open pass=False executed=False
+KVM verdict,registered-void/irq_disable.json,rc=0 stage=load pass=True executed=False
+KVM verdict,registered-void/irq_disable_no_boot.json,rc=-13 stage=load pass=True executed=False
+KVM verdict,registered-void/irq_disable_ordinary_import_filtered.json,rc=-13 stage=load pass=True executed=False
+KVM verdict,registered-void/play_dead_common.json,rc=-13 stage=load pass=False executed=False
+guest,authorized-void complete,True
+guest,authorized-void exited,0
+KVM verdict,authorized-void/irq_disable.json,rc=0 stage=load pass=True executed=False
+KVM verdict,authorized-void/irq_disable_no_boot.json,rc=-13 stage=load pass=True executed=False
+KVM verdict,authorized-void/irq_disable_ordinary_import_filtered.json,rc=-13 stage=load pass=True executed=False
+KVM verdict,authorized-void/play_dead_common.json,rc=0 stage=load pass=True executed=False
+KVM verdict,authorized-void/play_dead_common_missing_authority.json,rc=-13 stage=load pass=True executed=False
+identity,.build/sc-native-void-20261012/field-tool,6e798df9d2ad09536134e74f4b349cf6b32d9dc28138221958eb24e4465b78a2
+identity,.build/sc-native-void-20261012/field-tool-after,b282620837461cf66736113aeff8364557095767a9820f80f81af672ac808961
+identity,.build/sc-native-void-20261012/authorized-load/protocol_load,ca2f27a557fd37d90d55abf1558523f3edceaafb8a8b03c5759e788daefa809a
+identity,.build/sc-native-void-20261012/authorized-load/play_dead_common.o,f17e3ebd1f76357dbea7b3f092b4cb90cf2d7f34442c600f952c26df49325e8e
+identity,.build/sc-native-void-20261012/authorized-load/authority.tsv,0e61b51587c73e5d7c474c6b5d0a8a4d4bceba2bd1c23c26c32c326161aa5f9a
+identity,.build/sc-native-void-20261012/authorized-load/empty.tsv,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+saved WK compilation,default_idle,False assembly-requirements assembly: opcode=VERWm; memory instruction requires its lowering: VERWm
+saved WK compilation,mwait_idle,False assembly-requirements assembly: opcode=VERWm; memory instruction requires its lowering: VERWm
+saved WK compilation,play_dead_common,False assembly-requirements assembly: opcode=CLI; effect instruction requires its lowering: CLI
+saved WK compilation,_raw_spin_lock_irq,False assembly-requirements assembly: opcode=CLI; effect instruction requires its lowering: CLI
+saved WK compilation,_raw_read_lock_irq,False assembly-requirements assembly: opcode=CLI; effect instruction requires its lowering: CLI

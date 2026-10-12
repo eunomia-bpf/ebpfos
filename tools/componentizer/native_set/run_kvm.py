@@ -53,8 +53,12 @@ def main():
         shutil.copyfile(work / (name + '.o'), fs / (name + '.o'))
         arguments = ['/loader', '/' + name + '.o', '/' + name,
                      case['expected'], case['diagnostic']]
-        if case.get('mode'):
-            arguments.append(case['mode'])
+        if case.get('mode') or case.get('authority'):
+            arguments.append(case.get('mode', 'component'))
+        if case.get('authority'):
+            authority = work / case['authority']
+            shutil.copyfile(authority, fs / authority.name)
+            arguments.append('/' + authority.name)
         lines.append(shlex.join(arguments) + ' || failed=$((failed + 1))')
     lines += ['echo NATIVE_CONTROL_FAILURES=$failed',
               'echo NATIVE_CONTROL_DATA_BEGIN',
@@ -87,6 +91,8 @@ def main():
     identity = dict(argv=argv, image_sha256=digest(args.image),
                     loader_sha256=digest(work / 'protocol_load'),
                     objects={case['name']: digest(work / (case['name'] + '.o')) for case in cases},
+                    authorities={case['authority']: digest(work / case['authority'])
+                                 for case in cases if case.get('authority')},
                     elapsed_seconds=time.monotonic() - start, complete=complete,
                     guest_rc=guest.returncode, executed=False)
     with gzip.open(raw / (args.label + '.identity.json.gz'), 'wt') as stream:

@@ -69,6 +69,15 @@ remain open rather than being waived by an operand annotation.
 
 ## Notice it early
 
+The [October 12 void-boundary check/CSV](../../experiments/sc-static-calls/NATIVE-VOID-20261012.md)
+finds an omitted destination in the other direction: the existing atomic32
+descriptor's known four-byte write was absent from the authority table.
+`play_dead_common` rejects for missing field authority; consuming that exact
+destination admits the identical object, while an empty table still rejects.
+This supplies destination authority only, with no stored-value, pointer
+postcondition or complete-call summary. Seven malformed footprints grant
+nothing. Raw: `results/sc-native-void-20261012/`.
+
 Enumerate every pointer operand and result destination after lowering,
 including fault status, before choosing a whole-call summary. Compare actual
 WK reached stages and descriptors with the proposed rule; a lookup result

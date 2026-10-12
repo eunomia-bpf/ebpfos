@@ -5,6 +5,7 @@
 #include "percpu_selection.h"
 #include "percpu_store_footprint.h"
 #include "locked_bits_footprint.h"
+#include "atomic_memory_footprint.h"
 #include "pointer_field_postconditions.h"
 #include "image_field_construction.h"
 #include "image_nonnull_arguments.h"
@@ -859,6 +860,9 @@ int main(int argc,char **argv) {
         cpuAddress=store->address;
       } else if (auto bits=ebpfos::lockedBitsFootprint(instruction,image)) {
         destination=bits->address;value=bits->mask;sourceBytes=bits->bytes;
+        atomic=true;isVolatile=true;
+      } else if (auto operation=ebpfos::atomicMemoryFootprint(instruction,image)) {
+        destination=operation->address;value=operation->value;sourceBytes=operation->bytes;
         atomic=true;isVolatile=true;
       }
       if (!destination) continue;
