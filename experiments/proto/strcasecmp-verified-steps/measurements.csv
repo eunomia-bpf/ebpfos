@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,source_loops,remaining_loops,cuts,spills,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,pending,calls,string_reads,table_reads,maximum_reads,errors,rejection,raw
+0,-22,0,0,0,48,1,1,0,0,188,1000000,14,14,1,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 92,results/proto-strcasecmp-verified-steps-20261012-02
+1,0,155,802,17040,128,1,0,1,10,268,1000000,18,18,3,1,0,1910,106323,112053,216466,216466,32768,0,,results/proto-strcasecmp-verified-steps-20261012-02
+16,0,218,1087,17040,128,1,0,1,10,331,1000000,26,26,1,1,1,1910,6432,12162,216466,216466,32768,0,,results/proto-strcasecmp-verified-steps-20261012-02

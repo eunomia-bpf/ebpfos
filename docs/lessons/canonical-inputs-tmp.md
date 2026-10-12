@@ -66,6 +66,18 @@ Check that the exact shared pin survives through every dependent splitter, compi
 
 ## Prepared-input retirement during a scoped check, 2026-10-11
 
+The October 12 [NUL-terminated case-comparison prototype](../../experiments/proto/strcasecmp-verified-steps/analysis.md)
+also found WK `235356`'s prepared module absent before its first extraction.
+`llvm-extract` returns 1 with `No such file or directory`; no compilation or
+guest runs from that input. The subsequent scoped extraction reads the
+durable canonical original at
+`/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc` in place, selecting
+only `strcasecmp` and its `_ctype` initializer. That input is explicitly
+different from the removed prepared module; the new unsplit/cut comparison
+does not restore or measure WK's old pipeline. Raw
+`results/proto-strcasecmp-verified-steps-20261012-01/source-extraction.log.gz`
+retains the failed read, and the next attempt records its actual input.
+
 The [SC selected-area check and CSV](../../experiments/sc-static-calls/SELECTED-AREA-EFFECTS-20261011.md)
 read WK `115921`'s six prepared bodies in place and retained paired JSON and
 their printed bodies. WK completed and pruned the full prepared IR while the

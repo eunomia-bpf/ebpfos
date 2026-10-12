@@ -317,8 +317,18 @@ Primitive and sixteen-call group verify independently at 57,046/57,109
 processed instructions, limits unchanged; unsplit rejects for an infinite
 loop. Earlier code-generation, function-description and diagnostic-writer
 failures are retained. Live allocator locking, typed objects/write authority,
-contexts and compiled re-entry remain open. Next unmeasured ranked question:
-`strcasecmp` (12,264 overlapping compiled callers).
+contexts and compiled re-entry remain open.
+The [NUL-terminated case-comparison steps](../experiments/proto/strcasecmp-verified-steps/README.md)
+retain `strcasecmp`'s full integer result and unconditional classification
+reads, including terminating NULs. All 3,820 separate-native/JIT comparisons
+preserve 865,864 ordered string/table reads, zero errors. A 128-byte record
+keeps its result cell untouched through 112,755 pending returns. Primitive
+and sixteen-call group verify independently at 268/331 processed instructions,
+limits unchanged; unsplit rejects for an infinite loop. The prepared WK module
+was absent; the retained failed read and durable canonical-original recipe
+remain distinct. Typed string lifetime, fault behavior and compiled re-entry
+remain open. Next unmeasured ranked question: `__lookup_mnt`
+(12,263 overlapping compiled callers).
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed
