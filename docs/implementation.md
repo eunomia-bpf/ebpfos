@@ -618,10 +618,14 @@ The [ranked core readback/CSV](../experiments/proto/core-verifier-loop-cuts/core
 joins nine already measured scheduler, timekeeping, allocator and list/tree
 functions: eighteen accepted forms with unchanged limits and zero differential
 errors. Graph ranks retain their earlier WK cohort; live typed objects and
-compiled re-entry remain open. The sole prototype lane now supports RT by
-measuring compiled entry closing, inventory inspection and reopening with
-8, 32 and 128 bindings in `experiments/proto/entry-drain-scaling/`. Memory-copy
-work belongs to V and P; carried-state encoding refinement stays closed.
+compiled re-entry remain open. The [RT entry-count prototype/CSVs](../experiments/proto/entry-drain-scaling/README.md)
+matches 13,635 separate native/eBPF KVM protocol observations. Three copies
+admit at 53,431 processed instructions with unchanged limits; close/idle
+scan/reopen total medians are 510 / 1,740 / 6,620 ns for 8 / 32 / 128 bindings.
+Ordinary outlining and checked non-NULL contracts remove repeated proof work;
+the deliberately NULL caller refuses. Timings exclude waiting for real callers,
+contention and code publication. Memory-copy work belongs to V and P;
+carried-state encoding refinement stays closed.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

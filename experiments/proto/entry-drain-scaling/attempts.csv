@@ -1,0 +1,8 @@
+raw,outcome,completed,diagnostic
+results/proto-entry-drain-scaling-20261012-01,build failed,0,
+results/proto-entry-drain-scaling-20261012-02,native executed; compiled rejected,0,309: (26) if w6 > 0x6 goto pc+1 BPF program is too large. Processed 1000001 insn
+results/proto-entry-drain-scaling-20261012-03,native executed; compiled rejected,0,R3 invalid mem access 'mem_or_null'
+results/proto-entry-drain-scaling-20261012-04,native executed; compiled admitted,1,
+results/proto-entry-drain-scaling-20261012-05,native executed; compiled admitted,1,
+results/proto-entry-drain-scaling-20261012-06,native executed; compiled rejected,0,ENOSPC; retained verifier log bytes=33554431
+results/proto-entry-drain-scaling-20261012-07,native executed; compiled admitted,1,

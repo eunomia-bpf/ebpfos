@@ -4,6 +4,19 @@ The recorded failure or scope limit shows why verbose verifier logs can fail a v
 
 ## What happened
 
+The [RT entry-count prototype/CSVs](../../experiments/proto/entry-drain-scaling/README.md)
+repeats both logging traps. Attempts `-04/` and `-05/` execute successfully
+at level one, but preserve only the last named global success; extraction
+does not infer the other seven. Attempt `-06/` retains all eight successes
+but returns ENOSPC with a 32-MiB level-two rotating buffer, so its BPF entry
+never executes. A 64-MiB buffer in `-07/` retains the complete 37,985,516-byte
+logs and admits all three copies at the same 53,431 processed instructions,
+limit 1,000,000. All 13,635 protocol observations match separate native KVM.
+The earlier million-instruction and nullable-argument rejections are distinct
+compiler/contract attempts; larger logging storage does not repair them.
+Raw `results/proto-entry-drain-scaling-20261012-01/` through `-07/` remains
+compressed, including the missing-named-log extraction assertion.
+
 The [2026-10-12 U LCM control/CSV](../../experiments/u-imports/verifier-log-capacity-20261012.md)
 recovers a measured own-body loss caused by the same eight-MiB saturation.
 The identical LCM/GCD ELF admits when its complete 8,852,098-byte level-two
