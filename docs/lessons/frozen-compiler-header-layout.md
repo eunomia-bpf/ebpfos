@@ -484,3 +484,7 @@ matching build tool repairs the module build without changing either image
 or configuration. Failed and successful build logs remain compressed under
 `results/sc-native-user-window-20261012/`; a generated-header snapshot alone
 is not a complete external-module build environment.
+
+## Container-contract recurrence, 2026-10-12
+
+[Container argument controls/CSV](../../experiments/v-verifier/CONTAINER-ARGUMENTS-20261012.md) initially froze a live implementation with a not-yet-published `inlineSources` header and failed compilation. The successful snapshot archives the complete committed componentizer at `b6e3c547e`, then overlays only the owned changes. The six upstream BPF selftest cases also needed the SDK's `BPF_NO_KFUNC_PROTOTYPES` switch to avoid stale generated kfunc declarations; their successful frontend compile is not a selftest execution. Failed and corrected logs remain in `results/v-container-20261012/host-and-source.tar.gz`.

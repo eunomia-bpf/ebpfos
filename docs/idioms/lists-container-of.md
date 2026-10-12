@@ -250,3 +250,5 @@ admission and the unchanged source/body/execution join pass. This adds two
 confirmed list functions, for seven in this idiom. Reloaded pointer fields
 are only observed by identity, never dereferenced. Callback population,
 traversal from those fields, RCU read-side lifetime and reclamation are open.
+
+The [checked enclosing-argument candidate/CSV](../../experiments/v-verifier/CONTAINER-ARGUMENTS-20261012.md) carries source embedded-member views across compiled global boundaries as an enclosing BTF type plus exact incoming offset. Three rbtree/interval-tree rotate callbacks receive six contracts; the already admitted range callback keeps its sufficient existing ABI. No pointer cast is inserted, and propagation's loop/parent provenance remains unresolved. Original gains await WK.

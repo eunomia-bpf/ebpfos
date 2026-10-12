@@ -15,6 +15,7 @@
 #include "idioms/loaded_word_reads.h"
 #include "idioms/writable_record_arguments.h"
 #include "idioms/writable_source_record_arguments.h"
+#include "idioms/container_argument_contracts.h"
 #include "idioms/optional_record_writers.h"
 #include "idioms/writable_scalar_arguments.h"
 #include "idioms/inlined_scalar_outputs.h"
@@ -1204,7 +1205,9 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     DebugTypes imported(types,debug,file), declarations(types,debug,file,true);
     DICompileUnit *unit=nullptr;unsigned recovered=0,imports=0,values=0,fields=0,containers=0,integerPointers=0,koperationReturns=0;
     unsigned enums=completeForwardEnums(module,types,imported);
-    bool changed=enums!=0;unsigned loopPointers=0;
+    ebpfos::markContainerArguments(module);
+    unsigned containerArguments=ebpfos::describeContainerArguments(module,types);
+    bool changed=enums!=0 || containerArguments!=0;unsigned loopPointers=0;
     auto number=[&](int64_t value) {return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),value));};
     DenseMap<GlobalVariable *,Address> globalFacts;
     unsigned storageRoots=sourceStorageRoots(module,types,globalFacts);
@@ -1311,6 +1314,12 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
       } else if (exact) {
         for (Argument &arg:function.args())if (auto fact=types.pointer(btf_params(proto)[arg.getArgNo()].type,arg.getType()))facts[&arg]=*fact;
       }
+      for (Argument &arg:function.args())
+        if (function.hasLocalLinkage() ||
+            function.getAttributes().hasParamAttr(arg.getArgNo(),"ebpfos.container.contract"))
+          if (auto view=ebpfos::containerArgument(arg))
+            if (unsigned object=ebpfos::containerObject(types,*view))
+              facts[&arg]=Address{object,int64_t(view->offset)};
       if (exact) {
         for (BasicBlock &block:function)if (auto *ret=dyn_cast<ReturnInst>(block.getTerminator()))
           if (ret->getReturnValue())if (auto fact=types.pointer(proto->type,ret->getReturnValue()->getType()))expected[ret->getReturnValue()]=*fact;
@@ -1475,6 +1484,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         {"integer_pointer_values",integerPointers},{"loop_pointer_values",loopPointers},
         {"field_accesses",fields},{"container_relations",containers},
         {"call_parameters",callTypes},{"unused_pointer_operands",unused},{"koperation_pointer_results",koperationReturns},
+        {"container_argument_contracts",containerArguments},
         {"forward_enums",enums},{"read_chain_loads",chainLoads},{"typed_object_parameters",objectParameters},
         {"same_object_pointer_differences",pointerDifferences},
         {"fixed_memory_equalities",memoryEqualities},{"pointer_exchanges",pointerExchanges},{"user_address_copies",userAddresses}})<<'\n';
@@ -2163,7 +2173,8 @@ static unsigned readonlyChains(Module &module) {
       int64_t offset=0;
       auto *argument=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(
           load->getPointerOperand(),offset,module.getDataLayout()));
-      if(!argument || offset<0)continue;
+      if(!argument || (offset<0 && !function.hasLocalLinkage() && !function.getAttributes().hasParamAttr(
+          argument->getArgNo(),"ebpfos.container.contract")))continue;
       if(function.getAttributes().hasParamAttr(argument->getArgNo(),"ebpfos.typed.object"))continue;
       auto contract=function.getAttributes().getParamAttr(
           argument->getArgNo(),"ebpfos.record.writer.extent");
@@ -2181,6 +2192,12 @@ static unsigned readonlyChains(Module &module) {
             contract.getValueAsString()==std::to_string(view->extent()) &&
             uint64_t(offset)<view->extent() && 8<=view->extent()-uint64_t(offset) &&
             ebpfos::pointerSourceSpan(view->record,offset+view->memberOffset,8,8);
+      }
+      if(!slot && (function.hasLocalLinkage() || function.getAttributes().hasParamAttr(argument->getArgNo(),"ebpfos.container.contract"))) {
+        auto view=ebpfos::containerArgument(*argument);
+        int64_t within=0;
+        slot=view && !__builtin_add_overflow(offset,int64_t(view->offset),&within) &&
+            within>=0 && ebpfos::pointerSourceSpan(view->record,uint64_t(within),8,8);
       }
       if(!slot)continue;
       SmallVector<LoadInst *,8> reads;

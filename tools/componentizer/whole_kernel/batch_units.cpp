@@ -21,6 +21,7 @@
 #include "../idioms/byval_arguments.h"
 #include "../idioms/writable_scalar_arguments.h"
 #include "../idioms/writable_source_record_arguments.h"
+#include "../idioms/container_argument_contracts.h"
 #include "../idioms/opaque_record_arguments.h"
 #include "../idioms/cursor_result_offsets.h"
 #include "../idioms/finite_symbol_results.h"
@@ -134,6 +135,8 @@ public:
       if (!original && !f->isDeclaration() && ebpfos::addressRepresentationResult(*f))
         original=MDNode::get(unit.getContext(),{f->getSubprogram()->getType()});
       if (original) copy->setMetadata("ebpfos.source.value-abi", original);
+      if (auto *containers=f->getMetadata("ebpfos.container.arguments"))
+        copy->setMetadata("ebpfos.container.arguments",containers);
       bool readProfile = llvm::any_of(f->args(), [&](Argument &argument) {
         auto profile=f->getAttributes().getParamAttr(argument.getArgNo(),"ebpfos.read.graph");
         return profile.isStringAttribute() && profile.getValueAsString()=="read";
@@ -141,7 +144,7 @@ public:
       bool recordWriter=llvm::any_of(f->args(),[&](Argument &argument) {
         return f->getAttributes().hasParamAttr(argument.getArgNo(),"ebpfos.record.writer.extent");
       });
-      if (original || readProfile || recordWriter || ebpfos::addressRepresentationResult(*f)) {
+      if (original || readProfile || recordWriter || f->getMetadata("ebpfos.container.arguments") || ebpfos::addressRepresentationResult(*f)) {
         if (auto *scope = f->getSubprogram())
           copy->setSubprogram(DISubprogram::get(unit.getContext(), scope->getScope(),
               scope->getName(), scope->getLinkageName(), scope->getFile(), scope->getLine(),
@@ -303,6 +306,9 @@ int main(int argc, char **argv) {
   if (Prepare)
     errs() << "RECORD_WRITER_CONTRACTS arguments="
            << ebpfos::markRecordWriterContracts(*source) << '\n';
+  if (Prepare)
+    errs() << "CONTAINER_ARGUMENT_VIEWS arguments="
+           << ebpfos::markContainerArguments(*source) << '\n';
   SmallVector<GlobalAlias *, 16> aliases;
   for (GlobalAlias &a : source->aliases()) if (isa<Function>(a.getAliaseeObject())) aliases.push_back(&a);
   for (GlobalAlias *a : aliases) { a->replaceAllUsesWith(a->getAliasee()); a->eraseFromParent(); }

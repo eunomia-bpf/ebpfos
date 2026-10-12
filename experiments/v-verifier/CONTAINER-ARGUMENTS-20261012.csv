@@ -1,0 +1,28 @@
+kind,name,value,evidence
+kvm,paired_cases,2048,differential-final/comparison.json.gz
+kvm,differences,0,differential-final/comparison.json.gz
+kvm,distinct_results,1648,differential-final/comparison.json.gz
+kvm,native_equality_flag_one,2048,differential-final/native-kvm.log.gz
+kvm,bpf_equality_flag_one,2048,differential-final/bpf-kvm.log.gz
+kvm,processed_instructions,37,differential-final/stock-verifier.log.gz
+kvm,verifier_budget,1000000,differential-final/stock-verifier.log.gz
+kvm_rejection,wrong-offset,arg#0 requires BTF object offset 8,negative-wrong-offset/stock-verifier.log.gz
+kvm_rejection,context_receiver,arg#0 requires BTF object offset 8,negative-context_receiver/stock-verifier.log.gz
+kvm_rejection,wrong_parent,R1 is of type task_struct but vm_area_struct is expected,negative-wrong_parent/stock-verifier.log.gz
+kvm_rejection,scalar_receiver,R1 invalid mem access 'scalar',negative-scalar_receiver/stock-verifier.log.gz
+wk_baseline,__range_it_augment_rotate,admitted,wk-20261012T163930Z/per-function.jsonl.gz
+wk_baseline,vma_interval_tree_augment_rotate,rejected: access beyond struct rb_node at off 24 size 8,wk-20261012T163930Z/per-function.jsonl.gz
+wk_baseline,__anon_vma_interval_tree_augment_rotate,rejected: access beyond struct rb_node at off 24 size 8,wk-20261012T163930Z/per-function.jsonl.gz
+wk_baseline,free_vmap_area_rb_augment_cb_rotate,rejected: access beyond struct rb_node at off 40 size 8,wk-20261012T163930Z/per-function.jsonl.gz
+wk_baseline,free_vmap_area_rb_augment_cb_propagate,rejected: R1 is ptr_rb_node invalid negative access: off=-16,wk-20261012T163930Z/per-function.jsonl.gz
+source_candidate,vma_interval_tree_augment_rotate,2 arguments; vm_area_struct+136,host-and-source.tar.gz:callbacks-typed.log
+source_candidate,__anon_vma_interval_tree_augment_rotate,2 arguments; anon_vma_chain+32,host-and-source.tar.gz:callbacks-typed.log
+source_candidate,free_vmap_area_rb_augment_cb_rotate,2 arguments; vmap_area+16,host-and-source.tar.gz:callbacks-typed.log
+source,container_contracts,6,host-and-source.tar.gz:callbacks-typed.log
+source,field_accesses,25,host-and-source.tar.gz:callbacks-typed.log
+source,read_chain_loads,20,host-and-source.tar.gz:callbacks-typed.log
+host,generic_control_suite,pass; LLVM instructions unchanged; declaration transport and repeated pass,host-and-source.tar.gz:host-verified/summary.json
+host,upstream_selftests,6 cases compiled; not executed,host-and-source.tar.gz:kernel-selftest-build-verified.log
+measurement,original_new_admissions,pending WK,no containing WK run
+identity,l1_image_sha256,a32886856955a2eb453fc6f70f33399e9cd8da7dd4eeaafcabffc4183b3a14f6,differential-final/comparison.json.gz
+identity,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential-final/comparison.json.gz

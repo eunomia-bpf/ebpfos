@@ -346,3 +346,5 @@ machine writers and the zone's unchecked nullable CPU allocation remain open;
 no field promotion, phase/lifetime grant or annotation follows. Original gains
 0. Containing WK `2f4447144e1d` reports0/0/0 and no diagnostic changes on
 its older image; the new kernel pair remains separately measured.
+
+[Checked enclosing arguments/CSV](../../experiments/v-verifier/CONTAINER-ARGUMENTS-20261012.md) extend ordinary trusted global pointer contracts with `arg:offset:N`: every caller must supply the declared enclosing BTF object at that exact constant interior offset. The independent callee retains that object and offset; ordinary access bounds, trust and lifetime checks still apply. Source embedded-member relationships and matching image layouts supply the compiler description, without executable casts. Callback/freplace contracts and incompatible images are excluded. Three rejected rotate callbacks have six source candidates; original admission remains pending WK. The generic KVM protocol matches 2,048 separate-native cases and invalid offset/context/type controls reject; a specialized scalar control rejects direct memory access.

@@ -46,3 +46,7 @@ Consult the actual configured register-state definition and matching offset repr
 ## Sized-buffer recurrence, 2026-10-12
 
 [Sized-buffer controls/CSV](../../experiments/v-verifier/BUFFER-CONTRACT-20261012.md) repeats the host compile failure from `bpf_reg_state::off`, which this pin lacks. Constant pointer offsets live in `var_off`; forwarding now requires its exact zero value. The failed build and corrected final KVM controls are retained separately.
+
+## Enclosing-object recurrence, 2026-10-12
+
+[Container argument controls/CSV](../../experiments/v-verifier/CONTAINER-ARGUMENTS-20261012.md) again initially referenced the absent `off` field. This pin carries the complete pointer offset in `var_off`; `___mark_reg_known` preserves the BTF union while setting that offset, unlike helpers that clear pointer metadata. Corrected real kernel objects compile. The trusted interior argument executes 2,048 matching separate-native cases; wrong offset/context/type controls reject. Source build failure and those KVM results remain separate in `results/v-container-20261012/`.
