@@ -22,10 +22,11 @@ def main():
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--recovery',choices=('counterexample','fixed'))
     parser.add_argument('--prefix-layout',action='store_true')
+    parser.add_argument('--reorder-layout',action='store_true')
     parser.add_argument('--compiler-run',type=Path,default=ROOT/'results/rt-boundary-records-20261012-01')
     parser.add_argument('--source-run',type=Path,default=ROOT/'results/rt-export-effects-20261012-03')
     parser.add_argument('--kernel-build',type=Path,default=ROOT/'.build/u-cpu-image-172/fixture-free-image')
-    args=parser.parse_args();out=args.out.resolve();out.mkdir();work=out/'work';work.mkdir()
+    args=parser.parse_args();args.prefix_layout |= args.reorder_layout;out=args.out.resolve();out.mkdir();work=out/'work';work.mkdir()
     link=ROOT/'tools/componentizer/component_link';migrate=ROOT/'tools/componentizer/migrate'
     units=('execution','drain','link','effects','execution_effects','migration')
     try:
@@ -34,7 +35,7 @@ def main():
           *[ROOT/f'runtime/compiled/{name}.{suffix}' for name in units if name!='execution_effects' for suffix in ('c','h')],
           ROOT/'runtime/compiled/execution_effects.c',ROOT/'runtime/compiled/execution_writer.h',
           *[link/name for name in ('version_object.cpp','elf_prepare.cpp','elf_link.cpp','runtime_contract.cpp','loaded_exports.cpp','loaded_exports.h')],
-          migrate/'append_layout.cpp',migrate/'typed_migration.cpp',ROOT/'tools/ownership/btf_model.cpp',
+          migrate/'append_layout.cpp',migrate/'typed_migration.cpp',migrate/'value_relayout.cpp',migrate/'value_layout.h',ROOT/'tools/ownership/btf_model.cpp',
           ROOT/'tools/ownership/btf_model.h',ROOT/'tools/componentizer/debug_linkage.h']
         for path in inputs:packed(out/(path.name+'.gz'),path.read_bytes())
         record=restore_compiler(args.compiler_run,work/'compiler');packed(out/'compiler-record.json.gz',json.dumps(record,indent=2).encode())
@@ -42,16 +43,19 @@ def main():
         flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','passes','support','irreader','bitwriter','transformutils'],text=True))
         includes=['-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include'];library=args.kernel_build.parent/'source/tools/lib/bpf/libbpf.a'
         layout_flags=['-DRT_LAYOUT_PREFIX'] if args.prefix_layout else []
+        if args.reorder_layout:layout_flags.append('-DRT_LAYOUT_REORDER')
+        transform='value-relayout' if args.reorder_layout else 'append-layout'
+        transform_extra=['reserved'] if args.reorder_layout else []
         common=['clang-18','-O2','-g','-fshort-wchar','-fno-vectorize','-fno-slp-vectorize','-I',HERE,*layout_flags]
         command(out,['clang++-18',*flags,'-std=c++17','-O2',link/'version_object.cpp','-o',work/'version-object'],'build-version-tool')
         command(out,['clang++-18',*flags,'-std=c++17','-O2','-fPIC','-shared',link/'elf_prepare.cpp','-o',work/'prepare.so'],'build-prepare-tool')
         for name,path in [('elf-link',link/'elf_link.cpp'),('runtime-contract',link/'runtime_contract.cpp'),
-                          ('append-layout',migrate/'append_layout.cpp'),('typed-migration',migrate/'typed_migration.cpp')]:
+                          ('append-layout',migrate/'append_layout.cpp'),('value-relayout',migrate/'value_relayout.cpp'),('typed-migration',migrate/'typed_migration.cpp')]:
             command(out,['clang++-18',*flags,'-std=c++17','-O2','-fexceptions',*includes,path,ROOT/'tools/ownership/btf_model.cpp',library,
                          '-lelf','-lz','-lzstd','-o',work/name],'build-'+name)
         command(out,['clang-18','-target','bpf','-O2','-g','-I',HERE,*layout_flags,'-c',HERE/'layout_schema.c','-o',work/'schema.o'],'compile-layout-descriptor')
         packed(out/'schema.o.gz',(work/'schema.o').read_bytes())
-        command(out,[work/'append-layout',source,work/'schema.o','minmax',work/'schema.o','minmax_v2',work/'new-source.bc',work/'append.json'],'evolve-source-layout')
+        command(out,[work/transform,source,work/'schema.o','minmax',work/'schema.o','minmax_v2',work/'new-source.bc',work/'append.json',*transform_extra],'evolve-source-layout')
         packed(out/'append.json.gz',(work/'append.json').read_bytes())
         command(out,[work/'typed-migration',work/'schema.o','minmax',work/'schema.o','minmax_v2','layout_types.h','reserved=0',
                      work/'generated.c',work/'migration.json'],'generate-typed-migration')
@@ -63,8 +67,8 @@ def main():
                 name='refusal-'+case.lower()
                 command(out,[*common,'-DRT_LAYOUT_'+case,'-emit-llvm','-c',HERE/'layout_relayout_refusals.c','-o',work/(name+'.bc')],name+'-source')
                 try:
-                    command(out,[work/'append-layout',work/(name+'.bc'),work/'schema.o','minmax',work/'schema.o','minmax_v2',
-                                 work/(name+'-changed.bc'),work/(name+'.json')],name)
+                    command(out,[work/transform,work/(name+'.bc'),work/'schema.o','minmax',work/'schema.o','minmax_v2',
+                                 work/(name+'-changed.bc'),work/(name+'.json'),*transform_extra],name)
                 except RuntimeError:
                     if message not in gzip.decompress((out/(name+'.log.gz')).read_bytes()).decode():raise
                 else:raise RuntimeError('unsupported source relayout accepted: '+case)
@@ -137,7 +141,7 @@ def main():
         command(out,['clang-18','--version'],'compiler-version');image=args.kernel_build/'arch/x86/boot/bzImage'
         packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),
             compiler=record['compiler'],stages=record['lowering_stages'],source_run=str(args.source_run),
-            recovery=args.recovery, prefix_layout=args.prefix_layout, native_oracle='original selected Linux record/algorithm with native-only member copying' if args.prefix_layout else 'separately compiled layout graph', scope='Three private min/max objects, two resident typed graphs, BTF '+('prefix' if args.prefix_layout else 'tail')+' addition, generated forward/checked inverse and compiled journal publication.'),indent=2).encode())
+            recovery=args.recovery, prefix_layout=args.prefix_layout, reorder_layout=args.reorder_layout, native_oracle='original selected Linux record/algorithm with native-only member copying' if args.prefix_layout else 'separately compiled layout graph', scope='Three private min/max objects, two resident typed graphs, BTF '+('prefix' if args.prefix_layout else 'tail')+' addition, generated forward/checked inverse and compiled journal publication.'),indent=2).encode())
         path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes())
         spec=importlib.util.spec_from_file_location('layout_transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
         for mode in ('native','compiled'):

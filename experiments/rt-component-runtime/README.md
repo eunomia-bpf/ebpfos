@@ -220,3 +220,23 @@ python3 experiments/rt-component-runtime/run_layout.py --out results/rt-prefix-r
 python3 experiments/rt-component-runtime/extract_relayout.py --run results/rt-prefix-NEW \
   --recovery results/rt-prefix-recovery-NEW --regression results/rt-prefix-regression-NEW
 ```
+
+
+The [packed-field measurement](packed-analysis.md) swaps each sample's timestamp
+and value. BTF source compilation updates the helper's sample argument and two
+local temporaries as well as the parent objects. All 51 original memory widths
+remain; 29 packed accesses convert their register representation. Typed migration
+transfers six named integer leaves. Eight publications and 112 Linux calls match
+an unmodified separate-native reference; cancellation and both earlier layouts
+also pass. [Key data](packed.csv) and [access mappings](packed-accesses.csv) record
+the change. General reference/producer discovery and retirement remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_layout.py --reorder-layout --out results/rt-packed-NEW
+python3 experiments/rt-component-runtime/run_layout.py --reorder-layout --recovery fixed --out results/rt-packed-recovery-NEW
+python3 experiments/rt-component-runtime/run_layout.py --prefix-layout --out results/rt-packed-prefix-regression-NEW
+python3 experiments/rt-component-runtime/run_layout.py --out results/rt-packed-tail-regression-NEW
+python3 experiments/rt-component-runtime/extract_packed.py --run results/rt-packed-NEW \
+  --recovery results/rt-packed-recovery-NEW --prefix-regression results/rt-packed-prefix-regression-NEW \
+  --tail-regression results/rt-packed-tail-regression-NEW
+```

@@ -111,3 +111,13 @@ Run `tests/component-runtime/check.sh` for the transaction model and
 `make component-closure-entrypoints-check` for component ELF/call linking.
 The architecture and current oracle are [design](../docs/design.md) and
 [implementation](../docs/implementation.md).
+
+
+The [packed-sample differential](../experiments/rt-component-runtime/packed-analysis.md)
+uses this compiled protocol when the timestamp and value swap inside each sample.
+Source relayout rebuilds all affected formals/locals and converts wide register
+representations while preserving every source memory width. BTF-derived typed
+migration transfers named fields; native Linux's unmodified algorithm supplies
+the independent reference. Publication, inverse refusal and cancellation pass,
+with both earlier layouts retained as regressions. General reference rebasing,
+allocation relayout and executable-reference retirement remain open.

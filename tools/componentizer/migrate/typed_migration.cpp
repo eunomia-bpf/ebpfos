@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // BTF-derived scalar/array record migration with actual C record contracts.
-#include "../../ownership/btf_model.h"
+#include "value_layout.h"
 #include "llvm/Support/raw_ostream.h"
 #include <fstream>
 #include <stdexcept>
@@ -36,7 +36,7 @@ int main(int argc,char **argv) {
   if(text.empty()||!std::all_of(text.begin(),text.end(),[](char c){return c>='0' && c<='9';}))throw std::runtime_error("invalid unsigned default");
   unsigned long long defaultValue=std::stoull(text);
   std::vector<std::pair<e2::Field,e2::Field>> copies;
-  const e2::Field *added=nullptr;
+  const e2::Field *added=nullptr;std::vector<value_layout::Leaf> converted;
   for(auto &field:z.fields) {
    if(!identifier(field.name)||field.width||field.bits%8||field.size<=0||field.bits+field.size>z.size*8)
     throw std::runtime_error("unsupported destination field");
@@ -49,11 +49,16 @@ int main(int argc,char **argv) {
       (field.size<64 && defaultValue>=(1ULL<<field.size)))throw std::runtime_error("default outside plain unsigned field");
     added=&field;continue;
    }
-   if(found->width || found->bits%8 || found->bits+found->size>a.size*8 || found->type!=field.type || found->size!=field.size)
+   if(found->width || found->bits%8 || found->bits+found->size>a.size*8 || found->size!=field.size)
     throw std::runtime_error("retained field needs another conversion policy");
-   valueType(old,found->id);valueType(next,field.id);copies.push_back({*found,field});
+   valueType(old,found->id);valueType(next,field.id);
+   if(found->type==field.type)copies.push_back({*found,field});
+   else {
+    auto plan=value_layout::make(old,found->id,next,field.id);
+    for(auto &leaf:plan.leaves){leaf.path="."+field.name+leaf.path;leaf.before+=found->bits/8;leaf.after+=field.bits/8;converted.push_back(leaf);}
+   }
   }
-  if(!added || copies.size()!=a.fields.size() || a.version==z.version)throw std::runtime_error("incomplete changed-layout correspondence");
+  if(!added || copies.size()+std::count_if(z.fields.begin(),z.fields.end(),[&](auto &f){return std::any_of(a.fields.begin(),a.fields.end(),[&](auto &af){return af.name==f.name && af.type!=f.type;});})!=a.fields.size() || a.version==z.version)throw std::runtime_error("incomplete changed-layout correspondence");
   // Reject overlapping fields in both directions before emitting any store.
   for(auto *layout:{&a,&z})for(unsigned i=0;i<layout->fields.size();++i)for(unsigned j=0;j<i;++j) {
    auto &x=layout->fields[i];auto &y=layout->fields[j];
@@ -65,17 +70,22 @@ int main(int argc,char **argv) {
    output<<"_Static_assert(sizeof(struct "<<layout->name<<")=="<<layout->size<<",\"BTF object extent\");\n";
    for(auto &field:layout->fields)output<<"_Static_assert(__builtin_offsetof(struct "<<layout->name<<","<<field.name<<")=="<<field.bits/8<<",\"BTF member offset\");\n";
   }
+  for(auto &leaf:converted) {
+   output<<"_Static_assert(__builtin_offsetof(struct "<<a.name<<","<<leaf.path.substr(1)<<")=="<<leaf.before<<",\"BTF retained leaf offset\");\n";
+   output<<"_Static_assert(__builtin_offsetof(struct "<<z.name<<","<<leaf.path.substr(1)<<")=="<<leaf.after<<",\"BTF retained leaf offset\");\n";
+  }
   for(bool reverse:{false,true}) {
    auto &from=reverse?z:a;auto &to=reverse?a:z;
    output<<"int rt_migrate_"<<(reverse?"reverse":"forward")<<"(const struct "<<from.name<<" *restrict source, struct "<<to.name<<" *restrict target) {\n if (!source || !target) return -22;\n";
    if(reverse)output<<" if (source->"<<added->name<<"!="<<defaultValue<<"ULL) return -34;\n";
    output<<" __builtin_memset(target,0,sizeof(*target));\n";
    for(auto &copy:copies)output<<" __builtin_memcpy(&target->"<<(reverse?copy.first.name:copy.second.name)<<",&source->"<<(reverse?copy.second.name:copy.first.name)<<",sizeof(target->"<<(reverse?copy.first.name:copy.second.name)<<"));\n";
+   for(auto &leaf:converted)output<<" target->"<<leaf.path.substr(1)<<"=source->"<<leaf.path.substr(1)<<";\n";
    if(!reverse)output<<" target->"<<added->name<<"="<<defaultValue<<"ULL;\n";
    output<<" return 0;\n}\n";
   }
   e2::writeJson(argv[8],llvm::json::Object{{"old_type",a.name},{"new_type",z.name},{"old_size",a.size},{"new_size",z.size},
-    {"from",a.version},{"to",z.version},{"copied",int64_t(copies.size())},{"added",addedName},
+    {"from",a.version},{"to",z.version},{"copied",int64_t(copies.size())},{"converted_leaves",converted.size()},{"added",addedName},
     {"default",std::to_string(defaultValue)},{"inverse_requires_current_default",true}});
   return 0;
  }catch(const std::exception &error){llvm::errs()<<error.what()<<'\n';return 1;}

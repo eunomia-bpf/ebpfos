@@ -4,7 +4,10 @@
 #include "minmax_fixture.h"
 /* The new field defaults to zero; reverse migration refuses another value.
  * Prefix placement also moves every retained sample by eight bytes. */
-#ifdef RT_LAYOUT_PREFIX
+#ifdef RT_LAYOUT_REORDER
+struct minmax_sample_v2 { unsigned int v,t; };
+struct minmax_v2 { unsigned long long reserved; struct minmax_sample_v2 s[3]; };
+#elif defined(RT_LAYOUT_PREFIX)
 struct minmax_v2 { unsigned long long reserved; struct minmax_sample s[3]; };
 #else
 struct minmax_v2 { struct minmax_sample s[3]; unsigned long long reserved; };

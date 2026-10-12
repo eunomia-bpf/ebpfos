@@ -19,6 +19,8 @@ extern "C" struct rt_layout_control_data native_layout_control_data;
 extern "C" rt_layout_old_storage native_layout_old;
 extern "C" rt_layout_new_storage native_layout_new;
 static bool pin(unsigned cpu) {cpu_set_t set;CPU_ZERO(&set);CPU_SET(cpu,&set);return !sched_setaffinity(0,sizeof(set),&set);}
+static bool retained_equal(const minmax &before,const minmax_v2 &after)
+{ for(unsigned int i=0;i<3;++i)if(before.s[i].t!=after.s[i].t || before.s[i].v!=after.s[i].v)return false;return true; }
 int main(int argc,char **argv)
 {
  if(argc!=2 && argc!=3)return 2;
@@ -169,7 +171,7 @@ int main(int argc,char **argv)
    auto pub_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-start).count();
    failures+=result!=0;publications+=result==0;
    if(!report("fresh_layout_publication_after_cancelled_attempt",result,candidate,0))return 7;
-   for(unsigned slot=0;slot<3;++slot){failures+=memcmp(old.objects[slot].s,next.objects[slot].s,sizeof(old.objects[slot].s)) || next.objects[slot].reserved;
+   for(unsigned slot=0;slot<3;++slot){failures+=!retained_equal(old.objects[slot],next.objects[slot]) || next.objects[slot].reserved;
     failures+=invoke(true,11,slot,trial*17+slot+9,slot==1)!=0;source_calls+=2;}
    if(!report("new_graph_calls_after_recovery",0,candidate,0))return 7;
    failures+=invoke(false,3)!=0;failures+=scan()!=0;failures+=invoke(false,9,previous)!=0;failures+=invoke(false,4,candidate)!=0;
@@ -243,7 +245,7 @@ int main(int argc,char **argv)
   auto switch_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-start).count();
   failures+=result!=0;publications+=result==0;if(!report("new_code_and_layout_epoch_published",result,candidate,0))return 7;
   // Independent retained-field check before any new ordinary user runs.
-  for(unsigned slot=0;slot<3;++slot){failures+=memcmp(old.objects[slot].s,next.objects[slot].s,sizeof(old.objects[slot].s));failures+=next.objects[slot].reserved!=0;}
+  for(unsigned slot=0;slot<3;++slot){failures+=!retained_equal(old.objects[slot],next.objects[slot]);failures+=next.objects[slot].reserved!=0;}
 
   for(unsigned slot=0;slot<3;++slot){failures+=invoke(true,11,slot,trial*17+slot+9,slot==1)!=0;source_calls+=2;
    if(!read())return 7;failures+=data.first[slot]!=candidate+1 || data.second[slot]!=candidate+1;}

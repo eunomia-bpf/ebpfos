@@ -102,3 +102,24 @@ The earlier tail layout also passes. This adds supported constant-offset source
 relayout to the known private object domain, not arbitrary user discovery,
 escaped-reference rebasing or a complete switching proof. The existing design
 and switching obligations remain the rule location.
+
+
+## Packed sample representation and local users, October 12
+
+[RT's nested-field reorder](../../experiments/rt-component-runtime/packed-analysis.md)
+swaps sample timestamp/value fields. Linux copies both as an `i64` and also
+extracts the timestamp from its low half. Updating addresses alone would retain
+the wrong register interpretation; splitting that access would change its width.
+The compiler maps the physical word and converts bits in registers while keeping
+the original load/store. The private helper's sample formal, two local samples
+and eight debug fragments also change with the parent. All 51 source access
+widths remain, including 29 packed words. Native reference calls use the original
+Linux record/algorithm with named-field transfer, independently of this rewrite.
+
+Eight publications and 112 calls match in separate KVM guests; cancellation and
+prefix/tail regressions pass. A new host preparation first confused BTF model
+byte sizes with debug/member bit sizes, then the runner passed a transform option
+to the contract tool. Both failures are retained and repaired before guest claims.
+This covers named integer fields and equal-size local construction, not arbitrary
+allocation changes, escaped references, concurrent atomic transformations or a
+complete type-user census. Existing design/switching obligations own the rule.

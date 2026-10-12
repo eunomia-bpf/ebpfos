@@ -12,7 +12,9 @@ must supply the argument-owned typed closure; this is not general origin or
 kernel-wide layout-user discovery. Both member order and offsets follow new BTF.
 `typed_migration.cpp` generates C with actual record parameters and member
 selectors from BTF for pointer-free retained values and one explicitly defaulted
-addition. Its reverse checks the current added field against the declared
+addition. Retained arrays/records with changed field order are matched recursively
+and emitted as named integer-leaf assignments with offset assertions; unchanged
+representations keep whole-member copies. Its reverse checks the current added field against the declared
 default before any target write. Caller-owned storage must be disjoint and
 stable. This is a supported narrow conversion, not arbitrary source relayout
 or object/reference discovery.
@@ -188,3 +190,24 @@ Raw:`results/m2-remove-migration-20261007.tar.gz`. Removing the actual Linux
 minmax measurement field is not justified by this geometry test: the update
 contract must prove that discarding a field and recreating its default each
 preserve abstract state. No source admission or component-switching credit.
+
+
+`value_relayout.cpp` handles named pointer-owned integer records/arrays and
+same-size local record allocations. `value_layout.h` derives recursive retained
+leaf correspondence from BTF; signedness/width, array counts and member identity
+must match. The caller declares one new unsigned field by name. Constant memory
+accesses must cover complete leaves which still occupy one contiguous group of
+the same extent. The compiler keeps each load/store width and rearranges the
+packed register bits, rather than splitting wide accesses. It updates local
+construction, formal types, member order/offsets and debug fragments together.
+Direct calls pass the unchanged complete object base to changed formals.
+Globals, escapes, dynamic addresses, pointer-valued accesses, by-value signatures
+and local allocation growth are refused. This is a little-endian, supplied typed
+closure; it is not arbitrary producer/user discovery or allocation relayout.
+
+[RT's packed-field KVM differential](../../../experiments/rt-component-runtime/packed-analysis.md)
+swaps Linux min/max sample fields with 51 original memory accesses, including
+29 packed words. Both verified migration/reversal and cancellation match the
+unmodified native algorithm. Prefix/tail regressions also pass. The actual source
+IR retains every original access width; execution and host checks remain bounded
+evidence, not a general proof over all layouts or concurrent atomic operations.
