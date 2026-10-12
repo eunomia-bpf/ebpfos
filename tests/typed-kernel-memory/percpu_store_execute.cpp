@@ -154,6 +154,15 @@ int main(int argc,char **argv) {
 #endif
       word+=static_cast<uint32_t>(amount);full+=amount;
       memcpy(expected+12,&word,4);memcpy(expected+16,&full,8);
+#elif defined(NARROW_ATOMIC_BITS_CONTROL)
+      uint64_t set,clear,toggle;uint16_t half;
+      memcpy(&set,io,8);memcpy(&clear,io+16,8);memcpy(&toggle,io+24,8);
+      expected[8]=uint8_t((expected[8]|uint8_t(set))&uint8_t(clear))^uint8_t(toggle);
+      memcpy(&half,io+10,2);
+      half=uint16_t((half|uint16_t(set))&uint16_t(clear))^uint16_t(toggle);
+      memcpy(expected+10,&half,2);
+      uint32_t word;memcpy(&word,io+12,4);
+      unsigned expectedAnswer=expected[8]+half+word;
 #elif defined(LOCKED_BITS_CONTROL)
       expected[8]=(expected[8]|8)&~16;
       uint64_t set,clear;uint16_t half;

@@ -24,3 +24,14 @@ or new safety annotation.
 The stock literal-NULL call counterexample never executed; L1 rejects it.
 [Earlier OR control](../../experiments/u-imports/atomic-retry-20261011.md)
 retains its original two-function evidence. WK measures the whole-image gain.
+
+An LLVM byte or halfword atomic AND/OR/XOR with an unused old value also
+lowers to the existing exact-width LOCK instruction when it has system scope
+and sequentially consistent ordering. The descriptor retains the original
+pointer, checks the one- or two-byte read/write span and writer authority,
+and uses the source mask through its scalar ABI. No containing word is
+touched. Volatile effects remain indivisible and observable. Observed old
+values, weaker ordering, other scopes/address spaces and missing matching
+descriptors retain their original LLVM operations. This rule establishes no
+pointer origin, nullability, lifetime or incoming object size.
+[Source-atomic controls and separate-native differential](../../experiments/u-imports/narrow-atomic-bits-20261012.md).

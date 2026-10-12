@@ -4,6 +4,7 @@
 #include "../plan/asm_lifter.h"
 #include "../plan/koperation_binding.h"
 #include "../plan/koperation_emitter.h"
+#include "narrow_atomic_bits.h"
 
 namespace x86_effects {
 // A bitwise memory update is one unlocked instruction. A load/store pair permits
@@ -147,7 +148,7 @@ inline unsigned lowerLocalBits(llvm::Module &module) {
   for (auto &function : module) for (auto &block : function) for (auto &instruction : block)
     if (auto *call = llvm::dyn_cast<llvm::CallBase>(&instruction))
       if (llvm::isa<llvm::InlineAsm>(call->getCalledOperand())) calls.push_back(call);
-  unsigned changed = 0;
+  unsigned changed = lowerNarrowAtomicBits(module);
   for (auto *call : calls) changed += lowerLocalBits(*call);
   llvm::errs() << "U_LOCAL_BITS sites=" << changed << '\n'; return changed;
 }

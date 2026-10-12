@@ -1,0 +1,22 @@
+scope,case,count,verdict,processed,detail
+host,exact source atomic controls,54,pass,,12 lower and 42 refuse; exact spans and repeat-pass stability
+host,existing assembly controls,34,pass,,decoded locked bits compatible
+selected compiler,bpf_ebpfos_effect_atomic_and8,1,compiled,,prior unsupported LLVM opcode
+selected KVM load,bpf_ebpfos_effect_atomic_and8,1,not checked,6,unsized void pointer argument; original never executed
+selected compiler,bpf_ebpfos_effect_atomic_fetch_add16,1,codegen stop,,unsupported opcode retained
+selected compiler,bpf_ebpfos_effect_atomic_cmpxchg8,1,codegen stop,,unsupported opcode retained
+KVM global source,all six width and operation combinations,1,admit,110,source global independently verified
+KVM differential,private scalar data and returns,1024,match,,four CPUs; separate native Linux; all 64 bytes; zero errors
+initial KVM diagnostic,old executor expected-value calculation,1024,test errors,,same compiled ELF; corrected test calculation on fresh run
+scoped CPU compiler,__bpf_ringbuf_reserve,1,assembly stop,,real callee transport required
+scoped CPU compiler,__bpf_tramp_enter,1,assembly stop,,tagged integer perCPU address lacks typed producer
+scoped source query,__bpf_local_storage_insert_cache,1,read only,,existing indexed-store repair; no new load
+scoped writer table,__bpf_strnstr,1,declared,,task counter 45204:2028:4; no new load
+scoped writer table,__bpf_strncasecmp,1,declared,,task counter 45204:2028:4; no new load
+scoped writer table,__bpf_prog_enter_lsm_cgroup,2,declared,,task bpf_ctx 45204:2104:8 and saved context 29721:8:8; nullable facts
+scoped loop source,ZSTD_decompressionMargin,1,read only,,callee output size; no cap or new bound
+scoped loop source,ZSTD_findDecompressedSize,1,read only,,callee output size; no cap or new bound
+scoped loop source,__absent_pages_in_range,1,read only,,mutable count and sign-extended index; no cap or new bound
+WK containing,__mod_zone_page_state,1,reject,,2038aa1b6991 image; nullable formal; instruction 14
+WK containing,_prb_read_valid,1,reject,,2038aa1b6991 image; nullable descriptor arithmetic; instruction 35
+annotations,this step,0,added,,U total 1
