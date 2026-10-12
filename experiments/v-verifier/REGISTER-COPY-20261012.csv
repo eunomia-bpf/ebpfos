@@ -107,3 +107,13 @@ qualified_role_control,formal-typedef,1,qualified-roles.tar.gz:role-qualified-co
 qualified_role_control,actual_source_call,1,qualified-roles.tar.gz:role-qualified-original.csv
 sha256,.build/v-copy-roles-20261012/asm-files-qualified.so,5f3979c18aadfc75c56139f88d098b2d1fa94c761151042bdc82954c6997c5f5,qualified-roles.tar.gz
 sha256,.build/v-copy-roles-20261012/role-proof-qualified,cbfb7ef6abe1940f3037650bd0da67bab67ed42386273ad7e8a9e288d04a30bd,qualified-roles.tar.gz
+wk_scoped_qualified,required_real_units,5,wk-scoped-qualified.json.gz
+wk_scoped_qualified,compiled,5,wk-scoped-qualified.json.gz
+wk_scoped_qualified,named_own_bodies_admitted,3,wk-scoped-qualified.json.gz
+wk_scoped_qualified,selected_hub_own_delta,1,wk-scoped-qualified.json.gz
+wk_scoped_qualified,selected_hub_closure_delta,0,wk-scoped-qualified.json.gz
+wk_scoped_qualified,_copy_from_user,admitted,wk-scoped-qualified.json.gz
+wk_scoped_qualified,rep_role_callee,R1 type=scalar expected=fp @55,wk-scoped-qualified.json.gz
+wk_scoped_qualified,copy_from_kernel_nofault,not_checked:8193 jumps; log saturated,wk-scoped-qualified.json.gz
+wk_scoped_qualified,entries_executed,False,wk-scoped-qualified.json.gz
+wk_scoped_qualified,verdict_cache_key,5f9fa026691724874a28b067cf41f18ebf4bf86e7a0924a25c244cad7cdb24ac,wk-scoped-qualified.json.gz
