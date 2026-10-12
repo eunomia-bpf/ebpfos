@@ -10,6 +10,7 @@
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Transforms/Utils/BasicBlockUtils.h"
+#include "llvm/Transforms/Utils/Cloning.h"
 using namespace llvm;
 using namespace llvm::PatternMatch;
 namespace ebpfos {
@@ -68,7 +69,8 @@ struct SubtractionLoops : PassInfoMixin<SubtractionLoops> {
       bool valid = true;
       for (PHINode &phi : header->phis()) {
         if (&phi == remaining) continue;
-        if (phi.getType() != remaining->getType() || phi.getNumIncomingValues() != 2) { valid = false; break; }
+        if (!phi.getType()->isIntegerTy() || phi.getType()->getIntegerBitWidth()>64 ||
+            phi.getNumIncomingValues() != 2) { valid = false; break; }
         auto *update = dyn_cast<BinaryOperator>(phi.getIncomingValueForBlock(header));
         Value *step = nullptr;
         if (!update || !match(update, m_Add(m_Specific(&phi), m_Value(step)))) { valid = false; break; }
@@ -95,10 +97,11 @@ struct SubtractionLoops : PassInfoMixin<SubtractionLoops> {
         }
       }
       if (!valid) continue;
-      // A zero divisor would be an infinite pure loop. Only source-provided
-      // mustprogress (or a proved nonzero divisor) licenses its removal.
-      if (!isMustProgress(loop) && !isKnownNonZero(divisor,
-              function.getParent()->getDataLayout(), 0, nullptr, header->getTerminator(), &tree)) continue;
+      // Lowering an opaque source operation can leave mustprogress metadata
+      // after removing the operation that supplied progress. Keep the source
+      // zero-divisor behavior unless an actual value/edge proof excludes it.
+      bool nonzero = isKnownNonZero(divisor, function.getParent()->getDataLayout(),
+                                    0, nullptr, header->getTerminator(), &tree);
       // Undef may choose differently at each use. Freeze selected SSA values
       // at their definition, including the existing entry comparison, so its
       // no-underflow proof and the quotient use the same choices. This refines
@@ -121,7 +124,31 @@ struct SubtractionLoops : PassInfoMixin<SubtractionLoops> {
       BasicBlock *preheader = loop->getLoopPreheader();
       if (!preheader) preheader = SplitEdge(outside, header, &tree, &loops);
       if (!preheader) continue;
-      IRBuilder<> builder(preheader->getTerminator());
+      BasicBlock *arithmetic = preheader;
+      if (!nonzero) {
+        // At D=0 the unsigned source backedge is always taken; the exit
+        // stores never execute. Clone its scalar state, retain the infinite
+        // backedge, and form no division/remainder on this path.
+        ValueToValueMapTy mapping;
+        auto *zero = CloneBasicBlock(header, mapping, "subtraction.zero", &function);
+        zero->moveBefore(header);mapping[header] = zero;
+        for (Instruction &instruction : *zero)
+          RemapInstruction(&instruction, mapping,
+                           RF_IgnoreMissingLocals | RF_NoModuleLevelChanges);
+        auto *terminator = zero->getTerminator();
+        BranchInst::Create(zero, terminator);terminator->eraseFromParent();
+        function.removeFnAttr(Attribute::MustProgress);
+        function.removeFnAttr(Attribute::WillReturn);
+        arithmetic = BasicBlock::Create(function.getContext(), "subtraction.positive", &function, header);
+        BranchInst::Create(header, arithmetic);
+        for (PHINode &phi : header->phis())
+          phi.replaceIncomingBlockWith(preheader, arithmetic);
+        IRBuilder<> guard(preheader->getTerminator());
+        Value *positive = guard.CreateICmpNE(divisor, ConstantInt::get(divisor->getType(), 0));
+        auto *old = preheader->getTerminator();
+        BranchInst::Create(arithmetic, zero, positive, old);old->eraseFromParent();
+      }
+      IRBuilder<> builder(arithmetic->getTerminator());
       builder.SetCurrentDebugLocation(subtract->getDebugLoc());
       Value *quotient = builder.CreateUDiv(initial, divisor, "subtraction.quotient");
       Value *remainder = builder.CreateURem(initial, divisor, "subtraction.remainder");
@@ -133,8 +160,12 @@ struct SubtractionLoops : PassInfoMixin<SubtractionLoops> {
       };
       replaceExternal(subtract, remainder);
       for (auto a : accumulators) {
-        Value *start = a.phi->getIncomingValueForBlock(preheader);
-        Value *final = builder.CreateAdd(start, builder.CreateMul(quotient, a.step), "subtraction.accumulator");
+        Value *start = a.phi->getIncomingValueForBlock(arithmetic);
+        // Each accumulator has its own modular arithmetic. A narrower
+        // quotient counter wraps at its original width; a wider one retains
+        // the complete quotient. Cast before multiplying the source step.
+        Value *count = builder.CreateZExtOrTrunc(quotient,a.phi->getType());
+        Value *final = builder.CreateAdd(start, builder.CreateMul(count, a.step), "subtraction.accumulator");
         replaceExternal(a.update, final);
       }
       BranchInst::Create(exit, branch);

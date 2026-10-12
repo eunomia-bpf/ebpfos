@@ -12,7 +12,7 @@ The verifier retained an unknown subtraction recurrence rather than its quotient
 
 ## Options and trade-offs
 
-Keeping the loop preserves source structure but leaves this stock rejection. A bounded cap can drop Linux work and is unacceptable. Runtime fallback conflicts with static admission and the end-state architecture. Computing remainder `x % divisor` and final increments `initial + (x / divisor) * step` preserves supported modular results with modest C++ analysis effort and division cost; no runtime timing was measured. Observable per-iteration operations and escaping intermediates exclude the summary. A zero divisor requires a source mustprogress promise making infinite pure iteration undefined, or proof of nonzero. Freezing selected SSA inputs at their definitions keeps the existing guard and division consistent for undef choices without changing defined behavior. These restrictions fit [Design P2–P4 and Compilation](../design.md); no verifier budget changes.
+Keeping the loop preserves source structure but leaves this stock rejection. A bounded cap can drop Linux work and is unacceptable. Runtime fallback conflicts with static admission and the end-state architecture. Computing remainder `x % divisor` and final increments `initial + (x / divisor) * step` preserves supported modular results with modest C++ analysis effort and division cost; no runtime timing was measured. Observable per-iteration operations and escaping intermediates exclude the summary. A zero divisor requires an actual nonzero proof or retention of its original nonterminating path. Saved progress metadata after source-operation lowering does not establish a source nonzero fact. Freezing selected SSA inputs at their definitions keeps the existing guard and division consistent for undef choices without changing defined behavior. These restrictions fit [Design P2–P4 and Compilation](../design.md); no verifier budget changes.
 
 ## Decision and rule location
 
@@ -70,3 +70,24 @@ execution or timing result is changed by the prototype.
 ## Fixed-width cursor recurrence, 2026-10-12
 
 [Fixed-width windows/CSV](../../experiments/v-verifier/BUFFER-MOV-20261012.md) separates modular cursor conservation from unsigned remaining-count bounds at each access. LLVM spells guarded decrements as add-negative; both spellings need a no-underflow proof. A prior upper bound changed LVI’s cyclic range and lost the lower bound in the generic control. Reading the actual unsigned branch edge restores that fact without assuming a range. Three capped controls retain the positive eight-byte step while rejecting matching nine-byte underflow and a weak guard. Twenty-six cursor and twenty-nine numeric expectations pass; no verifier range, loop cap or termination fact is added.
+
+## Generic mixed-width rule corrected, 2026-10-12
+
+[Product repair and CSV](../../experiments/u-imports/mixed-subtraction-20261012.md)
+now convert the full quotient separately to each accumulator's original width.
+For an unproved divisor, a source-case split keeps the pure zero loop, emits
+arithmetic only on the positive path and removes stale progress promises.
+This corrects the existing rule as well as widening its counter support.
+The initial width-only candidate's 19-instruction independent global admission
+is withdrawn: finite positive comparisons did not discharge the recorded zero
+counterexample. Preserve that raw outcome separately from semantic acceptance.
+
+The final same-guest compact pair reports the original at 1,000,001 processed
+instructions (E2BIG) and the preserved-zero global at 17 (infinite loop, EINVAL).
+A test-only positive static caller admits at 34; all 1,026 actual-body records
+match separate native Linux, including two real greater-than-2^32 subtraction
+counts. Thirty-two finite forms, three excluded shapes and two zero/progress
+controls pass, with 4,096 host records and both existing count suites.
+No original admission gain, source guard, scalar argument annotation, kernel
+change or budget increase is claimed; WK containing measurement remains pending.
+The original all-caller nonzero/publication obligations remain separate.

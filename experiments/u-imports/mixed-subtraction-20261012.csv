@@ -1,0 +1,19 @@
+scope,case,count,verdict,processed,detail
+host,accepted width and step forms,32,pass,,8/16/32/64 remainder and counter widths; positive and negative steps
+host,observable or nonconstant loops,3,refuse,,store; call; variable increment
+host,unknown divisor zero paths,2,preserved,,with and without saved progress metadata; no arithmetic at zero
+host differential,finite values,4096,match,,each accumulator wraps at its original width
+host compatibility,constant loop counts,1,pass,,final header
+host compatibility,exact loop counts,1,pass,,final header
+compiler pair,baseline complete ELF,1,identical,,old header rebuilt with frozen dependencies
+KVM legacy baseline,iter_div_u64_rem,1,reject,1000001,ENOSPC saturated level-2 log; not the complete compact retry
+KVM compact original before,iter_div_u64_rem,1,reject,1000001,E2BIG; complete statistics log
+KVM compact corrected global,iter_div_u64_rem,1,reject,17,EINVAL; preserved infinite loop at instruction 14
+KVM initial width-only global,iter_div_u64_rem,1,withdrawn,19,admitted bytes erase source zero behavior; not accepted as source-faithful
+KVM corrected static positive caller,iter_div_u64_rem,1,admit,34,test-only D!=0 caller; no independent global success
+KVM corrected differential,positive static math body,1026,match,,four CPUs; separate original native Linux; inputs and guards unchanged
+KVM native wrap,(2^32+5)/1,1,match,,actual source counter wraps to quotient 5 and remainder 0
+KVM native wrap,UINT64_MAX/UINT32_MAX,1,match,,actual source counter wraps to quotient 1 and remainder 0
+original admission gains,this step,0,none,,possible zero still rejects
+annotations,this step,0,added,,U total 1
+WK containing,this new rule,0,pending,,no whole-image run by U

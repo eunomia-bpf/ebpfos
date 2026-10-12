@@ -1,0 +1,12 @@
+scope,subject,source_fact,decision
+source reader,ring descriptors,no descriptor or info NULL check,nullable reload retained
+source initializer,dynamic ring,NULL descriptor and info fields,construction proof required
+source initializer,static ring,real array addresses,no instance-independent field promotion
+source writer,prb_init,unchecked descriptor and info formals,constructor argument proof required
+source caller,setup_log_buf,allocation checks then initialization then publication,not an all-writer or reader-state proof
+host source graph,canonical BTF,zone parameter describes true,matching historical declaration
+host source graph,V buffer BTF,zone parameter describes false,file is 160 bytes and 17 members versus source 168 and 18
+host source graph,fixture-free WK BTF,zone parameter describes false,file is 160 bytes and 17 members versus source 168 and 18
+source declaration,retired file member,f_ebpfos_route at byte 160,comparator not relaxed
+selected source extraction,rational_best_approximation,no configured definition,no rule or execution
+annotations,U lane,0 added,total 1
