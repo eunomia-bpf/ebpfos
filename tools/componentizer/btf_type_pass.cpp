@@ -1397,17 +1397,7 @@ static unsigned byteWriterParameters(Function &function) {
 static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unused) {
     // Older verifier images reject these new preconditions. Probe the actual
     // image's argument representation before emitting the candidate ABI.
-    auto supportsBufferSizes=[&]() {
-      auto ids=types.image.find(BTF_KIND_STRUCT,"bpf_subprog_arg_info");
-      if(ids.size()!=1)return false;
-      auto *record=types.image.type(ids.front());bool size=false,address=false;
-      for(unsigned i=0;i<btf_vlen(record);++i) {
-        StringRef name=btf__name_by_offset(types.image.data,btf_members(record)[i].name_off);
-        size|=name=="mem_size_reg";address|=name=="user_address";
-      }
-      return size && address;
-    };
-    auto &context=module.getContext();unsigned tagged=supportsBufferSizes() ?
+    auto &context=module.getContext();unsigned tagged=ebpfos::hasBufferSizeArguments(types.image) ?
         ebpfos::describeBufferSizeArguments(module) : 0;
     tagged+=ebpfos::describeInlinedScalarOutputs(module);
     for(Function &function:module)tagged+=byteWriterParameters(function);

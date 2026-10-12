@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "../btf_image.h"
 #include "writable_scalar_arguments.h"
 #include "user_address_values.h"
 #include "llvm/IR/DebugProgramInstruction.h"
@@ -8,6 +9,17 @@
 #include <tuple>
 
 namespace ebpfos {
+inline bool hasBufferSizeArguments(const BTF &image) {
+  auto ids=image.find(BTF_KIND_STRUCT,"bpf_subprog_arg_info");
+  if(ids.size()!=1)return false;
+  auto *record=image.type(ids.front());bool size=false,address=false;
+  for(unsigned i=0;i<btf_vlen(record);++i) {
+    llvm::StringRef name=btf__name_by_offset(image.data,btf_members(record)[i].name_off);
+    size|=name=="mem_size_reg";address|=name=="user_address";
+  }
+  return size && address;
+}
+
 // Describe a byte-copy ABI, not an allocation or an assumed source bound.
 // Global call checking must prove each actual span. The independent body can
 // forward unchanged pairs to checked operations; direct accesses gain no

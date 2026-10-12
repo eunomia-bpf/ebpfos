@@ -70,3 +70,5 @@ function information before verifier admission or execution. Saving and
 restoring that function record and assigning its instruction locations fixes
 the generated source; 1,024 separate-native records then match. Keep the
 initial preparation refusal separate from the later verifier verdicts.
+
+The [sized-buffer driver controls/CSV](../../experiments/v-verifier/BUFFER-CONTRACT-20261012.md) distinguish original LLVM symbols from encoded `__wk_btf_...` debug/BTF names. The first host assertion searched LLVM for the BTF name; a second retained renumbered header debug IDs. Both are preserved host comparison failures, not compiler or guest failures; the corrected comparison retains all executable body instructions. The separate-native runner uses the actual encoded verifier root name.

@@ -4,6 +4,8 @@
 #include "../btf_image.h"
 #include "btf_function_names.h"
 #include "../idioms/writable_byte_arguments.h"
+#include "../idioms/buffer_size_arguments.h"
+#include <cstdlib>
 #include "../idioms/writable_source_record_arguments.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
@@ -81,6 +83,38 @@ int main(int argc, char **argv) {
   auto records = btf.find(BTF_KIND_FUNC, Entry);
   const btf_type *prototype = records.size() == 1 ? btf.type(btf.type(records[0])->type) : nullptr;
   if (prototype && btf_vlen(prototype) != root->arg_size()) prototype = nullptr;
+  // Global size contracts are emitted after this diagnostic caller is made.
+  // Describe them using the same image-gated source rule before choosing
+  // inputs. This never grants a body extent or specializes a global body.
+  SmallPtrSet<Argument *,4> sizeInputs, addressInputs;
+  if(const char *imagePath=std::getenv("EBPFOS_TYPE_BTF")) {
+    ebpfos::BTF image(imagePath);
+    if(image.data && ebpfos::hasBufferSizeArguments(image)) {
+      ebpfos::describeBufferSizeArguments(*m);
+      auto inspect=[&](DILocalVariable *variable) {
+        if(variable->getScope()!=root->getSubprogram() || !variable->getArg() ||
+            variable->getArg()>root->arg_size() || variable->getAnnotations().empty())return;
+        for(Metadata *metadata:variable->getAnnotations()->operands()) {
+          auto *tuple=dyn_cast_or_null<MDTuple>(metadata);
+          if(!tuple || tuple->getNumOperands()!=2)continue;
+          auto *kind=dyn_cast_or_null<MDString>(tuple->getOperand(0));
+          auto *value=dyn_cast_or_null<MDString>(tuple->getOperand(1));
+          if(!kind || kind->getString()!="btf_decl_tag" || !value)continue;
+          StringRef tag=value->getString();unsigned index=0;
+          if(tag=="arg:address")addressInputs.insert(root->getArg(variable->getArg()-1));
+          else if(tag.consume_front("arg:sz:") && !tag.getAsInteger(10,index) &&
+              index<root->arg_size())sizeInputs.insert(root->getArg(index));
+        }
+      };
+      if(auto *scope=root->getSubprogram())
+        for(DINode *node:scope->getRetainedNodes())
+          if(auto *variable=dyn_cast<DILocalVariable>(node))inspect(variable);
+      for(Instruction &instruction:instructions(root)) {
+        if(auto *debug=dyn_cast<DbgVariableIntrinsic>(&instruction))inspect(debug->getVariable());
+        for(DPValue &debug:instruction.getDbgValueRange())inspect(debug.getVariable());
+      }
+    }
+  }
   auto *entry = Function::Create(FunctionType::get(Type::getInt32Ty(c), {PointerType::get(c, 0)}, false),
       GlobalValue::ExternalLinkage, "__wk_load_test", *m);
   entry->setSection("syscall");
@@ -92,7 +126,14 @@ int main(int argc, char **argv) {
   SmallVector<Value *, 8> args;
   for (Argument &arg : root->args()) {
     Type *type = arg.getType();
-    if (type->isPointerTy()) {
+    if (type->isPointerTy() && addressInputs.contains(&arg)) {
+      auto *word=builder.getInt64Ty();
+      auto *slot=new GlobalVariable(*m,word,false,GlobalValue::InternalLinkage,
+          builder.getInt64(0),"__wk_address_"+std::to_string(arg.getArgNo()));
+      slot->setAlignment(Align(8));
+      auto *value=builder.CreateLoad(word,slot);value->setVolatile(true);
+      args.push_back(builder.CreateIntToPtr(value,type));
+    } else if (type->isPointerTy()) {
       int64_t size = -1;
       // Before ABI lowering, a hidden result pointer has no logical C
       // parameter entry. Its explicit sret type owns the output extent.
@@ -154,7 +195,12 @@ int main(int argc, char **argv) {
       slot->setAlignment(Align(8));
       auto *value = builder.CreateLoad(type, slot);
       value->setVolatile(true);
-      args.push_back(value);
+      // All diagnostic buffers above own at least one initialized byte.
+      // Keep the count variable (0 or 1), with an extent every paired buffer
+      // actually covers. Independent global verification restores the whole
+      // contract range; no Linux body receives a loop cap or constant input.
+      args.push_back(sizeInputs.contains(&arg) ?
+          builder.CreateAnd(value,ConstantInt::get(type,1)) : value);
     }
     else { errs() << "load test cannot construct aggregate/vector argument\n"; return 1; }
   }

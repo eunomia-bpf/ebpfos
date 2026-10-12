@@ -42,3 +42,5 @@ input checks pass with unchanged program objects. Fixture extents must include
 terminators. These diagnostic nofault reads still do not establish the actual
 Linux string pointer/lifetime contract; matching results alone did not detect
 the overwrite.
+
+The [October 12 sized-buffer WK check/CSV](../../experiments/v-verifier/BUFFER-CONTRACT-20261012.md) supplies one-byte diagnostic buffers but an unbounded volatile length, so both hub root calls reject before body verification. The generic load entry now supplies a variable count 0–1 and scalar user-address values under the actual contract. This satisfies only the diagnostic caller: globals retain independent full-contract verification, real callers still need their actual extents, and entries remain unexecuted. Host checks preserve Linux instructions and legacy-image entries; KVM body verdicts are separate.
