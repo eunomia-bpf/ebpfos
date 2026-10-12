@@ -1,0 +1,21 @@
+metric,value
+compiler_commit,5e20afee8260ecce98a27a34e3602ee8949372e0
+kernel_pin,db8367eb5241bea3b0840c8917576dd9cebbc988
+image_sha256,2a7586863abb417d15cba317c9414485e8b0906690e24b24d441414e9b82c802
+btf_elf_sha256,fe443d34f19f84fd3dd0d65ca4b0f4622cc7d7d9a23f59922ea139541fb8a33e
+libbpf_sha256,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+native_set_sha256,8a53d197302604f078bec32cd9001cb77ad10f766e729635827f0e96ddf68133
+registered_entries,10
+configuration_delta,{}
+current_run,results/wk-20261012T163930Z/
+adoption,after completed current-wave audit
+cpus,4
+memory_mib,4096
+compiler_jobs,4
+load_jobs,6
+batch_size,128
+new_kvm_runs,0
+whole_image_native_gain,pending
+superseded_six_import_guest_adopted,false
+previous_request,"{""kernel_build"": ""/var/tmp/sc-native-set-20261012/image"", ""libbpf_archive"": ""/var/tmp/sc-native-set-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a"", ""native_set"": ""/workspaces/repository/.build/wk-whole-kernel/native-set-1870dc60f.def""}"
+request,"{""kernel_build"": ""/var/tmp/sc-native-set-20261012/image"", ""libbpf_archive"": ""/var/tmp/sc-native-set-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a"", ""native_set"": ""/workspaces/repository/.build/wk-whole-kernel/native-set-db8367eb5.def""}"
