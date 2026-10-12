@@ -1,0 +1,6 @@
+scope,metric,value,raw_source
+host producer/restoration controls,host_controls_passed,55,controls.json.gz / host-controls.log.gz
+host producer/restoration controls,patterns,"[""test_compile_materialization.py"", ""test_compile_results.py"", ""test_cache_input_links.py"", ""test_preparation_results.py"", ""test_blob_reuse.py""]",controls.json.gz / host-controls.log.gz
+host producer/restoration controls,kvm_calls,0,controls.json.gz / host-controls.log.gz
+host producer/restoration controls,active_controller_adopted,False,controls.json.gz / host-controls.log.gz
+host producer/restoration controls,adoption,next full-wave process after completed audit,controls.json.gz / host-controls.log.gz

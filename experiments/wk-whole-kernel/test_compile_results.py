@@ -69,6 +69,22 @@ class TerminalCompilation(unittest.TestCase):
         (self.root/'early.so').write_bytes(b'changed reached compiler')
         self.assertIsNone(self.plan().restore(row['input_ir_hash'], 7, 'body', self.root/'restored'))
 
+    def test_changed_restore_preserves_old_blobs_and_open_reader(self):
+        plan = self.plan(); first = self.row(); second = dict(first, input_ir_hash=content(b'changed IR'))
+        self.assertTrue(plan.save(first, b'first ELF', b'first typed IR', self.logs()))
+        self.assertTrue(plan.save(second, b'second ELF', b'second typed IR', self.logs()))
+        result = self.root/'restored'
+        self.assertIsNotNone(plan.restore(first['input_ir_hash'], 7, 'body', result))
+        target = result/'objects/7.o.gz'
+        self.assertTrue(target.is_symlink())
+        with target.open('rb') as reader:
+            self.assertIsNotNone(plan.restore(second['input_ir_hash'], 7, 'body', result))
+            self.assertEqual(gzip.decompress(reader.read()), b'first ELF')
+        self.assertEqual(gzip.decompress(target.read_bytes()), b'second ELF')
+        self.assertEqual(gzip.decompress((result/'units/7.bc.gz').read_bytes()), b'second typed IR')
+        self.assertEqual(self.cache.read_blob(content(b'first ELF')), b'first ELF')
+        self.assertEqual(self.cache.read_blob(content(b'first typed IR')), b'first typed IR')
+
     def test_image_and_loader_library_change_reuses_exact_compilation(self):
         self.cache.context.update(image='before image', libbpf='before loader library',
                                   btf='descriptor', llvm='shared LLVM')

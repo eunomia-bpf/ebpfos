@@ -3,3 +3,13 @@ selected immutable inputs,selected_terminal_rows,1956,inventory.json.gz
 selected immutable inputs,selected_paths,3912,inventory.json.gz
 selected immutable inputs,captured_allocated_bytes,794161152,inventory.json.gz
 selected immutable inputs,disk_percent,84.84869636608624,inventory.json.gz
+shared input outcome,already_linked,0,outcome.json.gz
+shared input outcome,captured_minus_retained_bytes,778137600,outcome.json.gz
+shared input outcome,decoded_readbacks,3912,outcome.json.gz
+shared input outcome,disk_percent,84.36773032289713,outcome.json.gz
+shared input outcome,invalid_blob,0,outcome.json.gz
+shared input outcome,kvm_calls,0,outcome.json.gz
+shared input outcome,linked,3912,outcome.json.gz
+shared input outcome,missing_blob,0,outcome.json.gz
+shared input outcome,released_bytes,778276864,outcome.json.gz
+shared input outcome,state,shared after pushed inventory,outcome.json.gz

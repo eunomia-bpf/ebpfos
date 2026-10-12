@@ -138,8 +138,8 @@ class CompileResults:
                                           ('unit', 'units', '.bc.gz')]:
                 if label in outputs:
                     target = result/folder/(str(index)+suffix)
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    target.write_bytes(outputs[label])
+                    blob = self.cache.path('blobs', record['outputs'][label], '.gz').resolve()
+                    self.cache.atomic(target, lambda temporary: temporary.symlink_to(blob))
             self.cache.count('function_result', True)
             return row
         self.cache.count('function_result', False)

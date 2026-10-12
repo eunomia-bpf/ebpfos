@@ -53,6 +53,8 @@ class InputMaterialization(unittest.TestCase):
                     rows = run.compile_all(build, root/'restored', prepared, inventory, 1, None)
                 self.assertTrue(rows[0]['compilation_cached'])
                 self.assertEqual(gzip.decompress((root/'restored/objects/0.o.gz').read_bytes()), b'actual fixture object')
+                self.assertTrue((root/'restored/objects/0.o.gz').is_symlink())
+                self.assertTrue((root/'restored/units/0.bc.gz').is_symlink())
                 self.assertFalse((build/'source-units/0.bc').exists())
                 self.assertFalse((build/'source-units/0').exists())
 
@@ -78,6 +80,8 @@ class InputMaterialization(unittest.TestCase):
                     importlib.reload(compile_results)
                 self.assertEqual(calls, [source_bytes])
                 self.assertTrue(rows[0]['compiled'])
+                self.assertTrue((root/'fallback/objects/0.o.gz').is_symlink())
+                self.assertTrue((root/'fallback/units/0.bc.gz').is_symlink())
                 self.assertEqual(cache.counts['function_result_invalid_executed'], 1)
                 self.assertFalse((build/'source-units/0.bc').exists())
                 self.assertFalse((build/'source-units/0').exists())

@@ -177,3 +177,14 @@ confirms every shared input. Report the captured 591,933,440-byte snapshot
 difference and current disk use separately, without claiming exact reclamation;
 retain operation counters before later diagnostic assertions. This storage
 accounting failure supplies no compiler or verifier rejection.
+
+The [additional native-wave input audit](../history/wk-runs/wk-20261012T212637Z-terminal-input-links-2.md)
+saves the actual helper counter before diagnostics: 3,912 shared inputs pass
+decoded readback; its 778,276,864-byte operation counter differs from the
+captured-minus-retained snapshot by 139,264 bytes, with cause still unestablished.
+The [producer/restoration repair and host controls](../history/wk-runs/wk-compiler-input-sharing-20261012.md)
+therefore also avoids recurring duplicate allocations in future processes:
+publish finished units/objects as atomic links to the existing validated P9
+blobs, keeping raw paths and the live lease. Fifty-five controls preserve
+changed-output isolation, open readers and damaged-blob fallback. The active
+frozen controller adopts that producer change only after its completed boundary.

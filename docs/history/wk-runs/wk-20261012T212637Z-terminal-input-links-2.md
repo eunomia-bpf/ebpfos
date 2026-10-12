@@ -14,7 +14,18 @@ terminal ID and file size/mtime, preserve unfinished inputs and the cache lease,
 and verify every linked body by its content address. No canonical input is copied
 and no compiler or verifier call is added.
 
-State: **selected; sharing pending**. Retain the outcome before diagnostic
-assertions; report captured allocation and actual operation counters separately,
-as learned in the [prior sharing audit](wk-20261012T212637Z-terminal-input-links.md).
-Unused raw waits for the pushed outcome analysis and CSV.
+State: **shared after pushed inventory**. All 3,912 selected inputs
+reference existing compressed P9 blobs, with zero missing or invalid blobs;
+all 3,912 decoded content-address readbacks pass. The helper's
+saved per-path allocation counter is 778,276,864 bytes. The separate
+captured-allocation minus retained-link snapshot is
+778,137,600 bytes, differing by
+139,264 bytes; these snapshots are not asserted equal.
+The discrepancy's cause remains unestablished, and shared-volume disk change
+is not attributed solely to this operation. Disk measures 84.37%.
+
+`operation.json.gz` saves the helper counter before later diagnostics;
+`outcome.json.gz` retains the complete readback. This applies the prior
+accounting lesson without a repeated assertion failure. Unused raw may retire
+only after this outcome analysis and CSV are pushed; active input paths and
+the cache lease remain.

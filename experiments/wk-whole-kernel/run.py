@@ -177,7 +177,7 @@ def packed_compiler_output(path, data, share=False):
         # cache evidence and repair it; never substitute an older output.
         body = CACHE.read_packed_blob(CACHE.blob(data))
     if share:
-        # Finished load ELF inputs have no later compiler rewrite. Replace
+        # Finished emitted units and load ELF inputs have no later rewrite. Replace
         # the output path, never write through an older cache-blob link.
         blob = CACHE.path('blobs', identity, '.gz').resolve()
         CACHE.atomic(path, lambda temporary: temporary.symlink_to(blob))
@@ -576,8 +576,8 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
                 if obj:
                     row['instructions'] = instruction_count(obj, names[index])
                     object_bytes = obj.read_bytes(); unit_bytes = (folder/'types.bc').read_bytes()
-                    packed_compiler_output(run/'objects'/f'{index}.o.gz', object_bytes)
-                    packed_compiler_output(run/'units'/f'{index}.bc.gz', unit_bytes)
+                    packed_compiler_output(run/'objects'/f'{index}.o.gz', object_bytes, share=True)
+                    packed_compiler_output(run/'units'/f'{index}.bc.gz', unit_bytes, share=True)
                 if outcomes is not None:
                     logs = {path.name:path.read_bytes() for path in logdir.glob('*.gz')}
                     outcomes.save(row,object_bytes,unit_bytes,logs)
